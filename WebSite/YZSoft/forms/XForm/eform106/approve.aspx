@@ -100,6 +100,8 @@
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
+        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
+
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
         hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
@@ -1146,7 +1148,7 @@
                                     
                                     <a href="url2" runat="server" id="CaseNumber" style="width: 100px;"></a>
                                     <div>
-                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="" style="color: red;"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblContractUseTimes" runat="server" CssClass="lblContractUseTimestyle top-0 start-0 " Text="[]" style="color: red;"></aspxform:XLabel>
                     </div>
                                 </div>
                                 <div class="col-8"  runat="server" id="div_atcContractCode">

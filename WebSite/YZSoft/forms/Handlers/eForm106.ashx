@@ -36,38 +36,42 @@ public class eForm106 : YZServiceHandler
     }
     public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM106DestinationUser裡控制
     {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form106Data>(); //Form106Data強行別的class去接，formData可以接到全部的資料，表、名稱、欄位
+        //var yzReq = new YZRequest(context);
+        //var formData = yzReq.GetFromPostData<Form106Data>(); //Form106Data強行別的class去接，formData可以接到全部的資料，表、名稱、欄位
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-        var FormInstID = formData.FRM106.FormInstID;
-        //var resultFrm106 = new FRM106(); //主表
+        //var FormInstID = formData.FRM106.FormInstID;
 
-        switch (bpStation)
-        {
-            case "":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-                break;
-            case "A":
-            case "B":
-            case "C":
-            case "D":
-                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-                break;
-            case "L":
-                result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-                break;
-            case "Finish":
-                break;
-            default:
-                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                //result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-                break;
+        //switch (bpStation)
+        //{
+        //    case "":
+        //        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+        //        break;
+        //    case "A":
+        //    case "B":
+        //    case "C":
+        //    case "D":
+        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+        //        break;
+        //    case "L":
+        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
+        //        break;
+        //    case "Finish":
+        //        break;
+        //    default:
 
-        }
+        //        break;
 
+        //}
+
+
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form106Data>();
+        //var hiredate = formData.FRM205.HireDate;
+
+        
 
         if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
@@ -96,9 +100,46 @@ public class eForm106 : YZServiceHandler
 
         }
 
-        return result;
+        return new RespData
+        {
+            success = true,
+            DestinationUserL = _frmSrv.GetAllUsersInStationL(formData),
+            cosignusers = _frmSrv.GetAllUsersInStationA(formData),
+            //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
+        };
+
+        //return result;
+    }
+    public object GetDBOldCosignUsers(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode", "A");
+
+        var FormInstIDValue = yz.GetString("FormInstIDValue", "");
+        var formData = yz.GetFromPostData<Form106Data>();
+            //var FormInstID = formData.FRM106.FormInstID;
+        return new RespData1
+        {
+            success = true,
+            cosignusers = _frmSrv.GetDBOldCosignUsers(FormInstIDValue)
+            //cosignusers = _frmSrv.GetAllUsersInStationA(formData)
+        };
+    }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string DestinationUserL { get; set; }
+        public string cosignusers { get; set; }
+        //public string hiredatedayofweek { get; set; }
+    }
+    class RespData1
+    {
+        public bool success { get; set; }
+        public string cosignusers { get; set; }
+        //public string hiredatedayofweek { get; set; }
     }
 
+    
     //主要是將自動完成的CatchName換掉，來達到資料的替換
     public void GetFrom(HttpContext context)
     {

@@ -387,4 +387,60 @@ GROUP BY FormInstID
         return 0; // 删除操作失败时返回0
     }
 
+    public string GetDBOldCosignUsers(string FormInstIDValue)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var dfCosignUsers = "";
+            var sql = "SELECT DestinationUserA FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue";
+            var sqlParams = new { FormInstIDValue };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result != null)
+            {
+                return result.ToString();
+            }
+            else
+            {
+                return null; // 或者你可以返回其他預設值或處理方式
+            }
+        }
+    }
+
+
+    //public string GetDefaultCosignUsers(string cocode)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        //var idval = formData.FRM106.FormInstID;
+    //        //var Cosign = formData.FRM106.DestinationUserA;
+
+
+    //        var dfCosignUsers = "";
+
+    //        var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode)";
+    //        //var sql = @"select DestinationUserA from FRM106 where FormInstID in (@cocode)";
+    //        var sqlParams = new
+    //        {
+    //            cocode = cocode
+    //        };
+    //        IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+    //        //若特定公司沒有就去抓基本設定
+    //        if (cosignUsers.Count() == 0)
+    //        {
+    //            sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in ('*')";
+    //            cosignUsers = ee.Query<CosignUser>(sql);
+    //        }
+
+    //        List<string> lstUsers = new List<string>();
+    //        foreach (var cosignUser in cosignUsers)
+    //        {
+    //            lstUsers.Add(cosignUser.EmpNo);
+    //        }
+    //        dfCosignUsers = string.Join(",", lstUsers);
+
+    //        return dfCosignUsers;
+    //       // return Cosign;
+    //    }
+    //}
 }

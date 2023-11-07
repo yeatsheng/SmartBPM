@@ -61,10 +61,16 @@
 
 
         //負責業務
-        atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
-        atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
-        atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
-        atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+        atcSalesman.XDataBindText = atcSalesman.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
+        atcSalesman.XDataBindValue = atcSalesman.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
+        atcSalesman.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        atcSalesman.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+
+        //atcSalesmanEmpNo.XDataBindText = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpName");
+        //atcSalesmanEmpNo.XDataBindValue = atcSalesmanEmpNo.GetBPMBindingString(tableName: masterTable, colName: "SalesmanEmpNo");
+        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
@@ -425,7 +431,7 @@
         lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         lblUpload2_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
-        
+
         //1B
         XLabel3.Text= PageLangs.Get("EForm106_lblDate1b1", "開工日");
         XLabel2.Text= PageLangs.Get("EForm106_lblDate1b2", "完工日");
@@ -457,8 +463,9 @@
         //XTextBox1.Text = cocodeName;
         lblCoCodeName.Text = cocodeName;
 
-        
-
+        //原先啟單不顯示會簽，其他關卡不顯示會簽
+        ucSelectCoSign.Visible = false; //關卡A-會簽
+        ucSelectCoSign.ReadOnly = false;
 
 
         if (bpStation.Equals("B"))
@@ -482,12 +489,19 @@
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
             ucSelectCoSign.Visible = false;
+            ucSelectCoSign.ReadOnly = false;
+          
+
             if (Request["tid"] != null) // 退件要在bpstation=空的地方
             {
                 ucSelectCoSign.Visible = true;
-                //ucSelectCoSign.Enabled = true;
+                //ucSelectCoSign.ReadOnly = true;
 
+                //hidBpStation.Value = GetBPstation();
+                //var hidDestinationUserA = "";
+                //hidDestinationUserA = formData.FRM106.DestinationUserA;
             }
+
             lblSalesmanEmpName.Visible = false;
             lblSalesmanEmpNo_Left.Visible = false;
             lblSalesmanEmpNo.Visible = false;
@@ -496,9 +510,9 @@
         }
         else
         {
-            atcSalesmanEmpNo.Enabled = false;//負責業務非發單不可選
-            atcSalesmanEmpNo.Visible = false;//負責業務非發單不可見
-    
+            atcSalesman.Enabled = false;//負責業務非發單不可選
+            atcSalesman.Visible = false;//負責業務非發單不可見
+
             lblSalesmanEmpName.XDataBind = lblSalesmanEmpName.GetBPMBindingString(masterTable);
             lblSalesmanEmpNo.XDataBind = lblSalesmanEmpNo.GetBPMBindingString(masterTable);
             lblSalesmanEmpName.Visible = true;
@@ -583,8 +597,8 @@
         atcLegalEmpNo.DataSource = srv.GetLegal();
         atcLegalEmpNo.DataBind();//沒有sql，邏輯法務承辦人員的資料來源：崇越(A)法務室(部門代號00192)的所有在職同仁
         //負責業務
-        atcSalesmanEmpNo.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID, LoginUser.CoCode);
-        atcSalesmanEmpNo.DataBind();
+        atcSalesman.DataSource = srv.GetSalesmanEmpNo(LoginUser.UserID, LoginUser.CoCode);
+        atcSalesman.DataBind();
         //立案人
         atcFilerNo.DataSource = srv.GetFiler(LoginUser.UserID, LoginUser.CoCode);
         atcFilerNo.DataBind();
@@ -1183,7 +1197,7 @@
                             <%=PageLangs.Get("EForm106_SalesmanEmpNo", "負責業務")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcSalesmanEmpNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSalesmanEmpNoOnChange">
+                            <cc1:AutoComplete ID="atcSalesman" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcSalesmanEmpNoOnChange">
                             </cc1:AutoComplete>
                             <aspxform:XLabel ID="lblSalesmanEmpName" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblSalesmanEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
@@ -2934,7 +2948,7 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="true"></uc3:ucSelectCoSign>--%>
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -3189,15 +3203,16 @@
                 debugger;
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
+                fillCosignUsers();//抓會簽
+
                 //atcSalesmanEmpNoOnChange();
-                var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");
-                macCoSignText.disabled = false;
-                var fileInput = document.getElementById("ext-element-193");
-                fileInput.disabled = false;
-                //var frm106 = data['FormData']['FRM106'];
-                //if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-                //    TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
-                //}
+
+                //var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
+                //macCoSignText.disabled = false;
+
+                //var fileInput = document.getElementById("ext-element-193");//附加檔案
+                //fileInput.disabled = false;
+             
             });
         </script>
 </body>
