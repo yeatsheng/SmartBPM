@@ -32,14 +32,14 @@
         lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "意見");
         lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項幣別");
         lblPT_ROTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
-        //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
+
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
 
-        txtApplyCaseNo.XDataBind = txtApplyCaseNo.GetBPMBindingString(masterTable);
-        txtOfficalDocName.XDataBind = txtOfficalDocName.GetBPMBindingString(masterTable);
-        txtAdminMemo.XDataBind = txtAdminMemo.GetBPMBindingString(masterTable);
-        ddlROCurrency.XDataBind = ddlROCurrency.GetBPMBindingString(masterTable);
+        txtPT_ApplyCaseNo.XDataBind = txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
+        txtPT_OfficalDocName.XDataBind = txtPT_OfficalDocName.GetBPMBindingString(masterTable);
+        txtPT_AdminMemo.XDataBind = txtPT_AdminMemo.GetBPMBindingString(masterTable);
+        ddlPT_ROCurrencyID.XDataBind = ddlPT_ROCurrencyID.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -84,11 +84,11 @@
             //   atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpNo"].ToString();
         }
         var ROCurrency = srv.GetROCurrency();
-        ddlROCurrency.Items.Add(new ListItem("", ""));
+        ddlPT_ROCurrencyID.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
         {
             ListItem listitem = new ListItem(ROCurrency.Rows[i]["CurrencyName"].ToString(), ROCurrency.Rows[i]["SID"].ToString());
-            ddlROCurrency.Items.Add(listitem);
+            ddlPT_ROCurrencyID.Items.Add(listitem);
         }
         hid2PT_ROofficialfee.XDataBind = hid2PT_ROofficialfee.GetBPMBindingString(d1Table);
         hid2PT_ROagentfee.XDataBind = hid2PT_ROagentfee.GetBPMBindingString(d1Table);
@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20230912223222223341233234323223133223222233322222212"></script>
+    <script src="../../scripts/eForm/eform166.js?2023091222322222334123323432232233133223222233322222212"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -219,7 +219,7 @@
                                        <label id="lblApplyCaseNoTitle" runat="server" />
                                    </td>
                                    <td class="col-10 TBborder text-left">
-                                        <aspxform:XTextBox ID="txtApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtPT_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
                                    </td>
                                </tr>
                                    <tr class="bg-white text-center">
@@ -228,7 +228,7 @@
                                         <label id="lblOfficalDocNameTitle" runat="server" />
                                     </td>
                                     <td class="col-10 TBborder text-left">
-                                         <aspxform:XTextBox ID="txtOfficalDocName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
+                                         <aspxform:XTextBox ID="txtPT_OfficalDocName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblOfficalDocNameNote" runat="server" CssClass="TableText font-red"></aspxform:XLabel>
                                     </td>
                                 </tr>
@@ -238,7 +238,7 @@
                                         <label id="lblAdminMemoTitle" runat="server" />
                                     </td>
                                     <td class="col-10 TBborder text-left">
-                                        <aspxform:XTextBox ID="txtAdminMemo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="txtPT_AdminMemo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                                     </td>
                                 </tr>
                                    <tr class="bg-white text-center">
@@ -248,11 +248,11 @@
                                     </td>
                                     <td class="col-10 TBborder text-left">
                                         <div class="col-3 text-left">
-                                           <aspxform:XDropDownList ID="ddlROCurrency" runat="server">
+                                           <aspxform:XDropDownList ID="ddlPT_ROCurrencyID" runat="server">
            
                                            </aspxform:XDropDownList>
                                             </div>
-                                           <aspxform:XTextBox ID="hidROCurrency" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                           <aspxform:XTextBox ID="hidPT_ROCurrency" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                        
                                     </td>
                                 </tr>

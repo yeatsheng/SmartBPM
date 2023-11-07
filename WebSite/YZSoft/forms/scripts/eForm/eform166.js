@@ -27,10 +27,11 @@ function validation(data) {
     var msg = '';
     var frm166 = data['FormData']['FRM166'];
 
-    $("div[id=lblNoticeImportantTitle]").find('span').removeClass('font-red');
-    $("div[id=lblInternalLoginTitle]").find('span').removeClass('font-red');
-    $("div[id=lblNoticeDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
+    $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
+    $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
+    $("label[id=lblOfficalDocNameTitle]").removeClass('font-red');
+    $("label[id=lblAdminMemoTitle]").removeClass('font-red');
+    $("label[id=lblROCurrencyTitle]").removeClass('font-red');
 
     if (frm166['PT_ApplyEmpno'] == '' || frm166['PT_ApplyEmpno'].trim().length == 0) {
         result = false;
@@ -64,7 +65,7 @@ function validation(data) {
 
         return false;
     }
-    if (frm166['PT_ROCurrencyID'] == '-1') {
+    if (frm166['PT_ROCurrencyID'] == '') {
         result = false;
         msg += validateMsg['NoROCurrencyIDValue'] + '\n';
         $("label[id=lblROCurrencyTitle]").addClass('font-red');
