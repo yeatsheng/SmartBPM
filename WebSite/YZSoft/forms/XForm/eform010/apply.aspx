@@ -204,7 +204,7 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_IsGroupProject", "集團專案")%>
                         </div>
-                         <div class="col-10 ContentB BrText AlignLeform010_SealUseMethod">
+                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
                                 <%= PageLangs.Get("eform010_chkAddInvoiceSeal","集團專案") %>
