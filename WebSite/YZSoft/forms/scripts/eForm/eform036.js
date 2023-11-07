@@ -1582,6 +1582,13 @@ function SourceDataValue(val, reportclass, type, e, target) {
         $(target).parent().find('#uctSourceData_lblData').removeClass('d-none');
     if ($(target).parent().find('#uctSourceDataA_lblData').text() !== '')
         $(target).parent().find('#uctSourceDataA_lblData').removeClass('d-none');
+
+    if ($(target).parent().find('#hidSourceData2 input').val() == '')
+        $(target).parent().hide();
+
+    if ($(target).parent().find('#hidSourceData3 input').val() == '')
+        $(target).parent().hide();
+
     return true;
 }
 
@@ -1596,6 +1603,13 @@ function ChangeDataValue(val, reportclass, type, e, target) {
         $(target).parent().find('#uctChangeData_lblData').removeClass('d-none');
     if ($(target).parent().find('#uctChangeDataA_lblData').text() !== '')
         $(target).parent().find('#uctChangeDataA_lblData').removeClass('d-none');
+
+    if ($(target).parent().find('#hidChangeData2 input').val() == '')
+        $(target).parent().hide();
+
+    if ($(target).parent().find('#hidChangeData3 input').val() == '')
+        $(target).parent().hide();
+
     return true;
 }
 

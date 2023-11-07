@@ -286,31 +286,49 @@
                                                 <tr>
                                                     <td class="table-warning" style="width:5%;"></td>
                                                     <td class="table-warning fw-bolder text-center w-15"><%=PageLangs.Get("EForm036_ChangeColumn", "異動欄位")%></td>
-                                                    <td class="table-secondary fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_OriginalData", "原始資料")%></td>
-                                                    <td class="table-danger fw-bolder text-center" style="width:40%;"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></td>
+                                                    <td class="table-secondary fw-bolder text-center" style="width:39%;"><%=PageLangs.Get("EForm036_OriginalData", "原始資料")%></td>
+                                                    <td class="table-danger fw-bolder text-center" style="width:41%;"><%=PageLangs.Get("EForm036_ChangeData", "異動資料")%></td>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <tr>
-                                                    <td class="bg-yellow align-middle">
+                                                    <td class="bg-yellow align-middle" style="width:5%;">
                                                         <aspxform:XGridLineNo ID="gnoD2" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                                     <td class="bg-yellow w-15 align-middle">
                                                         <aspxform:XLabel ID="lblChangeColumnName" runat="server"></aspxform:XLabel>
                                                         <aspxform:XTextBox ID="hidChangeColumnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
-                                                    <td class="table-light align-middle">
-                                                        <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctSourceData" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctSourceDataA" runat="server" />
-                                                        <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XTextBox ID="hidSourceData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                    </td>
-                                                    <td class="bg-red align-middle">
-                                                        <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctChangeData" runat="server" />
-                                                        <uc3:ucHtmlText ID="uctChangeDataA" runat="server" />
-                                                        <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XTextBox ID="hidChangeData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <td class="align-middle" colspan="2" style="padding: 0 0 0 0 !important;width:80%;">
+                                                        <table style="width: 100%; border: 0px !important;">
+                                                            <tr>
+                                                                <td style="width: 50%" class="table-light">
+                                                                    <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
+                                                                </td>
+                                                                <td style="width: 50%" class="bg-red">
+                                                                    <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 50%" class="table-light">
+                                                                    <uc3:ucHtmlText ID="uctSourceData" runat="server" />
+                                                                    <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                </td>
+                                                                <td style="width: 50%" class="bg-red">
+                                                                    <uc3:ucHtmlText ID="uctChangeData" runat="server" />
+                                                                    <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 50%" class="table-light">
+                                                                    <uc3:ucHtmlText ID="uctSourceDataA" runat="server" />
+                                                                    <aspxform:XTextBox ID="hidSourceData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                </td>
+                                                                <td style="width: 50%" class="bg-red">
+                                                                    <uc3:ucHtmlText ID="uctChangeDataA" runat="server" />
+                                                                    <aspxform:XTextBox ID="hidChangeData3" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
                                                     </td>
                                                 </tr>
                                             </tbody>
