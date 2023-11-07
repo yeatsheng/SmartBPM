@@ -681,7 +681,7 @@ function SealUseMethodChange(val, e, target) {
 
     if (val == '1') {
 
-        $('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue1'])
+        //$('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue1'])
         
         
         dtpBorrowDate.classList.add('yz-xform-field-disabled');
@@ -689,7 +689,7 @@ function SealUseMethodChange(val, e, target) {
     }
     if (val == '2') {
 
-        $('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue2'])
+        //$('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue2'])
      
         dtpBorrowDate.classList.remove('yz-xform-field-disabled');
         dtpExpectedReturnDate.classList.remove('yz-xform-field-disabled');
