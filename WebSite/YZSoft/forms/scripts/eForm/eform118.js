@@ -320,6 +320,7 @@ function GetCheckBoxListInput() {
         if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
             $('#txtWorkScopeItemName1').prop('disabled', false);
             WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
+            WorkScopeItemKeyValue = $('#txtWorkScopeItemName1').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
@@ -333,6 +334,7 @@ function GetCheckBoxListInput() {
         if (this.value == '10') {
             $('#txtWorkScopeItemName2').prop('disabled', false);
             WorkScopeItemNameValue = $('#txtWorkScopeItemName2').val();
+            WorkScopeItemKeyValue = $('#txtWorkScopeItemName2').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
