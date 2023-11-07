@@ -450,7 +450,7 @@
                             <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                    EForm010_chkIsAddInvoiceSeal
+                   
                     <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_SalesmanEmpNo", "業務承辦")%>
