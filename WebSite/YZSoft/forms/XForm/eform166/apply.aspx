@@ -33,23 +33,32 @@
         lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項幣別");
         lblPT_ROTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
         //lblNoticeImportantTitle.InnerText = PageLangs.Get("eform166_NoticeImportant", "答辯選項");
+        atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
+        atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
+
+        txtApplyCaseNo.XDataBind = txtApplyCaseNo.GetBPMBindingString(masterTable);
+        txtOfficalDocName.XDataBind = txtOfficalDocName.GetBPMBindingString(masterTable);
+        txtAdminMemo.XDataBind = txtAdminMemo.GetBPMBindingString(masterTable);
+        ddlROCurrency.XDataBind = ddlROCurrency.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
-        hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
-        hidPT_ROofficialfee.XDataBind = hidPT_ROofficialfee.GetBPMBindingString(d1Table);
-        hidPT_ROagentfee.XDataBind = hidPT_ROagentfee.GetBPMBindingString(d1Table);
-        hidPT_ROofficefee.XDataBind = hidPT_ROofficefee.GetBPMBindingString(d1Table);
-        hidPT_ROotherfee.XDataBind = hidPT_ROotherfee.GetBPMBindingString(d1Table);
-        hidPT_ROother.XDataBind = hidPT_ROother.GetBPMBindingString(d1Table);
+        txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
+        txtPT_ROofficialfee.XDataBind = txtPT_ROofficialfee.GetBPMBindingString(d1Table);
+        txtPT_ROagentfee.XDataBind = txtPT_ROagentfee.GetBPMBindingString(d1Table);
+        txtPT_ROofficefee.XDataBind = txtPT_ROofficefee.GetBPMBindingString(d1Table);
+        txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
+        txtPT_ROother.XDataBind = txtPT_ROother.GetBPMBindingString(d1Table);
         var CoCode = "";
         var IPR_ID = "";
         if (Request["CoCode"] != null)
         {
             CoCode = Request["CoCode"].ToString();
+            hidAttachFRM165CoCode.Text = CoCode;
         }
         if (Request["IPR_ID"] != null)
         {
             IPR_ID= Request["IPR_ID"].ToString();
+            hidIPR_ID.Text = IPR_ID;
         }
         Bind(srv);
         System.Data.DataTable DB165=srv.GetAttach(CoCode,IPR_ID);
@@ -63,17 +72,33 @@
             lblInventor.InnerText = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.InnerText = DB165.Rows[0]["PT_Owner"].ToString();
             lblManualName.InnerText = DB165.Rows[0]["PT_ManualName"].ToString();
+          //  atcApplyEmpno.XDataBindText=DB165.Rows[0]["ApplyEmpName"].ToString();
+          //  atcApplyEmpno.XDataBindValue=DB165.Rows[0]["ApplyEmpNo"].ToString();
+            
+           // atcApplyEmpno.Text=DB165.Rows[0]["ApplyEmpName"].ToString();
+           // atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpName"].ToString();
+           // atcApplyEmpno
+            //    atcApplyEmpno.Text = lbltest.InnerText;
+            // hidAttachFRM165.Text= DB165.Rows[0]["FormInstID"].ToString();
             //   atcApplyEmpno.Text=DB165.Rows[0]["ApplyEmpName"].ToString();
             //   atcApplyEmpno.Value=DB165.Rows[0]["ApplyEmpNo"].ToString();
         }
         var ROCurrency = srv.GetROCurrency();
+        ddlROCurrency.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
         {
             ListItem listitem = new ListItem(ROCurrency.Rows[i]["CurrencyName"].ToString(), ROCurrency.Rows[i]["SID"].ToString());
             ddlROCurrency.Items.Add(listitem);
         }
-        hidPT_ROofficialfee.Express = string.Format("javascript('txtcaltotalcost',{0})", hidPT_ROofficialfee.XDataBind);
+        hid2PT_ROofficialfee.XDataBind = hid2PT_ROofficialfee.GetBPMBindingString(d1Table);
+        hid2PT_ROagentfee.XDataBind = hid2PT_ROagentfee.GetBPMBindingString(d1Table);
+        hid2PT_ROofficefee.XDataBind = hid2PT_ROofficefee.GetBPMBindingString(d1Table);
+        hid2PT_ROotherfee.XDataBind = hid2PT_ROotherfee.GetBPMBindingString(d1Table);
 
+        hid2PT_ROofficialfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_ROofficialfee.XDataBind);
+        hid2PT_ROagentfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_ROagentfee.XDataBind);
+        hid2PT_ROofficefee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_ROofficefee.XDataBind);
+        hid2PT_ROotherfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_ROotherfee.XDataBind);
     }
     /// <summary>
     /// 資料繫結
@@ -98,8 +123,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20230912223221"></script>
+    <script src="../../scripts/eForm/eform166.js?202309122232222233412332343232231332222233322222212"></script>
      <script src="../../scripts/numeral.min.js"></script>
+
 </head>
 <body>
     <form runat="server">
@@ -137,7 +163,6 @@
                                         </Columns>                                   
                                     </cc1:AutoComplete>
                                           </div>
-                                         <aspxform:XTextBox ID="hidApplyEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                                  </td>
                              </tr>
@@ -269,7 +294,7 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROtotalcost" runat="server"  TextAlign="Center" Enabled="false"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROtotalcost" name="PT_ROtotalcost" runat="server"  TextAlign="Center" Enabled="false"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
                                                                  </td>
                                                              </tr>
@@ -281,8 +306,9 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROofficialfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROofficialfee" name="PT_ROofficialfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
+                                                                      <aspxform:XTextBox ID="hid2PT_ROofficialfee" runat="server"  HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr class="bg-white text-center">
@@ -293,8 +319,9 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROagentfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROagentfee" name="PT_ROagentfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
+                                                                      <aspxform:XTextBox ID="hid2PT_ROagentfee" runat="server"  HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr class="bg-white text-center">
@@ -305,8 +332,9 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROofficefee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROofficefee" name="PT_ROofficefee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
+                                                                      <aspxform:XTextBox ID="hid2PT_ROofficefee" runat="server"  HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr class="bg-white text-center">
@@ -317,8 +345,9 @@
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
                                                                      <label name="about"></label>
-                                                                     <aspxform:XTextBox ID="hidPT_ROotherfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROotherfee" name="PT_ROotherfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                      <label name="dollar"></label>
+                                                                      <aspxform:XTextBox ID="hid2PT_ROotherfee" runat="server"  HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                              <tr class="bg-white text-center">
@@ -328,7 +357,7 @@
                                                                      <label name="lblPT_ROotherTitle"></label>
                                                                  </td>
                                                                  <td class="col-3 text-left align-middle">
-                                                                     <aspxform:XTextBox ID="hidPT_ROother" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" ROW="2"></aspxform:XTextBox>
+                                                                     <aspxform:XTextBox ID="txtPT_ROother" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" ROW="2"></aspxform:XTextBox>
                                                                  </td>
                                                              </tr>
                                                          </tbody>
@@ -350,7 +379,11 @@
                         
                     </div>
                     
-                            
+                     <label id="lbltest" runat="server" >陳冠麟</label>       
+                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidAttachFRM165" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
@@ -372,10 +405,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
@@ -395,6 +430,16 @@
                 ROofficefeeValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","事務所費用") %>',
                 ROotherfeeValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","其他費用") %>',
                 ROotherValue: '<%= PageLangs.Get("eform166_validate_ApplyItemNullValue","其他說明") %>',
+
+                NoROofficialfeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","含官方規費為必填！") %>',
+                NoROagentfeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","代理人費用為必填！") %>',
+                NoROofficefeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","事務所費用為必填！") %>',
+                NoROotherfeeValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","其他費用為必填！") %>',
+                NoROotherValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","其他說明為必填！") %>',
+                NoFileValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","請上傳官方意見書並且檔名標示官方意見書！") %>',
+                MathValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","需為數字！") %>',
+                OverFlowValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","費用不符合！") %>',
+                NoSelectValue: '<%= PageLangs.Get("eform166_validate_NoTypeValue","答辯選項未選擇！") %>',
             };
         </script>
     </form>

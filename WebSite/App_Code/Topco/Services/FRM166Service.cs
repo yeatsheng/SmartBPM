@@ -20,14 +20,38 @@ public class FRM166Service
         _procSrv = new ProcessService();
     }
     /// <summary>
+    /// 取得會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form166Data formData)
+    {
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        List<string> Users = new List<string>();
+        if (!string.IsNullOrEmpty(Cosign))
+        {
+            Users = Cosign.Split(';').ToList();
+
+        }
+
+        var nextUser = string.Join(";", Users.ToArray());
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+
+    /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationB(Form166Data formData)
+    public string GetAllUsersInStationD(Form166Data formData)
     {
         var bpChainId = "supers-6";
+        if(formData.APP_EFORM_COMMON.Cocode=="H")
+        {
+            bpChainId = "supers-0";
+        }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
