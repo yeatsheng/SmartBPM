@@ -677,7 +677,7 @@ function SealUseMethodChange(val, e, target) {
     var dtpBorrowDate = document.getElementById("dtpBorrowDate");
     var dtpExpectedReturnDate = document.getElementById("dtpExpectedReturnDate");
 
-    if (validateMsg === undefined) return true;
+   // if (validateMsg === undefined) return true;
 
     if (val == '1') {
 
