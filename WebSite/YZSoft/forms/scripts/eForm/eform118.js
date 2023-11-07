@@ -1,6 +1,11 @@
 ﻿function applyDoTransaction(data, action) {
     var frm118 = data['FormData']['FRM118'];
 
+    data['FormData']['FRM118'].B2BUrl = data['FormData']['FRM118'].B2BUrl.trim();
+    data['FormData']['FRM118'].AccountName = data['FormData']['FRM118'].AccountName.trim();
+    data['FormData']['FRM118'].SubAccountName = data['FormData']['FRM118'].SubAccountName.trim();
+    data['FormData']['FRM118'].NowPassword = data['FormData']['FRM118'].NowPassword.trim();
+
     TOPCO.tempData = data;
 
     //取得會簽人員
@@ -283,14 +288,14 @@ function init_WorkScopeItemData(data, disableType) {
     $("input:checkbox[name^='cbxWorkScope2']").prop('disabled', disableType);
     for (var i = 0; i < data.length; i++) {
         if (data[i].WorkScopeID == '1') {
-            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity','1');
+            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName1').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
             }
         }
         if (data[i].WorkScopeID == '2') {
-            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity','1');
+            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
                 $('#txtWorkScopeItemName2').prop('disabled', disableType);
                 $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
