@@ -204,10 +204,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_IsGroupProject", "集團專案")%>
                         </div>
-                         <div class="col-10 ContentB BrText AlignL">
+                         <div class="col-10 ContentB BrText AlignLeform010_SealUseMethod">
                             <div class="col-12 tr-box AlignL">
                                 <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y"  Text=" "/>
-                                <%= PageLangs.Get("EForm010_IsGroupProject","集團專案") %>
+                                <%= PageLangs.Get("eform010_chkAddInvoiceSeal","集團專案") %>
                              
                             </div>
                         </div>                                     
@@ -450,7 +450,7 @@
                             <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-
+                    EForm010_chkIsAddInvoiceSeal
                     <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_SalesmanEmpNo", "業務承辦")%>
@@ -552,8 +552,8 @@
                 SealUseMethodValue2: '<%= PageLangs.Get("eform010_validate_SealUseMethod_2","社外借出") %>',
                 NoContractNumValue: '<%= PageLangs.Get("eform010_validate_NoContractNum","此附加表單沒有合約案號!") %>',
                 AttachInValue: '<%= PageLangs.Get("eform010_validate_AttachIn","所選的附加表單檔案已經帶入!") %>',
-                OriginalContractValue1: '<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>',
-                OriginalContractValue2: '<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室;") %>',
+                OriginalContractValue1: '<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單!") %>',
+                OriginalContractValue2: '<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室!") %>',
                 BorrowDateValue: '<%= PageLangs.Get("eform010_validate_BorrowDate","請填寫借出日期!") %>',
                 ExpectedReturnDateValue: '<%= PageLangs.Get("eform010_validate_ExpectedReturnDate","請填寫預計歸還日!") %>',
                 CustomerNameValue: '<%= PageLangs.Get("eform010_validate_CustomerName","請填寫客戶名稱!") %>',
@@ -572,7 +572,7 @@
                 FormNameValue: '<%= PageLangs.Get("eform010_validate_FormName","用印申請單") %>',
                 DocumentTypeIdValue: '<%= PageLangs.Get("eform010_validate_DocumentTypeId","請選擇用印種類！") %>',
                 SealTypeIdValue: '<%= PageLangs.Get("eform010_validate_SealTypeId","請選擇文件性質！") %>',
-                DescriptionValue: '<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>',
+                DescriptionValue: '<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>',           
                 
             };
                    
@@ -580,7 +580,96 @@
 
                 var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
              return PreSiteURL;
-         }
+            }
+
+            function DocumentTypeMultilingual(DocumentTypevalue) {
+
+                var Multilingual = '';
+
+                if (DocumentTypevalue == '1') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_1","合約簽訂") %>';
+                }
+                if (DocumentTypevalue == '2') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_2","董事長核准") %>';
+                }
+                if (DocumentTypevalue == '3') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_3","銀行往來") %>';
+                }
+                if (DocumentTypevalue == '5') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_5","背書保證合約") %>';
+                }
+                if (DocumentTypevalue == '7') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_7","INVOICE、影本發票") %>';
+                }
+                if (DocumentTypevalue == '9') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_9","投資抵減") %>';
+                }
+                if (DocumentTypevalue == '10') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_10","稅務文件") %>';
+                }
+                if (DocumentTypevalue == '13') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_13","行政庶務性非業務性質合約") %>';
+                }
+                if (DocumentTypevalue == '14') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_14","其他(請說明)") %>';
+                }
+                if (DocumentTypevalue == '15') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_15","產品物質保證")%>';
+                }
+                if (DocumentTypevalue == '16') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_16","職業安全類文件")%>';
+                }
+                if (DocumentTypevalue == 'Z.0') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.0","非合約")%>';
+                }
+                if (DocumentTypevalue == 'Z.1') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.1","合約簽訂")%>';
+                }
+                if (DocumentTypevalue == 'Z.2') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.2","背書保證合約")%>';
+                }
+                if (DocumentTypevalue == 'Z.3') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.3","財會稅務-一般文件")%>';
+                }
+                if (DocumentTypevalue == 'Z.4') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.4","財會稅務 - 本票及匯票退回申請")%>';
+                }
+                if (DocumentTypevalue == 'Z.5') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.5","財會稅務 - 開具外經證相關文件")%>';
+                }
+                if (DocumentTypevalue == 'Z.6') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.6","財會稅務 - 項目登記、發票開立相關文件")%>';
+                }
+                if (DocumentTypevalue == 'Z.7') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.7","銀行往來用")%>';
+                }
+                if (DocumentTypevalue == 'Z.8') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.8","登錄註冊用")%>';
+                }
+                if (DocumentTypevalue == 'Z.9') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.9","進出口報關用")%>';
+                }
+                if (DocumentTypevalue == 'Z.10') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.10","對外行文用")%>';
+                }
+                if (DocumentTypevalue == 'Z.11') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.11","人事 - 勞動合同")%>';
+                }
+                if (DocumentTypevalue == 'Z.12') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.12","採購 - 採購單或採購合同")%>';
+                }
+                if (DocumentTypevalue == 'Z.13') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.13","訴訟文書")%>';
+                }
+                if (DocumentTypevalue == 'Z.14') {
+                    Multilingual = '<%= PageLangs.Get("eform010_DocumentType_Z.14","銀行往來合同")%>';
+                }
+                
+                return Multilingual;
+            }
+
+         
+
            
         </script>
     </form>

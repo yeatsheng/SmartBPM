@@ -61,16 +61,14 @@
 
         #endregion
 
-        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
-        //uctDocumentType_OtherDesc.HiddenExpress = string.Format("javascript('DocumentType_OtherDesc',{0})", uctDocumentType_OtherDesc.XDataBind);
+        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);        
         lblBorrowDate.HiddenExpress = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblExpectedReturnDate.HiddenExpress = string.Format("javascript('ExpectedReturnDateformat',{0})", lblExpectedReturnDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('ReturnDateformat',{0})", lblReturnDate.XDataBind);
         lblCustomerName.HiddenExpress = string.Format("javascript('CustomerName',{0})", lblCustomerName.XDataBind);
         lblInvoiceDate.HiddenExpress = string.Format("javascript('InvoiceDateformat',{0})", lblInvoiceDate.XDataBind);
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
-        lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
-        //uctAddOtherSealDesc.HiddenExpress = string.Format("javascript('AddOtherSealDesc',{0})", uctAddOtherSealDesc.XDataBind);
+        lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);        
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
         hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
 
@@ -161,8 +159,8 @@
         }
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
-        chkIsAddInvoiceSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal", "加簽其他章(請說明)");
-        chkIsAddOtherSeal.Text = PageLangs.Get("chkIsAddOtherSeal", "加簽發票章");
+        chkIsAddInvoiceSeal.Text = PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加蓋發票章");
+        chkIsAddOtherSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加蓋其他章(請說明)");
         uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
         lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
     }
@@ -321,7 +319,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
 
-                            <%= PageLangs.Get("eform010_SealUseMethod","用印方式") %>
+                            <%= PageLangs.Get("EForm010_SealUseMethod","用印方式") %>
                         </div>
                         <div class="col-4 ContentB BrText bg_yellw AlignL">
                             <div class="col-12 tr-box">
@@ -379,7 +377,7 @@
                     <div class="row TBborder" id="divCustomerName">
                         <div class="col-2 Title bg-gray">
 
-                            <%= PageLangs.Get("eform010_CustomerName","客戶名稱") %>
+                            <%= PageLangs.Get("EForm010_CustomerName","客戶名稱") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblCustomerName" runat="server"></aspxform:XLabel>
@@ -401,7 +399,7 @@
                     <div class="row TBborder" id="divInvoiceNo">
                         <div class="col-2 Title bg-gray">
 
-                            <%= PageLangs.Get("eform010_InvoiceNo","發票號碼") %>
+                            <%= PageLangs.Get("EForm010_InvoiceNo","發票號碼") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblInvoiceNo" runat="server"></aspxform:XLabel>
@@ -411,7 +409,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
 
-                            <%= PageLangs.Get("eform010_Gist","主旨") %>
+                            <%= PageLangs.Get("EForm010_Gist","主旨") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblReminder" runat="server"></aspxform:XLabel>
@@ -421,7 +419,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_Description", "說明")%>
+                            <%=PageLangs.Get("EForm010_Description", "說明")%>
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctDescription" runat="server" />
@@ -430,7 +428,7 @@
 
                     <div class="row TBborder" id="divLegalEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_LegalEmpNo", "法務承辦")%>
+                            <%=PageLangs.Get("EForm010_LegalEmpNo", "法務承辦")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidLegalEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -439,7 +437,7 @@
 
                     <div class="row TBborder" id="divSalesmanEmpNo" style="display:none">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform010_SalesmanEmpNo", "業務承辦")%>
+                            <%=PageLangs.Get("EForm010_SalesmanEmpNo", "業務承辦")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>

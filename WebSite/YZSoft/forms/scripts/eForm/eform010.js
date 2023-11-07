@@ -492,18 +492,15 @@ function SealTypeChange(val, e, target) {
         $('#hidDocumentType input').val('');
 
         for (var i = 0; i < GetDocumentTypeID.length; i++) {
-
             var GetDocdetail = '';
             GetDocdetail = GetDocumentTypeID[i].split("Φ");
-
-            var option = new Option(GetDocdetail[1], GetDocdetail[0]);
+            var option = new Option(DocumentTypeMultilingual(GetDocdetail[0]), GetDocdetail[0]);
             DocumentTypeSelect.appendChild(option);
 
             if ($('#hidDocumentType input').val() == '') {
 
                 $('#hidDocumentType input').val(GetDocdetail[1])
             }
-
         }
 
         var chkIsAddInvoiceSealJS = document.querySelector('input[name="chkIsAddInvoiceSeal"]');
