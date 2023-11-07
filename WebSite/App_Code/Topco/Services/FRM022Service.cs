@@ -1,4 +1,5 @@
 ﻿using iTextSharp.text;
+using iTextSharp.text.pdf.parser.clipper;
 using Newtonsoft.Json;
 using NLog.LayoutRenderers;
 using System;
@@ -47,8 +48,21 @@ public class FRM022Service
     public string GetAllUsersInStationA(Form022Data formData)
     {
 
-        var bpChainId = "supers-5";//supers-5 簽到協理等級
+        //var bpChainId = "supers-5";//supers-5 簽到協理等級
+        var bpChainId = "";
+        DataTable dt = new DataTable();
+        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);//supers-5 簽到協理等級
+        foreach (DataRow row in dt.Rows)
+        {
+            bpChainId = row["BPChainID"].ToString();
+        }
+        //取得簽核人員清單
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        //取得的所有簽核人員移除含有主表{ DestinationUserE }的簽核人員
+
+
+
+
 
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -63,6 +77,104 @@ public class FRM022Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
 
+    }
+    /// <summary>
+    /// E-權責主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationE(Form022Data formData)
+    {
+
+        var bpChainId = "supers-1";
+        if (formData.FRM022.ApplyType == "5")
+        {
+            bpChainId = "";
+        }
+        DataTable dt = new DataTable();
+        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);//supers-1 簽到協理等級
+        foreach (DataRow row in dt.Rows)
+        {
+            bpChainId = row["BPChainID"].ToString();
+        }
+        //取得簽核人員清單
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        //	取得的所有簽核人員移除含有主表{ DestinationUserE }的簽核人員
+        var DestinationUserE = GetAllUsersInStationE(formData);
+        Users.Remove(DestinationUserE);
+
+        //	申請人員直屬主管是集董 且 主表{ DestinationUserE }不包含集董
+        //判斷直屬主管是不是集董區塊
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && !DestinationUserE.Contains(groupChairman))
+        {
+            Users.Remove(groupChairman);
+        }
+
+        //	申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10) 且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
+        //上述任一成立，則移除集董簽核
+
+        if ((formData.FRM022.CoCode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassA == "N" && formData.FRM022.HasClassC == "N" && formData.FRM022.HasClassB == "Y")
+        {
+            //上述任一成立，則移除集董簽核
+            Users.Remove(groupChairman);
+        }
+
+
+
+
+        //判斷直屬主管是不是集董區塊End
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+
+
+    /// <summary>
+    /// 取得公司簽核層級SQL語法(取得一般簽核層級SQL語法)
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="ApplyType"></param>
+    /// <returns></returns>
+    public DataTable GetBPChainID(string cocode, string ApplyType)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, ApplyType = ApplyType };
+            //取得公司簽核層級SQL語法
+            var sqlByCoCode = string.Format(@"
+                SELECT BPChainID FROM FRM022_R1
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND CoCode = @cocode AND ApplyType = @ApplyType  
+                                    ");
+            dt = ee.ExecuteDataTable(sqlByCoCode, sqlParams);
+            //若撈取出的資料筆數為0，改撈取一般簽核層級
+            if (dt.Rows.Count == 0)
+            {
+                dt.Clear();
+                //取得一般簽核層級SQL語法
+                var sql = string.Format(@"
+                SELECT BPChainID FROM FRM022_R1
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND CoCode = '*' AND ApplyType = @ApplyType
+
+                                    ");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+        return dt;
     }
 
 
@@ -114,6 +226,78 @@ public class FRM022Service
     }
 
     /// <summary>
+    ///取得預設資產資料的SQL
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public IEnumerable<FRM022_R1> GetAsNo(string cocode)
+    {
+        List<FRM022_R1> listResult = new List<FRM022_R1>();
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sqlParamsByFormCocode = new { cocode = cocode };
+            var sqlByFormCocode = string.Format(@"
+                            select a.cocode, a.astype, a.asno, a.asdesc, a.getdate, 
+		                            a.leeamt, a.keepuser, b.empnamec keepusername, a.storage  
+                            from dfx011 a
+                            left join dcd003 b on a.cocode = b.cocode and a.keepuser = b.empno 
+                            where a.asstatus = '0' and a.astype in ('A', 'B', 'C') and a.cocode =:cocode
+                            order by a.storage, a.glsort, a.asno
+
+                                    ");
+            listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+
+        }
+
+        return listResult;
+    }
+
+
+    #endregion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /// <summary>
     ///取得窗口申請執行之作業範圍
     /// </summary>
     /// <param name="workscopeid"></param>
@@ -148,8 +332,8 @@ public class FRM022Service
             var sqlParams = new { cocode = cocode };
             var sql = string.Format(@"
                                     SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
-		                                    ContactCoCode, ContactDeptNo, ContactDeptName,
-		                                    ContactEmpNo, ContactEmpName, ContactEmail
+                                      ContactCoCode, ContactDeptNo, ContactDeptName,
+                                      ContactEmpNo, ContactEmpName, ContactEmail
                                     FROM FRM118_R1 
                                     WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
                                     ORDER BY B2BName
@@ -198,7 +382,7 @@ public class FRM022Service
 
         return dtResult;
     }
-    #endregion
+
 
 
     #region SQL insert 使用者帳號_抄寫資料表
@@ -231,8 +415,8 @@ public class FRM022Service
                                     SELECT COUNT(*) CheckDataCount
                                     FROM FRM118_R2 
                                     WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                    AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-		                                    AND (Status is NULL or Status = 1) 
+                                      AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+                                      AND (Status is NULL or Status = 1) 
                                     ");
                     int CheckDataCount_FRM118_R2 = (int)ee.ExecuteScalar(sqlCheckDataCount, sqlParams_CheckDataCount);
 
@@ -252,7 +436,7 @@ public class FRM022Service
                         var sql_Del_FRM118_D2_R1 = string.Format(@"
                                DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+                                  AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
                                     ");
 
                         ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
@@ -275,14 +459,14 @@ public class FRM022Service
                         };
                         var sql_Insert_FRM118_R2 = string.Format(@"
                                   insert [TOPCO_BPM].[dbo].[FRM118_R2] ( 
-	                                     [B2BUrl],[AccountName],[SubAccountName]
+                                      [B2BUrl],[AccountName],[SubAccountName]
                                         ,[PermitCoCode],[PermitDeptNo],[PermitDeptName],[PermitEmpNo],[PermitEmpName],[PermitEmail]
                                         ,[Status]
                                     )values(
-	                                     @B2BUrl,@AccountName,@SubAccountName
+                                      @B2BUrl,@AccountName,@SubAccountName
                                         ,@PermitCoCode,@PermitDeptNo,@PermitDeptName,@PermitEmpNo,@PermitEmpName,@PermitEmail
                                         ,@Status
-		                                )
+                                  )
                                     ");
 
                         ee.Query<string>(sql_Insert_FRM118_R2, sqlParams_Insert_FRM118_R2);
@@ -312,11 +496,11 @@ public class FRM022Service
                                   (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
                                       ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
                                       ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
-	                               )values(
-	                                   @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
+                                )values(
+                                    @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
                                       ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
                                       ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
-	                                  )
+                                   )
                                     ");
 
                         ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
@@ -369,7 +553,7 @@ public class FRM022Service
                                     SELECT COUNT(*) DataCount
                                     FROM FRM118_R2 
                                     WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
+                                  AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
                                     ");
                         int DataCount_FRM118_R2 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_R2, sqlParams_DataCount_FRM118_R2);
 
@@ -389,7 +573,7 @@ public class FRM022Service
                             var sql_Del_FRM118_R2 = string.Format(@"
                                DELETE [TOPCO_BPM].[dbo].[FRM118_R2] 
                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
+                                  AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
                                     ");
 
                             ee.Query<string>(sql_Del_FRM118_R2, sqlParams_Del_FRM118_R2);
@@ -411,14 +595,14 @@ public class FRM022Service
                         };
                         var sql_Insert_FRM118_R2 = string.Format(@"
                                   insert [TOPCO_BPM].[dbo].[FRM118_R2] ( 
-	                                     [B2BUrl],[AccountName],[SubAccountName]
+                                      [B2BUrl],[AccountName],[SubAccountName]
                                         ,[PermitCoCode],[PermitDeptNo],[PermitDeptName],[PermitEmpNo],[PermitEmpName],[PermitEmail]
                                         ,[Status]
                                     )values(
-	                                     @B2BUrl,@AccountName,@SubAccountName
+                                      @B2BUrl,@AccountName,@SubAccountName
                                         ,@PermitCoCode,@PermitDeptNo,@PermitDeptName,@PermitEmpNo,@PermitEmpName,@PermitEmail
                                         ,@Status
-		                                )
+                                  )
                                     ");
 
                         ee.Query<string>(sql_Insert_FRM118_R2, sqlParams_Insert_FRM118_R2);
@@ -437,7 +621,7 @@ public class FRM022Service
                                     SELECT COUNT(*) DataCount
                                     FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1]
                                     WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
+                                  AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
                                     ");
                         int DataCount_FRM118_D2_R1 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_D2_R1, sqlParams_DataCount_FRM118_D2_R1);
                         if (DataCount_FRM118_D2_R1 == 0)//新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；
@@ -457,17 +641,17 @@ public class FRM022Service
                             };
                             var sql_Insert_FRM118_D2_R1 = string.Format(@"
                                 insert [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
-		                            (
-		                             [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
+                              (
+                               [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
                                     ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
                                     ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
-		                            ) 
-	                            SELECT  [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
+                              ) 
+                             SELECT  [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
                                        ,[PermitCoCode],@ChangeContactDeptNo [PermitDeptNo],@ChangeContactEmpNo [PermitEmpNo],[WorkScopeID]
                                        ,[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
                                 FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
                                 WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+                                  AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
                                         ");
 
                             ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);

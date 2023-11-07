@@ -47,10 +47,13 @@
 
 
         //明細表
+        //綁定明細表
+        tableD1.SetGridAttr(d1Table);
         lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");
 
         lblAsTypeTitle.Text = PageLangs.Get("eform022_lblAsTypeTitle", "資產類別");
         ddlAsType.XDataBind = ddlApplyType.GetBPMBindingString(d1Table);
+        ddlAsType.Items.Add(new ListItem("", ""));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "A"), "A類 – 固定資產"), "A"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "B"), "B類 – 一般資產"), "B"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "C"), "C類 – 租賃資產"), "C"));
@@ -62,6 +65,7 @@
         txtLeeAmt.XDataBind = txtLeeAmt.GetBPMBindingString(d1Table);
 
         lblGetDateTitle.Text = PageLangs.Get("eform022_lblGetDateTitle", "取得日期");
+        dtpGetDate.XDataBind = dtpGetDate.GetBPMBindingString(d1Table);
 
 
         lblKeepUserTitle.Text = PageLangs.Get("eform022_lblKeepUserTitle", "原管理人");
@@ -103,7 +107,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231006009"></script>
+    <script src="../../scripts/eForm/eform022.js?20231006010"></script>
 </head>
 <body>
     <form runat="server">
@@ -124,7 +128,7 @@
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server">
+                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -215,14 +219,14 @@
                                                 <aspxform:XLabel ID="lblLeeAmtTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XTextBox ID="txtLeeAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtLeeAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" MaxLength="9"></aspxform:XTextBox>
                                             </div>
                                             <%--取得日期--%>
                                             <div class="col-2 Title bg-gray ">
                                                 <aspxform:XLabel ID="lblGetDateTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XLabel ID="XLabel2" runat="server"></aspxform:XLabel>
+                                                <aspxform:XDateTimePicker ID="dtpGetDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                             </div>
                                         </div>
                                         <%--原管理人、原存放地點--%>
@@ -256,14 +260,14 @@
 
                                     </td>
                                     <td class=" col-1 align-middle" id="divDel" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                        <button id="btnDel" type="button" class="btn btn-danger" onclick="delD3Row(this);"><%=PageLangs.Get("eform119_D3DelItem", "刪除")%></button>
+                                        <button id="btnDel" type="button" class="btn btn-danger" onclick="delD1Row(this);"><%=PageLangs.Get("eform119_D3DelItem", "刪除")%></button>
                                     </td>
                                 </tr>
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <td class="tg-0pky" colspan="12" style="border: 1px solid #b6b6b6 !important">
-                                        <button type="button" class="btn btn-secondary" onclick="addD3Row()"><%=PageLangs.Get("eform119_D3AddItem", "加入項目")%></button>
+                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform119_D3AddItem", "加入項目")%></button>
                                     </td>
                                 </tr>
                             </tfoot>
