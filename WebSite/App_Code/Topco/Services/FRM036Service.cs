@@ -1404,35 +1404,50 @@ public class FRM036Service
                             if (ChangeReportDateOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動日期出錯原因：" + ChangeReportDateOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("2"))
                         {
                             if (ChangeReportProjectOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動專案編號出錯原因：" + ChangeReportProjectOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("3"))
                         {
                             if(ChangeReportItemOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動工作項目出錯原因：" + ChangeReportItemOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("6"))
                         {
                             if (ChangeReportContentOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動工作內容說明出錯原因：" + ChangeReportContentOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("7"))
                         {
                             if (ChangeReportSuggestOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                     }
                 }
@@ -1485,28 +1500,40 @@ public class FRM036Service
                             if (ChangeZReportDateOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動日期出錯原因：" + ChangeZReportDateOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("2"))
                         {
                             if (ChangeZReportProjectOutput["ResponseNo"].Equals("0000") && ChangeZReportItemOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動工作項目出錯原因：" + ChangeZReportProjectOutput["ResponseNa"].ToString() + "_" + ChangeZReportItemOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("6"))
                         {
                             if (ChangeZReportContentOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動工作內容說明出錯原因：" + ChangeZReportContentOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                         if (changecolumntype.Equals("7"))
                         {
                             if (ChangeZReportSuggestOutput["ResponseNo"].Equals("0000"))
                                 result = "Y";
                             else
+                            {
                                 result = string.Format(@"異動建議或改善事項說明出錯原因：" + ChangeZReportSuggestOutput["ResponseNa"].ToString());
+                                _logSrv.Log(LogLevel.Information, result);
+                            }
                         }
                     }                    
                 }
