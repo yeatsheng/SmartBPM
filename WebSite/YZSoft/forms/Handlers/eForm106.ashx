@@ -71,7 +71,7 @@ public class eForm106 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form106Data>();
         //var hiredate = formData.FRM205.HireDate;
 
-        
+
 
         if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
@@ -100,6 +100,11 @@ public class eForm106 : YZServiceHandler
 
         }
 
+        if (bpStation == "FINISH") 
+        { 
+              _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        }
+
         return new RespData
         {
             success = true,
@@ -117,7 +122,7 @@ public class eForm106 : YZServiceHandler
 
         var FormInstIDValue = yz.GetString("FormInstIDValue", "");
         var formData = yz.GetFromPostData<Form106Data>();
-            //var FormInstID = formData.FRM106.FormInstID;
+        //var FormInstID = formData.FRM106.FormInstID;
         return new RespData1
         {
             success = true,
@@ -139,7 +144,7 @@ public class eForm106 : YZServiceHandler
         //public string hiredatedayofweek { get; set; }
     }
 
-    
+
     //主要是將自動完成的CatchName換掉，來達到資料的替換
     public void GetFrom(HttpContext context)
     {

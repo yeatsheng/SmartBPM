@@ -277,6 +277,40 @@ GROUP BY FormInstID
         return false;
     }
 
+
+    public bool FINISHUPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
+    {
+        try
+        {
+
+            var sql = @"
+            UPDATE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            SET [SignetStatus] = @SignetStatus, [LegalTaker] = @LegalTaker, [LegalTakerName] = @LegalTakerName
+            WHERE [Code] = @Code AND [CoCode] = @CoCode
+        ";
+
+            var sqlParams = new
+            {
+                Title = formData.FRM106.ContractName,
+                Code = formData.FRM106.ContractCode,
+                CoCode = formData.APP_EFORM_COMMON.Cocode,
+                SignetStatus = "5",    //@SignetStats：歸檔改成5        
+                LegalTaker = formData.FRM106.LegalEmpNo,
+                LegalTakerName = formData.FRM106.LegalEmpName,
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         string lastInsertedCode = null; // 在方法的開頭定義

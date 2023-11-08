@@ -1137,7 +1137,7 @@
                                 <div class="col-4" id="div_title1">
                                     <aspxform:XLabel ID="lblFilerNo" runat="server" Style="width: 100px;"></aspxform:XLabel>
                                 </div>
-                                <div class="col-8">
+                                <div class="col-8" id="div_title2">
                                     <cc1:AutoComplete ID="atcFilerNo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" Enabled="false">
                                     </cc1:AutoComplete>
                                     <input type="hidden" id="hfAcSelectEmpnoCacheName" runat="server" />

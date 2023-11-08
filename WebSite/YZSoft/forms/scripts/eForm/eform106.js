@@ -61,6 +61,7 @@ function applyDoTransaction(data) {
             if (OtherSideFullNameValue !== '') {
                 OtherSideFullNameValue += ', ';
             }
+            debugger;
             OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
         }
     }
