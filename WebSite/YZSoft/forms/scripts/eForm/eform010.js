@@ -681,15 +681,14 @@ function SealUseMethodChange(val, e, target) {
 
     if (val == '1') {
 
-        //$('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue1'])
-        
-        
+        $('#hidSealUseMethod input').val(SealUseMethodMultilingual(val))
+              
         dtpBorrowDate.classList.add('yz-xform-field-disabled');
         dtpExpectedReturnDate.classList.add('yz-xform-field-disabled');
     }
     if (val == '2') {
 
-        //$('#hidSealUseMethod input').val(validateMsg['SealUseMethodValue2'])
+        $('#hidSealUseMethod input').val(SealUseMethodMultilingual(val))
      
         dtpBorrowDate.classList.remove('yz-xform-field-disabled');
         dtpExpectedReturnDate.classList.remove('yz-xform-field-disabled');

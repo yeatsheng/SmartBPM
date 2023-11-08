@@ -668,6 +668,19 @@
                 return Multilingual;
             }
 
+            function SealUseMethodMultilingual(SealUseMethodvalue) {
+
+                var Multilingual = '';
+
+                if (SealUseMethodvalue == '1') {
+                    Multilingual = '<%= PageLangs.Get("eform010_validate_SealUseMethod_1","社內用印") %>';
+                }
+
+                if (SealUseMethodvalue == '2') {
+                    Multilingual = '<%= PageLangs.Get("eform010_validate_SealUseMethod_2","社外借出") %>';
+                }
+                return Multilingual;
+            }
          
 
            
