@@ -87,9 +87,18 @@ public class eForm061 : YZServiceHandler
             {
                 try
                 {
-                    _frmSrv.UpdateHRM(pass, cert_date, cocode, empno);
-                    _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
+                    if (true)
+                    {
+                        _frmSrv.UpdateHRM_Pass(pass, empno);
+                    _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM(Pass) success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}",
                         formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, cert_date));
+                    }
+                    if (true)
+                    {
+                        _frmSrv.UpdateHRM_Extend(pass, cert_date, empno);
+                    _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM(Extend) success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
+                        formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, cert_date));
+                    }
                 }
                 catch (Exception ex)
                 {
