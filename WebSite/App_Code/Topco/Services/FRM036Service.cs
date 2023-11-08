@@ -1232,7 +1232,7 @@ public class FRM036Service
                             switch (d2.ChangeColumnType)
                             {
                                 case "1":
-                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, d1.NewDocDate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
                                     statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
                                     break;
                                 case "2":
@@ -1251,7 +1251,7 @@ public class FRM036Service
                             switch (d2.ChangeColumnType)
                             {
                                 case "1":
-                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
+                                    editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, d1.NewDocDate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
                                     break;
                                 case "2":
