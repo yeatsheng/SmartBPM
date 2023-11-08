@@ -446,16 +446,7 @@
             /*避免部分格線異常(雙欄、下拉選單)*/
             .TBborder {
                 margin-top: -0.8px !important;
-            }
-
-            .tCenter span {
-                text-align: center !important;
-            }
-
-            .tCenter div {
-                padding-left: 0px !important;
-                padding-right: 0px !important
-            }
+            } 
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {

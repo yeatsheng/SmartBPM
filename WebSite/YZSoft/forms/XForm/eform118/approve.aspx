@@ -271,7 +271,7 @@
                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                          <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -340,6 +340,10 @@
                 display: flex;
                 flex-wrap: wrap;
                 gap: 10px;
+            }
+            /*避免部分格線異常(雙欄、下拉選單)*/
+            .TBborder {
+                margin-top: -0.8px !important;
             }
         </style>
         <script type="text/javascript">
