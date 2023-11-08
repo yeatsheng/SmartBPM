@@ -1,6 +1,6 @@
 ﻿function applyDoTransaction(data, action) {
     var frm118 = data['FormData']['FRM118'];
-
+    data['FormData']['FRM118'].B2BName = data['FormData']['FRM118'].B2BName.trim();
     data['FormData']['FRM118'].B2BUrl = data['FormData']['FRM118'].B2BUrl.trim();
     data['FormData']['FRM118'].AccountName = data['FormData']['FRM118'].AccountName.trim();
     data['FormData']['FRM118'].SubAccountName = data['FormData']['FRM118'].SubAccountName.trim();
@@ -150,6 +150,15 @@ function validation(data) {
             return result;
         }
     }
+    var $PassFormat = frm118['PassFormat'];
+    var $nowPassword = frm118['NowPassword'];
+    var $length = 0;
+    //若密碼能變更欄位選擇“能”：
+    if (frm118['PassCanChange'] == '1') {//能:1
+        $length = frm118['PassLength'];
+    } else {//不能:0
+        $length = $nowPassword.length;
+    }
 
     if (frm118['PassFormat'] == '') {
         msg += (validateMsg['ddlPassFormatValue'] + '\n');
@@ -163,35 +172,25 @@ function validation(data) {
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['PassCanChange'] == '1' || frm118['PassCanChange'] == '0') {
-        //若密碼能變更欄位選擇“能”：
-        var $PassFormat = frm118['PassFormat'];
-        var $nowPassword = frm118['NowPassword'];
-        var $length = 0;
-
-        if (frm118['PassCanChange'] == '1') {//能:1
-            $length = frm118['PassLength'];
-        } else {//不能:0
-            $length = $nowPassword.length;
-        }
-        var checkPasswordFormat = CheckPasswordFormat($PassFormat, $nowPassword, $length);
-
-        if (frm118['PassCanChange'] == '1' && $length != $nowPassword.length) {
-            msg += (validateMsg['regexNowPasswordValueLength'] + '\n');
-            result = false;
-            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
-        } else if (!checkPasswordFormat) {
-            msg += (validateMsg['regexNowPasswordValue'] + '\n');
-            result = false;
-            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
-        }
-
-    }
-    else if (frm118['PersonalUse'] == '') {
+    } else if (frm118['PassCanChange'] == '0' && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
+        msg += (validateMsg['regexNowPasswordValue'] + '\n');
+        result = false;
+        $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
+    } else if (frm118['PassCanChange'] == '1' && $length != $nowPassword.length) {
+        msg += (validateMsg['regexNowPasswordValueLength'] + '\n');
+        result = false;
+        $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
+    } else if (frm118['PassCanChange'] == '1' && $length == $nowPassword.length && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
+        msg += (validateMsg['regexNowPasswordValue'] + '\n');
+        result = false;
+        $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
+    } else if (frm118['PersonalUse'] == '') {
         msg += (validateMsg['rblPersonalUseValue'] + '\n');
         result = false;
         $("div[id=lblPersonalUseTitle]").find('span').addClass('font-red');
@@ -411,7 +410,7 @@ function CheckAccountInfo(url, account, subAccount) {
     var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=CheckAccountInfo', data);
     return resultData.length;
 }
- 
+
 function CheckPasswordFormat(passFormat, nowPassword, passpordLength) {
     var regex2 = new RegExp("^[A-Za-z\\d]{" + passpordLength + "}$");//大小寫英數字（不限制每種都有）
     var regex3 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)[A-Za-z\\d]{" + passpordLength + "}$");//大小寫英數字（三種都有）
