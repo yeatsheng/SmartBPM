@@ -86,7 +86,9 @@ stage 10.129.1.92:
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
     - IISReset /START
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
@@ -124,7 +126,9 @@ new stage publish:
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
     - IISReset /START    
     - echo "==================================== process dll build ===================================="        
     - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
@@ -158,7 +162,9 @@ new stage publish:
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Remove-Item -Path "$env:TARGET_PATH\\\WebSite\\App_Code\\Topco" -Recurse -Force
     - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite" -Destination "$env:TARGET_PATH" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
     - IISReset /START    
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
