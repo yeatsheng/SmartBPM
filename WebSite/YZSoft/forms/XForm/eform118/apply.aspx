@@ -181,9 +181,9 @@
                     <div class="mt-4 mb-4">
                         <%--公司/網域名稱--%>
                         <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblB2BNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red ">*</span>
+                                <aspxform:XLabel ID="lblB2BNameTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtB2BName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -193,7 +193,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblB2BUrlTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblB2BUrlTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtB2BUrl" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -203,7 +203,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblAccountNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblAccountNameTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -211,7 +211,7 @@
                             <%--個別帳號--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSubAccountNameTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtSubAccountName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -221,7 +221,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblContactEmpTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmpTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcContact" TextField="empnamec" ValueField="empno"
@@ -240,7 +240,7 @@
                             <%--窗口Email--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblContactEmailTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblContactEmailTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XLabel ID="lblContactEmail" runat="server"></aspxform:XLabel>
@@ -250,7 +250,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPassCanChangeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassCanChangeTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPassCanChange" runat="server" RepeatDirection="Horizontal">
@@ -261,7 +261,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblPassLengthTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassLengthTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtPassLength" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-2"></aspxform:XTextBox>
@@ -270,7 +270,7 @@
                             <%--密碼更新頻率--%>
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassUpdateFreqTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassUpdateFreq" runat="server">
@@ -282,7 +282,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPassFormatTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPassFormatTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList ID="ddlPassFormat" runat="server">
@@ -292,7 +292,7 @@
                             <%--現有密碼--%>
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblNowPasswordTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblNowPasswordTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
                                 <aspxform:XTextBox ID="txtNowPassword" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -303,7 +303,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblPersonalUseTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPersonalUseTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblPersonalUse" runat="server" RepeatDirection="Horizontal">
@@ -315,7 +315,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <%--<span class="font-red">*</span>--%>
-                                <aspxform:XLabel ID="lblRemarksTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblRemarksTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtRemarks" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -325,7 +325,7 @@
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray ">
                                 <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server" CssClass=""></aspxform:XLabel>
                             </div>
                             <%--一、接收、確認/回覆資訊--%>
                             <div class="col-5 ContentB">
@@ -342,7 +342,7 @@
                                                     <div class="form-check form-check-inline d-flex align-items-center ">
                                                         <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
                                                             name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                          <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -405,7 +405,7 @@
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemName" runat="server"></aspxform:XLabel>
                                 </td>
-                                 <td class="BorderedA text-right">
+                                <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemKey" runat="server"></aspxform:XLabel>
                                 </td>
 
@@ -443,6 +443,19 @@
             .tbAuto {
                 height: 38.6px !important
             }
+            /*避免部分格線異常(雙欄、下拉選單)*/
+            .TBborder {
+                margin-top: -0.8px !important;
+            }
+
+            .tCenter span {
+                text-align: center !important;
+            }
+
+            .tCenter div {
+                padding-left: 0px !important;
+                padding-right: 0px !important
+            }
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
@@ -474,6 +487,11 @@
 
                     ddlPassFormatValue: '<%= PageLangs.Get("eform118_validate_ddlPassFormat","密碼格式為必填！") %>',
                     txtNowPasswordValue: '<%= PageLangs.Get("eform118_validate_txtNowPassword","現有密碼為必填！") %>',
+
+                    regexNowPasswordValue1: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue1","密碼不符合長度及格式！") %>',
+                    regexNowPasswordValue0: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue0","密碼不符合格式！") %>',
+
+
                     rblPersonalUseValue: '<%= PageLangs.Get("eform118_validate_rblPersonalUse","帳號使用性質為必填！") %>',
 
                     cb1WorkScopeIDValue: '<%= PageLangs.Get("eform118_validate_cblWorkScopeID","窗口申請執行之作業範圍(可複選)為必填！") %>',

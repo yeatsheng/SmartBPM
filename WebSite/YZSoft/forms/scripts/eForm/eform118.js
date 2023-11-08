@@ -163,7 +163,66 @@ function validation(data) {
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['PersonalUse'] == '') {
+    } else if (frm118['PassCanChange'] == '1' || frm118['PassCanChange'] == '0') {
+        //若密碼能變更欄位選擇“能”：
+        var $PassFormat = frm118['PassFormat'];
+        var $nowPassword = frm118['NowPassword'];
+        var $length = 0;
+
+        if (frm118['PassCanChange'] == '1') {//能:1
+            $length = frm118['PassLength'];
+        } else {//不能:0
+            $length = $nowPassword.length;
+        }
+        var regex2 = new RegExp("^[A-Za-z\\d]{" + $length + "}$");//大小寫英數字（不限制每種都有）
+        var regex3 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)[A-Za-z\\d]{" + $length + "}$");//大小寫英數字（三種都有）
+        var regex4 = new RegExp("^[A-Za-z\\d!@#$%^&*]{" + $length + "}$");//數字、特殊符號、大寫英文字（三種都有）
+        var regex5 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{" + $length + "}$");//大小寫英數字、特殊符號（四種都有）
+
+        if ($PassFormat == '2' && !regex2.test($nowPassword)) {
+            if (frm118['PassCanChange'] == '1') {
+                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
+            } else {
+                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
+            }
+            result = false;
+            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return result;
+        } else if ($PassFormat == '3' && !regex3.test($nowPassword)) {
+            if (frm118['PassCanChange'] == '1') {
+                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
+            } else {
+                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
+            }
+            result = false;
+            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return result;
+        } else if ($PassFormat == '4' && !regex4.test($nowPassword)) {
+            if (frm118['PassCanChange'] == '1') {
+                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
+            } else {
+                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
+            }
+            result = false;
+            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return result;
+        } else if ($PassFormat == '5' && !regex5.test($nowPassword)) {
+            if (frm118['PassCanChange'] == '1') {
+                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
+            } else {
+                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
+            }
+            result = false;
+            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return result;
+        }
+
+    }
+    else if (frm118['PersonalUse'] == '') {
         msg += (validateMsg['rblPersonalUseValue'] + '\n');
         result = false;
         $("div[id=lblPersonalUseTitle]").find('span').addClass('font-red');
