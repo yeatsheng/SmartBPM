@@ -638,7 +638,7 @@
                     Multilingual = "<%= PageLangs.Get("eform010_DocumentType_Z.5","財會稅務 - 開具外經證相關文件")%>";
                 }
                 if (DocumentTypevalue == 'Z.6') {
-                    Multilingual = ="<%= PageLangs.Get("eform010_DocumentType_Z.6","財會稅務 - 項目登記、發票開立相關文件")%>";
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_Z.6","財會稅務 - 項目登記、發票開立相關文件")%>";
                 }
                 if (DocumentTypevalue == 'Z.7') {
                     Multilingual = "<%= PageLangs.Get("eform010_DocumentType_Z.7","銀行往來用")%>";
