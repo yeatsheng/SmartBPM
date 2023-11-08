@@ -376,6 +376,10 @@
 
                     ddlPassFormatValue: '<%= PageLangs.Get("eform118_validate_ddlPassFormat","密碼格式為必填！") %>',
                     txtNowPasswordValue: '<%= PageLangs.Get("eform118_validate_txtNowPassword","現有密碼為必填！") %>',
+
+                    regexNowPasswordValue: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue1","密碼不符合格式！") %>',
+                    regexNowPasswordValueLength: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValueLength","密碼不符合長度！") %>',
+
                     rblPersonalUseValue: '<%= PageLangs.Get("eform118_validate_rblPersonalUse","帳號使用性質為必填！") %>',
 
                     cb1WorkScopeIDValue: '<%= PageLangs.Get("eform118_validate_cblWorkScopeID","窗口申請執行之作業範圍(可複選)為必填！") %>',

@@ -174,47 +174,16 @@ function validation(data) {
         } else {//不能:0
             $length = $nowPassword.length;
         }
-        var regex2 = new RegExp("^[A-Za-z\\d]{" + $length + "}$");//大小寫英數字（不限制每種都有）
-        var regex3 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)[A-Za-z\\d]{" + $length + "}$");//大小寫英數字（三種都有）
-        var regex4 = new RegExp("^[A-Za-z\\d!@#$%^&*]{" + $length + "}$");//數字、特殊符號、大寫英文字（三種都有）
-        var regex5 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{" + $length + "}$");//大小寫英數字、特殊符號（四種都有）
+        var checkPasswordFormat = CheckPasswordFormat($PassFormat, $nowPassword, $length);
 
-        if ($PassFormat == '2' && !regex2.test($nowPassword)) {
-            if (frm118['PassCanChange'] == '1') {
-                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
-            } else {
-                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
-            }
+        if (frm118['PassCanChange'] == '1' && $length != $nowPassword.length) {
+            msg += (validateMsg['regexNowPasswordValueLength'] + '\n');
             result = false;
             $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             return result;
-        } else if ($PassFormat == '3' && !regex3.test($nowPassword)) {
-            if (frm118['PassCanChange'] == '1') {
-                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
-            } else {
-                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
-            }
-            result = false;
-            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
-        } else if ($PassFormat == '4' && !regex4.test($nowPassword)) {
-            if (frm118['PassCanChange'] == '1') {
-                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
-            } else {
-                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
-            }
-            result = false;
-            $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
-        } else if ($PassFormat == '5' && !regex5.test($nowPassword)) {
-            if (frm118['PassCanChange'] == '1') {
-                msg += (validateMsg['regexNowPasswordValue1'] + '\n');
-            } else {
-                msg += (validateMsg['regexNowPasswordValue0'] + '\n');
-            }
+        } else if (!checkPasswordFormat) {
+            msg += (validateMsg['regexNowPasswordValue'] + '\n');
             result = false;
             $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
@@ -441,4 +410,22 @@ function CheckAccountInfo(url, account, subAccount) {
     var data = { FRM118: { Url: url, Account: account, SubAccount: subAccount } };
     var resultData = TOPCO.ajax('../../Handlers/eForm118.ashx?method=CheckAccountInfo', data);
     return resultData.length;
+}
+ 
+function CheckPasswordFormat(passFormat, nowPassword, passpordLength) {
+    var regex2 = new RegExp("^[A-Za-z\\d]{" + passpordLength + "}$");//大小寫英數字（不限制每種都有）
+    var regex3 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)[A-Za-z\\d]{" + passpordLength + "}$");//大小寫英數字（三種都有）
+    var regex4 = new RegExp("^(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Z\\d!@#$%^&*]{" + passpordLength + "}$");//數字、特殊符號、大寫英文字（三種都有）
+    var regex5 = new RegExp("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[!@#$%^&*])[A-Za-z\\d!@#$%^&*]{" + passpordLength + "}$");//大小寫英數字、特殊符號（四種都有）
+    var checkType = true;
+    if (passFormat == '2' && !regex2.test(nowPassword)) {
+        checkType = false;
+    } else if (passFormat == '3' && !regex3.test(nowPassword)) {
+        checkType = false;
+    } else if (passFormat == '4' && !regex4.test(nowPassword)) {
+        checkType = false;
+    } else if (passFormat == '5' && !regex5.test(nowPassword)) {
+        checkType = false;
+    }
+    return checkType;
 }

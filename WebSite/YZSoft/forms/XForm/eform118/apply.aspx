@@ -479,8 +479,8 @@
                     ddlPassFormatValue: '<%= PageLangs.Get("eform118_validate_ddlPassFormat","密碼格式為必填！") %>',
                     txtNowPasswordValue: '<%= PageLangs.Get("eform118_validate_txtNowPassword","現有密碼為必填！") %>',
 
-                    regexNowPasswordValue1: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue1","密碼不符合長度及格式！") %>',
-                    regexNowPasswordValue0: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue0","密碼不符合格式！") %>',
+                    regexNowPasswordValue: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValue","密碼不符合格式！") %>',
+                    regexNowPasswordValueLength: '<%= PageLangs.Get("eform118_validate_regexNowPasswordValueLength","密碼不符合長度！") %>',
 
 
                     rblPersonalUseValue: '<%= PageLangs.Get("eform118_validate_rblPersonalUse","帳號使用性質為必填！") %>',
