@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20231024001"></script>
+    <script src="../../scripts/eForm/eform036.js?20231108001"></script>
 </head>
 <body>
     <form runat="server">
@@ -308,7 +308,7 @@
                                                                     <uc3:ucHtmlText ID="uctChangeData1" runat="server" />
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td style="width: 50%" class="table-light">
                                                                     <uc3:ucHtmlText ID="uctSourceData" runat="server" />
                                                                     <aspxform:XTextBox ID="hidSourceData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -318,7 +318,7 @@
                                                                     <aspxform:XTextBox ID="hidChangeData2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
-                                                            <tr>
+                                                            <tr class="d-none">
                                                                 <td style="width: 50%" class="table-light">
                                                                     <uc3:ucHtmlText ID="uctSourceDataA" runat="server" />
                                                                     <aspxform:XTextBox ID="hidSourceData3" runat="server" HiddenInput="true"></aspxform:XTextBox>

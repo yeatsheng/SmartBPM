@@ -1577,17 +1577,12 @@ function SourceDataValue(val, reportclass, type, e, target) {
     if ((reportclass === '3' && type === '3') || (reportclass === '4' && type === '2')) {        
         $(target).parent().find('#uctSourceData_lblData').text($(target).parent().find('#hidSourceData2 input').val());
         $(target).parent().find('#uctSourceDataA_lblData').text($(target).parent().find('#hidSourceData3 input').val());
+        $(target).parent().parent().removeClass('d-none');
     }
     if ($(target).parent().find('#uctSourceData_lblData').text() !== '')
         $(target).parent().find('#uctSourceData_lblData').removeClass('d-none');
     if ($(target).parent().find('#uctSourceDataA_lblData').text() !== '')
         $(target).parent().find('#uctSourceDataA_lblData').removeClass('d-none');
-
-    if ($(target).parent().find('#hidSourceData2 input').val() == '')
-        $(target).parent().hide();
-
-    if ($(target).parent().find('#hidSourceData3 input').val() == '')
-        $(target).parent().hide();
 
     return true;
 }
@@ -1603,12 +1598,6 @@ function ChangeDataValue(val, reportclass, type, e, target) {
         $(target).parent().find('#uctChangeData_lblData').removeClass('d-none');
     if ($(target).parent().find('#uctChangeDataA_lblData').text() !== '')
         $(target).parent().find('#uctChangeDataA_lblData').removeClass('d-none');
-
-    if ($(target).parent().find('#hidChangeData2 input').val() == '')
-        $(target).parent().hide();
-
-    if ($(target).parent().find('#hidChangeData3 input').val() == '')
-        $(target).parent().hide();
 
     return true;
 }
