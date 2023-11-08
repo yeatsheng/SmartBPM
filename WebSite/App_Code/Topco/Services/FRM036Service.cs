@@ -31,6 +31,7 @@ public class FRM036Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "036";
+    private const string FORM_NO = "FRM036";
     public FRM036Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -958,7 +959,7 @@ public class FRM036Service
                     var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
                     if (!data["ResponseNo"].Equals("0000"))
                     {
-                        _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
+                        _logSrv.Log(LogLevel.Information, FORM_NO + " " + APIName + "  " + data["ResponseNa"].ToString());
                     }
                     else
                     {
@@ -990,7 +991,7 @@ public class FRM036Service
         }
 
         stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+        _logSrv.Log(LogLevel.Information, FORM_NO + type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     /// <summary>
@@ -1021,7 +1022,7 @@ public class FRM036Service
                 var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
                 if (!data["ResponseNo"].Equals("0000"))
                 {
-                    _logSrv.Log(LogLevel.Information, "GetWorkItems  " + data["ResponseNa"].ToString());
+                    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems  " + data["ResponseNa"].ToString());
                 }
                 else
                 {
@@ -1038,7 +1039,7 @@ public class FRM036Service
         }
 
         stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return result;
     }
     /// <summary>
@@ -1078,7 +1079,7 @@ public class FRM036Service
                 var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
                 if (!data["ResponseNo"].Equals("0000"))
                 {
-                    _logSrv.Log(LogLevel.Information, APIName + "  " + data["ResponseNa"].ToString());
+                    _logSrv.Log(LogLevel.Information, FORM_NO + APIName + "  " + data["ResponseNa"].ToString());
                 }
                 else
                 {
@@ -1095,7 +1096,7 @@ public class FRM036Service
         }
 
         stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return result;
     }
     /// <summary>
@@ -1405,7 +1406,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動日期出錯原因：" + ChangeReportDateOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeReportDateOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1415,7 +1416,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動專案編號出錯原因：" + ChangeReportProjectOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動專案編號出錯原因：" + ChangeReportProjectOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1425,7 +1426,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動工作項目出錯原因：" + ChangeReportItemOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + ChangeReportItemOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1435,7 +1436,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動工作內容說明出錯原因：" + ChangeReportContentOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeReportContentOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1445,7 +1446,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1501,7 +1502,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動日期出錯原因：" + ChangeZReportDateOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeZReportDateOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1511,7 +1512,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動工作項目出錯原因：" + ChangeZReportProjectOutput["ResponseNa"].ToString() + "_" + ChangeZReportItemOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + ChangeZReportProjectOutput["ResponseNa"].ToString() + "_" + ChangeZReportItemOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1521,7 +1522,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動工作內容說明出錯原因：" + ChangeZReportContentOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeZReportContentOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
@@ -1531,7 +1532,7 @@ public class FRM036Service
                                 result = "Y";
                             else
                             {
-                                result = string.Format(@"異動建議或改善事項說明出錯原因：" + ChangeZReportSuggestOutput["ResponseNa"].ToString());
+                                result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeZReportSuggestOutput["ResponseNa"].ToString());
                                 _logSrv.Log(LogLevel.Information, result);
                             }
                         }
