@@ -87,13 +87,13 @@ public class eForm061 : YZServiceHandler
             {
                 try
                 {
-                    if (formData.FRM061.HR_Result == "1")
+                    if (formData.FRM061.HR_Result == "1" || formData.FRM061.HR_Result == "2" || formData.FRM061.HR_Result == "4")
                     {
                         _frmSrv.UpdateHRM_Pass(pass, empno);
                     _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM(Pass) success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}",
                         formData.APP_EFORM_COMMON.FormInstID, cocode, empno, pass, cert_date));
                     }
-                    if (formData.FRM061.HR_Result == "2" || formData.FRM061.HR_Result == "3" || formData.FRM061.HR_Result == "4")
+                    if (formData.FRM061.HR_Result == "3")
                     {
                         _frmSrv.UpdateHRM_Extend(pass, cert_date, empno);
                     _logSrv.Log(LogLevel.Information, string.Format("FRM061 Update HRM(Extend) success. formId= {0}, cocode= {1}, empno= {2}, pass= {3}, cert_date= {4}",
