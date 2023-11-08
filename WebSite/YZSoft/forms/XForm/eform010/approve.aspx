@@ -516,15 +516,15 @@
             });
 
             validateMsg = {
-                IsGroupProjectValueY: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>',
-                IsGroupProjectValueN: '<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>',
-                OriginalContractValue1: '<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>',
-                OriginalContractValue2: '<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室;") %>',
-                OriginalContractValue3: '<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>',
-                SealCustodianValue: '<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>',
-                CompareDatesValue2: '<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>',
-                NoAttachedValue: '<%= PageLangs.Get("eform010_validate_NoAttached","請上傳附加檔案！") %>',
-                DescriptionValue: '<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>',
+                IsGroupProjectValueY: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>",
+                IsGroupProjectValueN: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>",
+                OriginalContractValue1: "<%= PageLangs.Get("eform010_validate_OriginalContract_1","掃描檔上傳本表單;") %>",
+                OriginalContractValue2: "<%= PageLangs.Get("eform010_validate_OriginalContract_2","正本繳回法務室;") %>",
+                OriginalContractValue3: "<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>",
+                SealCustodianValue: "<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>",
+                CompareDatesValue2: "<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>",
+                NoAttachedValue: "<%= PageLangs.Get("eform010_validate_NoAttached","請上傳附加檔案！") %>",
+                DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",
             };
 
             $('input[name=rdoSealUseMethodId]').attr("disabled", true);                    
