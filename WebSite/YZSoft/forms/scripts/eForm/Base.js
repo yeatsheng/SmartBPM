@@ -267,11 +267,19 @@ TOPCO = {
         return undefined;
     },
     print: function () {
+        $('#divSignHistory').find('table').removeClass('SignTraceDefault');
         TOPCO.getOwnerCt().btnPrint.click();
+        $('#divSignHistory').find('table').addClass('SignTraceDefault');
     },//列印表單
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
+
+        //避免時間差處理兩次
+        TOPCO.FnAttachmentsReady = function () {
+            TOPCO.showAllAttachDel(false);
+        };
+        TOPCO.showAllAttachDel(false);
 
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
@@ -675,20 +683,6 @@ agent.on({
                 targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
             }, 10);
 
-            //將附加表單開放給簽核人員檢視
-            if (TOPCO.getUrlParams().pid != undefined
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                if (!isNaN(taskId)) {
-                    var postData = {
-                        TaskIDs: []
-                    };
-                    postData.TaskIDs.push(taskId);
-                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                }
-            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }

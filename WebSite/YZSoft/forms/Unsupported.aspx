@@ -6,7 +6,6 @@
 <head runat="server">
     <title><%= PageLangs.Get("UnsupportedBrowser","瀏覽器已不受支援") %></title>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=0.5">
 
     <script src="scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="scripts/jquery-3.5.1.min.js"></script>
