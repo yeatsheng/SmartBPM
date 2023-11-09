@@ -82,27 +82,17 @@ public class ERPPRGService : TriggerEvent
     /// <summary>
     /// 更新ERP資料表狀態
     /// </summary>
-    /// <param name="taskID">流程編號</param>
+    /// <param name="model"></param>
     /// <param name="status">ERPStatus</param>
-    public void UpdateDPUStatus(int taskID, string status)
+    public void UpdateDPUStatus(ERPPRG model, string status)
     {
-        var cocode = string.Empty;
-        var forminstid = string.Empty;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-        {
-            var data = ee.Query<APP_EFORM_COMMON>("select * from TOPCO_BPM.dbo.APP_EFORM_COMMON where TaskID =@TaskID", new { TaskID = taskID });
-
-            cocode = data.FirstOrDefault().Cocode;
-            forminstid = data.FirstOrDefault().FormInstID;
-        }
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, model.Cocode))
         {
             var sqlParams = new
             {
                 status = status,
-                cocode = cocode,
-                forminstid = forminstid,
+                cocode = model.Cocode,
+                forminstid = model.FormInstID,
             };
 
             ee.BeginTransaction();
@@ -112,6 +102,26 @@ public class ERPPRGService : TriggerEvent
 
             ee.Commit();
         }
+    }
+    /// <summary>
+    /// 更新ERP資料表狀態
+    /// </summary>
+    /// <param name="taskID">流程編號</param>
+    /// <param name="status">ERPStatus</param>
+    public void UpdateDPUStatus(int taskID, string status)
+    {
+        var formData = new ERPPRG();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var data = ee.Query<APP_EFORM_COMMON>("select * from TOPCO_BPM.dbo.APP_EFORM_COMMON where TaskID =@TaskID", new { TaskID = taskID });
+
+            formData = new ERPPRG
+            {
+                Cocode = data.FirstOrDefault().Cocode,
+                FormInstID = data.FirstOrDefault().FormInstID
+            };
+        }
+        UpdateDPUStatus(formData, status);
     }
     /// <summary>
     /// 取得請購人
@@ -232,7 +242,7 @@ public class ERPPRGService : TriggerEvent
     /// </summary>
     /// <param name="model"></param>
     /// <returns></returns>
-    public bool UpdateSignEmpno(ERPPRG model)
+    public bool UpdateDPUSignEmpno(ERPPRG model)
     {
         var sql = "update DPU151 set sign_empno=:sign_empno where cocode=:cocode and doc_no=:doc_no and doc_type=:doc_type";
         var sqlParams = new

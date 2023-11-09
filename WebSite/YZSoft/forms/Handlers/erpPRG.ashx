@@ -37,9 +37,9 @@ public class erpPRG : YZServiceHandler
     public object FinishHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var postData = yzReq.GetFromPostData<HandleFormModel>();
+        var postData = yzReq.GetFromPostData<ERPPRG>();
 
-        _frmSrv.UpdateDPUStatus(postData.taskid.Value, ERPStatus.Finish);
+        _frmSrv.UpdateDPUStatus(postData, ERPStatus.Finish);
 
         return null;
     }
@@ -93,7 +93,7 @@ public class erpPRG : YZServiceHandler
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(masterData);
                 break;
             case "P":
-                _frmSrv.UpdateSignEmpno(formData.ERPPRG);
+                _frmSrv.UpdateDPUSignEmpno(formData.ERPPRG);
                 break;
             default:
                 break;

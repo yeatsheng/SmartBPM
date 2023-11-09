@@ -30,11 +30,10 @@ function RecedeTXN(isToApply) {
 }
 
 function FinishHandle(taskid) {
+
     var url = '../../Handlers/erpPRG.ashx?method=FinishHandle';
-    var postData = {
-        taskid: taskid
-    };
-    var data = TOPCO.ajax(url, postData);
+    var formData = agent.FormTablesByName.ERPPRG.Rows[0];
+    var data = TOPCO.ajax(url, formData);
 
     return data.success === true;
 }
