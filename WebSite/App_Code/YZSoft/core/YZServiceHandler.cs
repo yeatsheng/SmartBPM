@@ -99,6 +99,8 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         {
             string method = request.GetString("Method");
 
+            if (method.Contains(",")) method = HttpUtility.ParseQueryString(context.Request.Url.Query).Get("Method");//當傳遞過來的資料有重複的變數時，以url params為主
+          
             if (!YZNameChecker.IsValidMethodName(method))
                 throw new Exception("Invalid method name");
 

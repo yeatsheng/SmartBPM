@@ -70,16 +70,15 @@ function validation(data) {
 
     $("div[id=lblWorkScopeItemIDTitle]").find('span').removeClass('font-red');
 
-    var strRegex = "^((https|http|ftp|rtsp|mms)?://)"
-        + "?(([0-9a-zA-Z_!~*'().&=+$%-]+: )?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" //ftp的user@
-        + "(([0-9]{1,3}.){3}[0-9]{1,3}" // IP URL- 123.123.123.123
-        + "|" // allow IP和DOMAIN
-        + "([0-9a-zA-Z_!~*'()-]+.)*" // DOMAIN- www.
-        + "([0-9a-zA-Z][0-9a-zA-Z-]{0,61})?[0-9a-zA-Z]." // second DOMAIN
-        + "[a-z]{2,6})" // first level domain- .com or .museum
-        + "(:[0-9]{1,4})?" // port- :80
-        + "((/?)|" // a slash isn't required if there is no file name
-        + "(/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+/?)$";
+    var strRegex = "^((https|http|ftp|rtsp|mms)?:\\/\\/)?" +
+        "(([0-9a-zA-Z_!~*'().&=+$%-]+:)?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" +
+        "(([0-9]{1,3}\\.){3}[0-9]{1,3}" +
+        "|" +
+        "([0-9a-zA-Z_!~*'()-]+\\.)*" +
+        "([0-9a-zA-Z][0-9a-zA-Z-]{0,61})?[0-9a-zA-Z]\\." +
+        "[a-z]{2,6})" +
+        "(:[0-9]{1,4})?" +
+        "((\\/?)|(\\/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+\\/?)$";
 
     if (frm118['B2BName'] == '') {
         msg += (validateMsg['txtB2BNameValue'] + '\n');
