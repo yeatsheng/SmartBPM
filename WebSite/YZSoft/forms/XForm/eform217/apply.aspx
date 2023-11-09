@@ -1,0 +1,194 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<script runat="server">
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        var masterTable = "FRM217";
+        var srv = new FRM217Service(_dbSrv);
+        var formName = PageLangs.Get("EFormName_217", "訪客登記表");
+        Title = formName;
+        uceFormHeader.FormName = formName;
+
+        // 多國語處理
+        InitializeLang();
+
+        var formData = GetFormData<Form217Data>();
+
+        txtVisitorCompany.XDataBind = txtVisitorCompany.GetBPMBindingString(masterTable);
+        txtVisitorName.XDataBind = txtVisitorName.GetBPMBindingString(masterTable);
+        dtpArrivalTime.XDataBind = dtpArrivalTime.GetBPMBindingString(masterTable);
+        dtpLeaveTime.XDataBind = dtpLeaveTime.GetBPMBindingString(masterTable);
+        txtVisitorCount.XDataBind = txtVisitorCount.GetBPMBindingString(masterTable);
+        txtVisitorID.XDataBind = txtVisitorID.GetBPMBindingString(masterTable);
+
+        atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
+        atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
+        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform217_deptno", "部門簡稱") });
+        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform217_deptabbv", "部門中文") });
+        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
+        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
+
+
+
+
+        Bind(srv);
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM217Service srv)
+    {
+        atcInterviewee.DataSource = srv.GetInterviewee();
+        atcInterviewee.DataBind();
+
+    }
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        //郵件來源
+        //foreach (ListItem listItem in rblMailSource.Items)
+        //{
+        //    listItem.Text = PageLangs.Get(string.Format("EForm217_MailSource_{0}", listItem.Value), listItem.Text);
+        //}
+
+    }
+
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title><%=PageLangs.Get("eform217_FormName", "訪客登記表")%></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <%--<script src="../../scripts/eForm/eform217.js?20230411027"></script>--%>
+</head>
+<body>
+    <form runat="server">
+        <div class="bpm-form" runat="server">
+            <HEADER class="header">
+                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </HEADER>
+            <SECTION class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    
+                    </br>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_VisitorCompany", "訪客公司名稱")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtVisitorCompany" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm217_VisitorName", "訪客姓名")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtVisitorName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_ArrivalTime", "到訪時間")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XDateTimePicker ID="dtpArrivalTime" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_LeaveTime", "離開時間")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XDateTimePicker ID="dtpLeaveTime" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm001_VisitorCount", "訪客人數")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtVisitorCount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm001_VisitorID", "來賓證號")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtVisitorID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm001_VisitCompany", "受訪者資料")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                            </cc1:AutoComplete>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                           
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                         <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
+                        <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                        </div>
+                </div>
+            </SECTION>
+            <FOOTER>
+            </FOOTER>
+            <div>
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server">
+            </div>
+            <div>
+            </div>
+        </div>
+        <uc3:loading id="ucLoading" runat="server"></uc3:loading>       
+    </form>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //必填欄位
+            validateMsg = {
+
+                checkrblMailSource: '<%= PageLangs.Get("eform217_validate_checkrblMailSource","郵件來源為內部，只能選擇公務車文件") %>',
+                checkrblMailSource2: '<%= PageLangs.Get("eform217_NOFromLocation","件數請填數值") %>',
+
+            };
+        });
+    </script>
+
+</body>
+</html>
