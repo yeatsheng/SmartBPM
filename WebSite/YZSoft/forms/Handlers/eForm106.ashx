@@ -82,6 +82,7 @@ public class eForm106 : YZServiceHandler
                 try
                 {
                     _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+
                 }
                 catch (Exception ex)
                 {

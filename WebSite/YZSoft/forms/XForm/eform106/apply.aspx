@@ -19,6 +19,17 @@
         var masterTable = "FRM106";
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
+        if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+            if (Request["pid"] != null)
+            {
+                hfDataPid.Value = Request["pid"].ToString();
+            }
+            hfBpStation.Value = GetBPstation();
+        }
+
+
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
         Title = formName;
         uceFormHeader.FormName = formName;
@@ -30,7 +41,7 @@
 
         #region BPM綁定主表資料欄位
         lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
-        lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
+        //lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
@@ -51,8 +62,8 @@
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
-
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+        
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
@@ -489,13 +500,14 @@
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
             ucSelectCoSign.Visible = false;
-            ucSelectCoSign.ReadOnly = false;
+            //ucSelectCoSign.ReadOnly = false;
 
 
-            if (Request["tid"] != null) // 退件要在bpstation=空的地方
+            if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
                 ucSelectCoSign.Visible = true;
-                //ucSelectCoSign.ReadOnly = true;
+
+                //ucSelectCoSign.ReadOnly = false;
 
                 //hidBpStation.Value = GetBPstation();
                 //var hidDestinationUserA = "";
@@ -510,6 +522,18 @@
         }
         else
         {
+            //簽核中
+            if (Request["tid"] != null)
+            {
+                ucSelectCoSign.Visible = true;
+                ucSelectCoSign.ReadOnly = true;
+            }
+            //if (tid == "") { 
+            //ucSelectCoSign.Visible = false;
+            //    ucSelectCoSign.ReadOnly = false;
+            //}
+
+
             atcSalesman.Enabled = false;//負責業務非發單不可選
             atcSalesman.Visible = false;//負責業務非發單不可見
 
@@ -541,7 +565,7 @@
                 rblContractRequirementId.Enabled = false;
                 atcFilerNo.Enabled = false;
                 //CaseNumber.Visible = false;
-                //lblContractUseTimes.Visible = false;
+                lblContractUseTimes.Visible = true;
                 lblFilerNo.Visible = false;
                 atcFilerNo.Visible = false;
                 PageInit(srv);
@@ -865,7 +889,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301106001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301109002"></script>
 
     <style>
         .XLabel46Style {

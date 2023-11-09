@@ -359,21 +359,46 @@ GROUP BY FormInstID
                 lastInsertedCode = ee.ExecuteScalar<string>(insertSql, sqlParams1);
             }
 
-            
 
+
+            //var updatesql = @"
+            //UPDATE [TOPCO_BPM].[dbo].[FRM106]
+            //SET [ContractCode] = @InsertedCode, [AfterInsertContractCode] = @InsertedCode
+            //WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
+
+            int ContractUseTimesVal = 1;
             var updatesql = @"
-            UPDATE [TOPCO_BPM].[dbo].[FRM106]
-            SET [ContractCode] = @InsertedCode, [AfterInsertContractCode] = @InsertedCode
-            WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
-        ";
+    UPDATE [TOPCO_BPM].[dbo].[FRM106]
+    SET [ContractCode] = @InsertedCode, [ContractUseTimes] = @ContractUseTimesVal, [AfterInsertContractCode] = @ContractUseTimesVal
+    WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
+";
 
             var sqlParams = new
             {
+                InsertedCode = lastInsertedCode,
+                ContractUseTimesVal = ContractUseTimesVal,
                 FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                InsertedCode = lastInsertedCode,
-
             };
+
+
+            //    //20230927規格移除AfterInsertContractCode欄位
+            //    var updatesql = @"
+            //    UPDATE [TOPCO_BPM].[dbo].[FRM106]
+            //    SET [ContractCode] = @InsertedCode, [ContractUseTimes] = @ContractUseTimesVal ,[AfterInsertContractCode] = @ContractUseTimesVal
+            //    WHERE [FormInstID] = @FormInstID AND [CoCode] = @CoCode
+            //";
+
+            //    //var ContractUseTimesVal = "1rfrf";
+            //    int ContractUseTimesVal = 1;
+            //    var sqlParams = new
+            //    {
+            //        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+            //        CoCode = formData.APP_EFORM_COMMON.Cocode,
+            //        InsertedCode = lastInsertedCode,
+            //        //新約取得合約案號同時寫入使用次數1
+            //        ContractUseTimesVal = ContractUseTimesVal, //資料類型是int
+            //    };
 
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
@@ -388,6 +413,7 @@ GROUP BY FormInstID
         //return lastInsertedCode;
         return false;
     }
+
     public decimal DELETE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         try
