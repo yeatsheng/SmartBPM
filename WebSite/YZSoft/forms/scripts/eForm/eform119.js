@@ -100,13 +100,12 @@
                             pos++;
                         }
 
-                    }
-
-                    //frm119_D3[i]['B2BUrl'] = (frm119_D3[i]['B2BUrl']).replace('amp;', '');//解決url會被加入多於字串(&=>amp;)
+                    } 
                 }
 
             }
         }
+
     }
 
     //使用者帳號申請-顯示提示訊息
@@ -289,6 +288,8 @@ function validationD3(data) {
 
     $("span[id=lblChangeSubAccountNameTitle1]").removeClass('font-red');
     $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
+    $("div[id=gnoD3]").find('span').removeClass('font-red');
+    
     //確認是否有選取
 
     for (var i = 0; i < frm119_D3.length; i++) {
@@ -339,6 +340,12 @@ function validationD3(data) {
             result = false;
             $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
             $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (!checkRepeatApply(frm119_D3[i]['B2BName'], frm119_D3[i]['ChangeType'], frm119_D3)) {//判斷是否有重複申請項目
+            msg += ("第 " + frm119_D3[i].RelationRowGuid + " 筆異動作業已重複申請！" + '\n');
+            result = false;
+            $($("div[id=gnoD3]")[i]).find('span').addClass('font-red');
             if (msg != '')
                 return msg;
         }
@@ -863,3 +870,17 @@ function IsNaN(val, str, el) {
     }
     return false;
 }
+//確認是否有重複申請項目
+function checkRepeatApply(b2bname, changeType, d) {
+    var CheckCount = 0;
+    for (var i = 0; i < d.length; i++) {
+        if (b2bname == d[i].B2BName && changeType == d[i].ChangeType) {
+            CheckCount++;
+        }
+    }
+    if (CheckCount > 1) {
+        return false;
+    } else {
+        return true;
+    }
+} 
