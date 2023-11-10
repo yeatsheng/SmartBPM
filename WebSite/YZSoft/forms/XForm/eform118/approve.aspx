@@ -155,7 +155,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblB2BUrlTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-8 ContentB">
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblB2BUrl" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
