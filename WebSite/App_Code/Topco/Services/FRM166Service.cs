@@ -5,6 +5,7 @@ using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM006Service 的摘要描述
@@ -13,10 +14,12 @@ public class FRM166Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "166";
     public FRM166Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
     /// <summary>
@@ -68,14 +71,14 @@ public class FRM166Service
         {
             var sql = string.Format(@"
                           with BPM as (
-                            SELECT d.FormInstID + ' '+ Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
+                            SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
                             FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                             inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
                             inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
                             WHERE d.Cocode = '{0}'  and IPR_ID = '{1}'
                             ),
                             K2 as (
-                            select d.FormInstID + ' '+ Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl
+                            select d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl
                             from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
                             inner join [TOPCO_EFORM].[dbo].FRM165 m
                             on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
@@ -135,5 +138,44 @@ public class FRM166Service
         }
 
         return dt;
+    }
+    public string SetDataStationFinish(Form166Data formData)
+    {
+        DateTime now = DateTime.Now;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            try
+            {
+                ee.BeginTransaction();
+
+                   
+                ee.Execute(string.Format(@"insert into IPR_FILE (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
+                                            values ('{0}','{1}','{2}','{3}','PT',N'官方意見書','{4}','{5}')",
+                                                formData.APP_EFORM_COMMON.Cocode,
+                                                formData.APP_EFORM_COMMON.ApplyEmpNo,
+                                                formData.APP_EFORM_COMMON.ApplyEmpName,
+                                                now.ToString("yyyy-MM-dd HH:mm:ss"),
+                                                formData.FRM166.IPR_ID,
+                                                formData.FRM166.PT_OfficalDocName));
+                ee.Execute(string.Format(@"insert into IPR_FORM (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
+                                            values ('{0}','PT','{1}','{2}','{3}',0,'166','{4}','{5}')",
+                                                formData.APP_EFORM_COMMON.Cocode,
+                                                formData.APP_EFORM_COMMON.ApplyEmpNo,
+                                                formData.APP_EFORM_COMMON.ApplyEmpName,
+                                                 now.ToString("yyyy-MM-dd HH:mm:ss"),
+                                                formData.APP_EFORM_COMMON.FormInstID,
+                                                formData.FRM166.IPR_ID));
+
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }   
+
     }
 }

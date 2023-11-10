@@ -49,5 +49,14 @@ public class eForm166 : YZServiceHandler
         }
 
         return result;
+    } 
+     public object FinishHandle(HttpContext context)
+    {
+    var yzReq = new YZRequest(context);
+    var formData = yzReq.GetFromPostData<Form166Data>();
+    var result = new FRM166DestinationUser();
+    result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
+
+    return result;
     }    
 }
