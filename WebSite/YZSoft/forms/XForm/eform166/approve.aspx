@@ -45,6 +45,8 @@
                 rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
                 rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
                 hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
+                hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+                hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
 
                 tableD1.SetGridAttr(d1Table);
                 txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -58,10 +60,12 @@
                 if (formData != null && formData.FRM166.AttachFRM165CoCode != "")
                 {
                     CoCode = formData.FRM166.AttachFRM165CoCode;
+                    hidAttachFRM165CoCode.Text = CoCode;
                 }
                 if (formData != null && formData.FRM166.IPR_ID != "")
                 {
                     IPR_ID = formData.FRM166.IPR_ID;
+                    hidIPR_ID.Text = IPR_ID;
                 }
                 var DB165 = srv.GetAttach(CoCode, IPR_ID);
                 if (DB165.Rows.Count > 0)
@@ -370,6 +374,8 @@
 
 
                     </div>
+                    <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server"/>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

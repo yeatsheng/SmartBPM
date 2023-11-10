@@ -44,6 +44,13 @@ function approveDoTransaction(data) {
 
     return true;
 }
+function FinishHandle(tempData) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm166.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
 function validation(data) {
     var result = true;
     var msg = '';
