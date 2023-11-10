@@ -1,10 +1,10 @@
 ﻿function applyDoTransaction(data, action) {
     var frm118 = data['FormData']['FRM118'];
-    data['FormData']['FRM118'].B2BName = data['FormData']['FRM118'].B2BName.trim();
-    data['FormData']['FRM118'].B2BUrl = data['FormData']['FRM118'].B2BUrl.trim();
-    data['FormData']['FRM118'].AccountName = data['FormData']['FRM118'].AccountName.trim();
-    data['FormData']['FRM118'].SubAccountName = data['FormData']['FRM118'].SubAccountName.trim();
-    data['FormData']['FRM118'].NowPassword = data['FormData']['FRM118'].NowPassword.trim();
+    if (data['FormData']['FRM118'].B2BName != null) data['FormData']['FRM118'].B2BName = data['FormData']['FRM118'].B2BName.trim();
+    if (data['FormData']['FRM118'].B2BUrl != null) data['FormData']['FRM118'].B2BUrl = data['FormData']['FRM118'].B2BUrl.trim();
+    if (data['FormData']['FRM118'].AccountName != null) data['FormData']['FRM118'].AccountName = data['FormData']['FRM118'].AccountName.trim();
+    if (data['FormData']['FRM118'].SubAccountName != null) data['FormData']['FRM118'].SubAccountName = data['FormData']['FRM118'].SubAccountName.trim();
+    if (data['FormData']['FRM118'].NowPassword != null) data['FormData']['FRM118'].NowPassword = data['FormData']['FRM118'].NowPassword.trim();
 
     TOPCO.tempData = data;
 
@@ -149,16 +149,17 @@ function validation(data) {
             return result;
         }
     }
-    var $PassFormat = frm118['PassFormat'];
-    var $nowPassword = frm118['NowPassword'];
-    var $length = 0;
-    //若密碼能變更欄位選擇“能”：
-    if (frm118['PassCanChange'] == '1') {//能:1
-        $length = frm118['PassLength'];
-    } else {//不能:0
-        $length = $nowPassword.length;
+    if ($('#hidBpStation').val() == '') {
+        var $PassFormat = frm118['PassFormat'];
+        var $nowPassword = frm118['NowPassword'];
+        var $length = 0;
+        //若密碼能變更欄位選擇“能”：
+        if (frm118['PassCanChange'] == '1') {//能:1
+            $length = frm118['PassLength'];
+        } else {//不能:0
+            $length = $nowPassword.length;
+        }
     }
-
     if (frm118['PassFormat'] == '') {
         msg += (validateMsg['ddlPassFormatValue'] + '\n');
         result = false;
@@ -171,19 +172,19 @@ function validation(data) {
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['PassCanChange'] == '0' && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
+    } else if ($('#hidBpStation').val() == '' && frm118['PassCanChange'] == '0' && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
         msg += (validateMsg['regexNowPasswordValue'] + '\n');
         result = false;
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['PassCanChange'] == '1' && $length != $nowPassword.length) {
+    } else if ($('#hidBpStation').val() == '' && frm118['PassCanChange'] == '1' && $length != $nowPassword.length) {
         msg += (validateMsg['regexNowPasswordValueLength'] + '\n');
         result = false;
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (frm118['PassCanChange'] == '1' && $length == $nowPassword.length && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
+    } else if ($('#hidBpStation').val() == '' && frm118['PassCanChange'] == '1' && $length == $nowPassword.length && !CheckPasswordFormat($PassFormat, $nowPassword, $length)) {
         msg += (validateMsg['regexNowPasswordValue'] + '\n');
         result = false;
         $("div[id=lblNowPasswordTitle]").find('span').addClass('font-red');
