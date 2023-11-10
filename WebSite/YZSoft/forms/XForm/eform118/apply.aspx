@@ -39,7 +39,11 @@
         hidContactCoCode.XDataBind = hidContactCoCode.GetBPMBindingString(masterTable);
         hidContactDeptNo.XDataBind = hidContactDeptNo.GetBPMBindingString(masterTable);
         hidContactDeptName.XDataBind = hidContactDeptName.GetBPMBindingString(masterTable);
-
+        atcContact.Columns[0].Title = PageLangs.Get("eform118_DeptNo", "部門編號");
+        atcContact.Columns[1].Title = PageLangs.Get("eform118_Deptabbv", "部門名稱");
+        atcContact.Columns[2].Title = PageLangs.Get("eform118_EmpNo", "工號");
+        atcContact.Columns[3].Title = PageLangs.Get("eform118_EmpNamec", "姓名");
+ 
         lblContactEmailTitle.Text = PageLangs.Get("eform118_ContactEmail", "窗口Email");
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(masterTable);
 
@@ -227,10 +231,10 @@
                                 <cc1:AutoComplete ID="atcContact" TextField="empnamec" ValueField="empno"
                                     runat="server" SearchField="deptno,deptabbv,empno,empnamec" OnClientSelectedValueChanged="atcContactValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px" Title="部門編號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="120px" Title="部門名稱" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px" Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="姓名" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="170px" Title="部門編號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="160px" Title="部門名稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="120px" Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px" Title="姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <aspxform:XTextBox ID="hidContactCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -446,7 +450,7 @@
             /*避免部分格線異常(雙欄、下拉選單)*/
             .TBborder {
                 margin-top: -0.8px !important;
-            } 
+            }
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
