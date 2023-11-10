@@ -82,7 +82,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <%--<script src="../../scripts/eForm/eform217.js?20230411027"></script>--%>
+    <script src="../../scripts/eForm/eform217.js?202311100001"></script>
 </head>
 <body>
     <form runat="server">
@@ -133,7 +133,7 @@
                             <aspxform:XTextBox ID="txtVisitorCount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitorID", "來賓證號")%>
+                            <%=PageLangs.Get("EForm217_VisitorID", "來賓證號")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitorID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -141,7 +141,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitCompany", "受訪者資料")%>
+                            <%=PageLangs.Get("EForm217_Interviewee", "受訪者資料")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
@@ -155,7 +155,7 @@
                     </div>
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                          <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
@@ -171,6 +171,7 @@
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
+                <input type="hidden" id="hfBpStation" runat="server">
             </div>
             <div>
             </div>
@@ -179,15 +180,32 @@
     </form>
 
     <script type="text/javascript">
-        $(document).ready(function () {
-            //必填欄位
-            validateMsg = {
 
-                checkrblMailSource: '<%= PageLangs.Get("eform217_validate_checkrblMailSource","郵件來源為內部，只能選擇公務車文件") %>',
-                checkrblMailSource2: '<%= PageLangs.Get("eform217_NOFromLocation","件數請填數值") %>',
+        TOPCO.FnBeforeDraft = function (data) {
+            return DoTransaction(data);
+        }
+
+        TOPCO.FnBeforeSubmit = function (data) {
+            return DoTransaction(data);
+        }
+
+        TOPCO.FnsReady.push(function () {
+            debugger;
+            //表單載入後事件
+            TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
+
+        });
+
+        //必填欄位
+        validateMsg = {
+
+            txtVisitorNameValue: '<%= PageLangs.Get("eform217_VisitorNameValue","訪客姓名必填") %>',
+                atcIntervieweeIDValue: '<%= PageLangs.Get("eform217_IntervieweeIDValue","受訪者必填") %>',
+                dtpArrivalTimeValue: '<%= PageLangs.Get("eform217_ArrivalTimeValue","到訪時間必填") %>',
+                dtpLeaveTimeValue: '<%= PageLangs.Get("eform217_LeaveTimeValue","離開時間必填") %>',
 
             };
-        });
+
     </script>
 
 </body>

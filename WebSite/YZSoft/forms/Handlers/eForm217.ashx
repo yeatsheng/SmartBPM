@@ -44,20 +44,21 @@ public class eForm217 : YZServiceHandler
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
 
-        return new RespData
+        switch (bpStation)
         {
-            success = true,
-            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
-           // cosignusers = _frmSrv.GetAllUsersInStationB(formData),
-        };
-    }
+            case "":
 
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserB { get; set; }
-        //public string cosignusers { get; set; }
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                break;
+            case "B":
+            case "C":
+            case "D":
+            case "Finish":
+                break;
 
+        }
+
+        return result;
     }
 
 }
