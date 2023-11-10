@@ -337,12 +337,19 @@ public class FRM119Service
                     formData.FRM119_D3[i].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[i].B2BUrl);
                     if (formData.FRM119_D3[i].ChangeType == "1")//異動窗口人員
                     {
+                        string B2BUrl = formData.FRM119_D3[i].B2BUrl;
+                        string AccountName = formData.FRM119_D3[i].AccountName;
+                        string SubAccountName = formData.FRM119_D3[i].SubAccountName;
+
+                        if (formData.FRM119_D3[i].newB2BUrl != null) B2BUrl = formData.FRM119_D3[i].newB2BUrl;
+                        if (formData.FRM119_D3[i].newAccountName != null) AccountName = formData.FRM119_D3[i].newAccountName;
+                        if (formData.FRM119_D3[i].newSubAccountName != null) SubAccountName = formData.FRM119_D3[i].newSubAccountName;
                         //判斷是否有核准人員資料 
                         var sqlParams_DataCount_FRM118_R2 = new
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName,
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
                             ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                             ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
@@ -361,9 +368,9 @@ public class FRM119Service
                             //刪除FRM118_R2 
                             var sqlParams_Del_FRM118_R2 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                                 ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
@@ -380,9 +387,9 @@ public class FRM119Service
                         //若資料筆數0筆：參考BPM118_B2B新增帳號申請單的3.5章節，新增異動後窗口人員資料FRM118_R2
                         var sqlParams_Insert_FRM118_R2 = new
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName,
                             PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                             PermitDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                             PermitDeptName = formData.FRM119_D3[i].ChangeContactDeptName,
@@ -408,9 +415,9 @@ public class FRM119Service
                         //–新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；若無，依據相同條件查詢出異動前窗口人員的資料。依據異動前窗口人員資料新增出異動後窗口人員資料。
                         var sqlParams_DataCount_FRM118_D2_R1 = new
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName,
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
                             ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                             ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
@@ -428,9 +435,9 @@ public class FRM119Service
                             //寫入異動後的FRM118_D2_R1 
                             var sqlParams_Insert_FRM118_D2_R1 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
                                 PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
                                 PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
@@ -462,9 +469,9 @@ public class FRM119Service
                         var sqlParams_DataCount_FRM118_R1 = new//先確認是否已經有資料了
                         {
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R1 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -477,9 +484,9 @@ public class FRM119Service
                             var sqlParams_Update_FRM118_R1 = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
 
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
                                 ChangeContactDeptName = formData.FRM119_D3[i].ChangeContactDeptName,
@@ -500,14 +507,20 @@ public class FRM119Service
                     }
                     else if (formData.FRM119_D3[i].ChangeType == "2")//刪除帳號
                     {
-                        //複製刪除帳號的資料(FRM118_R1_DEL)：依據條件(CoCode、B2Burl、AccountName、SubAccountName)複製FRM118_R1的資料至FRM118_R1_DEL資料表
+                        string B2BUrl = formData.FRM119_D3[i].B2BUrl;
+                        string AccountName = formData.FRM119_D3[i].AccountName;
+                        string SubAccountName = formData.FRM119_D3[i].SubAccountName;
 
+                        if (formData.FRM119_D3[i].newB2BUrl != null) B2BUrl = formData.FRM119_D3[i].newB2BUrl;
+                        if (formData.FRM119_D3[i].newAccountName != null) AccountName = formData.FRM119_D3[i].newAccountName;
+                        if (formData.FRM119_D3[i].newSubAccountName != null) SubAccountName = formData.FRM119_D3[i].newSubAccountName;
+                        //複製刪除帳號的資料(FRM118_R1_DEL)：依據條件(CoCode、B2Burl、AccountName、SubAccountName)複製FRM118_R1的資料至FRM118_R1_DEL資料表
                         var sqlParams_DataCount_FRM118_R1_DEL = new//確認是否有FRM118_R1_DEL是否有新增
                         {
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R1_DEL = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -520,9 +533,9 @@ public class FRM119Service
                             var sqlParams_Insert_FRM118_R1_DEL = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName
                             };
                             var sql_Insert_FRM118_R1_DEL = string.Format(@"
                               INSERT  [TOPCO_BPM].[dbo].[FRM118_R1_DEL]
@@ -544,9 +557,9 @@ public class FRM119Service
                             var sqlParams_Del_FRM118_R1 = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName
                             };
                             var sql_Del_FRM118_R1 = string.Format(@"
                               DELETE [TOPCO_BPM].[dbo].[FRM118_R1]
@@ -559,9 +572,9 @@ public class FRM119Service
 
                         var sqlParams_DataCount_FRM118_R2 = new//確認是否有FRM118_R1_DEL是否有新增
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R2 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -573,9 +586,9 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R2 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 Status = "0"
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
@@ -589,13 +602,20 @@ public class FRM119Service
                     }
                     else if (formData.FRM119_D3[i].ChangeType == "3")//異動B2B網址
                     {
+                        string B2BUrl = formData.FRM119_D3[i].B2BUrl;
+                        string AccountName = formData.FRM119_D3[i].AccountName;
+                        string SubAccountName = formData.FRM119_D3[i].SubAccountName;
+
+                        if (formData.FRM119_D3[i].newB2BUrl != null) B2BUrl = formData.FRM119_D3[i].newB2BUrl;
+                        if (formData.FRM119_D3[i].newAccountName != null) AccountName = formData.FRM119_D3[i].newAccountName;
+                        if (formData.FRM119_D3[i].newSubAccountName != null) SubAccountName = formData.FRM119_D3[i].newSubAccountName;
                         //更新設定檔(FRM118_R1)：依據條件(CoCode、B2Burl、AccountName、SubAccountName),更新為異動後的B2B網址
                         var sqlParams_DataCount_FRM118_R1 = new//確認是否有FRM118_R1是否有新增
                         {
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R1 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -608,9 +628,9 @@ public class FRM119Service
                             var sqlParams_Update_FRM118_R1 = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_R1 = string.Format(@"
@@ -625,9 +645,9 @@ public class FRM119Service
                         //更新核准人員(FRM118_R2)：依據條件(B2Burl、AccountName、SubAccountName),更新為異動後的B2B網址
                         var sqlParams_DataCount_FRM118_R2 = new//確認是否有FRM118_R2是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R2 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -640,9 +660,9 @@ public class FRM119Service
                             var sqlParams_Update_FRM118_R2 = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_R2 = string.Format(@"
@@ -656,9 +676,9 @@ public class FRM119Service
                         //更新核准人員執行之作業範圍(FRM118_R2_D1)：依據條件(B2Burl、AccountName、SubAccountName),更新為異動後的B2B網址
                         var sqlParams_DataCount_FRM118_R2_D1 = new//確認是否有FRM118_R2_D1是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R2_D1 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -670,9 +690,9 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_D2_R1 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
                             var sql_Update_FRM118_D2_R1 = string.Format(@"
@@ -685,9 +705,9 @@ public class FRM119Service
                         //更新帳號上傳檔案(FRM118_R4)：依據條件(B2Burl、AccountName、SubAccountName, Status = 'Y'),更新為異動後的B2B網址
                         var sqlParams_DataCount_FRM118_R4 = new//確認是否有FRM118_R4是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName,
                             Status = "Y"
                         };
                         var sql_DataCount_FRM118_R4 = string.Format(@"
@@ -696,13 +716,14 @@ public class FRM119Service
                                     WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName AND [Status]=@Status
                                     ");
                         int DataCount_FRM118_R4 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_R4, sqlParams_DataCount_FRM118_R4);
+
                         if (DataCount_FRM118_R4 > 0)
                         {
                             var sqlParams_Update_FRM118_R4 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 Status = "Y",
                                 ChangeB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl
                             };
@@ -714,16 +735,33 @@ public class FRM119Service
 
                             ee.Query<string>(sql_Update_FRM118_R4, sqlParams_Update_FRM118_R4);
                         }
+                        for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
+                        {
+                            if (formData.FRM119_D3[i].CoCode == formData.FRM119_D3[j].CoCode &&
+                                formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
+                                formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
+                                formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                            {
+                                formData.FRM119_D3[j].newB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl;
+                            }
+                        }
                     }
                     else if (formData.FRM119_D3[i].ChangeType == "4")//異動帳號
                     {
+                        string B2BUrl = formData.FRM119_D3[i].B2BUrl;
+                        string AccountName = formData.FRM119_D3[i].AccountName;
+                        string SubAccountName = formData.FRM119_D3[i].SubAccountName;
+
+                        if (formData.FRM119_D3[i].newB2BUrl != null) B2BUrl = formData.FRM119_D3[i].newB2BUrl;
+                        if (formData.FRM119_D3[i].newAccountName != null) AccountName = formData.FRM119_D3[i].newAccountName;
+                        if (formData.FRM119_D3[i].newSubAccountName != null) SubAccountName = formData.FRM119_D3[i].newSubAccountName;
                         //更新設定檔(FRM118_R1)：依據條件(CoCode、B2Burl、AccountName、SubAccountName),更新為異動後的帳號總號及個別帳號
                         var sqlParams_DataCount_FRM118_R1 = new//確認是否有FRM118_R1是否有資料
                         {
                             CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R1 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -736,9 +774,9 @@ public class FRM119Service
                             var sqlParams_Update_FRM118_R1 = new
                             {
                                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
                                 ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
@@ -752,9 +790,9 @@ public class FRM119Service
                         //更新核准人員(FRM118_R2)：依據條件(B2Burl、AccountName、SubAccountName),更新為異動後的帳號總號及個別帳號
                         var sqlParams_DataCount_FRM118_R2 = new//確認是否有FRM118_R2是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R2 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -766,9 +804,9 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R2 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
                                 ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
@@ -782,9 +820,9 @@ public class FRM119Service
                         //更新核准人員執行之作業範圍(FRM118_R2_D1)：依據條件(B2Burl、AccountName、SubAccountName),更新為異動後的帳號總號及個別帳號
                         var sqlParams_DataCount_FRM118_R2_D1 = new//確認是否有FRM118_R2_D1是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R2_D1 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -796,9 +834,9 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R2_D1 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
                                 ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
                             };
@@ -812,9 +850,9 @@ public class FRM119Service
                         //更新帳號上傳檔案(FRM118_R4)：依據條件(B2Burl、AccountName、SubAccountName, Status = 'Y'),更新為異動後的帳號總號及個別帳號
                         var sqlParams_DataCount_FRM118_R4 = new//確認是否有FRM118_R4是否有資料
                         {
-                            B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                            AccountName = formData.FRM119_D3[i].AccountName,
-                            SubAccountName = formData.FRM119_D3[i].SubAccountName
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName
                         };
                         var sql_DataCount_FRM118_R4 = string.Format(@"
                                     SELECT COUNT(*) DataCount
@@ -826,9 +864,9 @@ public class FRM119Service
                         {
                             var sqlParams_Update_FRM118_R4 = new
                             {
-                                B2BUrl = formData.FRM119_D3[i].B2BUrl,
-                                AccountName = formData.FRM119_D3[i].AccountName,
-                                SubAccountName = formData.FRM119_D3[i].SubAccountName,
+                                B2BUrl = B2BUrl,
+                                AccountName = AccountName,
+                                SubAccountName = SubAccountName,
                                 Status = "Y",
                                 ChangeAccountName = formData.FRM119_D3[i].ChangeAccountName,
                                 ChangeSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName
@@ -840,9 +878,19 @@ public class FRM119Service
                                         ");
                             ee.Query<string>(sql_Update_FRM118_R4, sqlParams_Update_FRM118_R4);
                         }
+                        for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
+                        {
+                            if (formData.FRM119_D3[i].CoCode == formData.FRM119_D3[j].CoCode &&
+                                formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
+                                formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
+                                formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                            {
+                                formData.FRM119_D3[j].newAccountName = formData.FRM119_D3[i].ChangeAccountName;
+                                formData.FRM119_D3[j].newSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName;
+                            }
+                        }
                     }
                 }
-
                 ee.Commit();
                 return true;
             }

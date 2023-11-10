@@ -100,7 +100,7 @@
                             pos++;
                         }
 
-                    } 
+                    }
                 }
 
             }
@@ -263,16 +263,15 @@ function validationD2(data) {
 function validationD3(data) {
     var msg = '';
     var frm119_D3 = data['FormData']['FRM119_D3'];
-    var strRegex = "^((https|http|ftp|rtsp|mms)?://)"
-        + "?(([0-9a-zA-Z_!~*'().&=+$%-]+: )?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" //ftp的user@
-        + "(([0-9]{1,3}.){3}[0-9]{1,3}" // IP URL- 123.123.123.123
-        + "|" // allow IP和DOMAIN
-        + "([0-9a-zA-Z_!~*'()-]+.)*" // DOMAIN- www.
-        + "([0-9a-zA-Z][0-9a-zA-Z-]{0,61})?[0-9a-zA-Z]." // second DOMAIN
-        + "[a-z]{2,6})" // first level domain- .com or .museum
-        + "(:[0-9]{1,4})?" // port- :80
-        + "((/?)|" // a slash isn't required if there is no file name
-        + "(/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+/?)$";
+    var strRegex = "^((https|http|ftp|rtsp|mms)?:\\/\\/)?" +
+        "(([0-9a-zA-Z_!~*'().&=+$%-]+:)?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" + //ftp的user@
+        "(([0-9]{1,3}\\.){3}[0-9]{1,3}" + // IP URL- 123.123.123.123
+        "|" + // allow IP和DOMAIN
+        "([0-9a-zA-Z_!~*'()-]+\\.)*" + // DOMAIN- www.
+        "([0-9a-zA-Z][0-9a-zA-Z-]{0,61})?[0-9a-zA-Z]\\." + // second DOMAIN
+        "[a-z]{2,6})" + // first level domain- .com or .museum
+        "(:[0-9]{1,4})?" + // port- :80
+        "((\\/?)|(\\/[0-9a-zA-Z_!~*'().;?:@&=+$,%#-]+)+\\/?)$"; // a slash isn't required if there is no file name
 
     $("div[id=lblB2BNameTitle]").removeClass('font-red');
     $("span[id=lblChangeAccountNameTitle1]").removeClass('font-red');
@@ -289,7 +288,7 @@ function validationD3(data) {
     $("span[id=lblChangeSubAccountNameTitle1]").removeClass('font-red');
     $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
     $("div[id=gnoD3]").find('span').removeClass('font-red');
-    
+
     //確認是否有選取
 
     for (var i = 0; i < frm119_D3.length; i++) {
@@ -343,7 +342,7 @@ function validationD3(data) {
             if (msg != '')
                 return msg;
         } else if (!checkRepeatApply(frm119_D3[i]['B2BName'], frm119_D3[i]['ChangeType'], frm119_D3)) {//判斷是否有重複申請項目
-            msg += ("第 " + frm119_D3[i].RelationRowGuid + " 筆異動作業已重複申請！" + '\n');
+            msg += (validateMsg['checkRepeatApplyValue1'] + frm119_D3[i].RelationRowGuid + validateMsg['checkRepeatApplyValue2'] + '\n');
             result = false;
             $($("div[id=gnoD3]")[i]).find('span').addClass('font-red');
             if (msg != '')

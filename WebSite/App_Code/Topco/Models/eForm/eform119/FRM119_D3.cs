@@ -29,5 +29,11 @@ public class FRM119_D3
     public string ChangeContactEmail { get; set; }
     public string ChangeReason { get; set; }
 
+    public string newCoCode { get; set; }
+    public string newB2BUrl { get; set; }
+    public string newAccountName { get; set; }
+    public string newSubAccountName { get; set; }
+
+
 }
 

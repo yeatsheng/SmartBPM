@@ -626,6 +626,8 @@
                     txtChangeSubAccountNameValue: '<%= PageLangs.Get("eform119_validate_txtChangeSubAccountName","異動後個別帳號為必填！") %>',
                     txtChangeB2BUrlRegexValue: '<%= PageLangs.Get("eform119_validate_txtChangeB2BUrlRegexValue","異動後B2B網址格式不正確") %>',
                     UpdataWorkScopeItemValue: '<%= PageLangs.Get("eform119_validate_UpdataWorkScopeItemValue","已更新申請執行之作業範圍!") %>',
+                    checkRepeatApplyValue1: '<%= PageLangs.Get("eform119_validate_checkRepeatApplyValue1","第") %>',
+                    checkRepeatApplyValue2: '<%= PageLangs.Get("eform119_validate_checkRepeatApplyValue2","第2筆異動作業已重複申請！") %>'
                 };
 
                 //初始化WorkScopeItemName(TextBox)
