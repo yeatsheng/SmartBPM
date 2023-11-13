@@ -1189,18 +1189,29 @@ public class FRM036Service
         var suggestseq = "";
         var changecolumntype = new List<string>();
         var changecolumntypeseq=new List<int>();
+        var root = new Root();
+
+
+        var changeZReportMergeInputs = new List<ChangeZReportMergeInput>();
 
         if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3", "4" }.Any(x => formData.FRM036.ReportClass == x))
         {
             foreach (var d1 in formData.FRM036_D1)
             {
+                var changeReportItems = new List<ChangeReportItem>();
+                var changeZReportMergeInput = new ChangeZReportMergeInput();
                 forminstid = d1.FormInstID;
-                var d2docseq = 0;  //日期DocSeq初始為0
+                //var d2docseq = 0;  //日期DocSeq初始為0
                 changecolumntype.Clear();
                 changecolumntypeseq.Clear();
 
                 foreach (var d2 in formData.FRM036_D2)
                 {
+                    var changeReportDate = new ChangeReportDate();
+                    var changeReportProject = new ChangeReportProject();
+                    var changeReportItem = new ChangeReportItem();
+                    var changeReportContent = new ChangeReportContent();
+                    var changeReportSuggest = new ChangeReportSuggest();
                     if (d1.DocSeq == d2.ItemDocSeq)
                     {
                         changecolumntypestr = d2.ChangeColumnType;
@@ -1225,11 +1236,11 @@ public class FRM036Service
                             suggestseq = d2.DocSeq.ToString();
                         reportno = d1.ReportNo;
 
-                        changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
-                        changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
-                        var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
-                        if (index != -1)
-                            d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
+                        //changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
+                        //changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
+                        //var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
+                        //if (index != -1)
+                        //    d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
 
                         //目前這列的DocSeq>日期的DocSeq或日期DocSeq不等於0撈取異動日期，否則就撈取原始日期
                         
@@ -1242,23 +1253,44 @@ public class FRM036Service
 
                         if(formData.FRM036.CoCode.Equals("Z"))
                         {
-                            
-                            //switch (d2.ChangeColumnType)
-                            //{
-                            //    case "1":
-                            //        editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, d1.NewDocDate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
-                                    
-                            //        break;
-                            //    case "2":
-                            //        editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
-                            //        break;
-                            //    case "6":
-                            //        editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
-                            //        break;
-                            //    case "7":
-                            //        editResult = ChangeZReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, d2.DocSeq.ToString());
-                            //        break;
-                            //}
+                            switch (d2.ChangeColumnType)
+                            {
+                                case "1":
+                                    changeReportDate.DailyNo = d1.ReportNo;
+                                    changeReportDate.ChangedDate = d1.NewDocDate;
+                                    changeZReportMergeInput.ChangeReportDate = changeReportDate;
+                                    break;
+                                case "2":
+                                    changeReportProject.DailyNo = d1.ReportNo;
+                                    changeReportProject.ChangedProjectNo = d2.NewProjectNo;
+                                    changeZReportMergeInput.ChangeReportProject = changeReportProject;
+                                    changeReportItem.DocDate = d1.OldDocDate;
+                                    changeReportItem.SeriNo = d2.ReportSeriNo;
+                                    changeReportItem.Seq = d2.ReportSeq;
+                                    changeReportItem.ChangedWorkItem = "";
+                                    changeReportItem.ChangedSetNo = d2.NewSetNo;
+                                    changeReportItem.ChangedWorkType = d2.NewWorkType;
+                                    changeReportItem.ChangedWorkHour = d2.ChangeData3;
+                                    changeReportItems.Add(changeReportItem);
+                                    changeZReportMergeInput.ChangeReportItems = changeReportItems;
+                                    break;
+                                case "6":
+                                    changeReportContent.SeriNo = d2.ReportSeriNo;
+                                    changeReportContent.CoCode = formData.APP_EFORM_COMMON.Cocode;
+                                    changeReportContent.FormInstId = d1.FormInstID;
+                                    changeReportContent.DocSeq = d2.DocSeq.ToString();
+                                    changeReportContent.Tablename = "FRM036_D2";
+                                    changeZReportMergeInput.ChangeReportContent = changeReportContent;
+                                    break;
+                                case "7":
+                                    changeReportSuggest.SeriNo = d2.ReportSeriNo;
+                                    changeReportSuggest.CoCode = formData.APP_EFORM_COMMON.Cocode;
+                                    changeReportSuggest.FormInstId = d1.FormInstID;
+                                    changeReportSuggest.DocSeq = d2.DocSeq.ToString();
+                                    changeReportSuggest.Tablename = "FRM036_D2";
+                                    changeZReportMergeInput.ChangeReportSuggest = changeReportSuggest;
+                                    break;
+                            }
                         }
                         else
                         {
@@ -1281,13 +1313,19 @@ public class FRM036Service
                                     editResult = ChangeReportMerge(d2.ChangeColumnType, formData.APP_EFORM_COMMON.Cocode, reportno, docdate, newprojno, serino, seq, newjobtype, newworktype, changedata3, "", forminstid, d2.DocSeq.ToString());
                                     break;
                             }
-                        }                       
+                        }
                     }
                 }
-                editResult = ChangeZReportMerge(formData.APP_EFORM_COMMON.Cocode, reportno, d1.NewDocDate, d1.OldDocDate, newprojno, serino, seq, newworktype, changedata3, newsetno, forminstid, contentseq, suggestseq);
+
+                changeZReportMergeInputs.Add(changeZReportMergeInput);
+
                 if (changecolumntypestr.Equals("1"))
                     statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
             }
+
+            root.ChangeZReportMergeInputs = changeZReportMergeInputs;
+            var postdata = JsonConvert.SerializeObject(root);
+
         }
         if (!string.IsNullOrEmpty(statisticResult))
         {
@@ -2062,4 +2100,65 @@ class OriSignUsers
 {
     public string FormInstID { get; set; }
     public string EmpNo { get; set; }
+}
+
+
+
+
+
+
+
+
+
+
+
+public class ChangeReportDate
+{
+    public string DailyNo { get; set; }
+    public string ChangedDate { get; set; }
+}
+public class ChangeReportProject
+{
+    public string DailyNo { get; set; }
+    public string ChangedProjectNo { get; set; }
+    //public string ChangedProjectName { get; set; }
+}
+public class ChangeReportItem
+{
+    public string DocDate { get; set; }
+    public string SeriNo { get; set; }
+    public string Seq { get; set; }
+    public string ChangedWorkItem { get; set; }
+    public string ChangedSetNo { get; set; }
+    public string ChangedWorkType { get; set; }
+    public string ChangedWorkHour { get; set; }
+}
+public class ChangeReportContent
+{
+    public string SeriNo { get; set; }
+    public string CoCode { get; set; }
+    public string FormInstId { get; set; }
+    public string DocSeq { get; set; }
+    public string Tablename { get; set; }
+}
+public class ChangeReportSuggest
+{
+    public string SeriNo { get; set; }
+    public string CoCode { get; set; }
+    public string FormInstId { get; set; }
+    public string DocSeq { get; set; }
+    public string Tablename { get; set; }
+}
+public class ChangeZReportMergeInput
+{
+    public ChangeReportDate ChangeReportDate { get; set; }
+    public ChangeReportProject ChangeReportProject { get; set; }
+    public List<ChangeReportItem> ChangeReportItems { get; set; }
+    public ChangeReportContent ChangeReportContent { get; set; }
+    public ChangeReportSuggest ChangeReportSuggest { get; set; }
+}
+
+public class Root
+{
+    public List<ChangeZReportMergeInput> ChangeZReportMergeInputs { get; set; }
 }
