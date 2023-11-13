@@ -3,6 +3,7 @@
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
+    var coCode = YZSoft.LoginUser.CoCode;
     debugger
     $.ajax({
         type: 'Post',
@@ -80,7 +81,24 @@
             TOPCO.setFormValue('FRM010', 'DestinationUserD', destinationuserD);
         }
     }
-  
+   
+    var FormName='';
+
+    if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
+
+        if (data.FRM010.ReturnOriginalContractId.includes("2") && action == '送件') {
+
+            FormName = validateMsg['ReminderValue'] + validateMsg['FormNameValue'] + '(' + coCode + ')' + data.FRM010.Gist;
+            TOPCO.setValue('APP_EFORM_COMMON', 'Folio', FormName);
+        }
+    }
+    if (bpStation == '') {
+
+        FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
+    }
+    $('#uceFormHeader_hidFolio input').val(FormName);
+
+  debugger
     return true;
 }
 function validation(data) {
@@ -434,7 +452,8 @@ function validation(data) {
             }
         }
     }
-
+    
+    
     if (msg != '') alert(msg);
 
     return result;
@@ -677,7 +696,6 @@ function SealUseMethodChange(val, e, target) {
     var dtpBorrowDate = document.getElementById("dtpBorrowDate");
     var dtpExpectedReturnDate = document.getElementById("dtpExpectedReturnDate");
 
-   // if (validateMsg === undefined) return true;
 
     if (val == '1') {
 
@@ -1140,26 +1158,39 @@ function RecedeTXN(data) {
 
 function Gist() {
    
-    var tempData = $("#hfTempData").val();
-    var data;
-    var coCode;
-    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
-        data = JSON.parse(tempData);
-        coCode = data.APP_EFORM_COMMON.Cocode;
-    }
-    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
-        //退件的處理方式
-        data = Ext.decode(tempData);
-        coCode = data.APP_EFORM_COMMON.Cocode;
-    }
-    else {
+    //var tempData = $("#hfTempData").val();
+    //var data;
+    //var coCode;
+    //var FormName;
+    ////var tempData = $("#hfTempData").val();
+   
+    //if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+    //    data = JSON.parse(tempData);
+    //    coCode = data.APP_EFORM_COMMON.Cocode;
+    //}
+    //else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+    //    //退件的處理方式
+    //    data = Ext.decode(tempData);
+    //    coCode = data.APP_EFORM_COMMON.Cocode;
+    //}
+    //else {
 
-        coCode = YZSoft.LoginUser.CoCode;
-    }
+    //    coCode = YZSoft.LoginUser.CoCode;
+    //}
 
-    var FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
-    $('#uceFormHeader_hidFolio input').val(FormName);
+    //var bpStation = $("#hidBpStation").val();
     
+    
+    //if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
+
+    //    FormName = validateMsg['ReminderValue']+ validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
+    //}
+    //if (bpStation == '') {
+
+    //    FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
+    //}
+    //$('#uceFormHeader_hidFolio input').val(FormName);
+    //debugger
 }
 
 function ReturnOriginalContractId(val, e, target) {

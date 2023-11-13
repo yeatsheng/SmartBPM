@@ -572,7 +572,8 @@
                 FormNameValue: "<%= PageLangs.Get("eform010_validate_FormName","用印申請單") %>",
                 DocumentTypeIdValue: "<%= PageLangs.Get("eform010_validate_DocumentTypeId","請選擇用印種類！") %>",
                 SealTypeIdValue: "<%= PageLangs.Get("eform010_validate_SealTypeId","請選擇文件性質！") %>",
-                DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",           
+                DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",
+                ReminderValue: "<%= PageLangs.Get("EForm010_Reminder","（正本稽催）") %>",
                 
             };
                    
