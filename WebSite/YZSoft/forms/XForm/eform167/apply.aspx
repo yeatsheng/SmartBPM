@@ -1,0 +1,505 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<script runat="server">
+
+    public string DBMainApplyEmpno { get; set; }
+    public string DBMainApplyEmpname { get; set; }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        var formData = GetFormData<Form167Data>();
+        var masterTable = "FRM167";
+        var d1Table = "FRM167_D1";
+        var srv = new FRM167Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform167_FormName", "專利維護用印單");
+        lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "用印種類");
+        lblPrintType.Text = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "登錄印鑑");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform167_ApplicationNumber", "申請案號");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform167_Applicant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform167_Country", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform167_Patentname", "專利名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform167_Inventor", "發明人");
+        lblOwnerTitle.InnerText = PageLangs.Get("eform167_Owner", "所有權人");
+        lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_Own11111111111111111111111111111111111111111111er", "維護年度");
+        lblManualNameTitle.InnerText = PageLangs.Get("eform167_Patent_Specification", "專利說明書");
+        lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_Pa222222222222222222222222222222222222222222ion", "註冊案號");
+        //lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform167_Official_opinion_letter", "官方意見書");
+        //lblOfficalDocNameNote.Text = PageLangs.Get("eform167_Note1", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
+        lblMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform167_Defense_Option_Currency", "維護選項幣別");
+        lblPT_ROTitle.InnerText = PageLangs.Get("eform167_DefenseOptions", "維護選項");
+
+        atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
+        atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
+
+        txtPT_AdminMemo.XDataBind = txtPT_AdminMemo.GetBPMBindingString(masterTable);
+        ddlPT_ROCurrencyID.XDataBind = ddlPT_ROCurrencyID.GetBPMBindingString(masterTable);
+        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+        hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
+        hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
+        hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        txtPT_Replytotalcost.XDataBind = txtPT_Replytotalcost.GetBPMBindingString(d1Table);
+        txtPT_Replyofficialfee.XDataBind = txtPT_Replyofficialfee.GetBPMBindingString(d1Table);
+        txtPT_Replyagentfee.XDataBind = txtPT_Replyagentfee.GetBPMBindingString(d1Table);
+        txtPT_Replyofficefee.XDataBind = txtPT_Replyofficefee.GetBPMBindingString(d1Table);
+        txtPT_Replyotherfee.XDataBind = txtPT_Replyotherfee.GetBPMBindingString(d1Table);
+        txtPT_Replyother.XDataBind = txtPT_Replyother.GetBPMBindingString(d1Table);
+        var CoCode = "";
+        var IPR_ID = "";
+        if(formData != null && formData.FRM167.AttachFRM165CoCode!="")
+        {
+            CoCode = formData.FRM167.AttachFRM165CoCode;
+        }
+        else if (Request["CoCode"] != null)
+        {
+            CoCode = Request["CoCode"].ToString();
+            hidAttachFRM165CoCode.Text = CoCode;
+        }
+        if(formData != null && formData.FRM167.IPR_ID!="")
+        {
+            IPR_ID = formData.FRM167.IPR_ID;
+        }
+        else if (Request["IPR_ID"] != null)
+        {
+            IPR_ID = Request["IPR_ID"].ToString();
+            hidIPR_ID.Text = IPR_ID;
+        }
+        Bind(srv);
+        var DBMain = srv.GetMainFile(CoCode, IPR_ID);
+        if (DBMain.Rows.Count > 0)
+        {
+            var row = DBMain.Rows[0];
+            // hidAttachFRM165.Text = DB165.Rows[0]["FormInstID"].ToString();
+
+            lblNationName.Text = DBMain.Rows[0]["NationName"].ToString();
+            lblName.Text = DBMain.Rows[0]["PT_Name"].ToString();
+            lblInventor.Text = DBMain.Rows[0]["PT_Inventor"].ToString();
+            lblOwner.Text = DBMain.Rows[0]["PT_Owner"].ToString();
+            lblPT_ApplyCaseNo.Text = DBMain.Rows[0]["ApplyCaseNo"].ToString();
+            lblRegisterNo.Text = DBMain.Rows[0]["RegisterNo"].ToString();
+            lblMaintenYear.Text = DBMain.Rows[0]["PT_MaintainYear"].ToString();
+
+            DBMainApplyEmpno = Convert.ToString(row["SUser"]);
+            DBMainApplyEmpname = Convert.ToString(row["SUserName"]);
+
+        }
+        var DBPlatform = srv.DBPlatform(CoCode, IPR_ID);
+        if (DBPlatform.Rows.Count > 0)
+        {
+            lblManualName.Text = DBPlatform.Rows[0]["FileName"].ToString();
+        }
+        var ROCurrency = srv.GetROCurrency();
+        ddlPT_ROCurrencyID.Items.Add(new ListItem("", ""));
+        for (int i = 0; i < ROCurrency.Rows.Count; i++)
+        {
+            string CurrencyName = "";
+            switch(ROCurrency.Rows[i]["CurrencyName"].ToString())
+            {
+                case "新台幣":
+                    CurrencyName=PageLangs.Get("eform167_TWD", "新台幣");
+                    break;
+                case "美金":
+                    CurrencyName=PageLangs.Get("eform167_USD", "美金");
+                    break;
+                case "人民幣":
+                    CurrencyName=PageLangs.Get("eform167_CNY", "人民幣");
+                    break;
+                case "歐元":
+                    CurrencyName=PageLangs.Get("eform167_EUR", "歐元");
+                    break;
+                case "日圓":
+                    CurrencyName=PageLangs.Get("eform167_JPY", "日圓");
+                    break;
+                case "韓圜":
+                    CurrencyName=PageLangs.Get("eform167_KRW", "韓圜");
+                    break;
+                case "新加坡幣":
+                    CurrencyName=PageLangs.Get("eform167_SGD", "新加坡幣");
+                    break;
+                default:
+                    break;
+            }
+            ListItem listitem = new ListItem(CurrencyName, ROCurrency.Rows[i]["SID"].ToString());
+            ddlPT_ROCurrencyID.Items.Add(listitem);
+        }
+        hid2PT_Replyofficialfee.XDataBind = hid2PT_Replyofficialfee.GetBPMBindingString(d1Table);
+        hid2PT_Replyagentfee.XDataBind = hid2PT_Replyagentfee.GetBPMBindingString(d1Table);
+        hid2PT_Replyofficefee.XDataBind = hid2PT_Replyofficefee.GetBPMBindingString(d1Table);
+        hid2PT_Replyotherfee.XDataBind = hid2PT_Replyotherfee.GetBPMBindingString(d1Table);
+        hidPT_ROCurrency.Express = string.Format("javascript('PT_ROCurrencyChange',{0})", ddlPT_ROCurrencyID.XDataBind);
+        hid2PT_Replyofficialfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_Replyofficialfee.XDataBind);
+        hid2PT_Replyagentfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_Replyagentfee.XDataBind);
+        hid2PT_Replyofficefee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_Replyofficefee.XDataBind);
+        hid2PT_Replyotherfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtPT_Replyotherfee.XDataBind);
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM167Service srv)
+    {
+        atcApplyEmpno.DataSource = srv.GetApplyEmpno();
+        atcApplyEmpno.DataBind();
+    }
+
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform167.js?20231110211"></script>
+    <script src="../../scripts/numeral.min.js"></script>
+
+</head>
+<body>
+    <form runat="server">
+        <div class="bpm-form" runat="server">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <!-- 各表單內容 -->
+                    <div class="mt-4">
+
+                        <table class="table table-bordered ">
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblPrintTypeTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblPrintType" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                           <tr class="bg-white text-center">
+                                 <td class="table-secondary TBborder text-center align-middle col-2">
+                                     <span class="font-red">*</span>
+                                     <label id="lblApplyCaseNoTitle" runat="server" />
+                                 </td>
+                                 <td class="col-10 TBborder text-left align-middle">
+                                      <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel>
+                                 </td>
+                             </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblApplyEmpnoTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <div class="col-3 text-left" style="padding-top:5px">
+                                        <cc1:AutoComplete ID="atcApplyEmpno" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                    </div>
+
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblNationNameTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblNationName" runat="server"></aspxform:XLabel>  
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblNameTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblName" runat="server"></aspxform:XLabel> 
+
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblInventorTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblInventor" runat="server"></aspxform:XLabel> 
+
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblOwnerTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                   <aspxform:XLabel ID="lblOwner" runat="server"></aspxform:XLabel> 
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblMaintenYearTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblMaintenYear" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblManualNameTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> 
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblRegisterNoTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblRegisterNo" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblROCurrencyTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <div class="col-3 text-left">
+                                        <aspxform:XDropDownList ID="ddlPT_ROCurrencyID" runat="server">
+                                        </aspxform:XDropDownList>
+                                    </div>
+                                    <aspxform:XTextBox ID="hidPT_ROCurrency" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                                </td>
+                            </tr>
+                            <!------------明細UI---------------------->
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblPT_ROTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left">
+                                    <table id="tableD1" runat="server" class="table table-bordered">
+                                        <thead>
+                                            <tr class="text-center table-secondary d-none">
+
+                                                <td class="TBborder align-middle col-4">
+                                                    <aspxform:XLabel ID="lblDescName" runat="server"></aspxform:XLabel>
+                                                </td>
+                                                <td class="TBborder align-middle col-8">
+                                                    <aspxform:XLabel ID="lblType" runat="server"></aspxform:XLabel>
+                                                </td>
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="bg-white text-center">
+
+                                                <td class="text-center align-middle col-2 bg-LYellow">
+                                                    <label name="lblPT_RONOTitle"></label>
+                                                </td>
+                                                <td class="col-6 bg-min-gray text-left align-middle" style="padding: 0px;">
+                                                    <table>
+                                                        <tbody>
+                                                            <tr class="bg-white text-center">
+
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <label name="lblPT_ReplytotalcostTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <label name="about"></label>
+                                                                    <aspxform:XTextBox ID="txtPT_Replytotalcost" name="PT_ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <label name="dollar"></label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="bg-white text-center">
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <span class="font-red">*</span>
+                                                                    <label name="lblPT_ReplyofficialfeeTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <label name="about"></label>
+                                                                    <aspxform:XTextBox ID="txtPT_Replyofficialfee" name="PT_ROofficialfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <label name="dollar"></label>
+                                                                    <aspxform:XTextBox ID="hid2PT_Replyofficialfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="bg-white text-center">
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <span class="font-red">*</span>
+                                                                    <label name="lblPT_ReplyagentfeeTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <label name="about"></label>
+                                                                    <aspxform:XTextBox ID="txtPT_Replyagentfee" name="PT_ROagentfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <label name="dollar"></label>
+                                                                    <aspxform:XTextBox ID="hid2PT_Replyagentfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="bg-white text-center">
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <span class="font-red">*</span>
+                                                                    <label name="lblPT_ReplyofficefeeTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <label name="about"></label>
+                                                                    <aspxform:XTextBox ID="txtPT_Replyofficefee" name="PT_ROofficefee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <label name="dollar"></label>
+                                                                    <aspxform:XTextBox ID="hid2PT_Replyofficefee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="bg-white text-center">
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <span class="font-red">*</span>
+                                                                    <label name="lblPT_ReplyotherfeeTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <label name="about"></label>
+                                                                    <aspxform:XTextBox ID="txtPT_Replyotherfee" name="PT_ROotherfee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <label name="dollar"></label>
+                                                                    <aspxform:XTextBox ID="hid2PT_Replyotherfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="bg-white text-center">
+
+                                                                <td class="col-5 bg-min-gray text-left align-middle">
+                                                                    <span class="font-red">*</span>
+                                                                    <label name="lblPT_ReplyotherTitle"></label>
+                                                                </td>
+                                                                <td class="col-3 text-left align-middle">
+                                                                    <aspxform:XTextBox ID="txtPT_Replyother" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" ROW="2"  MaxLength="100"></aspxform:XTextBox>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+
+                                                </td>
+
+                                            </tr>
+
+
+                                        </tbody>
+                                    </table>
+
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblMemoTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XTextBox ID="txtPT_AdminMemo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                    </div>
+
+
+                    <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidAttachFRM165" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
+                </div>
+            </section>
+            <footer>
+            </footer>
+            <div>
+            </div>
+        </div>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                //送件前事件
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                //表單載入後事件
+                if (TOPCO.getUrlParams().IPR_ID !== undefined) TOPCO.setAutoComplete('atcApplyEmpno', '<%= DBMainApplyEmpname %>', '<%= DBMainApplyEmpno %>');
+                ApplyShowUI();
+                TOPCO.lockRejectForm();
+            });
+            validateMsg = {
+                RONO1Value: '<%= PageLangs.Get("eform167_ReplyOption1","放棄維護") %>',
+                RONO2Value: '<%= PageLangs.Get("eform167_ReplyOption2","同意維護") %>',
+
+                ROtotalcostValue: '<%= PageLangs.Get("eform167_TotalCost","總費用") %>',
+                AboutValue: '<%= PageLangs.Get("eform167_About","約") %>',
+                DollarValue: '<%= PageLangs.Get("eform167_Dollar","元") %>',
+                ROofficialfeeValue: '<%= PageLangs.Get("eform167_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
+                ROagentfeeValue: '<%= PageLangs.Get("eform167_Agentfee","代理人費用") %>',
+                ROofficefeeValue: '<%= PageLangs.Get("eform167_Officefee","事務所費用") %>',
+                ROotherfeeValue: '<%= PageLangs.Get("eform167_Otherfee","其他費用") %>',
+                ROotherValue: '<%= PageLangs.Get("eform167_Other","其他說明") %>',
+
+                NoApplyEmpnoValue: '<%= PageLangs.Get("eform167_validate_NoApplyEmpnoValue","申請人為必填！") %>',
+                NoApplyCaseNoValue: '<%= PageLangs.Get("eform167_validate_NoApplyCaseNoValue","申請案號為必填！") %>',
+                NoOfficalDocNameValue: '<%= PageLangs.Get("eform167_validate_NoOfficalDocNameValue","官方意見書為必填！") %>',
+                NoAdminMemoValue: '<%= PageLangs.Get("eform167_validate_NoAdminMemoValue","意見為必填！") %>',
+                NoROCurrencyIDValue: '<%= PageLangs.Get("eform167_validate_NoROCurrencyIDValue","答辯選項幣別為必填！") %>',
+
+                NoROofficialfeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
+                NoROagentfeeValue: '<%= PageLangs.Get("eform167_validate_NoROagentfeeValue","代理人費用為必填！") %>',
+                NoROofficefeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficefeeValue","事務所費用為必填！") %>',
+                NoROotherfeeValue: '<%= PageLangs.Get("eform167_validate_NoROotherfeeValue","其他費用為必填！") %>',
+                NoROotherValue: '<%= PageLangs.Get("eform167_validate_NoROotherValue","其他說明為必填！") %>',
+                NoFileValue: '<%= PageLangs.Get("eform167_validate_NoFileValue","請上傳官方意見書並且檔名標示官方意見書！") %>',
+                MathValue: '<%= PageLangs.Get("eform167_validate_MathValue","需為數字！") %>',
+                OverFlowValue: '<%= PageLangs.Get("eform167_validate_OverFlowValue","費用不符合！") %>',
+                
+            };
+        </script>
+    </form>
+</body>
+</html>
