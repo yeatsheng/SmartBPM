@@ -22,9 +22,6 @@
         Title = formName;
         uceFormHeader.FormName = formName;
 
-        // 多國語處理
-        InitializeLang();
-
         var formData = GetFormData<Form217Data>();
 
         txtVisitorCompany.XDataBind = txtVisitorCompany.GetBPMBindingString(masterTable);
@@ -55,24 +52,12 @@
         atcInterviewee.DataBind();
 
     }
-    /// <summary>
-    /// 初始化多語系
-    /// </summary>
-    private void InitializeLang()
-    {
-        //郵件來源
-        //foreach (ListItem listItem in rblMailSource.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm217_MailSource_{0}", listItem.Value), listItem.Text);
-        //}
-
-    }
 
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform217_FormName", "訪客登記表")%></title>
+    <title><%=PageLangs.Get("EFormName_217", "訪客登記表")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -82,7 +67,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311100001"></script>
+    <script src="../../scripts/eForm/eform217.js?202311130001"></script>
 </head>
 <body>
     <form runat="server">
@@ -127,7 +112,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitorCount", "訪客人數")%>
+                            <%=PageLangs.Get("EForm217_VisitorCount", "訪客人數")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitorCount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -155,7 +140,7 @@
                     </div>
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                          <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
@@ -182,15 +167,14 @@
     <script type="text/javascript">
 
         TOPCO.FnBeforeDraft = function (data) {
-            return DoTransaction(data);
+            return applyDoTransaction(data);
         }
 
         TOPCO.FnBeforeSubmit = function (data) {
-            return DoTransaction(data);
+            return applyDoTransaction(data);
         }
 
         TOPCO.FnsReady.push(function () {
-            debugger;
             //表單載入後事件
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
 

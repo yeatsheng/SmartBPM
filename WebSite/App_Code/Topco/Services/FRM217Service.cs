@@ -47,12 +47,12 @@ order by A.cocode,A.deptno,A.empno
     /// <returns></returns>
     public string GetAllUsersInStationB(Form217Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
         return nextUser;
     }
-
-
-    
+ 
 
 }

@@ -35,6 +35,7 @@ public class eForm217 : YZServiceHandler
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
         _frmSrv = new FRM217Service(_dbSrv);
+
     }
     public object DoTransaction(HttpContext context)
     {
@@ -42,20 +43,24 @@ public class eForm217 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form217Data>();
         var result = new FRM217DestinationUser();
         var bpStation = GetBPstation();
-        result.BpStation = bpStation;
-
         switch (bpStation)
         {
             case "":
-
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+
                 break;
             case "B":
+                break;
             case "C":
+                break;
             case "D":
-            case "Finish":
                 break;
 
+            case "Finish":
+                break;
+            default:
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                break;
         }
 
         return result;

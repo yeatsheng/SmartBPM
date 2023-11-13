@@ -21,14 +21,15 @@
         var formName = PageLangs.Get("EFormName_217", "訪客登記表");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+        hfBpStation.Value = bpStation;
+
         if (GetBPstation().Equals("D"))
         {
             dtpArrivalTime.Enabled = true;
             dtpLeaveTime.Enabled = true;
             txtVisitorID.Enabled = true;
         }
-        // 多國語處理
-        InitializeLang();
 
         var formData = GetFormData<Form217Data>();
 
@@ -41,25 +42,13 @@
         lblIntervieweeName.XDataBind = lblIntervieweeName.GetBPMBindingString(masterTable);
 
     }
-    
-    /// <summary>
-    /// 初始化多語系
-    /// </summary>
-    private void InitializeLang()
-    {
-        //郵件來源
-        //foreach (ListItem listItem in rblMailSource.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm217_MailSource_{0}", listItem.Value), listItem.Text);
-        //}
 
-    }
 
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("eform217_FormName", "訪客登記表")%></title>
+    <title><%=PageLangs.Get("EFormName_217", "訪客登記表")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
@@ -69,7 +58,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311100001"></script>
+    <script src="../../scripts/eForm/eform217.js?202311130005"></script>
 </head>
 <body>
     <form runat="server">
@@ -114,7 +103,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm001_VisitorCount", "訪客人數")%>
+                            <%=PageLangs.Get("EForm217_VisitorCount", "訪客人數")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblVisitorCount" runat="server"></aspxform:XLabel>
@@ -169,10 +158,13 @@
     <script type="text/javascript">
         TOPCO.FnBeforeDraft = function (data) {
             //暫存前事件
+            return approveDoTransaction(data);
         };
 
         TOPCO.FnBeforeSubmit = function (data) {
             //送件前事件
+            debugger;
+            return approveDoTransaction(data);
         };
 
         TOPCO.FnsReady.push(function () {
