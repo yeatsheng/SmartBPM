@@ -4,9 +4,9 @@
 <cc1:AutoComplete ID="atcChangeContact" TextField="empnamec" ValueField="empno"
     runat="server" SearchField="deptno,deptabbv,empno,empnamec" OnClientSelectedValueChanged="atcChangeContactValueChange">
     <Columns>
-        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="100px" Title="部門編號" />
-        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="120px" Title="部門名稱" />
-        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px" Title="工號" />
-        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="姓名" />
+        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="170px" Title="部門編號" />
+        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="160px" Title="部門名稱" />
+        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="120px" Title="工號" />
+        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="120px" Title="姓名" />
     </Columns>
 </cc1:AutoComplete>

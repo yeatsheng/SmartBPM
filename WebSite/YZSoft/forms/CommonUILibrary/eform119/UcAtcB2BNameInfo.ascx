@@ -6,7 +6,7 @@
     <Columns>
         <cc1:AutoCompleteColumn BaseFieldName="B2BName" HorizontalAlign="Left" Width="200px" Title="公司/網域名稱" />
         <cc1:AutoCompleteColumn BaseFieldName="B2BUrl" HorizontalAlign="Left" Width="250px" Title="B2B網址" />
-        <cc1:AutoCompleteColumn BaseFieldName="AccountName" HorizontalAlign="Center" Width="100px" Title="帳號總號" />
-        <cc1:AutoCompleteColumn BaseFieldName="SubAccountName" HorizontalAlign="Center" Width="100px" Title="個別帳號" />
+        <cc1:AutoCompleteColumn BaseFieldName="AccountName" HorizontalAlign="Center" Width="200px" Title="帳號總號" />
+        <cc1:AutoCompleteColumn BaseFieldName="SubAccountName" HorizontalAlign="Center" Width="140px" Title="個別帳號" />
     </Columns>
 </cc1:AutoComplete>

@@ -341,16 +341,17 @@ function validationD3(data) {
             $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
             if (msg != '')
                 return msg;
-        } else if (!checkRepeatApply(frm119_D3[i]['B2BName'], frm119_D3[i]['ChangeType'], frm119_D3)) {//判斷是否有重複申請項目
-            msg += (validateMsg['checkRepeatApplyValue1'] + frm119_D3[i].RelationRowGuid + validateMsg['checkRepeatApplyValue2'] + '\n');
-            result = false;
-            $($("div[id=gnoD3]")[i]).find('span').addClass('font-red');
-            if (msg != '')
-                return msg;
-        }
+        } 
     }
-
-    //異動窗口人員
+    var checkIndex = -1;
+    checkIndex = checkRepeatApply(frm119_D3);
+    if (checkIndex != -1) {
+        msg += (validateMsg['checkRepeatApplyValue1'] + (checkIndex + 1) + validateMsg['checkRepeatApplyValue2'] + '\n');
+        result = false;
+        $($("div[id=gnoD3]")[i]).find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
     return msg;
 }
 
@@ -870,16 +871,20 @@ function IsNaN(val, str, el) {
     return false;
 }
 //確認是否有重複申請項目
-function checkRepeatApply(b2bname, changeType, d) {
-    var CheckCount = 0;
-    for (var i = 0; i < d.length; i++) {
-        if (b2bname == d[i].B2BName && changeType == d[i].ChangeType) {
-            CheckCount++;
+function checkRepeatApply(d) {
+    var array = [];
+    for (let i = 0; i < d.length; i++) {
+        var checkCount = 0;
+        for (let j = 0; j < d.length; j++) {
+            if (d[i].B2BName == d[j].B2BName && d[i].ChangeType == d[j].ChangeType) {
+                checkCount++;
+            }
+        }
+        if (checkCount > 1) {
+            array[i] = true;
+        } else {
+            array[i] = false;
         }
     }
-    if (CheckCount > 1) {
-        return false;
-    } else {
-        return true;
-    }
-} 
+    return array.lastIndexOf(true);
+}
