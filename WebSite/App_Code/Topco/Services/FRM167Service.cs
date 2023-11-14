@@ -50,11 +50,8 @@ public class FRM167Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form167Data formData)
     {
-        var bpChainId = "supers-6";
-        if(formData.APP_EFORM_COMMON.Cocode=="H")
-        {
-            bpChainId = "supers-0";
-        }
+        var bpChainId = "supers-1";
+        
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM167.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM167.AttachFRM165CoCode, formData.FRM167.PT_ApplyEmpno), formData.FRM167.PT_ApplyEmpno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
