@@ -21,32 +21,38 @@
                 var d1Table = "FRM167_D1";
                 var srv = new FRM167Service(_dbSrv);
                 uceFormHeader.FormName = PageLangs.Get("eform167_FormName", "專利維護用印單");
-                lblAttachTitle.InnerText = PageLangs.Get("eform167_NewCaseAppForm", "新案申請單");
+                lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "用印種類");
+                lblPrintType.Text = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "登錄印鑑");
+                lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform167_ApplicationNumber", "申請案號");
                 lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform167_Applicant", "申請人");
                 lblNationNameTitle.InnerText = PageLangs.Get("eform167_Country", "國別");
                 lblNameTitle.InnerText = PageLangs.Get("eform167_Patentname", "專利名稱");
                 lblInventorTitle.InnerText = PageLangs.Get("eform167_Inventor", "發明人");
                 lblOwnerTitle.InnerText = PageLangs.Get("eform167_Owner", "所有權人");
+                lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_Own11111111111111111111111111111111111111111111er", "維護年度");
                 lblManualNameTitle.InnerText = PageLangs.Get("eform167_Patent_Specification", "專利說明書");
-                lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform167_ApplicationNumber", "申請案號");
-                lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform167_Official_opinion_letter", "官方意見書");
-                lblAdminMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
-                lblROCurrencyTitle.InnerText = PageLangs.Get("eform167_Defense_Option_Currency", "答辯選項幣別");
-                lblPT_ROTitle.InnerText = PageLangs.Get("eform167_DefenseOptions", "答辯選項");
-                rdoReplyOption1.Text = PageLangs.Get("eform167_ReplyOption1", "放棄答辯，本申請案結案");
-                rdoReplyOption2.Text = PageLangs.Get("eform167_ReplyOption2", "同意答辯");
-                rdoReplyOption3.Text = PageLangs.Get("eform167_ReplyOption3", "由事務所提供進一步意見");
+                lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_Pa222222222222222222222222222222222222222222ion", "註冊案號");
+               
+                
+                lblMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
+                lblROCurrencyTitle.InnerText = PageLangs.Get("eform167_Defense_Option_Currency", "維護選項幣別");
+                lblPT_ROTitle.InnerText = PageLangs.Get("eform167_DefenseOptions", "維護選項");
+                rdoReplyOption1.Text = PageLangs.Get("eform167_ReplyOption1", "放棄維護");
+                rdoReplyOption2.Text = PageLangs.Get("eform167_ReplyOption2", "同意維護");
+
                 lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
                 lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-                lblPT_OfficalDocName.XDataBind = lblPT_OfficalDocName.GetBPMBindingString(masterTable);
-                uctPT_AdminMemo.XDataBind = uctPT_AdminMemo.GetBPMBindingString(masterTable);
+
+             //  lblMaintenYear.XDataBind = lblMaintenYear.GetBPMBindingString(masterTable);
+
                 lblPT_ROCurrency.XDataBind = lblPT_ROCurrency.GetBPMBindingString(masterTable);
                 rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
                 rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
-                rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
+  //              rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
                 hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
                 hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
                 hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
+                uctPT_Memo.XDataBind = uctPT_Memo.GetBPMBindingString(masterTable);
 
                 tableD1.SetGridAttr(d1Table);
                 txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -67,32 +73,30 @@
                     IPR_ID = formData.FRM167.IPR_ID;
                     hidIPR_ID.Text = IPR_ID;
                 }
-                var DB165 = srv.GetAttach(CoCode, IPR_ID);
-                if (DB165.Rows.Count > 0)
+                var DBMain = srv.GetMainFile(CoCode, IPR_ID);
+                if (DBMain.Rows.Count > 0)
                 {
-                    var row = DB165.Rows[0];
-                    lblAttach.NavigateUrl = DB165.Rows[0]["FormUrl"].ToString();
-                    lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
 
-                    lblNationName.Text = DB165.Rows[0]["PT_NationName"].ToString();
-                    lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
-                    lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
-                    lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-                    lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
-
+                    lblNationName.Text = DBMain.Rows[0]["NationName"].ToString();
+                    lblName.Text = DBMain.Rows[0]["PT_Name"].ToString();
+                    lblInventor.Text = DBMain.Rows[0]["PT_Inventor"].ToString();
+                    lblOwner.Text = DBMain.Rows[0]["PT_Owner"].ToString();
+                    lblPT_ApplyCaseNo.Text = DBMain.Rows[0]["ApplyCaseNo"].ToString();
+                    lblRegisterNo.Text = DBMain.Rows[0]["RegisterNo"].ToString();
+                    lblMaintenYear.Text = DBMain.Rows[0]["PT_MaintainYear"].ToString();
 
                 }
                 if (GetBPstation().Equals("A"))
                 {
                     hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
                     hidReplyOption2.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption2.XDataBind);
-                    hidReplyOption3.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption3.XDataBind);
+
                 }
                 else
                 {
                     rdoReplyOption1.Enabled = false;
                     rdoReplyOption2.Enabled = false;
-                    rdoReplyOption3.Enabled = false;
+
                 }
                 hidBpStation.Value = GetBPstation();
 
@@ -139,11 +143,18 @@
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
 
-                                    <label id="lblAttachTitle" runat="server" />
+                                    <label id="lblPrintTypeTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblPrintType" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-
-                                    <aspxform:XHyperLink ID="lblAttach" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                    <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -199,6 +210,15 @@
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
 
+                                    <label id="lblMaintenYearTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblMaintenYear" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
@@ -206,31 +226,17 @@
 
                                 </td>
                             </tr>
+
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <label id="lblApplyCaseNoTitle" runat="server" />
+                                    <span class="font-red">*</span>
+                                    <label id="lblRegisterNoTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel>  
-                                </td>
-                            </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <label id="lblOfficalDocNameTitle" runat="server" />
-                                </td>
-                                <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblPT_OfficalDocName" runat="server"></aspxform:XLabel>  
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblRegisterNo" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
-                            <tr class="bg-white text-center">
-                                <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <label id="lblAdminMemoTitle" runat="server" />
-                                </td>
-                                <td class="col-10 TBborder text-left">
-                                    <uc3:ucHtmlText ID="uctPT_AdminMemo" runat="server" />   
-                                    
-                                </td>
-                            </tr>
+                           
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
                                     <label id="lblROCurrencyTitle" runat="server" />
@@ -369,7 +375,16 @@
 
                                 </td>
                             </tr>
-
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <label id="lblMemoTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                     <uc3:ucHtmlText ID="uctPT_Memo" runat="server" />      
+                                  
+                                </td>
+                            </tr>
                         </table>
 
 
