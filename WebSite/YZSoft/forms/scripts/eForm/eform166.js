@@ -348,18 +348,24 @@ function ApproveShowUI() {
         }
     }
 
-    var ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var ROagentfee = $("div[name=PT_ROagentfee] input");
-    var ROofficefee = $("div[name=PT_ROofficefee] input");
-    var ROotherfee = $("div[name=PT_ROotherfee] input");
-    var ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+    var PT_ROofficialfee = $("div[name=PT_ROofficialfee] input");
+    var PT_ROagentfee = $("div[name=PT_ROagentfee] input");
+    var PT_ROofficefee = $("div[name=PT_ROofficefee] input");
+    var PT_ROotherfee = $("div[name=PT_ROotherfee] input");
+    var PT_ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+
+    var ROofficialfee = $("div[name=ROofficialfee] input");
+    var ROagentfee = $("div[name=ROagentfee] input");
+    var ROofficefee = $("div[name=ROofficefee] input");
+    var ROotherfee = $("div[name=ROotherfee] input");
+    var ROtotalcostValue = $("div[name=ROtotalcost] input");
     var rows = ROofficialfee.length;
     for (var i = 0; i < rows; i++) {
-        ROtotalcostValue.eq(i).val(Thousands(ROtotalcostValue.eq(i).val()));
-        ROofficialfee.eq(i).val(Thousands(ROofficialfee.eq(i).val()));
-        ROagentfee.eq(i).val(Thousands(ROagentfee.eq(i).val()));
-        ROofficefee.eq(i).val(Thousands(ROofficefee.eq(i).val()));
-        ROotherfee.eq(i).val(Thousands(ROotherfee.eq(i).val()));
+        ROtotalcostValue.eq(i).val(Thousands(PT_ROtotalcostValue.eq(i).val()));
+        ROofficialfee.eq(i).val(Thousands(PT_ROofficialfee.eq(i).val()));
+        ROagentfee.eq(i).val(Thousands(PT_ROagentfee.eq(i).val()));
+        ROofficefee.eq(i).val(Thousands(PT_ROofficefee.eq(i).val()));
+        ROotherfee.eq(i).val(Thousands(PT_ROotherfee.eq(i).val()));
     }
 }
 function ReplyOptionChange(val, str, el) {

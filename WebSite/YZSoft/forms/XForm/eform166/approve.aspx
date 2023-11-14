@@ -49,11 +49,16 @@
                 hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
 
                 tableD1.SetGridAttr(d1Table);
-                txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
-                txtPT_ROofficialfee.XDataBind = txtPT_ROofficialfee.GetBPMBindingString(d1Table);
-                txtPT_ROagentfee.XDataBind = txtPT_ROagentfee.GetBPMBindingString(d1Table);
-                txtPT_ROofficefee.XDataBind = txtPT_ROofficefee.GetBPMBindingString(d1Table);
-                txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
+                txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
+                txt2PT_ROofficialfee.XDataBind = txt2PT_ROofficialfee.GetBPMBindingString(d1Table);
+                txt2PT_ROagentfee.XDataBind = txt2PT_ROagentfee.GetBPMBindingString(d1Table);
+                txt2PT_ROofficefee.XDataBind = txt2PT_ROofficefee.GetBPMBindingString(d1Table);
+                txt2PT_ROotherfee.XDataBind = txt2PT_ROotherfee.GetBPMBindingString(d1Table);
+                hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
+                hidPT_ROofficialfee.XDataBind = hidPT_ROofficialfee.GetBPMBindingString(d1Table);
+                hidPT_ROagentfee.XDataBind = hidPT_ROagentfee.GetBPMBindingString(d1Table);
+                hidPT_ROofficefee.XDataBind = hidPT_ROofficefee.GetBPMBindingString(d1Table);
+                hidPT_ROotherfee.XDataBind = hidPT_ROotherfee.GetBPMBindingString(d1Table);
                 uctPT_ROother.XDataBind = uctPT_ROother.GetBPMBindingString(d1Table);
                 var CoCode = "";
                 var IPR_ID = "";
@@ -277,8 +282,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROtotalcost" name="PT_ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROtotalcost" name="ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
+                                                                     <aspxform:XTextBox ID="hidPT_ROtotalcost" name="PT_ROtotalcost" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
@@ -288,9 +294,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROofficialfee" name="PT_ROofficialfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROofficialfee" name="ROofficialfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-                                                                   
+                                                                   <aspxform:XTextBox ID="hidPT_ROofficialfee" name="PT_ROofficialfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
@@ -300,9 +306,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROagentfee" name="PT_ROagentfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROagentfee" name="ROagentfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-                                                                    
+                                                                    <aspxform:XTextBox ID="hidPT_ROagentfee" name="PT_ROagentfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
@@ -312,9 +318,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROofficefee" name="PT_ROofficefee" runat="server"  TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROofficefee" name="ROofficefee" runat="server"  TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-
+                                                                     <aspxform:XTextBox ID="hidPT_ROofficefee" name="PT_ROofficefee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
@@ -324,9 +330,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROotherfee" name="PT_ROotherfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROotherfee" name="ROotherfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-
+                                                                     <aspxform:XTextBox ID="hidPT_ROotherfee" name="PT_ROotherfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
