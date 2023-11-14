@@ -11,7 +11,7 @@ using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
-
+using System.Collections.Generic;
 /// <summary>
 /// FRM119Service 的摘要描述
 /// </summary>
@@ -735,16 +735,6 @@ public class FRM119Service
 
                             ee.Query<string>(sql_Update_FRM118_R4, sqlParams_Update_FRM118_R4);
                         }
-                        for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
-                        {
-                            if (formData.FRM119_D3[i].CoCode == formData.FRM119_D3[j].CoCode &&
-                                formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
-                                formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
-                                formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
-                            {
-                                formData.FRM119_D3[j].newB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl;
-                            }
-                        }
                     }
                     else if (formData.FRM119_D3[i].ChangeType == "4")//異動帳號
                     {
@@ -878,17 +868,6 @@ public class FRM119Service
                                         ");
                             ee.Query<string>(sql_Update_FRM118_R4, sqlParams_Update_FRM118_R4);
                         }
-                        for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
-                        {
-                            if (formData.FRM119_D3[i].CoCode == formData.FRM119_D3[j].CoCode &&
-                                formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
-                                formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
-                                formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
-                            {
-                                formData.FRM119_D3[j].newAccountName = formData.FRM119_D3[i].ChangeAccountName;
-                                formData.FRM119_D3[j].newSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName;
-                            }
-                        }
                     }
                 }
                 ee.Commit();
@@ -905,7 +884,45 @@ public class FRM119Service
         }
 
     }
-
+    /// <summary>
+    /// 整理多筆異動項目資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public Form119Data form119_D3Data(Form119Data formData)
+    {
+        for (int i = 0; i < formData.FRM119_D3.Count; i++)
+        {
+            if (formData.FRM119_D3[i].ChangeType == "3")//異動網址
+            {
+                formData.FRM119_D3[i].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[i].B2BUrl);
+                for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
+                {
+                    formData.FRM119_D3[j].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[j].B2BUrl);
+                    if (
+                        formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
+                        formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
+                        formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                    {
+                        formData.FRM119_D3[j].newB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl;
+                    }
+                }
+            }
+            else if (formData.FRM119_D3[i].ChangeType == "4")//異動帳號
+                for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
+                {
+                    if (
+                        formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
+                        formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
+                        formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                    {
+                        formData.FRM119_D3[j].newAccountName = formData.FRM119_D3[i].ChangeAccountName;
+                        formData.FRM119_D3[j].newSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName;
+                    }
+                }
+        }
+        return formData;
+    }
 
     #endregion
 

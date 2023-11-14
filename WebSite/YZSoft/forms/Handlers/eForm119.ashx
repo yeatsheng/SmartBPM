@@ -116,7 +116,9 @@ public class eForm119 : YZServiceHandler
         }
         else if (formData.FRM119.ApplyType == "2")
         {
-            checkType = _frmSrv.insertSQLApplyType2(formData);
+            Form119Data dtat = new Form119Data();
+            dtat = _frmSrv.form119_D3Data(formData);
+            checkType = _frmSrv.insertSQLApplyType2(dtat);
         }
         return new { checkType };
     }
