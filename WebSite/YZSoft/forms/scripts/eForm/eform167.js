@@ -1,6 +1,6 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
-
+    debugger;
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
     TOPCO.tempData = data;
@@ -59,8 +59,8 @@ function validation(data) {
     $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
     $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
     $("label[id=lblOfficalDocNameTitle]").removeClass('font-red');
-    $("label[id=lblAdminMemoTitle]").removeClass('font-red');
-    $("label[id=lblROCurrencyTitle]").removeClass('font-red');
+    $("label[id=lblMemoTitle]").removeClass('font-red');
+    $("label[id=lblReplyCurrencyTitle]").removeClass('font-red');
 
     if (frm167['PT_ApplyEmpno'] == '' || frm167['PT_ApplyEmpno'].trim().length == 0) {
         msg += validateMsg['NoApplyEmpnoValue'] + '\n';
@@ -75,47 +75,21 @@ function validation(data) {
         if (msg != '') alert(msg);
 
         return false;
-    }
-    if (frm167['PT_OfficalDocName'] == '' || frm167['PT_OfficalDocName'].trim().length == 0) {
-        msg += validateMsg['NoOfficalDocNameValue'] + '\n';
-        $("label[id=lblOfficalDocNameTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-    if (frm167['PT_AdminMemo'] == '' || frm167['PT_AdminMemo'].trim().length == 0) {
-        msg += validateMsg['NoAdminMemoValue'] + '\n';
-        $("label[id=lblAdminMemoTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-    if (frm167['PT_ROCurrencyID'] == '') {
-        msg += validateMsg['NoROCurrencyIDValue'] + '\n';
-        $("label[id=lblROCurrencyTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    var File = $('#uceFormFileUpload_attAttachFiles').children().children().children();
-    if (File.length-1 <= 0) {
-        result = false;
-    }
-    else {
-        result = false; 
-        for (var i = 0; i < File.length - 1; i++) {
-            if (File.eq(i).text().substring(0, File.eq(i).text().lastIndexOf('-'))  == frm167['PT_OfficalDocName'].toString()) {
-                result = true;
-                break;
-            }
-            
-        }
-    }
-    if (result == false) {
-        msg += validateMsg['NoFileValue'] + '\n';
-        if (msg != '') alert(msg);
-        return false;
-    }
+    }  
    
+    if (frm167['PT_ReplyCurrencyID'] == '') {
+        msg += validateMsg['NoReplyCurrencyIDValue'] + '\n';
+        $("label[id=lblReplyCurrencyTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    //if (frm167['PT_Memo'] == '' || frm167['PT_Memo'].trim().length == 0) {
+    //    msg += validateMsg['NoAdminMemoValue'] + '\n';
+    //    $("label[id=lblMemoTitle]").addClass('font-red');
+    //    if (msg != '') alert(msg);
+
+    //    return false;
+    //}
     return result;
 }
 function approvevalidation(data) {
@@ -138,50 +112,50 @@ function validationD1(data) {
     var msg = '';
     var frm167_D1 = data['FormData']['FRM167_D1'];
 
-    $("label[name=lblPT_ROofficialfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROagentfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROofficefeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROotherfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROotherTitle]").removeClass('font-red');
+    $("label[name=lblPT_ReplyofficialfeeTitle]").removeClass('font-red');
+    $("label[name=lblPT_ReplyagentfeeTitle]").removeClass('font-red');
+    $("label[name=lblPT_ReplyofficefeeTitle]").removeClass('font-red');
+    $("label[name=lblPT_ReplyotherfeeTitle]").removeClass('font-red');
+    $("label[name=lblPT_ReplyotherTitle]").removeClass('font-red');
    
     for (var i = 0; i < frm167_D1.length; i++) {
-        if (frm167_D1[i].PT_ROofficialfee == '' || frm167_D1[i].PT_ROofficialfee.trim().length == 0) {
+        if (frm167_D1[i].PT_Replyofficialfee == '' || frm167_D1[i].PT_Replyofficialfee.trim().length == 0) {
             result = false;
-            msg += validateMsg['NoROofficialfeeValue'] + '\n';
-            $("label[name=lblPT_ROofficialfeeTitle]").eq(i).addClass('font-red');
+            msg += validateMsg['NoReplyofficialfeeValue'] + '\n';
+            $("label[name=lblPT_ReplyofficialfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm167_D1[i].PT_ROagentfee == '' || frm167_D1[i].PT_ROagentfee.trim().length == 0) {
+        if (frm167_D1[i].PT_Replyagentfee == '' || frm167_D1[i].PT_Replyagentfee.trim().length == 0) {
             result = false;
-            msg += validateMsg['NoROagentfeeValue'] + '\n';
-            $("label[name=lblPT_ROagentfeeTitle]").eq(i).addClass('font-red');
+            msg += validateMsg['NoReplyagentfeeValue'] + '\n';
+            $("label[name=lblPT_ReplyagentfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm167_D1[i].PT_ROofficefee == '' || frm167_D1[i].PT_ROofficefee.trim().length == 0) {
+        if (frm167_D1[i].PT_Replyofficefee == '' || frm167_D1[i].PT_Replyofficefee.trim().length == 0) {
             result = false;
-            msg += validateMsg['NoROofficefeeValue'] + '\n';
-            $("label[name=lblPT_ROofficefeeTitle]").eq(i).addClass('font-red');
+            msg += validateMsg['NoReplyofficefeeValue'] + '\n';
+            $("label[name=lblPT_ReplyofficefeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
        
-        if (frm167_D1[i].PT_ROotherfee == '' || frm167_D1[i].PT_ROotherfee.trim().length == 0) {
+        if (frm167_D1[i].PT_Replyotherfee == '' || frm167_D1[i].PT_Replyotherfee.trim().length == 0) {
             result = false;
-            msg += validateMsg['NoROotherfeeValue'] + '\n';
-            $("label[name=lblPT_ROotherfeeTitle]").eq(i).addClass('font-red');
+            msg += validateMsg['NoReplyotherfeeValue'] + '\n';
+            $("label[name=lblPT_ReplyotherfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm167_D1[i].PT_ROother == '' || frm167_D1[i].PT_ROother.trim().length == 0) {
+        if (frm167_D1[i].PT_Replyother == '' || frm167_D1[i].PT_Replyother.trim().length == 0) {
             result = false;
-            msg += validateMsg['NoROotherValue'] + '\n';
-            $("label[name=lblPT_ROotherTitle]").eq(i).addClass('font-red');
+            msg += validateMsg['NoReplyotherValue'] + '\n';
+            $("label[name=lblPT_ReplyotherTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -192,7 +166,7 @@ function validationD1(data) {
     return result;
 }
 
-function PT_ROCurrencyChange(val, str, el) {
+function PT_ReplyCurrencyChange(val, str, el) {
     return $(el).parent().find('select option:selected').text();
 }
 function ApplyShowUI() {
@@ -201,26 +175,26 @@ function ApplyShowUI() {
     if (grid.getBlockCountDom() <= 1) {
         grid.appendBlock(1);//增加2行明細
     }
-    let RONO = $("label[name=lblPT_RONOTitle]");
-    let ROtotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
-    let ROofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
-    let ROagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
-    let ROofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
-    let ROotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
-    let ROotherValue = $("label[name=lblPT_ReplyotherTitle]");
+    let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
+    let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
+    let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
+    let ReplyagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
+    let ReplyofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
+    let ReplyotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
+    let ReplyotherValue = $("label[name=lblPT_ReplyotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
     
-    RONO[0].innerText = validateMsg['RONO1Value'];
-    RONO[1].innerText = validateMsg['RONO2Value'];
+    ReplyNO[0].innerText = validateMsg['ReplyNO1Value'];
+    ReplyNO[1].innerText = validateMsg['ReplyNO2Value'];
     
-    for (var i = 0; i < ROtotalcost.length; i++) {
-        ROtotalcost[i].innerText = validateMsg['ROtotalcostValue'];
-        ROofficialfeeValue[i].innerText = validateMsg['ROofficialfeeValue'];
-        ROagentfeeValue[i].innerText = validateMsg['ROagentfeeValue'];
-        ROofficefeeValue[i].innerText = validateMsg['ROofficefeeValue'];
-        ROotherfeeValue[i].innerText = validateMsg['ROotherfeeValue'];
-        ROotherValue[i].innerText = validateMsg['ROotherValue'];
+    for (var i = 0; i < Replytotalcost.length; i++) {
+        Replytotalcost[i].innerText = validateMsg['ReplytotalcostValue'];
+        ReplyofficialfeeValue[i].innerText = validateMsg['ReplyofficialfeeValue'];
+        ReplyagentfeeValue[i].innerText = validateMsg['ReplyagentfeeValue'];
+        ReplyofficefeeValue[i].innerText = validateMsg['ReplyofficefeeValue'];
+        ReplyotherfeeValue[i].innerText = validateMsg['ReplyotherfeeValue'];
+        ReplyotherValue[i].innerText = validateMsg['ReplyotherValue'];
     }
     
     for (var i = 0; i < about.length; i++) {
@@ -232,72 +206,72 @@ function ApplyShowUI() {
 function txtcaltotalcost(val, str, el) {
   
     var MaxValue = 99999999.5;
-    var ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var ROagentfee = $("div[name=PT_ROagentfee] input");
-    var ROofficefee = $("div[name=PT_ROofficefee] input");
-    var ROotherfee = $("div[name=PT_ROotherfee] input");
-    var Totalcost = $("div[name=ROtotalcost] input");
-    var ROtotalcost = $("div[name=PT_ROtotalcost] input");
-    var rows = ROofficialfee.length;
+    var Replyofficialfee = $("div[name=PT_Replyofficialfee] input");
+    var Replyagentfee = $("div[name=PT_Replyagentfee] input");
+    var Replyofficefee = $("div[name=PT_Replyofficefee] input");
+    var Replyotherfee = $("div[name=PT_Replyotherfee] input");
+    var Totalcost = $("div[name=Replytotalcost] input");
+    var Replytotalcost = $("div[name=PT_Replytotalcost] input");
+    var rows = Replyofficialfee.length;
     for (var i = 0; i < rows; i++) {
         var Total = numeral(0);
-        var ROofficialfeeValue = Number(ROofficialfee.eq(i).val());
-        if (isNaN(ROofficialfeeValue) != true) {
-            Total.add(ROofficialfeeValue);
-            if (ROofficialfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                ROofficialfee.eq(i).val('');
-                alert(validateMsg['ROofficialfeeValue'] + validateMsg['OverFlowValue'] + '\n');
+        var ReplyofficialfeeValue = Number(Replyofficialfee.eq(i).val());
+        if (isNaN(ReplyofficialfeeValue) != true) {
+            Total.add(ReplyofficialfeeValue);
+            if (ReplyofficialfeeValue >= MaxValue || Total.value() >= MaxValue) {
+                Replyofficialfee.eq(i).val('');
+                alert(validateMsg['ReplyofficialfeeValue'] + validateMsg['OverFlowValue'] + '\n');
                 return false;
             }      
            
         }
         else {
-            ROofficialfee.eq(i).val('');
-            alert(validateMsg['ROofficialfeeValue'] +validateMsg['MathValue'] + '\n');
+            Replyofficialfee.eq(i).val('');
+            alert(validateMsg['ReplyofficialfeeValue'] +validateMsg['MathValue'] + '\n');
         }
-        var ROagentfeeValue = Number(ROagentfee.eq(i).val());
-        if (isNaN(ROagentfeeValue) != true) {
-            Total.add(ROagentfeeValue);
-            if (ROagentfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                ROagentfee.eq(i).val('');
-                alert(validateMsg['ROagentfeeValue'] + validateMsg['OverFlowValue'] + '\n');
+        var ReplyagentfeeValue = Number(Replyagentfee.eq(i).val());
+        if (isNaN(ReplyagentfeeValue) != true) {
+            Total.add(ReplyagentfeeValue);
+            if (ReplyagentfeeValue >= MaxValue || Total.value() >= MaxValue) {
+                Replyagentfee.eq(i).val('');
+                alert(validateMsg['ReplyagentfeeValue'] + validateMsg['OverFlowValue'] + '\n');
                 return false;
             }            
             
         }
         else {
-            ROagentfee.eq(i).val('');
-            alert(validateMsg['ROagentfeeValue'] + validateMsg['MathValue'] + '\n');
+            Replyagentfee.eq(i).val('');
+            alert(validateMsg['ReplyagentfeeValue'] + validateMsg['MathValue'] + '\n');
         }
-        var ROofficefeeValue = Number(ROofficefee.eq(i).val());
-        if (isNaN(ROofficefeeValue) != true) {
-            Total.add(ROofficefeeValue);
-            if (ROofficefeeValue >= MaxValue || Total.value() >= MaxValue) {
-                ROofficefee.eq(i).val('');
-                alert(validateMsg['ROofficefeeValue'] + validateMsg['OverFlowValue'] + '\n');
+        var ReplyofficefeeValue = Number(Replyofficefee.eq(i).val());
+        if (isNaN(ReplyofficefeeValue) != true) {
+            Total.add(ReplyofficefeeValue);
+            if (ReplyofficefeeValue >= MaxValue || Total.value() >= MaxValue) {
+                Replyofficefee.eq(i).val('');
+                alert(validateMsg['ReplyofficefeeValue'] + validateMsg['OverFlowValue'] + '\n');
                 return false;
             }                     
         }
         else {
-            ROofficefee.eq(i).val('');
-            alert(validateMsg['ROofficefeeValue'] + validateMsg['MathValue'] + '\n');
+            Replyofficefee.eq(i).val('');
+            alert(validateMsg['ReplyofficefeeValue'] + validateMsg['MathValue'] + '\n');
         }
-        var ROotherfeeValue = Number(ROotherfee.eq(i).val());
-        if (isNaN(ROotherfeeValue) != true) {
-            Total.add(ROotherfeeValue);
-            if (ROotherfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                ROotherfee.eq(i).val('');
-                alert(validateMsg['ROotherfeeValue'] + validateMsg['OverFlowValue'] + '\n');
+        var ReplyotherfeeValue = Number(Replyotherfee.eq(i).val());
+        if (isNaN(ReplyotherfeeValue) != true) {
+            Total.add(ReplyotherfeeValue);
+            if (ReplyotherfeeValue >= MaxValue || Total.value() >= MaxValue) {
+                votherfee.eq(i).val('');
+                alert(validateMsg['ReplyotherfeeValue'] + validateMsg['OverFlowValue'] + '\n');
                 return false;
             }         
         }
         else {
-            ROotherfee.eq(i).val('');
-            alert(validateMsg['ROotherfeeValue'] + validateMsg['MathValue'] + '\n');
+            Replyotherfee.eq(i).val('');
+            alert(validateMsg['ReplyotherfeeValue'] + validateMsg['MathValue'] + '\n');
         }
 
         
-        ROtotalcost.eq(i).val(Total.value());
+        Replytotalcost.eq(i).val(Total.value());
         Totalcost.eq(i).val(Thousands(Total.value()));
 
     }
@@ -346,18 +320,24 @@ function ApproveShowUI() {
             $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
         }
     }
-    var ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var ROagentfee = $("div[name=PT_ROagentfee] input");
-    var ROofficefee = $("div[name=PT_ROofficefee] input");
-    var ROotherfee = $("div[name=PT_ROotherfee] input");
-    var ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+    var PT_ROofficialfee = $("div[name=PT_ROofficialfee] input");
+    var PT_ROagentfee = $("div[name=PT_ROagentfee] input");
+    var PT_ROofficefee = $("div[name=PT_ROofficefee] input");
+    var PT_ROotherfee = $("div[name=PT_ROotherfee] input");
+    var PT_ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+
+    var ROofficialfee = $("div[name=ROofficialfee] input");
+    var ROagentfee = $("div[name=ROagentfee] input");
+    var ROofficefee = $("div[name=ROofficefee] input");
+    var ROotherfee = $("div[name=ROotherfee] input");
+    var ROtotalcostValue = $("div[name=ROtotalcost] input");
     var rows = ROofficialfee.length;
     for (var i = 0; i < rows; i++) {
-        ROtotalcostValue.eq(i).val(Thousands(ROtotalcostValue.eq(i).val()));
-        ROofficialfee.eq(i).val(Thousands(ROofficialfee.eq(i).val()));
-        ROagentfee.eq(i).val(Thousands(ROagentfee.eq(i).val()));
-        ROofficefee.eq(i).val(Thousands(ROofficefee.eq(i).val()));
-        ROotherfee.eq(i).val(Thousands(ROotherfee.eq(i).val()));
+        ROtotalcostValue.eq(i).val(Thousands(PT_ROtotalcostValue.eq(i).val()));
+        ROofficialfee.eq(i).val(Thousands(PT_ROofficialfee.eq(i).val()));
+        ROagentfee.eq(i).val(Thousands(PT_ROagentfee.eq(i).val()));
+        ROofficefee.eq(i).val(Thousands(PT_ROofficefee.eq(i).val()));
+        ROotherfee.eq(i).val(Thousands(PT_ROotherfee.eq(i).val()));
     }
 
 }

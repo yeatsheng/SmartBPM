@@ -283,8 +283,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROtotalcost" name="PT_ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROtotalcost" name="ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
+                                                                    <aspxform:XTextBox ID="hidPT_Replytotalcost" name="PT_ROtotalcost" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
