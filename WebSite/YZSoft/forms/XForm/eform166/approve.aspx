@@ -45,6 +45,7 @@
                 rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
                 rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
                 hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
+                hidPT_ApplyEmpno.XDataBind = hidPT_ApplyEmpno.GetBPMBindingString(masterTable);
                 hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
                 hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
 
@@ -380,6 +381,7 @@
 
 
                     </div>
+                    <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server"/>
