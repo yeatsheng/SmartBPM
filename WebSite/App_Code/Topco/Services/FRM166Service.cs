@@ -51,7 +51,7 @@ public class FRM166Service
     public string GetAllUsersInStationD(Form166Data formData)
     {
         var bpChainId = "supers-6";
-        if(formData.APP_EFORM_COMMON.Cocode=="H")
+        if(formData.FRM166.AttachFRM165CoCode == "H")
         {
             bpChainId = "supers-0";
         }
