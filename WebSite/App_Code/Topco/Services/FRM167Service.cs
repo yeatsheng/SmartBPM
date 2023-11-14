@@ -55,7 +55,7 @@ public class FRM167Service
         {
             bpChainId = "supers-0";
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM167.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM167.AttachFRM165CoCode, formData.FRM167.PT_ApplyEmpno), formData.FRM167.PT_ApplyEmpno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -183,4 +183,21 @@ public class FRM167Service
         }   
 
     }
+    /// <summary>
+    /// 取得部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public string GetDeptNo(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select deptno from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode = cocode, empno = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+
 }
