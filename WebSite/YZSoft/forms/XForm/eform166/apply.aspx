@@ -51,7 +51,8 @@
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
-        txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
+        
+        hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
         txtPT_ROofficialfee.XDataBind = txtPT_ROofficialfee.GetBPMBindingString(d1Table);
         txtPT_ROagentfee.XDataBind = txtPT_ROagentfee.GetBPMBindingString(d1Table);
         txtPT_ROofficefee.XDataBind = txtPT_ROofficefee.GetBPMBindingString(d1Table);
@@ -130,6 +131,7 @@
             ListItem listitem = new ListItem(CurrencyName, ROCurrency.Rows[i]["SID"].ToString());
             ddlPT_ROCurrencyID.Items.Add(listitem);
         }
+        txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
         hid2PT_ROofficialfee.XDataBind = hid2PT_ROofficialfee.GetBPMBindingString(d1Table);
         hid2PT_ROagentfee.XDataBind = hid2PT_ROagentfee.GetBPMBindingString(d1Table);
         hid2PT_ROofficefee.XDataBind = hid2PT_ROofficefee.GetBPMBindingString(d1Table);
@@ -163,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20231110"></script>
+    <script src="../../scripts/eForm/eform166.js?20231114"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -333,8 +335,9 @@
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROtotalcost" name="PT_ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"  CssClass="MB5"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_ROtotalcost" name="ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"  CssClass="MB5"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
+                                                                     <aspxform:XTextBox ID="hidPT_ROtotalcost" name="PT_ROtotalcost" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">

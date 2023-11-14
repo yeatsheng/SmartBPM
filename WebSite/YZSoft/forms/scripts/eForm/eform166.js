@@ -230,12 +230,13 @@ function ApplyShowUI() {
     $("#uceFormFileUpload_attAttachFiles span").show();
 }
 function txtcaltotalcost(val, str, el) {
-  
+
     var MaxValue = 99999999.5;
     var ROofficialfee = $("div[name=PT_ROofficialfee] input");
     var ROagentfee = $("div[name=PT_ROagentfee] input");
     var ROofficefee = $("div[name=PT_ROofficefee] input");
     var ROotherfee = $("div[name=PT_ROotherfee] input");
+    var Totalcost = $("div[name=ROtotalcost] input");
     var ROtotalcost = $("div[name=PT_ROtotalcost] input");
     var rows = ROofficialfee.length;
     for (var i = 0; i < rows; i++) {
@@ -295,22 +296,20 @@ function txtcaltotalcost(val, str, el) {
             alert(validateMsg['ROotherfeeValue'] + validateMsg['MathValue'] + '\n');
         }
 
-        ROtotalcost.eq(i).val(Thousands(Total.value()));
-        
+        ROtotalcost.eq(i).val(Total.value());
+        Totalcost.eq(i).val(Thousands(Total.value()));
     }
    
     return val;
 }
 function Thousands(value) {
-    if (value) {
+
         value += "";
         var arr = value.split(".");
         var re = /(\d{1,3})(?=(\d{3})+$)/g;
 
         return arr[0].replace(re, "$1,") + (arr.length == 2 ? "." + arr[1] : "");
-    } else {
-        return ''
-    }
+   
 }
 
 function ApproveShowUI() {
@@ -347,6 +346,20 @@ function ApproveShowUI() {
         if (PT_ReplyOption == i.toString()) {
             $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
         }
+    }
+
+    var ROofficialfee = $("div[name=PT_ROofficialfee] input");
+    var ROagentfee = $("div[name=PT_ROagentfee] input");
+    var ROofficefee = $("div[name=PT_ROofficefee] input");
+    var ROotherfee = $("div[name=PT_ROotherfee] input");
+    var ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+    var rows = ROofficialfee.length;
+    for (var i = 0; i < rows; i++) {
+        ROtotalcostValue.eq(i).val(Thousands(ROtotalcostValue.eq(i).val()));
+        ROofficialfee.eq(i).val(Thousands(ROofficialfee.eq(i).val()));
+        ROagentfee.eq(i).val(Thousands(ROagentfee.eq(i).val()));
+        ROofficefee.eq(i).val(Thousands(ROofficefee.eq(i).val()));
+        ROotherfee.eq(i).val(Thousands(ROotherfee.eq(i).val()));
     }
 }
 function ReplyOptionChange(val, str, el) {
