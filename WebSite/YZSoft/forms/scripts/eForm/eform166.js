@@ -122,9 +122,10 @@ function approvevalidation(data) {
     var result = true;
     var msg = '';
     var frm166 = data['FormData']['FRM166'];
-
+    $("label[id=lblPT_ROTitle]").removeClass('font-red');
     if (frm166['PT_ReplyOption'] == '') {
         msg += validateMsg['NoSelectValue'] + '\n';
+        $("label[id=lblPT_ROTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         result = false;
         return false;
@@ -366,6 +367,10 @@ function ApproveShowUI() {
         ROagentfee.eq(i).val(Thousands(PT_ROagentfee.eq(i).val()));
         ROofficefee.eq(i).val(Thousands(PT_ROofficefee.eq(i).val()));
         ROotherfee.eq(i).val(Thousands(PT_ROotherfee.eq(i).val()));
+    }
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation!='A') {
+        $("#PT_ROStar").hide();
     }
 }
 function ReplyOptionChange(val, str, el) {

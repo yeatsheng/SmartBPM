@@ -248,7 +248,7 @@
                             <!------------明細UI---------------------->
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
+                                    <span id="PT_ROStar"  runat="server" class="font-red">*</span>
                                     <label id="lblPT_ROTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
