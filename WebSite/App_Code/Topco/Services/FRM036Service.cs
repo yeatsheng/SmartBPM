@@ -1179,6 +1179,7 @@ public class FRM036Service
         var sourcedata1 = "";
         var changedata1 = "";
         var changecolumntypestr = "";
+        var docdate = "";
         var changecolumntype = new List<string>();
         var changecolumntypeseq=new List<int>();
 
@@ -1196,7 +1197,7 @@ public class FRM036Service
                 var changeReportMergeInput = new ChangeReportMergeInput();
                 var changeZReportMergeInput = new ChangeReportMergeInput();
                 forminstid = d1.FormInstID;
-                //var d2docseq = 0;  //日期DocSeq初始為0
+                var d2docseq = 0;  //日期DocSeq初始為0
                 changecolumntype.Clear();
                 changecolumntypeseq.Clear();
 
@@ -1213,11 +1214,11 @@ public class FRM036Service
                         sourcedata1 = d2.SourceData1;
                         changedata1 = d2.ChangeData1;
 
-                        //changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
-                        //changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
-                        //var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
-                        //if (index != -1)
-                        //    d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
+                        changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
+                        changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
+                        var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
+                        if (index != -1)
+                            d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
 
                         //目前這列的DocSeq>日期的DocSeq或日期DocSeq不等於0撈取異動日期，否則就撈取原始日期
 
@@ -1226,7 +1227,7 @@ public class FRM036Service
                         //日期 DocSeq 55
                         //工時 DocSeq 56 <---撈異動日期
 
-                        //docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
+                        docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
 
                         changeReportDate.DailyNo = "";
                         changeReportDate.ChangedDate = "";
@@ -1266,7 +1267,7 @@ public class FRM036Service
                                     changeReportProject.ChangedProjectNo = d2.NewProjectNo;
                                     changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
                                     changeZReportMergeInput.ChangeReportProject = changeReportProject;
-                                    changeReportItem.DocDate = d1.OldDocDate;
+                                    changeReportItem.DocDate = docdate;
                                     changeReportItem.SeriNo = d2.ReportSeriNo;
                                     changeReportItem.Seq = d2.ReportSeq;
                                     changeReportItem.ChangedWorkItem = "";
@@ -1324,7 +1325,7 @@ public class FRM036Service
                                     changeReportMergeInput.ChangeReportProject = changeReportProject;
                                     break;
                                 case "3":
-                                    changeReportItem.DocDate = d1.OldDocDate;
+                                    changeReportItem.DocDate = docdate;
                                     changeReportItem.SeriNo = d2.ReportSeriNo;
                                     changeReportItem.Seq = d2.ReportSeq;
                                     changeReportItem.ChangedWorkItem = d2.NewJobType;

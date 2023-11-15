@@ -281,7 +281,7 @@
                                                 <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
-                                        <table class="table table-bordered" id="tableD2" runat="server">
+                                        <table class="table table-bordered h-100" id="tableD2" runat="server">
                                             <thead class="table-secondary">
                                                 <tr>
                                                     <td class="table-warning" style="width:5%;"></td>
@@ -299,7 +299,7 @@
                                                         <aspxform:XTextBox ID="hidChangeColumnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <td class="align-middle" colspan="2" style="padding: 0 0 0 0 !important;width:80%;">
-                                                        <table style="width: 100%; border: 0px !important;">
+                                                        <table class="w-100 h-100" style="border: 0px !important;">
                                                             <tr>
                                                                 <td style="width: 50%" class="table-light">
                                                                     <uc3:ucHtmlText ID="uctSourceData1" runat="server" />
