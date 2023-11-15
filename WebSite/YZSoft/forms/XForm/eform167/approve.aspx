@@ -21,22 +21,20 @@
                 var d1Table = "FRM167_D1";
                 var srv = new FRM167Service(_dbSrv);
                 uceFormHeader.FormName = PageLangs.Get("eform167_FormName", "專利維護用印單");
-                lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "用印種類");
-                lblPrintType.Text = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "登錄印鑑");
+                lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_TypePrinting", "用印種類");
+                lblPrintType.Text = PageLangs.Get("eform167_LoginSeal", "登錄印鑑");
                 lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform167_ApplicationNumber", "申請案號");
                 lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform167_Applicant", "申請人");
                 lblNationNameTitle.InnerText = PageLangs.Get("eform167_Country", "國別");
                 lblNameTitle.InnerText = PageLangs.Get("eform167_Patentname", "專利名稱");
                 lblInventorTitle.InnerText = PageLangs.Get("eform167_Inventor", "發明人");
                 lblOwnerTitle.InnerText = PageLangs.Get("eform167_Owner", "所有權人");
-                lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_Own11111111111111111111111111111111111111111111er", "維護年度");
+                lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_MaintenYear", "維護年度");
                 lblManualNameTitle.InnerText = PageLangs.Get("eform167_Patent_Specification", "專利說明書");
-                lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_Pa222222222222222222222222222222222222222222ion", "註冊案號");
-               
-                
+                lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_RegisterNo", "註冊案號");
                 lblMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
-                lblROCurrencyTitle.InnerText = PageLangs.Get("eform167_Defense_Option_Currency", "維護選項幣別");
-                lblPT_ROTitle.InnerText = PageLangs.Get("eform167_DefenseOptions", "維護選項");
+                lblReplyCurrencyTitle.InnerText = PageLangs.Get("eform167_Mainten_Option_Currency", "維護選項幣別");
+                lblPT_ReplyTitle.InnerText = PageLangs.Get("eform167_MaintenOptions", "維護選項");
                 rdoReplyOption1.Text = PageLangs.Get("eform167_ReplyOption1", "放棄維護");
                 rdoReplyOption2.Text = PageLangs.Get("eform167_ReplyOption2", "同意維護");
 
@@ -110,7 +108,7 @@
                 {
                     uceFormComment.Visible = false;
                 }
-
+                hidBpStation.Value = GetBPstation();
             }       
 
 </script>
@@ -155,7 +153,7 @@
                                 <td class="table-secondary TBborder text-center align-middle col-2">
                                     <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
@@ -163,7 +161,7 @@
                                 <td class="table-secondary TBborder text-center align-middle col-2">
                                     <label id="lblApplyEmpnoTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">                                 
+                                <td class="col-10 TBborder text-left align-middle">                                 
                                       <aspxform:XLabel ID="lblPT_ApplyEmpName" runat="server"></aspxform:XLabel>                                    
                                 </td>
                             </tr>
@@ -172,7 +170,7 @@
 
                                     <label id="lblNationNameTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                      <aspxform:XLabel ID="lblNationName" runat="server"></aspxform:XLabel>  
 
                                 </td>
@@ -182,7 +180,7 @@
 
                                     <label id="lblNameTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblName" runat="server"></aspxform:XLabel> 
                                    
 
@@ -193,7 +191,7 @@
 
                                     <label id="lblInventorTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblInventor" runat="server"></aspxform:XLabel> 
                                    
 
@@ -204,7 +202,7 @@
 
                                     <label id="lblOwnerTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblOwner" runat="server"></aspxform:XLabel> 
 
                                 </td>
@@ -223,7 +221,7 @@
 
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel> 
 
                                 </td>
@@ -240,17 +238,17 @@
                            
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <label id="lblROCurrencyTitle" runat="server" />
+                                    <label id="lblReplyCurrencyTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left">
+                                <td class="col-10 TBborder text-left align-middle">
                                     <aspxform:XLabel ID="lblPT_ReplyCurrency" runat="server"></aspxform:XLabel> 
                                 </td>
                             </tr>
                             <!------------明細UI---------------------->
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
-                                    <label id="lblPT_ROTitle" runat="server" />
+                                     <span id="PT_ROStar"  runat="server" class="font-red">*</span>
+                                    <label id="lblPT_ReplyTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
                                     <table id="tableD1" runat="server" class="table table-bordered">

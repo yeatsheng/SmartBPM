@@ -1,6 +1,6 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
-    debugger;
+
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
     TOPCO.tempData = data;
@@ -96,9 +96,11 @@ function approvevalidation(data) {
     var result = true;
     var msg = '';
     var frm167 = data['FormData']['FRM167'];
+    $("label[id=lblPT_ROTitle]").removeClass('font-red');
 
     if (frm167['PT_ReplyOption'] == '') {
         msg += validateMsg['NoSelectValue'] + '\n';
+        $("label[id=lblPT_ROTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         result = false;
         return false;
@@ -170,7 +172,7 @@ function PT_ReplyCurrencyChange(val, str, el) {
     return $(el).parent().find('select option:selected').text();
 }
 function ApplyShowUI() {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM167_D1');//取得BPM明細物件
     if (grid.getBlockCountDom() <= 1) {
         grid.appendBlock(1);//增加2行明細
@@ -260,7 +262,7 @@ function txtcaltotalcost(val, str, el) {
         if (isNaN(ReplyotherfeeValue) != true) {
             Total.add(ReplyotherfeeValue);
             if (ReplyotherfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                votherfee.eq(i).val('');
+                Replyotherfee.eq(i).val('');
                 alert(validateMsg['ReplyotherfeeValue'] + validateMsg['OverFlowValue'] + '\n');
                 return false;
             }         
@@ -286,7 +288,7 @@ function Thousands(value) {
 }
 
 function ApproveShowUI() {
-    debugger;
+
     let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
     let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
     let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
@@ -339,7 +341,10 @@ function ApproveShowUI() {
         Replyofficefee.eq(i).val(Thousands(PT_Replyofficefee.eq(i).val()));
         Replyotherfee.eq(i).val(Thousands(PT_Replyotherfee.eq(i).val()));
     }
-
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation != 'A') {
+        $("#PT_ROStar").hide();
+    }
 }
 function ReplyOptionChange(val, str, el) {
     for (var i = 1; i <= 2; i++) {

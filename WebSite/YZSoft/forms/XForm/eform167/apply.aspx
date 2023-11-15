@@ -35,8 +35,6 @@
         lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_MaintenYear", "維護年度");
         lblManualNameTitle.InnerText = PageLangs.Get("eform167_Patent_Specification", "專利說明書");
         lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_RegisterNo", "註冊案號");
-        //lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform167_Official_opinion_letter", "官方意見書");
-        //lblOfficalDocNameNote.Text = PageLangs.Get("eform167_Note1", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
         lblMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
         lblReplyCurrencyTitle.InnerText = PageLangs.Get("eform167_Mainten_Option_Currency", "維護選項幣別");
         lblPT_ReplyTitle.InnerText = PageLangs.Get("eform167_MaintenOptions", "維護選項");
@@ -87,7 +85,6 @@
         if (DBMain.Rows.Count > 0)
         {
             var row = DBMain.Rows[0];
-            // hidAttachFRM165.Text = DB165.Rows[0]["FormInstID"].ToString();
 
             lblNationName.Text = DBMain.Rows[0]["NationName"].ToString();
             lblName.Text = DBMain.Rows[0]["PT_Name"].ToString();
@@ -174,7 +171,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform167.js?20231110222162121"></script>
+    <script src="../../scripts/eForm/eform167.js?202311102221621221"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -490,12 +487,11 @@
                 NoApplyEmpnoValue: '<%= PageLangs.Get("eform167_validate_NoApplyEmpnoValue","申請人為必填！") %>',
                 NoAdminMemoValue: '<%= PageLangs.Get("eform167_validate_NoAdminMemoValue","意見為必填！") %>',
                 NoReplyCurrencyIDValue: '<%= PageLangs.Get("eform167_validate_NoReplyCurrencyIDValue","維護選項幣別為必填！") %>',
-                //多語到這
-                NoReplyofficialfeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
-                NoReplyagentfeeValue: '<%= PageLangs.Get("eform167_validate_NoROagentfeeValue","代理人費用為必填！") %>',
-                NoReplyofficefeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficefeeValue","事務所費用為必填！") %>',
-                NoReplyotherfeeValue: '<%= PageLangs.Get("eform167_validate_NoROotherfeeValue","其他費用為必填！") %>',
-                NoReplyotherValue: '<%= PageLangs.Get("eform167_validate_NoROotherValue","其他說明為必填！") %>',
+                NoReplyofficialfeeValue: '<%= PageLangs.Get("eform167_validate_NoReplyofficialfeeValue","含官方規費為必填！") %>',
+                NoReplyagentfeeValue: '<%= PageLangs.Get("eform167_validate_NoReplyagentfeeValue","代理人費用為必填！") %>',
+                NoReplyofficefeeValue: '<%= PageLangs.Get("eform167_validate_NoReplyofficefeeValue","事務所費用為必填！") %>',
+                NoReplyotherfeeValue: '<%= PageLangs.Get("eform167_validate_NoReplyotherfeeValue","其他費用為必填！") %>',
+                NoReplyotherValue: '<%= PageLangs.Get("eform167_validate_NoReplyotherValue","其他說明為必填！") %>',
                 MathValue: '<%= PageLangs.Get("eform167_validate_MathValue","需為數字！") %>',
                 OverFlowValue: '<%= PageLangs.Get("eform167_validate_OverFlowValue","費用不符合！") %>',
                 
