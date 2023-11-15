@@ -28,7 +28,7 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         uceFormFileUpload.ReadOnly = true;
-        lblReminder.Visible = false;
+        
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         #region BPM綁定主表資料欄位
@@ -71,7 +71,6 @@
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);        
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
         hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
-        lblGist.HiddenExpress = string.Format("javascript('Gist',{0})", lblGist.XDataBind);
         hidBpStation.Value = bpStation;
 
 
@@ -121,14 +120,7 @@
         {
             uceBothScanDoc.ReadOnly = true;
         }
-
-        if (bpStation == "FINISHCONTRACT" || bpStation == "FINISH")
-        {
-            if (chkROCIdItem2.Checked)
-            {
-                lblReminder.Visible = true;
-            }
-        }
+       
 
         if (!string.IsNullOrEmpty(formData.FRM010.DocumentType_OtherDesc))
         {
@@ -161,8 +153,7 @@
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
         chkIsAddInvoiceSeal.Text = PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加蓋發票章");
         chkIsAddOtherSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加蓋其他章(請說明)");
-        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
-        lblReminder.Text = PageLangs.Get("EForm010_Reminder", "（正本稽催）");
+        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");       
     }
 </script>
 <!DOCTYPE html>
@@ -178,7 +169,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231109"></script>
+    <script src="../../scripts/eForm/eform010.js?20231114"></script>
 </head>
 <body>
     <form runat="server">
@@ -240,7 +231,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id="divAddOtherSealDesc" style="display: none" runat="server">
+                    <div class="row TBborder" id="divAddOtherSealDesc"  runat="server">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_AddOtherSealDesc", "加蓋其他章種類說明")%>
                         </div>
@@ -411,8 +402,7 @@
 
                             <%= PageLangs.Get("EForm010_Gist","主旨") %>
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblReminder" runat="server"></aspxform:XLabel>
+                        <div class="col-10 ContentB">                            
                             <aspxform:XLabel ID="lblGist" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
@@ -511,7 +501,6 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件  
-                           
                 return DoTransaction(data, action);
             });
 

@@ -71,7 +71,7 @@
         hidSealUseMethod.Express = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
-        txtGist.HiddenExpress = string.Format("javascript('Gist',{0})", txtGist.XDataBind);
+        
 
         if (Request["did"] != null)
         {
@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202311082"></script>
+    <script src="../../scripts/eForm/eform010.js?20231114"></script>
 </head>
 <body>
     <form runat="server">

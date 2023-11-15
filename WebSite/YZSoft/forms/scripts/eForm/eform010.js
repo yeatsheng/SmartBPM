@@ -4,6 +4,8 @@
     if (!validation(data)) return false;
     TOPCO.showLoading();
     var coCode = YZSoft.LoginUser.CoCode;
+    var frm010 = data['FormData']['FRM010'];
+    var bpStation = $("#hidBpStation").val();
     debugger
     $.ajax({
         type: 'Post',
@@ -83,13 +85,17 @@
     }
    
     var FormName='';
-
+    
     if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
 
-        if (data.FRM010.ReturnOriginalContractId.includes("2") && action == '送件') {
+        if (frm010['ReturnOriginalContractId'].includes("2") && action == '送件') {
 
-            FormName = validateMsg['ReminderValue'] + validateMsg['FormNameValue'] + '(' + coCode + ')' + data.FRM010.Gist;
-            TOPCO.setValue('APP_EFORM_COMMON', 'Folio', FormName);
+            FormName = validateMsg['ReminderValue'] + validateMsg['FormNameValue'] + '(' + coCode + ')' + frm010['Gist'];
+            if (!frm010['Gist'].includes(validateMsg['ReminderValue'])) {
+                TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FormName);
+                TOPCO.setFormValue('FRM010', 'Gist', validateMsg['ReminderValue'] + frm010['Gist']);
+            }
+         
         }
     }
     if (bpStation == '') {
@@ -529,7 +535,7 @@ function SealTypeChange(val, e, target) {
         chkIsAddInvoiceSealJS.removeAttribute('disabled');
         chkIsAddOtherSealJS.removeAttribute('disabled');
         chkchkIsGroupProjectJS.removeAttribute('disabled');
-
+        debugger
         if (val == '11' || val == '12' || val == '13') {
                     
             chkIsAddInvoiceSealJS.setAttribute('disabled', 'disabled');
@@ -1105,7 +1111,7 @@ function IsAddOtherSeal(val, e, target) {
 
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
-
+    
     if (ischkIsAddOtherSealChecked) {
         $('#divAddOtherSealDesc').show();
         var coCode = YZSoft.LoginUser.CoCode;
@@ -1156,42 +1162,7 @@ function RecedeTXN(data) {
     return true;
 }
 
-function Gist() {
-   
-    //var tempData = $("#hfTempData").val();
-    //var data;
-    //var coCode;
-    //var FormName;
-    ////var tempData = $("#hfTempData").val();
-   
-    //if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
-    //    data = JSON.parse(tempData);
-    //    coCode = data.APP_EFORM_COMMON.Cocode;
-    //}
-    //else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
-    //    //退件的處理方式
-    //    data = Ext.decode(tempData);
-    //    coCode = data.APP_EFORM_COMMON.Cocode;
-    //}
-    //else {
 
-    //    coCode = YZSoft.LoginUser.CoCode;
-    //}
-
-    //var bpStation = $("#hidBpStation").val();
-    
-    
-    //if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
-
-    //    FormName = validateMsg['ReminderValue']+ validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
-    //}
-    //if (bpStation == '') {
-
-    //    FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
-    //}
-    //$('#uceFormHeader_hidFolio input').val(FormName);
-    //debugger
-}
 
 function ReturnOriginalContractId(val, e, target) {
 
