@@ -115,7 +115,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
-    //重新撈取ddlRequiredType  GetNeedIdValueCache
+    //重新撈取ddlRequiredTypeId  GetNeedIdValueCache
     // 抓案件類別ABCD
     var selectElement = document.getElementById('ext-element-18');
     var selectedValue = selectElement.value;//ABC
@@ -362,6 +362,7 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 }
 
 function CategoryValueChange(val, e, target) {//案件類別(ABC)
+    debugger;
     //var CategoryID = $("#ddlCategoryID").val();
     //重新撈取ddlRequiredType  GetNeedIdValueCache
     let ddlCategoryIDVal = val;
@@ -412,6 +413,13 @@ function CategoryValue(val, e, target) {
     hasCategoryValueExecuted = true; // 设置标志变量为true，表示函数已执行
 }
 
+function RequiredValueChange(val, e, target) { //設計
+    debugger;
+    var v123 = val;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
@@ -434,7 +442,7 @@ function addD1DID() {
     var ddlRequiredType = document.getElementById('ddlRequiredType');
     var selectedOptionValue = ddlRequiredType.value;
     for (var i = 0; i < options.length; i++) {
-        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+        $().append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
     }
 
     if (selectedOptionValue) {
@@ -529,7 +537,7 @@ function validation(data) {
 
         var frm147D1 = data['FormData']['FRM147_D1'][i];
 
-        if (frm147D1['RequiredType'] == '') {//需求種類
+        if (frm147D1['RequiredTypeId'] == '') {//需求種類
             if (frm147['FormNeedId'] == '1') {
                 msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');//請選擇設計
                 result = false;

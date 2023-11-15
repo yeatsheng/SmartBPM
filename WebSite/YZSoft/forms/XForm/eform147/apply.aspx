@@ -57,10 +57,11 @@
         tableD1.SetGridAttr(d1Table);
 
         ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
+        hidRequiredTypeId.XDataBind = hidRequiredTypeId.GetBPMBindingString(d1Table);
         txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
-
+        hidRequiredTypeId.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredType.XDataBind);
         #endregion
 
         if (Request["did"] != null)//草稿
@@ -277,7 +278,7 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredName"></aspxform:XDropDownList>                               
+                                    <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRequiredQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
@@ -393,6 +394,7 @@
             <div Style="display: none">
                 <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                 <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidRequiredTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </div>
             <div>
             </div>

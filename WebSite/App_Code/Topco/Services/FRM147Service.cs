@@ -88,7 +88,7 @@ public class FRM147Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select * from FRM147_R3 where Status = 'Y' and RequiredType = '{0}'
+                                select RequiredTypeId, RequiredName from FRM147_R3 where Status = 'Y' and RequiredType = '{0}'
         ", RequiredTypeVal);
 
             return ee.ExecuteDataTable(sql);
