@@ -1261,7 +1261,7 @@ public class FRM036Service
                                 case "2":
                                     changeReportProject.DailyNo = d1.ReportNo;
                                     changeReportProject.ChangedProjectNo = d2.NewProjectNo;
-                                    changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-"), d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-"));
+                                    changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
                                     changeZReportMergeInput.ChangeReportProject = changeReportProject;
                                     changeReportItem.DocDate = d1.OldDocDate;
                                     changeReportItem.SeriNo = d2.ReportSeriNo;
@@ -1317,7 +1317,7 @@ public class FRM036Service
                                 case "2":
                                     changeReportProject.DailyNo = d1.ReportNo;
                                     changeReportProject.ChangedProjectNo = d2.NewProjectNo;
-                                    changeReportProject.ChangedProjectName = "";
+                                    changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
                                     changeReportMergeInput.ChangeReportProject = changeReportProject;
                                     break;
                                 case "3":
