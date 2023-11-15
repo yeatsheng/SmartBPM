@@ -42,25 +42,31 @@
 
                 lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
                 lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-
-             //  lblMaintenYear.XDataBind = lblMaintenYear.GetBPMBindingString(masterTable);
-
-                lblPT_ROCurrency.XDataBind = lblPT_ROCurrency.GetBPMBindingString(masterTable);
+                lblPT_ManualName.XDataBind = lblPT_ManualName.GetBPMBindingString(masterTable);
+                lblPT_ReplyCurrency.XDataBind = lblPT_ReplyCurrency.GetBPMBindingString(masterTable);
                 rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
                 rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
-  //              rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
+
                 hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
+                hidPT_ApplyEmpno.XDataBind = hidPT_ApplyEmpno.GetBPMBindingString(masterTable);
                 hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
                 hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
                 uctPT_Memo.XDataBind = uctPT_Memo.GetBPMBindingString(masterTable);
 
                 tableD1.SetGridAttr(d1Table);
-                txtPT_ROtotalcost.XDataBind = txtPT_ROtotalcost.GetBPMBindingString(d1Table);
-                txtPT_ROofficialfee.XDataBind = txtPT_ROofficialfee.GetBPMBindingString(d1Table);
-                txtPT_ROagentfee.XDataBind = txtPT_ROagentfee.GetBPMBindingString(d1Table);
-                txtPT_ROofficefee.XDataBind = txtPT_ROofficefee.GetBPMBindingString(d1Table);
-                txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
-                uctPT_ROother.XDataBind = uctPT_ROother.GetBPMBindingString(d1Table);
+                txt2PT_Replytotalcost.XDataBind = txt2PT_Replytotalcost.GetBPMBindingString(d1Table);
+                hidPT_Replytotalcost.XDataBind = hidPT_Replytotalcost.GetBPMBindingString(d1Table);
+
+                txt2PT_Replyofficialfee.XDataBind = txt2PT_Replyofficialfee.GetBPMBindingString(d1Table);
+                txt2PT_Replyagentfee.XDataBind = txt2PT_Replyagentfee.GetBPMBindingString(d1Table);
+                txt2PT_Replyofficefee.XDataBind = txt2PT_Replyofficefee.GetBPMBindingString(d1Table);
+                txt2PT_Replyotherfee.XDataBind = txt2PT_Replyotherfee.GetBPMBindingString(d1Table);
+                hidPT_Replyofficialfee.XDataBind = hidPT_Replyofficialfee.GetBPMBindingString(d1Table);
+                hidPT_Replyagentfee.XDataBind = hidPT_Replyagentfee.GetBPMBindingString(d1Table);
+                hidPT_Replyofficefee.XDataBind = hidPT_Replyofficefee.GetBPMBindingString(d1Table);
+                hidPT_Replyotherfee.XDataBind = hidPT_Replyotherfee.GetBPMBindingString(d1Table);
+
+                uctPT_Replyother.XDataBind = uctPT_Replyother.GetBPMBindingString(d1Table);
                 var CoCode = "";
                 var IPR_ID = "";
                 if (formData != null && formData.FRM167.AttachFRM165CoCode != "")
@@ -100,10 +106,6 @@
                 }
                 hidBpStation.Value = GetBPstation();
 
-                if (hidBpStation.Value.Equals("B") || hidBpStation.Value.Equals("C"))
-                {
-                        uceFormFileUpload.ReadOnly = false;
-                }
                 if (Request["pid"] == null)
                 {
                     uceFormComment.Visible = false;
@@ -125,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform167.js?20231110"></script>
+    <script src="../../scripts/eForm/eform167.js?2023111302"></script>
 </head>
 <body>
     <form runat="server">
@@ -222,14 +224,13 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> 
+                                    <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel> 
 
                                 </td>
                             </tr>
 
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
                                     <label id="lblRegisterNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
@@ -242,7 +243,7 @@
                                     <label id="lblROCurrencyTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblPT_ROCurrency" runat="server"></aspxform:XLabel> 
+                                    <aspxform:XLabel ID="lblPT_ReplyCurrency" runat="server"></aspxform:XLabel> 
                                 </td>
                             </tr>
                             <!------------明細UI---------------------->
@@ -270,7 +271,7 @@
                                             <tr class="bg-white text-center">
 
                                                 <td class="text-center align-middle col-2 bg-LYellow">
-                                                    <label name="lblPT_RONOTitle"></label>
+                                                    <label name="lblPT_ReplyNOTitle"></label>
                                                 </td>
                                                 <td class="col-6 bg-min-gray text-left align-middle" style="padding: 0px;">
                                                     <table>
@@ -279,70 +280,70 @@
 
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROtotalcostTitle"></label>
+                                                                    <label name="lblPT_ReplytotalcostTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txt2PT_ROtotalcost" name="ROtotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_Replytotalcost" name="Replytotalcost" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-                                                                    <aspxform:XTextBox ID="hidPT_Replytotalcost" name="PT_ROtotalcost" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="hidPT_Replytotalcost" name="PT_Replytotalcost" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROofficialfeeTitle"></label>
+                                                                    <label name="lblPT_ReplyofficialfeeTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROofficialfee" name="PT_ROofficialfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_Replyofficialfee" name="Replyofficialfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-                                                                   
+                                                                    <aspxform:XTextBox ID="hidPT_Replyofficialfee"  name="PT_Replyofficialfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROagentfeeTitle"></label>
+                                                                    <label name="lblPT_ReplyagentfeeTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROagentfee" name="PT_ROagentfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_Replyagentfee" name="Replyagentfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-                                                                    
+                                                                    <aspxform:XTextBox ID="hidPT_Replyagentfee" name="PT_Replyagentfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROofficefeeTitle"></label>
+                                                                    <label name="lblPT_ReplyofficefeeTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROofficefee" name="PT_ROofficefee" runat="server"  TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_Replyofficefee" name="Replyofficefee" runat="server"  TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-
+                                                                     <aspxform:XTextBox ID="hidPT_Replyofficefee" name="PT_Replyofficefee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROotherfeeTitle"></label>
+                                                                    <label name="lblPT_ReplyotherfeeTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
                                                                     <label name="about"></label>
-                                                                    <aspxform:XTextBox ID="txtPT_ROotherfee" name="PT_ROotherfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
+                                                                    <aspxform:XTextBox ID="txt2PT_Replyotherfee" name="Replyotherfee" runat="server" TextAlign="Center" ReadOnly="true"></aspxform:XTextBox>
                                                                     <label name="dollar"></label>
-
+                                                                     <aspxform:XTextBox ID="hidPT_Replyotherfee" name="PT_Replyotherfee" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                                 </td>
                                                             </tr>
                                                             <tr class="bg-white text-center">
 
                                                                 <td class="col-5 bg-min-gray text-left align-middle">
-                                                                    <label name="lblPT_ROotherTitle"></label>
+                                                                    <label name="lblPT_ReplyotherTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
-                                                                     <uc3:ucHtmlText ID="uctPT_ROother" runat="server" />   
+                                                                     <uc3:ucHtmlText ID="uctPT_Replyother" runat="server" />   
 
                                                                 </td>
                                                             </tr>
@@ -359,13 +360,9 @@
                                                         </span>&nbsp;
                                                         <span class="datepicker-toggle" style="top: 3px;">
                                                         <aspxform:XRadioButton ID="rdoReplyOption2" runat="server" />
-                                                        </span>&nbsp;
-                                                        <span class="datepicker-toggle" style="top: 3px;">
-                                                        <aspxform:XRadioButton ID="rdoReplyOption3" runat="server"/>
                                                         </span>
                                                       <aspxform:XTextBox ID="hidReplyOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                       <aspxform:XTextBox ID="hidReplyOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                                      <aspxform:XTextBox ID="hidReplyOption3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                       <aspxform:XTextBox ID="hidPT_ReplyOption" runat="server" HiddenInput="true" CssClass="d-none" ></aspxform:XTextBox>
                                                  </td>
                                                  
@@ -378,7 +375,7 @@
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
+                                  
                                     <label id="lblMemoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
@@ -390,6 +387,7 @@
 
 
                     </div>
+                    <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server"/>
@@ -438,27 +436,20 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
-        TOPCO.FnAttachmentsReady = function () {
-                var bpStation = $("#hidBpStation").val();
-
-            if (bpStation === 'B' || bpStation === 'C') {
-                    TOPCO.showAllAttachDel(false);
-                }
-            };
 
             validateMsg = {
-                RONO1Value: '<%= PageLangs.Get("eform167_ReplyOption1","放棄答辯，本申請案結案") %>',
-                RONO2Value: '<%= PageLangs.Get("eform167_ReplyOption2","同意答辯") %>',
-                RONO3Value: '<%= PageLangs.Get("eform167_ReplyOption3","由事務所提供進一步意見") %>',
-                ROtotalcostValue: '<%= PageLangs.Get("eform167_TotalCost","總費用") %>',
+                ReplyNO1Value: '<%= PageLangs.Get("eform167_ReplyOption1","放棄維護") %>',
+                ReplyNO2Value: '<%= PageLangs.Get("eform167_ReplyOption2","同意維護") %>',
+
+                ReplytotalcostValue: '<%= PageLangs.Get("eform167_TotalCost","總費用") %>',
                 AboutValue: '<%= PageLangs.Get("eform167_About","約") %>',
                 DollarValue: '<%= PageLangs.Get("eform167_Dollar","元") %>',
-                ROofficialfeeValue: '<%= PageLangs.Get("eform167_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
-                ROagentfeeValue: '<%= PageLangs.Get("eform167_Agentfee","代理人費用") %>',
-                ROofficefeeValue: '<%= PageLangs.Get("eform167_Officefee","事務所費用") %>',
-                ROotherfeeValue: '<%= PageLangs.Get("eform167_Otherfee","其他費用") %>',
-                ROotherValue: '<%= PageLangs.Get("eform167_Other","其他說明") %>',
-                NoSelectValue: '<%= PageLangs.Get("eform167_validate_NoReplyOptionValue","答辯選項未選擇！") %>',
+                ReplyofficialfeeValue: '<%= PageLangs.Get("eform167_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
+                ReplyagentfeeValue: '<%= PageLangs.Get("eform167_Agentfee","代理人費用") %>',
+                ReplyofficefeeValue: '<%= PageLangs.Get("eform167_Officefee","事務所費用") %>',
+                ReplyotherfeeValue: '<%= PageLangs.Get("eform167_Otherfee","其他費用") %>',
+                ReplyotherValue: '<%= PageLangs.Get("eform167_Other","其他說明") %>',
+                NoSelectValue: '<%= PageLangs.Get("eform167_validate_NoReplyOptionValue","維護選項未選擇！") %>',
           };
         </script>
     </form>

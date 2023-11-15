@@ -24,22 +24,22 @@
         var d1Table = "FRM167_D1";
         var srv = new FRM167Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform167_FormName", "專利維護用印單");
-        lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "用印種類");
-        lblPrintType.Text = PageLangs.Get("eform167_11111111111111111111111111111111111111111111m", "登錄印鑑");
+        lblPrintTypeTitle.InnerText = PageLangs.Get("eform167_TypePrinting", "用印種類");
+        lblPrintType.Text = PageLangs.Get("eform167_LoginSeal", "登錄印鑑");
         lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform167_ApplicationNumber", "申請案號");
         lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform167_Applicant", "申請人");
         lblNationNameTitle.InnerText = PageLangs.Get("eform167_Country", "國別");
         lblNameTitle.InnerText = PageLangs.Get("eform167_Patentname", "專利名稱");
         lblInventorTitle.InnerText = PageLangs.Get("eform167_Inventor", "發明人");
         lblOwnerTitle.InnerText = PageLangs.Get("eform167_Owner", "所有權人");
-        lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_Own11111111111111111111111111111111111111111111er", "維護年度");
+        lblMaintenYearTitle.InnerText = PageLangs.Get("eform167_MaintenYear", "維護年度");
         lblManualNameTitle.InnerText = PageLangs.Get("eform167_Patent_Specification", "專利說明書");
-        lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_Pa222222222222222222222222222222222222222222ion", "註冊案號");
+        lblRegisterNoTitle.InnerText = PageLangs.Get("eform167_RegisterNo", "註冊案號");
         //lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform167_Official_opinion_letter", "官方意見書");
         //lblOfficalDocNameNote.Text = PageLangs.Get("eform167_Note1", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
         lblMemoTitle.InnerText = PageLangs.Get("eform167_Opinion", "意見");
-        lblReplyCurrencyTitle.InnerText = PageLangs.Get("eform167_Defense_Option_Currency", "維護選項幣別");
-        lblPT_ReplyTitle.InnerText = PageLangs.Get("eform167_DefenseOptions", "維護選項");
+        lblReplyCurrencyTitle.InnerText = PageLangs.Get("eform167_Mainten_Option_Currency", "維護選項幣別");
+        lblPT_ReplyTitle.InnerText = PageLangs.Get("eform167_MaintenOptions", "維護選項");
 
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
@@ -47,6 +47,9 @@
         txtPT_Memo.XDataBind = txtPT_Memo.GetBPMBindingString(masterTable);
         lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         ddlPT_ReplyCurrencyID.XDataBind = ddlPT_ReplyCurrencyID.GetBPMBindingString(masterTable);
+        lblPT_ManualName.XDataBind = lblPT_ManualName.GetBPMBindingString(masterTable);
+        lblPT_RegisterNo.XDataBind = lblPT_RegisterNo.GetBPMBindingString(masterTable);
+        lblPT_MaintainYear.XDataBind = lblPT_MaintainYear.GetBPMBindingString(masterTable);
         hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
         hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
@@ -91,8 +94,8 @@
             lblInventor.Text = DBMain.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DBMain.Rows[0]["PT_Owner"].ToString();
             lblPT_ApplyCaseNo.Text = DBMain.Rows[0]["ApplyCaseNo"].ToString();
-            lblRegisterNo.Text = DBMain.Rows[0]["RegisterNo"].ToString();
-            lblMaintenYear.Text = DBMain.Rows[0]["PT_MaintainYear"].ToString();
+            lblPT_RegisterNo.Text = DBMain.Rows[0]["RegisterNo"].ToString();
+            lblPT_MaintainYear.Text = DBMain.Rows[0]["PT_MaintainYear"].ToString();
 
             DBMainApplyEmpno = Convert.ToString(row["SUser"]);
             DBMainApplyEmpname = Convert.ToString(row["SUserName"]);
@@ -101,7 +104,7 @@
         var DBPlatform = srv.DBPlatform(CoCode, IPR_ID);
         if (DBPlatform.Rows.Count > 0)
         {
-            lblManualName.Text = DBPlatform.Rows[0]["FileName"].ToString();
+            lblPT_ManualName.Text = DBPlatform.Rows[0]["FileName"].ToString();
         }
         var ROCurrency = srv.GetROCurrency();
         ddlPT_ReplyCurrencyID.Items.Add(new ListItem("", ""));
@@ -199,7 +202,6 @@
                             </tr>
                            <tr class="bg-white text-center">
                                  <td class="table-secondary TBborder text-center align-middle col-2">
-                                     <span class="font-red">*</span>
                                      <label id="lblApplyCaseNoTitle" runat="server" />
                                  </td>
                                  <td class="col-10 TBborder text-left align-middle">
@@ -266,7 +268,7 @@
                                     <label id="lblMaintenYearTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblMaintenYear" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPT_MaintainYear" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -275,16 +277,15 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> 
+                                    <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel> 
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
                                     <label id="lblRegisterNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblRegisterNo" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPT_RegisterNo" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -421,7 +422,7 @@
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    
+                                      <span class="font-red">*</span>
                                     <label id="lblMemoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
@@ -487,11 +488,9 @@
                 ReplyotherValue: '<%= PageLangs.Get("eform167_Other","其他說明") %>',
 
                 NoApplyEmpnoValue: '<%= PageLangs.Get("eform167_validate_NoApplyEmpnoValue","申請人為必填！") %>',
-                NoApplyCaseNoValue: '<%= PageLangs.Get("eform167_validate_NoApplyCaseNoValue","申請案號為必填！") %>',
-                NoOfficalDocNameValue: '<%= PageLangs.Get("eform167_validate_NoOfficalDocNameValue","官方意見書為必填！") %>',
                 NoAdminMemoValue: '<%= PageLangs.Get("eform167_validate_NoAdminMemoValue","意見為必填！") %>',
-                NoReplyCurrencyIDValue: '<%= PageLangs.Get("eform167_validate_NoROCurrencyIDValue","維護選項幣別為必填！") %>',
-
+                NoReplyCurrencyIDValue: '<%= PageLangs.Get("eform167_validate_NoReplyCurrencyIDValue","維護選項幣別為必填！") %>',
+                //多語到這
                 NoReplyofficialfeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
                 NoReplyagentfeeValue: '<%= PageLangs.Get("eform167_validate_NoROagentfeeValue","代理人費用為必填！") %>',
                 NoReplyofficefeeValue: '<%= PageLangs.Get("eform167_validate_NoROofficefeeValue","事務所費用為必填！") %>',

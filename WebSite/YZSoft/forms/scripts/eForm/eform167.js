@@ -83,13 +83,13 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    //if (frm167['PT_Memo'] == '' || frm167['PT_Memo'].trim().length == 0) {
-    //    msg += validateMsg['NoAdminMemoValue'] + '\n';
-    //    $("label[id=lblMemoTitle]").addClass('font-red');
-    //    if (msg != '') alert(msg);
+    if (frm167['PT_Memo'] == '' || frm167['PT_Memo'].trim().length == 0) {
+        msg += validateMsg['NoAdminMemoValue'] + '\n';
+        $("label[id=lblMemoTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
 
-    //    return false;
-    //}
+        return false;
+    }
     return result;
 }
 function approvevalidation(data) {
@@ -286,67 +286,67 @@ function Thousands(value) {
 }
 
 function ApproveShowUI() {
-   
-    let RONO = $("label[name=lblPT_RONOTitle]");
-    let ROtotalcost = $("label[name=lblPT_ROtotalcostTitle]");
-    let ROofficialfeeValue = $("label[name=lblPT_ROofficialfeeTitle]");
-    let ROagentfeeValue = $("label[name=lblPT_ROagentfeeTitle]");
-    let ROofficefeeValue = $("label[name=lblPT_ROofficefeeTitle]");
-    let ROotherfeeValue = $("label[name=lblPT_ROotherfeeTitle]");
-    let ROotherValue = $("label[name=lblPT_ROotherTitle]");
+    debugger;
+    let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
+    let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
+    let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
+    let ReplyagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
+    let ReplyofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
+    let ReplyotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
+    let ReplyotherValue = $("label[name=lblPT_ReplyotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
     var PT_ReplyOption = agent.FormTablesByName.FRM167.Rows[0].PT_ReplyOption;
 
-    RONO[0].innerText = validateMsg['RONO1Value'];
-    RONO[1].innerText = validateMsg['RONO2Value'];
-    RONO[2].innerText = validateMsg['RONO3Value'];
+    ReplyNO[0].innerText = validateMsg['ReplyNO1Value'];
+    ReplyNO[1].innerText = validateMsg['ReplyNO2Value'];
 
-    for (var i = 0; i < ROtotalcost.length; i++) {
-        ROtotalcost[i].innerText = validateMsg['ROtotalcostValue'];
-        ROofficialfeeValue[i].innerText = validateMsg['ROofficialfeeValue'];
-        ROagentfeeValue[i].innerText = validateMsg['ROagentfeeValue'];
-        ROofficefeeValue[i].innerText = validateMsg['ROofficefeeValue'];
-        ROotherfeeValue[i].innerText = validateMsg['ROotherfeeValue'];
-        ROotherValue[i].innerText = validateMsg['ROotherValue'];
+
+    for (var i = 0; i < Replytotalcost.length; i++) {
+        Replytotalcost[i].innerText = validateMsg['ReplytotalcostValue'];
+        ReplyofficialfeeValue[i].innerText = validateMsg['ReplyofficialfeeValue'];
+        ReplyagentfeeValue[i].innerText = validateMsg['ReplyagentfeeValue'];
+        ReplyofficefeeValue[i].innerText = validateMsg['ReplyofficefeeValue'];
+        ReplyotherfeeValue[i].innerText = validateMsg['ReplyotherfeeValue'];
+        ReplyotherValue[i].innerText = validateMsg['ReplyotherValue'];
     }
 
     for (var i = 0; i < about.length; i++) {
         about[i].innerText = validateMsg['AboutValue'];
         dollar[i].innerText = validateMsg['DollarValue'];
     }
-    for (var i = 1; i <= 3; i++) {
+    for (var i = 1; i <= 2; i++) {
         if (PT_ReplyOption == i.toString()) {
             $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
         }
     }
-    var PT_ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var PT_ROagentfee = $("div[name=PT_ROagentfee] input");
-    var PT_ROofficefee = $("div[name=PT_ROofficefee] input");
-    var PT_ROotherfee = $("div[name=PT_ROotherfee] input");
-    var PT_ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+    var PT_Replyofficialfee = $("div[name=PT_Replyofficialfee] input");
+    var PT_Replyagentfee = $("div[name=PT_Replyagentfee] input");
+    var PT_Replyofficefee = $("div[name=PT_Replyofficefee] input");
+    var PT_Replyotherfee = $("div[name=PT_Replyotherfee] input");
+    var PT_ReplytotalcostValue = $("div[name=PT_Replytotalcost] input");
 
-    var ROofficialfee = $("div[name=ROofficialfee] input");
-    var ROagentfee = $("div[name=ROagentfee] input");
-    var ROofficefee = $("div[name=ROofficefee] input");
-    var ROotherfee = $("div[name=ROotherfee] input");
-    var ROtotalcostValue = $("div[name=ROtotalcost] input");
-    var rows = ROofficialfee.length;
+    var Replyofficialfee = $("div[name=Replyofficialfee] input");
+    var Replyagentfee = $("div[name=Replyagentfee] input");
+    var Replyofficefee = $("div[name=Replyofficefee] input");
+    var Replyotherfee = $("div[name=Replyotherfee] input");
+    var ReplytotalcostValue = $("div[name=Replytotalcost] input");
+    var rows = Replyofficialfee.length;
     for (var i = 0; i < rows; i++) {
-        ROtotalcostValue.eq(i).val(Thousands(PT_ROtotalcostValue.eq(i).val()));
-        ROofficialfee.eq(i).val(Thousands(PT_ROofficialfee.eq(i).val()));
-        ROagentfee.eq(i).val(Thousands(PT_ROagentfee.eq(i).val()));
-        ROofficefee.eq(i).val(Thousands(PT_ROofficefee.eq(i).val()));
-        ROotherfee.eq(i).val(Thousands(PT_ROotherfee.eq(i).val()));
+        ReplytotalcostValue.eq(i).val(Thousands(PT_ReplytotalcostValue.eq(i).val()));
+        Replyofficialfee.eq(i).val(Thousands(PT_Replyofficialfee.eq(i).val()));
+        Replyagentfee.eq(i).val(Thousands(PT_Replyagentfee.eq(i).val()));
+        Replyofficefee.eq(i).val(Thousands(PT_Replyofficefee.eq(i).val()));
+        Replyotherfee.eq(i).val(Thousands(PT_Replyotherfee.eq(i).val()));
     }
 
 }
 function ReplyOptionChange(val, str, el) {
-    for (var i = 1; i <= 3; i++) {
+    for (var i = 1; i <= 2; i++) {
         $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', false);
     }
     $("div[id=hidPT_ReplyOption]").find('input').val('');
-    for (var i = 1; i <= 3; i++) {
+    for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
             $("div[id=hidPT_ReplyOption]").find('input').val(i.toString());

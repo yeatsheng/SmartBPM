@@ -149,16 +149,6 @@ public class FRM167Service
             try
             {
                 ee.BeginTransaction();
-
-                   
-                //ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
-                //                            values ('{0}','{1}','{2}','{3}','PT',N'官方意見書','{4}','{5}')",
-                //                                formData.APP_EFORM_COMMON.Cocode,
-                //                                formData.APP_EFORM_COMMON.ApplyEmpNo,
-                //                                formData.APP_EFORM_COMMON.ApplyEmpName,
-                //                                now.ToString("yyyy-MM-dd HH:mm:ss"),
-                //                                formData.FRM167.IPR_ID,
-                //                                formData.FRM167.PT_OfficalDocName));
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
                                             values ('{0}','PT','{1}','{2}','{3}',0,'167','{4}','{5}')",
                                                 formData.APP_EFORM_COMMON.Cocode,
