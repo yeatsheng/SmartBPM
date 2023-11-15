@@ -128,7 +128,7 @@ public class FRM119Service
             var sql = string.Format(@"
                                     SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
 		                                    ContactCoCode, ContactDeptNo, ContactDeptName,
-		                                    ContactEmpNo, ContactEmpName, ContactEmail
+		                                    ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
                                     FROM FRM118_R1 
                                     WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
                                     ORDER BY B2BName
@@ -539,7 +539,7 @@ public class FRM119Service
                             };
                             var sql_Insert_FRM118_R1_DEL = string.Format(@"
                               INSERT  [TOPCO_BPM].[dbo].[FRM118_R1_DEL]
-                              SELECT [CoCode],[B2BName],[B2BUrl],[AccountName],[SubAccountName],[PersonalUse],[PersonalUseName]
+                              SELECT [SeqNo],[CoCode],[B2BName],[B2BUrl],[AccountName],[SubAccountName],[PersonalUse],[PersonalUseName]
                                 ,[ContactCoCode],[ContactDeptNo],[ContactDeptName],[ContactEmpNo],[ContactEmpName],[ContactEmail]
                                 ,[PassLength],[PassUpdateFreq],[PassUpdateFreqName],[PassCanChange],[PassFormat],[PassFormatName],[ExPassword],[ExPasswordDate]
                                 ,[NowPassword],[NowPasswordDate],[Remarks],[XUser],[XUserName],[XDateTime]
@@ -884,25 +884,43 @@ public class FRM119Service
         }
 
     }
-    /// <summary>
-    /// 整理多筆異動項目資料
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public Form119Data form119_D3Data(Form119Data formData)
+
+    public Form119Data Form119_D3_DataChange(Form119Data formData)
     {
         for (int i = 0; i < formData.FRM119_D3.Count; i++)
         {
+            DataTable dt = new DataTable();
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var sqlParams = new
+                {
+                    SeqNo = formData.FRM119_D3[i].SeqNo
+                };
+                var sql = string.Format(@"
+                                  SELECT  B2BUrl ,AccountName ,SubAccountName
+                                  FROM FRM118_R1
+                                  where SeqNo=@SeqNo
+                                    ");
+
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+            if (dt.Rows.Count > 0)
+            {
+                foreach (DataRow dr in dt.Rows)
+                {
+                    formData.FRM119_D3[i].B2BUrl = dr["B2BUrl"].ToString();
+                    formData.FRM119_D3[i].AccountName = dr["AccountName"].ToString();
+                    formData.FRM119_D3[i].SubAccountName = dr["SubAccountName"].ToString();
+                }
+            }
+
             if (formData.FRM119_D3[i].ChangeType == "3")//異動網址
             {
                 formData.FRM119_D3[i].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[i].B2BUrl);
                 for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
                 {
                     formData.FRM119_D3[j].B2BUrl = System.Net.WebUtility.HtmlDecode(formData.FRM119_D3[j].B2BUrl);
-                    if (
-                        formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
-                        formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
-                        formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                    if (formData.FRM119_D3[i].SeqNo == formData.FRM119_D3[j].SeqNo)
                     {
                         formData.FRM119_D3[j].newB2BUrl = formData.FRM119_D3[i].ChangeB2BUrl;
                     }
@@ -911,10 +929,7 @@ public class FRM119Service
             else if (formData.FRM119_D3[i].ChangeType == "4")//異動帳號
                 for (int j = i + 1; j < formData.FRM119_D3.Count; j++)
                 {
-                    if (
-                        formData.FRM119_D3[i].B2BUrl == formData.FRM119_D3[j].B2BUrl &&
-                        formData.FRM119_D3[i].AccountName == formData.FRM119_D3[j].AccountName &&
-                        formData.FRM119_D3[i].SubAccountName == formData.FRM119_D3[j].SubAccountName)
+                    if (formData.FRM119_D3[i].SeqNo == formData.FRM119_D3[j].SeqNo)
                     {
                         formData.FRM119_D3[j].newAccountName = formData.FRM119_D3[i].ChangeAccountName;
                         formData.FRM119_D3[j].newSubAccountName = formData.FRM119_D3[i].ChangeSubAccountName;

@@ -6,7 +6,7 @@ public class FRM119_D3
     public int TaskID { get; set; }
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
-    public string DocSeq { get; set; }
+    public int DocSeq { get; set; }
     public string ChangeType { get; set; }
     public string ChangeTypeName { get; set; }
     public string B2BName { get; set; }
@@ -28,6 +28,7 @@ public class FRM119_D3
     public string ChangeContactEmpName { get; set; }
     public string ChangeContactEmail { get; set; }
     public string ChangeReason { get; set; }
+    public int SeqNo { get; set; }
 
     public string newCoCode { get; set; }
     public string newB2BUrl { get; set; }
@@ -36,4 +37,4 @@ public class FRM119_D3
 
 
 }
-
+ 

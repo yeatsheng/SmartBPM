@@ -78,6 +78,7 @@
 
 
         tableD3.SetGridAttr(d3Table, trCounts: 1);
+
         //公司/網域名稱
         lblB2BNameTitle.Text = PageLangs.Get("eform119_lblB2BNameTitle", "公司/網域名稱");
         lblB2BName.XDataBind = lblB2BName.GetBPMBindingString(d3Table);
@@ -91,7 +92,8 @@
         hidContactDeptName.XDataBind = hidContactDeptName.GetBPMBindingString(d3Table);
         hidContactEmpNo.XDataBind = hidContactEmpNo.GetBPMBindingString(d3Table);
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(d3Table);
-
+        //SeqNo
+        hidSeqNo.XDataBind = hidSeqNo.GetBPMBindingString(d3Table);
 
         // //異動前窗口人員
         lblContactEmpName.XDataBind = lblContactEmpName.GetBPMBindingString(d3Table);
@@ -180,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20231006009"></script>
+    <script src="../../scripts/eForm/eform119.js?20231006010"></script>
 </head>
 <body>
     <form runat="server">
@@ -383,6 +385,7 @@
                                 <tr>
                                     <td class="TBborder bg-yellow align-middle Border-right-0" style="width: 10px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD3" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+
                                     </td>
                                     <td class="col-auto p-0">
                                         <%--異動作業--%>
@@ -410,6 +413,7 @@
                                                 <aspxform:XTextBox ID="hidContactDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidSeqNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--B2B網址--%>

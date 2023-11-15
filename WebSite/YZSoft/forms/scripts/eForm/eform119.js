@@ -414,6 +414,7 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#lblSubAccountName span').text('');
         $($this).find('#lblContactEmpName span').text('');
         $($this).find('#lblContactEmpName span').text('');
+        $($this).find('#hidSeqNo input').val('');
         //清除非必要參數(異動窗口人員)
         $($this).find('#hidContactCoCode input').val('');
         $($this).find('#hidContactDeptNo input').val('');
@@ -565,6 +566,7 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
         $($this).parent().parent().find('#lblSubAccountName span').text(row.SUBACCOUNTNAME).addClass('text-break');
         $($this).find('#hidContactEmpNo input').val(row.CONTACTEMPNO);
         $($this).find('#hidContactEmpName input').val(row.CONTACTEMPNAME);//窗口人員
+        $($this).find('#hidSeqNo input').val(row.SEQNO);
         if ($($this).parent().parent().find('#ddlChangeType option:selected').val() == '1') {
 
             $($this).parent().parent().find('#lblContactEmpName span').text(row.CONTACTEMPNAME).addClass('text-break');// 異動前窗口人員
@@ -587,6 +589,7 @@ function atcB2BNameValueChange(e, row, text) {//UcAtcChangeContact擴充套件�
         $($this).find('#hidContactDeptName input').val('');
         $($this).find('#hidContactEmpNo input').val('');
         $($this).find('#hidContactEmpName input').val('');
+        $($this).find('#hidSeqNo input').val('');
     }
 }
 //異動後窗口人員-初始化-切換帶出原始資料控件 AutoComplete
@@ -817,7 +820,7 @@ function initB2BAccountData(data, disableType) {
 }
 
 //取得B2B帳號資訊勾選的清單(input版本) 
-function GetB2BAccountList() {
+function v() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
     var dt = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {

@@ -87,6 +87,7 @@
 
 
         tableD3.SetGridAttr(d3Table, trCounts: 1);
+
         //公司/網域名稱
         lblB2BNameTitle.Text = PageLangs.Get("eform119_lblB2BNameTitle", "公司/網域名稱");
         UcAtcB2BNameInfo.CoCode = LoginUser.CoCode;
@@ -103,7 +104,8 @@
         hidContactDeptName.XDataBind = hidContactDeptName.GetBPMBindingString(d3Table);
         hidContactEmpNo.XDataBind = hidContactEmpNo.GetBPMBindingString(d3Table);
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(d3Table);
-
+        //SeqNo
+        hidSeqNo.XDataBind = hidSeqNo.GetBPMBindingString(d3Table);
 
         ////異動前窗口人員 
         hidContactEmpName.XDataBind = hidContactEmpName.GetBPMBindingString(d3Table);
@@ -193,7 +195,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20231006009"></script>
+    <script src="../../scripts/eForm/eform119.js?20231006010"></script>
 
 </head>
 <body>
@@ -459,6 +461,7 @@
                                 <tr>
                                     <td class="TBborder bg-yellow col-auto align-middle Border-right-0" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD3" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+
                                     </td>
                                     <td class="col-11 p-0">
                                         <%--異動作業--%>
@@ -489,7 +492,7 @@
                                                 <aspxform:XTextBox ID="hidContactDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidContactEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-
+                                                <aspxform:XTextBox ID="hidSeqNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--B2B網址--%>
@@ -717,7 +720,7 @@
                     UpdataWorkScopeItemValue: '<%= PageLangs.Get("eform119_validate_UpdataWorkScopeItemValue","已更新申請執行之作業範圍!") %>',
                     checkRepeatApplyValue1: '<%= PageLangs.Get("eform119_validate_checkRepeatApplyValue1","第") %>',
                     checkRepeatApplyValue2: '<%= PageLangs.Get("eform119_validate_checkRepeatApplyValue2","第2筆異動作業已重複申請！") %>'
-                }; 
+                };
                 //初始化
                 $('#lblApplyEmail span').text(YZSoft.LoginUser.Mail);
 
