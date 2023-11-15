@@ -150,7 +150,7 @@ public class FRM036Service
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.MisAdiminBpRoleId); //I-MIS主管
+        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
         var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
 
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
