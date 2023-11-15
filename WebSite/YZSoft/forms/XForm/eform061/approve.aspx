@@ -164,7 +164,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform061.js?20230619003"></script>
+    <script src="../../scripts/eForm/eform061.js?20231026002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
@@ -594,6 +594,9 @@
 
 
         });
+        Common = {
+            FormTitle: '<%= PageLangs.Get("eform061_FormName", "新人試用考核表") %>'
+        };
         validateMsg = {
             txtScore:'<%= PageLangs.Get("eform061_validate_txtScore","未輸入分數") %>',
             txtLeaderComment:'<%= PageLangs.Get("eform061_validate_txtLeaderComment","請輸入單位主管評語") %>',
