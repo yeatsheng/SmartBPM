@@ -65,6 +65,10 @@ function validation(data) {
             msg += (validateMsg['dtpLeaveTimeValue'] + '\n');
             result = false;
         }
+        if (frm217['VisitorID'] == '') {
+            msg += (validateMsg['txtVisitorIDValue'] + '\n');
+            result = false;
+        }
     }
   
 

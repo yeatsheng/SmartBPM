@@ -67,7 +67,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311130001"></script>
+    <script src="../../scripts/eForm/eform217.js?202311160001"></script>
 </head>
 <body>
     <form runat="server">
@@ -187,7 +187,7 @@
                 atcIntervieweeIDValue: '<%= PageLangs.Get("eform217_IntervieweeIDValue","受訪者必填") %>',
                 dtpArrivalTimeValue: '<%= PageLangs.Get("eform217_ArrivalTimeValue","到訪時間必填") %>',
                 dtpLeaveTimeValue: '<%= PageLangs.Get("eform217_LeaveTimeValue","離開時間必填") %>',
-
+            txtVisitorIDValue: '<%= PageLangs.Get("eform217_VisitorIDValueValue","來賓證號必填") %>',
             };
 
     </script>
