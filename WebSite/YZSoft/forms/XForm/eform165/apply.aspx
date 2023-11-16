@@ -40,7 +40,7 @@
         ddlPT_NationID.Items.Add(new ListItem { Value = "", Text = "" });
         foreach (var item in nations)
         {
-            ddlPT_NationID.Items.Add(new ListItem { Value = item.SID, Text = item.NationName });
+            ddlPT_NationID.Items.Add(new ListItem { Value = item.SID, Text = PageLangs.Get(string.Format("eform165_Nation_{0}", item.SID), item.NationName)});
         }
         if (Request["tid"] != null)
         {
