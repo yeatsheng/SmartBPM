@@ -34,9 +34,9 @@
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         txtCaseName.XDataBind = txtCaseName.GetBPMBindingString(masterTable);//案件名稱
-        ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(masterTable);//類別
-        hidCategory.XDataBind = hidCategory.GetBPMBindingString(masterTable);
-        txtCategoryOtherDesc.XDataBind = txtCategoryOtherDesc.GetBPMBindingString(masterTable);
+        //ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(masterTable);//類別
+        //hidCategory.XDataBind = hidCategory.GetBPMBindingString(masterTable);
+        //txtCategoryOtherDesc.XDataBind = txtCategoryOtherDesc.GetBPMBindingString(masterTable);
         lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
         txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
@@ -62,6 +62,11 @@
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
         hidRequiredTypeId.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredType.XDataBind);
+        
+        ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(d1Table);//類別
+        hidCategory.XDataBind = hidCategory.GetBPMBindingString(d1Table);
+        
+        
         #endregion
 
         if (Request["did"] != null)//草稿
@@ -92,13 +97,18 @@
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
+
+        ddlRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", hidCategory.XDataBind);
         InitializeLang();
         Bind(srv);
+        
     }
     private void Bind(FRM147Service srv)
     {
         ddlRequiredType.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var d1Val = "";
+
+        d1Val = hidCategory.Text;
         ddlRequiredType.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
         ddlRequiredType.DataBind();
         ddlCategoryID.DataSource = srv.GetFRM147_R1();//類別R1
@@ -214,7 +224,7 @@
                             <aspxform:XTextBox ID="txtCaseName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                    <%--<div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <span><%=PageLangs.Get("eform147_CategoryID", "案件類別")%></span>
@@ -223,7 +233,7 @@
                             <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>                        
                         <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
                         </div>
-                    </div>
+                    </div>--%>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -260,6 +270,9 @@
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_DocSeq","序號") %>
                                 </th>
                                 <th class="tg-0pky table-warning">
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_CategoryID","案件類別") %>
+                                </th>
+                                <th class="tg-0pky table-warning">
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %>
                                 </th>
                                 <th class="tg-0pky table-warning">
@@ -277,6 +290,9 @@
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XDropDownList ID="ddlCategoryID" runat="server" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryID"></aspxform:XDropDownList>
+                                </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
                                 </td>
