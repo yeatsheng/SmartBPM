@@ -11,6 +11,7 @@ public class FRM119_D2
     public string WorkScopeName { get; set; }
     public string WorkScopeItemID { get; set; }
     public string WorkScopeItemName { get; set; }
-
+    public string WorkScopeItemKey { get; set; }
+    
 }
 

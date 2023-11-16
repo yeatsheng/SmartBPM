@@ -247,10 +247,10 @@ public class FRM119Service
                             AccountName = formData.FRM119_D1[i].AccountName,
                             SubAccountName = formData.FRM119_D1[i].SubAccountName,
                             PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,//需確認是否有問題
-                            PermitDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,//需確認是否有問題
-                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,//需確認是否有問題
-                            PermitEmpName = formData.APP_EFORM_COMMON.ApplyEmpName,//需確認是否有問題
+                            PermitDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                            PermitDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                            PermitEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,
+                            PermitEmpName = formData.APP_EFORM_COMMON.ApplyEmpName,
                             PermitEmail = formData.FRM119.ApplyEmail,
                             Status = "1"
                         };
@@ -286,17 +286,18 @@ public class FRM119Service
                             WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
                             WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
                             WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
-                            WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName
+                            WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName,
+                            WorkScopeItemKey = formData.FRM119_D2[j].WorkScopeItemKey
                         };
                         var sql_Insert_FRM118_D2_R1 = string.Format(@"
                                  insert [TOPCO_BPM].[dbo].[FRM118_R2_D1]
                                   (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
                                       ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
-                                      ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
+                                      ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
 	                               )values(
 	                                   @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
                                       ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
-                                      ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName
+                                      ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName,@WorkScopeItemKey
 	                                  )
                                     ");
 
@@ -442,18 +443,20 @@ public class FRM119Service
                                 PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
                                 PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
                                 ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
-                                ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
+                                ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
+                                CoCode=formData.APP_EFORM_COMMON.Cocode,
+                                FormInstID=formData.APP_EFORM_COMMON.FormInstID
                             };
                             var sql_Insert_FRM118_D2_R1 = string.Format(@"
                                 insert [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
 		                            (
 		                             [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
                                     ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
-                                    ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
+                                    ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
 		                            ) 
-	                            SELECT  [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
+	                            SELECT  @CoCode [CoCode], @FormInstID [FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
                                        ,[PermitCoCode],@ChangeContactDeptNo [PermitDeptNo],@ChangeContactEmpNo [PermitEmpNo],[WorkScopeID]
-                                       ,[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName]
+                                       ,[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
                                 FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
                                 WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
 		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
