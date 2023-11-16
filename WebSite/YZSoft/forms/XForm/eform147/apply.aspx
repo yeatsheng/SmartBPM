@@ -61,7 +61,7 @@
         txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
-        hidRequiredTypeId.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredType.XDataBind);
+        //hidRequiredTypeId.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredType.XDataBind);
         
         ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(d1Table);//類別
         hidCategory.XDataBind = hidCategory.GetBPMBindingString(d1Table);
@@ -98,7 +98,7 @@
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
 
-        ddlRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", hidCategory.XDataBind);
+        //ddlRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", hidCategory.XDataBind);
         InitializeLang();
         Bind(srv);
         
@@ -162,7 +162,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20230924001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231116001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -291,7 +291,7 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlCategoryID" runat="server" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryID"></aspxform:XDropDownList>
+                                    <aspxform:XDropDownList ID="ddlCategoryID" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryID"></aspxform:XDropDownList>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
@@ -438,13 +438,13 @@
                 
                 txtFormNeedIdValue: '<%= PageLangs.Get("eform147_FormNeedIdValue","表單需求為必填") %>',
                 txtCaseNameValue: '<%= PageLangs.Get("eform147_CaseNameValue","案件名稱為必填") %>',            
-                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryValue","請選擇類別") %>',
+                ddlCategoryIDValue: '<%= PageLangs.Get("eform147_CategoryIDValue","請選擇案件類別") %>', 
                 txtCategoryOtherDescValue: '<%= PageLangs.Get("eform147_CategoryOtherDescValue","其他為必填") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform147_TakerEmpNoValue","請選擇接單人") %>',
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇設計") %>',
                 txtRequiredType2Value: '<%= PageLangs.Get("eform147_RequiredType2Value","請選擇影像") %>',
-                txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量為必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象必填") %>',  
+                txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue","數量(份)必填") %>',
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象/擺放位置必填") %>',  
                 txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue","擺放位置為必填") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',      
             };

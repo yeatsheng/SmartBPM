@@ -427,29 +427,29 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 function CategoryValueChange(val, e, target) {
     debugger;
 
-    let ddlCategoryIDVal = val;
-    if (ddlCategoryIDVal == '') return;
+    //let ddlCategoryIDVal = val;
+    //if (ddlCategoryIDVal == '') return;
 
-    // 獲取前一個兄弟元素（即序號 xgdDocSeq 所在的 td 元素）
-    var xgdDocSeqElement = $(target).closest('tr').find('[id$=xgdDocSeq]');
+    //// 獲取前一個兄弟元素（即序號 xgdDocSeq 所在的 td 元素）
+    //var xgdDocSeqElement = $(target).closest('tr').find('[id$=xgdDocSeq]');
 
-    // 獲取 xgdDocSeq 的值
-    var xgdDocSeq = xgdDocSeqElement.text().trim();
+    //// 獲取 xgdDocSeq 的值
+    //var xgdDocSeq = xgdDocSeqElement.text().trim();
 
-    // 獲取同一序號後面的 ddlCategoryID
-    var ddlCategoryIDElement = xgdDocSeqElement.closest('tr').find('.yz-xform-dropdownlist-cnt select');
+    //// 獲取同一序號後面的 ddlCategoryID
+    //var ddlCategoryIDElement = xgdDocSeqElement.closest('tr').find('.yz-xform-dropdownlist-cnt select');
 
-    // 使用 ddlCategoryIDElement 做你需要的處理
-    // 例如，設定 ddlCategoryIDElement 的選項
+    //// 使用 ddlCategoryIDElement 做你需要的處理
+    //// 例如，設定 ddlCategoryIDElement 的選項
 
-    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
 
-    ddlCategoryIDElement.empty();
-    ddlCategoryIDElement.append($('<option>').val('').text(''));
+    //ddlCategoryIDElement.empty();
+    //ddlCategoryIDElement.append($('<option>').val('').text(''));
 
-    for (var i = 0; i < options.length; i++) {
-        ddlCategoryIDElement.append($('<option>').val(options[i].Category).text(options[i].Category));
-    }
+    //for (var i = 0; i < options.length; i++) {
+    //    ddlCategoryIDElement.append($('<option>').val(options[i].Category).text(options[i].Category));
+    //}
 
     return true;
 }
@@ -503,7 +503,7 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
 
-    addD1DID();
+    //addD1DID();
 }
 
 function addD1DID() {
@@ -557,6 +557,29 @@ function delD1Row(obj) {
 }
 
 
+function ddlCategoryIDChange(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所點選的物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+
+    // 獲取點選行的 ddlCategoryID 的值
+    var ddlCategoryID = $btn.parent().parent().find('[id$="ddlCategoryID"] select').val();
+
+    // 做一些處理，例如根據 ddlCategoryID 重新撈取 ddlRequiredType 的資料
+    if (ddlCategoryID) {
+        // 使用 AJAX 或其他方式重新撈取 ddlRequiredType 的資料
+        let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryID);
+
+        // 更新 ddlRequiredType 的選項
+        var ddlRequiredType = $btn.parent().parent().find('[id$="ddlRequiredType"] select');
+        ddlRequiredType.empty();
+        ddlRequiredType.append($('<option>').val('').text(''));
+        for (var i = 0; i < options.length; i++) {
+            ddlRequiredType.append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+        }
+    }
+}
 function validation(data) {
     var bpStation = $("#hidBpStation").val();
 
@@ -708,6 +731,19 @@ window.onload = function () {
             element.insertBefore(starSpan, element.firstChild);
         }
     });
+
+    debugger;
+    // 關卡d不可顯示刪除附加檔案的按鈕
+    var elementToHide = document.querySelector('span.del.yz-xform-field-notprint');
+
+    // 检查元素是否存在
+    if (elementToHide) {
+        // 设置元素的样式为"display: none;"
+        elementToHide.style.display = 'none';
+        //console.log('Element hidden successfully!');
+    } else {
+        //console.log('Element not found!');
+    }
 
     //// 获取日期字符串
     var inputElement = document.getElementById("ext-element-16");
