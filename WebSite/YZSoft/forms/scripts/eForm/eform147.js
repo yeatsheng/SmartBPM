@@ -127,7 +127,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
         if (buttonElement) {
             buttonElement.html("新增影像需求");
         }
-        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
+        $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
 
         $("#DesignRemark").hide();
         $("#photographyRemark").show();
@@ -150,7 +150,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
             buttonElement.html("新增設計需求");
         }
 
-        $('th.tg-0pky.table-warning:contains("影像")').html('<span class="font-red">*</span>設計');
+        $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
 
         $("#DesignRemark").show();
         $("#photographyRemark").hide();
@@ -168,6 +168,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
 
 
     if (buttonElement) {
+        debugger;
         if (val === "1" || val === "2") {
             buttonElement.prop('disabled', false);
         } else {
@@ -205,7 +206,7 @@ function FormNeedIdValue(val, e, target) {
         if (buttonElement) {
             buttonElement.html("新增影像需求");
         }
-        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
+        $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
 
         $("#DesignRemark").hide();
         $("#photographyRemark").show();
@@ -228,7 +229,7 @@ function FormNeedIdValue(val, e, target) {
             buttonElement.html("新增設計需求");
         }
 
-        $('th.tg-0pky.table-warning:contains("影像")').html('<span class="font-red">*</span>設計');
+        $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
 
         $("#DesignRemark").show();
         $("#photographyRemark").hide();
@@ -268,7 +269,7 @@ function FormNeedIdValueApprove(val, e, target) {
         if (buttonElement) {
             buttonElement.innerHTML = "新增影像需求";
         }
-        $('th.tg-0pky.table-warning:contains("設計")').html('<span class="font-red">*</span>影像');
+        $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
         document.getElementById("DesignRemark").style.display = "none";//備註的部分
         document.getElementById("photographyRemark").style.display = "block";
 
@@ -424,33 +425,8 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 //    return true;
 //}
 
-function CategoryValueChange(val, e, target) {
-    debugger;
-
-    //let ddlCategoryIDVal = val;
-    //if (ddlCategoryIDVal == '') return;
-
-    //// 獲取前一個兄弟元素（即序號 xgdDocSeq 所在的 td 元素）
-    //var xgdDocSeqElement = $(target).closest('tr').find('[id$=xgdDocSeq]');
-
-    //// 獲取 xgdDocSeq 的值
-    //var xgdDocSeq = xgdDocSeqElement.text().trim();
-
-    //// 獲取同一序號後面的 ddlCategoryID
-    //var ddlCategoryIDElement = xgdDocSeqElement.closest('tr').find('.yz-xform-dropdownlist-cnt select');
-
-    //// 使用 ddlCategoryIDElement 做你需要的處理
-    //// 例如，設定 ddlCategoryIDElement 的選項
-
-    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
-
-    //ddlCategoryIDElement.empty();
-    //ddlCategoryIDElement.append($('<option>').val('').text(''));
-
-    //for (var i = 0; i < options.length; i++) {
-    //    ddlCategoryIDElement.append($('<option>').val(options[i].Category).text(options[i].Category));
-    //}
-
+function CategoryValueChange(val, e, target) {//案件類別(ABC)
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 
@@ -503,7 +479,7 @@ function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
 
-    //addD1DID();
+    addD1DID();
 }
 
 function addD1DID() {
@@ -511,22 +487,22 @@ function addD1DID() {
     var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
     //新增d1之前，先找案件類別ddl有沒有值
     // 抓案件類別ABCD
-    var selectElement = document.getElementById('ext-element-18');
-    var selectedValue = selectElement.value;//ABC
-    var selectedIndex = selectElement.selectedIndex;
-    var selectedText = selectElement.options[selectedIndex].text;//中文
+    //var selectElement = document.getElementById('ext-element-18');
+    //var selectedValue = selectElement.value;//ABC
+    //var selectedIndex = selectElement.selectedIndex;
+    //var selectedText = selectElement.options[selectedIndex].text;//中文
 
-    if (selectedValue == '') return;
-    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
-    var ddlRequiredType = document.getElementById('ddlRequiredType');
-    var selectedOptionValue = ddlRequiredType.value;
-    for (var i = 0; i < options.length; i++) {
-        $().append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-    }
+    //if (selectedValue == '') return;
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + selectedValue);
+    //var ddlRequiredType = document.getElementById('ddlRequiredType');
+    //var selectedOptionValue = ddlRequiredType.value;
+    //for (var i = 0; i < options.length; i++) {
+    //    $().append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+    //}
 
-    if (selectedOptionValue) {
-        ddlRequiredType.value = selectedOptionValue;
-    }
+    //if (selectedOptionValue) {
+    //    ddlRequiredType.value = selectedOptionValue;
+    //}
 
     var radioButtons = document.getElementsByName("rblFormNeedId");
     var selectedRadioButtonValue;
@@ -731,8 +707,6 @@ window.onload = function () {
             element.insertBefore(starSpan, element.firstChild);
         }
     });
-
-    debugger;
     // 關卡d不可顯示刪除附加檔案的按鈕
     var elementToHide = document.querySelector('span.del.yz-xform-field-notprint');
 

@@ -273,7 +273,7 @@
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_CategoryID","案件類別") %>
                                 </th>
                                 <th class="tg-0pky table-warning">
-                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %>
+                                    <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredV","設計項目") %>
                                 </th>
                                 <th class="tg-0pky table-warning">
                                     <span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量(份)") %>

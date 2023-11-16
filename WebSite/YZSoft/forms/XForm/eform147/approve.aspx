@@ -56,8 +56,7 @@
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         lblCaseName.XDataBind = lblCaseName.GetBPMBindingString(masterTable);//案件名稱
 
-        lblCategory.XDataBind = lblCategory.GetBPMBindingString(masterTable);
-        lblCategoryOtherDesc.XDataBind = lblCategoryOtherDesc.GetBPMBindingString(masterTable);
+        
         lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
         uctOtherDesc.XDataBind = uctOtherDesc.GetBPMBindingString(masterTable);
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
@@ -82,6 +81,8 @@
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
+        lblCategory.XDataBind = lblCategory.GetBPMBindingString(d1Table);
+        lblRequiredType.XDataBind = lblRequiredType.GetBPMBindingString(d1Table);
         lblRequiredType.XDataBind = lblRequiredType.GetBPMBindingString(d1Table);
         lblRequiredQty.XDataBind = lblRequiredQty.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         lblPlacement.XDataBind = lblPlacement.GetBPMBindingString(d1Table);//數量
@@ -231,7 +232,7 @@
                             <aspxform:XLabel ID="lblCaseName" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                    <%--<div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <span><%=PageLangs.Get("eform147_CategoryID", "案件類別")%></span>
@@ -241,7 +242,7 @@
                             <aspxform:XLabel ID="lblCategoryOtherDesc" runat="server" Text=""></aspxform:XLabel>
                             
                         </div>
-                    </div>
+                    </div>--%>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -283,7 +284,8 @@
                             <tr>
 
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform147_Required","設計") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform147_CategoryID","案件類別") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredV","設計項目") %></th>
                                 <th class="tg-0pky table-warning" ><span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredQty","數量(份))") %></th>
                                 <th class="tg-0pky table-secondary"><span class="font-red">*</span><%= PageLangs.Get("eform147_Placement","規格/尺寸") %></th>
                                 <th class="tg-0pky table-danger"><span class="font-red">*</span><%= PageLangs.Get("eform147_RequiredDescriptionD1","說明/用途/對象/擺放位置") %></th>
@@ -294,6 +296,9 @@
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XLabel ID="lblCategory" runat=server text="Label"></aspxform:XLabel>
+                                </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XLabel ID="lblRequiredType" runat=server text="Label"></aspxform:XLabel>
                                 </td>
