@@ -197,7 +197,7 @@ function FormNeedIdValue(val, e, target) {
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + FormNeedIdVal);
 
     for (var i = 0; i < options.length; i++) {
-        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+        $('#ddlRequiredTypeId select').append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
     }
 
     if (val === "2") {
@@ -362,68 +362,6 @@ function chkProvideMaterialIdValueChange(val, e, target) {
     return true;
 }
 
-//function CategoryValueChange(val, e, target) {//案件類別(ABC)
-//    debugger;
-//    //var CategoryID = $("#ddlCategoryID").val();
-//    //重新撈取ddlRequiredType  GetNeedIdValueCache
-//    let ddlCategoryIDVal = val;
-//    if (ddlCategoryIDVal == '') return;
-
-
-
-//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
-
-//    $('#ddlRequiredType select').empty();
-//    $('#ddlRequiredType select').append($('<option>').val('').text(''));
-
-//    for (var i = 0; i < options.length; i++) {
-//        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-//    }
-
-
-//    //if (val === "D") {//其他
-//    //    document.getElementById("txtCategoryOtherDesc").style.display = "block";
-//    //}
-//    //else {
-//    //    document.getElementById("txtCategoryOtherDesc").style.display = "none";
-//    //    $('#txtCategoryOtherDesc input').val('');
-//    //}
-
-
-//    return true;
-//}
-
-
-
-//function CategoryValueChange(val, e, target) {
-//    debugger;
-
-//    let ddlCategoryIDVal = val;
-//    if (ddlCategoryIDVal == '') return;
-
-//    // 獲取前一個兄弟元素（即序號 xgdDocSeq 所在的 td 元素）
-//    var xgdDocSeqElement = $(target).prev('td').find('[id$=xgdDocSeq]');
-
-//    // 獲取 xgdDocSeq 的值
-//    var xgdDocSeq = xgdDocSeqElement.text().trim();
-
-//    // 獲取同一序號後面的 ddlRequiredType
-//    var ddlRequiredTypeElement = xgdDocSeqElement.closest('tr').find('[id$=ddlRequiredType] select');
-
-//    // 在這裡使用 xgdDocSeq 和 ddlRequiredTypeElement 做你需要的處理
-//    // 例如，設定 ddlRequiredType 的選項
-
-//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
-
-//    ddlRequiredTypeElement.empty();
-//    ddlRequiredTypeElement.append($('<option>').val('').text(''));
-
-//    for (var i = 0; i < options.length; i++) {
-//        ddlRequiredTypeElement.append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-//    }
-
-//    return true;
-//}
 
 function CategoryValueChange(val, e, target) {//案件類別(ABC)
     $(target).find('input').val($(target).parent().find('select option:selected').text());
@@ -448,7 +386,7 @@ function CategoryValue(val, e, target) {
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + CategoryValue);
 
     for (var i = 0; i < options.length; i++) {
-        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+        $('#ddlRequiredTypeId select').append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
     }
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
@@ -456,23 +394,8 @@ function CategoryValue(val, e, target) {
 }
 
 function RequiredValueChange(val, e, target) { //設計
-    debugger;
-
-    let ddlCategoryIDVal = val;
-    if (ddlCategoryIDVal == '') return;
-
-    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryIDVal);
-
-    $('#ddlRequiredType select').empty();
-    $('#ddlRequiredType select').append($('<option>').val('').text(''));
-
-    for (var i = 0; i < options.length; i++) {
-        $('#ddlRequiredType select').append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
-    }
-
-    //var v123 = val;
-    //$(target).find('input').val($(target).parent().find('select option:selected').text());
-    //return true;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }
 
 function addD1Row() {
@@ -548,11 +471,11 @@ function ddlCategoryIDChange(obj) {
         let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryID);
 
         // 更新 ddlRequiredType 的選項
-        var ddlRequiredType = $btn.parent().parent().find('[id$="ddlRequiredType"] select');
-        ddlRequiredType.empty();
-        ddlRequiredType.append($('<option>').val('').text(''));
+        var ddlRequiredTypeId = $btn.parent().parent().find('[id$="ddlRequiredTypeId"] select');
+        ddlRequiredTypeId.empty();
+        ddlRequiredTypeId.append($('<option>').val('').text(''));
         for (var i = 0; i < options.length; i++) {
-            ddlRequiredType.append($('<option>').val(options[i].RequiredName).text(options[i].RequiredName));
+            ddlRequiredTypeId.append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
         }
     }
 }

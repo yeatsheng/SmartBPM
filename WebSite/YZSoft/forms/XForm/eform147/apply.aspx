@@ -56,12 +56,12 @@
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
 
-        ddlRequiredType.XDataBind = ddlRequiredType.GetBPMBindingString(d1Table);
-        hidRequiredTypeId.XDataBind = hidRequiredTypeId.GetBPMBindingString(d1Table);
+        ddlRequiredTypeId.XDataBind = ddlRequiredTypeId.GetBPMBindingString(d1Table);
+        hidRequiredType.XDataBind = hidRequiredType.GetBPMBindingString(d1Table);
         txtPlacement.XDataBind = txtPlacement.GetBPMBindingString(d1Table);//d1擺放位置在選擇申請攝影(VAL=2)的時候隱藏
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
-        //hidRequiredTypeId.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredType.XDataBind);
+        hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         
         ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(d1Table);//類別
         hidCategory.XDataBind = hidCategory.GetBPMBindingString(d1Table);
@@ -105,12 +105,12 @@
     }
     private void Bind(FRM147Service srv)
     {
-        ddlRequiredType.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
+        ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var d1Val = "";
 
         d1Val = hidCategory.Text;
-        ddlRequiredType.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
-        ddlRequiredType.DataBind();
+        ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
+        ddlRequiredTypeId.DataBind();
         ddlCategoryID.DataSource = srv.GetFRM147_R1();//類別R1
         ddlCategoryID.DataBind();
         ddlCategoryID.Items.Insert(0, new ListItem("", ""));
@@ -295,8 +295,8 @@
                                 <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlRequiredType" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
-                                
+                                    <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
+                                <aspxform:XTextBox ID="hidRequiredType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRequiredQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
@@ -411,7 +411,7 @@
             </div>
             <div Style="display: none">
                 <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-                <aspxform:XTextBox ID="hidRequiredTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                
                 
             </div>
             <div>
