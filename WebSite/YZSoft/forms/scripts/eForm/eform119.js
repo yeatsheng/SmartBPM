@@ -820,7 +820,7 @@ function initB2BAccountData(data, disableType) {
 }
 
 //取得B2B帳號資訊勾選的清單(input版本) 
-function v() {
+function GetB2BAccountList() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
     var dt = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {
