@@ -41,9 +41,7 @@
 function approveDoTransaction(data, action) {
     return true;
 }
-function validation(data) {
-    var msg = '';
-    var pass = false;
+function validation(data) {    
     var frm165 = data['FormData']['FRM165'];
     var frm165d1s = data['FormData']['FRM165_D1']
     var containsFiles = [];
@@ -58,19 +56,22 @@ function validation(data) {
         }
     }
     if (containsFiles.length != files.length) {
-        msg += validateMsg["fileUniqueValid"] + '\r\n';
+        alert(validateMsg["fileUniqueValid"] + '\r\n');
+        return false;
     }
 
     $('#lblTopicTitle').css('color', 'black');
     $('#lblContextTitle').css('color', 'black');
     //檢查主旨&說明
     if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += validateMsg["txtTopicValue"] + '\r\n';
+        alert(validateMsg["txtTopicValue"] + '\r\n');
         $('#lblTopicTitle').css('color', 'red');
+        return false;
     }
     if (frm165['Context'] == '' || frm165['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        msg += validateMsg["txtContextVaule"] + '\r\n';
+        alert(validateMsg["txtContextVaule"] + '\r\n');
         $('#lblContextTitle').css('color', 'red');
+        return false;
     }
     var nationIDs = [];
     //檢查專利明細
@@ -87,44 +88,44 @@ function validation(data) {
         }
 
         if (frm165d1['PT_NationID'] == '') {
-            msg += validateMsg["ddlPT_NationIDValue"] + '\r\n';
+            alert(validateMsg["ddlPT_NationIDValue"] + '\r\n');
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'red');
+            return false;
         }
         if (frm165d1['PT_Name'] == '' || frm165d1['PT_Name'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += validateMsg["txtPT_NameValue"] + '\r\n';
+            alert(validateMsg["txtPT_NameValue"] + '\r\n');
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'red');
+            return false;
         }
         if (frm165d1['PT_Inventor'] == '' || frm165d1['PT_Inventor'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += validateMsg["txtPT_InventorValue"] + '\r\n';
+            alert(validateMsg["txtPT_InventorValue"] + '\r\n');
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'red');
+            return false;
         }
         if (frm165d1['PT_Owner'] == '' || frm165d1['PT_Owner'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += validateMsg["txtPT_OwnerValue"] + '\r\n';
+            alert(validateMsg["txtPT_OwnerValue"] + '\r\n');
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'red');
+            return false;
         }
         if (frm165d1['PT_ManualName'] == '' || frm165d1['PT_ManualName'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            msg += validateMsg["txtPT_ManualNameValue"] + '\r\n';
+            alert(validateMsg["txtPT_ManualNameValue"] + '\r\n');
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
+            return false;
         }
         else {
             if (containsFiles.indexOf(frm165d1['PT_ManualName']) == -1) {
-                msg += frm165d1['PT_Name'] + validateMsg["fileUploadValid"] + frm165d1['PT_Name'] + '！ \r\n';
+                alert(frm165d1['PT_Name'] + validateMsg["fileUploadValid"] + frm165d1['PT_Name'] + '！ \r\n');
+                return false;
             }
         }
     }
     //檢查重複
     if (nationIDs.length != frm165d1s.length) {
-        msg += validateMsg["nationUniqueValid"] + '\r\n';
+        alert(validateMsg["nationUniqueValid"] + '\r\n');
+        return false;
     }
 
-    if (msg != '') {
-        alert(msg);
-    }
-    else {
-        pass = true;
-    }
-
-    return pass;
+    return true;
 }
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
