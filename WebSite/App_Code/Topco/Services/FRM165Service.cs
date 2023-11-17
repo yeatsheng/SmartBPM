@@ -48,6 +48,8 @@ public class FRM165Service
             nextUsers += ";" + _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         }
 
+        nextUsers = string.Join(";", nextUsers.Split(';').Distinct());
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
