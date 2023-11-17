@@ -42,7 +42,7 @@ public class FRM165Service
     {
         var bpChainId = "supers-1";
 
-        if (formData.APP_EFORM_COMMON.Cocode == "H")
+        if (new string[] { "H", "H01" }.Contains(formData.APP_EFORM_COMMON.Cocode))
         {
             bpChainId = "supers-0";
         }
