@@ -1,4 +1,5 @@
-﻿using System;
+﻿using iTextSharp.text;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -51,11 +52,19 @@ public class FRM166Service
     public string GetAllUsersInStationD(Form166Data formData)
     {
         var bpChainId = "supers-6";
-        if(formData.FRM166.AttachFRM165CoCode == "H"|| formData.FRM166.AttachFRM165CoCode == "H01")
+        var chairman = "";
+        if (formData.FRM166.AttachFRM165CoCode == "H"|| formData.FRM166.AttachFRM165CoCode == "H01")
         {
-            bpChainId = "supers-0";
+            bpChainId = "supers-1";
+            chairman = _procSrv.GetBPRoleUser(formData.FRM166.AttachFRM165CoCode, "Chairman");
         }
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM166.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM166.AttachFRM165CoCode,formData.FRM166.PT_ApplyEmpno), formData.FRM166.PT_ApplyEmpno);
+        List<string> Usertemp = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM166.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM166.AttachFRM165CoCode, formData.FRM166.PT_ApplyEmpno), formData.FRM166.PT_ApplyEmpno).Split(';').ToList();
+        if (chairman != "")
+        {
+            Usertemp.Add(chairman);
+        }
+        List<string> Users = Usertemp.Distinct().ToList();//去除重複
+        var nextUsers = string.Join(";", Users.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
