@@ -517,7 +517,7 @@ function GetFormData(doctype, status, temp) {
     var formid = "0";
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if (type !== '3') {
-        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : '0';
+        formid = doctype != undefined ? doctype : $('input[id*=atcDocType_txt_Value]').val() != '' ? $('input[id*=atcDocType_txt_Value]').val() : ($('#hidDocType input').val() != undefined && $('#hidDocType input').val() != '') ? $('#hidDocType input').val() : '0';
         systemsubid = '0';
     }
     var start = $('#dtpStartDate').val();
@@ -748,6 +748,14 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         }
                         $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select').val(ChangeColumnType[i]);
                         $('#tableD1').find('tr #txtChangeColumnName:eq(' + i + ') input').val(ChangeColumnName[i]);
+
+                        //暫存重開後週數顯示的欄位及原資料帶入
+                        if (SystemId === '3' && SystemsubId === '2') {
+                            $('#divNoData').addClass('d-none');
+                            $('#divFormData').removeClass('d-none');
+                            $('#tableD1').removeClass('d-none');
+                            GetFormData('', '', true);
+                        }
                     }
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
