@@ -96,7 +96,32 @@ public class FRM147Service
         }
         
     }
+    public DataTable GetR1TYPE(string aaval)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select* from FRM147_R1 where Status = 'Y' and FormNeedId = '{0}'
+        ", aaval);
 
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    public DataTable Get147r1(string r1val)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "select* from FRM147_R1 where Status = 'Y' and FormNeedId = @FormNeedId";
+            var sqlParams = new
+            {
+                FormNeedId = r1val,
+
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
 
     public DataTable GetDeptList(string cocode)
     {

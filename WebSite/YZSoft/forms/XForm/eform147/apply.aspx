@@ -62,11 +62,11 @@
         txtRequiredQty.XDataBind = txtRequiredQty.GetBPMBindingString(d1Table);//數量
         txtRequiredDescription.XDataBind = txtRequiredDescription.GetBPMBindingString(d1Table);//說明/用途/對象
         hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
-        
-        ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(d1Table);//類別
+
+        ddlCategoryId.XDataBind = ddlCategoryId.GetBPMBindingString(d1Table);//類別
         hidCategory.XDataBind = hidCategory.GetBPMBindingString(d1Table);
-        
-        
+
+
         #endregion
 
         if (Request["did"] != null)//草稿
@@ -76,7 +76,7 @@
             lblApplyEmpNo_Right.Visible = false;
             //不然d1明細會被清空
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
-            hidCategory.HiddenExpress = string.Format("javascript('CategoryValue',{0})", ddlCategoryID.XDataBind);//類別
+            hidCategory.HiddenExpress = string.Format("javascript('CategoryValue',{0})", ddlCategoryId.XDataBind);//類別
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
 
         }
@@ -93,7 +93,7 @@
             lblProofreaderNo.Visible = true;
             lblApplyEmpNo_Right.Visible = true;
             hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
-            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryID.XDataBind);//類別
+            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
         }
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
@@ -101,7 +101,7 @@
         //ddlRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", hidCategory.XDataBind);
         InitializeLang();
         Bind(srv);
-        
+
     }
     private void Bind(FRM147Service srv)
     {
@@ -111,9 +111,12 @@
         d1Val = hidCategory.Text;
         ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
         ddlRequiredTypeId.DataBind();
-        ddlCategoryID.DataSource = srv.GetFRM147_R1();//類別R1
-        ddlCategoryID.DataBind();
-        ddlCategoryID.Items.Insert(0, new ListItem("", ""));
+
+        var ddval = "";
+        ddval = hidFormNeed.Text;
+        ddlCategoryId.DataSource = srv.Get147r1(ddval);//類別R1
+        ddlCategoryId.DataBind();
+        ddlCategoryId.Items.Insert(0, new ListItem("", ""));
 
 
 
@@ -162,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231116001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231117001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -199,10 +202,10 @@
                         </div>
                         <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblFormNeedId" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="rblFormNeedId_1" type="radio" name="FormNeedIdOptions" Text="申請設計" selected="true"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblFormNeedId_1" type="radio" name="FormNeedIdOptions" Text="申請設計"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblFormNeedId_2" type="radio" name="FormNeedIdOptions" Text="申請攝影"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                   
+                   <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
 
                         </div>
                     </div>
@@ -291,12 +294,12 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlCategoryID" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryID"></aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
-                                <aspxform:XTextBox ID="hidRequiredType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidRequiredType" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XTextBox ID="txtRequiredQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
@@ -410,7 +413,7 @@
                 <input type="hidden" id="hidBpStation" runat="server">
             </div>
             <div Style="display: none">
-                <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                
                 
                 
             </div>

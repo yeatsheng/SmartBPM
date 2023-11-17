@@ -101,29 +101,51 @@ public class eForm147 : YZServiceHandler
         HttpContext.Current.Session[cacheName] = dt;
     }
 
-    public object GetNeedIdValueCache(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var FormNeed = yzReq.GetString("newcocode");
+    //public object GetNeedIdValueCache(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var FormNeed = yzReq.GetString("newcocode");
 
-        //TODO 依照傳遞過來的參數抓出對應的資料
-        var dt = _frmSrv.GetR3TYPE(FormNeed);
-        HttpContext.Current.Session[cacheName] = dt;
-        return new FormNeedInfo
-        {
-            DTRequiredType = dt
-        };
-    }
-    class FormNeedInfo
-    {
-        //public bool success { get; set; }
-        public DataTable DTRequiredType { get; set; }
+    //    //TODO 依照傳遞過來的參數抓出對應的資料
+    //    var dt = _frmSrv.GetR3TYPE(FormNeed);
+    //    HttpContext.Current.Session[cacheName] = dt;
+    //    return new FormNeedInfo
+    //    {
+    //        DTRequiredType = dt
+    //    };
+    //}
+    //class FormNeedInfo
+    //{
+    //    //public bool success { get; set; }
+    //    public DataTable DTRequiredType { get; set; }
 
-    }
+    //}
 
+
+    //public object GetCategoryIDR1DTValueCache(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var FormNeed = yzReq.GetString("newcocode");
+
+    //    //TODO 依照傳遞過來的參數抓出對應的資料
+    //    var dt = _frmSrv.GetR1TYPE(FormNeed);
+    //    HttpContext.Current.Session[cacheName] = dt;
+    //    return new CategoryIDInfo
+    //    {
+    //        DTCategoryID = dt
+    //    };
+    //}
+    //class CategoryIDInfo
+    //{
+    //    //public bool success { get; set; }
+    //    public DataTable DTCategoryID { get; set; }
+
+    //}
     public System.Data.DataTable GetFormNeedIdValCache(HttpContext context)
     {
+        //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
         var FormNeed = yzReq.GetString("newcocode");
@@ -134,43 +156,32 @@ public class eForm147 : YZServiceHandler
         return _frmSrv.GetR3TYPE(FormNeed);
 
     }
-
-
-    public object GetR3TYPE(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var hidFormNeedVal = yzReq.GetString("FormNeed");
-
-        //var cocode = yzReq.GetString("cocode");
-
-
-        return new BookingInfo
-        {
-            success = true,
-            ddlFormNeed = _frmSrv.GetR3TYPE(hidFormNeedVal)
-
-
-        };
-    }
-    class BookingInfo
-    {
-        public bool success { get; set; }
-        public DataTable ddlFormNeed { get; set; }
-
-    }
-
-    //public void GetDropDownOptions(HttpContext context)
+    //public System.Data.DataTable rblFormNeedIdonclickUSE(HttpContext context)
     //{
-    //    List<string> inputValues = new List<string>
-    //    {
-    //        "單張DM",
-    //        "型錄(每面)",
-    //        "海報/吊旗",
-    //        // ... 其他值
-    //        "其他"
-    //    };
+    //    //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
+    //    var yzReq = new YZRequest(context);
+    //    //var cacheName = yzReq.GetString("cacheName", "");
+    //    var val = yzReq.GetString("newcocode");
 
+    //    //TODO 依照傳遞過來的參數抓出對應的資料
+    //    //var dt = _frmSrv.GetEmpnoList(cocode);
+
+    //    //return _frmSrv.GetR1TYPE(val);
+    //    return _frmSrv.Get147r1(val);
     //}
+
+    public object rblFormNeedIdonclickUSE(HttpContext context)
+    {
+        //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
+        var yzReq = new YZRequest(context);
+        var val = yzReq.GetString("newcocode");
+        return _frmSrv.Get147r1(val);
+    }
+
+
+
+
+
 
 
 }

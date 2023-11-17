@@ -13,7 +13,7 @@ function applyDoTransaction(data) {
     var frm147 = data['FormData']['FRM147'];
     TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
-    debugger;
+
     var Marketing = "Marketing_ContactPerson";
     var Photography = "Photography_ContactPerson";
     var MarketingLeader = "Marketing_ContactLeader";
@@ -31,8 +31,8 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM147', 'FormNeed', '申請攝影');
     }
 
-    TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryID option:selected").val());
-    TOPCO.setFormValue(formId, "Category", $("#ddlCategoryID option:selected").text());
+    TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryId option:selected").val());
+    TOPCO.setFormValue(formId, "Category", $("#ddlCategoryId option:selected").text());
 
     var Proofreader = frm147['Proofreader'];
     var element = document.getElementById("lblProofreaderNo");//抓工號
@@ -111,9 +111,54 @@ function approveDoTransaction(data, action) {
 }
 
 function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
-    debugger;
+
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
+    debugger;
+    //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
+    $('#ddlCategoryId select').empty();
+    //ddlCategoryId.append($('<option>').val('').text(''));
+
+    for (var i = 0; i < options.length; i++) {
+
+        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    }
+
+    //var DTCategoryID = [
+    //    // Your category data here
+    //    //TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetCategoryIDR1DTValueCache&&newcocode=' + FormNeedIdVal);
+    //    {
+    //        "CoCode": "*",
+    //        "CategorySeq": 1,
+    //        "CategoryId": "A",
+    //        "Category": "實體輔銷",
+    //        "Status": "Y",
+    //        "Remark": null,
+    //        "FormNeedId": "1"
+    //    },
+    //    {
+    //        "CoCode": "*",
+    //        "CategorySeq": 2,
+    //        "CategoryId": "B",
+    //        "Category": "數位輔銷",
+    //        "Status": "Y",
+    //        "Remark": null,
+    //        "FormNeedId": "1"
+    //    },
+    //];
+
+    //$('#ddlCategoryId').empty();
+
+    //// Assuming that DTCategoryID is a global variable containing your category data
+    //for (var i = 0; i < DTCategoryID.length; i++) {
+    //    $('#ddlCategoryId').append($('<option>').val(DTCategoryID[i].CategoryId).text(DTCategoryID[i].Category));
+    //}
+
+   
+
+
+
 
     //重新撈取ddlRequiredTypeId  GetNeedIdValueCache
     // 抓案件類別ABCD
@@ -168,7 +213,6 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
 
 
     if (buttonElement) {
-        debugger;
         if (val === "1" || val === "2") {
             buttonElement.prop('disabled', false);
         } else {
@@ -388,9 +432,34 @@ function CategoryValue(val, e, target) {
     for (var i = 0; i < options.length; i++) {
         $('#ddlRequiredTypeId select').append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
     }
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
     hasCategoryValueExecuted = true; // 设置标志变量为true，表示函数已执行
+
+
+    //1117新增
+    var radioButtons = document.getElementsByName("rblFormNeedId");
+    var selectedRadioButtonValue;
+    for (var i = 0; i < radioButtons.length; i++) {
+        if (radioButtons[i].checked) {
+            selectedRadioButtonValue = radioButtons[i].value;
+            break;
+        }
+    }
+    var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
+    txtPlacementElements.forEach(function (txtelement) {
+        var tdElement = txtelement.closest('td.tg-0pky.table-light');//顯示隱藏d1欄位
+        if (selectedRadioButtonValue === "1") {//要抓rblFormNeedId的值判斷D1欄位顯示隱藏
+        } else if (selectedRadioButtonValue === "2") {
+            if (tdElement) {
+                tdElement.style.display = 'none';
+            }
+            txtelement.style.display = 'none';
+        }
+    });
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }
 
 function RequiredValueChange(val, e, target) { //設計
@@ -403,10 +472,20 @@ function addD1Row() {
     grid.appendBlock(0);
 
     addD1DID();
+    //// 新增一個參數用來表示新增的明細的索引
+    ////var newIndex = grid.appendBlock(0)-1;
+    //var newIndex = grid.appendBlock(0); // 使用appendBlock方法的返回值
+
+    //if (newIndex !== null && newIndex !== undefined) {
+    //    newIndex--; // 因為 appendBlock 回傳的是新的索引，我們需要將它減一來得到原始的索引
+    //    addD1DID(newIndex);
+    //}
+    //// 呼叫 addD1DID 並傳遞新增的明細索引
+    //addD1DID(newIndex);
 }
 
 function addD1DID() {
-
+    debugger;
     var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
     //新增d1之前，先找案件類別ddl有沒有值
     // 抓案件類別ABCD
@@ -427,6 +506,8 @@ function addD1DID() {
     //    ddlRequiredType.value = selectedOptionValue;
     //}
 
+    
+
     var radioButtons = document.getElementsByName("rblFormNeedId");
     var selectedRadioButtonValue;
     for (var i = 0; i < radioButtons.length; i++) {
@@ -446,6 +527,27 @@ function addD1DID() {
         }
     });
 
+    //// 使用需求值(1、2)重新撈取案件類別 GetCategoryIDR1DTValueCache
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
+
+    //// 使用新增的明細索引來區分不同的ddlCategoryId
+    //var ddlCategoryIdSelector = '#ddlCategoryId' + rowIndex + ' select';
+
+    //// 清空特定的ddlCategoryId
+    //$(ddlCategoryIdSelector).empty();
+
+    //for (var i = 0; i < options.length; i++) {
+    //    // 使用特定的ddlCategoryId
+    //    $(ddlCategoryIdSelector).append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    //}
+
+    //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
+    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
+    //$('#ddlCategoryId select').empty();
+    for (var i = 0; i < options.length; i++) {
+
+        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    }
 }
 function delD1Row(obj) {
 
@@ -457,18 +559,18 @@ function delD1Row(obj) {
 
 
 function ddlCategoryIDChange(obj) {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所點選的物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
 
     // 獲取點選行的 ddlCategoryID 的值
-    var ddlCategoryID = $btn.parent().parent().find('[id$="ddlCategoryID"] select').val();
+    var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select').val();
 
-    // 做一些處理，例如根據 ddlCategoryID 重新撈取 ddlRequiredType 的資料
-    if (ddlCategoryID) {
+    // 做一些處理，例如根據 ddlCategoryId 重新撈取 ddlRequiredType 的資料
+    if (ddlCategoryId) {
         // 使用 AJAX 或其他方式重新撈取 ddlRequiredType 的資料
-        let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryID);
+        let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryId);
 
         // 更新 ddlRequiredType 的選項
         var ddlRequiredTypeId = $btn.parent().parent().find('[id$="ddlRequiredTypeId"] select');
@@ -630,7 +732,7 @@ window.onload = function () {
             element.insertBefore(starSpan, element.firstChild);
         }
     });
-    // 關卡d不可顯示刪除附加檔案的按鈕
+    // 簽核不顯示刪除附加檔案的按鈕
     var elementToHide = document.querySelector('span.del.yz-xform-field-notprint');
 
     // 检查元素是否存在
@@ -662,4 +764,51 @@ function EstimatedDeadlineValue(val, e, target) {//草稿轉顯示方式(預估�
         ('0' + (dateObject.getMonth() + 1)).slice(-2) + '/' +
         ('0' + dateObject.getDate()).slice(-2);
     $('#txtEstimatedDeadline input').val(formattedDate);
+}
+
+function rblFormNeedIdonclick(obj) {
+    debugger;
+    //取得需求選項
+    var radioButtons = document.getElementsByName("rblFormNeedId");
+    var selectedRadioButtonValue;
+    for (var i = 0; i < radioButtons.length; i++) {
+        if (radioButtons[i].checked) {
+            selectedRadioButtonValue = radioButtons[i].value;
+            break;
+        }
+    }
+    TOPCO.ajax({
+
+        url: '../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue,
+        success: function (response) {
+            // Assuming response is already parsed as JSON
+            let options = response;
+            debugger;
+            // 更新 ddlCategoryId 的選項
+            var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select');
+            ddlCategoryId.empty();
+            ddlCategoryId.append($('<option>').val('').text(''));
+            for (var i = 0; i < options.length; i++) {
+                ddlCategoryId.append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+            }
+        },
+        error: function (error) {
+            debugger;
+            console.error('Error fetching options:', error);
+        }
+    });
+
+
+
+
+    //// 使用 AJAX 或其他方式重新撈取 ddlRequiredType 的資料
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
+
+    //// 更新 ddlCategoryId 的選項
+    //var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select');
+    //ddlCategoryId.empty();
+    //ddlCategoryId.append($('<option>').val('').text(''));
+    //for (var i = 0; i < options.length; i++) {
+    //    ddlCategoryId.append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    //}
 }
