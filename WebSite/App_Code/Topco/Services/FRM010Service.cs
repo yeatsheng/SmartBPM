@@ -519,7 +519,7 @@ public class FRM010Service
     }
 
     public DataTable GetBPMLegal(string cocode, string FormInstID)
-    {//LegalEmpNo SalesmanEmpNo
+    {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -530,7 +530,7 @@ public class FRM010Service
     }
 
     public DataTable GetBPMSales(string cocode, string FormInstID)
-    {//LegalEmpNo SalesmanEmpNo
+    {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -546,6 +546,17 @@ public class FRM010Service
         {
             var sql = string.Format(@"
                         select AssignUser as LSID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
+                                     ", cocode, FormInstID);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetK2Sales(string cocode, string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select ApplyEmpno as SalesID from FRM106 where CoCode ='{0}' and  FormInstID ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }

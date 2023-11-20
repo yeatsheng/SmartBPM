@@ -256,22 +256,27 @@ public class eForm010 : YZServiceHandler
         var coCode = context.Request.QueryString["cocode"];
         var FormInstID = context.Request.QueryString["FormInstID"];
 
-        DataTable BPMLegalSalesDT =_frmSrv.GetBPMSales(coCode,FormInstID);
+        DataTable BPMSalesDT =_frmSrv.GetBPMSales(coCode,FormInstID);
 
+        DataTable K2SalesDT =_frmSrv.GetK2Sales(coCode,FormInstID);
 
-        DataTable EFLegalSalesDT =_frmSrv.GetEFSales(coCode,FormInstID);
+        DataTable EFSalesDT =_frmSrv.GetEFSales(coCode,FormInstID);
 
         string tResult = "";
 
-        if (BPMLegalSalesDT.Rows.Count > 0)
+        if (BPMSalesDT.Rows.Count > 0)
         {
-            tResult = BPMLegalSalesDT.Rows[0]["SalesID"].ToString().Trim();
+            tResult = BPMSalesDT.Rows[0]["SalesID"].ToString().Trim();
         }
 
-
-        if (EFLegalSalesDT.Rows.Count > 0)
+        if (K2SalesDT.Rows.Count > 0)
         {
-            tResult = EFLegalSalesDT.Rows[0]["SalesID"].ToString().Trim();
+            tResult = K2SalesDT.Rows[0]["SalesID"].ToString().Trim();
+        }
+
+        if (EFSalesDT.Rows.Count > 0)
+        {
+            tResult = EFSalesDT.Rows[0]["SalesID"].ToString().Trim();
         }
 
         return tResult;

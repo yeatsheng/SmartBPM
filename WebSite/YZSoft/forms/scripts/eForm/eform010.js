@@ -731,14 +731,17 @@ function afterShowUpFiles(files) {
 
     var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
     $btnUpload.removeAttr('disabled');//移除按鈕鎖定
-    
-    //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
-    if (files === undefined || files.length === 0) return;
+    var hfIsReject = $("#hfIsReject").val();
+    debugger
+    if (hfIsReject != 'Y') {
+        //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
+        if (files === undefined || files.length === 0) return;
 
-    TOPCO.alert(validateMsg['AttachInValue'], function () {
-        TOPCO.clearUploadFiles();//清空當前表單的附加檔案
-        $btnUpload.attr('disabled', true);//加入按鈕鎖定
-    }, 'info');
+        TOPCO.alert(validateMsg['AttachInValue'], function () {
+            TOPCO.clearUploadFiles();//清空當前表單的附加檔案
+            $btnUpload.attr('disabled', true);//加入按鈕鎖定
+        }, 'info');
+    }
    
     //TODO 其他事情
 }
@@ -1198,16 +1201,38 @@ function ReturnOriginalContractId(val, e, target) {
 function linkContractCode(val, e, target) {
     
     $('#divhidContractCode').hide();
+    var ContractuseTimes = '';   
+    var tempData = $("#hfTempData").val();
+    var data = Ext.decode(tempData);
     
+    var atcAttachForm = data.APP_EFORM_COMMON.AttachForm; 
+    var coCode = data.APP_EFORM_COMMON.Cocode;
+   
+    if (coCode != "" && coCode != undefined) {
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                ContractuseTimes = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
+    debugger
     if (val != '') {
         $('#divContractCode').show();
-        document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = val;
+        var linkText = document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink');
+        linkText.innerHTML = val + '<span style="color: red;">[' + ContractuseTimes + ']</span>';
         var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
         link.removeAttribute('disabled');
         var coCode = YZSoft.LoginUser.CoCode;
         var PreSiteURL = GetPreSiteURL();
         if (PreSiteURL != "" && PreSiteURL != undefined) {
-
             link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + val;
         }
     }
