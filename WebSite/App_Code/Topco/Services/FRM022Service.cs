@@ -230,14 +230,24 @@ public class FRM022Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public IEnumerable<FRM022_R1> GetAsNo(string cocode)
+    //public IEnumerable<FRM022_R1> GetAsNo(string cocode)
+    public DataTable GetAsNo(string cocode)
     {
         List<FRM022_R1> listResult = new List<FRM022_R1>();
+        DataTable dt = new DataTable();
+        //呼叫BizDCD.GetTT_CocodeScope(string 表單公司別)，回傳true為已上TT的公司別；反之，為未上TT的公司別。若為已上TT的公司別 且 取得TT資產資料有資料，則以TT資產資料為主；否則，以預設資產資料為主
+        BizDCD bizDCD = new BizDCD();
+        //if (bizDCD.GetTT_CocodeScope(cocode))
+        //{//call web aoi
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        //}
+        //else
+        //取得預設資產資料的SQL
         {
-            var sqlParamsByFormCocode = new { cocode = cocode };
-            var sqlByFormCocode = string.Format(@"
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            {
+                var sqlParamsByFormCocode = new { cocode = cocode };
+                var sqlByFormCocode = string.Format(@"
                             select a.cocode, a.astype, a.asno, a.asdesc, a.getdate, 
 		                            a.leeamt, a.keepuser, b.empnamec keepusername, a.storage  
                             from dfx011 a
@@ -246,11 +256,13 @@ public class FRM022Service
                             order by a.storage, a.glsort, a.asno
 
                                     ");
-            listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
-
+                //listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+                dt = ee.ExecuteDataTable(sqlByFormCocode, sqlParamsByFormCocode);
+            }
         }
 
-        return listResult;
+
+        return dt;
     }
 
 
