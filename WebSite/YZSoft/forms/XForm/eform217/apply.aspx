@@ -81,6 +81,12 @@
                     
                     </br>
                     <div class="row TBborder">
+                        <div class="col-12 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_caption", "申請人填寫")%>
+                        </div>
+                        </div>
+                    
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm217_VisitorCompany", "訪客公司名稱")%>
                         </div>
@@ -94,10 +100,32 @@
                             <aspxform:XTextBox ID="txtVisitorName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_ArrivalTime", "到訪時間")%>
+                            <%=PageLangs.Get("EForm217_VisitorCount", "訪客人數")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtVisitorCount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_Interviewee", "受訪者資料")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                            </cc1:AutoComplete>
+                        </div>
+                        
+                    </div>
+                    
+
+                    <div class="row TBborder">
+                        <div class="col-12 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_caption", "行政人員填寫")%>
+                        </div>
+                        </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_ArrivalTime1", "預定到訪時間")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpArrivalTime" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
@@ -109,28 +137,12 @@
                             <aspxform:XDateTimePicker ID="dtpLeaveTime" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
                         </div>
                     </div>
-
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_VisitorCount", "訪客人數")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtVisitorCount" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm217_VisitorID", "來賓證號")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtVisitorID" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_Interviewee", "受訪者資料")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
-                            </cc1:AutoComplete>
                         </div>
                         <div class="col-2 Title bg-gray">
                            
@@ -138,9 +150,10 @@
                         <div class="col-4 ContentA AlignL">
                         </div>
                     </div>
+                    
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                          <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>                    
