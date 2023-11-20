@@ -412,13 +412,17 @@ function CategoryValueChange(val, e, target) {//案件類別(ABC)
     return true;
 }
 
+function CategoryValue1(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
 
-
-
+debugger;
 let hasCategoryValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 
 function CategoryValue(val, e, target) {
     debugger;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (hasCategoryValueExecuted) {
         CategoryValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
         return; // 如果已经执行过，直接返回
@@ -458,7 +462,7 @@ function CategoryValue(val, e, target) {
         }
     });
 
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    
     return true;
 }
 
