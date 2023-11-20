@@ -123,6 +123,28 @@ public class FRM147Service
         }
     }
 
+    ////031參考
+    //public IEnumerable<FRM147_R1> Get147r1(string r1val)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var sql = string.Format(@"SELECT CategoryId, Category FROM FRM147_R1 WHERE Status = 'Y' and FormNeedId = @FormNeedId ORDER BY CategoryId");
+
+
+    //        dynamic sqlParams = new System.Dynamic.ExpandoObject();
+    //        sqlParams.FormNeedId = r1val;
+    //        var result = new List<FRM147_R1>().AsEnumerable();
+    //        result = ee.Query<FRM147_R1>(sql, sqlParams);
+    //        //if (!result.Any())
+    //        //{
+    //        //    sqlParams.CoCode = "*";
+    //        //    result = ee.Query<FRM147_R1>(sql, sqlParams);
+    //        //}
+    //        return result;
+    //    }
+    //}
+
+
     public DataTable GetDeptList(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))

@@ -547,7 +547,7 @@ function addD1DID() {
 
     //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
-    //$('#ddlCategoryId select').empty();
+    $('#ddlCategoryId select').empty();
     for (var i = 0; i < options.length; i++) {
 
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
