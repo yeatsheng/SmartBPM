@@ -37,6 +37,10 @@
         {
             uceFormFileUpload.ReadOnly = false;
         }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
 </script>
