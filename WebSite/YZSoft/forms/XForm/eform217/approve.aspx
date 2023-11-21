@@ -26,17 +26,23 @@
 
         if (GetBPstation().Equals("D"))
         {
-            dtpArrivalTime.Enabled = true;
-            dtpLeaveTime.Enabled = true;
+            dtpArrivalDate.Enabled = true;
+            txtArrivalTime.Enabled = true;
+            dtpLeaveDate.Enabled = true;
+            txtLeaveTime.Enabled = true;
             txtVisitorID.Enabled = true;
+
         }
 
         var formData = GetFormData<Form217Data>();
 
         lblVisitorCompany.XDataBind = lblVisitorCompany.GetBPMBindingString(masterTable);
         lblVisitorName.XDataBind = lblVisitorName.GetBPMBindingString(masterTable);
-        dtpArrivalTime.XDataBind = dtpArrivalTime.GetBPMBindingString(masterTable);
-        dtpLeaveTime.XDataBind = dtpLeaveTime.GetBPMBindingString(masterTable);
+
+        dtpArrivalDate.XDataBind = dtpArrivalDate.GetBPMBindingString(masterTable);
+        txtArrivalTime.XDataBind = txtArrivalTime.GetBPMBindingString(masterTable);
+        dtpLeaveDate.XDataBind = dtpLeaveDate.GetBPMBindingString(masterTable);
+        txtLeaveTime.XDataBind = txtLeaveTime.GetBPMBindingString(masterTable);
         lblVisitorCount.XDataBind = lblVisitorCount.GetBPMBindingString(masterTable);
         txtVisitorID.XDataBind = txtVisitorID.GetBPMBindingString(masterTable);
         lblIntervieweeName.XDataBind = lblIntervieweeName.GetBPMBindingString(masterTable);
@@ -58,7 +64,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311160001"></script>
+    <script src="../../scripts/eForm/eform217.js?202311210001"></script>
 </head>
 <body>
     <form runat="server">
@@ -113,18 +119,33 @@
                         </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_ArrivalTime1", "預定到訪時間")%>
+                            <%=PageLangs.Get("EForm217_ArrivalTime2", "到訪日期")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XDateTimePicker ID="dtpArrivalTime" BorderWidth=1 BorderColor=#DCDCDC runat="server" Enabled="false"></aspxform:XDateTimePicker>
+                            <aspxform:XDateTimePicker ID="dtpArrivalDate" BorderWidth=1 BorderColor=#DCDCDC runat="server" Enabled="false"></aspxform:XDateTimePicker>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_LeaveTime", "離開時間")%>
+                            <%=PageLangs.Get("EForm217_LeaveTime2", "到訪時間")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XDateTimePicker ID="dtpLeaveTime" BorderWidth=1 BorderColor=#DCDCDC runat="server" Enabled="false"></aspxform:XDateTimePicker>
+                            <aspxform:XTextBox ID="txtArrivalTime" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>(HH:MM)
                         </div>
                     </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_ArrivalTime3", "離開日期")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XDateTimePicker ID="dtpLeaveDate" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XDateTimePicker>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_LeaveTime3", "離開時間")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtLeaveTime" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>(HH:MM)
+                        </div>
+                    </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm217_VisitorID", "來賓證號")%>
@@ -196,10 +217,13 @@
 
             txtVisitorNameValue: '<%= PageLangs.Get("eform217_VisitorNameValue","訪客姓名必填") %>',
             atcIntervieweeIDValue: '<%= PageLangs.Get("eform217_IntervieweeIDValue","受訪者必填") %>',
-                dtpArrivalTimeValue: '<%= PageLangs.Get("eform217_ArrivalTimeValue","到訪時間必填") %>',
-            dtpLeaveTimeValue: '<%= PageLangs.Get("eform217_LeaveTimeValue","離開時間必填") %>',
-            txtVisitorIDValue: '<%= PageLangs.Get("eform217_VisitorIDValueValue","來賓證號必填") %>',
 
+            dtpArrivalDateValue: '<%= PageLangs.Get("eform217_ArrivalDateValue","到訪日期必填") %>',
+            txtArrivalTimeValue: '<%= PageLangs.Get("eform217_ArrivalTimeValue1","到訪時間必填") %>',
+            dtpLeaveDateValue: '<%= PageLangs.Get("eform217_LeaveDateValue1","離開日期必填") %>',
+            txtLeaveTimeValue: '<%= PageLangs.Get("eform217_LeaveTimeValue","離開時間必填") %>',
+
+            
         };
 
     </script>

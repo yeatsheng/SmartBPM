@@ -56,19 +56,44 @@ function validation(data) {
         msg += (validateMsg['atcIntervieweeIDValue'] + '\n');
         result = false;
     }
+    //if (frm217['ScheduledTime'] != '') {
+    //    debugger;
+    //    // 使用正規表達式檢查時間格式
+    //    var regex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+    //    var inputValue = ScheduledTime;
+
+    //    if (!regex.test(inputValue)) {
+    //        // 如果輸入不符合格式，可以清除或提示錯誤
+    //        //input.value = '';
+    //        //alert('請輸入正確的時間格式 (HH:MM)');
+
+    //        msg += (validateMsg['atcIntervieweeIDValue'] + '\n');
+    //        result = false;
+    //    }
+
+    //    //validateTimeFormat(ScheduledTime);
+    //    /*msg += (validateMsg['txtVisitorNameValue'] + '\n');*/
+    //    //result = false;
+    //}
+
     if (bpStation == "D") {
+        if (frm217['ArrivalDate'] == '') {
+            msg += (validateMsg['dtpArrivalDateValue'] + '\n');
+            result = false;
+        }
         if (frm217['ArrivalTime'] == '') {
-            msg += (validateMsg['dtpArrivalTimeValue'] + '\n');
+            msg += (validateMsg['txtArrivalTimeValue'] + '\n');
+            result = false;
+        }
+        if (frm217['LeaveDate'] == '') {
+            msg += (validateMsg['dtpLeaveDateValue'] + '\n');
             result = false;
         }
         if (frm217['LeaveTime'] == '') {
-            msg += (validateMsg['dtpLeaveTimeValue'] + '\n');
+            msg += (validateMsg['txtLeaveTimeValue'] + '\n');
             result = false;
         }
-        if (frm217['VisitorID'] == '') {
-            msg += (validateMsg['txtVisitorIDValue'] + '\n');
-            result = false;
-        }
+        
     }
   
 
@@ -78,7 +103,18 @@ function validation(data) {
 
 }
 
+//function validateTimeFormat(input) {
+//    debugger;
+//    // 使用正規表達式檢查時間格式
+//    var regex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+//    var inputValue = input.value;
 
+//    if (!regex.test(inputValue)) {
+//        // 如果輸入不符合格式，可以清除或提示錯誤
+//        input.value = '';
+//        alert('請輸入正確的時間格式 (HH:MM)');
+//    }
+//}
 
 
 
