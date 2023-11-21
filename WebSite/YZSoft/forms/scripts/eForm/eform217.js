@@ -85,6 +85,17 @@ function validation(data) {
             msg += (validateMsg['txtArrivalTimeValue'] + '\n');
             result = false;
         }
+        debugger;
+        if (frm217['ArrivalTime'] !== '') {
+            // 定义 HH:MM 格式的正则表达式
+            var timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+            // 检查 ArrivalTime 是否符合 HH:MM 格式
+            if (!timeRegex.test(frm217['ArrivalTime'])) {
+                msg += (validateMsg['errorArrivalTimeValue'] + '\n');
+                result = false;
+            }
+        }
+
         if (frm217['LeaveDate'] == '') {
             msg += (validateMsg['dtpLeaveDateValue'] + '\n');
             result = false;
@@ -93,7 +104,13 @@ function validation(data) {
             msg += (validateMsg['txtLeaveTimeValue'] + '\n');
             result = false;
         }
-        
+        if (frm217['LeaveTime'] !== '') {
+            var timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
+            if (!timeRegex.test(frm217['LeaveTime'])) {
+                msg += (validateMsg['errorLeaveTimeValue'] + '\n');
+                result = false;
+            }
+        }
     }
   
 

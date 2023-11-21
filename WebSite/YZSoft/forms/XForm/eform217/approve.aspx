@@ -222,8 +222,8 @@
             txtArrivalTimeValue: '<%= PageLangs.Get("eform217_ArrivalTimeValue1","到訪時間必填") %>',
             dtpLeaveDateValue: '<%= PageLangs.Get("eform217_LeaveDateValue1","離開日期必填") %>',
             txtLeaveTimeValue: '<%= PageLangs.Get("eform217_LeaveTimeValue","離開時間必填") %>',
-
-            
+            errorArrivalTimeValue: '<%= PageLangs.Get("eform217_errorArrivalTimeValue","請填寫正確到訪時間格式(HH:MM)") %>',
+            errorLeaveTimeValue: '<%= PageLangs.Get("eform217_errorLeaveTimeValue","請填寫正確離開時間格式(HH:MM)") %>',
         };
 
     </script>
