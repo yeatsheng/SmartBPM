@@ -119,12 +119,13 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
     $('#ddlCategoryId select').empty();
     //ddlCategoryId.append($('<option>').val('').text(''));
-
+    // 在ddlCategoryId的select元素中插入一個空的選項
+    $('#ddlCategoryId select').append($('<option>').val('').text(''));
     for (var i = 0; i < options.length; i++) {
 
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
     }
-
+    
     //var DTCategoryID = [
     //    // Your category data here
     //    //TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetCategoryIDR1DTValueCache&&newcocode=' + FormNeedIdVal);
@@ -537,7 +538,7 @@ function addD1DID() {
     //// 使用新增的明細索引來區分不同的ddlCategoryId
     //var ddlCategoryIdSelector = '#ddlCategoryId' + rowIndex + ' select';
 
-    //// 清空特定的ddlCategoryId
+    // 清空特定的ddlCategoryId
     //$(ddlCategoryIdSelector).empty();
 
     //for (var i = 0; i < options.length; i++) {
@@ -547,7 +548,9 @@ function addD1DID() {
 
     //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
-    $('#ddlCategoryId select').empty();
+    //$('#ddlCategoryId select').empty();
+    // 在ddlCategoryId的select元素中插入一個空的選項
+    $('#ddlCategoryId select').append($('<option>').val('').text(''));
     for (var i = 0; i < options.length; i++) {
 
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
