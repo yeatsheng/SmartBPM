@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -11,11 +12,75 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+        var masterTable = "FRM022";
+        var d1Table = "FRM022_D1";
+        var srv = new FRM022Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
+        hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
+
+        lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
+        lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
+
+        lblTopicTitle.Text = PageLangs.Get("eform022_lblTopicTitle", "主旨");
+        lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+        lblContentTitle.Text = PageLangs.Get("eform022_lblContentTitle", "說明");
+        uhtContent.XDataBind = uhtContent.GetBPMBindingString(masterTable);
+
+        lblApplyEmpPraCoCode.XDataBind = lblApplyEmpPraCoCode.GetBPMBindingString(masterTable);
+        lblApplyEmpPraCoCode.Text = LoginUser.Practice_Cocode;
+
+        //明細表
+        //綁定明細表
+        tableD1.SetGridAttr(d1Table);
+
+        lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");
+        lblAsNo.XDataBind = lblAsNo.GetBPMBindingString(d1Table);
+
+        lblAsTypeTitle.Text = PageLangs.Get("eform022_lblAsTypeTitle", "資產類別");
+        lblAsTypeName.XDataBind = lblAsTypeName.GetBPMBindingString(d1Table);
+
+        lblAsDescTitle.Text = PageLangs.Get("eform022_lblAsDescTitle", "資產名稱");
+        lblAsDesc.XDataBind = lblAsDesc.GetBPMBindingString(d1Table);
+
+        lblLeeamtTitle.Text = PageLangs.Get("eform022_lblLeeAmtTitle", "殘值");
+        hidLeeamt.XDataBind = hidLeeamt.GetBPMBindingString(d1Table);
+        lblLeeamt.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidLeeamt.XDataBind);
+
+        lblGetDateTitle.Text = PageLangs.Get("eform022_lblGetDateTitle", "取得日期");
+        hidGetDate.XDataBind = hidGetDate.GetBPMBindingString(d1Table);
+        lblGetDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidGetDate.XDataBind);
+
+
+        lblKeepUserTitle.Text = PageLangs.Get("eform022_lblKeepUserTitle", "原管理人");
+        lblKeepUser.XDataBind = lblKeepUser.GetBPMBindingString(d1Table);
+        lblKeepUserName.XDataBind = lblKeepUserName.GetBPMBindingString(d1Table);
+
+        lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
+        lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
+
+        lblContentTitleD1.Text = PageLangs.Get("eform022_lblContentTitleD1", "其他說明");
+        lblContent.XDataBind = lblContent.GetBPMBindingString(d1Table);
+
+
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+        }
+        //if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
+        //{
+
+        //}
+
     }
 
 </script>
@@ -32,54 +97,228 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform022.js?20231006010"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+
+                    <div class="mt-4">
+                        <aspxform:XLabel ID="lblApplyEmpPraCoCode" runat="server" Visible="false"></aspxform:XLabel>
+
+                        <%--申請類別--%>
+                        <div class="row TBborder " runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB d-flex align-items-center">
+                                <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <%--主旨--%>
+                        <div class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray ">
+                                <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB d-flex align-items-center">
+                                <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                            </div>
+                        </div>
+                        <%--說明--%>
+                        <div class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray ">
+                                <aspxform:XLabel ID="lblContentTitle" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-10 ContentB d-flex align-items-center">
+                                <uc3:ucHtmlText ID="uhtContent" runat="server" />
+                            </div>
+                        </div>
+                    </div>
+                    <%--資細目說明--%>
+                    <div class="mt-4 mb-4">
+                        <%--標題--%>
+                        <%--  <div>
+                            <span id="lblD1Title2" class="pt-1 pb-1 text-left">
+                                <%=PageLangs.Get("eform022_lblD1Title1", "資產細說明")%>(
+                                <font id="lblD1Title1" class="text-primary"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
+                            </span>
+                        </div>--%>
+                        <%--明細表--%>
+                        <table class="table table-bordered " id="tableD1" runat="server" style="width: 100%; margin-top: -1px">
+                            <thead>
+                                <tr class=" col-2 bg-gray ">
+                                    <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
+                                    <td colspan="6" class="text-left" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                        <span id="lblD1Title2" class="pt-1 pb-1">
+                                            <%=PageLangs.Get("eform022_lblD1Title1", "資產細目說明")%> 
+                                        </span>
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="TBborder bg-yellow col-auto align-middle Border-right-0" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                    </td>
+                                    <td class="col-12 p-0">
+                                        <%--資產編號--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray">
+                                                <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                <aspxform:XLabel ID="lblAsNo" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <%--資產類別、資產名稱--%>
+                                        <div class="row TBborder" runat="server" id="divAccountName">
+                                            <%--資產類別--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblAsTypeTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblAsTypeName" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <%--資產名稱--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblAsDescTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblAsDesc" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <%--殘值、取得日期--%>
+                                        <div class="row TBborder" runat="server" id="div1">
+                                            <%--殘值--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblLeeamtTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblLeeamt" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidLeeamt" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </div>
+                                            <%--取得日期--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblGetDateTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblGetDate" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidGetDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                        <%--原管理人、原存放地點--%>
+                                        <div class="row TBborder" runat="server" id="div2">
+                                            <%--原管理人--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblKeepUserTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblKeepUser" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblKeepUserName" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <%--原存放地點--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <%--其他說明--%>
+                                        <div class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblContentTitleD1" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-10 ContentB d-flex align-items-center">
+                                                <uc3:ucHtmlText ID="lblContent" runat="server" />
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                  
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                            </tfoot>
+                        </table>
+
+
+                    </div>
+
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="mb-4"></div>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
+                <input type="hidden" id="hidFormName" runat="server">
+                <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            /*避免部分格線異常(雙欄、下拉選單)*/
+            .TBborder {
+                margin-top: -0.8px !important;
+            }
+        </style>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
-		};
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+                return applyDoTransaction(data);
+            };
 
-		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
-		};
-		
-		TOPCO.FnsReady.push(function () {
-			//表單載入後事件
-        });
-		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
-        };
-		TOPCO.FnAfterRecedeApply = function (data) {
-			//退件給申請人事件  
-		};	
-		TOPCO.FnAfterRecedeOther = function (data) {
-			//退件給非申請人事件
-		};
-    </script>
+            TOPCO.FnBeforeSubmit = function (data) {
+                //送件前事件
+                return applyDoTransaction(data);
+            };
+
+            TOPCO.FnsReady.push(function () {
+                //表單載入後事件
+                validateMsg = {
+                    ddlApplyTypeValue: '<%= PageLangs.Get("eform022_validate_ddlApplyType", "申請類別為必填！") %>',
+                    txtTopicValue: '<%= PageLangs.Get("eform022_validate_txtTopic", "主旨為必填！") %>',
+                    txtContentValue: '<%= PageLangs.Get("eform022_validate_txtContent", "說明為必填！") %>',
+
+                    atcAsNoTitleValue: '<%= PageLangs.Get("eform022_validate_atcAsNoTitleValue", "資產編號為必填！") %>',
+                    ddlAsTypeValue: '<%= PageLangs.Get("eform022_validate_ddlAsTypeValue", "資產類別為必填！") %>',
+
+                    txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "數量需為整數！") %>',
+                    txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
+
+                    D1LengthErrValue: '<%= PageLangs.Get("eform022_validate_D1LengthErrValue", "請至少填選一組項目！") %>',
+                    D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
+                    D1Error1_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2Value", "編號已重複！") %>',
+                    D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
+                    D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
+                    D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
+
+                };
+            });
+            TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件              
+            };
+            TOPCO.FnAfterRecedeApply = function (data) {
+                //退件給申請人事件  
+            };
+            TOPCO.FnAfterRecedeOther = function (data) {
+                //退件給非申請人事件
+            };
+        </script>
     </form>
 </body>
 </html>

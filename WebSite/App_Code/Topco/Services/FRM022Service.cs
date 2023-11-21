@@ -10,6 +10,7 @@ using System.Linq;
 using System.Web;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 
@@ -48,10 +49,10 @@ public class FRM022Service
     public string GetAllUsersInStationA(Form022Data formData)
     {
 
-        //var bpChainId = "supers-5";//supers-5 簽到協理等級
         var bpChainId = "";
         DataTable dt = new DataTable();
-        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);//supers-5 簽到協理等級
+        //取得簽核層級SQL語法
+        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);
         foreach (DataRow row in dt.Rows)
         {
             bpChainId = row["BPChainID"].ToString();
@@ -59,19 +60,30 @@ public class FRM022Service
         //取得簽核人員清單
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
         //取得的所有簽核人員移除含有主表{ DestinationUserE }的簽核人員
-
-
-
-
+        string UsersStationE = GetAllUsersInStationE(formData);
+        List<string> UsersEList = UsersStationE.Split(';').ToList();
+        foreach (string User in UsersEList)
+        {
+            Users.Remove(User);
+        }
 
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董\
 
-        //直屬主管非集董但簽核歷程有集董，則移除集董
-        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
+        //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 主表{ DestinationUserE } 不包含集董
+        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !UsersStationE.Equals(groupChairman))
         {
             Users.Remove(groupChairman);
         }
+
+        //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10)
+        //且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.FRM022.CoCode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10")
+            && formData.FRM022.HasClassA == "N" && formData.FRM022.HasClassC == "N" && formData.FRM022.HasClassB == "Y")
+        {
+            Users.Remove(groupChairman);
+        }
+
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -86,46 +98,16 @@ public class FRM022Service
     public string GetAllUsersInStationE(Form022Data formData)
     {
 
-        var bpChainId = "supers-1";
+        var bpChainId = "supers-1";//1.	預設簽核角色CEO
+        //2.若申請類別ApplyType = 5(調撥移轉)，則取得簽核至協理層級的最後一人
         if (formData.FRM022.ApplyType == "5")
         {
-            bpChainId = "";
+            bpChainId = "supers-5";//簽核至協理層級
         }
-        DataTable dt = new DataTable();
-        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);//supers-1 簽到協理等級
-        foreach (DataRow row in dt.Rows)
-        {
-            bpChainId = row["BPChainID"].ToString();
-        }
+ 
         //取得簽核人員清單
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        //	取得的所有簽核人員移除含有主表{ DestinationUserE }的簽核人員
-        var DestinationUserE = GetAllUsersInStationE(formData);
-        Users.Remove(DestinationUserE);
-
-        //	申請人員直屬主管是集董 且 主表{ DestinationUserE }不包含集董
-        //判斷直屬主管是不是集董區塊
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        //直屬主管非集董但簽核歷程有集董，則移除集董
-        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && !DestinationUserE.Contains(groupChairman))
-        {
-            Users.Remove(groupChairman);
-        }
-
-        //	申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10) 且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
-        //上述任一成立，則移除集董簽核
-
-        if ((formData.FRM022.CoCode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassA == "N" && formData.FRM022.HasClassC == "N" && formData.FRM022.HasClassB == "Y")
-        {
-            //上述任一成立，則移除集董簽核
-            Users.Remove(groupChairman);
-        }
-
-
-
-
-        //判斷直屬主管是不是集董區塊End
+  
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -185,10 +167,11 @@ public class FRM022Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public IEnumerable<FRM022_R1> GetApplyType(string cocode)
+    //public IEnumerable<FRM022_R1> GetApplyType(string cocode)
+    public DataTable GetApplyType(string cocode)
     {
-        List<FRM022_R1> listResult = new List<FRM022_R1>();
-
+        //List<FRM022_R1> listResult = new List<FRM022_R1>();
+        DataTable dt = new DataTable();    
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParamsByFormCocode = new { cocode = cocode };
@@ -202,9 +185,9 @@ public class FRM022Service
 	                                AND CoCode = @cocode
                                 ORDER BY OrderNo
                                     ");
-            listResult = ee.Query<FRM022_R1>(sqlByFormCocode, sqlParamsByFormCocode).ToList();
+            dt = ee.ExecuteDataTable(sqlByFormCocode, sqlParamsByFormCocode);
             //若撈取出的資料筆數為0，改撈取一般公司的申請類別
-            if (listResult.Count == 0)
+            if (dt.Rows.Count == 0)
             {
                 var sqlParams = new { cocode = cocode };
                 var sql = string.Format(@"
@@ -217,12 +200,12 @@ public class FRM022Service
 	                                  AND CoCode = '*'
                                 ORDER BY OrderNo
                                     ");
-                listResult = ee.Query<FRM022_R1>(sql, sqlParams).ToList();
+                dt = ee.ExecuteDataTable(sql, sqlParams);
             }
 
         }
 
-        return listResult;
+        return dt;
     }
 
     /// <summary>

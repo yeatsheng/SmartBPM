@@ -41,11 +41,30 @@ public class eForm022 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
                 break;
+            //會簽人員
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                break;
+            //管理部
+            case "M":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
                 break;
             case "A":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                break;
+            //會計
+            case "C":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                break;
+            //行政主管
+            case "D":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                break;
+            case "E":
                 break;
             case "FINISH":
                 break;
@@ -55,99 +74,6 @@ public class eForm022 : YZServiceHandler
     }
 
     #region UI Data
-
-
-
-    /// <summary>
-    ///使用帳號功能-取得B2B帳號資訊SQL語法
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetB2BAcountInfo(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
-        dt = _frmSrv.GetB2BAcountInfo(formData.FRM022.CoCode);
-        return dt;
-    }
-    /// <summary>
-    ///使用帳號功能-取得窗口申請執行之作業範圍
-    /// </summary>
-    /// <param name="workscopeid"></param>
-    /// <param name="eformid"></param>
-    /// <returns></returns>
-    public DataTable GetWorkScope(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
-        dt = _frmSrv.GetWorkScope(formData.FRM022.WorkScopeID, formData.FRM022.eFormid);
-        return dt;
-    }
-
-    /// <summary>
-    ///異動資料-取得公司/網域名稱資訊SQL語法
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetB2BNameInfo(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
-        dt = _frmSrv.GetB2BNameInfo(formData.FRM022.CoCode);
-        return dt;
-    }
-
-    /// <summary>
-    /// 歸檔資料處理
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object FinishHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
-        var checkType = false;
-        if (formData.FRM022.ApplyType == "1")
-        {
-            checkType = _frmSrv.insertSQLApplyType1(formData);
-        }
-        else if (formData.FRM022.ApplyType == "2")
-        {
-            checkType = _frmSrv.insertSQLApplyType2(formData);
-        }
-        return new { checkType };
-    }
-
-    /// <summary>
-    /// 是否為離職人員
-    /// </summary>
-    /// <param name="cocode">公司別</param>
-    /// <param name="empno">工號</param>
-    /// <returns></returns>
-    ///  
-    public object GetIsEmployeeQuit(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
-        List<string> nextUserList = new List<string>();
-        nextUserList = formData.FRM022_D3ContactEmpList.ContactEmpList.Split(',').ToList();
-        for (int i = 0; i < nextUserList.Count; i++)
-        {
-            string cocode = formData.FRM022_D3ContactEmpList.CoCode.ToString();
-            string cosignUser = nextUserList[i].ToString();
-            Boolean checkType = _procSrv.IsEmployeeQuit(cocode, cosignUser);
-            if (checkType == true)//true - 離職
-            {
-                nextUserList.Remove(cosignUser);
-            }
-        }
-
-        return nextUserList;
-    }
 
     #endregion
 

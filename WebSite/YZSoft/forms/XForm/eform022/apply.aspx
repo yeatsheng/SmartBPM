@@ -21,49 +21,58 @@
         var d1Table = "FRM022_D1";
         var srv = new FRM022Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
-        //hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
+        hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
 
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
-        var dtApplyType = srv.GetApplyType(LoginUser.CoCode);
+        System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
         ddlApplyType.Items.Add(new ListItem("", ""));
-        foreach (var item in dtApplyType)
+        foreach (System.Data.DataRow row in dtApplyType.Rows)
         {
-            ListItem listItem = new ListItem(item.ApplyTypeName.ToString(), item.ApplyType.ToString());
-            ddlApplyType.Items.Add(listItem);
+            row["ApplyTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ApplyTypeName"].ToString());
         }
+        ddlApplyType.DataSource = dtApplyType;
+        ddlApplyType.DataValueField = "TitleKey";
+        ddlApplyType.DataTextField = "ApplyTypeName";
+        ddlApplyType.DataBind();
 
         ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
+        hidApplyTypeName.XDataBind = hidApplyTypeName.GetBPMBindingString(masterTable);
+        hidApplyTypeName.HiddenExpress = string.Format("javascript('ApplyTypeValueChange',{0})", ddlApplyType.XDataBind);
+
         lblTopicTitle.Text = PageLangs.Get("eform022_lblTopicTitle", "主旨");
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         lblContentTitle.Text = PageLangs.Get("eform022_lblContentTitle", "說明");
         txtContent.XDataBind = txtContent.GetBPMBindingString(masterTable);
 
+        lblApplyEmpPraCoCode.XDataBind = lblApplyEmpPraCoCode.GetBPMBindingString(masterTable);
+        lblApplyEmpPraCoCode.Text = LoginUser.Practice_Cocode;
 
         //明細表
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
-        UcAtcAsNo.CoCode = LoginUser.CoCode;
-        UcAtcAsNo.DataBind();
-        atcAsNo.XDataBind = atcAsNo.GetBPMBindingString(d1Table);
-        atcAsNo.HiddenExpress = string.Format("javascript('AsNoValueChange',{0})", atcAsNo.XDataBind);
+        UcAtcAsNoInfo.CoCode = LoginUser.CoCode;
+        UcAtcAsNoInfo.DataBind();
+        hidAsNo.XDataBind = hidAsNo.GetBPMBindingString(d1Table);
 
         lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");
 
         lblAsTypeTitle.Text = PageLangs.Get("eform022_lblAsTypeTitle", "資產類別");
         ddlAsType.XDataBind = ddlAsType.GetBPMBindingString(d1Table);
+        hidAsTypeName.XDataBind = hidAsTypeName.GetBPMBindingString(d1Table);
         ddlAsType.Items.Add(new ListItem("", ""));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "A"), "A類 – 固定資產"), "A"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "B"), "B類 – 一般資產"), "B"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "C"), "C類 – 租賃資產"), "C"));
-
+        hidAsTypeName.HiddenExpress = string.Format("javascript('AsTypeValueChange',{0})", ddlAsType.XDataBind);
+        hidAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlAsType.XDataBind);
 
 
 
         lblAsDescTitle.Text = PageLangs.Get("eform022_lblAsDescTitle", "資產名稱");
         txtAsDesc.XDataBind = txtAsDesc.GetBPMBindingString(d1Table);
 
-        lblLeeAmtTitle.Text = PageLangs.Get("eform022_lblLeeAmtTitle", "殘值");
-        txtLeeAmt.XDataBind = txtLeeAmt.GetBPMBindingString(d1Table);
+        lblLeeamtTitle.Text = PageLangs.Get("eform022_lblLeeamtTitle", "殘值");
+        txtLeeamt.XDataBind = txtLeeamt.GetBPMBindingString(d1Table);
 
         lblGetDateTitle.Text = PageLangs.Get("eform022_lblGetDateTitle", "取得日期");
         dtpGetDate.XDataBind = dtpGetDate.GetBPMBindingString(d1Table);
@@ -71,6 +80,7 @@
 
         lblKeepUserTitle.Text = PageLangs.Get("eform022_lblKeepUserTitle", "原管理人");
         txtKeepUser.XDataBind = txtKeepUser.GetBPMBindingString(d1Table);
+        txtKeepUserName.XDataBind = txtKeepUserName.GetBPMBindingString(d1Table);
 
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         txtStorage.XDataBind = txtStorage.GetBPMBindingString(d1Table);
@@ -88,10 +98,10 @@
         if (Request["pid"] == null)
         {
         }
-        if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
-        {
+        //if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
+        //{
 
-        }
+        //}
     }
 
 </script>
@@ -122,6 +132,8 @@
                     <!-- 各表單內容 -->
 
                     <div class="mt-4">
+                        <aspxform:XLabel ID="lblApplyEmpPraCoCode" runat="server" Visible="false"></aspxform:XLabel>
+
                         <%--申請類別--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
@@ -129,7 +141,7 @@
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
+                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25" >
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -169,9 +181,9 @@
                             <thead>
                                 <tr class=" col-2 bg-gray ">
                                     <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
-                                    <td colspan="6" class="text-left">
+                                    <td colspan="6" class="text-left" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <span id="lblD1Title2" class="pt-1 pb-1">
-                                            <%=PageLangs.Get("eform022_lblD1Title1", "資產細說明")%>(
+                                            <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%>(
                                             <font id="lblD1Title1" class="text-primary"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
                                         </span>
                                     </td>
@@ -190,10 +202,10 @@
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB">
-                                                <div id="divAtcAsNo" class="w-100 d-flex align-items-center">
-                                                    <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNo" />
+                                                <div id="divAtcAsNoData" class="w-25 d-flex align-items-center">
+                                                    <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                 </div>
-                                                <aspxform:XTextBox ID="atcAsNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidAsNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--資產類別、資產名稱--%>
@@ -220,10 +232,10 @@
                                         <div class="row TBborder" runat="server" id="div1">
                                             <%--殘值--%>
                                             <div class="col-2 Title bg-gray ">
-                                                <aspxform:XLabel ID="lblLeeAmtTitle" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblLeeamtTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XTextBox ID="txtLeeAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" MaxLength="9"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtLeeamt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" MaxLength="9"></aspxform:XTextBox>
                                             </div>
                                             <%--取得日期--%>
                                             <div class="col-2 Title bg-gray ">
@@ -264,14 +276,14 @@
 
                                     </td>
                                     <td class=" col-1 align-middle d-none" id="divDel" name="divDel" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                        <button id="btnDel" type="button" class="btn btn-danger" onclick="delD1Row(this);"><%=PageLangs.Get("eform119_D3DelItem", "刪除")%></button>
+                                        <button id="btnDel" type="button" class="btn btn-danger" onclick="delD1Row(this);"><%=PageLangs.Get("eform022_D1DelItem", "刪除")%></button>
                                     </td>
                                 </tr>
                             </tbody>
                             <tfoot>
                                 <tr>
                                     <td class="tg-0pky" colspan="3" style="border: 1px solid #b6b6b6 !important">
-                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform119_D3AddItem", "加入項目")%></button>
+                                        <button type="button" class="btn btn-secondary" onclick="addD1Row()"><%=PageLangs.Get("eform022_D1AddItem", "加入項目")%></button>
                                     </td>
                                 </tr>
                             </tfoot>
@@ -280,18 +292,13 @@
 
                     </div>
 
-
-
-
-
-
-
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <%--<uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
+                    <div class="mb-4"></div>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
 
                 </div>
@@ -333,18 +340,27 @@
                     atcAsNoTitleValue: '<%= PageLangs.Get("eform022_validate_atcAsNoTitleValue", "資產編號為必填！") %>',
                     ddlAsTypeValue: '<%= PageLangs.Get("eform022_validate_ddlAsTypeValue", "資產類別為必填！") %>',
 
-                    txtLeeAmtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeAmtIsNaN", "數量需為整數！") %>',
-                    txtLeeAmtValue: '<%= PageLangs.Get("eform022_validate_txtLeeAmt", "整數只支援9位數！") %>',
+                    txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "數量需為整數！") %>',
+                    txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
+
+                    D1LengthErrValue: '<%= PageLangs.Get("eform022_validate_D1LengthErrValue", "請至少填選一組項目！") %>',
+                    D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
+                    D1Error1_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2Value", "編號已重複！") %>',
+                    D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
+                    D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
+                    D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
+
                 };
+
+                if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
+                    initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
+                } else {
+                    /*agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();*/
+                    $('#txtLeeamt input').on('blur', function () {
+                        checkLeeamt(this);
+                    })
+                }
             });
-
-            //if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
-            //    initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
-            //} else {
-            //    agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();
-            //}
-
-
         </script>
     </form>
 </body>
