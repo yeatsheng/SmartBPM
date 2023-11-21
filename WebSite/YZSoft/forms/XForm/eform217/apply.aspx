@@ -86,12 +86,12 @@
                     </br>
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_caption", "申請人填寫")%>
+                            <%=PageLangs.Get("EForm217_applicant", "申請人填寫")%>
                         </div>
                         </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_ArrivalTime1", "預定到訪日期")%>
+                            <%=PageLangs.Get("EForm217_ScheduledDate", "預定到訪日期")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpScheduledDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
@@ -137,7 +137,7 @@
 
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_caption", "行政人員填寫")%>
+                            <%=PageLangs.Get("EForm217_Administration", "行政部門填寫")%>
                         </div>
                         </div>
                     <div class="row TBborder">

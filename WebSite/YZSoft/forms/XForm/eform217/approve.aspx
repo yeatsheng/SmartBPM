@@ -35,7 +35,8 @@
         }
 
         var formData = GetFormData<Form217Data>();
-
+        dtpScheduledDate.XDataBind = dtpScheduledDate.GetBPMBindingString(masterTable);
+        lblScheduledTime.XDataBind = lblScheduledTime.GetBPMBindingString(masterTable);
         lblVisitorCompany.XDataBind = lblVisitorCompany.GetBPMBindingString(masterTable);
         lblVisitorName.XDataBind = lblVisitorName.GetBPMBindingString(masterTable);
 
@@ -79,9 +80,23 @@
                     </br>
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_caption", "申請人填寫")%>
+                            <%=PageLangs.Get("EForm217_applicant", "申請人填寫")%>
                         </div>
                         </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_ScheduledDate", "預定到訪日期")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XDateTimePicker ID="dtpScheduledDate" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XDateTimePicker>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_ArrivalTime1", "預定到訪時間")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblScheduledTime" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm217_VisitorCompany", "訪客公司名稱")%>
@@ -114,7 +129,7 @@
                     
                     <div class="row TBborder">
                         <div class="col-12 Title bg-gray">
-                            <%=PageLangs.Get("EForm217_caption", "行政人員填寫")%>
+                            <%=PageLangs.Get("EForm217_Administration", "行政部門填寫")%>
                         </div>
                         </div>
                     <div class="row TBborder">
