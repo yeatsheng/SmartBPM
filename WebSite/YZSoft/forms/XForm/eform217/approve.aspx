@@ -204,7 +204,6 @@
     <script type="text/javascript">
         TOPCO.FnBeforeDraft = function (data) {
             //暫存前事件
-            return approveDoTransaction(data);
         };
 
         TOPCO.FnBeforeSubmit = function (data) {
