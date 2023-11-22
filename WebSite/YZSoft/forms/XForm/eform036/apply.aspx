@@ -226,7 +226,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.js?20230926002"></script>
+    <script src="../../scripts/eForm/eform036.js?20231122001"></script>
 
     <style>
         .btnStyle{
@@ -671,6 +671,7 @@
             validateMsg = {
                 FormSameValue: '<%= PageLangs.Get("EForm036_Msg_30","該表單已經選擇過！") %>',
                 ReportSameValue: '<%= PageLangs.Get("EForm036_Msg_26","該日報已經選擇過！") %>',
+                WeekReportSameValue: '<%= PageLangs.Get("EForm036_Msg_40","該週報已經選擇過！") %>',
                 ddlSystemValue: '<%= PageLangs.Get("EForm036_Msg_36","系統類別為必填！") %>',
                 txtGistValue: '<%= PageLangs.Get("EForm036_Msg_37","主旨為必填！") %>',
                 txtRemarkValue: '<%= PageLangs.Get("EForm036_Msg_38","原因說明為必填！") %>',

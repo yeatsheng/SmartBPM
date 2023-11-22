@@ -272,6 +272,9 @@ function SystemValueChange(val, e, target) {
         $('#tableData').removeClass('d-none');
     }
     $('#hidStatus').val('');
+    $('#txtGist input').val('');
+    $('#txtRemark textarea').val('');
+
     return true;
 }
 function PlatValueChange(val, e, target) {
@@ -867,6 +870,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM036_D1');//取得BPM明細物件
     var length = grid.getBlockCountDom();//獲取當前明細表總行數
+    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
 
     if ($('#ddlFormInstID').find('select option:selected').text().indexOf('請選擇') != -1) {
         alert(validateMsg['NoChoose']);
@@ -875,8 +879,16 @@ function addD1Row() {
     for (var i = 0; i < length; i++) {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
-            if ($('#ddlSystemId select').val() === '3')
-                alert(validateMsg['ReportSameValue']);
+            if ($('#ddlSystemId select').val() === '3') {
+                if (systemsubid === '1') {
+                    alert(validateMsg['ReportSameValue']);
+                    return;
+                }
+                else if (systemsubid === '2') {
+                    alert(validateMsg['WeekReportSameValue']);
+                    return;
+                }
+            }                
             return;
         }
     }
@@ -884,7 +896,6 @@ function addD1Row() {
     $("div[id=lblChangeInfo]").eq(length).find('span').text($('#ddlFormInstID').find('select option:selected').text());
 
     //取得建越、蘇州工程日誌選項資料，在這邊做只會取一次資料
-    var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     if ($('#ddlSystemId select').val() === '3') {
         $("div[id=hidReportNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').val()); //日報編號
         $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
