@@ -181,7 +181,7 @@
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
-                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="true"/>
                         </div>
                 </div>
             </SECTION>
