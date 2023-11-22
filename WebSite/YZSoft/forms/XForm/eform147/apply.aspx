@@ -30,6 +30,7 @@
         var newDateValue = srv.GetEstimatedDeadline(cocode, today);
         txtEstimatedDeadline.Text = newDateValue.ToString();
         if (Request["tid"] != null) { //退件
+            
             //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedDraftUse',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
             //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
         }
@@ -76,19 +77,24 @@
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
             //不然d1明細會被清空
-            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
-            hidCategory.HiddenExpress = string.Format("javascript('CategoryValue',{0})", ddlCategoryId.XDataBind);//類別
+            hidFormNeed.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//需求去抓類別
+            //hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
+
 
         }
         else if (Request["tid"] != null) { //退件
             lblApplyEmpNo_Left.Visible = false;
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
-            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
+            
+            hidFormNeed.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);
             //hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
             //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
+            ddlCategoryId.Text = hidCategory.Text;
 
+            var val123 = hidCategory.Text;
+            var val456 = ddlCategoryId.Text;
         }
         else
         {
@@ -112,15 +118,15 @@
         ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var d1Val = "";
 
-        d1Val = hidCategory.Text;
-        ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
-        ddlRequiredTypeId.DataBind();
+        //d1Val = hidCategory.Text;
+        //ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
+        //ddlRequiredTypeId.DataBind();
 
-        ddlCategoryId.Items.Insert(0, new ListItem("", ""));
-        var ddval = "";
-        ddval = hidFormNeed.Text;
-        ddlCategoryId.DataSource = srv.Get147r1(ddval);//類別R1
-        ddlCategoryId.DataBind();
+        //ddlCategoryId.Items.Insert(0, new ListItem("", ""));
+        //var ddval = "";
+        //ddval = hidFormNeed.Text;
+        //ddlCategoryId.DataSource = srv.Get147r1(ddval);//類別R1
+        //ddlCategoryId.DataBind();
 
 
 
@@ -291,10 +297,13 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
-                       
-                                  <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-         
+                                    <%--<aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
+                                  <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>--%>
+
+    <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="Category"></aspxform:XDropDownList>
+    <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+
+
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
@@ -448,7 +457,7 @@
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue1","數量(份)必填") %>',
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象/擺放位置必填") %>',  
                 txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue1","擺放位置為必填") %>',
-                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',      
+                AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
             };
         </script>
     </form>

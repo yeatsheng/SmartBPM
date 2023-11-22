@@ -169,7 +169,7 @@ public class eForm147 : YZServiceHandler
 
     public object rblFormNeedIdonclickUSE(HttpContext context)
     {
-        //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
+
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
         var val = yzReq.GetString("newcocode");
