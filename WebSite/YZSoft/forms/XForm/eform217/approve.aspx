@@ -177,7 +177,6 @@
                     
 
                     <div class="mt-4">
-                        <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>--%>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
@@ -210,7 +209,6 @@
 
         TOPCO.FnBeforeSubmit = function (data) {
             //送件前事件
-            debugger;
             return approveDoTransaction(data);
         };
 
