@@ -737,10 +737,9 @@ function afterShowUpFiles(files) {
         //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
         if (files === undefined || files.length === 0) return;
 
-        TOPCO.alert(validateMsg['AttachInValue'], function () {
-            TOPCO.clearUploadFiles();//清空當前表單的附加檔案
-            $btnUpload.attr('disabled', true);//加入按鈕鎖定
-        }, 'info');
+        TOPCO.clearUploadFiles();//清空當前表單的附加檔案
+        $btnUpload.attr('disabled', true);//加入按鈕鎖定
+        
     }
    
     //TODO 其他事情
@@ -771,7 +770,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     if (ContractCode == '') {
 
         isShowOptionFiles = false;
-      //  alert(validateMsg['NoContractNumValue']);
+      
     }
     else {
         isShowOptionFiles = true;
