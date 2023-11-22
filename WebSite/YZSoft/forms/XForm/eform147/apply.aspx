@@ -29,14 +29,16 @@
         DateTime today = DateTime.Today;
         var newDateValue = srv.GetEstimatedDeadline(cocode, today);
         txtEstimatedDeadline.Text = newDateValue.ToString();
+        if (Request["tid"] != null) { //退件
+            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedDraftUse',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
+            //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
+        }
+
 
         rblFormNeedId.XDataBind = rblFormNeedId.GetBPMBindingString(masterTable);//表單需求
         hidFormNeed.XDataBind = hidFormNeed.GetBPMBindingString(masterTable);
         txtEstimatedDeadline.XDataBind = txtEstimatedDeadline.GetBPMBindingString(masterTable);
         txtCaseName.XDataBind = txtCaseName.GetBPMBindingString(masterTable);//案件名稱
-        //ddlCategoryID.XDataBind = ddlCategoryID.GetBPMBindingString(masterTable);//類別
-        //hidCategory.XDataBind = hidCategory.GetBPMBindingString(masterTable);
-        //txtCategoryOtherDesc.XDataBind = txtCategoryOtherDesc.GetBPMBindingString(masterTable);
         lblProofreader.XDataBind = lblProofreader.GetBPMBindingString(masterTable);//校稿人員
         txtOtherDesc.XDataBind = txtOtherDesc.GetBPMBindingString(masterTable);
         chkProvideMaterialId.XDataBind = chkProvideMaterialId.GetBPMBindingString(masterTable);//已提供素材
@@ -66,7 +68,6 @@
         ddlCategoryId.XDataBind = ddlCategoryId.GetBPMBindingString(d1Table);//類別
         hidCategory.XDataBind = hidCategory.GetBPMBindingString(d1Table);
 
-
         #endregion
 
         if (Request["did"] != null)//草稿
@@ -84,9 +85,9 @@
             lblApplyEmpNo_Left.Visible = false;
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
-            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
-            hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
-            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
+            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
+            //hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
+            //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
 
         }
         else
@@ -115,11 +116,12 @@
         ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
         ddlRequiredTypeId.DataBind();
 
+        ddlCategoryId.Items.Insert(0, new ListItem("", ""));
         var ddval = "";
         ddval = hidFormNeed.Text;
         ddlCategoryId.DataSource = srv.Get147r1(ddval);//類別R1
         ddlCategoryId.DataBind();
-        ddlCategoryId.Items.Insert(0, new ListItem("", ""));
+
 
 
 
@@ -168,7 +170,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231120001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231122001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -232,16 +234,6 @@
                             <aspxform:XTextBox ID="txtCaseName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                    <%--<div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <span><%=PageLangs.Get("eform147_CategoryID", "案件類別")%></span>
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XDropDownList ID="ddlCategoryID" DataValueField="CategoryId" DataTextField="Category" runat="server" CssClass="w-25" ></aspxform:XDropDownList>                        
-                        <aspxform:XTextBox ID="txtCategoryOtherDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
-                        </div>
-                    </div>--%>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -300,9 +292,9 @@
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
-                                <div Style="display: none">
+                       
                                   <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-            </div>
+         
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               

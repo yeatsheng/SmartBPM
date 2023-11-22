@@ -68,27 +68,12 @@ public class FRM147Service
     }
 
 
-
-    public DataTable GetPreworksByCocode(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = "select distinct Job, JobName, JobSort, Undertaker, UndertakerName from FRM147_R1 where Cocode = @cocode and Status = 'Y' order by JobSort";
-            var sqlParas = new
-            {
-                cocode = cocode
-            };
-
-            return ee.ExecuteDataTable(sql, sqlParas);
-        }
-    }
-
     public DataTable GetR3TYPE(string RequiredTypeVal)//改成取得A、B..
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select RequiredTypeId, RequiredName from FRM147_R3 where Status = 'Y' and RequiredType = '{0}'
+                                select RequiredTypeId, RequiredName from FRM147_R3 where Status = 'Y' and RequiredType = '{0}' order by RequiredSeq
         ", RequiredTypeVal);
 
             return ee.ExecuteDataTable(sql);
@@ -101,7 +86,7 @@ public class FRM147Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select* from FRM147_R1 where Status = 'Y' and FormNeedId = '{0}'
+                                select CategoryId,Category from FRM147_R1 where Status = 'Y' and FormNeedId = '{0}' 
         ", aaval);
 
             return ee.ExecuteDataTable(sql);
@@ -113,7 +98,7 @@ public class FRM147Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select* from FRM147_R1 where Status = 'Y' and FormNeedId = @FormNeedId";
+            var sql = "select CategoryId,Category from FRM147_R1 where Status = 'Y' and FormNeedId = @FormNeedId order by CategorySeq";
             var sqlParams = new
             {
                 FormNeedId = r1val,
@@ -122,27 +107,6 @@ public class FRM147Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-
-    ////031參考
-    //public IEnumerable<FRM147_R1> Get147r1(string r1val)
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sql = string.Format(@"SELECT CategoryId, Category FROM FRM147_R1 WHERE Status = 'Y' and FormNeedId = @FormNeedId ORDER BY CategoryId");
-
-
-    //        dynamic sqlParams = new System.Dynamic.ExpandoObject();
-    //        sqlParams.FormNeedId = r1val;
-    //        var result = new List<FRM147_R1>().AsEnumerable();
-    //        result = ee.Query<FRM147_R1>(sql, sqlParams);
-    //        //if (!result.Any())
-    //        //{
-    //        //    sqlParams.CoCode = "*";
-    //        //    result = ee.Query<FRM147_R1>(sql, sqlParams);
-    //        //}
-    //        return result;
-    //    }
-    //}
 
 
     public DataTable GetDeptList(string cocode)
@@ -183,7 +147,7 @@ ORDER BY A.EMPNO";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select * from FRM147_R1 where Status = 'Y'
+                        select CategoryId,Category from FRM147_R1 where Status = 'Y' order by CategorySeq
 ");
 
             return ee.ExecuteDataTable(sql);
