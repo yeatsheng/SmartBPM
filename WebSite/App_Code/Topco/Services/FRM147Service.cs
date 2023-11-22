@@ -86,7 +86,7 @@ public class FRM147Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select CategoryId,Category from FRM147_R1 where Status = 'Y' and FormNeedId = '{0}' 
+                                select CategoryId,Category from FRM147_R1 where Status = 'Y' and FormNeedId = '{0}' order by CategorySeq
         ", aaval);
 
             return ee.ExecuteDataTable(sql);

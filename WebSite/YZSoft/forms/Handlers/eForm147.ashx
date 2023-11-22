@@ -150,9 +150,6 @@ public class eForm147 : YZServiceHandler
         var cacheName = yzReq.GetString("cacheName", "");
         var FormNeed = yzReq.GetString("newcocode");
 
-        //TODO 依照傳遞過來的參數抓出對應的資料
-        //var dt = _frmSrv.GetEmpnoList(cocode);
-
         return _frmSrv.GetR3TYPE(FormNeed);
 
     }
@@ -174,8 +171,11 @@ public class eForm147 : YZServiceHandler
     {
         //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
         var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
         var val = yzReq.GetString("newcocode");
-        return _frmSrv.Get147r1(val);
+        //return _frmSrv.Get147r1(val);
+        return _frmSrv.GetR1TYPE(val);
+        
     }
 
 
