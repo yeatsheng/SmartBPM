@@ -749,6 +749,8 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     
     //isShowOptionFiles = false; <= 關閉檔案帶入
     var coCode = YZSoft.LoginUser.CoCode;
+    var ApplyEmpNo = YZSoft.LoginUser.Account;
+    
     var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
     var ContractCode = '';
     var LSID = '';
@@ -816,6 +818,8 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
         });
 
         let str = $('#ucSelectCoSign_macCoSign').val();
+
+        if (ApplyEmpNo == SalesID) { SalesID = '';}
         
         if (str.includes(SealID)) {
 
