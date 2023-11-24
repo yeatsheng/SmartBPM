@@ -90,8 +90,9 @@
             //不然d1明細會被清空
             hidFormNeed.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//需求去抓類別
             hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
+            
 
-             //hidRequiredType.HiddenExpress = string.Format("javascript('R3DraftRequiredValue',{0})", ddlRequiredTypeId.XDataBind);
+            //hidRequiredType.HiddenExpress = string.Format("javascript('R3DraftRequiredValue',{0})", ddlRequiredTypeId.XDataBind);
             //hidCategory.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", ddlCategoryId.XDataBind);
 
             //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
@@ -139,6 +140,7 @@
     private void Bind(FRM147Service srv)
     {
         ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
+        ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         var d1Val = "";
 
         //d1Val = hidCategory.Text;
@@ -465,7 +467,9 @@
 		    TOPCO.FnsReady.push(function () {
 			    //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-
+                debugger;
+                var rblFormNeedIdval = $('#rblFormNeedId input').val();
+                newGetFormNeedValue(); //再呼叫一次
             });
             //必填欄位
             validateMsg = {
@@ -479,7 +483,7 @@
                 txtRequiredType2Value: '<%= PageLangs.Get("eform147_RequiredType2Value","請選擇影像") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue1","數量(份)必填") %>',
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象/擺放位置必填") %>',  
-                txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue1","擺放位置為必填") %>',
+                txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue1","規格/尺寸必填") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
             };
         </script>

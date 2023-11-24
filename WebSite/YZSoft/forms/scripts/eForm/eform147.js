@@ -263,7 +263,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
 
 
 
-let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
+//let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 
 function FormNeedIdValue(val, e, target) {
     debugger;
@@ -342,6 +342,8 @@ function FormNeedIdValue(val, e, target) {
 
 //let hasNewValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 //1124新增 newGetFormNeedValue
+let hasFormNeedIdValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
+
 let globalFormNeedIdVal; // 全局变量，用于存储第一次调用的值
 function newGetFormNeedValue(val, e, target) {
     debugger;
@@ -362,65 +364,93 @@ function newGetFormNeedValue(val, e, target) {
     debugger;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
 
-    alert(options);
+
+    // 檢查 options 是否為陣列
+    console.log(options);
+    //alert(options);
+
+
+    //這個迴圈會抓不到DDL
+    // 在循環之前移除現有的空的 <option> 元素
+    $('#ddlCategoryId select').empty();
+    //for (var i = 0; i < options.length; i++) {
+    //// 檢查 CategoryId 和 Category 的值是否存在
+    //    console.log(options[i].CategoryId, options[i].Category, options[i].XgdDocSeq );
+
+    //// 找到包含 xgdDocSeq 的父元素，然後找到對應的 ddlCategoryId
+    //var currentDdlCategoryId = $('#xgdDocSeq:contains(' + options[i].XgdDocSeq + ')').closest('div').find('#ddlCategoryId select');
+
+    //// 將選項添加到當前 ddlCategoryId 的下拉式選單中
+    //    currentDdlCategoryId.append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    //    console.log(currentDdlCategoryId);
+
+    //}
+
+    //這個迴圈會全部塞入相同值
     for (var i = 0; i < options.length; i++) {
+        // 檢查 CategoryId 和 Category 的值是否存在
+        console.log(options[i].CategoryId, options[i].Category);
+
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+        //$('#ddlCategoryId').val(options[i].Category)
+
+
     }
     hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
 
 
-    //if (val === "2") {
-    //    //clearTableInputs();
-    //    var buttonElement = $("#btnAdd");
-    //    if (buttonElement) {
-    //        buttonElement.html("新增影像需求");
-    //    }
-    //    $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
+    if (val === "2") {
+        //clearTableInputs();
+        var buttonElement = $("#btnAdd");
+        if (buttonElement) {
+            buttonElement.html("新增影像需求");
+        }
+        $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
 
-    //    $("#DesignRemark").hide();
-    //    $("#photographyRemark").show();
+        $("#DesignRemark").hide();
+        $("#photographyRemark").show();
 
-    //    $('th.tg-0pky.table-secondary').hide();
+        $('th.tg-0pky.table-secondary').hide();
 
-    //    $('[id$="txtPlacement"]').each(function () {
-    //        var tdElement = $(this).closest('td.tg-0pky.table-light');
-    //        if (tdElement) {
-    //            tdElement.hide();
-    //        }
-    //        $(this).hide();
-    //    });
-    //}
+        $('[id$="txtPlacement"]').each(function () {
+            var tdElement = $(this).closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.hide();
+            }
+            $(this).hide();
+        });
+    }
 
-    //if (val === "1") {
-    //    //clearTableInputs();
-    //    var buttonElement = $("#btnAdd");
-    //    if (buttonElement) {
-    //        buttonElement.html("新增設計需求");
-    //    }
+    if (val === "1") {
+        //clearTableInputs();
+        var buttonElement = $("#btnAdd");
+        if (buttonElement) {
+            buttonElement.html("新增設計需求");
+        }
 
-    //    $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
+        $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
 
-    //    $("#DesignRemark").show();
-    //    $("#photographyRemark").hide();
+        $("#DesignRemark").show();
+        $("#photographyRemark").hide();
 
-    //    $('th.tg-0pky.table-secondary').show();
+        $('th.tg-0pky.table-secondary').show();
 
-    //    $('[id$="txtPlacement"]').each(function () {
-    //        var tdElement = $(this).closest('td.tg-0pky.table-light');
-    //        if (tdElement) {
-    //            tdElement.show();
-    //        }
-    //        $(this).show();
-    //    });
-    //}
+        $('[id$="txtPlacement"]').each(function () {
+            var tdElement = $(this).closest('td.tg-0pky.table-light');
+            if (tdElement) {
+                tdElement.show();
+            }
+            $(this).show();
+        });
+    }
 
-    //if (buttonElement) {
-    //    if (val === "1" || val === "2") {
-    //        buttonElement.prop('disabled', false);
-    //    } else {
-    //        buttonElement.prop('disabled', true);
-    //    }
-    //}
+    if (buttonElement) {
+        if (val === "1" || val === "2") {
+            buttonElement.prop('disabled', false);
+        } else {
+            buttonElement.prop('disabled', true);
+        }
+    }
 
     //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
