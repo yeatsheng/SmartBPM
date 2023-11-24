@@ -539,7 +539,7 @@
 		TOPCO.FnsReady.push(function () {
             //表單載入後事件
        
-            return DoTransaction(data);
+            TOPCO.lockRejectForm();
         });
 
             validateMsg = {

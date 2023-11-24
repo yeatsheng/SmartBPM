@@ -101,8 +101,9 @@
     if (bpStation == '') {
 
         FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FormName);
     }
-    $('#uceFormHeader_hidFolio input').val(FormName);
+    
 
   debugger
     return true;
