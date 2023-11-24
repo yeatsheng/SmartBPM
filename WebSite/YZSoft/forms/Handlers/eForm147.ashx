@@ -86,7 +86,32 @@ public class eForm147 : YZServiceHandler
         public string FormNeedId { get; set; }
 
     }
+    //草稿抓r3表中文
+    public object GetR3draft(HttpContext context)
+    {
+        //var yzReq = new YZRequest(context);
+        //var cacheName = yzReq.GetString("cacheName", "");
+        //var FormNeed = yzReq.GetString("newcocode");
 
+        //return _frmSrv.GetDraft_R3(FormNeed);
+
+        var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
+        var val = yz.GetString("newcocode");
+        return new d1R3Required
+        {
+            success = true,
+            Draft_R3 = _frmSrv.GetDraft_R3(val),
+        };
+    }
+    class d1R3Required
+    {
+        public bool success { get; set; }
+        //public string DestinationUserA { get; set; }
+        //public string cosignusers { get; set; }
+        public string Draft_R3 { get; set; }
+
+    }
 
 
     public void SetAssistListCache(HttpContext context)
@@ -175,7 +200,7 @@ public class eForm147 : YZServiceHandler
         var val = yzReq.GetString("newcocode");
         //return _frmSrv.Get147r1(val);
         return _frmSrv.GetR1TYPE(val);
-        
+
     }
 
 

@@ -81,6 +81,18 @@ public class FRM147Service
         }
         
     }
+    public string GetDraft_R3(string RequiredTypeIdval)
+    {
+        var sql = string.Format(@"
+                    select RequiredName from FRM147_R3 where  RequiredTypeId='{0}'
+", RequiredTypeIdval);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "";
+        }
+    }
     public DataTable GetR1TYPE(string aaval)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))

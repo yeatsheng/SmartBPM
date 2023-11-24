@@ -11,6 +11,7 @@ function applyDoTransaction(data) {
     //TOPCO.showLoading();
     var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=DoTransaction', data['FormData']);
     var frm147 = data['FormData']['FRM147'];
+    var frm147_D1 = data['FormData']['FRM147_D1'];
     TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
 
@@ -30,9 +31,9 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', PhotographyLeader);
         TOPCO.setFormValue('FRM147', 'FormNeed', '申請攝影');
     }
-
-    TOPCO.setFormValue(formId, "CategoryId", $("#ddlCategoryId option:selected").val());
-    TOPCO.setFormValue(formId, "Category", $("#ddlCategoryId option:selected").text());
+    debugger;
+    //TOPCO.setFormValue('FRM147_D1', "CategoryId", $("#ddlCategoryId option:selected").val());
+    //TOPCO.setFormValue('FRM147_D1', "Category", $("#ddlCategoryId option:selected").text());
 
     var Proofreader = frm147['Proofreader'];
     var element = document.getElementById("lblProofreaderNo");//抓工號
@@ -339,86 +340,124 @@ function FormNeedIdValue(val, e, target) {
 }
 
 
-let hasNewValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
-//1122新增 newGetFormNeedValue
+//let hasNewValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
+//1124新增 newGetFormNeedValue
+let globalFormNeedIdVal; // 全局变量，用于存储第一次调用的值
 function newGetFormNeedValue(val, e, target) {
     debugger;
-    if (hasNewValueExecuted) {
-        FormNeedIdValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
-        return; // 如果已经执行过，直接返回
-    }
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
-    let FormNeedIdVal = val;
-    if (FormNeedIdVal == '') return;
-
-    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
-    //for (var i = 0; i < options.length; i++) {
-    //    //$('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
-    //    $('#ddlCategoryId select').append($('<option>').text(options[i].Category));
+    //if (hasNewValueExecuted) {
+    //    FormNeedIdValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
+    //    return; // 如果已经执行过，直接返回
     //}
 
+    // 如果是第一次调用，将val保存到全局变量中
+    if (!globalFormNeedIdVal) {
+        globalFormNeedIdVal = val;
+    }
+
+    let FormNeedIdVal = globalFormNeedIdVal;
+    if (FormNeedIdVal == '') return;
+    debugger;
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
+
+    alert(options);
     for (var i = 0; i < options.length; i++) {
-        $('#ddlCategoryId select').append($('<option>').text(options[i].Category));
+        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
     }
+    hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
 
-    if (val === "2") {
-        //clearTableInputs();
-        var buttonElement = $("#btnAdd");
-        if (buttonElement) {
-            buttonElement.html("新增影像需求");
-        }
-        $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
 
-        $("#DesignRemark").hide();
-        $("#photographyRemark").show();
+    //if (val === "2") {
+    //    //clearTableInputs();
+    //    var buttonElement = $("#btnAdd");
+    //    if (buttonElement) {
+    //        buttonElement.html("新增影像需求");
+    //    }
+    //    $('th.tg-0pky.table-warning:contains("設計項目")').html('<span class="font-red">*</span>影像項目');
 
-        $('th.tg-0pky.table-secondary').hide();
+    //    $("#DesignRemark").hide();
+    //    $("#photographyRemark").show();
 
-        $('[id$="txtPlacement"]').each(function () {
-            var tdElement = $(this).closest('td.tg-0pky.table-light');
-            if (tdElement) {
-                tdElement.hide();
-            }
-            $(this).hide();
-        });
-    }
+    //    $('th.tg-0pky.table-secondary').hide();
 
-    if (val === "1") {
-        //clearTableInputs();
-        var buttonElement = $("#btnAdd");
-        if (buttonElement) {
-            buttonElement.html("新增設計需求");
-        }
+    //    $('[id$="txtPlacement"]').each(function () {
+    //        var tdElement = $(this).closest('td.tg-0pky.table-light');
+    //        if (tdElement) {
+    //            tdElement.hide();
+    //        }
+    //        $(this).hide();
+    //    });
+    //}
 
-        $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
+    //if (val === "1") {
+    //    //clearTableInputs();
+    //    var buttonElement = $("#btnAdd");
+    //    if (buttonElement) {
+    //        buttonElement.html("新增設計需求");
+    //    }
 
-        $("#DesignRemark").show();
-        $("#photographyRemark").hide();
+    //    $('th.tg-0pky.table-warning:contains("影像項目")').html('<span class="font-red">*</span>設計項目');
 
-        $('th.tg-0pky.table-secondary').show();
+    //    $("#DesignRemark").show();
+    //    $("#photographyRemark").hide();
 
-        $('[id$="txtPlacement"]').each(function () {
-            var tdElement = $(this).closest('td.tg-0pky.table-light');
-            if (tdElement) {
-                tdElement.show();
-            }
-            $(this).show();
-        });
-    }
+    //    $('th.tg-0pky.table-secondary').show();
 
-    if (buttonElement) {
-        if (val === "1" || val === "2") {
-            buttonElement.prop('disabled', false);
-        } else {
-            buttonElement.prop('disabled', true);
-        }
-    }
+    //    $('[id$="txtPlacement"]').each(function () {
+    //        var tdElement = $(this).closest('td.tg-0pky.table-light');
+    //        if (tdElement) {
+    //            tdElement.show();
+    //        }
+    //        $(this).show();
+    //    });
+    //}
+
+    //if (buttonElement) {
+    //    if (val === "1" || val === "2") {
+    //        buttonElement.prop('disabled', false);
+    //    } else {
+    //        buttonElement.prop('disabled', true);
+    //    }
+    //}
 
     //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    //return true;
-    hasNewValueExecuted = true; // 设置标志变量为true，表示函数已执行
+
+    //hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
+    return true;
 }
+
+
+
+
+
+//1123測試新增
+//function newGetFormNeedValue(val, e, target) {
+//    debugger;
+//    //let FormNeedIdVal = val;
+//    //if (FormNeedIdVal == '') return;
+
+//    // 保存当前选择的值
+//    let currentSelectedValue = $('#ddlCategoryId select').val();
+
+//    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + val);
+
+//    let ddlCategoryId = $('#ddlCategoryId select');
+//    ddlCategoryId.empty();
+
+//    for (var i = 0; i < options.length; i++) {
+//        let option = $('<option>').text(options[i].Category).val(options[i].CategoryId);
+
+//        ddlCategoryId.append(option);
+//    }
+
+//    // 设置回之前保存的选择的值
+//    ddlCategoryId.val(currentSelectedValue);
+//}
+
+
+
 
 function FormNeedIdValueApprove(val, e, target) {
     let FormNeedIdVal = val;
@@ -530,7 +569,7 @@ function CategoryValueChange(val, e, target) {//案件類別(ABC)
 }
 
 
-debugger;
+
 let hasCategoryValueExecuted = false; // 判斷草稿開啟執行一次(不清空d1)
 
 function CategoryValue(val, e, target) {
@@ -545,7 +584,7 @@ function CategoryValue(val, e, target) {
     if (CategoryValue == '') return;
 
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&newcocode=' + CategoryValue);
-    alert(options);
+
     for (var i = 0; i < options.length; i++) {
         $('#ddlRequiredTypeId select').append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
     }
@@ -579,16 +618,16 @@ function CategoryValue(val, e, target) {
     return true;
 }
 
-//1122新增 使用CategoryId撈取設計細目r3 RequiredTypeId
 function newGetCategoryValue(val, e, target) {
     debugger;
-    if (hasCategoryValueExecuted) {
-        CategoryValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
-        return; // 如果已经执行过，直接返回
-    }
+    //if (hasCategoryValueExecuted) {
+    //    CategoryValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
+    //    return; // 如果已经执行过，直接返回
+    //}
 
     let CategoryValue = val;
     if (CategoryValue == '') return;
+
 
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&newcocode=' + CategoryValue);
 
@@ -626,15 +665,19 @@ function newGetCategoryValue(val, e, target) {
 }
 
 function RequiredValueChange(val, e, target) { //設計
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+
+
 
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
 
     addD1DID();
+
 
 }
 
@@ -672,6 +715,8 @@ function addD1DID() {
 
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
     }
+
+
 }
 function delD1Row(obj) {
 
@@ -687,7 +732,7 @@ function ddlCategoryIDChange(obj) {
     var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所點選的物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-
+    debugger;
     // 獲取點選行的 ddlCategoryID 的值
     var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select').val();
 
