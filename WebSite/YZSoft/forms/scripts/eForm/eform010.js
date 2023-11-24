@@ -264,9 +264,11 @@ function validation(data) {
     var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
     var coCode = YZSoft.LoginUser.CoCode;
     var targresultJS = '';
+    var GetContractCode = $('#hidContractCode input').val();
+    
     if (atcAttachForm != "" && atcAttachForm != undefined) {
       
-        var GetContractCode = $('#hidContractCode input').val();
+         
 
         var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
 
@@ -282,6 +284,7 @@ function validation(data) {
         }
      
     }
+
     if (bpStation == '') {
         if (targresultJS == '106') {
 
@@ -396,7 +399,7 @@ function validation(data) {
     if (bpStation == 'FINISH') {
 
         if (msg == '') {
-
+                   
             if (SealUseMethodIdItem == '2') {
                 
                 var borrowDate = new Date($('#dtpBorrowDate input').val());
@@ -412,7 +415,7 @@ function validation(data) {
                     result = false;
                 }
             }
-
+            debugger
             $.ajax({
                 type: 'Get',
                 url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=3',
@@ -428,7 +431,7 @@ function validation(data) {
     }
 
     if (bpStation == 'FINISHLEGAL') {
-
+      
         $.ajax({
             type: 'Get',
             url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=6',
@@ -1153,18 +1156,20 @@ function RecedeTXN(data) {
     var bpStation = $("#hidBpStation").val();
     var coCode = YZSoft.LoginUser.CoCode;
     var GetContractCode = $('#hidContractCode input').val();
+    if (bpStation != 'K' || bpStation != 'FINISHLEGAL') {
 
-    $.ajax({
-        type: 'Get',
-        url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=2',
-        async: false,
-        success: function (result) {
-            var data = JSON.parse(result);
-            return data.success;
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-        }
-    });
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=2',
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
     return true;
 }
 
