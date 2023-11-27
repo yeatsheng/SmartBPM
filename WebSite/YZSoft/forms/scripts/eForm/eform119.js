@@ -299,6 +299,12 @@ function validationD3(data) {
             $($("div[id=lblB2BNameTitle]")[i]).addClass('font-red');
             if (msg != '')
                 return msg;
+        } else if ($('#tableD3').find('tr #divAtcB2BNameData:eq(' + i + ') input[id *= _txt_Text]').val().length == 0) {//公司/網域名稱為必填！
+            msg += (validateMsg['ddlB2BNameInfoValue'] + '\n');
+            result = false;
+            $($("div[id=lblB2BNameTitle]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
         } else if (frm119_D3[i]['ChangeType'] == '1' && frm119_D3[i]['ChangeContactEmpNo'].length == 0) {//異動後窗口人員為必填！
             msg += (validateMsg['atcChangeContactValue'] + '\n');
             result = false;
@@ -341,7 +347,7 @@ function validationD3(data) {
             $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
             if (msg != '')
                 return msg;
-        } 
+        }
     }
     var checkIndex = -1;
     checkIndex = checkRepeatApply(frm119_D3);
