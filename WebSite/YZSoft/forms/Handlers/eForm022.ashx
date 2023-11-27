@@ -41,28 +41,28 @@ public class eForm022 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             //會簽人員
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             //管理部
             case "M":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             case "A":
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             //會計
             case "C":
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             //行政主管
             case "D":
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationA(formData);//E-權責主管
+                //result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
                 break;
             case "E":
                 break;

@@ -31,7 +31,7 @@
             row["ApplyTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ApplyTypeName"].ToString());
         }
         ddlApplyType.DataSource = dtApplyType;
-        ddlApplyType.DataValueField = "TitleKey";
+        ddlApplyType.DataValueField = "ApplyType";
         ddlApplyType.DataTextField = "ApplyTypeName";
         ddlApplyType.DataBind();
 
@@ -141,7 +141,7 @@
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25" >
+                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -169,13 +169,7 @@
                     </div>
                     <%--資細目說明--%>
                     <div class="mt-4 mb-4">
-                        <%--標題--%>
-                        <%--  <div>
-                            <span id="lblD1Title2" class="pt-1 pb-1 text-left">
-                                <%=PageLangs.Get("eform022_lblD1Title1", "資產細說明")%>(
-                                <font id="lblD1Title1" class="text-primary"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
-                            </span>
-                        </div>--%>
+
                         <%--明細表--%>
                         <table class="table table-bordered " id="tableD1" runat="server" style="width: 100%; margin-top: -1px">
                             <thead>
@@ -183,8 +177,7 @@
                                     <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
                                     <td colspan="6" class="text-left" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <span id="lblD1Title2" class="pt-1 pb-1">
-                                            <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%>(
-                                            <font id="lblD1Title1" class="text-primary"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
+                                            <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%> (<font id="lblD1Title1" class="text-primary blue"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
                                         </span>
                                     </td>
                                 </tr>
@@ -201,8 +194,8 @@
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-10 ContentB">
-                                                <div id="divAtcAsNoData" class="w-25 d-flex align-items-center">
+                                            <div class="col-4 ContentB">
+                                                <div id="divAtcAsNoData" class=" w-100 d-flex align-items-center">
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                 </div>
                                                 <aspxform:XTextBox ID="hidAsNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -335,6 +328,7 @@
                 validateMsg = {
                     ddlApplyTypeValue: '<%= PageLangs.Get("eform022_validate_ddlApplyType", "申請類別為必填！") %>',
                     txtTopicValue: '<%= PageLangs.Get("eform022_validate_txtTopic", "主旨為必填！") %>',
+
                     txtContentValue: '<%= PageLangs.Get("eform022_validate_txtContent", "說明為必填！") %>',
 
                     atcAsNoTitleValue: '<%= PageLangs.Get("eform022_validate_atcAsNoTitleValue", "資產編號為必填！") %>',
@@ -346,6 +340,8 @@
                     D1LengthErrValue: '<%= PageLangs.Get("eform022_validate_D1LengthErrValue", "請至少填選一組項目！") %>',
                     D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
                     D1Error1_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2Value", "編號已重複！") %>',
+                    D1Error1_3Value: '<%= PageLangs.Get("eform022_validate_D1Error1_3Value", "請將附加檔案裡的資產類別加入至資產細目！") %>',
+                    
                     D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
                     D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',

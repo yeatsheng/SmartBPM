@@ -3,7 +3,6 @@
     var frm022 = data['FormData']['FRM022'];
 
     TOPCO.tempData = data;
-
     //取得會簽人員
     var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
         return cos.CosignUser;
@@ -24,7 +23,7 @@
 
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
         if (AsTypeArray.indexOf('A') != -1) alert(validateMsg['D1Error3Value']);
-
+        
     } else if ($('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
         checkType = confirm(validateMsg['D1Error4Value']);
@@ -95,64 +94,73 @@ function validationD1(data) {
     var files = TOPCO.getUploadFiles().map(function (file) {
         return file.fileid;
     })
-
+    //取得會簽人員
+    var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
+        return cos.CosignUser;
+    })
     $("div[id=lblAsNoTitle]").find('span').removeClass('font-red');
     $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
     $('#divSelectCoSign .Title').removeClass('font-red');
-    $("div[id=gnoD3]").find('span').removeClass('font-red');
-    var AstcAsNoCount = 0;
-    var AsTypeCount = 0;
-    for (var i = 0; i < frm022_D1.length; i++) {
-        if (frm022_D1[i]['AstcAsNo'] == '') { AstcAsNoCount++; }
-        if (frm022_D1[i]['AsDesc'] == '') { AsTypeCount++; }
-    }
+    $("div[id=gnoD1]").find('span').removeClass('font-red');
+    //var AstcAsNoCount = 0;
+    //var AsTypeCount = 0;
+    //for (var i = 0; i < frm022_D1.length; i++) {
+    //    if (frm022_D1[i]['AstcAsNo'] == '') { AstcAsNoCount++; }
+    //    if (frm022_D1[i]['AsDesc'] == '') { AsTypeCount++; }
+    //}
     //檢查項目是否重複
     var checkIndex = -1;
     checkIndex = checkRepeatApply(frm022_D1);
 
+
     //若資產細目輸入區塊資料筆數為0，提示「請至少填選一組項目！」
     if ($('#hidBpStation').val() == '' && frm022_D1.length == 0) {
         msg += (validateMsg['D1LengthErrValue'] + '\n');
-        result = false;
         //$("div[id=lblAsNoTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+        if (msg != '') return msg;
     }
-    //若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，資產細目的必填檢核，不檢核資產編號，只檢核 資產類別 是否選取。
-    //若無選取，提示「請將附加檔案裡的資產類別加入至資產細目！」以及若已加入，檢核每一個項目是否有重複。若有重複，提示「第{ 編號數 } 編號已重複！」
-    else if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0 && checkIndex != -1) {
-        msg += (validateMsg['D1Error1_1Value'] + (checkIndex + 1) + validateMsg['D1Error1_2Value'] + '\n');
-        result = false;
-        $($("div[id=gnoD1]")[i]).find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    }
-    //	若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，則不檢核資產細目的必填欄位 
-    //	若申請類別為“調撥移轉(5)” 且 會簽人員為空，提示「請選擇會簽資產新保管者！」
-    else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
-        msg += (validateMsg['D1Error2Value'] + '\n');
-        result = false;
-        $('#divSelectCoSign .Title').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else {
-        //必填全檢
-        if (AstcAsNoCount > 0) {//資產編號
-            msg += (validateMsg['atcAsNoTitleValue'] + '\n');
-            result = false;
-            $("div[id=lblAsNoTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
+
+
+    for (var i = 0; i < frm022_D1.length; i++) {
+
+        ////若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，資產細目的必填檢核，不檢核資產編號，只檢核 資產類別 是否選取。
+        ////若無選取，提示「請將附加檔案裡的資產類別加入至資產細目！」以及
+        ////若已加入，檢核每一個項目是否有重複。若有重複，提示「第{ 編號數 } 編號已重複！」
+        if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0) {
+            if (frm022_D1[i]['AsType'].length == 0) {
+                msg += (validateMsg['D1Error1_3Value'] + '\n');
+                $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
+                if (msg != '') return msg;
+            }
+        } else {
+            //必填全檢
+            if (frm022_D1[i]['AsNo'].length == 0) {//資產編號
+                msg += (validateMsg['atcAsNoTitleValue'] + '\n');
+                $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
+                if (msg != '') return msg;
+            }
+            if (frm022_D1[i]['AsType'].length == 0) {//資產類別
+                msg += (validateMsg['ddlAsTypeValue'] + '\n');
+                //result = false;
+                $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
+                if (msg != '') return msg;
+
+            }
         }
-        if (AsTypeCount > 0) {//資產類別
-            msg += (validateMsg['ddlAsTypeValue'] + '\n');
-            result = false;
-            $("div[id=lblAsTypeTitle]").find('span').addClass('font-red');
-            if (msg != '')
-                return msg;
+        //	若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，則不檢核資產細目的必填欄位 
+        //	若申請類別為“調撥移轉(5)” 且 會簽人員為空，提示「請選擇會簽資產新保管者！」
+        if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
+            msg += (validateMsg['D1Error2Value'] + '\n');
+            $($('#divSelectCoSign .Title')[i]).addClass('font-red');
+            if (msg != '') return msg;
         }
     }
 
+    if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0 && checkIndex != -1) {
+        msg += (validateMsg['D1Error1_1Value'] + (checkIndex + 1) + validateMsg['D1Error1_2Value'] + '\n');
+        $($("div[id=gnoD1]")[checkIndex]).find('span').addClass('font-red');
+        if (msg != '') return msg;
+    }
     return msg;
 }
 
@@ -184,7 +192,7 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
         $($this).parent().parent().find('#ddlAsType select').val(row.ASTYPE);//資產類別
-        var text=$($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();//資產類別
+        var text = $($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();//資產類別
         $($this).parent().parent().find('#hidAsTypeName input').val(text);//資產類別名稱
 
         $($this).parent().parent().find('#hidAsNo input').val(row.ASNO);//資產編號
@@ -232,9 +240,9 @@ function addD1Row() {
     grid.appendBlock(0);//增加1行明細
     $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
     $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
-    //$('#txtLeeamt input').on('blur', function () {
-    //    checkLeeamt(this);
-    //})
+    $('#txtLeeamt input').on('blur', function () {
+        checkLeeamt(this);
+    })
 }
 //明細表-刪除
 var delCount = 0;//紀錄目前刪除數量
@@ -251,7 +259,7 @@ function delD1Row(obj) {
         $('#tableD1').find('td[name="divDel"]').addClass('d-none');
     } else {
         $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
-        $('#tableD1').find('td[name="divDel"]').removeClass('d-none'); 
+        $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
     }
 }
 

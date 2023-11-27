@@ -52,23 +52,20 @@ public class FRM022Service
         var bpChainId = "";
         DataTable dt = new DataTable();
         //取得簽核層級SQL語法
-        dt = GetBPChainID(formData.FRM022.CoCode, formData.FRM022.ApplyType);
+        dt = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM022.ApplyType);
         foreach (DataRow row in dt.Rows)
         {
             bpChainId = row["BPChainID"].ToString();
         }
         //取得簽核人員清單
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        //取得的所有簽核人員移除含有主表{ DestinationUserE }的簽核人員
+
+        //2.取得的所有簽核人員移除含有主表{ DestinationUserE } 的簽核人員
         string UsersStationE = GetAllUsersInStationE(formData);
-        List<string> UsersEList = UsersStationE.Split(';').ToList();
-        foreach (string User in UsersEList)
-        {
-            Users.Remove(User);
-        }
+        Users.Remove(UsersStationE);
 
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董\
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 主表{ DestinationUserE } 不包含集董
         if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !UsersStationE.Equals(groupChairman))
@@ -78,7 +75,7 @@ public class FRM022Service
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10)
         //且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
-        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.FRM022.CoCode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10")
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10")
             && formData.FRM022.HasClassA == "N" && formData.FRM022.HasClassC == "N" && formData.FRM022.HasClassB == "Y")
         {
             Users.Remove(groupChairman);
@@ -97,17 +94,19 @@ public class FRM022Service
     /// <returns></returns>
     public string GetAllUsersInStationE(Form022Data formData)
     {
-
-        var bpChainId = "supers-1";//1.	預設簽核角色CEO
+        var BPRoleID = "CEO"; //1.預設簽核角色CEO
+        var bpChainId = "supers-5";//協理
+        List<string> Users = new List<string>();
         //2.若申請類別ApplyType = 5(調撥移轉)，則取得簽核至協理層級的最後一人
         if (formData.FRM022.ApplyType == "5")
         {
-            bpChainId = "supers-5";//簽核至協理層級
+            Users.Add(_procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList().Last());
         }
- 
-        //取得簽核人員清單
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-  
+        else
+        {
+            Users = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID).Split(';').ToList();
+        }
+
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -159,7 +158,6 @@ public class FRM022Service
         return dt;
     }
 
-
     #region UI Data
 
     /// <summary>
@@ -171,7 +169,7 @@ public class FRM022Service
     public DataTable GetApplyType(string cocode)
     {
         //List<FRM022_R1> listResult = new List<FRM022_R1>();
-        DataTable dt = new DataTable();    
+        DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParamsByFormCocode = new { cocode = cocode };
@@ -247,7 +245,6 @@ public class FRM022Service
 
         return dt;
     }
-
 
     #endregion
 

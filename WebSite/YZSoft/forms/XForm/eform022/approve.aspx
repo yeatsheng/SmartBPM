@@ -47,7 +47,7 @@
         lblAsDescTitle.Text = PageLangs.Get("eform022_lblAsDescTitle", "資產名稱");
         lblAsDesc.XDataBind = lblAsDesc.GetBPMBindingString(d1Table);
 
-        lblLeeamtTitle.Text = PageLangs.Get("eform022_lblLeeAmtTitle", "殘值");
+        lblLeeamtTitle.Text = PageLangs.Get("eform022_lblLeeamtTitle", "殘值");
         hidLeeamt.XDataBind = hidLeeamt.GetBPMBindingString(d1Table);
         lblLeeamt.HiddenExpress = string.Format("javascript('GetThousands',{0})", hidLeeamt.XDataBind);
 
@@ -76,10 +76,11 @@
         if (Request["pid"] == null)
         {
         }
-        //if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
-        //{
+        if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
+        {
+            uceFormApply.HasUnderstand = true;//顯示同意和瞭解按鈕
 
-        //}
+        }
 
     }
 
@@ -143,13 +144,7 @@
                     </div>
                     <%--資細目說明--%>
                     <div class="mt-4 mb-4">
-                        <%--標題--%>
-                        <%--  <div>
-                            <span id="lblD1Title2" class="pt-1 pb-1 text-left">
-                                <%=PageLangs.Get("eform022_lblD1Title1", "資產細說明")%>(
-                                <font id="lblD1Title1" class="text-primary"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
-                            </span>
-                        </div>--%>
+                     
                         <%--明細表--%>
                         <table class="table table-bordered " id="tableD1" runat="server" style="width: 100%; margin-top: -1px">
                             <thead>
@@ -157,7 +152,7 @@
                                     <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
                                     <td colspan="6" class="text-left" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <span id="lblD1Title2" class="pt-1 pb-1">
-                                            <%=PageLangs.Get("eform022_lblD1Title1", "資產細目說明")%> 
+                                            <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%> 
                                         </span>
                                     </td>
                                 </tr>
