@@ -202,9 +202,37 @@ public class eForm147 : YZServiceHandler
         return _frmSrv.GetR1TYPE(val);
 
     }
+    public object GetDraftR1(HttpContext context)
+    {
 
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var val = yzReq.GetString("newcocode");
+        //return _frmSrv.Get147r1(val);
+        return _frmSrv.GetDraftR1(val);
 
+    }
 
+    //改
+    public object GetR1draft(HttpContext context)
+    {
+
+        var yzReq = new YZRequest(context);
+        //var cacheName = yzReq.GetString("cacheName", "");
+        var val = yzReq.GetString("newcocode");
+        //var val = yzReq.GetString("val", "");
+        return new d1R1Required
+        {
+            success = true,
+            Draft_R1 = _frmSrv.GetDraft_R1(val)
+        };
+    }
+    class d1R1Required
+    {
+        public bool success { get; set; }
+        public string Draft_R1 { get; set; }
+
+    }
 
 
 

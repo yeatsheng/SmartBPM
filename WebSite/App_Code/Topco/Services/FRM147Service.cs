@@ -106,6 +106,19 @@ public class FRM147Service
         }
 
     }
+    public DataTable GetDraftR1(string aaval)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select Category from FRM147_R1 where Status = 'Y' and CategoryId = '{0}'
+        ", aaval);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
     public DataTable Get147r1(string r1val)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -302,6 +315,29 @@ ORDER BY A.EMPNO";
             }
         }
         return workday;
+    }
+
+    //改
+    public string GetDraft_R1(string val)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            //var val2 = "A";
+            var dfCosignUsers = "";
+            //var sql = "SELECT Category FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue";
+            var sql = "SELECT Category FROM FRM147_R1 WHERE CategoryId = @val";
+            var sqlParams = new { val };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result != null)
+            {
+                return result.ToString();
+            }
+            else
+            {
+                return null; // 或者你可以返回其他預設值或處理方式
+            }
+        }
     }
 
 }

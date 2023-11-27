@@ -452,14 +452,61 @@ function newGetFormNeedValue(val, e, target) {
         }
     }
 
-    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 
     //hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
-    return true;
+    return false;;
 }
 
 
+//1127測試
+async function newGetValue(val, e, target) {
 
+    try {
+        debugger;
+        let result = await TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetR1draft&newcocode=' + val);
+        var selectedValue = $(target).find('select').val();
+
+        var Draft_R1 = result.Draft_R1;
+        selectedValue = Draft_R1;
+
+
+
+        $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+        return true;
+    } catch (error) {
+        //console.error('Error:', error);
+        return false;
+    }
+}
+async function newGetValue2(val, e, target) {
+    debugger;
+    try {
+        let result = await TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetR3draft&newcocode=' + val);
+        var selectedValue = $(target).find('select').val();
+
+        var Draft_R3 = result.Draft_R3;
+        selectedValue = Draft_R3;
+
+       
+        
+        $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+
+        return true;
+    } catch (error) {
+        //console.error('Error:', error);
+        return false;
+    }
+}
+
+//function newGetValue(val, e, target) {
+//    debugger;
+//    let result = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetDefaultCosignUsers&newcocode=' + val);
+
+
+//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+//    return true;
+//}
 
 
 //1123測試新增
@@ -650,6 +697,7 @@ function CategoryValue(val, e, target) {
 
 function newGetCategoryValue(val, e, target) {
     debugger;
+    
     //if (hasCategoryValueExecuted) {
     //    CategoryValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
     //    return; // 如果已经执行过，直接返回
@@ -758,7 +806,6 @@ function delD1Row(obj) {
 
 
 function ddlCategoryIDChange(obj) {
-
     var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所點選的物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
