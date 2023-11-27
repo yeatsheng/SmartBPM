@@ -19,6 +19,7 @@
 </style>
 <script>
     isShowOptionFiles = '<%= IsShowOptionFiles %>'.toLowerCase() == 'true';
+    isAttachOptionFiles = '<%= IsAttachOptionFiles %>'.toLowerCase() == 'true';
     function UsereFormHistoryOnChange(e, row, text) {
         $('#<%= hidAttachFormUrl.ClientID %> input').val(row['ITEMCLIENT']);
         

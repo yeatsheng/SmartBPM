@@ -188,7 +188,6 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
@@ -563,7 +562,22 @@ TOPCO = {
     },//隱藏或顯示指定檔案編號的刪除按鈕
     getBPStation: function () {
         return agent.StepName.split('-')[0];
-    }//取得當前關卡編號
+    },//取得當前關卡編號
+    appendFilesFromHisForm: function (data) {
+        var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
+        var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+        for (let index = 0; index < formAttaches.length; index++) {
+            var url = formAttaches[index].href;
+            var matches = url.split('&').filter(function (p) { return p.indexOf('fileid') >= 0 });
+            if (matches.length == 0) continue;
+
+            var fileid = matches[0].replace('fileid=', '');
+
+
+            if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
+        }
+        data.FormData['APP_EFORM_COMMON'].AttachFiles = attachFiles;
+    }//將附加表單的附件夾帶至表單附加檔案
 };
 
 try {
@@ -708,8 +722,12 @@ agent.on({
                 TOPCO.showLoading(false);
                 return false;
             }
-
+          
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+            if (isAttachOptionFiles !== undefined && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -736,6 +754,11 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
+            if (isAttachOptionFiles !== undefined && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
+           
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
