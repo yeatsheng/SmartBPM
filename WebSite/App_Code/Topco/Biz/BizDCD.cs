@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
@@ -61,6 +62,37 @@ public class BizDCD : IBizDCD
                 return count > 0;
             }
 
+            return false;
+        }
+    }
+    //判斷申請人是否為國際管理部同仁
+    /// <summary>
+    /// 判斷申請人是否為國際管理部同仁
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public static bool IsEligibleEmpNo(string cocode, string empno)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            try
+            {
+                dt = ee.ExecuteDataTable(string.Format(@"select cocode, empno, empnamec, location, quitdate, estatus 
+                             from dcd003 
+                             where cocode='{0}' and empno='{1}' and empno not like 'T%' and empno not like 'A%' 
+                             and estatus <> '3' and (quitdate='' or quitdate is null)", cocode, empno));
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    return true;
+                }
+            }
+            catch (Exception EX)
+            {
+                throw new Exception(EX.Message);
+            }
             return false;
         }
     }
