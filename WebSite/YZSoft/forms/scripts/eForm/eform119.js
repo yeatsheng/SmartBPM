@@ -348,7 +348,7 @@ function validationD3(data) {
     if (checkIndex != -1) {
         msg += (validateMsg['checkRepeatApplyValue1'] + (checkIndex + 1) + validateMsg['checkRepeatApplyValue2'] + '\n');
         result = false;
-        $($("div[id=gnoD3]")[i]).find('span').addClass('font-red');
+        $($("div[id=gnoD3]")[checkIndex]).find('span').addClass('font-red');
         if (msg != '')
             return msg;
     }
@@ -879,7 +879,7 @@ function checkRepeatApply(d) {
     for (let i = 0; i < d.length; i++) {
         var checkCount = 0;
         for (let j = 0; j < d.length; j++) {
-            if (d[i].B2BName == d[j].B2BName && d[i].ChangeType == d[j].ChangeType) {
+            if (d[i].B2BUrl == d[j].B2BUrl && d[i].ChangeType == d[j].ChangeType) {
                 checkCount++;
             }
         }
