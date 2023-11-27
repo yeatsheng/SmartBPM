@@ -439,7 +439,7 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>                  
                     <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true"></uc3:uceFormFileUpload>                  
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="true"></uc3:ucUsereFormHistory>
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="false"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
                          <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm010_caption", "說明：")%>
