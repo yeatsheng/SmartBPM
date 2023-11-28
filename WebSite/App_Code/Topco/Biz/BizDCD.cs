@@ -75,7 +75,7 @@ public class BizDCD : IBizDCD
     public static bool IsEligibleEmpNo(string cocode, string empno)
     {
         DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             try
             {
