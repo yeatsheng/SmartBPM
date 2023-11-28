@@ -106,19 +106,7 @@ public class FRM147Service
         }
 
     }
-    public DataTable GetDraftR1(string aaval)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-                                select Category from FRM147_R1 where Status = 'Y' and CategoryId = '{0}'
-        ", aaval);
-
-            return ee.ExecuteDataTable(sql);
-
-        }
-
-    }
+    
     public DataTable Get147r1(string r1val)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))

@@ -40,6 +40,7 @@
             ddlRequiredTypeId.Visible = false;
             hidRequiredType.Visible = true;
             hidRequiredType.HiddenInput = false;//項目
+            
         }
 
 
@@ -63,10 +64,16 @@
         chkProvideMaterialId.DataSource = dtCom;
         chkProvideMaterialId.DataBind();
 
+        if (Request["did"] != null)//草稿
+        {
+            lblApplyEmpNo_Left.Visible = false;
+            lblProofreaderNo.Visible = false;
+            lblApplyEmpNo_Right.Visible = false;
+            ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
+
+        }
 
         #region BPM綁定明細表資料欄位
-        //ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);
-        ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
         tableD1.SetGridAttr(d1Table);
         ddlRequiredTypeId.XDataBind = ddlRequiredTypeId.GetBPMBindingString(d1Table);
         hidRequiredType.XDataBind = hidRequiredType.GetBPMBindingString(d1Table);
@@ -78,38 +85,16 @@
 
         #endregion
 
+
         if (Request["did"] != null)//草稿
         {
-            lblApplyEmpNo_Left.Visible = false;
-            lblProofreaderNo.Visible = false;
-            lblApplyEmpNo_Right.Visible = false;
-            //在草稿中撈取設計項目，因為在起始畫面的設計項目撈取控制在案件類別的onclick
-            //hidCategory.Visible = true;
-            //hidCategory.HiddenInput = false;
-
-
-
-            //hidRequiredType.Visible = true;
-            //hidRequiredType.HiddenInput = false;//項目
-            //ddlRequiredTypeId.Visible = true;
-
-            //不然d1明細會被清空
-            //hidFormNeed.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//需求去抓類別
-            //hidCategory.HiddenExpress = string.Format("javascript('newGetValue',{0})", ddlCategoryId.XDataBind);
             hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
-            //ddlRequiredTypeId.HiddenExpress = string.Format("javascript('newGetValue2',{0})", ddlRequiredTypeId.XDataBind);
-
-
-            //hidRequiredType.HiddenExpress = string.Format("javascript('R3DraftRequiredValue',{0})", ddlRequiredTypeId.XDataBind);
-            //hidCategory.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", ddlCategoryId.XDataBind);
-
-            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValue',{0})", rblFormNeedId.XDataBind);
-            //hidCategory.HiddenExpress = string.Format("javascript('CategoryValue',{0})", ddlCategoryId.XDataBind);//類別
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
 
         }
         else if (Request["tid"] != null) { //退件
-
+            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+            //ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
         }
         else
         {
@@ -121,14 +106,9 @@
             hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         }
 
-        //打開草稿後新增的ddl沒有存中文
-        //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
-        //hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
-        //hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
 
-        //ddlRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", hidCategory.XDataBind);
         InitializeLang();
         Bind(srv);
 
@@ -137,21 +117,6 @@
     {
         ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
-        var d1Val = "";
-
-        //d1Val = hidCategory.Text;
-        //ddlRequiredTypeId.DataSource = srv.GetR3TYPE(d1Val);//明細需求找R3
-        //ddlRequiredTypeId.DataBind();
-
-        //ddlCategoryId.Items.Insert(0, new ListItem("", ""));
-        //var ddval = "";
-        //ddval = hidFormNeed.Text;
-        //ddlCategoryId.DataSource = srv.Get147r1(ddval);//類別R1
-        //ddlCategoryId.DataBind();
-
-
-
-
     }
     /// <summary>
     /// 初始化多語系
@@ -197,7 +162,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231127002"></script>
+    <script src="../../scripts/eForm/eform147.js?20231128001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -320,10 +285,6 @@
                                 <td class="tg-0pky table-light" style="background-color:white">
                                   <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onchange="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-    <%--<aspxform:XDropDownList ID="ddlCategoryId" runat="server" onclick="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="Category"></aspxform:XDropDownList>
-    <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>--%>
-
-
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
                                     <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
@@ -423,7 +384,6 @@
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
                         <aspxform:XLabel ID="lbl_Brief" runat="server" Text="*請提供需求稿件簡報(文案、尺寸、使用情境)" style="text-align: left; color: red;"></aspxform:XLabel>
-
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
@@ -455,16 +415,12 @@
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
-                    debugger;
                     return applyDoTransaction(data);
                 }
             });
 		    TOPCO.FnsReady.push(function () {
 			    //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-                debugger;
-                var rblFormNeedIdval = $('#rblFormNeedId input').val();
-                //newGetFormNeedValue(); //再呼叫一次
             });
             //必填欄位
             validateMsg = {
