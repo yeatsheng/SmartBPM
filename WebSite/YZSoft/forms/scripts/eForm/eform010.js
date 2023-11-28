@@ -1118,7 +1118,7 @@ function SealType_OtherDesc(val, e, target) {
 
 
 function IsAddOtherSeal(val, e, target) {
-
+    debugger
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
     
@@ -1208,6 +1208,7 @@ function ReturnOriginalContractId(val, e, target) {
 }
 
 function linkContractCode(val, e, target) {
+    debugger
     
     $('#divhidContractCode').hide();
     var ContractuseTimes = '';   
