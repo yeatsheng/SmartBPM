@@ -5,6 +5,17 @@
         data['FormData']['FRM119_D3'][i].ChangeB2BUrl = data['FormData']['FRM119_D3'][i].ChangeB2BUrl.trim();
         data['FormData']['FRM119_D3'][i].ChangeAccountName = data['FormData']['FRM119_D3'][i].ChangeAccountName.trim();
         data['FormData']['FRM119_D3'][i].ChangeSubAccountName = data['FormData']['FRM119_D3'][i].ChangeSubAccountName.trim();
+
+        data['FormData']['FRM119_D3'][i].B2BUrl = $('#tableD3').find('tr #lblB2BUrl:eq(' + i + ') span').text();
+        data['FormData']['FRM119_D3'][i].AccountName = $('#tableD3').find('tr #lblAccountName:eq(' + i + ') span').text();
+        data['FormData']['FRM119_D3'][i].SubAccountName = $('#tableD3').find('tr #lblSubAccountName:eq(' + i + ') span').text();
+        if (data['FormData']['FRM119_D3'][i].ChangeType == "1") {
+            data['FormData']['FRM119_D3'][i].ContactEmpName = $('#tableD3').find('tr #lblContactEmpName:eq(' + i + ') span').text();
+            data['FormData']['FRM119_D3'][i].ContactEmail = $('#tableD3').find('tr #lblContactEmail:eq(' + i + ') span').text();
+
+            data['FormData']['FRM119_D3'][i].ChangeContactEmail = $('#tableD3').find('tr #lblChangeContactEmail:eq(' + i + ') span').text();
+        }
+     
     }
     TOPCO.tempData = data;
 
@@ -303,6 +314,13 @@ function validationD3(data) {
             msg += (validateMsg['ddlB2BNameInfoValue'] + '\n');
             result = false;
             $($("div[id=lblB2BNameTitle]")[i]).addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && $('#tableD3').find('tr #divAtcChangeContact:eq(' + i + ') input[id *= _txt_Text]').val().length == 0) {//異動後窗口人員為必填！
+            msg += (validateMsg['atcChangeContactValue'] + '\n');
+            result = false;
+            $($("span[id=lblChangeContactEmpTitle1]")[i]).addClass('font-red');
+            $($("span[id=lblChangeContactEmpTitle2]")[i]).addClass('font-red');
             if (msg != '')
                 return msg;
         } else if (frm119_D3[i]['ChangeType'] == '1' && frm119_D3[i]['ChangeContactEmpNo'].length == 0) {//異動後窗口人員為必填！

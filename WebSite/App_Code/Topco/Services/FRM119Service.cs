@@ -130,7 +130,7 @@ public class FRM119Service
 		                                    ContactCoCode, ContactDeptNo, ContactDeptName,
 		                                    ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
                                     FROM FRM118_R1 
-                                    WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
+                                    WHERE COCODE = @cocode 
                                     ORDER BY B2BName
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
