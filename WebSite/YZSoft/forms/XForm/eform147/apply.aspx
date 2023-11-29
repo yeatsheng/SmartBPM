@@ -433,7 +433,7 @@
                 txtRequiredTypeValue: '<%= PageLangs.Get("eform147_RequiredTypeValue","請選擇設計") %>',
                 txtRequiredType2Value: '<%= PageLangs.Get("eform147_RequiredType2Value","請選擇影像") %>',
                 txtRequiredQtyValue: '<%= PageLangs.Get("eform147_RequiredQtyValue1","數量(份)必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue","說明/用途/對象/擺放位置必填") %>',  
+                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue1","說明/用途/對象/擺放位置必填") %>',  
                 txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue1","規格/尺寸必填") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
             };
