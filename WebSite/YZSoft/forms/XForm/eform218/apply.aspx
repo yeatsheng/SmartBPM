@@ -42,11 +42,6 @@
         txtSalayrName.XDataBind = txtSalayrName.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
-        //dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
-        //atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
-        //atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
-        //atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
-        
         atcTest.XDataBindText = atcTest.GetBPMBindingString(tableName: d1Table, colName: "TestName");
         atcTo.XDataBindValue = atcTest.GetBPMBindingString(tableName: d1Table, colName: "TestID");
         atcTest.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
