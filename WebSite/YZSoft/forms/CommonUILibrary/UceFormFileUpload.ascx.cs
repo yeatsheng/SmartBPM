@@ -40,6 +40,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
             _bindColumn = value;
         }
     }
+
+    public string XDataBind
+    {
+        set
+        {
+            if (string.IsNullOrEmpty(value) || !value.Contains(":") || !value.Contains(".")) return;
+
+            var tableInfo = value.Split(':').LastOrDefault();
+            BindTable = tableInfo.Split('.').FirstOrDefault();
+            BindColumn = tableInfo.Split('.').LastOrDefault();
+        }
+    }
     /// <summary>
     /// 控件敘述文字
     /// </summary>
