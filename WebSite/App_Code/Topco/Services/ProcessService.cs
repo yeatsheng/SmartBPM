@@ -178,7 +178,7 @@ public class ProcessService
             with t as (
               select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
               from dcd003$master
-              where length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
+              where quitdate is null and length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
             ),
             a as (
               select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
@@ -201,6 +201,24 @@ public class ProcessService
     public string GetBPCoSignAllUsers(IEnumerable<APP_EFORM_COSIGN> cosigns, bool? IsCosignByAdd)
     {
         return GetBPCoSignAllUsers(cosigns, IsCosignByAdd.HasValue ? IsCosignByAdd.Value : false);
+    }
+    /// <summary>
+    /// 依照組織階層層級進行人員排序
+    /// </summary>
+    /// <param name="empnos">工號分號隔開</param>
+    /// <returns></returns>
+    public string SortByBP(string empnos)
+    {
+        var sign = ';';
+
+        if (!empnos.Contains(sign)) return empnos;
+
+        var data = empnos.Split(sign).Select(empno => new APP_EFORM_COSIGN
+        {
+            CosignUser = empno
+        });
+
+        return GetBPCoSignAllUsers(data);
     }
     #endregion
 
