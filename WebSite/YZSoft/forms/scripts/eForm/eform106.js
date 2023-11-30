@@ -282,13 +282,22 @@ function validation(data) {
             msgConfirm += (validateMsg['Notice2Value'] + '\n');
             result = window.confirm(msgConfirm);
             //result = true;
-            
+
+            // 判斷使用者是否點擊了取消
+            if (!result) {
+                //console.log("使用者點擊了取消");
+                return false;
+            }
+
         }
-        // 判斷使用者是否點擊了取消
-        if (!result) {
-            //console.log("使用者點擊了取消");
-            return false;
-        }
+
+
+        //// 判斷使用者是否點擊了取消
+        //if (!result) {
+        //    //console.log("使用者點擊了取消");
+        //    return false;
+        //}
+        //return true;
     }
 
 
