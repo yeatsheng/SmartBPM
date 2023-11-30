@@ -26,8 +26,8 @@
         var $trHistory = $('table.SignTraceDefault tr.DataRow');
 
         $trHistory.remove();
-
-        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return', '撤回'];
+        debugger;
+        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return', '撤回', 'AGREE', 'Send Back','Direct Send','直送'];
         $trHistory.sort(function (a, b) {
 
             var x = $(a).find('td.DateCell').html();
