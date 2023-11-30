@@ -515,11 +515,12 @@ function RequiredValueChange(val, e, target) { //設計
 function addD1Row() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
-    //insertEmptyOption();
     grid.appendBlock(0);
     addD1DID();
     //insertEmptyOption();
+
 }
+
 function insertEmptyOption() {
     debugger;
     var ddlCategoryIdSelect = $('#ddlCategoryId select');
@@ -556,16 +557,21 @@ function addD1DID() {
     });
 
 
-    //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
-    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue);
-    //$('#ddlCategoryId select').empty();
-    // 在ddlCategoryId的select元素中插入一個空的選項
-    //$('#ddlCategoryId select').append($('<option>').val('').text(''));//add的選項不用清空加上空白、草稿會重複
-    for (var i = 0; i < options.length; i++) {
-        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
-    }
+    // 定位到新添加的ddlCategoryId
+    var newDdlCategoryId = $('#ddlCategoryId select').last();
 
-
+    // 發送請求獲取新的Category選項
+    var url = '../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + selectedRadioButtonValue;
+    $.getJSON(url, function (options) {
+        // 清空現有選項
+        newDdlCategoryId.empty();
+        // 在最前面補一個空白列
+        newDdlCategoryId.prepend($('<option>').val('').text(''));
+        // 添加新的選項
+        $.each(options, function (index, option) {
+            newDdlCategoryId.append($('<option>').val(option.CategoryId).text(option.Category));
+        });
+    });
 }
 function delD1Row(obj) {
     
