@@ -179,7 +179,43 @@
                         </div>
                     </div>
 
-                    <table class="table table-bordered" id="tableD1"  runat="server">
+                    <div id="divAtcSourceData">
+    <table class="table table-bordered" id="tableD1" runat="server">
+        <thead class="table-secondary">
+            <tr>
+                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
+                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_ToName","部門") %></th>
+                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_ToAddress","工號") %></th>
+                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform218_Remark","金額") %></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                </td>
+                <td class="tg-0pky table-light" style="background-color:white">
+                    <aspxform:XTextBox ID="txtToName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                </td>
+                <td class="tg-0pky table-light" style="background-color:white">
+                    <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" onclick="atcToEmp(this);" OnClientSelectedValueChanged="atcToEmpOnChange"></cc1:AutoComplete>
+                </td>
+                <td class="tg-0pky table-light" style="background-color:white">
+                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                </td>
+                <td class="text-start" style="background-color:white">
+                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+                    <%--<div id="divAtcSourceData">
+                        <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
                                 <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
@@ -197,7 +233,7 @@
                                     <aspxform:XTextBox ID="txtToName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
-                                     <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
+                                     <cc1:AutoComplete ID="atcTo" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcToEmpOnChange">
                             </cc1:AutoComplete>
                                 </td>
                                  <td class="tg-0pky table-light" style="background-color:white">
@@ -210,6 +246,9 @@
                             </tr>
                         </tbody>
                     </table>
+
+                        </div>--%>
+                    
 
 
                     <div class="not007">
@@ -262,6 +301,7 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             TOPCO.lockRejectForm();
+            atcToEmpOnChange();
         });
         </script>
     </form>
