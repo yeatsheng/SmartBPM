@@ -72,7 +72,7 @@
         hidSealUseMethod.HiddenExpress = string.Format("javascript('SealUseMethodChange',{0})", rdoSealUseMethodId.XDataBind);
         chkIsAddOtherSeal.HiddenExpress = string.Format("javascript('IsAddOtherSeal',{0})", chkIsAddOtherSeal.XDataBind);
         hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
-        
+
 
         if (Request["did"] != null)
         {
@@ -105,8 +105,7 @@
             this.divFirstCaption.Visible = false;
             this.divSecondCaption.Visible = true;
         }
-
-
+        
     }
     /// <summary>
     /// 資料繫結
@@ -144,12 +143,12 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform010_SealType_{0}", listItem.Value), listItem.Text);
         }
-        
+
         foreach (ListItem listItem in ddlDocumentTypeId.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("eform010_DocumentType_{0}", listItem.Value), listItem.Text);
         }
-        
+
         chkROCIdItem1.Text = PageLangs.Get("EForm010_ReturnOriginalContract_1", "掃描檔上傳本表單");
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
     }
@@ -168,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231114"></script>
+    <script src="../../scripts/eForm/eform010.js?20231130"></script>
 </head>
 <body>
     <form runat="server">
@@ -312,11 +311,15 @@
                             <%=PageLangs.Get("EForm010_ContractCode", "合約案號")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-10 tr-box AlignL">                                                                                                                      
-                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>
-                                <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                             </div>                     
-                        </div>                                     
+                            <div class="col-8 tr-box AlignL">                                                                                                                      
+                               <aspxform:XHyperLink ID="linkContractCode" runat="server" Target="_blank"></aspxform:XHyperLink>                                
+                             </div>  
+                            
+                        </div>
+                        
+                        <div class="col-4 ContentA AlignL" style="display:none">
+                            <aspxform:XTextBox ID="hidContractCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
                     </div>
 
                    

@@ -38,7 +38,7 @@
         chkIsAddOtherSeal.XDataBind = chkIsAddOtherSeal.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         uctDocumentType_OtherDesc.XDataBind = uctDocumentType_OtherDesc.GetBPMBindingString(masterTable);
-        lblDocumentTypeId.XDataBind = lblDocumentTypeId.GetBPMBindingString(masterTable);
+        hidDocumentTypeId.XDataBind = hidDocumentTypeId.GetBPMBindingString(masterTable);
         linkContractCode.XDataBind = linkContractCode.GetBPMBindingString(masterTable);
         hidContractCode.XDataBind = hidContractCode.GetBPMBindingString(masterTable);
         hidReturnOriginalContractId.XDataBind = hidReturnOriginalContractId.GetBPMBindingString(masterTable);
@@ -48,6 +48,7 @@
         lblBorrowDate.XDataBind = lblBorrowDate.GetBPMBindingString(masterTable);
         lblExpectedReturnDate.XDataBind = lblExpectedReturnDate.GetBPMBindingString(masterTable);
         lblReturnDate.XDataBind = lblReturnDate.GetBPMBindingString(masterTable);
+        dtpReturnDate.XDataBind = dtpReturnDate.GetBPMBindingString(masterTable);
         lblCustomerName.XDataBind = lblCustomerName.GetBPMBindingString(masterTable);
         lblInvoiceDate.XDataBind = lblInvoiceDate.GetBPMBindingString(masterTable);
         lblInvoiceNo.XDataBind = lblInvoiceNo.GetBPMBindingString(masterTable);
@@ -70,7 +71,7 @@
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
         lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);        
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
-        hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
+        hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);        
         hidBpStation.Value = bpStation;
 
 
@@ -86,7 +87,7 @@
         chkROCIdItem2.Enabled = false;
         divOtherDesc.Visible = false;
         divAddOtherSealDesc.Visible = false;
-        lblDocumentTypeId.Visible = false;
+       
         if (bpStation == "B" || bpStation == "C")
         {
             if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
@@ -169,7 +170,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231115"></script>
+    <script src="../../scripts/eForm/eform010.js?20231130"></script>
 </head>
 <body>
     <form runat="server">
@@ -249,8 +250,8 @@
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XLabel ID="lblDocumentType" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblDocumentTypeId" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblDocumentType" runat="server"></aspxform:XLabel>                               
+                                <aspxform:XTextBox ID="hidDocumentTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
@@ -360,6 +361,7 @@
 
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
+                                <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <aspxform:XLabel ID="lblReturnDate" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -512,7 +514,7 @@
                 OriginalContractValue3: "<%= PageLangs.Get("eform010_validate_OriginalContract_3","請勾選正本繳回歸檔!") %>",
                 SealCustodianValue: "<%= PageLangs.Get("eform010_validate_SealCustodian","實際歸還日為必填!") %>",
                 CompareDatesValue2: "<%= PageLangs.Get("eform010_validate_CompareDates_2","實際歸還日不能早於借出日期！") %>",
-                NoAttachedValue: "<%= PageLangs.Get("eform010_validate_NoAttached","請上傳附加檔案！") %>",
+                NoAttachedValue: "<%= PageLangs.Get("eform010_validate_NoAttached","請上傳雙方用印後文件掃描檔！") %>",
                 DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",
                 ReminderValue: "<%= PageLangs.Get("EForm010_Reminder","（正本稽催）") %>",
                 FormNameValue: "<%= PageLangs.Get("eform010_validate_FormName","用印申請單") %>",
