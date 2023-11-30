@@ -25,25 +25,47 @@ public class FRM218Service
     /// 取得人員資料
     /// </summary>
     /// <returns>人員資料</returns>
-    public DataTable GetEmp()
+    public DataTable GetEmp(string cocode)
     {
         var sql = string.Format(@"
-                        select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
-from dcd003$master A,dcd002$master B
-            where A.cocode=B.cocode 
-and A.deptno=B.deptno 
-and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19') 
-              and A.quitdate is null and A.estatus in ('1','2')
-            order by A.cocode,A.deptno,A.empno
-");
+    SELECT empno, empnamec 
+    FROM dcd003$master
+    WHERE cocode = '{0}'
+        AND estatus <> '3' 
+        AND (quitdate IS NULL OR quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
+    ORDER BY empno
+", cocode);
 
+
+        //Select empno, empnamec from dcd003 where cocode ={ 公司別}
+        //and estatus<>'3' and(quitdate is null or quitdate >= to_char(last_day(add_months(sysdate, -2)) + 1, 'yyyyMMdd')) order by empno;
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
         }
     }
+    /// <summary>
+    /// 取得部門資料
+    /// </summary>
+    /// <returns>部門資料</returns>
+    public DataTable GetDept(string cocode)
+    {
+        var sql = string.Format(@"
+    select deptno,deptabbv from dcd002$master
+    WHERE cocode = '{0}' AND status='1'
+    ORDER BY deptno
+", cocode);
 
+
+        //Select empno, empnamec from dcd003 where cocode ={ 公司別}
+        //and estatus<>'3' and(quitdate is null or quitdate >= to_char(last_day(add_months(sysdate, -2)) + 1, 'yyyyMMdd')) order by empno;
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 
     //綁定系統種類
     public DataTable GetMailType(IExecutionEngine ee)
@@ -82,64 +104,34 @@ ORDER BY SORTNO
         return result;
     }
 
-
-    public DataTable GetDeptData(string coCode)
-    {
-        bool hasSetting = HasEXP099_ALLO_DEPTNO_Data(coCode);
-        DataTable dataTable;
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
-        {
-            string ttSql = string.Format(@"select replace(COCODE, 'XX', '') as cocode, RIGHT(GEM01, 5) as deptno, GEM02 as deptabbv
-                                from TT_GEM
-                                where replace(COCODE, 'XX', '') = '{0}' and GEM05 ='Y'
-                                order by RIGHT(GEM01, 5)", coCode);
-
-            dataTable = ee.ExecuteDataTable(ttSql);
-        }
-
-        if (dataTable == null || dataTable.Rows.Count == 0)
-        {
-            using (var ee1 = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-            {
-                string jpsSql = string.Format(@"select cocode, deptno, deptabbv
-                            from dcd002$master
-                            where cocode = '{0}' and status = '1' and deptno = c_deptno and (C_DEPTNO <> '00000')
-                            order by g_deptno", coCode, hasSetting ? string.Empty : " and c_deptno<>'00000' ");
-
-                dataTable = ee1.ExecuteDataTable(jpsSql);
-            }
-        }
-
-        return dataTable;
-    }
-
-
     /// <summary>
-    /// 判斷分攤可帶出00000部門之公司別
+    /// 取得排除部門的選項資料
     /// </summary>
-    /// <param name="cocode"></param>
     /// <returns></returns>
-    public bool HasEXP099_ALLO_DEPTNO_Data(string cocode)
+    public DataTable GetExcludeDeptData(string cocode)
     {
-        bool result = false;
+        var sql = string.Format(@"
+    SELECT m1.deptno, m1.deptabbv, m2.empno, m2.empnamec
+FROM dcd002$master m1
+JOIN dcd003$master m2 ON m1.deptno = m2.deptno
+WHERE m1.cocode = '{0}' AND m1.status = '1'
+    AND m2.cocode = '{0}' AND m2.estatus <> '3' 
+    AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
+    ORDER BY m1.deptno
+", cocode);
 
+        //var sql = @"
+        //    select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv,m1.coabbv ||'(' || m1.cocode||')' || m2.deptabbv || '('||m2.deptno||')' as text
+        //    from dcd001$master m1
+        //    inner join dcd002$master m2 on m1.cocode = m2.cocode 
+        //    where m1.eip_active = 'Y' and m2.status = '1' and m2.pdeptno is not null
+        //    order by m2.cocode,m2.deptno
+        //";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            try
-            {
-                var sql = string.Format(@"select count(*) as total from DCD092$MASTER 
-    where KEY_TYPE = 'EXP099_ALLO_DEPTNO' and nvl(xtime,' ') <> 'D' and property1 like '%{0}%'", cocode
-);
-
-            }
-            catch (Exception _ex)
-            {
-                //Log.LogMessage(string.Format("{0}:{1}", _ex.Message, _ex.StackTrace));
-            }
+            return ee.ExecuteDataTable(sql);
         }
-
-        return result;
     }
+
 
 }

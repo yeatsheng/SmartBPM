@@ -16,7 +16,18 @@ function addD1Row() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
-   
+
+    // 定位到新添加的ddlCategoryId
+    var newAtcToId = $('#atcTo_txt_Text').last();
+    // 定位到新添加的行中的atcTo欄位
+    var newAtcTo = $('#tableD1 tbody tr:last-child td:eq(2) table[id="atcTo"] input[id$="_txt_Text"]');
+    //$("#atcTo_txt_Value").val() = "testok";
+    //$("#atcTo_txt_Text").val() = "test的TEXT";
+
+    $("#atcTo_txt_Value").val() = newAtcToId;
+    //EX
+    //var empNo = $("#atcProgramManager_txt_Value").val();
+    //var empName = $("#atcProgramManager_txt_Text").val();
 }
 
 function delD1Row(obj) {
@@ -28,21 +39,7 @@ function delD1Row(obj) {
 }
 
 
-function atcToEmp(obj) {
-    debugger;
-    var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
-    var $btn = $(obj);//取得所按下的刪除按鈕物件
-    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-    //grid.deleteBlocks(no - 1, 1);//刪除該行資料列
-    //明細內自動完成特 寫法
-    var $tr = $(target).parent().parent();
-    var Stable = $tr.find('div#divAtcSourceData table');
-    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-    var rowd2Num = $tr.find('#gnoD2 span').html();
-    var rowNum = rowd1Num + '-' + rowd2Num;
-    var realId = TOPCO.resetAutoComplete(Stable, rowNum);
 
-}
 function test() {
 
     //明細內自動完成特 寫法
@@ -54,88 +51,6 @@ function test() {
     var realId = TOPCO.resetAutoComplete(Stable, rowNum);
 }
 
-
-function atcToEmpOnChange(e, row, text) {
-    debugger;
-
-    
-    //var $tr = $(target).parent().parent();
-    //var target = e.target; // 設置 target 變數
-    var $tr = $(target).parent().parent();
-    var Stable = $tr.find('div#divAtcSourceData table');
-    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-    var rowd2Num = $tr.find('#gnoD2 span').html();
-    var rowNum = rowd1Num + '-' + rowd2Num;
-    var realId = TOPCO.resetAutoComplete(Stable, rowNum);
-    // 檢查 div#divAtcSourceData 是否是表格的上層元素
-    if ($tr.find('div#divAtcSourceData table').length === 0) {
-        console.error('Error: div#divAtcSourceData is not a parent of the table.');
-    }
-    
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        //url: '../../Handlers/eForm106.ashx?method=GetSalesmanEmpNo&EmpNo=' + empno,
-        success: function (result) {
-            var data = JSON.parse(result);
-            if (data.success !== true) {
-                TOPCO.showLoading(false);
-                return;
-            }
-
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-}
-
-
-//function atcToEmpOnChange(e, row, text) {
-//    //if (typeof row === 'undefined') {
-//    //    // row 为 undefined 的处理逻辑
-//    //    valueText["errorSalesmanEmpNoOnChangeValue"];
-//    //    return;
-//    //}
-//    //var ext_no = row.EXT_NO;
-//    //var empno = row.EMPNO;
-
-//    //$('#txtSalesmanExtNo input').val(ext_no);
-
-//    var val123 = rowd1Num;
-//    var val222 = row;
-//    debugger;
-//    var $tr = $(target).parent().parent();
-//    var Stable = $tr.find('div#divAtcSourceData table');
-//    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-//    var rowd2Num = $tr.find('#gnoD2 span').html();
-//    var rowNum = rowd1Num + '-' + rowd2Num;
-//    var realId = TOPCO.resetAutoComplete(Stable, rowNum);
-
-//    TOPCO.showLoading();
-//    $.ajax({
-//        type: 'Get',
-//        //url: '../../Handlers/eForm106.ashx?method=GetSalesmanEmpNo&EmpNo=' + empno,
-//        success: function (result) {
-//            var data = JSON.parse(result);
-//            if (data.success != true) {
-//                TOPCO.showLoading(false);
-//                return;
-//            }
-
-//            TOPCO.showLoading(false);
-//        },
-//        error: function (jqXHR, textStatus, errorThrown) {
-//            TOPCO.showLoading(false);
-//            alert(queryFormError);
-//        }
-//    });
-//}
-
-//範例
-//立案人
 function atcSelectEmpnoOnChange(e, row, text) {
 
 
@@ -235,3 +150,44 @@ function validation(data) {
     return msg == '';
 }
 
+
+debugger;
+function tempRemitDept(e, row, val) {
+    debugger;
+    tempRemitDeptRow = row;
+}
+
+//atcExcludeDept$txt_Text
+
+function excludeDeptChange() {
+    debugger;
+    if (tempRemitDeptRow === undefined) return;
+
+    var deptno = tempRemitDeptRow['DEPTNO'];
+    var deptabbv = tempRemitDeptRow['DEPTABBV'];
+    var empno = tempRemitDeptRow['EMPNO'];
+    var empnamec = tempRemitDeptRow['EMPNAMEC'];
+    
+
+    var grid = agent.findGridFromTableName('', 'FRM218_D1');
+    var index = grid.Blocks.length - 1;
+
+    grid.appendBlock(0);
+    index++;
+
+    grid.Blocks[index].Eles[1].setValue(deptno);
+    grid.Blocks[index].Eles[2].setValue(deptabbv);
+    grid.Blocks[index].Eles[3].setValue(empno);
+    grid.Blocks[index].Eles[4].setValue(empnamec);
+    
+
+    //$('#atcExcludeDept').find('input').val('');
+}
+
+function removeD1(obj) {
+    debugger;
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+
+    var grid = agent.findGridFromTableName('', 'FRM218_D1');
+}
