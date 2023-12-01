@@ -31,9 +31,38 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', PhotographyLeader);
         TOPCO.setFormValue('FRM147', 'FormNeed', '申請攝影');
     }
+    var valA = "實體輔銷";
+    var valB = "數位輔銷";
+    var valC = "商品包裝";
+    var valD = "其他";
+    var valE = "拍攝/錄影";
+    var valF = "後製";
     debugger;
     //TOPCO.setFormValue('FRM147_D1', "CategoryId", $("#ddlCategoryId option:selected").val());
-    //TOPCO.setFormValue('FRM147_D1', "Category", $("#ddlCategoryId option:selected").text());
+
+    var CategoryId = frm147_D1['CategoryId'];
+    if (CategoryId === "A") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valA);
+    }
+    else if (CategoryId === "B") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valB);
+    }
+    else if (CategoryId === "C") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valC);
+    }
+    else if (CategoryId === "D") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valD);
+    }
+    else if (CategoryId === "E") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valE);
+    }
+    else if (CategoryId === "F") {
+        TOPCO.setFormValue('FRM147_D1', "Category", valF);
+    }
+    else {
+
+    }
+    
 
     var Proofreader = frm147['Proofreader'];
     var element = document.getElementById("lblProofreaderNo");//抓工號
@@ -265,25 +294,44 @@ function FormNeedIdValue(val, e, target) {
     hasFormNeedIdValueExecuted = true; // 设置标志变量为true，表示函数已执行
 }
 
+let hasnewGetFormNeedValue = false; // 判斷草稿開啟執行一次(不清空d1)
 function newGetFormNeedValue(val, e, target) {
-
+    if (hasnewGetFormNeedValue == true) return;
 
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
+    //let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
+    ////$('#ddlCategoryId select').empty(); //草稿不需要全部ddl都清空
+    //// 在ddlCategoryId的select元素中插入一個空的選項
+    //$('#ddlCategoryId select').append($('<option>').val('').text(''));
+
+    //for (var i = 0; i < options.length; i++) {
+    //    $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    //    //$('#ddlCategoryId').val(options[i].Category)
+    //}
+
+    // 保存原先的選中值
+    let originalSelectedValues = {};
+    $('#ddlCategoryId select option').each(function () {
+        originalSelectedValues[$(this).val()] = $(this).is(':selected');
+    });
+
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
-    //$('#ddlCategoryId select').empty(); //草稿不需要全部ddl都清空
+
     // 在ddlCategoryId的select元素中插入一個空的選項
-    $('#ddlCategoryId select').append($('<option>').val('').text(''));
+    $('#ddlCategoryId select').empty().append($('<option>').val('').text(''));
 
     for (var i = 0; i < options.length; i++) {
         $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
-        //$('#ddlCategoryId').val(options[i].Category)
     }
 
+    // 還原原先的選中值
+    Object.keys(originalSelectedValues).forEach(function (key) {
+        $('#ddlCategoryId select option[value="' + key + '"]').prop('selected', originalSelectedValues[key]);
+    });
 
-
-
+    hasnewGetFormNeedValue = true; // 设置标志变量为true，表示函数已执行
     //草稿不繼續新增
     if (val === "2") {
         //clearTableInputs();
@@ -502,7 +550,7 @@ function newGetCategoryValue(val, e, target) {
         }
     });
 
-
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
 
@@ -556,7 +604,7 @@ function addD1DID() {
         }
     });
 
-
+    debugger;
     // 定位到新添加的ddlCategoryId
     var newDdlCategoryId = $('#ddlCategoryId select').last();
 

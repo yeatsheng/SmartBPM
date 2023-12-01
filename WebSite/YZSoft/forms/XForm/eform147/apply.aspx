@@ -70,6 +70,7 @@
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
             ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
+            //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
 
         }
 
@@ -90,7 +91,9 @@
         {
             hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
-
+            //草稿新增選項送單儲存
+            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
+            //hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         }
         else if (Request["tid"] != null) { //退件
             //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
