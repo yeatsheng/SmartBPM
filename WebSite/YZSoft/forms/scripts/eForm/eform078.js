@@ -45,8 +45,8 @@ function validation(data) {
     var frm078 = data['FormData']['FRM078'];
 
     $("div[id=lblReportDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblReportScriptTitle]").find('span').removeClass('font-red');
-   
+    $("div[id=lblReportScriptTitle1]").find('span').removeClass('font-red');
+    $("div[id=lblReportScriptTitle2]").find('span').removeClass('font-red');
 
     if (frm078['SreportDate'] == '' || frm078['SreportDate'].trim().length == 0) {
         result = false;
@@ -64,14 +64,6 @@ function validation(data) {
         $('#dtpEreportDate').focus();
         return false;
     }
-    if (frm078['ReportScript'] == '' || frm078['ReportScript'].trim().length == 0) {
-        result = false;
-        msg += validateMsg['NoReportScriptValue'] + '\n';
-        $("div[id=lblReportScriptTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        $('#txtReportScript').focus();
-        return false;
-    }
     if (frm078['SreportDate'] != '' && frm078['EreportDate'] != '') {
         var specificDateS = new Date(frm078['SreportDate']);
         var specificDateE = new Date(frm078['EreportDate']);
@@ -87,6 +79,15 @@ function validation(data) {
             return false;
         }
     }
+    if (frm078['ReportScript'] == '' || frm078['ReportScript'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoReportScriptValue'] + '\n';
+        $("div[id=lblReportScriptTitle1]").find('span').addClass('font-red');
+        $("div[id=lblReportScriptTitle2]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtReportScript').focus();
+        return false;
+    }  
     return result;
 }
 

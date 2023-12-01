@@ -22,7 +22,8 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform078_FormName" + cocode, PageLangs.Get("eform078_FormName" + cocode, "返國述職報告書"));
         lblReportDateTitle.Text = PageLangs.Get("eform078_Period", "期間");
-        lblReportScriptTitle.Text = PageLangs.Get("eform078_Content_description", "內容說明及建議事項");
+        lblReportScriptTitle1.Text = PageLangs.Get("eform078_Content_description1", "內容說明");
+        lblReportScriptTitle2.Text = PageLangs.Get("eform078_Content_description2", "及建議事項");
         lblTo.Text = PageLangs.Get("eform078_To", "至");
         lblDeferNote1.InnerText = PageLangs.Get("eform078_DeferNote1", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform078_DeferNote2", "1.返國述職者需於回國後一週內提出此報告書。");
@@ -54,7 +55,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform078.js?2023091124"></script>
+    <script src="../../scripts/eForm/eform078.js?2023091201"></script>
 </head>
 <body>
     <form runat="server">
@@ -86,7 +87,8 @@
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
 
-                                    <aspxform:XLabel ID="lblReportScriptTitle" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblReportScriptTitle1" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblReportScriptTitle2" runat="server"></aspxform:XLabel>
 
                                 </td>
                                 <td class="col-10 TBborder text-left">
