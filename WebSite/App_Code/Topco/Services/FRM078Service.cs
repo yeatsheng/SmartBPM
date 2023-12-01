@@ -41,26 +41,19 @@ public class FRM078Service
     {
         //預設
         var bpChainId = "supers-1";//執行長層級
-
         var appendUserId = "";
-        var appendUserIdList = new List<string>();
-        var UsersTemp = new List<string>();
-        if (formData.APP_EFORM_COMMON.Cocode=="H"|| formData.APP_EFORM_COMMON.Cocode == "H01")
+
+        if (formData.APP_EFORM_COMMON.Cocode == "H" || formData.APP_EFORM_COMMON.Cocode == "H01")
         {
             bpChainId = "supers-3";
         }
-        else if(BizDCD.IsEligibleEmpNo("T", formData.APP_EFORM_COMMON.ApplyEmpNo))
+        else if (BizDCD.IsEligibleEmpNo("T", formData.APP_EFORM_COMMON.ApplyEmpNo))
         {
-            appendUserIdList.Add(_procSrv.GetBPRoleUser("T", "Chairman"));
+            appendUserId = _procSrv.GetBPRoleUser("T", "Chairman");
         }
 
-        appendUserId = string.Join(";", appendUserIdList.ToArray());
         //撈取原本要簽核的人+董事長
-        var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-        List<string> Users = foodchainuser.Split(';').ToList();
-        //去除重複
-        UsersTemp = Users.Distinct().ToList();
-        var nextUsers = string.Join(";", UsersTemp.ToArray());
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
