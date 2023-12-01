@@ -87,7 +87,7 @@
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
 
-                                    <aspxform:XLabel ID="lblReportScriptTitle1" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblReportScriptTitle1" runat="server"></aspxform:XLabel><br />
                                     <aspxform:XLabel ID="lblReportScriptTitle2" runat="server"></aspxform:XLabel>
 
                                 </td>
