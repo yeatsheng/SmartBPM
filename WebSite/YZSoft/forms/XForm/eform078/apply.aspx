@@ -15,20 +15,20 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-     var masterTable = "FRM078";
+        var masterTable = "FRM078";
+        var cocode = LoginUser.CoCode;
 
+        uceFormHeader.FormName = PageLangs.Get("eform078_FormName" + cocode, PageLangs.Get("eform078_FormName", "返國述職報告書"));
+        lblReportDateTitle.Text = PageLangs.Get("eform078_Period", "期間");
+        lblReportScriptTitle.Text = PageLangs.Get("eform078_Content_description", "內容說明及建議事項");
+        lblTo.InnerText = PageLangs.Get("eform078_To", "至");
+        lblDeferNote1.InnerText = PageLangs.Get("eform078_DeferNote1", "注意事項：");
+        lblDeferNote2.InnerText = PageLangs.Get("eform078_DeferNote2", "1.返國述職者需於回國後一週內提出此報告書。");
+        lblDeferNote3.InnerText = PageLangs.Get("eform078_DeferNote3", "2.返國述職期間仍須依規定按時填寫日報或週報。");
 
-     uceFormHeader.FormName = PageLangs.Get("eform078_FormName", "返國述職報告書");
-     lblReportDateTitle.Text = PageLangs.Get("eform078_Period", "期間");
-     lblReportScriptTitle.Text = PageLangs.Get("eform078_Content_description", "內容說明及建議事項");
-     lblTo.InnerText=PageLangs.Get("eform078_To", "至");
-    lblDeferNote1.InnerText = PageLangs.Get("eform078_DeferNote1", "注意事項：");
-    lblDeferNote2.InnerText = PageLangs.Get("eform078_DeferNote2", "1.返國述職者需於回國後一週內提出此報告書。");
-    lblDeferNote3.InnerText = PageLangs.Get("eform078_DeferNote3", "2.返國述職期間仍須依規定按時填寫日報或週報。");
-
-    dtpSreportDate.XDataBind = dtpSreportDate.GetBPMBindingString(masterTable);
-    dtpEreportDate.XDataBind = dtpEreportDate.GetBPMBindingString(masterTable);
-    txtReportScript.XDataBind = txtReportScript.GetBPMBindingString(masterTable);
+        dtpSreportDate.XDataBind = dtpSreportDate.GetBPMBindingString(masterTable);
+        dtpEreportDate.XDataBind = dtpEreportDate.GetBPMBindingString(masterTable);
+        txtReportScript.XDataBind = txtReportScript.GetBPMBindingString(masterTable);
     }
 
 </script>
