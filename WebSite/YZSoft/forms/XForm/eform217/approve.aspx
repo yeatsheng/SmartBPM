@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
@@ -31,7 +32,7 @@
             dtpLeaveDate.Enabled = true;
             txtLeaveTime.Enabled = true;
             txtVisitorID.Enabled = true;
-
+            txtRemark.Enabled = true;
         }
 
         var formData = GetFormData<Form217Data>();
@@ -47,7 +48,7 @@
         lblVisitorCount.XDataBind = lblVisitorCount.GetBPMBindingString(masterTable);
         txtVisitorID.XDataBind = txtVisitorID.GetBPMBindingString(masterTable);
         lblIntervieweeName.XDataBind = lblIntervieweeName.GetBPMBindingString(masterTable);
-
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
     }
 
 
@@ -174,6 +175,15 @@
                         <div class="col-4 ContentA AlignL">
                         </div>
                     </div>
+                    <div class="col-12 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_remark", "申請人填寫")%>
+                        </div>
+                    <div class="row TBborder">
+                        <%--<uc3:ucHtmlText ID="uctRemark" runat="server" />--%>
+                    <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+
+                        </div>
+
                     
 
                     <div class="mt-4">
