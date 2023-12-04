@@ -71,7 +71,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311210001"></script>
+    <script src="../../scripts/eForm/eform217.js?202312040001"></script>
 </head>
 <body>
     <form runat="server">
@@ -230,7 +230,10 @@
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
 
         });
-
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform217_titleFolioText", "訪客登記表")%>',
+            
+        };
         //必填欄位
         validateMsg = {
 
