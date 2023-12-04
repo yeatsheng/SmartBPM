@@ -63,7 +63,7 @@
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "B"), "B類 – 一般資產"), "B"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "C"), "C類 – 租賃資產"), "C"));
         hidAsTypeName.HiddenExpress = string.Format("javascript('AsTypeValueChange',{0})", ddlAsType.XDataBind);
-        hidAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlAsType.XDataBind);
+        hidAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlApplyType.XDataBind);
 
 
 
@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231006010"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204001"></script>
 </head>
 <body>
     <form runat="server">
@@ -199,7 +199,7 @@
                                                 <div id="divAtcAsNoData" class=" w-100 d-flex align-items-center">
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                 </div>
-                                                <aspxform:XTextBox ID="hidAsNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidAsNo" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--資產類別、資產名稱--%>

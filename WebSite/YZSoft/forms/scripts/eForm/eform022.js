@@ -35,7 +35,6 @@
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
         if (AsTypeArray.indexOf('A') != -1) {
             TOPCO.OrigAlert(validateMsg['D1Error3Value']);
-            console.log('alert測試');
         }
     } else if ($('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
@@ -195,7 +194,7 @@ function AsNoValueChange(val, e, target) {
     var rowNum = parseInt(rowd1Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
-    //$tr.find('#hidChangeContactEmpNo').addClass('d-none');
+
 }
 
 //資產編號明細表-填值
@@ -253,7 +252,13 @@ function initD1AutoComplete(data) {
 }
 function initD1KeepUser(data) {
     for (var i = 0; i < data.length; i++) {
-        $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].KeepUser + ' ' + data[i].KeepUserName);
+        if (data[i].ChangedKeepUser == null || data[i].ChangedKeepUser.length == 0) {
+            $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].KeepUser + ' ' + data[i].KeepUserName);
+            $($("div [id=lblKeepUserInfo]")[i]).find('span').text(data[i].KeepUser + ' ' + data[i].KeepUserName);
+        } else {
+            $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].ChangedKeepUser);
+            $($("div [id=lblKeepUserInfo]")[i]).find('span').text(data[i].ChangedKeepUser);
+        }
     }
 }
 //明細表-新增

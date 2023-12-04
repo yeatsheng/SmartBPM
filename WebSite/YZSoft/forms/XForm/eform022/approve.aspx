@@ -58,8 +58,8 @@
 
 
         lblKeepUserTitle.Text = PageLangs.Get("eform022_lblKeepUserTitle", "原管理人");
-        lblKeepUser.XDataBind = lblKeepUser.GetBPMBindingString(d1Table);
-        lblKeepUserName.XDataBind = lblKeepUserName.GetBPMBindingString(d1Table);
+        //lblKeepUser.XDataBind = lblKeepUser.GetBPMBindingString(d1Table);
+        //lblKeepUserName.XDataBind = lblKeepUserName.GetBPMBindingString(d1Table);
 
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
@@ -100,7 +100,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231006010"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204001"></script>
 </head>
 <body>
     <form runat="server">
@@ -218,8 +218,9 @@
                                                 <aspxform:XLabel ID="lblKeepUserTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XLabel ID="lblKeepUser" runat="server"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblKeepUserName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblKeepUserInfo" runat="server"></aspxform:XLabel>
+                                           <%--     <aspxform:XLabel ID="lblKeepUser" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblKeepUserName" runat="server"></aspxform:XLabel>--%>
                                             </div>
                                             <%--原存放地點--%>
                                             <div class="col-2 Title bg-gray ">
@@ -307,6 +308,9 @@
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
 
                 };
+                if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
+                    initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);
+                }
                 UIChange();
             });
             TOPCO.FnAfterPost = function (data) {
