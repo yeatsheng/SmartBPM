@@ -1,6 +1,15 @@
 ﻿function applyDoTransaction(data, action) {
 
     var frm022 = data['FormData']['FRM022'];
+    var frm022_D1 = data['FormData']['FRM022_D1'];
+    //追加判斷使否有更換 原管理人員
+    for (var i = 0; i < frm022_D1.length; i++) {
+        var KeepUser = frm022_D1[i]['KeepUser'] + ' ' + frm022_D1[i]['KeepUserName'];
+        var changeKeepUser = $($('#txtKeepUserInfo input')[i]).val();
+        if (KeepUser != changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = changeKeepUser;
+    }
+    //追加判斷使否有更換 原管理人員 End
+
 
     TOPCO.tempData = data;
     //取得會簽人員
@@ -21,9 +30,12 @@
         TOPCO.setFormValue('FRM022', 'HasClassB', AsTypeArray.indexOf('B') != -1 ? 'Y' : 'N');
         TOPCO.setFormValue('FRM022', 'HasClassC', AsTypeArray.indexOf('C') != -1 ? 'Y' : 'N');
 
+
+
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
-        if (AsTypeArray.indexOf('A') != -1) alert(validateMsg['D1Error3Value']);
-        
+        if (AsTypeArray.indexOf('A') != -1) {
+            TOPCO.alert(validateMsg['D1Error3Value'], function () { console.log('alert測試'); });
+        }
     } else if ($('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
         checkType = confirm(validateMsg['D1Error4Value']);
@@ -144,7 +156,6 @@ function validationD1(data) {
                 //result = false;
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
-
             }
         }
         //	若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，則不檢核資產細目的必填欄位 
@@ -198,10 +209,15 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#hidAsNo input').val(row.ASNO);//資產編號
         $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);//資產名稱
         $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT); //殘值
-        var getdate = formatDate(row.GETDATE)
+        var getdate = '';
+        if (row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
+        if (row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);//取得日期
+
         $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);//原管理人
-        $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);//原管理人
+        $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);//原管理人姓名
+        $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);//原管理人
+
         $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);//原存放地點
 
     } else {
@@ -212,6 +228,7 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#dtpGetDate input').val('');//—	取得日期
         $($this).parent().parent().find('#txtKeepUser input').val('');//—	原管理人
         $($this).parent().parent().find('#txtKeepUserName input').val('');//—	原管理人
+        $($this).parent().parent().find('#txtKeepUserInfo input').val('');//原管理人
         $($this).parent().parent().find('#txtStorage input').val('');//—	原存放地點
     }
     UIChange();
@@ -233,7 +250,11 @@ function initD1AutoComplete(data) {
     }
 
 }
-
+function initD1KeepUser(data) {
+    for (var i = 0; i < data.length; i++) {
+        $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].KeepUser + ' ' + data[i].KeepUserName);
+    }
+}
 //明細表-新增
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
@@ -298,6 +319,7 @@ function IsNaN(val, str, el) {
 
 //格式化日期字串為yyyy/MM/dd
 function formatDate(inputDate) {
+
     var date = new Date(inputDate.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'));
 
     var year = date.getFullYear();
@@ -317,7 +339,8 @@ function GetThousands(val, stre, el) {
     return false;
 }
 function Thousands(value) {
-    if (value) {
+
+    if (value || value == 0) {
         value += "";
         var arr = value.split(".");
         var re = /(\d{1,3})(?=(\d{3})+$)/g;
@@ -327,9 +350,6 @@ function Thousands(value) {
         return ''
     }
 }
-
-
-//確認是否有重複申請項目
 function checkRepeatApply(d) {
     var array = [];
     for (let i = 0; i < d.length; i++) {

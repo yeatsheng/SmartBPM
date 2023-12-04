@@ -24,6 +24,7 @@
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
 
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
+        hidApplyType.XDataBind = hidApplyType.GetBPMBindingString(masterTable);
         lblApplyTypeName.XDataBind = lblApplyTypeName.GetBPMBindingString(masterTable);
 
         lblTopicTitle.Text = PageLangs.Get("eform022_lblTopicTitle", "主旨");
@@ -70,16 +71,17 @@
 
         if (Request["tid"] != null)
         {
+            hidDataTid.Value = Request["tid"].ToString();
             hidBpStation.Value = GetBPstation();
         }
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
+            uceFormComment.Visible = false;
         }
         if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
         {
             uceFormApply.HasUnderstand = true;//顯示同意和瞭解按鈕
-
         }
 
     }
@@ -120,6 +122,7 @@
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
+                                <aspxform:XTextBox ID="hidApplyType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblApplyTypeName" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -144,7 +147,7 @@
                     </div>
                     <%--資細目說明--%>
                     <div class="mt-4 mb-4">
-                     
+
                         <%--明細表--%>
                         <table class="table table-bordered " id="tableD1" runat="server" style="width: 100%; margin-top: -1px">
                             <thead>
@@ -159,7 +162,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="TBborder bg-yellow col-auto align-middle Border-right-0" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
+                                    <td class="TBborder bg-yellow col-auto align-middle Border-right-0 d-none" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </td>
                                     <td class="col-12 p-0">
@@ -237,7 +240,7 @@
                                         </div>
 
                                     </td>
-                                  
+
                                 </tr>
                             </tbody>
                             <tfoot>
@@ -250,9 +253,9 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <div class="mb-4"></div>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
@@ -262,6 +265,7 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidDataTid" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -303,6 +307,7 @@
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
 
                 };
+                UIChange();
             });
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件              

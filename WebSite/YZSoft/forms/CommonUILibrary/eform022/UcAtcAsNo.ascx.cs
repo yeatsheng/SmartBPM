@@ -32,7 +32,18 @@ public partial class YZSoft_forms_CommonUILibrary_eform022_UcAtcAsNo : BaseUserC
 
     private void initControlData()
     {
-        atcAsNo.DataSource = _srv.GetAsNo(CoCode);
+        BizDCD bizDCD = new BizDCD();
+        string msg = "";
+        if (bizDCD.GetTT_CocodeScope(CoCode))
+        {
+            //資產資料已上TT公司別： J07,J10,J17,J19,L,H,H01
+            atcAsNo.DataSource = _srv.GetAsNoByTT(CoCode,out msg);
+        }
+        else
+        {
+            //atcAsNo.DataSource = _srv.GetAsNoByTT("J07", out msg);//測試
+            atcAsNo.DataSource = _srv.GetAsNo(CoCode);
+        }
         atcAsNo.DataBind();
     }
 }

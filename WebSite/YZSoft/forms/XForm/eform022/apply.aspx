@@ -22,10 +22,8 @@
         var srv = new FRM022Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
-
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
         System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
-        ddlApplyType.Items.Add(new ListItem("", ""));
         foreach (System.Data.DataRow row in dtApplyType.Rows)
         {
             row["ApplyTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ApplyTypeName"].ToString());
@@ -34,6 +32,7 @@
         ddlApplyType.DataValueField = "ApplyType";
         ddlApplyType.DataTextField = "ApplyTypeName";
         ddlApplyType.DataBind();
+        ddlApplyType.Items.Insert(0, new ListItem("", ""));
 
         ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
         hidApplyTypeName.XDataBind = hidApplyTypeName.GetBPMBindingString(masterTable);
@@ -81,6 +80,7 @@
         lblKeepUserTitle.Text = PageLangs.Get("eform022_lblKeepUserTitle", "原管理人");
         txtKeepUser.XDataBind = txtKeepUser.GetBPMBindingString(d1Table);
         txtKeepUserName.XDataBind = txtKeepUserName.GetBPMBindingString(d1Table);
+        hidChangedKeepUser.XDataBind = hidChangedKeepUser.GetBPMBindingString(d1Table);
 
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         txtStorage.XDataBind = txtStorage.GetBPMBindingString(d1Table);
@@ -117,7 +117,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
+    <script src="../../scripts/eForm/Base.js?20220624001"></script>
     <script src="../../scripts/eForm/eform022.js?20231006010"></script>
 </head>
 <body>
@@ -245,8 +246,13 @@
                                                 <aspxform:XLabel ID="lblKeepUserTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <aspxform:XTextBox ID="txtKeepUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="txtKeepUserName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                                <%--<aspxform:XTextBox ID="txtKeepUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtKeepUserName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                                <aspxform:XTextBox ID="txtKeepUserInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidChangedKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtKeepUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
                                             </div>
                                             <%--原存放地點--%>
                                             <div class="col-2 Title bg-gray ">
@@ -341,7 +347,7 @@
                     D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
                     D1Error1_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2Value", "編號已重複！") %>',
                     D1Error1_3Value: '<%= PageLangs.Get("eform022_validate_D1Error1_3Value", "請將附加檔案裡的資產類別加入至資產細目！") %>',
-                    
+
                     D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
                     D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
@@ -350,6 +356,7 @@
 
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
+                    initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);
                 } else {
                     /*agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();*/
                     $('#txtLeeamt input').on('blur', function () {
