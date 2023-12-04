@@ -9,6 +9,13 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm217.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM217', 'DestinationUserB', resultData.DestinationUserB);
 
+
+    var ScheduledDate = frm217['ScheduledDate'];
+    var ScheduledDateVal = ScheduledDate.substring(0, 10);
+    var titleFolio = valueText["titleFolioText"];
+    var updateFolio = titleFolio + "(" + ScheduledDateVal + ")";
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', updateFolio);
+
     return true;
 }
 
