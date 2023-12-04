@@ -40,7 +40,7 @@
             ddlRequiredTypeId.Visible = false;
             hidRequiredType.Visible = true;
             hidRequiredType.HiddenInput = false;//項目
-            
+
         }
 
 
@@ -89,11 +89,21 @@
 
         if (Request["did"] != null)//草稿
         {
+            ////草稿新增選項送單儲存
+            //hidCategory.Express = string.Format("javascript('CategoryExpress',{0})", ddlCategoryId.XDataBind);//類別
+
+
             hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
+            //1204新增
+
             hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
-            //草稿新增選項送單儲存
-            hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
-            //hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
+
+            //草稿變更需求沒更新案件類別
+            //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+            //hidRequiredType.Express = string.Format("javascript('RequiredExpress',{0})", ddlRequiredTypeId.XDataBind);
+            hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
+            //hidRequiredType.Express = string.Format("javascript('RequiredExpress',{0})", ddlRequiredTypeId.XDataBind);
+            hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         }
         else if (Request["tid"] != null) { //退件
             //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
@@ -121,6 +131,8 @@
         ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
     }
+
+
     /// <summary>
     /// 初始化多語系
     /// </summary>
@@ -165,7 +177,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231130001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231201001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;

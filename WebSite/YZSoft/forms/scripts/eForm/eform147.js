@@ -7,13 +7,43 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
 
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Post',
+        url: '../../Handlers/eForm147.ashx?method=DoTransaction',
+        async: false,
+        data: JSON.stringify(data['FormData']),
+        success: function (result) {
 
-    //TOPCO.showLoading();
+            try {
+                var data = JSON.parse(result);
+                debugger;
+                //將要寫入的資料補充進去
+                TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
+                TOPCO.setFormValue('FRM147', 'DestinationUserE', data.DestinationUserE);
+                //setValue();
+                setD1Value();
+            } catch (e) {
+                return false;
+            }
+            finally {
+                TOPCO.showLoading(false);
+            }
+
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            return false;
+        }
+    });
+
+
+
     var resultData = TOPCO.ajax('../../Handlers/eForm147.ashx?method=DoTransaction', data['FormData']);
     var frm147 = data['FormData']['FRM147'];
     var frm147_D1 = data['FormData']['FRM147_D1'];
-    TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
+    //TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
+    //TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
 
     var Marketing = "Marketing_ContactPerson";
     var Photography = "Photography_ContactPerson";
@@ -31,38 +61,7 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM147', 'ContactLeaderBPRoleID', PhotographyLeader);
         TOPCO.setFormValue('FRM147', 'FormNeed', '申請攝影');
     }
-    var valA = "實體輔銷";
-    var valB = "數位輔銷";
-    var valC = "商品包裝";
-    var valD = "其他";
-    var valE = "拍攝/錄影";
-    var valF = "後製";
-    debugger;
-    //TOPCO.setFormValue('FRM147_D1', "CategoryId", $("#ddlCategoryId option:selected").val());
-
-    var CategoryId = frm147_D1['CategoryId'];
-    if (CategoryId === "A") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valA);
-    }
-    else if (CategoryId === "B") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valB);
-    }
-    else if (CategoryId === "C") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valC);
-    }
-    else if (CategoryId === "D") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valD);
-    }
-    else if (CategoryId === "E") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valE);
-    }
-    else if (CategoryId === "F") {
-        TOPCO.setFormValue('FRM147_D1', "Category", valF);
-    }
-    else {
-
-    }
-    
+       
 
     var Proofreader = frm147['Proofreader'];
     var element = document.getElementById("lblProofreaderNo");//抓工號
@@ -503,6 +502,10 @@ function CategoryValueChange(val, e, target) {//案件類別(ABC)
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+function CategoryExpress(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return ;
+}
 
 let hasnewGetCategoryValue = false; // 判斷草稿開啟執行一次(不清空d1)
 function newGetCategoryValue(val, e, target) {
@@ -558,12 +561,17 @@ function RequiredValueChange(val, e, target) { //設計
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
+} 
+function RequiredExpress(val, e, target) { //設計
+    debugger;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return ;
 }
-
-function addD1Row() {
+function addD1Row(e, row, val) {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
+    everyDataRow = row;
     addD1DID();
     //insertEmptyOption();
 
@@ -623,14 +631,20 @@ function addD1DID() {
 }
 function delD1Row(obj) {
     
-    var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
-    var $btn = $(obj);//取得所按下的刪除按鈕物件
-    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+    //var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
+    //var $btn = $(obj);//取得所按下的刪除按鈕物件
+    //var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    //grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');
+    grid.deleteBlocks(index - 1, 1);
 }
 
 
 function ddlCategoryIDChange(obj) {
+    debugger;
     var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所點選的物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
@@ -777,6 +791,35 @@ function approveValidation(data) {
     return msg == '';
 
 }
+function setD1Value() {
+
+
+    if (everyDataRow === undefined) return;
+
+    var RequiredTypeId = everyDataRow['RequiredTypeId'];
+    var RequiredType = everyDataRow['RequiredType'];
+    var RequiredQty = everyDataRow['RequiredQty'];
+    var RequiredDescription = everyDataRow['RequiredDescription'];
+    var Placement = everyDataRow['Placement'];
+    var CategoryId = everyDataRow['CategoryId'];
+    var Category = everyDataRow['Category'];
+
+    var grid = agent.findGridFromTableName('', 'FRM147_D1');
+    var index = grid.Blocks.length - 1;
+
+    grid.appendBlock(0);
+    index++;
+
+    grid.Blocks[index].Eles[1].setValue(RequiredTypeId);
+    grid.Blocks[index].Eles[2].setValue(RequiredType);
+    grid.Blocks[index].Eles[3].setValue(RequiredQty);
+    grid.Blocks[index].Eles[4].setValue(RequiredDescription);
+    grid.Blocks[index].Eles[5].setValue(Placement);
+    grid.Blocks[index].Eles[6].setValue(CategoryId);
+    grid.Blocks[index].Eles[7].setValue(Category);
+
+}
+
 function atcTakerEmpNoOnChange(e, row, text) {
 
 
