@@ -25,8 +25,8 @@
         lblReportScriptTitle.Text = PageLangs.Get("eform078_Content_description1", "內容說明") + "<br />" + PageLangs.Get("eform078_Content_description2", "及建議事項");
         lblTo.Text = PageLangs.Get("eform078_To", "至");
         lblDeferNote1.InnerText = PageLangs.Get("eform078_DeferNote1", "注意事項：");
-        lblDeferNote2.InnerText = PageLangs.Get("eform078_DeferNote2", "1.返國述職者需於回國後一週內提出此報告書。");
-        lblDeferNote3.InnerText = PageLangs.Get("eform078_DeferNote3", "2.返國述職期間仍須依規定按時填寫日報或週報。");
+        lblDeferNote2.InnerText = PageLangs.Get("eform078_DeferNote2" + cocode, PageLangs.Get("eform078_DeferNote2", "1.返國述職者需於回國後一週內提出此報告書。"));
+        lblDeferNote3.InnerText = PageLangs.Get("eform078_DeferNote3" + cocode, PageLangs.Get("eform078_DeferNote3", "2.返國述職期間仍須依規定按時填寫日報或週報。"));
 
         hidSreportDate.XDataBind = hidSreportDate.GetBPMBindingString(masterTable);
         hidEreportDate.XDataBind = hidEreportDate.GetBPMBindingString(masterTable);
