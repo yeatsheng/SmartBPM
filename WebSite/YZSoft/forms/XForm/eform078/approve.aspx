@@ -20,7 +20,7 @@
         var formData = GetFormData<Form078Data>();
         var cocode = formData.APP_EFORM_COMMON.Cocode;
 
-        uceFormHeader.FormName = PageLangs.Get("eform078_FormName" + cocode, PageLangs.Get("eform078_FormName" + cocode, "返國述職報告書"));
+        uceFormHeader.FormName = PageLangs.Get("eform078_FormName" + cocode, PageLangs.Get("eform078_FormName", "返國述職報告書"));
         lblReportDateTitle.Text = PageLangs.Get("eform078_Period", "期間");
         lblReportScriptTitle.Text = PageLangs.Get("eform078_Content_description1", "內容說明") + "<br />" + PageLangs.Get("eform078_Content_description2", "及建議事項");
         lblTo.Text = PageLangs.Get("eform078_To", "至");
