@@ -144,9 +144,17 @@ function validationD1(data) {
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
             }
+            if ($('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Value]').val().length == 0) {//資產編號非必填，確保存至資料庫資料正確
+                data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Value]').val()
+            }
         } else {
             //必填全檢
             if (frm022_D1[i]['AsNo'].length == 0) {//資產編號
+                msg += (validateMsg['atcAsNoTitleValue'] + '\n');
+                $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
+                if (msg != '') return msg;
+            }
+            else if ($('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
                 msg += (validateMsg['atcAsNoTitleValue'] + '\n');
                 $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
@@ -158,6 +166,7 @@ function validationD1(data) {
                 if (msg != '') return msg;
             }
         }
+
         //	若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，則不檢核資產細目的必填欄位 
         //	若申請類別為“調撥移轉(5)” 且 會簽人員為空，提示「請選擇會簽資產新保管者！」
         if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
@@ -252,7 +261,8 @@ function initD1AutoComplete(data) {
 }
 function initD1KeepUser(data) {
     for (var i = 0; i < data.length; i++) {
-        if (data[i].ChangedKeepUser == null || data[i].ChangedKeepUser.length == 0) {
+        var KeepUser = data[i].KeepUser + ' ' + data[i].KeepUserName
+        if (data[i].ChangedKeepUser == null || KeepUser == data[i].ChangedKeepUser) {
             $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].KeepUser + ' ' + data[i].KeepUserName);
             $($("div [id=lblKeepUserInfo]")[i]).find('span').text(data[i].KeepUser + ' ' + data[i].KeepUserName);
         } else {
