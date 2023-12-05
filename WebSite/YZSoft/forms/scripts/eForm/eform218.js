@@ -1,19 +1,73 @@
 ﻿debugger;
 var formId = "FRM218";
+
+
 function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
 
+    debugger;
+    //var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
+    var frm218 = data['FormData']['FRM218'];
+    var frm218_D1 = data['FormData']['FRM218_D1'];
+
+    var totalValue = $('#lblTotal').text();
+    //TOPCO.setFormValue('FRM218', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM218', 'Total', totalValue);
+
+
+    //薪資{ 類型 } -{ 計薪年月 }{ 名稱 } 薪資津貼- 202311全勤獎金
+    var title = "薪資";
+    var SalaryKind = frm218['SalaryKind'];
+    var txtYM = frm218['YM'];
+    var txtSalayrName = frm218['SalayrName'];
+
+    var titleFolio = title + "-" + txtYM + txtSalayrName;
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+
     return true;
+}
+
+debugger;
+// 監聽所有 'div[id="txtAmt"]' 元素的值變動事件
+$('div[id="txtAmt"] .yz-xform-field-ele-input').on('change', function () {
+    // 執行 calculateTotal 函數
+    calculateTotal();
+});
+
+// 計算總和的函數
+function calculateTotal() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM218_D1');
+
+    // 使用 jQuery 獲取元素的值
+    var inputValue = $('#ext-element-50').val();
+    var inputValue2 = $('#ext-element-55').val();
+    // 現在，inputValue 包含該輸入框的值
+    console.log(inputValue);
+
+    var txtAmtValues = $('div[id="txtAmt"]').map(function () {
+        // 將值轉換為浮點數
+        return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
+    }).get();
+
+    var totalAmt = txtAmtValues.reduce(function (acc, value) {
+        return acc + value;
+    }, 0);
+
+    // 更新總和欄位的值
+    $('#lblTotal').text(totalAmt);
 }
 
 
 
 
+
+
 function addD1Row() {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
 
@@ -28,14 +82,16 @@ function addD1Row() {
     //EX
     //var empNo = $("#atcProgramManager_txt_Value").val();
     //var empName = $("#atcProgramManager_txt_Text").val();
+    calculateTotal()
 }
 
 function delD1Row(obj) {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+    calculateTotal()
 }
 
 
@@ -72,6 +128,7 @@ function atcSelectEmpnoOnChange(e, row, text) {
     var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
     TOPCO.ajax(url);
     div_atcContractCode.style.display = "block";
+
 }
 
 function validation(data) {
@@ -151,7 +208,6 @@ function validation(data) {
 }
 
 
-debugger;
 function tempRemitDept(e, row, val) {
     debugger;
     tempRemitDeptRow = row;
@@ -181,7 +237,8 @@ function excludeDeptChange() {
     grid.Blocks[index].Eles[4].setValue(empnamec);
     
 
-    //$('#atcExcludeDept').find('input').val('');
+    $('#atcRemitDept').find('input').val('');
+    calculateTotal()
 }
 
 function removeD1(obj) {
@@ -190,4 +247,8 @@ function removeD1(obj) {
     if (isNaN(index)) return;
 
     var grid = agent.findGridFromTableName('', 'FRM218_D1');
+}
+function rblSalaryKindIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
 }

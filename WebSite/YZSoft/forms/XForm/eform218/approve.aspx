@@ -11,12 +11,37 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+        var masterTable = "FRM218";
+        var d1Table = "FRM218_D1";
+        var srv = new FRM218Service(_dbSrv);
+        var formName = PageLangs.Get("EFormName_218", "薪資津貼代扣申請");
+        Title = formName;
+        uceFormHeader.FormName = formName;
+
+        lblYM.XDataBind = lblYM.GetBPMBindingString(masterTable);
+        hidSalaryKind.XDataBind = hidSalaryKind.GetBPMBindingString(masterTable);
+        rblSalaryKindId.XDataBind = rblSalaryKindId.GetBPMBindingString(masterTable);
+        lblSalayrName.XDataBind = lblSalayrName.GetBPMBindingString(masterTable);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
+        lblTotal.XDataBind = lblTotal.GetBPMBindingString(masterTable);
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+        lblRemitDeptNo.XDataBind = lblRemitDeptNo.GetBPMBindingString(d1Table);
+        lblRemitDept.XDataBind = lblRemitDept.GetBPMBindingString(d1Table);
+        lblRemitEmpNo.XDataBind = lblRemitEmpNo.GetBPMBindingString(d1Table);
+        lblRemitEmpName.XDataBind = lblRemitEmpName.GetBPMBindingString(d1Table);
+        lblAmt.XDataBind = lblAmt.GetBPMBindingString(d1Table);
+        
+        #endregion
+
+
     }
+
 
 </script>
 <!DOCTYPE html>
@@ -32,8 +57,10 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform218.js?20230927001"></script>
+    
 </head>
-<body>
+<body id="table1">
     <form runat="server">
         <div class="bpm-form" runat="server">
             <HEADER class="header">
@@ -42,14 +69,122 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    
+                    <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm218_MailTypeID", "計薪年月")%>
+                            </div>
+                            <div class="col-4 ContentA AlignL">
+                                <aspxform:XLabel ID="lblYM" runat="server"></aspxform:XLabel>
+                                </div>
+
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm218_AcceptDate", "類型")%>
+                            </div>
+                            <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="hidSalaryKind" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblSalaryKindId" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                <asp:ListItem Value="add" id="rblSalaryKindId_1" type="radio" name="SalaryKindOptions" Text="津貼" Selected="True" ></asp:ListItem>
+                                <asp:ListItem Value="cut" id="rblSalaryKindId_2" type="radio" name="SalaryKindOptions" Text="代扣款" ></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                        </div>
+                        </div>     
+
+                    <div class="row TBborder" >
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm218_AcceptDate", "名稱")%>
+                            </div>
+                        <div class="col-4 ContentB">
+                              <aspxform:XLabel ID="lblSalayrName" runat="server"></aspxform:XLabel>
+                        </div>
+
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm218_MailTypeID", "批次")%>
+                            </div>
+
+<div class="col-4 ContentB">
+        <aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt"></aspxform:XExcelDataExportButton>
+</div>
+                        </div>
+                    </br>
+
+   <div >
+    <table class="table table-bordered" id="tableD1" runat="server">
+        <thead class="table-secondary">
+            <tr>
+                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
+                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_ToName","部門代碼") %></th>
+                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_ToAddress","部門名稱") %></th>
+                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_ToName","工號") %></th>
+                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_ToAddress","姓名") %></th>
+              <th class="tg-0pky table-danger"><%= PageLangs.Get("eform218_Remark","金額") %></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <aspxform:XGridLineNo ID="XGridLineNo1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>                         
+                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemitDeptNo" runat="server" /></td>
+                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemitDept" runat="server" /></td>
+                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemitEmpNo" runat="server" /></td>
+                <td class="tg-0pky"><uc3:ucHtmlText ID="lblRemitEmpName" runat="server" /></td>
+      <td class="tg-0pky" style="text-align: right;"><aspxform:XLabel ID="lblAmt" runat="server" ></aspxform:XLabel></td>
+            </tr>
+            
+        </tbody>
+    </table>
+
+    <table class="table table-bordered" id="table2" runat="server">
+        <tr class="table-warning">
+                                <td class="tg-0pky" ><%=PageLangs.Get("Total", "合計") %></td>
+
+                                <td class="tg-0pky table-danger Tb-middle" style="text-align: right;">
+                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>                                  
+                                </td>
+                            </tr>
+
+
+        </table>
+
+
+       
+</div>
+                    <div >
+                        </div>
+
+                   
+
+                    <div class="not007">
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm218_caption", "注意事項：")%>
+                        </h2>
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm218_caption_1", "1、選擇津貼/代扣款, 金額只需輸入正數, 代扣會自動轉換為扣項。")%>
+                        </p>
+                        
+                            </div>
+
+                    <!-- <div class="not007">
+                        <p style="text-align: left">                         
+                            <a href="url2" runat="server" id="downloadXLS">點此下載Excel匯入範例</a>
+                        </p>
+                    </div> -->
+                    
+
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm218_caption", "備註")%></h2>
+                      <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+
+
+                    
+                    
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
                 </div>
             </SECTION>
             <FOOTER>
@@ -58,6 +193,7 @@
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
@@ -65,6 +201,7 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
