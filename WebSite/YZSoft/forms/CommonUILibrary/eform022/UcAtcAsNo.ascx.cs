@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using Topco.DAL.Services.DB;
 using Topco.WebUserControls.AutoComplete;
 
@@ -34,14 +35,35 @@ public partial class YZSoft_forms_CommonUILibrary_eform022_UcAtcAsNo : BaseUserC
     {
         BizDCD bizDCD = new BizDCD();
         string msg = "";
+        string script = "";
         if (bizDCD.GetTT_CocodeScope(CoCode))
         {
             //資產資料已上TT公司別： J07,J10,J17,J19,L,H,H01
-            atcAsNo.DataSource = _srv.GetAsNoByTT(CoCode,out msg);
+            try
+            {
+                DataTable dt = new DataTable();
+                dt = _srv.GetAsNoByTT(CoCode, out msg);
+                if (dt != null && msg == "")
+                {
+                    atcAsNo.DataSource = dt;
+                }
+                else
+                {
+                    msg = msg.Replace("\n", "");
+                    msg = msg.Replace("\r", "");
+                    script = string.Format(@"alert('{0}');", msg);
+                    Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                script = string.Format("alert({0})", ex.Message);
+                Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
+            }
+
         }
         else
         {
-            //atcAsNo.DataSource = _srv.GetAsNoByTT("J07", out msg);//測試
             atcAsNo.DataSource = _srv.GetAsNo(CoCode);
         }
         atcAsNo.DataBind();

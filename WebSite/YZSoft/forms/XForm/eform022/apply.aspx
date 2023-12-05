@@ -43,8 +43,8 @@
         lblContentTitle.Text = PageLangs.Get("eform022_lblContentTitle", "說明");
         txtContent.XDataBind = txtContent.GetBPMBindingString(masterTable);
 
-        lblApplyEmpPraCoCode.XDataBind = lblApplyEmpPraCoCode.GetBPMBindingString(masterTable);
-        lblApplyEmpPraCoCode.Text = LoginUser.Practice_Cocode;
+        hidApplyEmpPraCoCode.XDataBind = hidApplyEmpPraCoCode.GetBPMBindingString(masterTable);
+        hidApplyEmpPraCoCode.Text = LoginUser.Practice_Cocode;
 
         //明細表
         //綁定明細表
@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204001"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204002"></script>
 </head>
 <body>
     <form runat="server">
@@ -133,8 +133,7 @@
                     <!-- 各表單內容 -->
 
                     <div class="mt-4">
-                        <aspxform:XLabel ID="lblApplyEmpPraCoCode" runat="server" Visible="false"></aspxform:XLabel>
-
+                        <aspxform:XTextBox ID="hidApplyEmpPraCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <%--申請類別--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">

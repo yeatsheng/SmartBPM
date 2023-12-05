@@ -9,3 +9,4 @@
         <cc1:AutoCompleteColumn BaseFieldName="ASDESC" HorizontalAlign="Center" Width="250px" Title="資產名稱" />
     </Columns>
 </cc1:AutoComplete>
+ 

@@ -264,14 +264,23 @@ public class FRM022Service
                 if (jsonTextReader.Read())
                 {
                     var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
+                    if (data["ResponseNo"].ToString() == "0000")
                     {
-                        var responsedata = data["ResponseData"].ToString();
-                        dt = JsonConvert.DeserializeObject<DataTable>(responsedata);
-                        msg = string.Empty;
+                        if (data["ResponseData"] != null)
+                        {
+                            var responsedata = data["ResponseData"].ToString();
+                            dt = JsonConvert.DeserializeObject<DataTable>(responsedata);
+                            msg = string.Empty;
+                        }
+                    }
+                    else//API錯誤
+                    {
+                        dt = null;
+                        msg = result;
+                        _logSrv.Log(LogLevel.Information, result);
                     }
                 }
-            }
+            }///連線相關錯誤
             else
             {
                 dt = null;
@@ -288,5 +297,5 @@ public class FRM022Service
         return dt;
     }
     #endregion
-      
+
 }
