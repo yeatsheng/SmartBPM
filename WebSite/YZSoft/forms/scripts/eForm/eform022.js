@@ -6,6 +6,7 @@
     for (var i = 0; i < frm022_D1.length; i++) {
         var KeepUser = frm022_D1[i]['KeepUser'] + ' ' + frm022_D1[i]['KeepUserName'];
         var changeKeepUser = $($('#txtKeepUserInfo input')[i]).val();
+        if (KeepUser == changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = null;
         if (KeepUser != changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = changeKeepUser;
     }
     //追加判斷使否有更換 原管理人員 End
@@ -261,8 +262,8 @@ function initD1AutoComplete(data) {
 }
 function initD1KeepUser(data) {
     for (var i = 0; i < data.length; i++) {
-        var KeepUser = data[i].KeepUser + ' ' + data[i].KeepUserName
-        if (data[i].ChangedKeepUser == null || KeepUser == data[i].ChangedKeepUser) {
+        var KeepUser = data[i].KeepUser + ' ' + data[i].KeepUserName;
+        if (data[i].ChangedKeepUser == '' || KeepUser == data[i].ChangedKeepUser) {
             $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].KeepUser + ' ' + data[i].KeepUserName);
             $($("div [id=lblKeepUserInfo]")[i]).find('span').text(data[i].KeepUser + ' ' + data[i].KeepUserName);
         } else {
