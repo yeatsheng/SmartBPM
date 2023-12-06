@@ -8,6 +8,7 @@
         var changeKeepUser = $($('#txtKeepUserInfo input')[i]).val();
         if (KeepUser == changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = null;
         if (KeepUser != changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = changeKeepUser;
+        data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val();//避免自動完成值消失
     }
 
 
@@ -28,11 +29,8 @@
         TOPCO.setFormValue('FRM022', 'HasClassA', AsTypeArray.indexOf('A') != -1 ? 'Y' : 'N');
         TOPCO.setFormValue('FRM022', 'HasClassB', AsTypeArray.indexOf('B') != -1 ? 'Y' : 'N');
         TOPCO.setFormValue('FRM022', 'HasClassC', AsTypeArray.indexOf('C') != -1 ? 'Y' : 'N');
-
-
-
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
-        if (AsTypeArray.indexOf('A') != -1) {
+        if (Array("1").indexOf(frm022['ApplyType']) != -1 && AsTypeArray.indexOf('A') != -1) {
             TOPCO.OrigAlert(validateMsg['D1Error3Value']);
         }
     } else if ($('#hidBpStation').val() == 'C') {
@@ -116,13 +114,7 @@ function validationD1(data) {
     //檢查項目是否重複
     var checkIndex = -1;
     checkIndex = checkRepeatApply(frm022_D1);
-
-    if ($('#hidBpStation').val() == '' && frm022_D1.length == 0) {
-        msg += (validateMsg['D1LengthErrValue'] + '\n');
-        if (msg != '') return msg;
-    }
-
-
+     
     for (var i = 0; i < frm022_D1.length; i++) {
 
         if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0) {
@@ -130,9 +122,6 @@ function validationD1(data) {
                 msg += (validateMsg['D1Error1_3Value'] + '\n');
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
-            }
-            if ($('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Value]').val().length == 0) {//資產編號非必填，確保存至資料庫資料正確
-                data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Value]').val()
             }
         } else {
             if (frm022_D1[i]['AsNo'].length == 0) {//資產編號為必填！
@@ -194,7 +183,6 @@ function AsNoValueChange(val, e, target) {
     var rowNum = parseInt(rowd1Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
-
 }
 
 //資產編號明細表-填值
@@ -246,6 +234,7 @@ function initD1AutoComplete(data) {
         if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
 
         $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
+        $($("div[id=hidAsNo] ")[i]).find('input').val(data[i].AsNo);
         UIChange();
     }
 

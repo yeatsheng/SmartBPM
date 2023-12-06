@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204004"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204007"></script>
 </head>
 <body>
     <form runat="server">
@@ -339,7 +339,6 @@
                     txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "殘值需為整數！") %>',
                     txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
 
-                    D1LengthErrValue: '<%= PageLangs.Get("eform022_validate_D1LengthErrValue", "請至少填選一組項目！") %>',
                     D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
                     D1Error1_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2Value", "編號已重複！") %>',
                     D1Error1_3Value: '<%= PageLangs.Get("eform022_validate_D1Error1_3Value", "請將附加檔案裡的資產類別加入至資產細目！") %>',
