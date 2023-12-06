@@ -132,7 +132,7 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-
+    debugger;
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -165,12 +165,12 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio2B);
         }
         else {
-            var FolioAll = titleFolio + OtherSideFullNameValue + frm106['ContractName'];
+            var FolioAll = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'];
             TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
         }
     }
     else {
-        var FolioAll = titleFolio + OtherSideFullNameValue + frm106['ContractName'];
+        var FolioAll = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'];
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
     }
 
@@ -278,26 +278,30 @@ function validation(data) {
 
     if (bpStation == 'D') {
         debugger;
-        if (attachmentCount > 0) {
-            msgConfirm += (validateMsg['Notice2Value'] + '\n');
-            result = window.confirm(msgConfirm);
-            //result = true;
+        msgConfirm += (validateMsg['Notice2Value'] + '\n');
+        result = window.confirm(msgConfirm);
+        //result = true;
 
-            // 判斷使用者是否點擊了取消
-            if (!result) {
-                //console.log("使用者點擊了取消");
-                return false;
-            }
-
+        // 判斷使用者是否點擊了取消
+        if (!result) {
+            //console.log("使用者點擊了取消");
+            return false;
         }
 
+        //if (attachmentCount > 0) {
+        //    msgConfirm += (validateMsg['Notice2Value'] + '\n');
+        //    result = window.confirm(msgConfirm);
+        //    //result = true;
 
-        //// 判斷使用者是否點擊了取消
-        //if (!result) {
-        //    //console.log("使用者點擊了取消");
-        //    return false;
+        //    // 判斷使用者是否點擊了取消
+        //    if (!result) {
+        //        //console.log("使用者點擊了取消");
+        //        return false;
+        //    }
+
         //}
-        //return true;
+
+
     }
 
 
