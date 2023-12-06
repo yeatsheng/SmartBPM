@@ -212,7 +212,6 @@ public class FRM022Service
     /// <returns></returns>
     public DataTable GetAsNo(string cocode)
     {
-        List<FRM022_R1> listResult = new List<FRM022_R1>();
         DataTable dt = new DataTable();
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
