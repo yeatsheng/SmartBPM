@@ -263,12 +263,12 @@
             
 		}
 		
-            TOPCO.FnsReady.push(function () {
-                calculateTotal();
-			//表單載入後事件
-            if (rows.length === 0 && agent.findGridFromTableName('', 'FRM218_D1') !== undefined) agent.findGridFromTableName('', 'FRM218_D1').clearBlocks();
+        TOPCO.FnsReady.push(function () {
+            calculateTotal();
+		//表單載入後事件
+        if (rows.length === 0 && agent.findGridFromTableName('', 'FRM218_D1') !== undefined) agent.findGridFromTableName('', 'FRM218_D1').clearBlocks();
 
-            TOPCO.lockRejectForm();
+        TOPCO.lockRejectForm();
 
         });
         </script>
@@ -280,7 +280,12 @@
             //必填欄位
             validateMsg = {
 
-                <%--overTimeMsg: '<%= PageLangs.Get("eform218_validate_overTimeValue","超過三點不能發起今天日期!") %>',--%>
+                txtYMValue: '<%= PageLangs.Get("eform218_YMValue","計薪年月必填") %>',
+                rblSalaryKindIdValue: '<%= PageLangs.Get("eform218_SalaryKindIdValue","類型必填") %>',
+                txtSalayrNameValue: '<%= PageLangs.Get("eform218_SalayrNameValue","名稱必填") %>',
+
+                txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
+                SalayrNameERROR: '<%= PageLangs.Get("eform218_SalayrNameERROR","不可包含特殊字元") %>',
             };
         });
     </script>

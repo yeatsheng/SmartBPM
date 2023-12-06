@@ -1,20 +1,19 @@
 ﻿debugger;
 var formId = "FRM218";
 
-
 function applyDoTransaction(data) {
-
+    debugger;
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
 
     debugger;
-    //var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
     var frm218 = data['FormData']['FRM218'];
     var frm218_D1 = data['FormData']['FRM218_D1'];
 
     var totalValue = $('#lblTotal').text();
-    //TOPCO.setFormValue('FRM218', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM218', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM218', 'Total', totalValue);
 
 
@@ -26,6 +25,15 @@ function applyDoTransaction(data) {
 
     var titleFolio = title + "-" + txtYM + txtSalayrName;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+
+    return true;
+}
+
+function approveDoTransaction(data) {
+    debugger;
+    TOPCO.tempData = data;
+
+    if (!validation(data)) return false;
 
     return true;
 }
@@ -61,30 +69,6 @@ function calculateTotal() {
     $('#lblTotal').text(totalAmt);
 }
 
-
-
-
-
-
-function addD1Row() {
-
-    var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
-    grid.appendBlock(0);//增加一行明細
-
-    // 定位到新添加的ddlCategoryId
-    var newAtcToId = $('#atcTo_txt_Text').last();
-    // 定位到新添加的行中的atcTo欄位
-    var newAtcTo = $('#tableD1 tbody tr:last-child td:eq(2) table[id="atcTo"] input[id$="_txt_Text"]');
-    //$("#atcTo_txt_Value").val() = "testok";
-    //$("#atcTo_txt_Text").val() = "test的TEXT";
-
-    $("#atcTo_txt_Value").val() = newAtcToId;
-    //EX
-    //var empNo = $("#atcProgramManager_txt_Value").val();
-    //var empName = $("#atcProgramManager_txt_Text").val();
-    calculateTotal()
-}
-
 function delD1Row(obj) {
 
     var grid = agent.findGridFromTableName('', 'FRM218_D1');//取得BPM明細物件
@@ -92,43 +76,6 @@ function delD1Row(obj) {
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
     calculateTotal()
-}
-
-
-
-function test() {
-
-    //明細內自動完成特 寫法
-    var $tr = $(target).parent().parent();
-    var Stable = $tr.find('div#divAtcSourceData table');
-    var rowd1Num = $tr.parent().parent().parent().parent().find('#gnoD1 span').html();
-    var rowd2Num = $tr.find('#gnoD2 span').html();
-    var rowNum = rowd1Num + '-' + rowd2Num;
-    var realId = TOPCO.resetAutoComplete(Stable, rowNum);
-}
-
-function atcSelectEmpnoOnChange(e, row, text) {
-
-
-
-    var $table = $('#atcContractCode');
-    TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
-    var empno = '';
-    var cocode = '';
-    //if (cocode == "" && empno == "") return;
-    if (row == undefined) empno = YZSoft.LoginUser.Account; //所選的工號沒在立案人預設帶登入者
-    else empno = row.EMPNO; //取得立案人工號 若是要取其他欄位就是row.欄位名稱
-
-    if (row == undefined) cocode = YZSoft.LoginUser.CoCode;
-    else cocode = row.COCODE;
-
-
-    if (empno == '') return; //立案人工號為空就不繼續執行
-    var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
-    var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
-    TOPCO.ajax(url);
-    div_atcContractCode.style.display = "block";
-
 }
 
 function validation(data) {
@@ -143,12 +90,43 @@ function validation(data) {
     var msg = '';
     var frm218 = data['FormData']['FRM218'];
 
-    if (frm218['MailTypeID'] == '') { //系統種類
-        msg += (validateMsg['ddlMailTypeIDValue'] + '\n');
+    debugger;
+    if (frm218['YM'] == '') {
+        msg += (validateMsg['txtYMValue'] + '\n');
         result = false;
     }
+    else {
+        // 使用正則表達式檢查是否符合 YYYYMM 格式
+        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-    
+        if (!regex.test(frm218['YM'])) {
+            //msg += ('請輸入有效的YYYYMM格式\n');
+            msg += (validateMsg['txtYMERROR'] + '\n');
+            result = false;
+        }
+        //return true;
+    }
+    if (frm218['SalaryKindId'] == '') {
+        msg += (validateMsg['rblSalaryKindIdValue'] + '\n');
+        result = false;
+    }
+ 
+    if (frm218['SalayrName'] == '') {
+        msg += (validateMsg['txtSalayrNameValue'] + '\n');
+        result = false;
+    }
+    else{
+        // 使用正則表達式檢查是否包含特殊字元
+        var regex = /[\\\/:*?"<>|]/;
+
+        if (regex.test(frm218['SalayrName'])) {
+            //msg += ('名稱不可包含下列字元: \\ / : * ? " < > |\n');
+            msg += (validateMsg['SalayrNameERROR'] + '\n');
+
+            result = false;
+        }
+        //return true;
+    }
 
 
 
@@ -201,7 +179,7 @@ function validation(data) {
     
   
 
-
+    
     if (msg != '') alert(msg);
 
     return msg == '';

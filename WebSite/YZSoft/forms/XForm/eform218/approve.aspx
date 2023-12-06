@@ -57,7 +57,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20230927001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231206001"></script>
     
 </head>
 <body id="table1">
@@ -197,11 +197,13 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return approveDoTransaction(data);
 		};
 
-		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
-            return applyDoTransaction(data);
+        TOPCO.FnBeforeSubmit = function (data) {
+            debugger;
+		//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
@@ -218,5 +220,20 @@
 		};
     </script>
     </form>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //必填欄位
+            validateMsg = {
+
+                txtYMValue: '<%= PageLangs.Get("eform218_YMValue","計薪年月必填") %>',
+                rblSalaryKindIdValue: '<%= PageLangs.Get("eform218_SalaryKindIdValue","類型必填") %>',
+                txtSalayrNameValue: '<%= PageLangs.Get("eform218_SalayrNameValue","名稱必填") %>',
+
+                txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
+                SalayrNameERROR: '<%= PageLangs.Get("eform218_SalayrNameERROR","不可包含特殊字元") %>',
+            };
+        });
+    </script>
 </body>
 </html>

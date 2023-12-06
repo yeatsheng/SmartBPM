@@ -22,6 +22,19 @@ public class FRM218Service
     }
 
     /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form218Data formData)
+    {
+        //var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+
+    /// <summary>
     /// 取得人員資料
     /// </summary>
     /// <returns>人員資料</returns>

@@ -33,5 +33,24 @@ public class eForm218 : YZServiceHandler
         _frmSrv = new FRM218Service(_dbSrv);
         _processSrv = new ProcessService();
     }
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form218Data>();
+        var result = new FRM218DestinationUser();
+        var bpStation = GetBPstation();
+        result.BpStation = bpStation;
 
+        return new RespData
+        {
+            success = true,
+            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
+        };
+    }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string DestinationUserB { get; set; }
+
+    }
 }
