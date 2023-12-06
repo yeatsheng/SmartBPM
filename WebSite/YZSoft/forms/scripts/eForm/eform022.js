@@ -2,14 +2,13 @@
 
     var frm022 = data['FormData']['FRM022'];
     var frm022_D1 = data['FormData']['FRM022_D1'];
-    //追加判斷使否有更換 原管理人員
+
     for (var i = 0; i < frm022_D1.length; i++) {
         var KeepUser = frm022_D1[i]['KeepUser'] + ' ' + frm022_D1[i]['KeepUserName'];
         var changeKeepUser = $($('#txtKeepUserInfo input')[i]).val();
         if (KeepUser == changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = null;
         if (KeepUser != changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = changeKeepUser;
     }
-    //追加判斷使否有更換 原管理人員 End
 
 
     TOPCO.tempData = data;
@@ -23,7 +22,6 @@
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
         var AsTypeArray = $.map(data['FormData']['FRM022_D1'], function (item) { return item.AsType; })//取得物件的每個陣列值
 
@@ -97,7 +95,6 @@ function validation(data) {
     return result;
 }
 
-//資產異動明細表檢核
 function validationD1(data) {
     var msg = '';
     var frm022 = data['FormData']['FRM022'];
@@ -115,30 +112,19 @@ function validationD1(data) {
     $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
     $('#divSelectCoSign .Title').removeClass('font-red');
     $("div[id=gnoD1]").find('span').removeClass('font-red');
-    //var AstcAsNoCount = 0;
-    //var AsTypeCount = 0;
-    //for (var i = 0; i < frm022_D1.length; i++) {
-    //    if (frm022_D1[i]['AstcAsNo'] == '') { AstcAsNoCount++; }
-    //    if (frm022_D1[i]['AsDesc'] == '') { AsTypeCount++; }
-    //}
+
     //檢查項目是否重複
     var checkIndex = -1;
     checkIndex = checkRepeatApply(frm022_D1);
 
-
-    //若資產細目輸入區塊資料筆數為0，提示「請至少填選一組項目！」
     if ($('#hidBpStation').val() == '' && frm022_D1.length == 0) {
         msg += (validateMsg['D1LengthErrValue'] + '\n');
-        //$("div[id=lblAsNoTitle]").find('span').addClass('font-red');
         if (msg != '') return msg;
     }
 
 
     for (var i = 0; i < frm022_D1.length; i++) {
 
-        ////若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，資產細目的必填檢核，不檢核資產編號，只檢核 資產類別 是否選取。
-        ////若無選取，提示「請將附加檔案裡的資產類別加入至資產細目！」以及
-        ////若已加入，檢核每一個項目是否有重複。若有重複，提示「第{ 編號數 } 編號已重複！」
         if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0) {
             if (frm022_D1[i]['AsType'].length == 0) {
                 msg += (validateMsg['D1Error1_3Value'] + '\n');
@@ -149,8 +135,7 @@ function validationD1(data) {
                 data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Value]').val()
             }
         } else {
-            //必填全檢
-            if (frm022_D1[i]['AsNo'].length == 0) {//資產編號
+            if (frm022_D1[i]['AsNo'].length == 0) {//資產編號為必填！
                 msg += (validateMsg['atcAsNoTitleValue'] + '\n');
                 $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
@@ -162,17 +147,22 @@ function validationD1(data) {
             }
             if (frm022_D1[i]['AsType'].length == 0) {//資產類別
                 msg += (validateMsg['ddlAsTypeValue'] + '\n');
-                //result = false;
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
             }
         }
 
-        //	若申請類別為“報廢(1)”、“出售(2)”及“租賃到期退回/買回(7)”且 有附加檔案，則不檢核資產細目的必填欄位 
-        //	若申請類別為“調撥移轉(5)” 且 會簽人員為空，提示「請選擇會簽資產新保管者！」
         if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
             msg += (validateMsg['D1Error2Value'] + '\n');
             $($('#divSelectCoSign .Title')[i]).addClass('font-red');
+            if (msg != '') return msg;
+        } else if (IsNaN(frm022_D1[i]['Leeamt'])) {
+            msg += (validateMsg['txtLeeamtIsNaNValue'] + '\n');
+            $($('#lblLeeamtTitle .Title')[i]).addClass('font-red');
+            if (msg != '') return msg;
+        } else if (frm022_D1[i]['Leeamt'].length > 9) {
+            msg += (validateMsg['txtLeeamtValue'] + '\n');
+            $($('#lblLeeamtTitle .Title')[i]).addClass('font-red');
             if (msg != '') return msg;
         }
     }
@@ -212,34 +202,34 @@ function AsNoValueChange(val, e, target) {
 function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
-        $($this).parent().parent().find('#ddlAsType select').val(row.ASTYPE);//資產類別
-        var text = $($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();//資產類別
-        $($this).parent().parent().find('#hidAsTypeName input').val(text);//資產類別名稱
+        $($this).parent().parent().find('#ddlAsType select').val(row.ASTYPE);
+        var text = $($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();
+        $($this).parent().parent().find('#hidAsTypeName input').val(text);
 
-        $($this).parent().parent().find('#hidAsNo input').val(row.ASNO);//資產編號
-        $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);//資產名稱
-        $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT); //殘值
+        $($this).parent().parent().find('#hidAsNo input').val(row.ASNO);
+        $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);
+        $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT);
         var getdate = '';
         if (row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
         if (row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
-        $($this).parent().parent().find('#dtpGetDate input').val(getdate);//取得日期
+        $($this).parent().parent().find('#dtpGetDate input').val(getdate);
 
-        $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);//原管理人
-        $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);//原管理人姓名
-        $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);//原管理人
+        $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);
+        $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);
+        $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
 
-        $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);//原存放地點
+        $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);
 
     } else {
-        $($this).parent().parent().find('#ddlAsType select').val('');//資產類別
-        $($this).parent().parent().find('#hidAsNo input').val('');//資產編號
-        $($this).parent().parent().find('#txtAsDesc input').val('');//—	資產名稱
-        $($this).parent().parent().find('#txtLeeamt input').val(''); //—	殘值
-        $($this).parent().parent().find('#dtpGetDate input').val('');//—	取得日期
-        $($this).parent().parent().find('#txtKeepUser input').val('');//—	原管理人
-        $($this).parent().parent().find('#txtKeepUserName input').val('');//—	原管理人
-        $($this).parent().parent().find('#txtKeepUserInfo input').val('');//原管理人
-        $($this).parent().parent().find('#txtStorage input').val('');//—	原存放地點
+        $($this).parent().parent().find('#ddlAsType select').val('');
+        $($this).parent().parent().find('#hidAsNo input').val('');
+        $($this).parent().parent().find('#txtAsDesc input').val('');
+        $($this).parent().parent().find('#txtLeeamt input').val('');
+        $($this).parent().parent().find('#dtpGetDate input').val('');
+        $($this).parent().parent().find('#txtKeepUser input').val('');
+        $($this).parent().parent().find('#txtKeepUserName input').val('');
+        $($this).parent().parent().find('#txtKeepUserInfo input').val('');
+        $($this).parent().parent().find('#txtStorage input').val('');
     }
     UIChange();
 }

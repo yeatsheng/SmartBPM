@@ -64,13 +64,6 @@ public class FRM022Service
         //2.取得的所有簽核人員移除含有主表{ DestinationUserE } 的簽核人員
         string UsersStationE = GetAllUsersInStationE(formData);
         Users.Remove(UsersStationE);
-        //確認後移除20231201  
-        //List<string> DestinationUserE = formData.FRM022.DestinationUserE.Split(';').ToList();
-        //for (int i = 0; i < DestinationUserE.Count; i++)
-        //{
-        //    Users.Remove((string)DestinationUserE[i]);
-        //}
-        //確認後移除20231201 End
 
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -173,10 +166,8 @@ public class FRM022Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    //public IEnumerable<FRM022_R1> GetApplyType(string cocode)
     public DataTable GetApplyType(string cocode)
     {
-        //List<FRM022_R1> listResult = new List<FRM022_R1>();
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -223,8 +214,6 @@ public class FRM022Service
     {
         List<FRM022_R1> listResult = new List<FRM022_R1>();
         DataTable dt = new DataTable();
-        //呼叫BizDCD.GetTT_CocodeScope(string 表單公司別)，回傳true為已上TT的公司別；反之，為未上TT的公司別。若為已上TT的公司別 且 取得TT資產資料有資料，則以TT資產資料為主；否則，以預設資產資料為主
-        //取得預設資產資料的SQL
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
             {

@@ -100,7 +100,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204003"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204004"></script>
 </head>
 <body>
     <form runat="server">
@@ -219,8 +219,6 @@
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblKeepUserInfo" runat="server"></aspxform:XLabel>
-                                           <%--     <aspxform:XLabel ID="lblKeepUser" runat="server"></aspxform:XLabel>
-                                                <aspxform:XLabel ID="lblKeepUserName" runat="server"></aspxform:XLabel>--%>
                                             </div>
                                             <%--原存放地點--%>
                                             <div class="col-2 Title bg-gray ">

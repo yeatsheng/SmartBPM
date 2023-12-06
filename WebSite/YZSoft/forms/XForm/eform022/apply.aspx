@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204003"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204004"></script>
 </head>
 <body>
     <form runat="server">
@@ -245,8 +245,6 @@
                                                 <aspxform:XLabel ID="lblKeepUserTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-4 ContentB">
-                                                <%--<aspxform:XTextBox ID="txtKeepUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="txtKeepUserName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                                 <aspxform:XTextBox ID="txtKeepUserInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidChangedKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="txtKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -264,7 +262,6 @@
                                         <%--其他說明--%>
                                         <div class="row TBborder" runat="server">
                                             <div class="col-2 Title bg-gray ">
-                                                <%--<span class="font-red">*</span>--%>
                                                 <aspxform:XLabel ID="lblContentTitleD1" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 ContentB d-flex align-items-center">
@@ -356,12 +353,10 @@
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);
-                } else {
-                    /*agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();*/
-                    $('#txtLeeamt input').on('blur', function () {
-                        checkLeeamt(this);
-                    })
-                }
+                } 
+                $('#txtLeeamt input').on('blur', function () {
+                    checkLeeamt(this);
+                })
             });
         </script>
     </form>
