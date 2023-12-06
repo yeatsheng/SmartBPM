@@ -89,6 +89,7 @@
 
         if (Request["did"] != null)//草稿
         {
+            hidCategory.Visible = false;
             ////草稿新增選項送單儲存
             //hidCategory.Express = string.Format("javascript('CategoryExpress',{0})", ddlCategoryId.XDataBind);//類別
 
