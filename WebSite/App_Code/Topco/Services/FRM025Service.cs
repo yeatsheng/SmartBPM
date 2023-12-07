@@ -1,0 +1,185 @@
+﻿using iTextSharp.text;
+using Newtonsoft.Json;
+using NLog.LayoutRenderers;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Web;
+using Topco.DAL;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
+using System.Collections.Generic;
+/// <summary>
+/// FRM025Service 的摘要描述
+/// </summary>
+public class FRM025Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
+    private const string FORM_ID = "025";
+    private const string FORM_Name = "FRM025";
+    public FRM025Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+        _logSrv = new LogService();
+    }
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form025Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得負責人員階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationA(Form025Data formData)
+    {
+
+        var bpChainId = "supers-5";//supers-5 簽到協理等級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
+        {
+            Users.Remove(groupChairman);
+        }
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+
+    #region UI Data
+
+    /// <summary>
+    ///取得B2B帳號資訊SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetB2BAcountInfo(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode };
+            var sql = string.Format(@"
+                                    SELECT B2BName, AccountName, SubAccountName, B2BUrl, ContactEmpNo,ContactEmpName
+                                    FROM FRM118_R1 
+                                    WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
+                                    ORDER BY B2BName
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    ///取得窗口申請執行之作業範圍
+    /// </summary>
+    /// <param name="workscopeid"></param>
+    /// <param name="eformid"></param>
+    /// <returns></returns>
+    public DataTable GetWorkScope(string workscopeid, string eformid)
+    {
+        DataTable dtResult = new DataTable();
+        //取得窗口申請執行之作業範圍
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParamsCoCodeList = new { WorkScopeID = workscopeid, eFormID = eformid };
+            var sqlCoCodeList = string.Format(@"
+                                                select * from FRM118_R6 
+                                                where WorkScopeID = @WorkScopeID and eFormID = @eFormID
+                                            ");
+            dtResult = ee.ExecuteDataTable(sqlCoCodeList, sqlParamsCoCodeList);
+        }
+
+        return dtResult;
+    }
+    /// <summary>
+    ///取得公司/網域名稱資訊SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetB2BNameInfo(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode };
+            var sql = string.Format(@"
+                                    SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
+		                                    ContactCoCode, ContactDeptNo, ContactDeptName,
+		                                    ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
+                                    FROM FRM118_R1 
+                                    WHERE COCODE = @cocode 
+                                    ORDER BY B2BName
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+    /// <summary>
+    /// 取得窗口人員 (取得公司別的群組資料SQL語法)
+    /// </summary>
+    /// <param name="CoCode"></param>
+    /// <returns></returns>
+    public DataTable GetContact(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        // 取得窗口人員
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sqlParams = new { CoCode = cocode };
+            var sql = "";
+            if (cocode == "A")
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode=:CoCode
+                                        and A.quitdate is null and A.estatus in ('1','2') 
+                                        order by A.deptno,A.empno
+                                    ");
+            }
+            else
+            {
+                sql = string.Format(@"
+                                        select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
+                                        from dcd003$master A, dcd002$master B 
+                                        where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode =:CoCode 
+                                              and A.quitdate is null and A.estatus in ('1','2','3') 
+                                        order by A.estatus,A.deptno,A.empno
+
+                                    ");
+            }
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+    #endregion
+
+ 
+ 
+
+}
