@@ -33,7 +33,7 @@
         if (Array("1").indexOf(frm022['ApplyType']) != -1 && AsTypeArray.indexOf('A') != -1) {
             TOPCO.OrigAlert(validateMsg['D1Error3Value']);
         }
-    } else if ($('#hidBpStation').val() == 'C') {
+    } else if (Array("1").indexOf(frm022['ApplyType']) != -1 && $('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
         checkType = confirm(validateMsg['D1Error4Value']);
         if (!checkType) return false;
