@@ -177,7 +177,6 @@
     }
 
     Approve = function (btn_ele, ext) {
-
         if ($(btn_ele).data('type') == 'apply') {
             //申請發單回收件匣不用暫存紀錄
             localStorage.setItem('CLEAR_INBOX_RECORD', 'Y');
@@ -189,15 +188,16 @@
         var postBtnIndex = btn_ele.alt;
         if (postBtnIndex == '' || postBtnIndex === undefined) {
             if (ext === true) postBtnIndex = agent.tryGetChechedEle(YZSoft.TOPCO.Custom_PostButtonList_XDropDownList).getValue();
-            else return false;
+            else {
+                if (window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend !== undefined) {
+                    TOPCO.showLoading();
+                    window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.click();
+                }
+                return false
+            };
         }
 
         TOPCO.showLoading();
-        if (postBtnIndex == 'DirectSend') {
-            window.frameElement.containerPanel.ownerCt.ownerCt.btnDirectSend.click();
-            return false;
-        }
-
         window.frameElement.containerPanel.ownerCt.ownerCt.optButtons[postBtnIndex].click();
         return false;
     }
@@ -299,8 +299,8 @@
     function beforeApprove(obj) {
 
         var isShowChairmanFonfirm = '<%= IsShowGroupManConfirm %>'.toLowerCase() == true.toLocaleString();
-        
         if (!isShowChairmanFonfirm) return Approve(obj);
+
         if ($('#Custom_ReportTo_XButton').length === 0 || $('#Custom_ReportTo_XButton').hasClass('d-none') === true) return Approve(obj);
 
         TOPCO.Approve = obj;

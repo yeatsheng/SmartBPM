@@ -35,6 +35,7 @@ public class YZAuthHelper
             {
                 string uid = token;               //解密token或使用token到認證中心認證讀取uid
                 YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
+                return true;
             }
 
             //2.檢查Windows認證
