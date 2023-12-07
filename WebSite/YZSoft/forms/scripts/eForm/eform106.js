@@ -56,8 +56,24 @@ function applyDoTransaction(data) {
     } else {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
+
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
+    ////可以加一個是退件在寫入一次欄位內人員
+    //var tid = $("#hfDataTid").val();
+    //if (tid != "" && bpStation == "") {
+    //    //申請人非負責業務退件送單時將負責業務加入第一位會簽人員
+    //    debugger;
+    //    if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+    //        var addcosignuser = frm106['SalesmanEmpNo'] + ";";
+    //        var newcosignusers = addcosignuser + resultData.cosignusers;
+    //        TOPCO.setFormValue('FRM106', 'DestinationUserA', newcosignusers);
+    //    }
+    //} else {
+    //    /*TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);*/
+    //}
+    //var frm106 = data['FormData']['FRM106'];
+    //var frm106D1b;
     var OtherSideFullNameValue = '';
 
     for (var i = 0; i < 1000; i++) {
@@ -186,14 +202,22 @@ function applyDoTransaction(data) {
         //targetTextElement.value = value;
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
 
-        //申請人非負責業務送單時將負責業務加入第一位會簽人員
-        debugger;
-        //var applyEmpno = YZSoft.LoginUser.Account;
-        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-            TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
-        }
+        ////申請人非負責業務送單時將負責業務加入第一位會簽人員
+        //debugger;
+        ////var applyEmpno = YZSoft.LoginUser.Account;
+        //if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+        //    TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+        //}
     }
 
+    debugger;
+    //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
+    var ContractRequirementId = frm106['ContractRequirementId'];
+    if (ContractRequirementId == "1" || ContractRequirementId == "3") {
+        var space = "";
+        TOPCO.setFormValue('FRM106', 'FilerNo', space);
+        TOPCO.setFormValue('FRM106', 'FilerName', space);
+    }
 
 
     //$.ajax({
