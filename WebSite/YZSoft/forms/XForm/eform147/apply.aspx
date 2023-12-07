@@ -70,7 +70,7 @@
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
             ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
-            //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+            //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//變更需求時重撈案件類別
 
         }
 
@@ -89,7 +89,7 @@
 
         if (Request["did"] != null)//草稿
         {
-            hidCategory.Visible = false;
+            hidCategory.Visible = false;//加上這個Category無儲存中文
             ////草稿新增選項送單儲存
             //hidCategory.Express = string.Format("javascript('CategoryExpress',{0})", ddlCategoryId.XDataBind);//類別
 

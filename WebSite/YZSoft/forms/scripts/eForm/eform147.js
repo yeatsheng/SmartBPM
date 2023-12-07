@@ -296,7 +296,7 @@ function FormNeedIdValue(val, e, target) {
 let hasnewGetFormNeedValue = false; // 判斷草稿開啟執行一次(不清空d1)
 function newGetFormNeedValue(val, e, target) {
     if (hasnewGetFormNeedValue == true) return;
-
+    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
