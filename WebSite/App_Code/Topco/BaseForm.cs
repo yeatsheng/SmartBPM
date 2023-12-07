@@ -38,6 +38,9 @@ public class BaseForm : System.Web.UI.Page
     private bool _permission = true;
     private bool _isShowCostInfo = true;
     private string _permissionMsg;
+    private string _erpCoCode;
+    private string _erpDocType;
+    private string _erpFormInstID;
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -150,9 +153,42 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     public string tid { get; set; }
 
-    public string erpCoCode { get; set; }
-    public string erpDocType { get; set; }
-    public string erpFormInstID { get; set; }
+    public string erpCoCode
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpCoCode)) SetERPInfo();
+            return _erpCoCode;
+        }
+        set
+        {
+            _erpCoCode = value;
+        }
+    }
+    public string erpDocType
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpDocType)) SetERPInfo();
+            return _erpDocType;
+        }
+        set
+        {
+            _erpDocType = value;
+        }
+    }
+    public string erpFormInstID
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpFormInstID)) SetERPInfo();
+            return _erpFormInstID;
+        }
+        set
+        {
+            _erpFormInstID = value;
+        }
+    }
 
     public BaseForm()
     {
@@ -423,5 +459,12 @@ public class BaseForm : System.Web.UI.Page
         }
 
         return Convert.ToString(cache.Get(cacheKey));
+    }
+    private void SetERPInfo()
+    {
+        var data = GetFormData<BaseFormData>();
+        erpCoCode = data.APP_EFORM_COMMON.Cocode;
+        erpDocType = data.APP_EFORM_COMMON.DocType;
+        erpFormInstID = data.APP_EFORM_COMMON.FormInstID;
     }
 }
