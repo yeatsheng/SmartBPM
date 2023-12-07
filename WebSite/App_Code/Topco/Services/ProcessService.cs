@@ -256,8 +256,16 @@ public class ProcessService
     {
         var initialUserId = GetLeader(cocode, cDeptno);
         var initialDeptno = GetDeptno(cocode, initialUserId);
+        var users = GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
 
-        return GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
+        if (!users.Contains(initialUserId))
+        {
+            var newList = new List<string> { initialUserId };
+            newList.AddRange(users.Split(';'));
+            users = string.Join(";", newList);
+        }
+
+        return users;
     }
     /// <summary>
     /// 取得該申請人簽核流程資料
