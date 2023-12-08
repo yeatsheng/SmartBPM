@@ -34,13 +34,15 @@ public class eForm025 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form025Data>();
-       var result = new FRM025DestinationUser();
+        var result = new FRM025DestinationUser();
         var bpStation = GetBPstation();
+        string OriSupervisor = "";
         switch (bpStation)
         {
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData,out OriSupervisor);
+                result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
@@ -85,7 +87,7 @@ public class eForm025 : YZServiceHandler
         dt = _frmSrv.GetB2BNameInfo(formData.FRM025.CoCode);
         return dt;
     }
- 
+
 
     #endregion
 
