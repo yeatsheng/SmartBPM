@@ -133,16 +133,23 @@
                         </div>
                     </div>
 
-                    <div class="text-left">
-                        <div class="text-left">
-                            <span>
-                                <%= PageLangs.Get("eform025_label_SubTitle","重大訊息評估確認。請權責單位勾選：") %>
-                            </span>
-                            <aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" />
-                            <font><%= PageLangs.Get("eform025_label_SubTitle","已確認本次重訊申請完成下列評估。") %></font>
-                        </div>
-                        <span class="text-left"><%= PageLangs.Get("eform025_label_SubTitle","「本項公司決議之重大決策或發生重要事件符合臺灣證券交易所對有價證券上市公司重大訊息之查證暨公開處理程序規定，或經進一步評估重大性後，決策或事件對本公司財務、業務、股東權益或證券價格具重大影響，為此申請於法令規定時限內依規定儘速發布重大訊息」") %></span>
-                    </div>
+                    <table class="border border-primary mt-4 mb-4">
+                        <tr>
+                            <%--<td class="d-flex align-items-start text-break fw-bold text-decoration-underline">--%>
+                            <td class="d-flex align-items-start fw-bold text-decoration-underline" style="color:blue">
+                                <%-- <div class="d-flex flex-nowrap" style="color: blue">--%>
+                                <span ><%= PageLangs.Get("eform025_label_SubTitle","重大訊息評估確認。請權責單位勾選：") %><aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex align-items-start" /><span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","已確認本次重訊申請完成下列評估。") %></span>
+                                </span>
+
+                                <%--   </div>--%>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-left text-break text-primary">
+                                <span class="text-left"><%= PageLangs.Get("eform025_label_SubTitle","「本項公司決議之重大決策或發生重要事件符合臺灣證券交易所對有價證券上市公司重大訊息之查證暨公開處理程序規定，或經進一步評估重大性後，決策或事件對本公司財務、業務、股東權益或證券價格具重大影響，為此申請於法令規定時限內依規定儘速發布重大訊息」") %></span>
+                            </td>
+                        </tr>
+                    </table>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -164,6 +171,12 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            .td-flex {
+                display: flex;
+                flex-wrap: wrap;
+            }
+        </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
