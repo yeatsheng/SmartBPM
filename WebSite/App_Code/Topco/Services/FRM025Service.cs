@@ -76,25 +76,18 @@ public class FRM025Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationF(Form025Data formData, out string OriSupervisor)
+    public string GetAllUsersInStationF(Form025Data formData)
     {
 
         //var bpChainId = "supers-3";//簽到總經理等級
-        //List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        if ((Array.IndexOf(new string[] { "1", "2", "3" }, formData.FRM025.NoticeImportant) != -1))
-        {
-
-        }
-
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> Users = new List<string>();
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //CEO
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
-
-        //若取得的所有簽核人員含有執行長級以上(執行長(CEO)、董事長(Chairman)及集董(GroupChairman))，則移除以上人員
-        if (Users.Contains(groupChairman)) Users.Remove(groupChairman);
-        if (Users.Contains(CEO)) Users.Remove(CEO);
-        if (Users.Contains(Chairman)) Users.Remove(Chairman);
+        if ((Array.IndexOf(new string[] { "1", "2", "3" }, formData.FRM025.NoticeImportant) != -1) || (formData.APP_EFORM_COMMON.ApplyDeptNO == "00020") && formData.FRM025.NoticeImportant == "1")
+        {
+            Users.Add(Chairman);
+            Users.Add(groupChairman);
+        }
 
         var nextUsers = string.Join(";", Users.ToArray());
 
