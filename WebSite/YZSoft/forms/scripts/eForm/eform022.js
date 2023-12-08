@@ -63,6 +63,10 @@ function validation(data) {
     $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
     $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
     $("div[id=lblContentTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAsNoTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
+    $('#divSelectCoSign .Title').removeClass('font-red');
+    $("div[id=gnoD1]").find('span').removeClass('font-red');
 
     if (frm022['ApplyType'] == '') {
         msg += (validateMsg['ddlApplyTypeValue'] + '\n');
@@ -106,10 +110,6 @@ function validationD1(data) {
     var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
         return cos.CosignUser;
     })
-    $("div[id=lblAsNoTitle]").find('span').removeClass('font-red');
-    $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
-    $('#divSelectCoSign .Title').removeClass('font-red');
-    $("div[id=gnoD1]").find('span').removeClass('font-red');
 
     //檢查項目是否重複
     var checkIndex = -1;
