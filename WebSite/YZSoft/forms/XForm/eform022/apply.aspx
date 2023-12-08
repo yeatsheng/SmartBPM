@@ -50,7 +50,6 @@
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
         UcAtcAsNoInfo.CoCode = LoginUser.CoCode;
-        UcAtcAsNoInfo.DataBind();
         hidAsNo.XDataBind = hidAsNo.GetBPMBindingString(d1Table);
 
         lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");

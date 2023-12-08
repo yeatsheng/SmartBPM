@@ -238,10 +238,11 @@ public class FRM022Service
         DataTable dt = new DataTable();
         List<string> list = new List<string>();
         var result = string.Empty;
+        string Proj_Name = "FRM022";
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetClassABCAssets");
-        object postdata = new { CoCode = cocode };
+        object postdata = new { CoCode = cocode.PadRight(3, 'X') };
         try
         {
             var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
@@ -265,7 +266,7 @@ public class FRM022Service
                     {
                         dt = null;
                         msg = result;
-                        _logSrv.Log(LogLevel.Information, result);
+                        _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}", Proj_Name, "GetAsNoByTT", result);
                     }
                 }
             }///連線相關錯誤
@@ -273,14 +274,13 @@ public class FRM022Service
             {
                 dt = null;
                 msg = result;
-                _logSrv.Log(LogLevel.Information, result);
+                _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}", Proj_Name, "GetAsNoByTT", result);
             }
         }
         catch (Exception ex)
         {
             dt = null;
-            msg = ex.Message;
-            _logSrv.Log(LogLevel.Information, ex);
+            _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}\r\n {3}", Proj_Name, "GetAsNoByTT", ex.Message, ex.StackTrace);
         }
         return dt;
     }

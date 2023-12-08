@@ -47,18 +47,19 @@ public partial class YZSoft_forms_CommonUILibrary_eform022_UcAtcAsNo : BaseUserC
                 {
                     atcAsNo.DataSource = dt;
                 }
-                else
-                {
-                    msg = msg.Replace("\n", "");
-                    msg = msg.Replace("\r", "");
-                    script = string.Format(@"alert('{0}');", msg);
-                    Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
-                }
+                //else
+                //{
+                //    //msg = msg.Replace("\n", "");
+                //    //msg = msg.Replace("\r", "");
+                //    //script = string.Format(@"alert('{0}');", msg);
+                //    //Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
+                //}
             }
             catch (Exception ex)
             {
-                script = string.Format("alert({0})", ex.Message);
-                Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
+                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, "{0}：{1}：{2}  \r\n {3}", ProcessName, "GetAsNoByTT", ex.Message, ex.StackTrace);
+                //script = string.Format("alert({0})", ex.Message);
+                //Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
             }
 
         }
