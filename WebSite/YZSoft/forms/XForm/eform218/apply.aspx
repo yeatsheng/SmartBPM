@@ -195,7 +195,7 @@
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
 
-                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="number-input" onblur="calculateTotal();"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();"></aspxform:XTextBox>
                 </td>
                 <td class="text-start" style="background-color:white">
                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
