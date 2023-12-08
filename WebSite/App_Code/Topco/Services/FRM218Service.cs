@@ -145,6 +145,23 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
             return ee.ExecuteDataTable(sql);
         }
     }
-
+    /// <summary>
+    /// 取得排除部門的選項資料
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetExcludeDeptDataTEST()
+    {
+        var sql = @"
+            select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv,m1.coabbv ||'(' || m1.cocode||')' || m2.deptabbv || '('||m2.deptno||')' as text
+            from dcd001$master m1
+            inner join dcd002$master m2 on m1.cocode = m2.cocode 
+            where m1.eip_active = 'Y' and m2.status = '1' and m2.pdeptno is not null
+            order by m2.cocode,m2.deptno
+        ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 
 }

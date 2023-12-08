@@ -78,6 +78,29 @@ function delD1Row(obj) {
     calculateTotal()
 }
 
+function delD1RowONCE() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM218_D1');
+    var element36 = document.getElementById('ext-element-36');
+    if (element36) {
+        // 使用 closest 方法找到最接近的包含 span 的父元素
+        var parentElement = element36.closest('tr');
+
+        // 確認找到了包含 span 的父元素再取得 span 元素
+        if (parentElement) {
+            var spanElement = parentElement.querySelector('span');
+
+            // 確認找到了 span 元素再取得其值
+            if (spanElement) {
+                var no = spanElement.textContent;
+                grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+
+            }
+        }
+    }
+}
+
+
 function validation(data) {
 
     var bpStation = $("#hfBpStation").val();
@@ -189,12 +212,25 @@ function validation(data) {
 function tempRemitDept(e, row, val) {
     debugger;
     tempRemitDeptRow = row;
+
+
+    //1207新增下拉選項顯示字樣
+    var txtValueElement = document.getElementById("atcRemitDept_txt_Text");//顯示
+    if (txtValueElement) {
+        txtValueElement.value = row.EMPNAMEC + "-" + row.DEPTABBV;
+    }
+
+    //刪除明細空白
+
+
 }
 
 //atcExcludeDept$txt_Text
 
 function excludeDeptChange() {
     debugger;
+    delD1RowONCE();
+
     if (tempRemitDeptRow === undefined) return;
 
     var deptno = tempRemitDeptRow['DEPTNO'];
@@ -216,8 +252,10 @@ function excludeDeptChange() {
     
 
     $('#atcRemitDept').find('input').val('');
+
     calculateTotal()
 }
+
 
 function removeD1(obj) {
     debugger;
@@ -230,3 +268,4 @@ function rblSalaryKindIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+

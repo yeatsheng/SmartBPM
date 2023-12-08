@@ -48,8 +48,6 @@
         atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
         atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
-        
-
 
         #endregion
 
@@ -100,7 +98,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231205001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231208001"></script>
 </head>
 <body>
     <form runat="server">
@@ -183,17 +181,17 @@
                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitDeptNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitDeptNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
 
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
 
@@ -213,7 +211,9 @@
     </table>
 </div>
 
-                   
+
+
+
 
                     <div class="not007">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm218_caption", "注意事項：")%>
@@ -276,6 +276,8 @@
 
 
     <script type="text/javascript">
+       
+
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
