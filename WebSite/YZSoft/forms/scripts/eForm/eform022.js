@@ -112,9 +112,11 @@ function validationD1(data) {
     })
 
     //檢查項目是否重複
-    var checkIndex = -1;
-    checkIndex = checkRepeatApply(frm022_D1);
-     
+    var checkIndexAsType = -1;
+    var checkIndexAsNo = -1;
+    checkIndexAsType = checkRepeatAsType(frm022_D1);
+    checkIndexAsNo = checkRepeatAsNo(frm022_D1);
+
     for (var i = 0; i < frm022_D1.length; i++) {
 
         if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0) {
@@ -155,10 +157,14 @@ function validationD1(data) {
             if (msg != '') return msg;
         }
     }
-
-    if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0 && checkIndex != -1) {
-        msg += (validateMsg['D1Error1_1Value'] + (checkIndex + 1) + validateMsg['D1Error1_2Value'] + '\n');
-        $($("div[id=gnoD1]")[checkIndex]).find('span').addClass('font-red');
+    //申請類別(1、2、7)檢查資產類別是否重複
+    if ($('#hidBpStation').val() == '' && Array("1", "2", "7").indexOf(frm022['ApplyType']) != -1 && files.length > 0 && checkIndexAsType != -1) {
+        msg += (validateMsg['D1Error1_1Value'] + (checkIndexAsType + 1) + validateMsg['D1Error1_2_1Value'] + '\n');
+        $($("div[id=gnoD1]")[checkIndexAsType]).find('span').addClass('font-red');
+        if (msg != '') return msg;
+    } else if ($('#hidBpStation').val() == '' && checkIndexAsNo != -1) {//其他申請類別，檢查資產編號是否重複
+        msg += (validateMsg['D1Error1_1Value'] + (checkIndexAsNo + 1) + validateMsg['D1Error1_2_2Value'] + '\n');
+        $($("div[id=gnoD1]")[checkIndexAsNo]).find('span').addClass('font-red');
         if (msg != '') return msg;
     }
     return msg;
@@ -346,12 +352,31 @@ function Thousands(value) {
         return ''
     }
 }
-function checkRepeatApply(d) {
+//檢查資產類別是否重複
+function checkRepeatAsType(d) {
     var array = [];
     for (let i = 0; i < d.length; i++) {
         var checkCount = 0;
         for (let j = 0; j < d.length; j++) {
-            if (d[i].AsType == d[j].AsType) {
+            if (d[i].AsNo.length == 0 && d[j].AsNo.length == 0 && d[i].AsType == d[j].AsType) {
+                checkCount++;
+            }
+        }
+        if (checkCount > 1) {
+            array[i] = true;
+        } else {
+            array[i] = false;
+        }
+    }
+    return array.lastIndexOf(true);
+}
+//檢查資產編號是否重複
+function checkRepeatAsNo(d) {
+    var array = [];
+    for (let i = 0; i < d.length; i++) {
+        var checkCount = 0;
+        for (let j = 0; j < d.length; j++) {
+            if (d[i].AsNo.length > 0 && d[i].AsNo == d[j].AsNo) {
                 checkCount++;
             }
         }
