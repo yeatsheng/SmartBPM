@@ -308,7 +308,7 @@
         <style>
             /*避免部分格線異常(雙欄、下拉選單)*/
             .TBborder {
-                margin-top: -0.8px !important;
+                margin-top: -0.7px !important;
             }
         </style>
 
