@@ -34,7 +34,7 @@
         txtLeaveTime.XDataBind = txtLeaveTime.GetBPMBindingString(masterTable);
         txtVisitorCount.XDataBind = txtVisitorCount.GetBPMBindingString(masterTable);
         txtVisitorID.XDataBind = txtVisitorID.GetBPMBindingString(masterTable);
-
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
         atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
         atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform217_deptno", "部門簡稱") });
@@ -71,7 +71,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform217.js?202311210001"></script>
+    <script src="../../scripts/eForm/eform217.js?202312040001"></script>
 </head>
 <body>
     <form runat="server">
@@ -182,7 +182,14 @@
                         <div class="col-4 ContentA AlignL">
                         </div>
                     </div>
-                    
+                    <div class="col-12 Title bg-gray">
+                            <%=PageLangs.Get("EForm217_remark", "備註說明")%>
+                        </div>
+                    <div class="row TBborder">
+                       <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+
+
+                        </div>
 
                     <div class="mt-4">
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -223,7 +230,10 @@
             TOPCO.lockRejectForm();//退件後會將所有欄位(BPM控件)設定為唯讀
 
         });
-
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform217_titleFolioText", "訪客登記表")%>',
+            
+        };
         //必填欄位
         validateMsg = {
 
