@@ -28,6 +28,9 @@
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "0"), "一般訊息"), "0"));
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "3"), "新聞稿"), "2"));
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "2"), "外部媒體報導"), "3"));
+        ddlNoticeImportant.XDataBind = ddlNoticeImportant.GetBPMBindingString(masterTable);
+        hidNoticeImportantName.XDataBind = hidNoticeImportantName.GetBPMBindingString(masterTable);
+        hidNoticeImportantName.HiddenExpress = string.Format("javascript('NoticeImportantChange',{0})", ddlNoticeImportant.XDataBind);
 
 
         lblNoticeDateTitle.Text = PageLangs.Get("eform025_lblNoticeDateTitle", "公告日期");
@@ -40,6 +43,9 @@
 
         lblNoticeListTitle.Text = PageLangs.Get("eform025_lblNoticeListTitle", "說明");
         txtNoticeList.XDataBind = txtNoticeList.GetBPMBindingString(masterTable);
+        chkHasImportantConfirm.XDataBind = chkHasImportantConfirm.GetBPMBindingString(masterTable);
+
+
 
         if (Request["tid"] != null)
         {
@@ -133,13 +139,15 @@
                         </div>
                     </div>
 
-                    <table class="border border-primary mt-4 mb-4">
+                    <table id="tbImportant" class="border border-primary mt-4 mb-4">
                         <tr>
                             <%--<td class="d-flex align-items-start text-break fw-bold text-decoration-underline">--%>
-                            <td class="d-flex align-items-start fw-bold text-decoration-underline" style="color:blue">
+                            <td class="td-flex fw-bold text-decoration-underline" style="color: blue">
                                 <%-- <div class="d-flex flex-nowrap" style="color: blue">--%>
-                                <span ><%= PageLangs.Get("eform025_label_SubTitle","重大訊息評估確認。請權責單位勾選：") %><aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex align-items-start" /><span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","已確認本次重訊申請完成下列評估。") %></span>
+                                <span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","重大訊息評估確認。請權責單位勾選：") %>
                                 </span>
+                                <aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex align-items-start d-flex align-items-center checkbox-with-underline " />
+                                <span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","已確認本次重訊申請完成下列評估。") %></span>
 
                                 <%--   </div>--%>
                             </td>
@@ -176,6 +184,10 @@
                 display: flex;
                 flex-wrap: wrap;
             }
+            /*.checkbox-with-underline {
+            border-bottom: 2px solid blue;*/ /* 底线的样式，可以根据需要调整颜色、宽度等 */
+            /*padding-bottom: -2px;*/ /* 负值让下划线往上移动
+        } */
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
@@ -198,8 +210,8 @@
                     txtNoticeListValue: '<%= PageLangs.Get("eform025_validate_txtNoticeListValue", "說明為必填！") %>',
 
                     atcAsNoTitleValue: '<%= PageLangs.Get("eform025_validate_atcAsNoTitleValue", "申請人上傳成功後，應附加呈現於公開資訊觀測站資訊畫面方可歸檔。") %>',
-                    ddlAsTypeValue: '<%= PageLangs.Get("eform025_validate_ddlAsTypeValue", "重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。") %>',
-                    ddlAsTypeValue: '<%= PageLangs.Get("eform025_validate_ddlAsTypeValue", "當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。") %>',
+                    ddlAsType_1_Value: '<%= PageLangs.Get("eform025_validate_ddlAsType_1_Value", "重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。") %>',
+                    ddlAsType_2_Value: '<%= PageLangs.Get("eform025_validate_ddlAsType_2_Value", "當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。") %>',
 
                 };
 

@@ -55,7 +55,6 @@ public class FRM025Service
         if (string.IsNullOrEmpty(OriSupervisorNextUsers)) OriSupervisorNextUsers = string.Empty;
         OriSupervisor = OriSupervisorNextUsers;
 
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //CEO
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
@@ -76,7 +75,7 @@ public class FRM025Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationF(Form025Data formData)
+    public string GetAllUsersInStationF(Form025Data formData, string OriSupervisor)
     {
         List<string> Users = new List<string>();
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
@@ -91,8 +90,9 @@ public class FRM025Service
         else
         {
             //1.A - 階層主管節點有董事長(Chairman)或集董(GroupChairman)，移至此節點簽核
-          if (  formData.FRM025.OriSupervisor.Contains(Chairman)) Users.Add(Chairman);
-          if(  formData.FRM025.OriSupervisor.Contains(groupChairman)) Users.Add(groupChairman);
+
+            if (OriSupervisor.Contains(Chairman)) Users.Add(Chairman);
+            if (OriSupervisor.Contains(groupChairman)) Users.Add(groupChairman);
         }
 
         var nextUsers = string.Join(";", Users.ToArray());
@@ -163,8 +163,8 @@ public class FRM025Service
     //        var sqlParams = new { cocode = cocode };
     //        var sql = string.Format(@"
     //                                SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
-		  //                                  ContactCoCode, ContactDeptNo, ContactDeptName,
-		  //                                  ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
+    //                                  ContactCoCode, ContactDeptNo, ContactDeptName,
+    //                                  ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
     //                                FROM FRM118_R1 
     //                                WHERE COCODE = @cocode 
     //                                ORDER BY B2BName

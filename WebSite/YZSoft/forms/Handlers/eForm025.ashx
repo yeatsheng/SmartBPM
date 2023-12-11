@@ -43,21 +43,21 @@ public class eForm025 : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, out OriSupervisor);
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, out OriSupervisor);
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "A":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "C":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "D":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "F":
                 break;
