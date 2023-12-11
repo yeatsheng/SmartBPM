@@ -43,6 +43,8 @@ public class eForm106 : YZServiceHandler
         result.BpStation = bpStation;
         //var FormInstID = formData.FRM106.FormInstID;
 
+
+
         //switch (bpStation)
         //{
         //    case "":
@@ -71,12 +73,13 @@ public class eForm106 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form106Data>();
         //var hiredate = formData.FRM205.HireDate;
 
-
+            string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
+            string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
 
         if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
-            string ContractCodeValue = formData.FRM106.ContractCode;
+            string ContractCodeValue = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼，因為沒有databind抓不到
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
             {
                 try
@@ -93,8 +96,8 @@ public class eForm106 : YZServiceHandler
 
 
             }
-            if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-            {
+            if (ContractRequirementIdValue != "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
+            {//1211改為非[既有合約]、[接續]
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
@@ -105,7 +108,7 @@ public class eForm106 : YZServiceHandler
         { 
               _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         }
-
+        _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         return new RespData
         {
             success = true,
@@ -116,6 +119,7 @@ public class eForm106 : YZServiceHandler
 
         //return result;
     }
+
     public object GetDBOldCosignUsers(HttpContext context)
     {
         var yz = new YZRequest(context);

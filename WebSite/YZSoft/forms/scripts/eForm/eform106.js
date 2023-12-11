@@ -17,6 +17,15 @@ window.onload = function () {
         ddlPriority.disabled = true;
     }
 
+    //debugger;
+    ////1211新增,退件控卡內容無法變更，新增退件可上傳附檔
+    //var AttachFiles = document.getElementById('ext-element-193');
+    //if (AttachFiles !== null) {
+    //    ddlPriority.disabled = false;
+    //}
+
+
+
     //var ddlPriority = document.getElementById('ext-element-6');
 
     //// 添加事件监听器来监视下拉选择框的变化
@@ -43,10 +52,25 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
+    debugger;
+
+    /*var ContractCode = frm106['ContractCode'];*/
+    // 获取具有ID为"CaseNumber"的元素
+    var caseNumberElement = document.getElementById("CaseNumber");
+
+    // 检查元素是否存在
+    if (caseNumberElement) {
+        // 获取元素的文本内容（即元素的值）
+        var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    }
+    
+
 
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
-    //var resultDataFrm106 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransactionFRM106', data['FormData']);
-    debugger;
+
+    var val123 = resultData.ContractCode;
+
+
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
     //可以加一個是退件在寫入一次欄位內人員
@@ -59,6 +83,10 @@ function applyDoTransaction(data) {
 
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
+
+    
+
+
     ////可以加一個是退件在寫入一次欄位內人員
     //var tid = $("#hfDataTid").val();
     //if (tid != "" && bpStation == "") {
@@ -259,7 +287,7 @@ function approveDoTransaction(data,action) {
     if (action == '送件') {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     }
-    
+    var resultData1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     return true;
 
 }
@@ -953,6 +981,15 @@ function validation(data) {
                     msg += (validateMsg['rblNonOrderTypeIdValue'] + '\n');
                     result = false;
                 }
+                if (frm106['NonOrderTypeId'] == '2C') {
+                    if (frm106['OtherContent'] != '') {
+                        //— 有顯示（2 + C）區塊 且 「類型」選擇”非接單後的發包”的其他 且 「其他發包內容」非空 且「附加檔案」數量<1，提示「有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!」
+                        if (attachmentCount < 1) {
+                            msg += (validateMsg['AttachFilesValue_2C3'] + '\n');//（上傳報價單、採購單和我方採購單）
+                            result = false;
+                        }
+                    }
+                }
             }
             if (frm106['TypeId2C'] == '1') {
                 if (frm106['OurOrderContent'] == '') {
@@ -1033,10 +1070,12 @@ function validation(data) {
                     msg += (validateMsg['txtOtherContentValue'] + '\n');
                     result = false;
                 }
-                if (attachmentCount < 3) {
-                    msg += (validateMsg['AttachFilesValue_2C3'] + '\n');//（上傳報價單、採購單和我方採購單）
-                    result = false;
-                }
+
+
+                //if (attachmentCount < 3) {
+                //    msg += (validateMsg['AttachFilesValue_2C3'] + '\n');//（上傳報價單、採購單和我方採購單）
+                //    result = false;
+                //}
             }
 
         }
@@ -1942,6 +1981,7 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
 
     else {
         if (val == "1" || val == "3") {
+            debugger;
             var divToHide = document.getElementById("div_atcContractCode");
             divToHide.style.display = "none";
             document.getElementById("div_title1").style.display = "none";
@@ -2062,7 +2102,77 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+function ContractRequirementIdApprove(val, e, target) {//需求 代辦
+    var bpStation = $("#hfBpStation").val();
+    if (bpStation == '') {//發單 要加上退件
+        if (val == "2") {//既有合約
+            document.getElementById("atcFilerNo").style.display = "block";
+            document.getElementById("div_title1").style.display = "block";
+            $('#CaseNumber input').attr('disabled', false);
+            document.getElementById("CaseNumber").style.display = "block";
 
+            $('#lblContractUseTimes input').attr('disabled', false);
+            document.getElementById("lblContractUseTimes").style.display = "block";
+
+            document.getElementById("atcContractCode").style.display = "block";
+
+            $('#rblContractTypeId_2 input').prop('checked', true);
+            $('#rblContractTypeId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_1 input').attr('disabled', false);
+            $('#rblContractTargetId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_3 input').attr('disabled', false);
+            $('#rblContractTargetId_4 input').attr('disabled', false);
+            $('#rblContractTargetId_5 input').attr('disabled', false);
+            $('#rblContractTargetId_6 input').attr('disabled', false);
+            $('#txtContractName input').attr('disabled', false);
+            //非保密合約把16 + K隱藏
+            document.getElementById("div_16k").style.display = "none";
+
+
+        }
+        if (val == "1" || val == "3") {//新約 移除需求3 加回來
+            debugger;
+            //document.getElementById("atcFilerNo").style.display = "none";
+            document.getElementById("div_title1").style.display = "none";
+            //document.getElementById("CaseNumber").style.display = "none";
+            //document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
+
+
+        }
+    }
+    else if (bpStation == 'FINISH' || bpStation == 'L') {
+        debugger;
+        if (val == "2") {//既有合約
+            document.getElementById("atcFilerNo").style.display = "block";
+            document.getElementById("div_title1").style.display = "block";
+            $('#CaseNumber input').attr('disabled', false);
+            document.getElementById("CaseNumber").style.display = "block";
+            document.getElementById("atcContractCode").style.display = "block";
+
+            $('#rblContractTypeId_2 input').prop('checked', true);
+            $('#rblContractTypeId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_1 input').attr('disabled', false);
+            $('#rblContractTargetId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_3 input').attr('disabled', false);
+            $('#rblContractTargetId_4 input').attr('disabled', false);
+            $('#rblContractTargetId_5 input').attr('disabled', false);
+            $('#rblContractTargetId_6 input').attr('disabled', false);
+            $('#txtContractName input').attr('disabled', false);
+            //非保密合約把16 + K隱藏
+            document.getElementById("div_16k").style.display = "none";
+        }
+        else {
+
+        }
+    }
+    else {
+
+    }
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
 function OurSideItemIdValueChange(val, e, target) {
     if (val.includes("2")) {
         $('#txtOurSideItemDesc input').attr('disabled', false);

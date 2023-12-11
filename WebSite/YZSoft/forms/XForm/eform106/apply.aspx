@@ -571,6 +571,10 @@
                 PageInit(srv);
                 if (Request["tid"] != null) // 退件
                 {
+                    //uceFormFileUpload.ReadOnly = false; //1208新增
+                    // 在相關的代碼文件中，找到該使用者控制項
+                  //uceFormFileUpload.IsShowUploader = false; //1211新增
+
                     hfDataTid.Value = Request["tid"].ToString();
                     // 如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
                     if (bpStation.Equals("B") || bpStation.Equals("A") || bpStation.Equals(""))
@@ -889,7 +893,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301109007"></script>
+    <script src="../../scripts/eForm/eform106.js?202301211001"></script>
 
     <style>
         .XLabel46Style {
@@ -3228,15 +3232,13 @@
                 debugger;
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
+
+                //1211新增
+                $('input').attr('disabled', false);//解除退件後唯獨的新增附件
                 fillCosignUsers();//抓會簽
-
-                //atcSalesmanEmpNoOnChange();
-
-                //var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
-                //macCoSignText.disabled = false;
-
-                //var fileInput = document.getElementById("ext-element-193");//附加檔案
-                //fileInput.disabled = false;
+                //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
+                getCosignUsers();//取得當前會簽人員資料
+                
              
             });
         </script>

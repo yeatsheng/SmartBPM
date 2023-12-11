@@ -42,8 +42,12 @@
         CaseNumber.HRef = url;
         Legal_div.Visible = false;
 
-        //會簽隱藏
-        ucSelectCoSign.Visible = false;
+        //1211調整，因為代辦夾、歸檔夾需要看得到會簽人員，所以改為關卡L與FINISH隱藏(目前只有關卡L與FINISH用APPROVE)
+        if (bpStation == "L" || bpStation == "FINISH") { 
+            //會簽隱藏
+            ucSelectCoSign.Visible = false;
+        }
+        
         lblContractUseTimes.Visible = true;//簽核也都已經寫入次數
 
         var formData = GetFormData<Form106Data>();
@@ -70,23 +74,23 @@
         }
 
         if (tid == "")//退件
+        {
+            //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
+            if (ContractRequirementId == "3" || ContractRequirementId == "1")
             {
-                //如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
-                if (ContractRequirementId == "3" || ContractRequirementId == "1")
+                if (bpStation.Equals("B"))
                 {
-                    if (bpStation.Equals("B"))
-                    { 
-                    
-                        //刪除
-                    }
 
+                    //刪除
                 }
 
             }
 
-            if (tid != "") { 
+        }
+
+        if (tid != "") {
             //
-            }
+        }
 
         #region BPM綁定主表資料欄位
         lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
@@ -112,7 +116,9 @@
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
         //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
-        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+
+        //代辦夾atcFilerNo會有錯誤，新增ContractRequirementIdApprove
+        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdApprove',{0})", rblContractRequirementId.XDataBind);
 
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
@@ -483,7 +489,7 @@
         lblTitl12_5A.Text= PageLangs.Get("EForm106_lblTitl5upper", "為上限");
         lblUpload1_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
         lblUpload2_2A.Text= PageLangs.Get("EForm106_lblUpload1_2A", "(上傳客戶名單)");
-        
+
         //1B
         XLabel3.Text= PageLangs.Get("EForm106_lblDate1b1", "開工日");
         XLabel2.Text= PageLangs.Get("EForm106_lblDate1b2", "完工日");
@@ -780,7 +786,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301109001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301208001"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
@@ -3054,6 +3060,7 @@
             });
 
         TOPCO.FnBeforeDraft = function (data) {
+            debugger;
             return approveDoTransaction(data);
         }
 

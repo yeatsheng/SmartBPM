@@ -280,6 +280,8 @@ GROUP BY FormInstID
 
     public bool FINISHUPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
+        var val123 = formData.FRM106.ContractName;
+
         try
         {
 
@@ -293,6 +295,7 @@ GROUP BY FormInstID
             {
                 Title = formData.FRM106.ContractName,
                 Code = formData.FRM106.ContractCode,
+
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
                 SignetStatus = "5",    //@SignetStats：歸檔改成5        
                 LegalTaker = formData.FRM106.LegalEmpNo,
