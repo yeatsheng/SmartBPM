@@ -198,7 +198,6 @@
                 display: inline-block;
                 border-bottom: 2px solid blue; /* 底线颜色和样式 */
                 margin-bottom: 2.8px; /* 调整底线和 checkbox 之间的间距 */
-                width: 101%;
             }
 
             /*.checkbox-label {
