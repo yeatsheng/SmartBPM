@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
@@ -28,6 +29,14 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         uceFormFileUpload.ReadOnly = true;
+        
+        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+
+        if (!uctApproveType.HasApproveType())
+        {
+            divApproveType.Visible = false;
+        }
         
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
@@ -183,6 +192,14 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
                     <!-- 各表單內容 -->
+                    <div id="divApproveType" class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm010_ApproveType", "簽核類別")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
+                            </div>
+                        </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm010_IsGroupProject", "集團專案")%>
