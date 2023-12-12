@@ -174,6 +174,13 @@ public class ERPPRGService : TriggerEvent
         var result = GetSetting(master.COCODE, "CEO");
         var isAppendUsers = false;
 
+        if (!string.IsNullOrEmpty(result))
+        {
+            var chainId = GetBPChainID(master);
+            //TODO 判斷方式後續再看其他公司別狀況做調整
+            if (chainId != "WebERP1") result = string.Empty;
+        }
+
         //TODO 寫死要改
         if (!isAppendUsers && master.COCODE == "A" && master.ADD_CAUSE == "A00") isAppendUsers = true;
         if (!isAppendUsers && master.PROJNO == "GROPU_PJ") isAppendUsers = true;
