@@ -37,7 +37,7 @@
         {
             divApproveType.Visible = false;
         }
-        
+        uctApproveType.BindTable = masterTable;
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         #region BPM綁定主表資料欄位
