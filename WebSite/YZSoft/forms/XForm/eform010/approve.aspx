@@ -520,6 +520,10 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件  
+                alert('test5');
+               /* TOPCO.allowFormReadFiles(true);*/
+                //  $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+                allowScanDocReadFiles(false);
                 return DoTransaction(data, action);
             });
 
@@ -543,6 +547,15 @@
 
                 var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
                 return PreSiteURL;
+            }
+
+            function allowScanDocReadFiles(isAllow) {
+                if (isAllow === true) {
+                    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
+                    return;
+                }
+                $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+                debugger
             }
         </script>
     </form>

@@ -27,7 +27,7 @@
                 TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
-
+                debugger
             } catch (e) {
                 return false;
             }
@@ -243,6 +243,17 @@ function validation(data) {
         msg += (validateMsg['GistValue'] + '\n');
         result = false;
     }
+    
+    if ($('#ddlDocumentTypeId select').val() == '14') {
+
+        if ($('#txtDocumentType_OtherDesc input').length > 0 && $('#txtDocumentType_OtherDesc input').val().trim() == '') {
+
+            msg += (validateMsg['DocumentType_OtherDescValue'] + '\n');
+            result = false;
+        }
+    }
+
+    
 
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;

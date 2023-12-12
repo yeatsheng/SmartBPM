@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231130"></script>
+    <script src="../../scripts/eForm/eform010.js?20231212"></script>
 </head>
 <body>
     <form runat="server">
@@ -578,6 +578,7 @@
                 SealTypeIdValue: "<%= PageLangs.Get("eform010_validate_SealTypeId","請選擇文件性質！") %>",
                 DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",
                 ReminderValue: "<%= PageLangs.Get("EForm010_Reminder","（正本稽催）") %>",
+                DocumentType_OtherDescValue: "<%= PageLangs.Get("EForm010_DocumentType_OtherDesc","請填寫其他文件性質說明!") %>",               
                 
             };
                    
