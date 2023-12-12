@@ -8,10 +8,7 @@
     var cosignusers = TOPCO.getCosignUsers().map(function (cos) {
         return cos.CosignUser;
     })
-    //取的附加檔案
-    var files = TOPCO.getUploadFiles().map(function (file) {
-        return file.fileid;
-    })
+
 
     if (!validation(data)) return false;
 
@@ -19,16 +16,9 @@
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val() + ' ' + frm025['Topic']);
 
-        if (Array("1").indexOf(frm025['NoticeImportant']) != -1) {
-            TOPCO.alert(validateMsg['ddlAsType_1_Value']); //重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。
-        } else if (Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1) {
+        if (Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1) {
             checkType = confirm(validateMsg['atcAsNoTitleValue']);//申請人上傳成功後，應附加呈現於公開資訊觀測站資訊畫面方可歸檔。
             if (!checkType) return false;
-        }
-
-    } else if ($('#hidBpStation').val() == 'G') {
-        if (Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1 && files.length == 0) {
-            alert(validateMsg['ddlAsType_2_Value']);//當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。
         }
     }
 
@@ -50,6 +40,12 @@
 }
 
 function validation(data) {
+
+    //取的附加檔案
+    var files = TOPCO.getUploadFiles().map(function (file) {
+        return file.fileid;
+    })
+
     var msg = '';
     var result = true;
     var frm025 = data['FormData']['FRM025'];
@@ -57,6 +53,8 @@ function validation(data) {
     $("div[id=lblNoticeDateTitle]").find('span').removeClass('font-red');
     $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
     $("div[id=lblNoticeListTitle]").find('span').removeClass('font-red');
+    $("#tdImportantConfirm").attr('style', 'color:blue');
+    $('#divFormFileUpload .Title').removeClass('font-red');
 
     if ($('#hidBpStation').val() == '' && frm025['NoticeImportant'] == '') {//公開資訊種類
         msg += (validateMsg['ddlNoticeImportantValue'] + '\n');
@@ -82,14 +80,32 @@ function validation(data) {
         $("div[id=lblNoticeListTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    }
+    } else if ($('#hidBpStation').val() == '' && frm025['NoticeList'] == '') {//說明
+        msg += (validateMsg['txtNoticeListValue'] + '\n');
+        result = false;
+        $("div[id=lblNoticeListTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
 
+    } else if ($('#hidBpStation').val() == '' && Array("1").indexOf(frm025['NoticeImportant']) != -1 && frm025['HasImportantConfirm'] == '0') {
+        msg += (validateMsg['ddlAsType_1_Value'] + '\n');//重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。
+        result = false;
+        $("#tdImportantConfirm").attr('style', 'color:red');
+        if (msg != '') alert(msg);
+        return result;
+    } else if ($('#hidBpStation').val() == 'G' && Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1 && files.length == 0) {
+        msg += (validateMsg['ddlAsType_2_Value'] + '\n');//當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。
+        result = false;
+        $('#divFormFileUpload .Title').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
+    }
     if (msg != '') alert(msg);
 
     return result;
 }
 
- 
+
 function NoticeImportantChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '1') {
@@ -120,7 +136,6 @@ function GetFormatDate(val, stre, el) {
 }
 
 function HasImportantConfirm(val, stre, el) {
-    //$(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     if (val == '1') {
         $('#tbImportant').removeClass('d-none');
     } else {

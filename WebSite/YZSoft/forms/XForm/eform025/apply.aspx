@@ -17,17 +17,16 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM025";
-        var d1Table = "FRM025_D1";
         //var srv = new FRM025Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform025_FormName", "資產異動簽呈");
-        hidFormName.Value = PageLangs.Get("eform025_FormName", "資產異動簽呈");
+        uceFormHeader.FormName = PageLangs.Get("eform025_FormName", "公開資訊申報簽呈");
+        hidFormName.Value = PageLangs.Get("eform025_FormName", "公開資訊申報簽呈");
 
         lblNoticeImportantTitle.Text = PageLangs.Get("eform025_lblNoticeImportantTitle", "公開資訊種類");
         ddlNoticeImportant.Items.Add(new ListItem("", ""));
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "1"), "重大訊息"), "1"));
         ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "0"), "一般訊息"), "0"));
-        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "3"), "新聞稿"), "2"));
-        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "2"), "外部媒體報導"), "3"));
+        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "3"), "新聞稿"), "3"));
+        ddlNoticeImportant.Items.Add(new ListItem(PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", "2"), "外部媒體報導"), "2"));
         ddlNoticeImportant.XDataBind = ddlNoticeImportant.GetBPMBindingString(masterTable);
         hidNoticeImportantName.XDataBind = hidNoticeImportantName.GetBPMBindingString(masterTable);
         hidNoticeImportantName.HiddenExpress = string.Format("javascript('NoticeImportantChange',{0})", ddlNoticeImportant.XDataBind);
@@ -35,8 +34,8 @@
 
         lblNoticeDateTitle.Text = PageLangs.Get("eform025_lblNoticeDateTitle", "公告日期");
         dtpNoticeDate.XDataBind = dtpNoticeDate.GetBPMBindingString(masterTable);
-        lblNoticeDateMSG1.Text = PageLangs.Get("eform025_lblNoticeDateTitle", "應於");
-        lblNoticeDateMSG2.Text = PageLangs.Get("eform025_lblNoticeDateTitle", "前公告");
+        lblNoticeDateSub1.Text = PageLangs.Get("eform025_lblNoticeDateTitle_Sub1", "應於");
+        lblNoticeDateSub2.Text = PageLangs.Get("eform025_lblNoticeDateTitle_Sub2", "前公告");
 
         lblTopicTitle.Text = PageLangs.Get("eform025_lblTopicTitle", "主旨");
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
@@ -44,6 +43,7 @@
         lblNoticeListTitle.Text = PageLangs.Get("eform025_lblNoticeListTitle", "說明");
         txtNoticeList.XDataBind = txtNoticeList.GetBPMBindingString(masterTable);
         chkHasImportantConfirm.XDataBind = chkHasImportantConfirm.GetBPMBindingString(masterTable);
+        chkHasImportantConfirm.Text = PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle2", "已確認本次重訊申請完成下列評估。");
 
 
 
@@ -75,7 +75,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207001"></script>
+    <script src="../../scripts/eForm/eform025.js?20231207005"></script>
 </head>
 <body>
     <form runat="server">
@@ -108,9 +108,9 @@
                                 <aspxform:XLabel ID="lblNoticeDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblNoticeDateMSG1" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblNoticeDateSub1" runat="server"></aspxform:XLabel>
                                 <aspxform:XDateTimePicker ID="dtpNoticeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblNoticeDateMSG2" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblNoticeDateSub2" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
 
@@ -139,22 +139,17 @@
                         </div>
                     </div>
 
-                    <table id="tbImportant" class="border border-primary mt-4 mb-4">
+                    <table id="tbImportant" class="border border-primary mt-4 mb-4 d-none">
                         <tr>
-                            <%--<td class="d-flex align-items-start text-break fw-bold text-decoration-underline">--%>
-                            <td class="td-flex fw-bold text-decoration-underline" style="color: blue">
-                                <%-- <div class="d-flex flex-nowrap" style="color: blue">--%>
-                                <span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","重大訊息評估確認。請權責單位勾選：") %>
+                            <td id="tdImportantConfirm" class="td-flex fw-bold text-decoration-underline d-flex align-items-start" style="color: blue">
+                                <span><%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle1","重大訊息評估確認。請權責單位勾選：") %>
                                 </span>
-                                <aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex align-items-start d-flex align-items-center checkbox-with-underline " />
-                                <span class="d-flex align-items-start"><%= PageLangs.Get("eform025_label_SubTitle","已確認本次重訊申請完成下列評估。") %></span>
-
-                                <%--   </div>--%>
+                                <aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex checkbox-with-underline " />
                             </td>
                         </tr>
                         <tr>
                             <td class="text-left text-break text-primary">
-                                <span class="text-left"><%= PageLangs.Get("eform025_label_SubTitle","「本項公司決議之重大決策或發生重要事件符合臺灣證券交易所對有價證券上市公司重大訊息之查證暨公開處理程序規定，或經進一步評估重大性後，決策或事件對本公司財務、業務、股東權益或證券價格具重大影響，為此申請於法令規定時限內依規定儘速發布重大訊息」") %></span>
+                                <span class="text-left"><%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle3","「本項公司決議之重大決策或發生重要事件符合臺灣證券交易所對有價證券上市公司重大訊息之查證暨公開處理程序規定，或經進一步評估重大性後，決策或事件對本公司財務、業務、股東權益或證券價格具重大影響，為此申請於法令規定時限內依規定儘速發布重大訊息」") %></span>
                             </td>
                         </tr>
                     </table>
@@ -180,6 +175,11 @@
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <style>
+            /*避免部分格線異常(雙欄、下拉選單)*/
+            .TBborder {
+                margin-top: -1px !important;
+            }
+
             .td-flex {
                 display: flex;
                 flex-wrap: wrap;
@@ -214,14 +214,6 @@
                     ddlAsType_2_Value: '<%= PageLangs.Get("eform025_validate_ddlAsType_2_Value", "當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。") %>',
 
                 };
-
-                //if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
-                //    initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
-                //    initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);
-                //}
-                //$('#txtLeeamt input').on('blur', function () {
-                //    checkLeeamt(this);
-                //})
             });
         </script>
     </form>

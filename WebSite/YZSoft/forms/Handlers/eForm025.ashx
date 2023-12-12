@@ -51,12 +51,15 @@ public class eForm025 : YZServiceHandler
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "A":
+                OriSupervisor = formData.FRM025.OriSupervisor;
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "C":
+                OriSupervisor = formData.FRM025.OriSupervisor;
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "D":
+                OriSupervisor = formData.FRM025.OriSupervisor;
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
                 break;
             case "F":
@@ -75,120 +78,6 @@ public class eForm025 : YZServiceHandler
     }
 
     #region UI Data
-
-
-
-    ///// <summary>
-    /////使用帳號功能-取得B2B帳號資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BAcountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BAcountInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////異動資料-取得公司/網域名稱資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BNameInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BNameInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////使用帳號功能-取得B2B帳號資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BAcountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BAcountInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////異動資料-取得公司/網域名稱資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BNameInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BNameInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////使用帳號功能-取得B2B帳號資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BAcountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BAcountInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////異動資料-取得公司/網域名稱資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BNameInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BNameInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////使用帳號功能-取得B2B帳號資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BAcountInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BAcountInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    /////異動資料-取得公司/網域名稱資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BNameInfo(HttpContext context)
-    //{
-    //    DataTable dt = new DataTable();
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form025Data>();
-    //    dt = _frmSrv.GetB2BNameInfo(formData.FRM025.CoCode);
-    //    return dt;
-    //}
 
 
     #endregion
