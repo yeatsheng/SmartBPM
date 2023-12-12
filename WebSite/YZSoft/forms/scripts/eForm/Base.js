@@ -725,7 +725,7 @@ agent.on({
           
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
 
-            if (isAttachOptionFiles !== undefined && isAttachOptionFiles === true && result === true) {
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
                 TOPCO.appendFilesFromHisForm(data);
             }
         } catch (e) {
@@ -755,7 +755,7 @@ agent.on({
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
 
-            if (isAttachOptionFiles !== undefined && isAttachOptionFiles === true && result === true) {
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
                 TOPCO.appendFilesFromHisForm(data);
             }
            
