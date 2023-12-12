@@ -893,7 +893,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301211001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301212001"></script>
 
     <style>
         .XLabel46Style {
@@ -3221,10 +3221,12 @@
             });
 
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
                 return applyDoTransaction(data);
             }
 

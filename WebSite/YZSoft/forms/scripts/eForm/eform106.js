@@ -52,21 +52,49 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
-    debugger;
-
+    
+    var bpStation = $("#hfBpStation").val();
     /*var ContractCode = frm106['ContractCode'];*/
-    // 获取具有ID为"CaseNumber"的元素
-    var caseNumberElement = document.getElementById("CaseNumber");
+    debugger;
+    //// 获取具有ID为"CaseNumber"的元素
+    //var caseNumberElement = document.getElementById("CaseNumber");
+    //var COCODE = "A";
 
-    // 检查元素是否存在
-    if (caseNumberElement) {
-        // 获取元素的文本内容（即元素的值）
-        var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
-    }
+
+    //// 检查元素是否存在
+    //if (caseNumberElement) {
+    //    // 获取元素的文本内容（即元素的值）
+    //    var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    //    //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
+    //    var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
+
+    //}
+
+
+    //if (bpStation == "FINISH") {
+    //    debugger;
+
+
+    //    // 获取具有ID为"CaseNumber"的元素
+    //    var caseNumberElement = document.getElementById("CaseNumber");
+
+    //    // 检查元素是否存在
+    //    if (caseNumberElement) {
+    //        // 获取元素的文本内容（即元素的值）
+    //        var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    //        var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
+
+    //    }
+    //}
+
+    
     
 
 
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
+    if (resultData == null) {
+        return false;
+    }
 
     var val123 = resultData.ContractCode;
 
@@ -219,15 +247,15 @@ function applyDoTransaction(data) {
     }
 
     debugger;
-    var bpStation = $("#hfBpStation").val();
-    if (bpStation == '' && tid != "") {//新發單+沒退件過
+    /*var bpStation = $("#hfBpStation").val();*/
+    if (bpStation == '' && tid == "") {//新發單+沒退件過
         var originalTextElement = document.getElementById('lblContractUseTimes');
         var value = originalTextElement.textContent;
         var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
         var targetNumber = parseFloat(cleanedValue);
 
         //寫入筆數
-        //targetTextElement.value = value;
+        //退件後重發單不需要再寫一次筆數，此為新發單
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
 
         ////申請人非負責業務送單時將負責業務加入第一位會簽人員
@@ -236,6 +264,12 @@ function applyDoTransaction(data) {
         //if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
         //    TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
         //}
+    }
+    if (bpStation == '' && tid != "") { //退件
+        var originalTextElement = document.getElementById('lblContractUseTimes');
+        var value = originalTextElement.textContent;
+        var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
+        var targetNumber = parseFloat(cleanedValue);
     }
 
     debugger;
@@ -288,8 +322,28 @@ function approveDoTransaction(data,action) {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     }
     var resultData1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
-    return true;
 
+    var bpStation = $("#hfBpStation").val();
+    /*var ContractCode = frm106['ContractCode'];*/
+    if (bpStation == "FINISH" || bpStation == "L") {//1212新增，更新合約用印狀態
+        debugger;
+
+
+        // 获取具有ID为"CaseNumber"的元素
+        var caseNumberElement = document.getElementById("CaseNumber");
+        var COCODE = "A";
+        // 检查元素是否存在
+        if (caseNumberElement) {
+            // 获取元素的文本内容（即元素的值）
+            var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+            //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
+            var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
+
+        }
+    }
+
+
+    return true;
 }
 
 function addD1Row() {
@@ -1987,9 +2041,10 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("div_title2").style.display = "none";
             debugger;
+
             //新約的狀態，次數只會有一次，接續前一案號的選項會另外計算次數
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
+            lblContractUseTimes.textContent = '[1]';//重送後關卡b沒有顯示次數
             // 判斷元素是否存在且不是關卡 B 且不是空字串
             if (lblContractUseTimes && lblContractUseTimes.textContent.trim() === '' && bpStation !== "B") {
                 lblContractUseTimes.textContent = '[1]';
@@ -2102,7 +2157,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-function ContractRequirementIdApprove(val, e, target) {//需求 代辦
+function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approve
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {//發單 要加上退件
         if (val == "2") {//既有合約
@@ -2132,11 +2187,27 @@ function ContractRequirementIdApprove(val, e, target) {//需求 代辦
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
             debugger;
-            //document.getElementById("atcFilerNo").style.display = "none";
-            document.getElementById("div_title1").style.display = "none";
+            ////document.getElementById("atcFilerNo").style.display = "none";
+            //document.getElementById("div_title1").style.display = "none";
             //document.getElementById("CaseNumber").style.display = "none";
-            //document.getElementById("atcContractCode").style.display = "none";
-            document.getElementById("lblContractUseTimes").style.display = "none";
+            ////document.getElementById("atcContractCode").style.display = "none";
+            //document.getElementById("lblContractUseTimes").style.display = "none";
+
+            //1212新增，簽核畫面和月使用次數沒有[]
+            debugger;
+            document.getElementById("div_atcContractCode").style.display = "none";
+
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
 
 
         }
@@ -2163,6 +2234,21 @@ function ContractRequirementIdApprove(val, e, target) {//需求 代辦
             document.getElementById("div_16k").style.display = "none";
         }
         else {
+            //1212新增，簽核畫面和月使用次數沒有[]
+            debugger;
+            document.getElementById("div_atcContractCode").style.display = "none";
+
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
 
         }
     }

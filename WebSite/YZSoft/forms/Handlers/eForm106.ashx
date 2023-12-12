@@ -44,39 +44,17 @@ public class eForm106 : YZServiceHandler
         //var FormInstID = formData.FRM106.FormInstID;
 
 
-
-        //switch (bpStation)
-        //{
-        //    case "":
-        //        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-        //        break;
-        //    case "A":
-        //    case "B":
-        //    case "C":
-        //    case "D":
-        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-        //        break;
-        //    case "L":
-        //        result.DestinationUserL = _frmSrv.GetAllUsersInStationL(formData);
-        //        break;
-        //    case "Finish":
-        //        break;
-        //    default:
-
-        //        break;
-
-        //}
-
-
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form106Data>();
         //var hiredate = formData.FRM205.HireDate;
+        var FormInstIDVal = formData.FRM106.FormInstID;
 
-            string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
-            string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
 
-        if (bpStation == "B")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
+        string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
+        string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
+
+
+        if (bpStation == "B" && formData.FRM106.ContractCode == "")//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼，因為沒有databind抓不到
@@ -104,11 +82,11 @@ public class eForm106 : YZServiceHandler
 
         }
 
-        if (bpStation == "FINISH") 
-        { 
-              _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
-        }
-        _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        //if (bpStation == "FINISH") 
+        //{ 
+        //      _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        //}
+        //_frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         return new RespData
         {
             success = true,
@@ -194,6 +172,17 @@ public class eForm106 : YZServiceHandler
         var yz = new YZRequest(context);
         var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
+    }
+
+    public string SQLUpdate(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
+        var ContractCode = yz.GetString("ContractCode");
+        var cocode = yz.GetString("cocode");
+
+        _frmSrv.sqlFinishUpdate_CONTRACT(cocode,ContractCode);
+        return "ok";
     }
 
 }

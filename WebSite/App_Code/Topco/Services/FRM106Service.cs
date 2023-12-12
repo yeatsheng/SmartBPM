@@ -470,6 +470,45 @@ GROUP BY FormInstID
         }
     }
 
+    public bool sqlFinishUpdate_CONTRACT(string CoCode, string ContractCode)
+    {
+        try
+        {
+
+            //    var sql = @"
+            //    UPDATE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            //    SET [SignetStatus] = @SignetStatus, [LegalTaker] = @LegalTaker, [LegalTakerName] = @LegalTakerName
+            //    WHERE [Code] = @Code AND [CoCode] = @CoCode
+            //";
+            var sql = @"
+            UPDATE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            SET [SignetStatus] = @SignetStatus
+            WHERE [Code] = @Code AND [CoCode] = @CoCode
+        ";
+
+            var sqlParams = new
+            {
+                //Title = formData.FRM106.ContractName,
+                Code = ContractCode,
+
+                CoCode = CoCode,
+                SignetStatus = "5",    //@SignetStats：歸檔改成5        
+                //LegalTaker = formData.FRM106.LegalEmpNo,
+                //LegalTakerName = formData.FRM106.LegalEmpName,
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
 
     //public string GetDefaultCosignUsers(string cocode)
     //{

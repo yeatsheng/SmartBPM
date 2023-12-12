@@ -68,9 +68,10 @@
             atcContractCode.Visible = false;
             rblContractRequirementId.Enabled = false;
             atcFilerNo.Enabled = false;
-            CaseNumber.Visible = false;
+            CaseNumber.Visible = true;
             lblFilerNo.Visible = false;
             atcFilerNo.Visible = false;
+            PageInit(srv);
         }
 
         if (tid == "")//退件
@@ -786,10 +787,16 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301208001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301208004"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
+
+        .XLabel46Style {
+            margin-left: 90px;
+            margin-top: -88px;
+ 
+        }
         .divFilerNoStyle { /*立案人div*/
             margin-left: 316px;
             margin-top: 10px;
