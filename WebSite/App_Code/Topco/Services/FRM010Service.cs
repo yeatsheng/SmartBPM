@@ -193,6 +193,17 @@ public class FRM010Service
                     foodchainuserlist.Add(originalChairman);
                 }
             }
+            if (formData.APP_EFORM_COMMON.Cocode == "J10")
+            {
+                if (formData.FRM010.DocumentTypeId == "11")
+                {
+
+                }
+                else
+                {
+                    foodchainuserlist.Add(originalChairman);
+                }
+            }
             if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
             {
                 if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
