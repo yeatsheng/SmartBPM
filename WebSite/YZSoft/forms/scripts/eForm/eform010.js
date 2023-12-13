@@ -6,6 +6,7 @@
     var coCode = YZSoft.LoginUser.CoCode;
     var frm010 = data['FormData']['FRM010'];
     var bpStation = $("#hidBpStation").val();
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);
     debugger
     $.ajax({
         type: 'Post',

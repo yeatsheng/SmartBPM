@@ -34,7 +34,7 @@ public class FRM010Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form010Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN,true);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
