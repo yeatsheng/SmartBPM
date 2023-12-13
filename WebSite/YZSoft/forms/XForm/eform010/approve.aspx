@@ -519,7 +519,7 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件  
-                alert('test5');
+                //alert('test5');
                /* TOPCO.allowFormReadFiles(true);*/
                 //  $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
                 allowScanDocReadFiles(false);
