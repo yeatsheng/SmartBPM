@@ -420,12 +420,19 @@ function validation(data) {
                 }
                 else {
 
-                    var borrowDate = new Date($('#dtpBorrowDate input').val());
-                    var ReturnDate = new Date($('#dtpReturnDate input').val());
+                    //var borrowDate = new Date($('#dtpBorrowDate input').val());
+                    var borrowDateContainer = document.getElementById('lblBorrowDate');                  
+                    var dateSpan = borrowDateContainer.querySelector('span');                    
+                    var date = dateSpan.textContent;
+                    var borrowDate = new Date(date);
 
+                    var ReturnDate = new Date($('#dtpReturnDate input').val());
+                   
                     if (ReturnDate < borrowDate) {
                         msg += (validateMsg['CompareDatesValue2'] + '\n');
                         result = false;
+                    } else {
+                        TOPCO.setFormValue('FRM010', 'ReturnDate', ReturnDate);
                     }
                 }
             }
