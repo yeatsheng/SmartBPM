@@ -510,39 +510,157 @@ GROUP BY FormInstID
         return false;
     }
 
-    //public string GetDefaultCosignUsers(string cocode)
+    public bool UpdateFolio(string snValue, string folioVal)
+    {
+        try
+        {
+            var sql = @"
+            UPDATE [TOPCO_BPM].[dbo].[APP_EFORM_COMMON]
+            SET [Folio] = @Folio
+            WHERE [FormInstID] = @snValue
+        ";
+
+            var sqlParams = new
+            {
+                Folio = folioVal,
+                snValue = snValue,
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            // 在這裡進行異常處理，例如記錄日誌
+            //_logSrv.Log(LogLevel.Information, ex);
+            return false;
+        }
+    }
+
+
+    //public bool UpdateFolio(string snValue,string folioVal)
+    //{
+    //    try
+    //    {
+    //        //var sql = "SELECT Folio FROM [APP_EFORM_COMMON] WHERE FormInstID = @FormInstIDVal";
+
+    //        var sql = @"
+    //        UPDATE [TOPCO_BPM].[dbo].[APP_EFORM_COMMON]
+    //        SET [Folio] = @Folio
+    //        WHERE [FormInstID] = @snValue
+    //    ";
+
+    //        var sqlParams = new
+    //        {
+    //            //Title = formData.FRM106.ContractName,
+
+    //            Folio = folioVal,    //@SignetStats：歸檔改成5        
+    //            //LegalTaker = formData.FRM106.LegalEmpNo,
+    //            //LegalTakerName = formData.FRM106.LegalEmpName,
+
+    //        };
+
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            return ee.Execute(sql, sqlParams) > 0;
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        //_logSrv.Log(LogLevel.Information, ex);
+    //    }
+    //    return false;
+    //}
+    public string sqlGetFolio(string FormInstIDVal)
+    {
+        var sql = "SELECT Folio FROM [APP_EFORM_COMMON] WHERE FormInstID = @FormInstIDVal";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { FormInstIDVal };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+    }
+
+
+
+    //public string sqlGetFolio(string FormInstIDVal)
     //{
     //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
     //    {
-    //        //var idval = formData.FRM106.FormInstID;
-    //        //var Cosign = formData.FRM106.DestinationUserA;
+    //        var dfFolio = "";
+    //        //var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode)";
 
+    //        var sql = "select Folio from APP_EFORM_COMMON where FormInstID = @FormInstIDVal";
 
-    //        var dfCosignUsers = "";
-
-    //        var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode)";
-    //        //var sql = @"select DestinationUserA from FRM106 where FormInstID in (@cocode)";
     //        var sqlParams = new
     //        {
-    //            cocode = cocode
+    //            FormInstIDVal = FormInstIDVal
     //        };
+
+    //        //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+
     //        IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
-    //        //若特定公司沒有就去抓基本設定
-    //        if (cosignUsers.Count() == 0)
-    //        {
-    //            sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in ('*')";
-    //            cosignUsers = ee.Query<CosignUser>(sql);
-    //        }
+    //        ////若特定公司沒有就去抓基本設定
+    //        //if (cosignUsers.Count() == 0)
+    //        //{
+    //        //    sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in ('*')";
+    //        //    cosignUsers = ee.Query<CosignUser>(sql);
+    //        //}
 
-    //        List<string> lstUsers = new List<string>();
-    //        foreach (var cosignUser in cosignUsers)
-    //        {
-    //            lstUsers.Add(cosignUser.EmpNo);
-    //        }
-    //        dfCosignUsers = string.Join(",", lstUsers);
-
-    //        return dfCosignUsers;
-    //       // return Cosign;
+    //        //List<string> lstUsers = new List<string>();
+    //        //foreach (var cosignUser in cosignUsers)
+    //        //{
+    //        //    lstUsers.Add(cosignUser.EmpNo);
+    //        //}
+    //        //dfFolio = string.Join(",", lstUsers);
+    //        return dfFolio;
     //    }
+
     //}
+
+    //private bool IsCrossCo(Form106Data formData) {
+
+    //    var val123 = formData.APP_EFORM_COMMON.Folio;
+    //    return false;
+    //}
+
+
+    ///// <summary>
+    ///// 判斷該張表單是否為跨公司別
+    ///// </summary>
+    ///// <param name="formData"></param>
+    ///// <returns></returns>
+    //private bool IsCrossCo(Form094Data formData)
+    //{
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
+    //        && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
+    //    {
+    //        var sql = @"
+    //            select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
+    //            from FRM094_R4 
+    //            WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
+    //        ";
+    //        var sqlParams = new
+    //        {
+    //            Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //            EmailID = formData.FRM094.EmailAnnounceCocodeList
+    //        };
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            var score = -1;
+    //            if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true;
+    //        }
+    //    }
+
+    //    return false;
+    //}
+
+
+
 }

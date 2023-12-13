@@ -39,6 +39,9 @@
         var cocodeName = LoginUser.CoAbbv;
         var formData = GetFormData<Form106Data>();
 
+        //var val44 = formData.APP_EFORM_COMMON.Folio;
+        //hfFolio.Value = val44;
+
         #region BPM綁定主表資料欄位
         lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
         //lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
@@ -63,7 +66,7 @@
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-        
+
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
@@ -573,7 +576,7 @@
                 {
                     //uceFormFileUpload.ReadOnly = false; //1208新增
                     // 在相關的代碼文件中，找到該使用者控制項
-                  //uceFormFileUpload.IsShowUploader = false; //1211新增
+                    //uceFormFileUpload.IsShowUploader = false; //1211新增
 
                     hfDataTid.Value = Request["tid"].ToString();
                     // 如果選1、3 被退回申請人、會簽、關卡b=>刪除合約
@@ -610,10 +613,12 @@
         var cocode = formData.FRM106.CoCode;
         var CaseNumberValue = formData.FRM106.ContractCode;
         CaseNumber.InnerText = CaseNumberValue;
+        hfContractCode.Value = CaseNumberValue;
 
         var ContractName = formData.FRM106.ContractName;
         txtContractName.Text = ContractName;
-
+        var FolioVal = formData.APP_EFORM_COMMON.Folio;
+        hfFolio.Value = FolioVal;
     }
 
 
@@ -893,7 +898,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301212001"></script>
+    <script src="../../scripts/eForm/eform106.js?202301212002"></script>
 
     <style>
         .XLabel46Style {
@@ -2994,6 +2999,8 @@
             <div>
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfFolio" runat="server">
+                <input type="hidden" id="hfContractCode" runat="server">
             </div>
 
             <div>
@@ -3229,12 +3236,16 @@
                 debugger;
                 return applyDoTransaction(data);
             }
+            //TOPCO.FnAfterRecedeApply = function (data) {
+            //    //退件給申請人事件
+            //    //寫主旨
+            //    return folioValInsert(data);
 
+            //};
             TOPCO.FnsReady.push(function () {
                 debugger;
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-
                 //1211新增
                 $('input').attr('disabled', false);//解除退件後唯獨的新增附件
                 fillCosignUsers();//抓會簽

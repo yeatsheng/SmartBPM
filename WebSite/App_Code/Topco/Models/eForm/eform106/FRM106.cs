@@ -12,6 +12,9 @@ public class FRM106
     public string LegalEmpNo { get; set; }
     public string LegalEmpName { get; set; }
     public string ContractCode { get; set; }
+    public string hfContractCode { get; set; }
+
+    
     public string ContractUseTimes { get; set; }
 
     public string ContractRequirementId { get; set; }

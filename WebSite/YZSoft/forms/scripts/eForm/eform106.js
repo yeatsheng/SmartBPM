@@ -44,9 +44,35 @@ window.onload = function () {
 };
 
 $(document).ready(function () {
+    debugger;
 
+    TOPCO.FnAfterRecedeApply = function (data) {
+        //退件給申請人事件
+        //寫主旨
+        return folioValInsert(data); //這時候觸發已經被蓋過
+
+    }
 });
 
+function folioValInsert(data) {
+    debugger;
+    TOPCO.tempData = data;
+
+    //點選退件後執行已經更新主旨
+    var snValue = data.result.sn;
+    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=GetFolio&FormInstID=' + snValue;
+    //var resultDataVal = TOPCO.ajax(ajaxUrl);
+
+    //使用暫存方式可以
+    var folioVal = $("#hfFolio").val();
+
+    //塞資料
+    var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + folioVal;
+    var resultDataVal = TOPCO.ajax(ajaxUrl);
+   
+
+    return true;
+}
 
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
@@ -54,6 +80,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     
     var bpStation = $("#hfBpStation").val();
+    
     /*var ContractCode = frm106['ContractCode'];*/
     debugger;
     //// 获取具有ID为"CaseNumber"的元素
@@ -91,13 +118,20 @@ function applyDoTransaction(data) {
     
 
 
+    //insert
+    //使用暫存方式可以，避免退件後還有合約單號重複insert更新到新的contractcode，12/13新增
+    var hfContractCode = $("#hfContractCode").val();
+    if (hfContractCode == "") {
+        var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=ContractCodeDoTransaction', data['FormData']);
+    }
+    
+
+
+
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     if (resultData == null) {
         return false;
     }
-
-    var val123 = resultData.ContractCode;
-
 
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
@@ -2044,7 +2078,11 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
 
             //新約的狀態，次數只會有一次，接續前一案號的選項會另外計算次數
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-            lblContractUseTimes.textContent = '[1]';//重送後關卡b沒有顯示次數
+            if (bpStation !== "B") {
+                lblContractUseTimes.textContent = '[1]';//重送後關卡b沒有顯示次數
+            }
+
+            
             // 判斷元素是否存在且不是關卡 B 且不是空字串
             if (lblContractUseTimes && lblContractUseTimes.textContent.trim() === '' && bpStation !== "B") {
                 lblContractUseTimes.textContent = '[1]';
