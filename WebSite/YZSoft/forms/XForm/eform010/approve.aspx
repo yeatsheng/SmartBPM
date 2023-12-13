@@ -67,6 +67,7 @@
         uceBothScanDoc.XDataBind = uceBothScanDoc.GetBPMBindingString(masterTable, colName: "BothScanDoc");
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
+        hidSealTypeId.XDataBind = hidSealTypeId.GetBPMBindingString(masterTable);
 
         #endregion
 
@@ -220,6 +221,7 @@
                             <div class="col-4 ContentA AlignL">
 
                                 <aspxform:XLabel ID="lblSealType" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidSealTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
