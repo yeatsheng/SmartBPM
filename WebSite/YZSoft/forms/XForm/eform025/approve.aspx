@@ -18,14 +18,12 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM025";
-        //var srv = new FRM025Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform025_FormName", "公開資訊申報簽呈");
         hidFormName.Value = PageLangs.Get("eform025_FormName", "公開資訊申報簽呈");
 
         lblNoticeImportantTitle.Text = PageLangs.Get("eform025_lblNoticeImportantTitle", "公開資訊種類");
         hidNoticeImportant.XDataBind = hidNoticeImportant.GetBPMBindingString(masterTable);
-        //lblNoticeImportantName.XDataBind = lblNoticeImportantName.GetBPMBindingString(masterTable);
 
 
         lblNoticeDateTitle.Text = PageLangs.Get("eform025_lblNoticeDateTitle", "公告日期");
@@ -43,12 +41,10 @@
 
         chkHasImportantConfirm.XDataBind = chkHasImportantConfirm.GetBPMBindingString(masterTable);
         chkHasImportantConfirm.Text = PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle2", "已確認本次重訊申請完成下列評估。");
-        //chkHasImportantConfirm.DisableExpress = string.Format("javascript('HasImportantConfirm',{0})", chkHasImportantConfirm.XDataBind);
 
         var formData = GetFormData<Form025Data>();
         var groupChairman = _bpmSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         lblNoticeImportantName.Text = PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", formData.FRM025.NoticeImportant), formData.FRM025.NoticeImportantName);
-        //lblNoticeImportantName.HiddenExpress = string.Format("javascript('NoticeImportantChange',{0})", hidNoticeImportant.XDataBind);
         hidOriSupervisor.XDataBind = hidOriSupervisor.GetBPMBindingString(masterTable);
 
         if (Request["tid"] != null)
@@ -80,8 +76,6 @@
         else
         {
             uceFormFileUpload.ReadOnly = true;
-            //uceFormFileUpload.IsShowUploader = false;
-            //uceFormFileUpload.IsShowUploadTime = false;
         }
     }
 
@@ -119,8 +113,6 @@
                                 <aspxform:XLabel ID="lblNoticeImportantTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--     <aspxform:XDropDownList ID="ddlNoticeImportant" runat="server" CssClass="w-50 d-none">
-                                </aspxform:XDropDownList>--%>
                                 <aspxform:XTextBox ID="hidNoticeImportant" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblNoticeImportantName" runat="server"></aspxform:XLabel>
                             </div>

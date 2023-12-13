@@ -184,10 +184,6 @@
                 display: flex;
                 flex-wrap: wrap;
             }
-            /*.checkbox-with-underline {
-            border-bottom: 2px solid blue;*/ /* 底线的样式，可以根据需要调整颜色、宽度等 */
-            /*padding-bottom: -2px;*/ /* 负值让下划线往上移动
-        } */
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {

@@ -8,7 +8,5 @@ public class FRM025DestinationUser
 
     public string OriSupervisor { get; set; }
 
-    public string DestinationUserP { get; set; }
     public string DestinationUserF { get; set; }
-    public string MailReceiver { get; set; }
 }

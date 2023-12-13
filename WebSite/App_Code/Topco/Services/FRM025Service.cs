@@ -56,7 +56,7 @@ public class FRM025Service
         OriSupervisor = OriSupervisorNextUsers;
 
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //CEO
+        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");  
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
 
         //若取得的所有簽核人員含有執行長級以上(執行長(CEO)、董事長(Chairman)及集董(GroupChairman))，則移除以上人員
@@ -104,119 +104,6 @@ public class FRM025Service
 
     #region UI Data
 
-    ///// <summary>
-    /////取得B2B帳號資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BAcountInfo(string cocode)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParams = new { cocode = cocode };
-    //        var sql = string.Format(@"
-    //                                SELECT B2BName, AccountName, SubAccountName, B2BUrl, ContactEmpNo,ContactEmpName
-    //                                FROM FRM118_R1 
-    //                                WHERE COCODE = @cocode AND PERSONALUSE in ('A','B') 
-    //                                ORDER BY B2BName
-    //                                ");
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
-
-    ///// <summary>
-    /////取得窗口申請執行之作業範圍
-    ///// </summary>
-    ///// <param name="workscopeid"></param>
-    ///// <param name="eformid"></param>
-    ///// <returns></returns>
-    //public DataTable GetWorkScope(string workscopeid, string eformid)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    //取得窗口申請執行之作業範圍
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParamsCoCodeList = new { WorkScopeID = workscopeid, eFormID = eformid };
-    //        var sqlCoCodeList = string.Format(@"
-    //                                            select * from FRM118_R6 
-    //                                            where WorkScopeID = @WorkScopeID and eFormID = @eFormID
-    //                                        ");
-    //        dtResult = ee.ExecuteDataTable(sqlCoCodeList, sqlParamsCoCodeList);
-    //    }
-
-    //    return dtResult;
-    //}
-    ///// <summary>
-    /////取得公司/網域名稱資訊SQL語法
-    ///// </summary>
-    ///// <param name="cocode"></param>
-    ///// <returns></returns>
-    //public DataTable GetB2BNameInfo(string cocode)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParams = new { cocode = cocode };
-    //        var sql = string.Format(@"
-    //                                SELECT B2BName, B2BUrl, AccountName, SubAccountName, 
-    //                                  ContactCoCode, ContactDeptNo, ContactDeptName,
-    //                                  ContactEmpNo, ContactEmpName, ContactEmail,SeqNo
-    //                                FROM FRM118_R1 
-    //                                WHERE COCODE = @cocode 
-    //                                ORDER BY B2BName
-    //                                ");
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
-    ///// <summary>
-    ///// 取得窗口人員 (取得公司別的群組資料SQL語法)
-    ///// </summary>
-    ///// <param name="CoCode"></param>
-    ///// <returns></returns>
-    //public DataTable GetContact(string cocode)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    // 取得窗口人員
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        var sqlParams = new { CoCode = cocode };
-    //        var sql = "";
-    //        if (cocode == "A")
-    //        {
-    //            sql = string.Format(@"
-    //                                    select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
-    //                                    from dcd003$master A, dcd002$master B 
-    //                                    where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode=:CoCode
-    //                                    and A.quitdate is null and A.estatus in ('1','2') 
-    //                                    order by A.deptno,A.empno
-    //                                ");
-    //        }
-    //        else
-    //        {
-    //            sql = string.Format(@"
-    //                                    select A.deptno, B.deptabbv, A.empno, A.empnamec, A.MAILBOX
-    //                                    from dcd003$master A, dcd002$master B 
-    //                                    where A.cocode=B.cocode and A.deptno=B.deptno and A.cocode =:CoCode 
-    //                                          and A.quitdate is null and A.estatus in ('1','2','3') 
-    //                                    order by A.estatus,A.deptno,A.empno
-
-    //                                ");
-    //        }
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
-
-
     #endregion
-
-
-
 
 }
