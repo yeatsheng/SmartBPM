@@ -1236,7 +1236,7 @@ function ReturnOriginalContractId(val, e, target) {
 }
 
 function linkContractCode(val, e, target) {
-    
+      
     $('#divhidContractCode').hide();
     var ContractuseTimes = '';   
     var tempData = $("#hfTempData").val();
@@ -1282,6 +1282,15 @@ function linkContractCode(val, e, target) {
     }
     
 }
+
+//function allowScanDocReadFiles(isAllow) {
+//    //if (isAllow === true) {
+//    //    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
+//    //    return;
+//    //}
+//    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+//    debugger
+//}
 
 
 

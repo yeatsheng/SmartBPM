@@ -179,7 +179,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20231213"></script>
+    <script src="../../scripts/eForm/eform010.js?202312141"></script>
 </head>
 <body>
     <form runat="server">
@@ -458,8 +458,8 @@
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>                  
-                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true"></uc3:uceFormFileUpload>                  
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="false"></uc3:ucUsereFormHistory>
+                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true" ReadOnly="true" ></uc3:uceFormFileUpload>                  
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="false" allowScanDocReadFiles="false"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
                          <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm010_caption", "說明：")%>
@@ -521,12 +521,24 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件  
-                //alert('test5');
-               /* TOPCO.allowFormReadFiles(true);*/
-                //  $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
-                allowScanDocReadFiles(false);
+               
+                TOPCOtest.allowBothScanReadFiles(false);
+                debugger
                 return DoTransaction(data, action);
             });
+
+            TOPCOtest = {
+                allowBothScanReadFiles: function (isAllow) {
+                    if (isAllow === true) {
+                        $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
+                        return;
+                    }
+                                        
+                    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+                         
+                    debugger
+                }//禁止/開放附加檔案下載
+            }
 
             validateMsg = {
                 IsGroupProjectValueY: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>",
@@ -550,14 +562,7 @@
                 return PreSiteURL;
             }
 
-            function allowScanDocReadFiles(isAllow) {
-                if (isAllow === true) {
-                    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
-                    return;
-                }
-                $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
-                debugger
-            }
+            
         </script>
     </form>
 </body>
