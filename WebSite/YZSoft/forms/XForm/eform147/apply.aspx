@@ -69,8 +69,9 @@
             lblApplyEmpNo_Left.Visible = false;
             lblProofreaderNo.Visible = false;
             lblApplyEmpNo_Right.Visible = false;
-            ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
+            //ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
             //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//變更需求時重撈案件類別
+
 
         }
 
@@ -89,26 +90,17 @@
 
         if (Request["did"] != null)//草稿
         {
-            hidCategory.Visible = false;//加上這個Category無儲存中文
-            ////草稿新增選項送單儲存
-            //hidCategory.Express = string.Format("javascript('CategoryExpress',{0})", ddlCategoryId.XDataBind);//類別
+            //1214新增
+            //同開單
+            hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);//加上CategoryValue案件類別
 
-
-            hidCategory.HiddenExpress = string.Format("javascript('newGetCategoryValue',{0})", ddlCategoryId.XDataBind);//類別去抓設計項目
-            //1204新增
-
-            hidEstimatedDeadline.HiddenExpress = string.Format("javascript('EstimatedDeadlineValue',{0})", txtEstimatedDeadline.XDataBind);
-
-            //草稿變更需求沒更新案件類別
-            //hidFormNeed.Express = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
-            //hidRequiredType.Express = string.Format("javascript('RequiredExpress',{0})", ddlRequiredTypeId.XDataBind);
-            hidCategory.Express = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
-            //hidRequiredType.Express = string.Format("javascript('RequiredExpress',{0})", ddlRequiredTypeId.XDataBind);
-            hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
+            hidCategory.HiddenExpress = string.Format("javascript('Category1214',{0})", ddlCategoryId.XDataBind);//類別
+            hidRequiredType.HiddenExpress = string.Format("javascript('RequiredType1214',{0})", ddlRequiredTypeId.XDataBind);
         }
-        else if (Request["tid"] != null) { //退件
-            //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
-            //ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
+        else if (Request["tid"] != null)
+        { //退件
+          //hidFormNeed.HiddenExpress = string.Format("javascript('FormNeedIdValueChange',{0})", rblFormNeedId.XDataBind);
+          //ddlCategoryId.HiddenExpress = string.Format("javascript('newGetFormNeedValue',{0})", rblFormNeedId.XDataBind);//11/27
         }
         else
         {
@@ -119,6 +111,8 @@
             hidCategory.HiddenExpress = string.Format("javascript('CategoryValueChange',{0})", ddlCategoryId.XDataBind);//類別
             hidRequiredType.HiddenExpress = string.Format("javascript('RequiredValueChange',{0})", ddlRequiredTypeId.XDataBind);
         }
+
+
 
         lblMark_Provide.Text = PageLangs.Get("EForm147_MarkProvide", "*圖片/照片：(請提供原始檔格式300dpi以上)");
         lbl_Brief.Text = PageLangs.Get("EForm147_lblBrief", "*請提供需求稿件簡報(文案、尺寸、使用情境)");
@@ -178,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231201001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231214001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -299,11 +293,11 @@
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                  <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onchange="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="CategoryId"></aspxform:XDropDownList>
+                                  <aspxform:XDropDownList ID="ddlCategoryId" runat="server" onchange="ddlCategoryIDChange(this)" class="form-select" aria-label="Default select example" DataTextField="Category" DataValueField="Category"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidCategory" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredName" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
+                                    <aspxform:XDropDownList ID="ddlRequiredTypeId" runat="server" class="form-select" aria-label="Default select example" DataTextField="RequiredTypeId" DataValueField="RequiredTypeId"></aspxform:XDropDownList>                               
                                 <aspxform:XTextBox ID="hidRequiredType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </td>
                                 <td class="tg-0pky table-light" style="background-color:white">

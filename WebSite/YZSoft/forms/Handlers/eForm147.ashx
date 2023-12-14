@@ -98,14 +98,45 @@ public class eForm147 : YZServiceHandler
    
     public object rblFormNeedIdonclickUSE(HttpContext context)
     {
-
         var yzReq = new YZRequest(context);
         var cacheName = yzReq.GetString("cacheName", "");
         var val = yzReq.GetString("newcocode");
         //return _frmSrv.Get147r1(val);
         return _frmSrv.GetR1TYPE(val);
-
     }
 
+    public object GetCategory(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var val = yzReq.GetString("newcocode", "");
 
+        return new CategoryData
+        {
+            success = true,
+            Category = _frmSrv.GetDraft_R1(val),
+        };
+    }
+    class CategoryData
+    {
+        public bool success { get; set; }
+        public string Category { get; set; }
+    }
+
+    public object GetRequiredType(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var val = yzReq.GetString("newcocode","");
+        return new RequiredTypeData
+        {
+            success = true,
+            RequiredType = _frmSrv.GetDraft_R3(val),
+        };
+    }
+    class RequiredTypeData
+    {
+        public bool success { get; set; }
+        public string RequiredType { get; set; }
+    }
 }

@@ -140,7 +140,7 @@ function approveDoTransaction(data, action) {
 }
 
 function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
-
+    debugger;
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
     debugger;
@@ -152,10 +152,25 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
     $('#ddlCategoryId select').append($('<option>').val('').text(''));
     //$('#ddlCategoryId select').empty().append($('<option>').val('').text(''));
 
-    for (var i = 0; i < options.length; i++) {
 
-        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    const englishToChineseMapping = {
+        'A': '實體輔銷',
+        'B': '數位輔銷',
+        'C': '商品包裝',
+        'D': '其他',
+        'E': '拍攝/錄影',
+        'F': '後製'
+    };
+
+    for (var i = 0; i < options.length; i++) {
+        const chineseText = englishToChineseMapping[options[i].Category] || options[i].Category;
+        $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(chineseText));
     }
+
+    //for (var i = 0; i < options.length; i++) {
+
+    //    $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(options[i].Category));
+    //}
 
 
 
@@ -499,6 +514,27 @@ function chkProvideMaterialIdValueChange(val, e, target) {
 
 
 function CategoryValueChange(val, e, target) {//案件類別(ABC)
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function Category1214(val, e, target) {//案件類別(ABC)
+  
+    var result = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetCategory&newcocode=' + val);
+    var CategoryVal = result.Category;
+    var selectElement = $("#ddlCategoryId select");
+    selectElement.find("option[value='" + val + "']").text(CategoryVal);
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+function RequiredType1214(val, e, target) {//案件類別(ABC)
+ 
+    var result = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetRequiredType&newcocode=' + val);
+    var GetRequiredTypeVal = result.RequiredType;
+    var selectElement = $("#ddlRequiredTypeId select");
+    selectElement.find("option[value='" + val + "']").text(GetRequiredTypeVal);
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
