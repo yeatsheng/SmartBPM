@@ -81,7 +81,7 @@ function delD1Row(obj) {
 function delD1RowONCE() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM218_D1');
-    var element36 = document.getElementById('ext-element-36');
+    var element36 = document.getElementById('ext-element-37');
     if (element36) {
         // 使用 closest 方法找到最接近的包含 span 的父元素
         var parentElement = element36.closest('tr');
@@ -229,7 +229,7 @@ function tempRemitDept(e, row, val) {
 
 function excludeDeptChange() {
     debugger;
-    delD1RowONCE();
+    delD1RowONCE();//刪除起始明細第一行
 
     if (tempRemitDeptRow === undefined) return;
 
@@ -249,8 +249,11 @@ function excludeDeptChange() {
     grid.Blocks[index].Eles[2].setValue(deptabbv);
     grid.Blocks[index].Eles[3].setValue(empno);
     grid.Blocks[index].Eles[4].setValue(empnamec);
-    
 
+    var inputTempAmtValue = $('#ext-element-20').val();
+    grid.Blocks[index].Eles[5].setValue(inputTempAmtValue);//塞入金額
+
+    $('#ext-element-20').val('');//金額
     $('#atcRemitDept').find('input').val('');
 
     calculateTotal()

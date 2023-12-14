@@ -147,16 +147,20 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm218_MailTypeID", "單筆")%>
                             </div>
-                        <div class="col-4 ContentB">
+                        <div class="col-6 ContentB">
                               <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" ValueField="deptno" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
-                              <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
+                       <div class="col-2 ContentA AlignL">
+                            <%=PageLangs.Get("EForm218_MailTypeID", "金額")%>：
+                           </div>
+                            <aspxform:XTextBox id="txtTempAmt" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>                             
+                            <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
                         </div>
 
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm218_MailTypeID", "批次")%>
                             </div>
 
-                        <div class="col-4 ContentB">
+                        <div class="col-2 ContentB">
                             <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="請選擇檔案"  Width="100px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt">
           </aspxform:XExcelDataImportButton>
                             </div>
