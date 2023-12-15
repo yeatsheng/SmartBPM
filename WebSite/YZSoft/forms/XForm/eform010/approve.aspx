@@ -458,7 +458,7 @@
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>                  
-                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true" ReadOnly="true" ></uc3:uceFormFileUpload>                  
+                    <uc3:uceFormFileUpload ID="uceBothScanDoc" runat="server"  IsShowUploader="true" ReadOnly="true" AfterReady="allowBothScanReadFiles"></uc3:uceFormFileUpload>                  
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" IsShowOptionFiles="false" allowScanDocReadFiles="false"></uc3:ucUsereFormHistory>
 
                     <div id="divFirstCaption" runat="server">
@@ -527,19 +527,6 @@
                 return DoTransaction(data, action);
             });
 
-            TOPCOtest = {
-                allowBothScanReadFiles: function (isAllow) {
-                    if (isAllow === true) {
-                        $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
-                        return;
-                    }
-                                        
-                    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
-                         
-                    debugger
-                }//禁止/開放附加檔案下載
-            }
-
             validateMsg = {
                 IsGroupProjectValueY: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectY","是") %>",
                 IsGroupProjectValueN: "<%= PageLangs.Get("EForm010_Msg_IsGroupProjectN","否") %>",
@@ -561,7 +548,6 @@
                 var PreSiteURL = '<%= System.Configuration.ConfigurationManager.AppSettings["PreSiteURL"] %>';
                 return PreSiteURL;
             }
-
             
         </script>
     </form>
