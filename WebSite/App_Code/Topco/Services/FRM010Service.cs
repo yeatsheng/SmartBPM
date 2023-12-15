@@ -651,6 +651,8 @@ public class FRM010Service
         }
     }
 
+ 
+
     /// <summary>
     /// 取得專案簽核的簽核資訊
     /// </summary>
@@ -751,6 +753,65 @@ public class FRM010Service
             msgresult = empnos;
 
         return msgresult;
+    }
+
+    /// <summary>
+    /// 取得蘇州專案簽核人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetZProjectData(Form010Data formData, UserInfoModel loginUser)
+    {
+        var nextUser = "";
+        List<string> applylist = new List<string>();
+        List<string> projempnolist = new List<string>();
+        applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        string projData = "";
+        if (!string.IsNullOrEmpty(formData.FRM010.ProjNo))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SJDBConnString))
+            {
+                var sql = string.Format(@"
+                        SELECT DISTINCT A.PROJNO, A.EMPNO, C.EMPNAMEC, A.ADM_RANK 
+                         FROM DPJ236 A, DPJ200 B, DCD003 C 
+                          WHERE A.COCODE=B.COCODE AND A.PROJNO=B.PROJNO 
+                            AND A.COCODE=C.COCODE AND A.EMPNO=C.EMPNO 
+                            AND (RTRIM(C.QUITDATE) IS NULL OR C.QUITDATE >=TO_CHAR(SYSDATE,'YYYYMMDD')) 
+                            AND B.STATUS='N' AND RTRIM(B.ACLOSEDATE) IS NULL 
+                            AND A.ADM_RANK IN ('2','3') 
+                            AND A.START_DATE <= TO_CHAR(SYSDATE,'YYYYMMDD') 
+                            AND (RTRIM(A.END_DATE) IS NULL OR A.END_DATE >= TO_CHAR(SYSDATE,'YYYYMMDD')) 
+                            AND A.STATUS='N' 
+                            AND A.PROJNO='{0}' 
+                                     ", formData.FRM010.ProjNo);
+
+                var dt = ee.ExecuteDataTable(sql);
+
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        if (!string.IsNullOrEmpty(dt.Rows[i]["EMPNO"].ToString().Trim()))
+                        {
+                            projData += dt.Rows[i]["EMPNO"].ToString().Trim() + ";";
+                        }
+                    }
+
+                }
+
+                projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
+
+                List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+                var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
+                projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
+                var projempno = string.Join(";", projlist);
+                nextUser = projempno;
+            }
+         
+        }
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
     }
 
 }

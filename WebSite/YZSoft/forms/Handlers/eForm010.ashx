@@ -32,6 +32,19 @@ public class eForm010 : YZServiceHandler
         var result = new FRM010DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
+        
+        string proJempID = "";
+        var coCode = context.Request.QueryString["cocode"];
+
+        if(coCode=="Z" && !string.IsNullOrEmpty(formData.FRM010.ProjNo))
+        {
+            proJempID = _frmSrv.GetZProjectData(formData, LoginUser);
+        }
+        if((coCode=="H"||coCode=="H01") && !string.IsNullOrEmpty(formData.FRM010.ProjNo))
+        {
+            proJempID = _frmSrv.GetAllUsersInStationP(formData,LoginUser);
+        }
+
         switch (bpStation)
         {
             case "B":
@@ -41,14 +54,16 @@ public class eForm010 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
             case "P":
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData,LoginUser);
+                result.DestinationUserP = proJempID;
+                
                 break;
             case "Finish":
                 break;
             default:
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData,LoginUser);
+                result.DestinationUserP = proJempID;
+                
                 break;
         }
 
@@ -245,7 +260,7 @@ public class eForm010 : YZServiceHandler
         return tResult;
     }
 
-        /// <summary>
+    /// <summary>
     /// 取得合約表單業務人員
     /// </summary>
     /// <param name="context"></param>
@@ -292,7 +307,7 @@ public class eForm010 : YZServiceHandler
         var coCode = context.Request.QueryString["cocode"];
         var ContractCode = context.Request.QueryString["ContractCode"];
         var SignetStatus = context.Request.QueryString["SignetStatus"];
-            
+
         string tResult = "";
 
         DataTable UpDateConTractDT =_frmSrv.UpDateConTract(coCode,ContractCode,SignetStatus);
@@ -324,7 +339,7 @@ public class eForm010 : YZServiceHandler
         return SealID;
     }
 
-        /// <summary>
+    /// <summary>
     /// 取得上海(T)人事承辦
     /// </summary>
     /// <param name="context"></param>
@@ -343,4 +358,29 @@ public class eForm010 : YZServiceHandler
 
         return HRID;
     }
+
+
+    ///// <summary>
+    ///// 取得蘇州專案人員
+    ///// </summary>
+    ///// <param name="context"></param>
+    ///// <returns></returns>
+    //public string GetZProjectData(HttpContext context)
+    //{
+    //    var coCode = context.Request.QueryString["cocode"];
+    //    var proJno = context.Request.QueryString["projno"];
+    //    string proJempID = "";
+
+    //    DataTable GetGetZProjectDT = _frmSrv.GetZProjectData(proJno);
+
+    //    if (GetGetZProjectDT.Rows.Count > 0)
+    //    {
+    //        for (int i = 0; i < GetGetZProjectDT.Rows.Count; i++)
+    //        {
+    //            proJempID += GetGetZProjectDT.Rows[i]["EMPNO"].ToString().Trim()+";";
+    //        }
+    //    }
+
+    //    return proJempID;
+    //}
 }

@@ -10,7 +10,7 @@
     debugger
     $.ajax({
         type: 'Post',
-        url: '../../Handlers/eForm010.ashx?DateFormat=text&method=DoTransaction',
+        url: '../../Handlers/eForm010.ashx?DateFormat=text&method=DoTransaction&cocode=' + coCode + '',
         async: false,
         data: JSON.stringify(data['FormData']),
         success: function (result) {
@@ -1283,14 +1283,6 @@ function linkContractCode(val, e, target) {
     
 }
 
-//function allowScanDocReadFiles(isAllow) {
-//    //if (isAllow === true) {
-//    //    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
-//    //    return;
-//    //}
-//    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
-//    debugger
-//}
 
 
 
