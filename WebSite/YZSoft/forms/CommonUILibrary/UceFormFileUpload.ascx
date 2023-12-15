@@ -17,6 +17,7 @@
 </style>
 <script>
     if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
+    if (TOPCO.AfterReady === undefined) TOPCO.AfterReady = {};
 
     TOPCO.HandlerUploadDelBtn = {};
     TOPCO.HandlerUploadDelBtn["<%= this.ID %>"] = function (files, target) {
@@ -67,4 +68,5 @@
             }
         });
     };
+    TOPCO.AfterReady["<%= this.ID %>"] = <%= AfterReady %>;
 </script>

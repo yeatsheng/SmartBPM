@@ -1,5 +1,5 @@
 ﻿function DoTransaction(data, action) {
-   
+
     TOPCO.tempData = data;
     if (!validation(data)) return false;
     TOPCO.showLoading();
@@ -24,7 +24,7 @@
                     doTransactionresult = false;
                     return;
                 }
-               
+
                 TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
@@ -40,13 +40,13 @@
             return false;
         }
     });
-  
+
     var divchkROCIdJS = document.getElementById('divchkROCId');
 
     if (divchkROCIdJS != undefined) {
 
         if (divchkROCIdJS.style.display != "none") {
-            
+
             var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
             var ischkROCIdItem1Checked = chkROCIdItem1.checked;
 
@@ -64,7 +64,7 @@
                 OriginalContractJS += validateMsg['OriginalContractValue2'];
             }
             if (!ischkROCIdItem1Checked && !ischkROCIdItem2Checked) {
-                
+
                 alert(validateMsg['OriginalContractValue3']);
                 return false;
             }
@@ -84,9 +84,9 @@
             TOPCO.setFormValue('FRM010', 'DestinationUserD', destinationuserD);
         }
     }
-   
-    var FormName='';
-    
+
+    var FormName = '';
+
     if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
 
         if (frm010['ReturnOriginalContractId'].includes("2") && action == '送件') {
@@ -96,7 +96,7 @@
                 TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FormName);
                 TOPCO.setFormValue('FRM010', 'Gist', validateMsg['ReminderValue'] + frm010['Gist']);
             }
-         
+
         }
     }
     if (bpStation == '') {
@@ -104,9 +104,9 @@
         FormName = validateMsg['FormNameValue'] + '(' + coCode + ')' + $('#txtGist input').val();
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FormName);
     }
-    
 
-  debugger
+
+    debugger
     return true;
 }
 function validation(data) {
@@ -118,16 +118,16 @@ function validation(data) {
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
-        
+
         //沒選擇簽核類別
         if (frm010['ApproveType'] == '') {
             msg += (validateMsg['uctApproveTypeValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') {
-                result = false;               
+                result = false;
                 alert(msg);
             }
-         
+
         }
         //選擇專案但沒選專案編號
         else if (frm010['ApproveType'] == 'PRJ' && frm010['ProjNo'] == '') {
@@ -137,7 +137,7 @@ function validation(data) {
                 result = false;
                 alert(msg);
             }
-      
+
         }
         //簽核類別後欄位依序檢核
         else {
@@ -154,13 +154,13 @@ function validation(data) {
         //    result = false;
         //    alert(validationD1(data));
         //}
-      //  return result;
+        //  return result;
     }
     var SealUseMethodIdItem = frm010.SealUseMethodId;
-    
-        
+
+
     if (SealUseMethodIdItem == '2') {
-        
+
         if ($('#dtpBorrowDate input').val() == "") {
 
             msg += (validateMsg['BorrowDateValue'] + '\n');
@@ -176,23 +176,23 @@ function validation(data) {
         var borrowDate = new Date($('#dtpBorrowDate input').val());
         var expectedReturnDate = new Date($('#dtpExpectedReturnDate input').val());
 
-        if (expectedReturnDate < borrowDate) {          
+        if (expectedReturnDate < borrowDate) {
             msg += (validateMsg['CompareDatesValue'] + '\n');
             result = false;
         }
 
-    } 
-  
+    }
+
 
     if ($('#ddlDocumentTypeId select').val() == '7') {
-        
+
         if ($('#txtCustomerName input').val() == '') {
 
             msg += (validateMsg['CustomerNameValue'] + '\n');
             result = false;
         }
 
-        if($('#divInvoiceDate input').val() == "") {
+        if ($('#divInvoiceDate input').val() == "") {
 
             msg += (validateMsg['InvoiceDateValue'] + '\n');
             result = false;
@@ -244,7 +244,7 @@ function validation(data) {
         msg += (validateMsg['GistValue'] + '\n');
         result = false;
     }
-    
+
     if ($('#ddlDocumentTypeId select').val() == '14') {
 
         if ($('#txtDocumentType_OtherDesc input').length > 0 && $('#txtDocumentType_OtherDesc input').val().trim() == '') {
@@ -254,7 +254,7 @@ function validation(data) {
         }
     }
 
-    
+
 
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
@@ -273,15 +273,15 @@ function validation(data) {
             result = false;
         }
     }
-    
+
     var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
     var coCode = YZSoft.LoginUser.CoCode;
     var targresultJS = '';
     var GetContractCode = $('#hidContractCode input').val();
-    
+
     if (atcAttachForm != "" && atcAttachForm != undefined) {
-      
-         
+
+
 
         var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
 
@@ -295,7 +295,7 @@ function validation(data) {
             targresultJS = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
 
         }
-     
+
     }
 
     if (bpStation == '') {
@@ -317,7 +317,7 @@ function validation(data) {
                 result = false;
             }
 
-           
+
         }
         else {
 
@@ -347,16 +347,16 @@ function validation(data) {
             }
         }
 
-        if ($('#ddlDocumentTypeId select').val() == '14'){
+        if ($('#ddlDocumentTypeId select').val() == '14') {
 
             if (confirm(validateMsg['ConFirmContractValue']) == true) {
-                
+
             } else {
 
                 result = false;
             }
         }
-        
+
     }
 
 
@@ -386,7 +386,7 @@ function validation(data) {
                     }
                 }
 
-          
+
                 if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1')) {
                     if (targetresult == '106') {
 
@@ -404,7 +404,7 @@ function validation(data) {
 
                     }
                 }
-                
+
             }
         }
     }
@@ -412,9 +412,9 @@ function validation(data) {
     if (bpStation == 'FINISH') {
 
         if (msg == '') {
-                   
+
             if (SealUseMethodIdItem == '2') {
-                             
+
                 if ($('#dtpReturnDate input').val() == '') {
                     msg += (validateMsg['SealCustodianValue'] + '\n');
                     result = false;
@@ -422,13 +422,13 @@ function validation(data) {
                 else {
 
                     //var borrowDate = new Date($('#dtpBorrowDate input').val());
-                    var borrowDateContainer = document.getElementById('lblBorrowDate');                  
-                    var dateSpan = borrowDateContainer.querySelector('span');                    
+                    var borrowDateContainer = document.getElementById('lblBorrowDate');
+                    var dateSpan = borrowDateContainer.querySelector('span');
                     var date = dateSpan.textContent;
                     var borrowDate = new Date(date);
 
                     var ReturnDate = new Date($('#dtpReturnDate input').val());
-                   
+
                     if (ReturnDate < borrowDate) {
                         msg += (validateMsg['CompareDatesValue2'] + '\n');
                         result = false;
@@ -453,7 +453,7 @@ function validation(data) {
     }
 
     if (bpStation == 'FINISHLEGAL') {
-      
+
         $.ajax({
             type: 'Get',
             url: '../../Handlers/eForm010.ashx?method=UpDateConTract&cocode=' + coCode + '&ContractCode=' + GetContractCode + '&SignetStatus=6',
@@ -469,7 +469,7 @@ function validation(data) {
 
 
     if (bpStation == 'K') {
-        
+
         var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
         var ischkROCIdItem1Checked = chkROCIdItem1.checked;
 
@@ -483,8 +483,8 @@ function validation(data) {
             }
         }
     }
-    
-    
+
+
     if (msg != '') alert(msg);
 
     return result;
@@ -493,7 +493,7 @@ function validation(data) {
 
 
 function SealTypeChange(val, e, target) {
-    
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
 
     var tempData = $("#hfTempData").val();
@@ -501,18 +501,18 @@ function SealTypeChange(val, e, target) {
     var coCode;
     if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
         data = JSON.parse(tempData);
-         coCode = data.APP_EFORM_COMMON.Cocode;
+        coCode = data.APP_EFORM_COMMON.Cocode;
     }
     else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
         //退件的處理方式
         data = Ext.decode(tempData);
-         coCode = data.APP_EFORM_COMMON.Cocode;
+        coCode = data.APP_EFORM_COMMON.Cocode;
     }
     else {
 
-         coCode = YZSoft.LoginUser.CoCode;
+        coCode = YZSoft.LoginUser.CoCode;
     }
-    
+
 
     var DocumentTypelist = '';
     var GetDocumentTypeID = '';
@@ -562,7 +562,7 @@ function SealTypeChange(val, e, target) {
         chkchkIsGroupProjectJS.removeAttribute('disabled');
         debugger
         if (val == '11' || val == '12' || val == '13') {
-                    
+
             chkIsAddInvoiceSealJS.setAttribute('disabled', 'disabled');
             chkIsAddOtherSealJS.setAttribute('disabled', 'disabled');
 
@@ -585,7 +585,7 @@ function SealTypeChange(val, e, target) {
                 chkchkIsGroupProjectJS.removeAttribute('disabled');
             }
         }
-              
+
         if (val == '14') {
 
             chkIsAddOtherSealJS.setAttribute('disabled', 'disabled');
@@ -609,7 +609,7 @@ function SealTypeChange(val, e, target) {
             var SealID = '';
             $.ajax({
                 type: 'Get',
-                url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode ,
+                url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
                 async: false,
                 success: function (result) {
                     var data = JSON.parse(result);
@@ -619,7 +619,7 @@ function SealTypeChange(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            
+
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
@@ -639,11 +639,11 @@ function SealTypeChange(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            
+
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + HRID + "");
         }
-        
+
     }
 
     if ($('#ddlSealTypeId select').val() == '7') {
@@ -656,7 +656,7 @@ function SealTypeChange(val, e, target) {
     }
 
     if ($('#ddlDocumentTypeId select').val() == '7') {
-       
+
         $('#divCustomerName').show();
         $('#divInvoiceDate').show();
         $('#divInvoiceNo').show();
@@ -700,7 +700,7 @@ function DocumentTypeChange(val, e, target) {
 }
 
 function lblIsGroupProjecttran(val, e, target) {
-    
+
     if (validateMsg === undefined) return true;
 
     var IsGroupProjectValueY = '';
@@ -717,7 +717,7 @@ function lblIsGroupProjecttran(val, e, target) {
 
         $('#lblIsGroupProject').text(IsGroupProjectValueY)
     }
-    
+
 }
 function SealUseMethodChange(val, e, target) {
 
@@ -731,24 +731,24 @@ function SealUseMethodChange(val, e, target) {
     if (val == '1') {
 
         $('#hidSealUseMethod input').val(SealUseMethodMultilingual(val))
-              
+
         dtpBorrowDate.classList.add('yz-xform-field-disabled');
         dtpExpectedReturnDate.classList.add('yz-xform-field-disabled');
     }
     if (val == '2') {
 
         $('#hidSealUseMethod input').val(SealUseMethodMultilingual(val))
-     
+
         dtpBorrowDate.classList.remove('yz-xform-field-disabled');
         dtpExpectedReturnDate.classList.remove('yz-xform-field-disabled');
-    
+
     }
-    
+
     $('#divSealUseMethod').hide();
 }
 
 function OriginalContractChange(val, e, target) {
-    
+
 }
 
 //附加表單的檔案下載資訊處理完後
@@ -757,25 +757,25 @@ function afterShowUpFiles(files) {
     var $btnUpload = $('#uceFormFileUpload_attAttachFiles input[type="file"]');
     $btnUpload.removeAttr('disabled');//移除按鈕鎖定
     var hfIsReject = $("#hfIsReject").val();
-  
+
     if (hfIsReject != 'Y') {
         //選擇的附加表單沒有附加檔案或是有出現狀況時，什麼都不做
         if (files === undefined || files.length === 0) return;
 
         TOPCO.clearUploadFiles();//清空當前表單的附加檔案
         $btnUpload.attr('disabled', true);//加入按鈕鎖定
-        
+
     }
-   
+
     //TODO 其他事情
 }
 
 function formSelectedValueChanged(obj, selectedRow, selectedText) {
-    
+
     //isShowOptionFiles = false; <= 關閉檔案帶入
     var coCode = YZSoft.LoginUser.CoCode;
     var ApplyEmpNo = YZSoft.LoginUser.Account;
-    
+
     var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
     var ContractCode = '';
     var LSID = '';
@@ -797,7 +797,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     if (ContractCode == '') {
 
         isShowOptionFiles = false;
-      
+
     }
     else {
         isShowOptionFiles = true;
@@ -844,134 +844,134 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
         let str = $('#ucSelectCoSign_macCoSign').val();
 
-        if (ApplyEmpNo == SalesID) { SalesID = '';}
-        
+        if (ApplyEmpNo == SalesID) { SalesID = ''; }
+
         if (str.includes(SealID)) {
 
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + str + LSID +':'+ SalesID+ "");
+            TOPCO.appendCosignUsers("" + str + LSID + ':' + SalesID + "");
         } else {
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + LSID +':'+ SalesID+ "");
+            TOPCO.appendCosignUsers("" + LSID + ':' + SalesID + "");
         }
 
         $('#hidLegalEmpNo input').val(LSID);
         $('#hidSalesmanEmpNo input').val(SalesID);
 
-            var targetresult = '';
-                           
-                    if (atcAttachForm != "" && atcAttachForm != undefined) {
+        var targetresult = '';
 
-                        var coCode = YZSoft.LoginUser.CoCode;
-                        var ContractCodeJS = '';
-                        var ContractuseTimes = '';
-                        var ChecklatestContract = '';
+        if (atcAttachForm != "" && atcAttachForm != undefined) {
 
-                        if (coCode != "" && coCode != undefined) {
+            var coCode = YZSoft.LoginUser.CoCode;
+            var ContractCodeJS = '';
+            var ContractuseTimes = '';
+            var ChecklatestContract = '';
 
-                            $.ajax({
-                                type: 'Get',
-                                url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
-                                async: false,
-                                success: function (result) {
-                                    var data = JSON.parse(result);
-                                    ContractuseTimes = data;
-                                    return data.success;
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                }
-                            });
+            if (coCode != "" && coCode != undefined) {
+
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/eForm010.ashx?method=CountContractUse&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
+                    async: false,
+                    success: function (result) {
+                        var data = JSON.parse(result);
+                        ContractuseTimes = data;
+                        return data.success;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                    }
+                });
 
 
-                            $.ajax({
-                                type: 'Get',
-                                url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
-                                async: false,
-                                success: function (result) {
-                                    var data = JSON.parse(result);
-                                    ChecklatestContract = data;
-                                    return data.success;
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                }
-                            });
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
+                    async: false,
+                    success: function (result) {
+                        var data = JSON.parse(result);
+                        ChecklatestContract = data;
+                        return data.success;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                    }
+                });
 
-                            $.ajax({
-                                type: 'Get',
-                                url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
-                                async: false,
-                                success: function (result) {
-                                    var data = JSON.parse(result);
-                                    ChecklatestContract = data;
-                                    return data.success;
-                                },
-                                error: function (jqXHR, textStatus, errorThrown) {
-                                }
-                            });
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
+                    async: false,
+                    success: function (result) {
+                        var data = JSON.parse(result);
+                        ChecklatestContract = data;
+                        return data.success;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                    }
+                });
+            }
+
+
+            if (parseInt(ContractuseTimes) > 0) {
+                isShowOptionFiles = false;
+                $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
+                $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
+                alert(validateMsg['ContractUsageCountValue'] + '\n');
+
+            }
+            else {
+
+                if (ChecklatestContract != "" && ChecklatestContract != undefined) {
+
+                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
+
+                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
+
+                    if (isEnglishLetter) {
+                        var result = atcAttachForm.replace(/^[^.]*\./, '');
+                        targetresult = result.substring(0, 3);
+
+                    } else {
+                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
+
+                    }
+
+                    if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
+                        if (ContractuseTimes == '') { ContractuseTimes = '0' };
+
+                        $('#divContractCode').show();
+                        document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCode + '[' + ContractuseTimes + ']';
+
+                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
+                        link.removeAttribute('disabled');
+                        var PreSiteURL = GetPreSiteURL();
+                        if (PreSiteURL != "" && PreSiteURL != undefined) {
+
+                            link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCode;
                         }
-                      
-                        
-                        if (parseInt(ContractuseTimes) > 0) {
-                                isShowOptionFiles = false;
-                                $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
-                                $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
-                                alert(validateMsg['ContractUsageCountValue'] + '\n');
-
-                            }
-                            else {
-                                
-                                if (ChecklatestContract != "" && ChecklatestContract != undefined) {
-
-                                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-                                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                                    if (isEnglishLetter) {
-                                        var result = atcAttachForm.replace(/^[^.]*\./, '');
-                                        targetresult = result.substring(0, 3);
-
-                                    } else {
-                                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
-                                    }
-
-                                    if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
-                                        if (ContractuseTimes == '') { ContractuseTimes = '0' };
-                                        
-                                        $('#divContractCode').show();
-                                        document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = ContractCode + '[' + ContractuseTimes + ']';
-
-                                        var link = document.getElementsByClassName('yz-xform-field-hyperlink')[0];
-                                        link.removeAttribute('disabled');
-                                        var PreSiteURL = GetPreSiteURL();
-                                        if (PreSiteURL != "" && PreSiteURL != undefined) {
-                                            
-                                            link.href = PreSiteURL + '/TopcoContract2/post.Gate.wgx?plugin=Topco.Contract.ContractEdit,Topco.Contract&cocode=A&qsCocode=' + coCode + '&qsCode=' + ContractCode;
-                                        }
-                                    }
-                                    else {
-
-                                        $('#divContractCode').hide();
-                                    }
-                                } else {
-                                    isShowOptionFiles = false;
-                                    $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
-                                    $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
-                                    alert(validateMsg['ChecklatestContractValue'] + '\n');
-
-                                }
-                            }
-                       
                     }
                     else {
 
                         $('#divContractCode').hide();
                     }
-                
-           
+                } else {
+                    isShowOptionFiles = false;
+                    $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
+                    $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
+                    alert(validateMsg['ChecklatestContractValue'] + '\n');
+
+                }
+            }
+
+        }
+        else {
+
+            $('#divContractCode').hide();
+        }
+
+
     }
 
-   
+
 }
 
 function BorrowDateformat(val, e, target) {
@@ -1002,7 +1002,7 @@ function BorrowDateformat(val, e, target) {
 
         $('#divBorrowDate').hide();
     }
-  
+
 }
 
 function ExpectedReturnDateformat(val, e, target) {
@@ -1015,7 +1015,7 @@ function ExpectedReturnDateformat(val, e, target) {
             var originalValueElement = lblExpectedReturnDateElement.querySelector('.yz-xform-field-ele.yz-xform-field-label');
             var originalValue = originalValueElement.textContent;
             if (originalValue != '') {
-                
+
                 var date = new Date(originalValue);
 
                 var year = date.getFullYear();
@@ -1027,9 +1027,9 @@ function ExpectedReturnDateformat(val, e, target) {
                 originalValueElement.textContent = formattedValue;
             }
         } else {
-            
+
             console.log('Value not found.');
-           
+
         }
     }
     else {
@@ -1059,11 +1059,11 @@ function ReturnDateformat(val, e, target) {
             }
         } else {
             console.log('Value not found.');
-            
+
         }
     } else {
         $('#divReturnDate').hide();
-        
+
     }
 
     if (bpStation == 'FINISH') {
@@ -1075,7 +1075,7 @@ function ReturnDateformat(val, e, target) {
 }
 
 function CustomerName(val, e, target) {
-    
+
     if (val != '') {
 
         $('#divCustomerName').show();
@@ -1084,7 +1084,7 @@ function CustomerName(val, e, target) {
 
         $('#divCustomerName').hide();
     }
-    
+
 }
 
 function InvoiceDateformat(val, e, target) {
@@ -1127,7 +1127,7 @@ function InvoiceNo(val, e, target) {
 
         $('#divInvoiceNo').hide();
     }
-    
+
 }
 
 function SealType_OtherDesc(val, e, target) {
@@ -1140,16 +1140,16 @@ function SealType_OtherDesc(val, e, target) {
 
         $('#divSealType_OtherDesc').hide();
     }
-    
+
 }
 
 
 
 function IsAddOtherSeal(val, e, target) {
-    
+
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
-    
+
     if (ischkIsAddOtherSealChecked) {
         $('#divAddOtherSealDesc').show();
         var coCode = YZSoft.LoginUser.CoCode;
@@ -1168,7 +1168,7 @@ function IsAddOtherSeal(val, e, target) {
                 error: function (jqXHR, textStatus, errorThrown) {
                 }
             });
-            
+
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + "");
         }
@@ -1181,7 +1181,7 @@ function IsAddOtherSeal(val, e, target) {
 
 function RecedeTXN(data) {
 
-    
+
     var bpStation = $("#hidBpStation").val();
     var coCode = YZSoft.LoginUser.CoCode;
     var GetContractCode = $('#hidContractCode input').val();
@@ -1209,9 +1209,9 @@ function ReturnOriginalContractId(val, e, target) {
     var tempData = $("#hfTempData").val();
     var data;
 
-    var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]'); 
+    var chkROCIdItem1 = document.querySelector('input[name="chkROCIdItem1"]');
     var chkROCIdItem2 = document.querySelector('input[name="chkROCIdItem2"]');
-   
+
     if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
         data = Ext.decode(tempData);
     }
@@ -1223,22 +1223,22 @@ function ReturnOriginalContractId(val, e, target) {
                 chkROCIdItem1.checked = true;
             }
         }
-        
+
         if (data.FRM010.ReturnOriginalContractId.includes("2")) {
 
             if (chkROCIdItem2) {
                 chkROCIdItem2.checked = true;
             }
         }
-        
+
     }
 
 }
 
 function linkContractCode(val, e, target) {
-      
+
     $('#divhidContractCode').hide();
-    var ContractuseTimes = '';   
+    var ContractuseTimes = '';
     var tempData = $("#hfTempData").val();
     if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
         var data = Ext.decode(tempData);
@@ -1280,14 +1280,18 @@ function linkContractCode(val, e, target) {
             $('#divContractCode').hide();
         }
     }
-    
+
 }
 
 
+function allowBothScanReadFiles() {
+    //雙方用印後文件掃描檔上傳BPM檔案資訊完全載入後觸發函式
+    var isAllow = TOPCO.getBPStation() == 'K'
 
+    if (isAllow === true) {
+        $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
+        return;
+    }
 
-
-
-
-
-
+    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+}

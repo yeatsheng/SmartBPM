@@ -344,6 +344,8 @@ Ext.define('YZSoft.forms.field.Attachments', {
                 if (TOPCO.ShowUploaderInfo === undefined || TOPCO.ShowUploaderInfo[matchCrlId] === undefined) return;
 
                 TOPCO.ShowUploaderInfo[matchCrlId](action.result.files, me.dom);
+
+                if(typeof (TOPCO.AfterReady[matchCrlId]) === 'function') TOPCO.AfterReady[matchCrlId]();
             },
             failure: function (action) {
                 me.updateValue();
