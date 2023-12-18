@@ -32,7 +32,7 @@ public class eForm010 : YZServiceHandler
         var result = new FRM010DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-        
+
         string proJempID = "";
         var coCode = context.Request.QueryString["cocode"];
 
@@ -55,7 +55,7 @@ public class eForm010 : YZServiceHandler
                 break;
             case "P":
                 result.DestinationUserP = proJempID;
-                
+
                 break;
             case "Finish":
                 break;
@@ -63,7 +63,7 @@ public class eForm010 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserP = proJempID;
-                
+
                 break;
         }
 
@@ -360,27 +360,17 @@ public class eForm010 : YZServiceHandler
     }
 
 
-    ///// <summary>
-    ///// 取得蘇州專案人員
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns></returns>
-    //public string GetZProjectData(HttpContext context)
-    //{
-    //    var coCode = context.Request.QueryString["cocode"];
-    //    var proJno = context.Request.QueryString["projno"];
-    //    string proJempID = "";
+    public string Checklegal(HttpContext context)
+    {
+        var coCode = context.Request.QueryString["cocode"];
+        var empno = context.Request.QueryString["empno"];
+        bool islegal = _frmSrv.Checklegal(coCode,empno);
+        string tResult = "";
+        if (islegal) { tResult = "allowed"; }
 
-    //    DataTable GetGetZProjectDT = _frmSrv.GetZProjectData(proJno);
+        return tResult;
+    }
 
-    //    if (GetGetZProjectDT.Rows.Count > 0)
-    //    {
-    //        for (int i = 0; i < GetGetZProjectDT.Rows.Count; i++)
-    //        {
-    //            proJempID += GetGetZProjectDT.Rows[i]["EMPNO"].ToString().Trim()+";";
-    //        }
-    //    }
 
-    //    return proJempID;
-    //}
+
 }

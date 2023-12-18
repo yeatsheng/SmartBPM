@@ -420,8 +420,7 @@ function validation(data) {
                     result = false;
                 }
                 else {
-
-                    //var borrowDate = new Date($('#dtpBorrowDate input').val());
+                    
                     var borrowDateContainer = document.getElementById('lblBorrowDate');
                     var dateSpan = borrowDateContainer.querySelector('span');
                     var date = dateSpan.textContent;
@@ -1286,12 +1285,38 @@ function linkContractCode(val, e, target) {
 
 function allowBothScanReadFiles() {
     //雙方用印後文件掃描檔上傳BPM檔案資訊完全載入後觸發函式
-    var isAllow = TOPCO.getBPStation() == 'K'
+    //var isAllow = TOPCO.getBPStation() == 'K'
 
-    if (isAllow === true) {
-        $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
-        return;
+    //if (isAllow === true) {
+    //    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
+    //    return;
+    //}
+    var tempData = $("#hfTempData").val();
+    var data;
+   
+    var EmpNo = YZSoft.LoginUser.Account;
+    var tResult = "";
+    if ($("#hfTempData").val() != "" && $("#hfTempData").val() != undefined) {
+        data = Ext.decode(tempData);
     }
+    var coCode = data.APP_EFORM_COMMON.Cocode;
+    if (coCode != "" && coCode != undefined) {
 
-    $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=Checklegal&cocode=' + coCode + '&empno=' + EmpNo,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                tResult = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
+    debugger
+    if (tResult != 'allowed') {
+        $('#uceBothScanDoc_attAttachFiles').find('a').removeClass('link');
+    }
 }
