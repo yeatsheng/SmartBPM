@@ -36,10 +36,10 @@
         lblRemitEmpNo.XDataBind = lblRemitEmpNo.GetBPMBindingString(d1Table);
         lblRemitEmpName.XDataBind = lblRemitEmpName.GetBPMBindingString(d1Table);
         lblAmt.XDataBind = lblAmt.GetBPMBindingString(d1Table);
-        
+
         #endregion
 
-
+        XExcelDataExportButton1.ToolTip = "我是匯出檔案名稱";
     }
 
 
