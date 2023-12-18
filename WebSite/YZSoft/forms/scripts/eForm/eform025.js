@@ -107,6 +107,7 @@ function validation(data) {
 
 
 function NoticeImportantChange(val, e, target) {
+    $("#tdImportantConfirm").attr('style', 'color:blue');
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '1') {
         $('#tbImportant').removeClass('d-none');

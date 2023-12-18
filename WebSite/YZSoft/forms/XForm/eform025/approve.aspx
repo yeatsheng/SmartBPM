@@ -54,6 +54,7 @@
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
+            uceFormComment.Visible = false;
         }
         if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
         {
