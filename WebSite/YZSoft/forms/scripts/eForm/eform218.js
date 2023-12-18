@@ -272,3 +272,7 @@ function rblSalaryKindIdValueChange(val, e, target) {
     return true;
 }
 
+function checkd1Value() {
+    debugger;
+    alert('checkd1Value 函數被觸發了！');
+}
