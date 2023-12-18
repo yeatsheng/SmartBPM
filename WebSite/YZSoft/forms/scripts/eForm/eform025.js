@@ -119,16 +119,12 @@ function NoticeImportantChange(val, e, target) {
 
 
 //格式化日期字串為yyyy/MM/dd
-function formatDate(inputDate) {
-
-    var date = new Date(inputDate.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'));
-
+function formatInputDate(date) {
     var year = date.getFullYear();
-    var month = ('0' + (date.getMonth() + 1)).slice(-2);
-    var day = ('0' + date.getDate()).slice(-2);
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
 
-    var formattedDate = year + '/' + month + '/' + day;
-    return formattedDate;
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));

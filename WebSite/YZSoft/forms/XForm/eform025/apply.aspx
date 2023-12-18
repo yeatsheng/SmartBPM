@@ -75,7 +75,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207005"></script>
+    <script src="../../scripts/eForm/eform025.js?20231207006"></script>
 </head>
 <body>
     <form runat="server">
@@ -210,6 +210,12 @@
                     ddlAsType_2_Value: '<%= PageLangs.Get("eform025_validate_ddlAsType_2_Value", "當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。") %>',
 
                 };
+                if (agent.FormTablesByName['FRM025'].Rows[0].NoticeDate == null) {
+                    var now = new Date();
+                    var nowVal = formatInputDate(now);
+                    $('#dtpNoticeDate input').val(nowVal);
+                }
+
             });
         </script>
     </form>
