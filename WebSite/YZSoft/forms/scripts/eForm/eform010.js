@@ -530,7 +530,7 @@ function SealTypeChange(val, e, target) {
             error: function (jqXHR, textStatus, errorThrown) {
             }
         });
-
+        debugger
         GetDocumentTypeID = DocumentTypelist.split("§");
 
         var DocumentTypeSelect = document.querySelector("#ddlDocumentTypeId select");
@@ -1285,12 +1285,7 @@ function linkContractCode(val, e, target) {
 
 function allowBothScanReadFiles() {
     //雙方用印後文件掃描檔上傳BPM檔案資訊完全載入後觸發函式
-    //var isAllow = TOPCO.getBPStation() == 'K'
-
-    //if (isAllow === true) {
-    //    $('#uceBothScanDoc_attAttachFiles').find('a').addClass('link');
-    //    return;
-    //}
+   
     var tempData = $("#hfTempData").val();
     var data;
    

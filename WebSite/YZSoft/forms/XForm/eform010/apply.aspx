@@ -167,7 +167,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202312141"></script>
+    <script src="../../scripts/eForm/eform010.js?20231218"></script>
 </head>
 <body>
     <form runat="server">
@@ -669,6 +669,48 @@
                 }
                 if (DocumentTypevalue == 'Z.14') {
                     Multilingual = "<%= PageLangs.Get("eform010_DocumentType_Z.14","銀行往來合同")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.a') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.a","法律檔合同、經銷代理合同")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.b') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.b","銀行往來合同")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.c') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.c","業務類合同RMB 100萬以上、非業務類合同RMB 20萬以上")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.d') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.d","業務類合同RMB 100萬（含）以下、非業務類合同RMB 20萬（含）以下")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.e') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.e","非業務類合同RMB 1萬（含）以下")%>";
+                }
+                if (DocumentTypevalue == 'v2.1.f') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.1.f","關係企業間背書保證")%>";
+                }
+                if (DocumentTypevalue == 'v2.2') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.2","登錄註冊")%>";
+                }
+                if (DocumentTypevalue == 'v2.3') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.3","財務稅務、對外行文")%>";
+                }
+                if (DocumentTypevalue == 'v2.4') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.4","外匯收入確認書")%>";
+                }
+                if (DocumentTypevalue == 'v2.5') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.5","報關文件")%>";
+                }
+                if (DocumentTypevalue == 'v2.6') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.6","報關報檢委託書")%>";
+                }
+                if (DocumentTypevalue == 'v2.7') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.7","訴訟文書")%>";
+                }
+                if (DocumentTypevalue == 'v2.8') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.8","財產出售及報廢")%>";
+                }
+                if (DocumentTypevalue == 'v2.9') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_v2.9","人事管理")%>";
                 }
                 
                 return Multilingual;
