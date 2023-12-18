@@ -52,6 +52,7 @@
             Url: row.ITEMCLIENT,
             FromFormId: YZSoft.TOPCO.FORMID
         };
+        TOPCO.showLoading(true);
         $.ajax({
             type: 'Post',
             url: '../../Handlers/Shared.ashx?method=GetFormFilesInfo',
@@ -96,11 +97,14 @@
                     TOPCO.log(TOPCO.LogLevel.Information, e.stack);
                     return;
                 }
+
+                TOPCO.showLoading(false);
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
                 returnData = null;
                 afterShowUpFilesFunc(undefined);
+                TOPCO.showLoading(false);
                 return;
             }
         });
