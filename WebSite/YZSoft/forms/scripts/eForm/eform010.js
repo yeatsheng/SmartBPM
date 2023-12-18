@@ -780,6 +780,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     var LSID = '';
     var SealID = '';
     var SalesID = '';
+    TOPCO.showLoading();
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
@@ -915,7 +916,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
                 $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
                 alert(validateMsg['ContractUsageCountValue'] + '\n');
-
+                TOPCO.clearCosignUsers("")
             }
             else {
 
@@ -969,7 +970,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
 
     }
-
+    TOPCO.showLoading(false);
 
 }
 
