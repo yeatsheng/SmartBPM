@@ -84,7 +84,7 @@
                     for (var i = 0; i < data.length; i++) {
                         var row = data[i];
                         var $a = $('<div>').addClass('yz-xform-field-attachments-item')
-                            .append('<a href="' + row.DownLoadUrl + '" target="_blank" class="pl-1">' + row.FileName + '<span class="size">' + row.Uploader + '</span></a>    ');
+                            .append('<a href="' + row.DownLoadUrl + '" target="_blank" class="pl-1" data-from="' + row.From + '" data-fileid="' + row.FileID + '">' + row.FileName + '<span class="size">' + row.Uploader + '</span></a>    ');
 
                         $div.append($a);
                     }

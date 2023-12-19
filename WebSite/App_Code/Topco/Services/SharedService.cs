@@ -400,7 +400,8 @@ public class SharedService
 	                where TaskID = @taskid
                 ),
                 t2 as ({0})
-                select t2.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+ t2.FileID as 'DownLoadUrl', u.DisplayName +'(' + t2.OwnerAccount + ')' as 'Uploader'
+                select t2.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+ t2.FileID as 'DownLoadUrl', u.DisplayName +'(' + t2.OwnerAccount + ')' as 'Uploader',
+                    'BPM' as 'From',t2.FileID as 'FileID'
                 from t2
                 inner join BPMDB.dbo.BPMSysUsers u on u.Account = t2.OwnerAccount
             ", useSQL);
@@ -461,7 +462,8 @@ public class SharedService
 	                    where u.CoCode =@CoCode and u.eFormInstID=@Forminstid
                     ),
                     t2 as ({0})
-                    select t2.FileName as 'FileName','/eForm/getUpload.aspx?cocode='+ t2.CoCode +'&eformInstId='+ t2.eFormInstID +'&uploadId='+ CONVERT(varchar,t2.UploadID) as 'DownLoadUrl',t2.XUserName+'('+t2.XUser+')' as 'Uploader'
+                    select t2.FileName as 'FileName','/eForm/getUpload.aspx?cocode='+ t2.CoCode +'&eformInstId='+ t2.eFormInstID +'&uploadId='+ CONVERT(varchar,t2.UploadID) as 'DownLoadUrl',t2.XUserName+'('+t2.XUser+')' as 'Uploader',
+                        'K2' as 'From',t2.CoCode+'^'+ t2.eFormInstID +'^'+ CONVERT(varchar,t2.UploadID) as 'FileID'
                     from t2
                 ", useSQL);
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
@@ -521,7 +523,7 @@ public class SharedService
 	                where resde001 = @resde001 and resde002 = @resde002
                 ),
                 t2 as ({0})
-                select t2.resde004 as 'FileName', t2.URL as 'DownLoadUrl',t2.resak002 + '(' + t2.resak001 + ')' as 'Uploader'
+                select t2.resde004 as 'FileName', t2.URL as 'DownLoadUrl',t2.resak002 + '(' + t2.resak001 + ')' as 'Uploader','EF' as 'From',t2.resde001+'^'+t2.resde002+'^'+t2.resde006 as 'FileID'
                 from t2
                 ", useSQL);
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
