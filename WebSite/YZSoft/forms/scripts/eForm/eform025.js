@@ -15,6 +15,7 @@
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val() + ' ' + frm025['Topic']);
+        TOPCO.setFormValue('FRM025', 'HasImportantConfirm', $("#chkHasImportantConfirm").prop('checked'));
 
         if (Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1) {
             checkType = confirm(validateMsg['atcAsNoTitleValue']);//申請人上傳成功後，應附加呈現於公開資訊觀測站資訊畫面方可歸檔。
@@ -140,3 +141,17 @@ function HasImportantConfirm(val, stre, el) {
     }
     return false;
 }
+
+
+function initHasImportantConfirmData(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+        disableType = true;
+    }
+    $("#chkHasImportantConfirm").prop('disabled', disableType);
+    for (var i = 0; i < data.length; i++) {
+        $("#chkHasImportantConfirm").prop('checked', Boolean(data[i].HasImportantConfirm));
+    }
+}
+ 

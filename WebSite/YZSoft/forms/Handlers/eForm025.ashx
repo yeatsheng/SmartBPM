@@ -43,24 +43,25 @@ public class eForm025 : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, out OriSupervisor);
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
+                result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor, result.UpperTwoSupervisor);
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, out OriSupervisor);
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor);
                 break;
             case "A":
                 OriSupervisor = formData.FRM025.OriSupervisor;
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor);
                 break;
             case "C":
                 OriSupervisor = formData.FRM025.OriSupervisor;
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor);
                 break;
             case "D":
                 OriSupervisor = formData.FRM025.OriSupervisor;
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData,OriSupervisor);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor);
                 break;
             case "F":
                 break;

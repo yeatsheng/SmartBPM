@@ -39,9 +39,6 @@
         lblNoticeListTitle.Text = PageLangs.Get("eform025_lblNoticeListTitle", "說明");
         lblNoticeList.XDataBind = lblNoticeList.GetBPMBindingString(masterTable);
 
-        chkHasImportantConfirm.XDataBind = chkHasImportantConfirm.GetBPMBindingString(masterTable);
-        chkHasImportantConfirm.Text = PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle2", "已確認本次重訊申請完成下列評估。");
-
         var formData = GetFormData<Form025Data>();
         var groupChairman = _bpmSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         lblNoticeImportantName.Text = PageLangs.Get(string.Format("eform025_ddlNoticeImportant_{0}", formData.FRM025.NoticeImportant), formData.FRM025.NoticeImportantName);
@@ -94,7 +91,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207006"></script>
+    <script src="../../scripts/eForm/eform025.js?20231207007"></script>
 </head>
 <body>
     <form runat="server">
@@ -140,7 +137,7 @@
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTopic" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--說明--%>
@@ -156,13 +153,24 @@
 
                     <table id="tbImportant" class="border border-primary mt-4 mb-4 d-none">
                         <tr>
-                            <td class="td-flex fw-bold text-decoration-underline d-flex align-items-start" style="color: blue">
+                            <%--         <td class="td-flex fw-bold text-decoration-underline d-flex align-items-start" style="color: blue">
                                 <span><%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle1","重大訊息評估確認。請權責單位勾選：") %>  </span>
                                 <aspxform:XCheckBox ID="chkHasImportantConfirm" runat="server" CssClass="d-flex checkbox-with-underline" Enabled="false" />
+                            </td>--%>
+                            <td id="tdImportantConfirm" class="td-flex fw-bold d-flex align-items-start">
+                                <span class="text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
+                                    <%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle1","重大訊息評估確認。請權責單位勾選：") %>
+                                </span>
+                                <span class="d-flex">
+                                    <input class="form-check-input ml-1 mr-2" type="checkbox" id="chkHasImportantConfirm" name="chkHasImportantConfirm" />
+                                    <span class="ml-4 text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
+                                        <%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle2","已確認本次重訊申請完成下列評估。") %>
+                                    </span>
+                                </span>
                             </td>
                         </tr>
                         <tr>
-                            <td class="text-left text-break text-primary">
+                            <td class="text-left text-break"  style="color: #006fc3">
                                 <span class="text-left"><%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle3","「本項公司決議之重大決策或發生重要事件符合臺灣證券交易所對有價證券上市公司重大訊息之查證暨公開處理程序規定，或經進一步評估重大性後，決策或事件對本公司財務、業務、股東權益或證券價格具重大影響，為此申請於法令規定時限內依規定儘速發布重大訊息」") %></span>
                             </td>
                         </tr>
@@ -235,6 +243,11 @@
                         $('#tbImportant').addClass('d-none');
                     }
                 }
+
+                if (agent['FormTablesByName']['FRM025'].Rows.length > 0) {
+                    initHasImportantConfirmData(agent['FormTablesByName']['FRM025'].Rows, true);
+                }
+
             });
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件              

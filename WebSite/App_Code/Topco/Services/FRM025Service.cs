@@ -56,7 +56,7 @@ public class FRM025Service
         OriSupervisor = OriSupervisorNextUsers;
 
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");  
+        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
 
         //若取得的所有簽核人員含有執行長級以上(執行長(CEO)、董事長(Chairman)及集董(GroupChairman))，則移除以上人員
@@ -75,14 +75,14 @@ public class FRM025Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationF(Form025Data formData, string OriSupervisor)
+    public string GetAllUsersInStationF(Form025Data formData, string OriSupervisor, string UpperTwoSupervisor = "")
     {
         List<string> Users = new List<string>();
         var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         //2.若公開資訊種類 = 1(重大訊息) 或2(外部媒體報導) 或 3(新聞稿) 或(發起部門為稽核單位(00020) 且 公開資訊種類 = 0(一般訊息))，董事長(Chairman)及集董(GroupChairman)需簽核
-        if ((Array.IndexOf(new string[] { "1", "2", "3" }, formData.FRM025.NoticeImportant) != -1) || (formData.APP_EFORM_COMMON.ApplyDeptNO == "00020") && formData.FRM025.NoticeImportant == "0")
+        if ((Array.IndexOf(new string[] { "1", "2", "3" }, formData.FRM025.NoticeImportant) != -1) || UpperTwoSupervisor.Contains(Chairman) || (formData.APP_EFORM_COMMON.ApplyDeptNO == "00020") && formData.FRM025.NoticeImportant == "0")
         {
             Users.Add(Chairman);
             Users.Add(groupChairman);
@@ -101,7 +101,23 @@ public class FRM025Service
 
     }
 
+    /// <summary>
+    /// 取得紀錄申請人員向上簽核2個人員的工號資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetUpperTwoSupervisor(Form025Data formData)
+    {
 
+        var bpChainId = "super2";//取得申請人員往上2個簽核人員的所有工號
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
     #region UI Data
 
     #endregion
