@@ -845,7 +845,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
         let str = $('#ucSelectCoSign_macCoSign').val();
 
         if (ApplyEmpNo == SalesID) { SalesID = ''; }
-
+        debugger
         if (str.includes(SealID)) {
 
             TOPCO.clearCosignUsers("")
@@ -1169,8 +1169,9 @@ function IsAddOtherSeal(val, e, target) {
                 }
             });
 
-            TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + SealID + "");
+            var CoSign = $('#ucSelectCoSign_macCoSign').val();
+            TOPCO.clearCosignUsers("")                     
+            TOPCO.appendCosignUsers("" + SealID + ':' + CoSign + "");
         }
     }
     else {
