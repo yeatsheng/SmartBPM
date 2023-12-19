@@ -148,7 +148,12 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-        if (userids.forEach === undefined) userids = userids.split(',');
+
+        if (userids.indexOf(';') >= 0) userids = userids.split(';');
+        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
+
+        if (Array.isArray(userids) === false) return;
+
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
