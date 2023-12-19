@@ -148,12 +148,7 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-
-        if (userids.indexOf(';') >= 0) userids = userids.split(';');
-        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
-
-        if (Array.isArray(userids) === false) return;
-
+        if (userids.forEach === undefined) userids = userids.split(',');
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
@@ -571,13 +566,13 @@ TOPCO = {
     appendFilesFromHisForm: function (data) {
         var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
         var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+
         for (let index = 0; index < formAttaches.length; index++) {
-            var url = formAttaches[index].href;
-            var matches = url.split('&').filter(function (p) { return p.indexOf('fileid') >= 0 });
-            if (matches.length == 0) continue;
+            var $a = $(formAttaches[index]);
+            var fileid = $a.data('fileid');
+            var from = $a.data('from');
 
-            var fileid = matches[0].replace('fileid=', '');
-
+            if (from != 'BPM') fileid = from + '^' + fileid;
 
             if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
         }
@@ -727,7 +722,7 @@ agent.on({
                 TOPCO.showLoading(false);
                 return false;
             }
-          
+
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
 
             if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
@@ -763,7 +758,7 @@ agent.on({
             if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
                 TOPCO.appendFilesFromHisForm(data);
             }
-           
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;

@@ -11,6 +11,7 @@ using System.Web;
 using System.Web.UI;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using BPM;
 
 /// <summary>
 /// CommonService 的摘要描述
@@ -541,6 +542,19 @@ public class SharedService
 
         return defResult;
     }
+    public IEnumerable<AttachmentInfo> GetFormFilesInfoByFileID(string[] fileIDs)
+    {
+        var result = new List<AttachmentInfo>();
+        if (fileIDs == null || fileIDs.Length == 0 || !fileIDs.Any(x => x.Contains("^"))) return result;
+
+        var K2Files = GetAttachmentInfoFromK2(fileIDs.Where(x => x.StartsWith("K2")).ToArray());
+
+        //TODO 後續要再補上EF的
+
+        result.AddRange(K2Files);
+
+        return result;
+    }
     /// 將指定使用者控件轉換輸出成html格式
     /// </summary>
     /// <param name="ctrlPath"></param>
@@ -739,6 +753,30 @@ public class SharedService
             _logSrv.Log(LogLevel.Information, ex);
         }
 
-        return dt;        
+        return dt;
+    }
+    /// <summary>
+    /// 取得K2附加檔案資料
+    /// </summary>
+    /// <param name="fileIDs"></param>
+    /// <returns></returns>
+    private IEnumerable<AttachmentInfo> GetAttachmentInfoFromK2(string[] fileIDs)
+    {
+        if(fileIDs == null || fileIDs.Length == 0) return Enumerable.Empty<AttachmentInfo>();
+
+        var sqls = new List<string>();
+
+        foreach (var fileID in fileIDs)
+        {
+            var items = fileID.Split('^');
+            sqls.Add(string.Format("select '{0}' as 'FileID',FileName as 'Name',XUser as 'OwnerAccount',XDateTime as 'LastUpdate',RIGHT(FileName, CHARINDEX('.', REVERSE(FileName))) as 'Ext',(DATALENGTH(UploadFile) / 1024.0) as 'Size' from TOPCO_EFORM.dbo.APP_EFORM_UPLOAD where CoCode = '{1}' and eFormInstID = '{2}' and UploadID = '{3}'", 
+                fileID, items[1], items[2], items[3]));
+        }
+
+        var sql = string.Join(" union ", sqls);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            return ee.Query<AttachmentInfo>(sql);
+        }
     }
 }
