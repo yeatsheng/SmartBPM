@@ -52,44 +52,80 @@
         lblDescription.XDataBind = lblDescription.GetBPMBindingString(masterTable);
 
 
-        //品保主管分案區塊
+        //品保主管分案區塊-B關卡顯示autoComplete
+        if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
+        {
+
+        }
+        else//autoComlete
+        {
+
+        }
+
         lblQALeaderTitle.Text = PageLangs.Get("eform208_lblQALeaderTitle", "品保主管分案");
         //lblDivisionInfo姓名(工號)
         lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
         hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
         hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
-        atcGlobalUser.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
-        atcGlobalUser.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+        atcQA.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
+        atcQA.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+        //姓名(工號)hiddem
+        //lblDivisionInfo.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidBG_Amt.XDataBind);
 
         //分案指定人員分析區塊
+        if (Array.IndexOf(new string[] { "C" }, GetBPstation()) != -1)
+        {
+
+        }//C – 品保人員 textArea顯示
+        else
+        {
+
+        }
         lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
         lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
         lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
-        //txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
-        atcQA.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
-        atcQA.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+        txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
+        atcGlobalUser.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");//指派權責單位主管
+        atcGlobalUser.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+        //姓名(工號)hiddem
+        //lblUnitDirectorInfo.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidBG_Amt.XDataBind);
 
-        //權責單位主管回覆區塊
+        //權責單位主管回覆區塊 	I – 申請人
+        if (Array.IndexOf(new string[] { "I" }, GetBPstation()) != -1)
+        {
+
+        }
+        else { }
         lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
-        txtUnitDirector.XDataBind = txtUnitDirector.GetBPMBindingString(masterTable);
+        hidUnitDirector.XDataBind = hidUnitDirector.GetBPMBindingString(masterTable);
         hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
 
         lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform208_lblUnitDirectorReplyTitle", "權責單位主管回覆");
         lblQuestionResponseTitle.Text = PageLangs.Get("eform208_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
         lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
-        //txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
+        txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
 
         //申請人員回覆區塊
+        if (Array.IndexOf(new string[] { "D" }, GetBPstation()) != -1)// D – 分案權責單位主管
+        {
+
+        }
+        else { }
         lblApplicantsReplyTitle.Text = PageLangs.Get("eform208_lblApplicantsReplyTitle", "申請人員回覆");
         lblCustomerFeedbackTitle.Text = PageLangs.Get("eform208_lblCustomerFeedbackTitle", "客戶回饋");
         lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
-        //txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
+        txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
 
         //結案區塊
+        if (Array.IndexOf(new string[] { "L" }, GetBPstation()) != -1)//L – 品保人員
+        {
+
+        }
+        else { }
         lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
         lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
         lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
-
+        rblExceptionHandling.XDataBind = rblExceptionHandling.GetBPMBindingString(masterTable);
 
         lblQuestionTitle.Text = PageLangs.Get("eform208_lblQuestionTitle", "問題分類");
 
@@ -344,7 +380,7 @@
                                 </cc1:AutoComplete>
 
                                 <aspxform:XLabel ID="lblUnitDirectorInfo" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtUnitDirector" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidUnitDirector" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidUnitDirectorName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -427,27 +463,23 @@
                                 <label>
                                     <input type="radio" class="form-check-input" id="" value="1" />是
                                 </label>--%>
-                                <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外"></asp:ListItem>
+                                <aspxform:XRadioButtonList ID="rblExceptionHandling" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblExceptionHandling_1" type="radio" name="ExceptionHandling" Text="是，案件編號:(BPM)" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="0" id="rblExceptionHandling_2" type="radio" name="ExceptionHandling" Text="否(BPM)"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <div class="col-12 tr-box">
+
+                                <%--  <div class="col-12 tr-box">
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
-                                        <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm029_InstalSoftWare_Needless", "不需要")%></label>
+                                        <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm029_InstalSoftWare_Needless", "是，案件編號：")%></label>
                                     </div>
                                     <div class="form-check form-check-inline">
                                         <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeed" value="Need">
-                                        <label class="form-check-label" for="rbNeed"><%=PageLangs.Get("EForm029_InstalSoftWare_Need", "需要")%></label>
+                                        <label class="form-check-label" for="rbNeed"><%=PageLangs.Get("EForm029_InstalSoftWare_Need", " 否")%></label>
                                     </div>
-                                </div>
-                                   <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
-                                <aspxform:XCheckBox ID="chkCheckItem2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkCheckItem3" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkCheckItem4" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkCheckItem5" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                            </div>
+                                </div>--%>
+
+
                                 <uc3:ucHtmlText ID="lblExceptionHandling" runat="server" />
                             </div>
                         </div>
@@ -470,7 +502,34 @@
                                             <%--PurchasingValue
                                                 PurchasingName
                                                 PurchasingDesc--%>
-                                            <uc3:ucHtmlText ID="lblPurchasingName" runat="server" />
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkPurchasingValue1">
+                                                            <label class="form-check-label" for="chkPurchasingValue1">
+                                                                <%= PageLangs.Get("eform208_chkPurchasingValue1","原料") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkPurchasingValue2">
+                                                            <label class="form-check-label" for="chkPurchasingValue2">
+                                                                <%= PageLangs.Get("eform208_chkPurchasingValue2","包材") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkPurchasingValue0">
+                                                            <label class="form-check-label" for="chkPurchasingValue0">
+                                                                <%= PageLangs.Get("eform208_chkPurchasingValue","其他") %>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <aspxform:XLabel ID="lblPurchasingName" runat="server"></aspxform:XLabel>
+
+                                            <%--<uc3:ucHtmlText ID="lblPurchasingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--生產製程--%>
@@ -483,7 +542,40 @@
                                             <%--PMPValue
                                                 PMPName
                                                 PMPDesc--%>
-                                            <uc3:ucHtmlText ID="lblPMPName" runat="server" />
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkPMPValue1">
+                                                            <label class="form-check-label" for="chkPMPValue1">
+                                                                <%= PageLangs.Get("eform208_chkPMPValue1","破損/失真空") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkPMPValue2">
+                                                            <label class="form-check-label" for="chkPMPValue2">
+                                                                <%= PageLangs.Get("eform208_chkPMPValue2","變質") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="3" id="chkPMPValue3">
+                                                            <label class="form-check-label" for="chkPMPValue3">
+                                                                <%= PageLangs.Get("eform208_chkPMPValue3","異物") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkPMPValue0">
+                                                            <label class="form-check-label" for="chkPMPValue0">
+                                                                <%= PageLangs.Get("eform208_chkPMPValue0","原料") %>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <aspxform:XLabel ID="lblPMPName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblPMPName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--人員操作--%>
@@ -496,7 +588,47 @@
                                             <%--OperationValue
                                                 OperationName
                                                 OperationDesc--%>
-                                            <uc3:ucHtmlText ID="lblOperationName" runat="server" />
+
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkOperationValue1">
+                                                            <label class="form-check-label" for="chkOperationValue1">
+                                                                <%= PageLangs.Get("eform208_chkOperationValue1","規格") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkOperationValue2">
+                                                            <label class="form-check-label" for="chkOperationValue2">
+                                                                <%= PageLangs.Get("eform208_chkOperationValue2","包裝") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="3" id="chkOperationValue3">
+                                                            <label class="form-check-label" for="chkOperationValue3">
+                                                                <%= PageLangs.Get("eform208_chkOperationValue3","產品標籤") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="4" id="chkOperationValue4">
+                                                            <label class="form-check-label" for="chkOperationValue4">
+                                                                <%= PageLangs.Get("eform208_chkOperationValue4","數量") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkOperationValue0">
+                                                            <label class="form-check-label" for="chkOperationValue0">
+                                                                <%= PageLangs.Get("eform208_chkOperationValue0","其他") %>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <aspxform:XLabel ID="lblOperationName" runat="server" CssClass=""></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblOperationName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--系統作業--%>
@@ -509,7 +641,33 @@
                                             <%--SytemValue
                                                 SytemName
                                                 SytemDesc--%>
-                                            <uc3:ucHtmlText ID="lblSytemName" runat="server" />
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkSytemValue1">
+                                                            <label class="form-check-label" for="chkSytemValue1">
+                                                                <%= PageLangs.Get("eform208_chkSytemValue1","文件") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkSytemValue2">
+                                                            <label class="form-check-label" for="chkSytemValue2">
+                                                                <%= PageLangs.Get("eform208_chkSytemValue2","產品標籤") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkSytemValue0">
+                                                            <label class="form-check-label" for="chkSytemValue0">
+                                                                <%= PageLangs.Get("eform208_chkSytemValue0","其他") %>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <aspxform:XLabel ID="lblSytemName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblSytemName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--出貨運輸--%>
@@ -522,7 +680,54 @@
                                             <%--ShippingValue
                                                 ShippingName
                                                 ShippingDesc--%>
-                                            <uc3:ucHtmlText ID="lblShippingName" runat="server" />
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkShippingValue1">
+                                                            <label class="form-check-label" for="chkShippingValue1">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue1","失溫") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkShippingValue2">
+                                                            <label class="form-check-label" for="chkShippingValue2">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue2","破損/失真空") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="3" id="chkShippingValue3">
+                                                            <label class="form-check-label" for="chkShippingValue3">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue3","逾期") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="4" id="chkShippingValue4">
+                                                            <label class="form-check-label" for="chkShippingValue4">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue4","提早") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="5" id="chkShippingValue5">
+                                                            <label class="form-check-label" for="chkShippingValue5">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue5","分批出貨") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkShippingValue0">
+                                                            <label class="form-check-label" for="chkShippingValue0">
+                                                                <%= PageLangs.Get("eform208_chkShippingValue0","其他") %>
+                                                            </label>
+                                                        </div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <aspxform:XLabel ID="lblShippingName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblShippingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--其他--%>
@@ -535,7 +740,28 @@
                                             <%--OtherValue
                                                 OtherName
                                                 OtherDesc--%>
-                                            <uc3:ucHtmlText ID="lblOtherName" runat="server" />
+
+                                            <div class="container d-flex align-items-start">
+                                                <!-- 使用 Bootstrap 的 Row 和 Col 元素 -->
+                                                <div class="row">
+                                                    <div class="col">
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkOtherValue1">
+                                                            <label class="form-check-label" for="chkOtherValue1">
+                                                                <%= PageLangs.Get("eform208_chkOtherValue1","顧客建議") %>
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkOtherValue0">
+                                                            <label class="form-check-label" for="chkOtherValue0">
+                                                                <%= PageLangs.Get("eform208_chkOtherValue0","其他") %>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <aspxform:XLabel ID="lblOtherName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblOtherName" runat="server" />--%>
                                         </div>
                                     </div>
 
