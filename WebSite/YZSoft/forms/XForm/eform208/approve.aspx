@@ -17,12 +17,127 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM028";
-        //var srv = new FRM028Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform028_FormName", "顧客反映事項處理表");
-        hidFormName.Value = PageLangs.Get("eform028_FormName", "顧客反映事項處理表");
-    }
+        var masterTable = "FRM208";
+        var srv = new FRM208Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform208_FormName", "顧客反映事項處理表");
+        hidFormName.Value = PageLangs.Get("eform208_FormName", "顧客反映事項處理表");
 
+
+        lblApplicantsNewTitle.Text = PageLangs.Get("eform208_lblNoticeImportantTitle", "申請人員進案");
+
+        //申請人員進案區塊
+        lblComplainDateTitle.Text = PageLangs.Get("eform208_lblComplainDateTitle", "受理日期");
+        lblComplainDate.XDataBind = lblComplainDate.GetBPMBindingString(masterTable);
+
+        lblCustomerNameTitle.Text = PageLangs.Get("eform208_lblCustomerNameTitle", "客戶名稱");
+        lblCustomerName.XDataBind = lblCustomerName.GetBPMBindingString(masterTable);
+
+        lblProductDataTitle.Text = PageLangs.Get("eform208_lblProductDataTitle", "產品資料");
+        lblProductNameTitle.Text = PageLangs.Get("eform208_lblProductNameTitle", "產品名稱");
+        lblProductName.XDataBind = lblProductName.GetBPMBindingString(masterTable);
+
+        lblProductSpecTitle.Text = PageLangs.Get("eform208_lblProductSpecTitle", "產品規格");
+        lblProductSpec.XDataBind = lblProductSpec.GetBPMBindingString(masterTable);
+
+        lblProductBatchNoTitle.Text = PageLangs.Get("eform208_lblProductBatchNoTitle", "產品批號");
+        lblProductBatchNo.XDataBind = lblProductBatchNo.GetBPMBindingString(masterTable);
+
+        lblExpiryDateTitle.Text = PageLangs.Get("eform208_lblExpiryDateTitle", "有效日期");
+        lblExpiryDate.XDataBind = lblExpiryDate.GetBPMBindingString(masterTable);
+
+        lblOtherTitle.Text = PageLangs.Get("eform208_lblOtherTitle", "其他");
+        lblOther.XDataBind = lblOther.GetBPMBindingString(masterTable);
+
+        lblDescriptionTitle.Text = PageLangs.Get("eform208_lblDescriptionTitle", "反映事項說明(須完整詳述)");
+        lblDescription.XDataBind = lblDescription.GetBPMBindingString(masterTable);
+
+
+        //品保主管分案區塊
+        lblQALeaderTitle.Text = PageLangs.Get("eform208_lblQALeaderTitle", "品保主管分案");
+        //lblDivisionInfo姓名(工號)
+        lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
+        hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
+        hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
+        atcGlobalUser.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
+        atcGlobalUser.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+
+        //分案指定人員分析區塊
+        lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
+        lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
+        lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
+        //txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
+        atcQA.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
+        atcQA.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+
+        //權責單位主管回覆區塊
+        lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
+        txtUnitDirector.XDataBind = txtUnitDirector.GetBPMBindingString(masterTable);
+        hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
+
+        lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform208_lblUnitDirectorReplyTitle", "權責單位主管回覆");
+        lblQuestionResponseTitle.Text = PageLangs.Get("eform208_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
+        lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
+        //txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
+
+        //申請人員回覆區塊
+        lblApplicantsReplyTitle.Text = PageLangs.Get("eform208_lblApplicantsReplyTitle", "申請人員回覆");
+        lblCustomerFeedbackTitle.Text = PageLangs.Get("eform208_lblCustomerFeedbackTitle", "客戶回饋");
+        lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
+        //txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
+
+        //結案區塊
+        lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
+        lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
+        lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
+
+
+        lblQuestionTitle.Text = PageLangs.Get("eform208_lblQuestionTitle", "問題分類");
+
+        lblPurchasingTitle.Text = PageLangs.Get("eform208_lblPurchasingTitle", "原物料採購");
+        lblPurchasingName.XDataBind = lblPurchasingName.GetBPMBindingString(masterTable);
+
+
+        lblPMPTitle.Text = PageLangs.Get("eform208_lblPMPTitle", "生產製程");
+        lblPMPName.XDataBind = lblPMPName.GetBPMBindingString(masterTable);
+
+
+        lblOperationTitle.Text = PageLangs.Get("eform208_lblOperationTitle", "人員操作");
+        lblOperationName.XDataBind = lblOperationName.GetBPMBindingString(masterTable);
+
+
+        lblSytemTitle.Text = PageLangs.Get("eform208_lblSytemTitle", "系統作業");
+        lblSytemName.XDataBind = lblSytemName.GetBPMBindingString(masterTable);
+
+        lblShippingTitle.Text = PageLangs.Get("eform208_lblShippingTitle", "出貨運輸");
+        lblShippingName.XDataBind = lblShippingName.GetBPMBindingString(masterTable);
+
+        lblOtherTitle2.Text = PageLangs.Get("eform208_lblOtherTitle2", "其他");
+        lblOtherName.XDataBind = lblOtherName.GetBPMBindingString(masterTable);
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            //uceFormComment.Visible = false;
+        }
+
+        Bind(srv);//資料綁定autoComplete
+
+
+    }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM208Service srv)
+    {
+        atcQA.DataSource = srv.GetQAData("01669");
+        atcQA.DataBind();
+        atcGlobalUser.DataSource = srv.GetGlobalUsersData();
+        atcGlobalUser.DataBind();
+    }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -37,6 +152,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform208.js?20231204010"></script>
 </head>
 <body>
     <form runat="server">
@@ -49,7 +165,7 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
 
-                 
+
                     <%--申請人員進案--%>
                     <div class="mt-4">
                         <%--申請人員進案--%>
@@ -66,7 +182,8 @@
                                 <aspxform:XLabel ID="lblComplainDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDateTimePicker ID="dtpComplainDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblComplainDate" runat="server"></aspxform:XLabel>
+                                <%--<aspxform:XDateTimePicker ID="dtpComplainDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                             </div>
                         </div>
                         <%--客戶名稱--%>
@@ -75,7 +192,8 @@
                                 <aspxform:XLabel ID="lblCustomerNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtCustomerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblCustomerName" runat="server"></aspxform:XLabel>
+                                <%--<aspxform:XTextBox ID="txtCustomerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--產品資料--%>
@@ -89,19 +207,21 @@
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray ">
                                             <span class="font-red">*</span>
-                                            <aspxform:XLabel ID="lblProductNameTitle" runat="server">產品名稱</aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductNameTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XTextBox ID="txtProductName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+                                            <%--<aspxform:XTextBox ID="txtProductName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                         </div>
                                     </div>
                                     <%--產品規格--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray ">
-                                            <aspxform:XLabel ID="lblProductSpecTitle" runat="server">產品規格</aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductSpecTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XTextBox ID="txtProductSpec" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XLabel ID="lblProductSpec" runat="server"></aspxform:XLabel>
+                                            <%--<aspxform:XTextBox ID="txtProductSpec" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                         </div>
                                     </div>
                                     <%--產品批號--%>
@@ -111,7 +231,8 @@
                                             <aspxform:XLabel ID="lblProductBatchNoTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XTextBox ID="txtProductBatchNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XLabel ID="lblProductBatchNo" runat="server"></aspxform:XLabel>
+                                            <%--<aspxform:XTextBox ID="txtProductBatchNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                         </div>
                                     </div>
                                     <%--有效日期--%>
@@ -120,7 +241,8 @@
                                             <aspxform:XLabel ID="lblExpiryDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XDateTimePicker ID="dtpExpiryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                            <aspxform:XLabel ID="lblExpiryDate" runat="server"></aspxform:XLabel>
+                                            <%--<aspxform:XDateTimePicker ID="dtpExpiryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                                         </div>
                                     </div>
                                     <%--其他--%>
@@ -129,7 +251,8 @@
                                             <aspxform:XLabel ID="lblOtherTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <aspxform:XTextBox ID="txtOther" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            <aspxform:XLabel ID="lblOther" runat="server"></aspxform:XLabel>
+                                            <%--<aspxform:XTextBox ID="txtOther" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                         </div>
                                     </div>
                                 </div>
@@ -142,7 +265,8 @@
                                 <aspxform:XLabel ID="lblDescriptionTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <uc3:ucHtmlText ID="lblDescription" runat="server" />
+                                <%--<aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
 
@@ -165,12 +289,12 @@
                                 <aspxform:XLabel ID="lblDivisionHandlerTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                  <cc1:AutoComplete ID="atcDept" TextField="empnamec" ValueField="empnamec"
-                                    runat="server" SearchField="empno,empnamec" OnClientSelectedValueChanged="atcDempNoValueChange">
+                                <cc1:AutoComplete ID="atcQA" TextField="EMPNAMEC" ValueField="EMPNAMEC"
+                                    runat="server" SearchField="EMPNO,EMPNAMEC" OnClientSelectedValueChanged="atcQAValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cocode" HorizontalAlign="Center" Width="100px" Title="公司別" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="120px" Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="姓名" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="COCODE" HorizontalAlign="Center" Width="100px" Title="公司別" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="120px" Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="100px" Title="姓名" />
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <aspxform:XLabel ID="lblDivisionInfo" runat="server"></aspxform:XLabel>
@@ -210,12 +334,12 @@
                                 <aspxform:XLabel ID="lblUnitDirectorTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                 <cc1:AutoComplete ID="AutoComplete1" TextField="empnamec" ValueField="empno"
-                                    runat="server" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="atcDempNoValueChange">
+                                <cc1:AutoComplete ID="atcGlobalUser" TextField="EMPNAMEC" ValueField="EMPNO"
+                                    runat="server" SearchField="EMPNO,EMPNAMEC,EMPNAMEE" OnClientSelectedValueChanged="atcGlobalUserValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="120px" Title="工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Width="100px" Title="姓名" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamee" HorizontalAlign="Center" Width="100px" Title="公司別" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="120px" Title="工號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="100px" Title="姓名" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEE" HorizontalAlign="Center" Width="100px" Title="公司別" />
                                     </Columns>
                                 </cc1:AutoComplete>
 
@@ -271,7 +395,7 @@
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblCustomerFeedback" runat="server"></aspxform:XLabel>
-                                <%--<aspxform:XTextBox ID="txtCustomerFeedback" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                <aspxform:XTextBox ID="txtCustomerFeedback" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -297,6 +421,33 @@
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <%--ExceptionHandling 異常處理，0：否；1：是--%>
                                 <%--CaseNo 異常處理_案件編號--%>
+                                <%-- <label>
+                                    <input type="radio" class="form-check-input" id="" value="0" />否
+                                </label>
+                                <label>
+                                    <input type="radio" class="form-check-input" id="" value="1" />是
+                                </label>--%>
+                                <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                                <div class="col-12 tr-box">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeedlessT" value="Needless" checked>
+                                        <label class="form-check-label" for="rbNeedless"><%=PageLangs.Get("EForm029_InstalSoftWare_Needless", "不需要")%></label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="coCodeTInstalSoftWare" id="rbNeed" value="Need">
+                                        <label class="form-check-label" for="rbNeed"><%=PageLangs.Get("EForm029_InstalSoftWare_Need", "需要")%></label>
+                                    </div>
+                                </div>
+                                   <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkCheckItem1" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+                                <aspxform:XCheckBox ID="chkCheckItem2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem3" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem4" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkCheckItem5" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            </div>
                                 <uc3:ucHtmlText ID="lblExceptionHandling" runat="server" />
                             </div>
                         </div>

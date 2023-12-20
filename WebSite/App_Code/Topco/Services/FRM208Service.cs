@@ -13,39 +13,39 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using System.Collections.Generic;
 /// <summary>
-/// FRM028Service 的摘要描述
+/// FRM208Service 的摘要描述
 /// </summary>
-public class FRM028Service
+public class FRM208Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
-    private const string FORM_ID = "028";
-    private const string FORM_Name = "FRM028";
-    public FRM028Service(IDbService dbSrv)
+    private const string FORM_ID = "208";
+    private const string FORM_Name = "FRM208";
+    public FRM208Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
     }
-    ///// <summary>
-    ///// 取得相關會簽人員的簽核資訊
-    ///// </summary>
-    ///// <param name="formData"></param>
-    ///// <returns></returns>
-    //public string GetAllUsersInStationB(Form028Data formData)
-    //{
-    //    var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-    //    return nextUser;
-    //}
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationF(Form208Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
 
     /// <summary>
     /// 取得A-單位主管資料
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationA(Form028Data formData)
+    public string GetAllUsersInStationA(Form208Data formData)
     {
 
         var bpChainId = "supers-6";//supers-6 簽到部經理等級
@@ -63,7 +63,7 @@ public class FRM028Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationB(Form028Data formData)
+    public string GetAllUsersInStationB(Form208Data formData)
     {
         //1.取得安永生技(J07)品質保證部(01640)的部門主管，以共用方法ProcessService的GetLeader(string 公司別, string 部門代碼)取得
         List<string> Users = _procSrv.GetLeader("J07", "01640").Split(';').ToList();
@@ -79,7 +79,7 @@ public class FRM028Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationH(Form028Data formData)
+    public string GetAllUsersInStationH(Form208Data formData)
     {
         //1.依據主表的表單公司別({ CoCode })及權責單位主管工號({ UnitDirector })，取得該主管所屬部門代碼
         //2.依照第一點的表單公司別、權責單位主管所屬部門代碼及權責單位主管工號，簽核至總經理層級
@@ -100,7 +100,7 @@ public class FRM028Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationJ(Form028Data formData)
+    public string GetAllUsersInStationJ(Form208Data formData)
     {
 
         var bpChainId = "supers-6";//supers-6 簽到部經理等級
@@ -121,7 +121,7 @@ public class FRM028Service
     /// </summary>
     /// <param name="supervisor"></param>
     /// <returns></returns>
-    public DataTable GetJ07QAData(string supervisor)
+    public DataTable GetQAData(string supervisor)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -146,7 +146,7 @@ public class FRM028Service
     /// </summary>
     /// <param name="supervisor"></param>
     /// <returns></returns>
-    public DataTable GetQAData()
+    public DataTable GetGlobalUsersData()
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))

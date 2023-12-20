@@ -1,7 +1,7 @@
 ﻿function applyDoTransaction(data, action) {
 
-    var frm028 = data['FormData']['FRM028'];
-  
+    var frm208 = data['FormData']['FRM208'];
+
     TOPCO.tempData = data;
 
 
@@ -10,7 +10,7 @@
         return cos.CosignUser;
     })
 
-    if (!validation(data)) return false;
+    //if (!validation(data)) return false;
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
@@ -18,7 +18,7 @@
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
     }
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm028.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm208.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
@@ -28,7 +28,7 @@
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null && typeof (val) == 'string') {
-            TOPCO.setFormValue('FRM028', key, val);
+            TOPCO.setFormValue('FRM208', key, val);
         }
     }
 
@@ -46,12 +46,12 @@ function ApplyTypeChange(val, e, target) {
         $('#divTDGon3').addClass('d-none');
     } else if (val == '2') {//控制申請項目UI-異動窗口人員
         var BlockCount = 0;
-        if (agent['FormTablesByName']['FRM028_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom()
-            BlockCount = agent['FormTablesByName']['FRM028_D3'].Rows.length;
+        if (agent['FormTablesByName']['FRM208_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom()
+            BlockCount = agent['FormTablesByName']['FRM208_D3'].Rows.length;
         } else {//發單、暫存夾
-            BlockCount = agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom();
+            BlockCount = agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom();
         }
-        //if (agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位 //待刪除
+        //if (agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom() == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位 //待刪除
         if (BlockCount == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
             $('#divTDGon1').addClass('d-none');
             $('#divTDGon3').addClass('d-none');
@@ -71,11 +71,11 @@ function ApplyTypeChange(val, e, target) {
         $("input:checkbox[name^='cbxWorkScope2']").prop('checked', false);
         $('#txtRemarks input').val('');
         if (val == '1') {//新增使用人員
-            agent.findGridFromTableName('', 'FRM028_D3').clearBlocks();
+            agent.findGridFromTableName('', 'FRM208_D3').clearBlocks();
         } else if (val == '2') {//異動窗口人員
-            agent.findGridFromTableName('', 'FRM028_D1').clearBlocks();
-            agent.findGridFromTableName('', 'FRM028_D2').clearBlocks();
-            if (agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom() == 0) {
+            agent.findGridFromTableName('', 'FRM208_D1').clearBlocks();
+            agent.findGridFromTableName('', 'FRM208_D2').clearBlocks();
+            if (agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom() == 0) {
                 addD3Row();
             }
         }
@@ -135,10 +135,10 @@ function ChangeTypeChange(val, e, target) {
         $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
     }
     var BlockCount = 0;
-    if (agent['FormTablesByName']['FRM028_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom()
-        BlockCount = agent['FormTablesByName']['FRM028_D3'].Rows.length;
+    if (agent['FormTablesByName']['FRM208_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom()
+        BlockCount = agent['FormTablesByName']['FRM208_D3'].Rows.length;
     } else {//發單、暫存夾
-        BlockCount = agent.findGridFromTableName('', 'FRM028_D3').getBlockCountDom();
+        BlockCount = agent.findGridFromTableName('', 'FRM208_D3').getBlockCountDom();
     }
     if (BlockCount == '1') {//UI控制 筆數為一筆時，不需顯示序號欄位
         $('#divTDGon1').addClass('d-none');
@@ -222,7 +222,31 @@ function ChangeTypeChange(val, e, target) {
 
     return true;
 }
-  
+
+
+function atcQAValueChange(e, row, text) {
+    if (row != null) {
+        //$('#hidGroupDeptNo input').val(row.GROUPNO);
+        //$('#hidGroupDeptName input').val(row.GROUPNAME);
+        //$('#hidLeader input').val(row.LEADER);
+        //$('#hidLeaderName input').val(row.LEADERNAME);
+        //$('#txtDeptName input').val(row.DEPTABBV);
+        //checkPostRPTIsDiff();
+        //$('#loadingModal').on('hidden.bs.modal', function (e) {
+        //    $('#atcChargeEmp input').focus();
+        //})
+    }
+}
+function atcGlobalUserValueChange(e, row, text) {
+    if (row != null) {
+        //$('#hidChargeEmp input').val(row.EMPNO);
+        //$('#hidChargeEmpName input').val(row.EMPNAMEC);
+        //$('#hidChargeDeptNo input').val(row.DEPTNO);
+        //$('#hidChargeDeptName input').val(row.DEPTABBV);
+    }
+
+}
+
 //判斷是否為數字
 function IsNaN(val, str, el) {
     if (isNaN(val) == true) {

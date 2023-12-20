@@ -17,96 +17,96 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM028";
-        //var srv = new FRM028Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform028_FormName", "顧客反映事項處理表");
-        hidFormName.Value = PageLangs.Get("eform028_FormName", "顧客反映事項處理表");
+        var masterTable = "FRM208";
+        //var srv = new FRM208Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform208_FormName", "顧客反映事項處理表");
+        hidFormName.Value = PageLangs.Get("eform208_FormName", "顧客反映事項處理表");
 
-        lblApplicantsNewTitle.Text = PageLangs.Get("eform028_lblNoticeImportantTitle", "申請人員進案");
+        lblApplicantsNewTitle.Text = PageLangs.Get("eform208_lblNoticeImportantTitle", "申請人員進案");
 
         //申請人員進案區塊
-        lblComplainDateTitle.Text = PageLangs.Get("eform028_lblComplainDateTitle", "受理日期");
+        lblComplainDateTitle.Text = PageLangs.Get("eform208_lblComplainDateTitle", "受理日期");
         dtpComplainDate.XDataBind = dtpComplainDate.GetBPMBindingString(masterTable);
 
-        lblCustomerNameTitle.Text = PageLangs.Get("eform028_lblCustomerNameTitle", "客戶名稱");
+        lblCustomerNameTitle.Text = PageLangs.Get("eform208_lblCustomerNameTitle", "客戶名稱");
         txtCustomerName.XDataBind = txtCustomerName.GetBPMBindingString(masterTable);
 
-        lblProductDataTitle.Text = PageLangs.Get("eform028_lblProductDataTitle", "產品資料");
-        lblProductNameTitle.Text = PageLangs.Get("eform028_lblProductNameTitle", "產品名稱");
+        lblProductDataTitle.Text = PageLangs.Get("eform208_lblProductDataTitle", "產品資料");
+        lblProductNameTitle.Text = PageLangs.Get("eform208_lblProductNameTitle", "產品名稱");
         txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
 
-        lblProductSpecTitle.Text = PageLangs.Get("eform028_lblProductSpecTitle", "產品規格");
+        lblProductSpecTitle.Text = PageLangs.Get("eform208_lblProductSpecTitle", "產品規格");
         txtProductSpec.XDataBind = txtProductSpec.GetBPMBindingString(masterTable);
 
-        lblProductBatchNoTitle.Text = PageLangs.Get("eform028_lblProductBatchNoTitle", "產品批號");
+        lblProductBatchNoTitle.Text = PageLangs.Get("eform208_lblProductBatchNoTitle", "產品批號");
         txtProductBatchNo.XDataBind = txtProductBatchNo.GetBPMBindingString(masterTable);
 
-        lblExpiryDateTitle.Text = PageLangs.Get("eform028_lblExpiryDateTitle", "有效日期");
+        lblExpiryDateTitle.Text = PageLangs.Get("eform208_lblExpiryDateTitle", "有效日期");
         dtpExpiryDate.XDataBind = dtpExpiryDate.GetBPMBindingString(masterTable);
 
-        lblOtherTitle.Text = PageLangs.Get("eform028_lblOtherTitle", "其他");
+        lblOtherTitle.Text = PageLangs.Get("eform208_lblOtherTitle", "其他");
         txtOther.XDataBind = txtOther.GetBPMBindingString(masterTable);
 
-        lblDescriptionTitle.Text = PageLangs.Get("eform028_lblDescriptionTitle", "反映事項說明(須完整詳述)");
+        lblDescriptionTitle.Text = PageLangs.Get("eform208_lblDescriptionTitle", "反映事項說明(須完整詳述)");
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
 
         //品保主管分案區塊
-        lblQALeaderTitle.Text = PageLangs.Get("eform028_lblQALeaderTitle", "品保主管分案");
+        lblQALeaderTitle.Text = PageLangs.Get("eform208_lblQALeaderTitle", "品保主管分案");
         //lblDivisionInfo姓名(工號)
-        lblDivisionHandlerTitle.Text = PageLangs.Get("eform028_lblDivisionHandlerTitle", "分案指定人員工號");
+        lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
         hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
         hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
 
         //分案指定人員分析區塊
-        lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform028_lblDivisionHandlerDetailTitle", "分案指定人員分析");
-        lblQuestionDescTitle.Text = PageLangs.Get("eform028_lblQuestionDescTitle", "反映事項問題分析");
+        lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
+        lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
         lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
         //txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
       
         //權責單位主管回覆區塊
-        lblUnitDirectorTitle.Text = PageLangs.Get("eform028_lblUnitDirectorTitle", "指派權責單位主管");
+        lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
         txtUnitDirector.XDataBind = txtUnitDirector.GetBPMBindingString(masterTable);
         hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
 
-        lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform028_lblUnitDirectorReplyTitle", "權責單位主管回覆");
-        lblQuestionResponseTitle.Text = PageLangs.Get("eform028_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
+        lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform208_lblUnitDirectorReplyTitle", "權責單位主管回覆");
+        lblQuestionResponseTitle.Text = PageLangs.Get("eform208_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
         lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
         //txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
 
         //申請人員回覆區塊
-        lblApplicantsReplyTitle.Text = PageLangs.Get("eform028_lblApplicantsReplyTitle", "申請人員回覆");
-        lblCustomerFeedbackTitle.Text = PageLangs.Get("eform028_lblCustomerFeedbackTitle", "客戶回饋");
+        lblApplicantsReplyTitle.Text = PageLangs.Get("eform208_lblApplicantsReplyTitle", "申請人員回覆");
+        lblCustomerFeedbackTitle.Text = PageLangs.Get("eform208_lblCustomerFeedbackTitle", "客戶回饋");
         lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
         //txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
 
         //結案區塊
-        lblFinishCaseTitle.Text = PageLangs.Get("eform028_lblFinishCaseTitle", "結案");
-        lblExceptionHandlingTitle.Text = PageLangs.Get("eform028_lblExceptionHandlingTitle", "異常處理");
+        lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
+        lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
         lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
 
 
-        lblQuestionTitle.Text = PageLangs.Get("eform028_lblQuestionTitle", "問題分類");
+        lblQuestionTitle.Text = PageLangs.Get("eform208_lblQuestionTitle", "問題分類");
 
-        lblPurchasingTitle.Text = PageLangs.Get("eform028_lblPurchasingTitle", "原物料採購");
+        lblPurchasingTitle.Text = PageLangs.Get("eform208_lblPurchasingTitle", "原物料採購");
         lblPurchasingName.XDataBind = lblPurchasingName.GetBPMBindingString(masterTable);
 
 
-        lblPMPTitle.Text = PageLangs.Get("eform028_lblPMPTitle", "生產製程");
+        lblPMPTitle.Text = PageLangs.Get("eform208_lblPMPTitle", "生產製程");
         lblPMPName.XDataBind = lblPMPName.GetBPMBindingString(masterTable);
 
 
-        lblOperationTitle.Text = PageLangs.Get("eform028_lblOperationTitle", "人員操作");
+        lblOperationTitle.Text = PageLangs.Get("eform208_lblOperationTitle", "人員操作");
         lblOperationName.XDataBind = lblOperationName.GetBPMBindingString(masterTable);
 
 
-        lblSytemTitle.Text = PageLangs.Get("eform028_lblSytemTitle", "系統作業");
+        lblSytemTitle.Text = PageLangs.Get("eform208_lblSytemTitle", "系統作業");
         lblSytemName.XDataBind = lblSytemName.GetBPMBindingString(masterTable);
 
-        lblShippingTitle.Text = PageLangs.Get("eform028_lblShippingTitle", "出貨運輸");
+        lblShippingTitle.Text = PageLangs.Get("eform208_lblShippingTitle", "出貨運輸");
         lblShippingName.XDataBind = lblShippingName.GetBPMBindingString(masterTable);
 
-        lblOtherTitle2.Text = PageLangs.Get("eform028_lblOtherTitle2", "其他");
+        lblOtherTitle2.Text = PageLangs.Get("eform208_lblOtherTitle2", "其他");
         lblOtherName.XDataBind = lblOtherName.GetBPMBindingString(masterTable);
 
 
@@ -147,7 +147,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform028.js?20231204010"></script>
+    <script src="../../scripts/eForm/eform208.js?20231204010"></script>
 </head>
 <body>
     <form runat="server">
