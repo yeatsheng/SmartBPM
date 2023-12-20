@@ -88,7 +88,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
 
-    } else if ($('#hidBpStation').val() == '' && Array("1").indexOf(frm025['NoticeImportant']) != -1 && frm025['HasImportantConfirm'] == '0') {
+    } else if ($('#hidBpStation').val() == '' && Array("1").indexOf(frm025['NoticeImportant']) != -1 && $("#chkHasImportantConfirm").prop('checked') == '0') {
         msg += (validateMsg['ddlAsType_1_Value'] + '\n');//重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。
         result = false;
         $("#tdImportantConfirm").attr('style', 'color:red');
