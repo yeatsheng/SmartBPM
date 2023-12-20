@@ -248,7 +248,7 @@ function excludeDeptChange() {
     $('#ext-element-20').val('');//金額
     $('#atcRemitDept').find('input').val('');
 
-    calculateTotal()
+    calculateTotal();
 }
 
 
