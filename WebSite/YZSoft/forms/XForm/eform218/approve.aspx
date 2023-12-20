@@ -13,7 +13,9 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
-
+    private string YM;
+    private string SalaryKind;
+    private string SalayrName;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM218";
@@ -22,6 +24,27 @@
         var formName = PageLangs.Get("EFormName_218", "薪資津貼代扣申請");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+        //hfBpStation.Value = bpStation;
+
+        if (bpStation == "C" || bpStation == "FINISH" || bpStation == "")
+        {
+            //僅薪資負責人C 或薪資主管FINISH 關卡或歸檔狀態顯示[匯出excel]
+            XExcelDataExportButton1.Visible = true;
+            XExcelDataExportButton1.ToolTip = "2023檔案下載";
+        }
+        else {
+            div1.Visible = false;
+            XExcelDataExportButton1.Visible = false;
+            XExcelDataExportButton1.ToolTip = "2023檔案下載";
+        }
+
+
+
+        //var formData = GetFormData<FRM218>();
+        //var val1 = formData.YM;
+        //var val2 = formData.SalayrName;
+
 
         lblYM.XDataBind = lblYM.GetBPMBindingString(masterTable);
         hidSalaryKind.XDataBind = hidSalaryKind.GetBPMBindingString(masterTable);
@@ -39,9 +62,24 @@
 
         #endregion
 
-        XExcelDataExportButton1.ToolTip = "我是匯出檔案名稱";
-    }
+        //var FileName = "";
+        //FileName = lblYM.ToolTip;
 
+        //FileName = lblYM.GetBPMBindingString(masterTable);
+
+        //PageInit(srv);
+
+
+    }
+    protected void PageInit(FRM218Service srv)
+    {
+        var formData = GetFormData<Form218Data>();
+
+        YM = formData.FRM218.YM;
+        SalaryKind = formData.FRM218.SalaryKind;
+        SalayrName = formData.FRM218.SalayrName;
+
+    }
 
 </script>
 <!DOCTYPE html>
@@ -69,7 +107,8 @@
             <SECTION class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    
+                    <br />
+
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
@@ -100,12 +139,12 @@
                               <aspxform:XLabel ID="lblSalayrName" runat="server"></aspxform:XLabel>
                         </div>
 
-                        <div class="col-2 Title bg-gray">
+                        <div class="col-2 Title bg-gray" id="div1" runat="server">
                             <%=PageLangs.Get("EForm218_MailTypeID", "批次")%>
                             </div>
 
 <div class="col-4 ContentB">
-        <aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt"></aspxform:XExcelDataExportButton>
+        <aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt"></aspxform:XExcelDataExportButton>
 </div>
                         </div>
                     </br>
@@ -190,6 +229,12 @@
             <FOOTER>
             </FOOTER>
             <div>
+                <input type="hidden" id="hfJsonFormData" runat="server">
+                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfFolio" runat="server">
+ 
+            </div>
+            <div>
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -223,6 +268,17 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
+
+            debugger;
+            //獲取元素的值
+            var lblYMElement = $('#lblYM');
+            var valueToExport = lblYMElement.find('.yz-xform-field-label').text();
+
+            //設置XExcelDataExportButton1的ToolTip
+            XExcelDataExportButton1.ToolTip = valueToExport;
+
+
+
             //必填欄位
             validateMsg = {
 

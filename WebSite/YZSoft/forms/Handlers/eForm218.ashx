@@ -53,4 +53,26 @@ public class eForm218 : YZServiceHandler
         public string DestinationUserB { get; set; }
 
     }
+
+    public object GetEmpName(HttpContext context)
+    {
+
+
+        var yz = new YZRequest(context);
+        var cacheName = yz.GetString("cacheName", "");
+        var val = yz.GetString("newcocode");
+        return new d1R3Required
+        {
+            success = true,
+            EmpName = _frmSrv.GetRemitEmpName(val),
+        };
+    }
+    class d1R3Required
+    {
+        public bool success { get; set; }
+        //public string DestinationUserA { get; set; }
+        //public string cosignusers { get; set; }
+        public string EmpName { get; set; }
+
+    }
 }

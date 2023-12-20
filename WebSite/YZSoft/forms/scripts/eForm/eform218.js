@@ -5,6 +5,7 @@ function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
+    
     if (!validation(data)) return false;
 
     debugger;
@@ -23,7 +24,7 @@ function applyDoTransaction(data) {
     var txtYM = frm218['YM'];
     var txtSalayrName = frm218['SalayrName'];
 
-    var titleFolio = title + "-" + txtYM + txtSalayrName;
+    var titleFolio = title + SalaryKind + "-" + txtYM + txtSalayrName;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     return true;
@@ -101,13 +102,12 @@ function delD1RowONCE() {
 }
 
 
+
 function validation(data) {
 
     var bpStation = $("#hfBpStation").val();
 
    
-    
-
     if (validateMsg === undefined) return true;
 
     var msg = '';
@@ -166,40 +166,32 @@ function validation(data) {
 
         var frm218D1 = data['FormData']['FRM218_D1'][i];
 
+        if (frm218D1['RemitDeptNo'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptNoValue'] + '\n');
+            result = false;
+        }
+
+        if (frm218D1['RemitDept'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptValue'] + '\n');
+            result = false;
+        }
+        if (frm218D1['RemitEmpNo'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
+            result = false;
+        }
+        if (frm218D1['RemitEmpName'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
+            result = false;
+        }
+        if (frm218D1['Amt'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtAmtValue'] + '\n');
+            result = false;
+        }
 
 
-        //if (frm218D1['ToName'] == '') { //收件人
-        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtToNameValue'] + '\n');
-        //    result = false;
-        //}
-
-        //if (frm218D1['ToAddress'] == '') {//地址
-        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtToAddressValue'] + '\n');
-        //    result = false;
-        //}
     }
 
-    for (var i = 0; i < frm218d1row; i++) {
-        debugger;
-        var frm218D1 = data['FormData']['FRM218_D1'][i];
-
-        //if (frm218D1['MailNumber'] == '') {//郵件號碼
-        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailNumberValue'] + '\n');
-        //    result = false;
-        //}
-        //if (frm218D1['SendDate'] == '') {//寄件日期
-        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SendDateValue'] + '\n');
-        //    result = false;
-        //}
-        //if (frm218D1['MailMoney'] != "0") { //金額
-        //    if (frm218D1['MailMoney'] == "") {
-        //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['MailMoneyValue'] + '\n');
-        //        result = false;
-        //    }
-            
-        //}
-    }
-    
+  
   
 
     
@@ -272,7 +264,255 @@ function rblSalaryKindIdValueChange(val, e, target) {
     return true;
 }
 
-function checkd1Value() {
+function ADDExcelChoose() {
     debugger;
-    alert('checkd1Value 函數被觸發了！');
+
+    // 使用类名选择元素
+    var excelDataImportButtons = document.getElementsByClassName('yz-xform-field-excelimportbutton');
+
+    // 检查是否有匹配的元素
+    if (excelDataImportButtons.length > 0) {
+        // 假设您想要选择第一个匹配的元素
+        var excelDataImportButton = excelDataImportButtons[0];
+
+        // 调用 click 方法
+        //excelDataImportButton.click();
+
+        // 监听 ExcelDataImportButton 的 click 事件
+        excelDataImportButton.addEventListener('click', function () {
+            // 在 click 事件触发后执行额外的检查明细欄位的函数
+            //checkDetails();
+        });
+
+        // 调用 click 方法
+        excelDataImportButton.click();
+
+    } else {
+        alert("找不到 ExcelDataImportButton 物件");
+    }
+
+    //alert("檢查檔案");
 }
+
+
+//function ADDExcelChoose() {
+//    debugger;
+
+//    // 使用类名选择元素
+//    var excelDataImportButtons = document.getElementsByClassName('yz-xform-field-excelimportbutton');
+
+//    // 检查是否有匹配的元素
+//    if (excelDataImportButtons.length > 0) {
+//        // 假设您想要选择第一个匹配的元素
+//        var excelDataImportButton = excelDataImportButtons[0];
+
+//        // 创建一个 Promise，以便在 "確認" 按钮被点击时执行
+//        var confirmPromise = new Promise(function (resolve) {
+//            // 添加 "確認" 按钮的点击事件监听器
+//            document.getElementById('button-1043').addEventListener('click', function () {
+//                debugger;
+//                // 在点击 "確認" 按钮后执行 checkDetails 函数
+//                checkDetails();
+//                // 标记 Promise 已完成
+//                resolve();
+//            });
+//        });
+
+//        // 调用 excelDataImportButton 的 click 方法
+//        excelDataImportButton.click();
+
+//        // 在 Promise 完成后执行下一步逻辑
+//        confirmPromise.then(function () {
+//            // 这里是在 "確認" 按钮被点击后执行的代码
+//            alert("確認按鈕被點擊了");
+//        });
+//    } else {
+//        alert("找不到 ExcelDataImportButton 物件");
+//    }
+
+
+//    // 创建一个 MutationObserver 实例，并指定回调函数
+//    var observer = new MutationObserver(function (mutations) {
+//        mutations.forEach(function (mutation) {
+//            // 在这里检查是否有新的弹出窗口元素被添加
+//            if (mutation.addedNodes.length > 0) {
+//                // 处理新添加的节点
+//                console.log('检测到新的弹出窗口:', mutation.addedNodes[0]);
+  
+//            }
+//        });
+//    });
+
+//    // 配置 MutationObserver 监测整个文档树的变化
+//    var observerConfig = { childList: true, subtree: true };
+
+//    // 启动观察器
+//    observer.observe(document.body, observerConfig);
+
+
+//    alert("檢查檔案");
+//}
+
+function checkDetails() {
+    debugger;
+
+    // 獲取包含所有行的父容器
+    var gridContainer = document.querySelector('.x-grid-item-container');
+
+    // 獲取所有行
+    var rows = gridContainer.querySelectorAll('.x-grid-row');
+
+    // 遍歷每一行
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+
+        // 獲取行中的每一個單元格
+        var cells = row.querySelectorAll('.x-grid-cell-inner');
+
+        // 遍歷每一個單元格
+        for (var j = 0; j < cells.length; j++) {
+            var cell = cells[j];
+
+            // 檢查單元格內容是否為空
+            if (cell.textContent.trim() === '') {
+                alert('第 ' + (i + 1) + ' 行的第 ' + (j + 1) + ' 列有空值');
+                // 在這裡可以進行進一步的處理
+            }
+        }
+    }
+}
+
+function check() {
+    debugger;
+    // 獲取確定按鈕元素
+    var confirmButton = document.getElementById('button-1043');
+
+    // 添加點擊事件監聽器
+    confirmButton.addEventListener('click', function () {
+        debugger;
+        // 在點擊確定按鈕後執行 checkDetails 函數
+        checkDetails();
+    });
+}
+
+
+// 使用 window.onload，確保整個頁面已經完全加載
+window.onload = function () {
+    debugger;
+    //// 獲取確定按鈕元素
+    //var confirmButton = document.getElementById('button-1043');
+
+    //if (confirmButton) {
+    //    confirmButton.addEventListener('click', function () {
+    //        // 在点击确定按钮后执行 checkDetails 函数
+    //        checkDetails();
+    //    });
+    //}
+};
+
+
+async function d1Check(data) {
+    debugger;
+
+    //var msg = '';
+    var frm218 = data['FormData']['FRM218'];
+
+    var frm218d1row = '';
+    for (var i = 0; i < 1000; i++) {
+        var frm218D1b = data['FormData']['FRM218_D1'][i];
+        if (frm218D1b != undefined) {
+            frm218d1row = frm218D1b['RelationRowGuid'];
+        }
+    }
+
+    for (var i = 0; i < frm218d1row; i++) {
+        debugger;
+        var frm218D1 = data['FormData']['FRM218_D1'][i];
+
+        // 1219新增 工號撈取姓名
+        if (frm218D1['RemitEmpNo'] == '') {
+            //msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
+        } else {
+            try {
+                let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+                var remitEmpName = resultdata.EmpName;
+
+                frm218D1['RemitEmpName'] = remitEmpName;
+                TOPCO.setFormValue('FRM218', 'RemitEmpName', remitEmpName);
+
+                //// 更新前端命名為 txtRemitEmpName 的 input 元素的值
+                ///*var inputElement = document.querySelector('#txtRemitEmpName input');*/
+                //var inputElement = document.querySelector('#txtRemitEmpName');
+                //if (inputElement) {
+                //    inputElement.value = remitEmpName;
+                //}
+            } catch (error) {
+                // 處理異常，例如錯誤日誌或其他處理邏輯
+                //console.error('Error fetching EmpName:', error);
+            }
+        }
+    }
+
+    //if (msg != '') alert(msg);
+
+    return false;
+}
+
+
+
+
+//function d1Check(data) {
+
+
+//    var msg = '';
+//    var frm218 = data['FormData']['FRM218'];
+
+//    var frm218d1row = '';
+//    for (var i = 0; i < 1000; i++) {
+
+//        var frm218D1b = data['FormData']['FRM218_D1'][i];
+//        if (frm218D1b != undefined) {
+//            frm218d1row = frm218D1b['RelationRowGuid'];
+//        }
+//    }
+
+//    for (var i = 0; i < frm218d1row; i++) {
+//        debugger;
+//        var frm218D1 = data['FormData']['FRM218_D1'][i];
+
+//        //let resultdata = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+
+//        //// Call the GetRemitEmpName method to get the employee name
+//        //var remitEmpName = resultdata.EmpName;
+
+
+//        //1219新增
+//        if (frm218D1['RemitEmpNo'] == '') {
+//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
+//            result = false;
+//        }
+//        else
+//        {
+//            let resultdata = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+//            var remitEmpName = resultdata.EmpName;
+
+//            frm218D1['RemitEmpName'] == remitEmpName;
+//            parseInt(i + 1).txtRemitEmpName.value = remitEmpName;
+
+//            //if (remitEmpName == '') {
+//            //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
+//            //    result = false;
+//            //} else {
+//            //    // Update the RemitEmpName field with the retrieved value
+//            //    frm218D1['RemitEmpName'] = remitEmpName;
+//            //}
+//        }
+
+
+//    }
+
+//    if (msg != '') alert(msg);
+
+//    return msg == '';
+
+//}

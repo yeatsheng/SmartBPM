@@ -9,8 +9,7 @@
     	public string Empnamec { get; set; }
     	public string Empno { get; set; }
     	public int Amt { get; set; }
-	public string ToID { get; set; }
-	public string ToName { get; set; }
+
 
 }
 

@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -30,10 +31,14 @@
         //    XExcelDataImportButton2.Visible = false;
         //    downloadXLS.Visible = false;
         //}
-        //var preSiteURL = "https://portaldev.topco-global.com";
+
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
-        var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202212/103534260.xls&Type=bpm&FileName=郵政表收件範例.xls";
+        var url = preSiteURL + "/CommonApi/api/SharedFile?FileId=/202312/161139180.xlsx&Type=BPM&FileName=BPM218薪資津貼代扣申請匯入範例.xlsx";
         downloadXLS.HRef = url;
+
+
+        //DEV、UAT跟正式都上傳好了
+        //https://portaldev.topco-global.com/CommonApi/api/SharedFile?FileId=/202312/161139180.xlsx&Type=BPM&FileName=BPM218薪資津貼代扣申請匯入範例.xlsx
 
         #region BPM綁定主表資料欄位
         txtYM.XDataBind = txtYM.GetBPMBindingString(masterTable);
@@ -58,7 +63,7 @@
         txtRemitDept.XDataBind = txtRemitDept.GetBPMBindingString(d1Table);
         txtRemitEmpNo.XDataBind = txtRemitEmpNo.GetBPMBindingString(d1Table);
         txtRemitEmpName.XDataBind = txtRemitEmpName.GetBPMBindingString(d1Table);
-        
+
         #endregion
 
         hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -74,14 +79,11 @@
         atcRemitDept.DataBind();
 
 
-        ////取得費用分攤部門
-        //atcFromName.DataSource = srv.GetDeptData(LoginUser.CoCode);//service裡面的sql
-        //atcFromName.DataBind();
-        //atcTo.DataSource = srv.GetEmp(LoginUser.CoCode);
-        //atcTo.DataBind();
-        //後續加入撈取部門GetDept
-        //atc.DataSource = srv.GetDept(LoginUser.CoCode);
-        //atc.DataBind();
+
+        //txtRemitEmpName.DataSource = srv.GetRemitEmpName(LoginUser.CoCode);
+        //txtRemitEmpName.DataBind();
+
+
     }
 
 </script>
@@ -98,7 +100,14 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231208001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231219001"></script>
+    <style>
+    /*#XExcelDataImportButton2 {
+        display: none;
+        //Style="display: none" 
+    }*/
+</style>
+
 </head>
 <body>
     <form runat="server">
@@ -161,7 +170,9 @@
                             </div>
 
                         <div class="col-2 ContentB">
-                            <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="請選擇檔案"  Width="100px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt" onclientclick="checkd1Value();">
+                          <button type="button" class="btn btn-secondary" onclick="ADDExcelChoose();"><%= PageLangs.Get("eform218_EXCEL_Add","匯入檔案") %></button>
+
+                            <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="請選擇檔案" Style="display: none" Width="100px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM218_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM218_D1.RemitDept;C->BPMFORMDBConnString:FRM218_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM218_D1.RemitEmpName;E->BPMFORMDBConnString:FRM218_D1.Amt">
           </aspxform:XExcelDataImportButton>
                             </div>
                         </div>
@@ -189,13 +200,13 @@
 
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
                     <aspxform:XTextBox ID="txtRemitEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
 
@@ -256,6 +267,7 @@
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
             calculateTotal();
+            d1Check(data);
             return applyDoTransaction(data);
             
 		}
@@ -268,6 +280,7 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
+            TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
             calculateTotal();
 		//表單載入後事件
         if (rows.length === 0 && agent.findGridFromTableName('', 'FRM218_D1') !== undefined) agent.findGridFromTableName('', 'FRM218_D1').clearBlocks();
@@ -292,6 +305,13 @@
 
                 txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
                 SalayrNameERROR: '<%= PageLangs.Get("eform218_SalayrNameERROR","不可包含特殊字元") %>',
+
+                txtRemitDeptNoValue: '<%= PageLangs.Get("eform218_RemitDeptNoValue","部門代碼必填") %>',
+                txtRemitDeptValue: '<%= PageLangs.Get("eform218_RemitDeptValue","部門名稱必填") %>',
+                txtRemitEmpNoValue: '<%= PageLangs.Get("eform218_RemitEmpNoValue","員工編號必填") %>',
+                txtRemitEmpNameValue: '<%= PageLangs.Get("eform218_RemitEmpNameValue","員工姓名必填") %>',
+                txtAmtValue: '<%= PageLangs.Get("eform218_AmtValueValue","金額必填") %>',
+                
             };
         });
     </script>
