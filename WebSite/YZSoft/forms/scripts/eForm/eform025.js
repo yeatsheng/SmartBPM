@@ -54,7 +54,9 @@ function validation(data) {
     $("div[id=lblNoticeDateTitle]").find('span').removeClass('font-red');
     $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
     $("div[id=lblNoticeListTitle]").find('span').removeClass('font-red');
-    $("#tdImportantConfirm").attr('style', 'color:blue');
+    $("#spanImportantConfirm1").attr('style', 'color:#006fc3');
+    $("#spanImportantConfirm2").attr('style', 'color:#006fc3');
+
     $('#divFormFileUpload .Title').removeClass('font-red');
 
     if ($('#hidBpStation').val() == '' && frm025['NoticeImportant'] == '') {//公開資訊種類
@@ -91,7 +93,8 @@ function validation(data) {
     } else if ($('#hidBpStation').val() == '' && Array("1").indexOf(frm025['NoticeImportant']) != -1 && $("#chkHasImportantConfirm").prop('checked') == '0') {
         msg += (validateMsg['ddlAsType_1_Value'] + '\n');//重訊申請發布前，請確認已完成符合法規要求或具重大性之檢視。若完成，請勾選確認。
         result = false;
-        $("#tdImportantConfirm").attr('style', 'color:red');
+        $("#spanImportantConfirm1").attr('style', 'color:red');
+        $("#spanImportantConfirm2").attr('style', 'color:red');
         if (msg != '') alert(msg);
         return result;
     } else if ($('#hidBpStation').val() == 'G' && Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1 && files.length == 0) {
@@ -108,7 +111,9 @@ function validation(data) {
 
 
 function NoticeImportantChange(val, e, target) {
-    $("#tdImportantConfirm").attr('style', 'color:blue');
+    $("#spanImportantConfirm1").attr('style', 'color:#006fc3');
+    $("#spanImportantConfirm2").attr('style', 'color:#006fc3');
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '1') {
         $('#tbImportant').removeClass('d-none');

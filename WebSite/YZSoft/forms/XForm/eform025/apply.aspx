@@ -50,8 +50,9 @@
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
-    }
-    else { 
+        }
+        else
+        {
         }
         //if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
         //{
@@ -73,7 +74,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207009"></script>
+    <script src="../../scripts/eForm/eform025.js?20231220002"></script>
 </head>
 <body>
     <form runat="server">
@@ -137,15 +138,15 @@
                         </div>
                     </div>
 
-                    <table id="tbImportant" class="border mt-4 mb-4 d-none" style="border-color:#0975c2!important">
+                    <table id="tbImportant" class="border mt-4 mb-4 d-none" style="border-color: #0975c2!important">
                         <tr>
-                            <td id="tdImportantConfirm" class="td-flex fw-bold d-flex align-items-start">
-                                <span class="text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
+                            <td class="td-flex fw-bold d-flex align-items-start">
+                                <span id="spanImportantConfirm1" class="text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
                                     <%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle1","重大訊息評估確認。請權責單位勾選：") %>
                                 </span>
                                 <span class="d-flex">
                                     <input class="form-check-input ml-1 mr-2" type="checkbox" id="chkHasImportantConfirm" name="chkHasImportantConfirm" />
-                                    <span class="ml-4 text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
+                                    <span id="spanImportantConfirm2" class="ml-4 text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">
                                         <%= PageLangs.Get("eform025_chkHasImportantConfirm_SubTitle2","已確認本次重訊申請完成下列評估。") %>
                                     </span>
                                 </span>
