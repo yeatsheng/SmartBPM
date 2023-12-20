@@ -200,13 +200,13 @@
 
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
                     <aspxform:XTextBox ID="txtRemitEmpNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
 
