@@ -521,9 +521,7 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件  
-               
-                TOPCOtest.allowBothScanReadFiles(false);
-                debugger
+                           
                 return DoTransaction(data, action);
             });
 
