@@ -73,7 +73,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207007"></script>
+    <script src="../../scripts/eForm/eform025.js?20231207008"></script>
 </head>
 <body>
     <form runat="server">
@@ -121,7 +121,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB align-items-center">
                                 <aspxform:XTextBox ID="txtTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -131,13 +131,13 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblNoticeListTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB align-items-center">
                                 <aspxform:XTextBox ID="txtNoticeList" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
 
-                    <table id="tbImportant" class="border border-primary mt-4 mb-4 d-none">
+                    <table id="tbImportant" class="border mt-4 mb-4 d-none" style="border-color:#0975c2!important">
                         <tr>
                             <td id="tdImportantConfirm" class="td-flex fw-bold d-flex align-items-start">
                                 <span class="text-decoration-underline" for="chkHasImportantConfirm" style="color: #006fc3">

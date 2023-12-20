@@ -91,7 +91,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform025.js?20231207007"></script>
+    <script src="../../scripts/eForm/eform025.js?20231207008"></script>
 </head>
 <body>
     <form runat="server">
@@ -136,7 +136,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB align-items-center">
                                 <aspxform:XLabel ID="lblTopic" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -145,7 +145,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblNoticeListTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB align-items-center">
                                 <uc3:ucHtmlText ID="lblNoticeList" runat="server" />
                             </div>
                         </div>
@@ -218,7 +218,13 @@
                 //送件前事件
                 return applyDoTransaction(data);
             };
+            TOPCO.FnAttachmentsReady = function () {
+                var bpStation = $("#hidBpStation").val();
 
+                if (bpStation == 'G') {
+                    TOPCO.showAllAttachDel(false);
+                }
+            }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件 
                 validateMsg = {
@@ -247,7 +253,7 @@
                 if (agent['FormTablesByName']['FRM025'].Rows.length > 0) {
                     initHasImportantConfirmData(agent['FormTablesByName']['FRM025'].Rows, true);
                 }
-
+            
             });
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件              
