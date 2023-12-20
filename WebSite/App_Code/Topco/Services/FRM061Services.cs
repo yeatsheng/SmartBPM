@@ -69,7 +69,7 @@ public class FRM061Service
             return dt;
         }
     }
-    
+
     /// <summary>
     /// 取得階層主管所有簽核人員
     /// </summary>
@@ -223,6 +223,11 @@ public class FRM061Service
     }
     public List<string> GetCocodeUseHRM()
     {
-        return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select Cocode from FRM061_R4";
+            return ee.Query<string>(sql, null).ToList();
+            //return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+        }
     }
 }
