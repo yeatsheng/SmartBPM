@@ -113,11 +113,11 @@ function validation(data) {
 function NoticeImportantChange(val, e, target) {
     $("#spanImportantConfirm1").attr('style', 'color:#006fc3');
     $("#spanImportantConfirm2").attr('style', 'color:#006fc3');
-
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     if (val == '1') {
         $('#tbImportant').removeClass('d-none');
     } else {
+        $("#chkHasImportantConfirm").prop('checked', false);
         $('#tbImportant').addClass('d-none');
     }
 
@@ -159,4 +159,3 @@ function initHasImportantConfirmData(data, disableType) {
         $("#chkHasImportantConfirm").prop('checked', Boolean(data[i].HasImportantConfirm));
     }
 }
- 
