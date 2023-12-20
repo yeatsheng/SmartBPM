@@ -414,7 +414,7 @@ window.onload = function () {
 async function d1Check(data) {
     debugger;
 
-    //var msg = '';
+    var msg = '';
     var frm218 = data['FormData']['FRM218'];
 
     var frm218d1row = '';
@@ -429,31 +429,40 @@ async function d1Check(data) {
         debugger;
         var frm218D1 = data['FormData']['FRM218_D1'][i];
 
-        // 1219新增 工號撈取姓名
-        if (frm218D1['RemitEmpNo'] == '') {
-            //msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
-        } else {
+        // 1219新增-工號撈取姓名 比較系統姓名與excel
+        if (frm218D1['RemitEmpNo'] != '') {
             try {
                 let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
-                var remitEmpName = resultdata.EmpName;
+                var remitEmpName = resultdata.EmpName;//系統性名
 
-                frm218D1['RemitEmpName'] = remitEmpName;
-                TOPCO.setFormValue('FRM218', 'RemitEmpName', remitEmpName);
+                if (frm218D1['RemitEmpName'] != remitEmpName) {
+                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
+                }
 
-                //// 更新前端命名為 txtRemitEmpName 的 input 元素的值
-                ///*var inputElement = document.querySelector('#txtRemitEmpName input');*/
-                //var inputElement = document.querySelector('#txtRemitEmpName');
-                //if (inputElement) {
-                //    inputElement.value = remitEmpName;
-                //}
+
             } catch (error) {
-                // 處理異常，例如錯誤日誌或其他處理邏輯
-                //console.error('Error fetching EmpName:', error);
+
             }
         }
+
+        // 1219新增-比較系統部門與excel
+        if (frm218D1['RemitDeptNo'] != '') {
+            try {
+                let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + frm218D1['RemitDeptNo']);
+                var RemitDept = resultdata.DeptName;
+
+                if (frm218D1['RemitDept'] != RemitDept) {
+                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
+                }
+
+
+            } catch (error) {
+
+            }
+        } 
     }
 
-    //if (msg != '') alert(msg);
+    if (msg != '') alert(msg);
 
     return false;
 }

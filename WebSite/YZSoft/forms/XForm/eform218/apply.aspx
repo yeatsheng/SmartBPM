@@ -275,6 +275,7 @@
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
             calculateTotal();
+            d1Check(data);
             return applyDoTransaction(data);
             
 		}
@@ -311,7 +312,9 @@
                 txtRemitEmpNoValue: '<%= PageLangs.Get("eform218_RemitEmpNoValue","員工編號必填") %>',
                 txtRemitEmpNameValue: '<%= PageLangs.Get("eform218_RemitEmpNameValue","員工姓名必填") %>',
                 txtAmtValue: '<%= PageLangs.Get("eform218_AmtValueValue","金額必填") %>',
-                
+
+                check1error: '<%= PageLangs.Get("eform218_check1error","excel姓名與系統姓名不一致") %>',
+                check2error: '<%= PageLangs.Get("eform218_check1error","excel部門名稱與系統部門名稱不一致") %>',
             };
         });
     </script>
