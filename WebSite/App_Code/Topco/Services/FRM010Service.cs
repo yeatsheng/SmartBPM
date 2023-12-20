@@ -195,7 +195,7 @@ public class FRM010Service
             }
             if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
-                if (formData.FRM010.DocumentTypeId == "11")
+                if (formData.FRM010.SealTypeId == "11")
                 {
 
                 }

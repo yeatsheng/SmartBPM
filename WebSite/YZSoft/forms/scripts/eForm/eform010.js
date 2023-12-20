@@ -89,7 +89,7 @@
 
     if (bpStation == 'FINISHCONTRACT' || bpStation == 'FINISH') {
 
-        if (frm010['ReturnOriginalContractId'].includes("2") && action == '送件') {
+        if ((frm010['ReturnOriginalContractId'].includes("1") || frm010['ReturnOriginalContractId'].includes("2")) && action == '送件') {
 
             FormName = validateMsg['ReminderValue'] + validateMsg['FormNameValue'] + '(' + coCode + ')' + frm010['Gist'];
             if (!frm010['Gist'].includes(validateMsg['ReminderValue'])) {
