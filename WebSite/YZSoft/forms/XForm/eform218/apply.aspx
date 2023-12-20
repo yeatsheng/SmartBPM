@@ -78,12 +78,6 @@
         atcRemitDept.DataSource = srv.GetExcludeDeptData(LoginUser.CoCode);
         atcRemitDept.DataBind();
 
-
-
-        //txtRemitEmpName.DataSource = srv.GetRemitEmpName(LoginUser.CoCode);
-        //txtRemitEmpName.DataBind();
-
-
     }
 
 </script>
@@ -197,7 +191,6 @@
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
                     <aspxform:XTextBox ID="txtRemitDeptNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
                     <aspxform:XTextBox ID="txtRemitDept" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
@@ -209,8 +202,7 @@
                     <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
-
-                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False"></aspxform:XTextBox>
                 </td>
                 <td class="text-start" style="background-color:white">
                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
@@ -219,7 +211,8 @@
                         <tr class="table-warning">
                                 <td class="tg-0pky" colspan="5"><%=PageLangs.Get("Total", "合計") %></td>
                                 <td class="tg-0pky table-danger Tb-middle">
-                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>                                  
+                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>    
+                                    
                                 </td>
                             </tr>
         </tbody>
@@ -266,8 +259,8 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            calculateTotal();
-            d1Check(data);
+            calculateTotal();//總計
+            d1Check(data);//檢查編號及中文
             return applyDoTransaction(data);
             
 		}

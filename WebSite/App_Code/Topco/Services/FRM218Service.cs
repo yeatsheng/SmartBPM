@@ -183,15 +183,16 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
         }
 
     }
-    public string GetRemitDept(string deptno)//撈部門名稱
+    public string GetRemitDept(string deptno, string cocode)//撈部門名稱
     {
         var sql = string.Format(@"
                         select deptabbv
                         from dcd002$master d002　
-                        where status='1' and deptno='{0}'
+                        where status='1' and deptno='{0}' and cocode='{1}'
                        
-        ", deptno);
+        ", deptno,cocode);
 
+        //select deptno,deptabbv from dcd002 where cocode={公司別} and status='1' and deptno={Excel部門代碼} ;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var result = ee.ExecuteScalar(sql);

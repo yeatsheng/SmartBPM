@@ -13,11 +13,12 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
-    private string YM;
-    private string SalaryKind;
-    private string SalayrName;
+
     protected void Page_Load(object sender, EventArgs e)
     {
+        var formData = GetFormData<Form218Data>();
+        hidFolio.Value = formData.APP_EFORM_COMMON.Folio;
+
         var masterTable = "FRM218";
         var d1Table = "FRM218_D1";
         var srv = new FRM218Service(_dbSrv);
@@ -26,25 +27,18 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         //hfBpStation.Value = bpStation;
-
         if (bpStation == "C" || bpStation == "FINISH" || bpStation == "")
         {
+
             //僅薪資負責人C 或薪資主管FINISH 關卡或歸檔狀態顯示[匯出excel]
             XExcelDataExportButton1.Visible = true;
-            XExcelDataExportButton1.ToolTip = "2023檔案下載";
+            XExcelDataExportButton1.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
         }
         else {
             div1.Visible = false;
             XExcelDataExportButton1.Visible = false;
             XExcelDataExportButton1.ToolTip = "2023檔案下載";
         }
-
-
-
-        //var formData = GetFormData<FRM218>();
-        //var val1 = formData.YM;
-        //var val2 = formData.SalayrName;
-
 
         lblYM.XDataBind = lblYM.GetBPMBindingString(masterTable);
         hidSalaryKind.XDataBind = hidSalaryKind.GetBPMBindingString(masterTable);
@@ -61,25 +55,8 @@
         lblAmt.XDataBind = lblAmt.GetBPMBindingString(d1Table);
 
         #endregion
-
-        //var FileName = "";
-        //FileName = lblYM.ToolTip;
-
-        //FileName = lblYM.GetBPMBindingString(masterTable);
-
-        //PageInit(srv);
-
-
     }
-    protected void PageInit(FRM218Service srv)
-    {
-        var formData = GetFormData<Form218Data>();
 
-        YM = formData.FRM218.YM;
-        SalaryKind = formData.FRM218.SalaryKind;
-        SalayrName = formData.FRM218.SalayrName;
-
-    }
 
 </script>
 <!DOCTYPE html>
@@ -183,12 +160,7 @@
                                     <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>                                  
                                 </td>
                             </tr>
-
-
         </table>
-
-
-       
 </div>
                     <div >
                         </div>
@@ -229,6 +201,7 @@
             <FOOTER>
             </FOOTER>
             <div>
+                <input type="hidden" id="hidFolio" runat="server" />
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
@@ -269,15 +242,13 @@
     <script type="text/javascript">
         $(document).ready(function () {
 
-            debugger;
-            //獲取元素的值
-            var lblYMElement = $('#lblYM');
-            var valueToExport = lblYMElement.find('.yz-xform-field-label').text();
+            //debugger;
+            ////獲取元素的值
+            //var lblYMElement = $('#lblYM');
+            //var valueToExport = lblYMElement.find('.yz-xform-field-label').text();
 
-            //設置XExcelDataExportButton1的ToolTip
-            XExcelDataExportButton1.ToolTip = valueToExport;
-
-
+            ////設置XExcelDataExportButton1的ToolTip
+            //XExcelDataExportButton1.ToolTip = valueToExport;
 
             //必填欄位
             validateMsg = {

@@ -13,6 +13,7 @@ function applyDoTransaction(data) {
     var frm218 = data['FormData']['FRM218'];
     var frm218_D1 = data['FormData']['FRM218_D1'];
 
+    
     var totalValue = $('#lblTotal').text();
     TOPCO.setFormValue('FRM218', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM218', 'Total', totalValue);
@@ -48,7 +49,7 @@ $('div[id="txtAmt"] .yz-xform-field-ele-input').on('change', function () {
 
 // 計算總和的函數
 function calculateTotal() {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM218_D1');
 
     // 使用 jQuery 獲取元素的值
@@ -61,6 +62,22 @@ function calculateTotal() {
         // 將值轉換為浮點數
         return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
     }).get();
+
+
+    //var txtAmtValues = $('div[id="txtAmt"]').map(function () {
+    //    // 獲取值
+    //    var value = $(this).find('.yz-xform-field-ele-input').val();
+
+    //    // 檢查是否是有效的整數
+    //    if (/^\d+$/.test(value)) {
+    //        // 轉換為浮點數
+    //        return parseFloat(value);
+    //    } else {
+    //        // 非有效整數，可能需要進行其他處理，這裡暫時設為0
+    //        return 0;
+    //    }
+    //}).get();
+
 
     var totalAmt = txtAmtValues.reduce(function (acc, value) {
         return acc + value;
@@ -396,27 +413,12 @@ function check() {
 }
 
 
-// 使用 window.onload，確保整個頁面已經完全加載
-window.onload = function () {
-    debugger;
-    //// 獲取確定按鈕元素
-    //var confirmButton = document.getElementById('button-1043');
-
-    //if (confirmButton) {
-    //    confirmButton.addEventListener('click', function () {
-    //        // 在点击确定按钮后执行 checkDetails 函数
-    //        checkDetails();
-    //    });
-    //}
-};
-
-
 async function d1Check(data) {
     debugger;
-
+    
     var msg = '';
     var frm218 = data['FormData']['FRM218'];
-
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
     var frm218d1row = '';
     for (var i = 0; i < 1000; i++) {
         var frm218D1b = data['FormData']['FRM218_D1'][i];
@@ -426,38 +428,32 @@ async function d1Check(data) {
     }
 
     for (var i = 0; i < frm218d1row; i++) {
-        debugger;
+        
         var frm218D1 = data['FormData']['FRM218_D1'][i];
 
         // 1219新增-工號撈取姓名 比較系統姓名與excel
         if (frm218D1['RemitEmpNo'] != '') {
-            try {
-                let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
-                var remitEmpName = resultdata.EmpName;//系統性名
+            let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+            var remitEmpName = resultdata.EmpName;//系統性名
 
-                if (frm218D1['RemitEmpName'] != remitEmpName) {
-                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
-                }
-
-
-            } catch (error) {
-
+            if (frm218D1['RemitEmpName'] != remitEmpName) {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
             }
         }
-
+        debugger;
         // 1219新增-比較系統部門與excel
         if (frm218D1['RemitDeptNo'] != '') {
-            try {
-                let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + frm218D1['RemitDeptNo']);
-                var RemitDept = resultdata.DeptName;
+            //var cocode222 = "";
+            //cocode222 = APP_EFOR_COMMON.CoCode;
 
-                if (frm218D1['RemitDept'] != RemitDept) {
-                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
-                }
+            // url: '../../Handlers/eForm049.ashx?method=GetEmpData&CoCode=' + cocode + '&EmpNo=' + empno,
 
+            /*let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + frm218D1['RemitDeptNo']);*/
+            let DeptNameresultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&RemitDeptNo=' + frm218D1['RemitDeptNo'] + '&cocode=' + APP_EFORM_COMMON['Cocode']);
+            var RemitDept = DeptNameresultdata.DeptName;
 
-            } catch (error) {
-
+            if (frm218D1['RemitDept'] != RemitDept) {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
             }
         } 
     }
