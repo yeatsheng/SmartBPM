@@ -916,7 +916,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                     TOPCO.appendCosignUsers("" + extractNumbers(str)  + LSID + ';' + SalesID + "");
                 } else {
                    
-                    TOPCO.appendCosignUsers("" + LSID + ',' + SalesID + ';' + extractNumbers(str) + "");
+                    TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
                 }
 
                 $('#hidLegalEmpNo input').val(LSID);
