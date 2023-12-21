@@ -1,5 +1,5 @@
 ﻿var formId = "FRM147";
-
+debugger;
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
@@ -17,7 +17,7 @@ function applyDoTransaction(data) {
 
             try {
                 var data = JSON.parse(result);
-                debugger;
+
                 //將要寫入的資料補充進去
                 TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
                 TOPCO.setFormValue('FRM147', 'DestinationUserE', data.DestinationUserE);
@@ -140,10 +140,10 @@ function approveDoTransaction(data, action) {
 }
 
 function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
-    debugger;
+
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
-    debugger;
+
     //使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
     let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=rblFormNeedIdonclickUSE&newcocode=' + FormNeedIdVal);
     $('#ddlCategoryId select').empty();
@@ -235,7 +235,7 @@ function FormNeedIdValueChange(val, e, target) { //表單需求(1、2)
 }
 
 function FormNeedIdValue(val, e, target) {
-    debugger;
+
     if (hasFormNeedIdValueExecuted) {
         FormNeedIdValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
         return; // 如果已经执行过，直接返回
@@ -311,7 +311,7 @@ function FormNeedIdValue(val, e, target) {
 let hasnewGetFormNeedValue = false; // 判斷草稿開啟執行一次(不清空d1)
 function newGetFormNeedValue(val, e, target) {
     if (hasnewGetFormNeedValue == true) return;
-    debugger;
+
     let FormNeedIdVal = val;
     if (FormNeedIdVal == '') return;
 
@@ -545,7 +545,7 @@ function CategoryExpress(val, e, target) {
 
 let hasnewGetCategoryValue = false; // 判斷草稿開啟執行一次(不清空d1)
 function newGetCategoryValue(val, e, target) {
-    debugger;
+
     
     //if (hasnewGetCategoryValue) {
     //    CategoryValueChange(val, e, target);//重新選擇需求需執行另一個FUNCTION
@@ -599,12 +599,12 @@ function RequiredValueChange(val, e, target) { //設計
     return true;
 } 
 function RequiredExpress(val, e, target) { //設計
-    debugger;
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return ;
 }
 function addD1Row(e, row, val) {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM147_D1');
     grid.appendBlock(0);
     everyDataRow = row;
@@ -614,7 +614,7 @@ function addD1Row(e, row, val) {
 }
 
 function insertEmptyOption() {
-    debugger;
+
     var ddlCategoryIdSelect = $('#ddlCategoryId select');
     if (ddlCategoryIdSelect.find('option[value=""]').length === 0) {
         // 如果不存在，才插入空白选项
@@ -625,7 +625,7 @@ function insertEmptyOption() {
 
 
 function addD1DID() {
-    debugger;
+
     var txtPlacementElements = document.querySelectorAll('[id$="txtPlacement"]');
 
 
@@ -648,7 +648,6 @@ function addD1DID() {
         }
     });
 
-    debugger;
     // 定位到新添加的ddlCategoryId
     var newDdlCategoryId = $('#ddlCategoryId select').last();
 
@@ -680,11 +679,11 @@ function delD1Row(obj) {
 
 
 function ddlCategoryIDChange(obj) {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所點選的物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-    debugger;
+
     // 獲取點選行的 ddlCategoryID 的值
     var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select').val();
 
@@ -707,6 +706,7 @@ function validation(data) {
 
     if (validateMsg === undefined) return true;
 
+    var msgConfirm = '';
     var msg = '';
     var frm147 = data['FormData']['FRM147'];
 
@@ -760,12 +760,14 @@ function validation(data) {
     for (var i = 0; i < frm147d1row; i++) {
 
         var frm147D1 = data['FormData']['FRM147_D1'][i];
+        
 
         if (frm147D1['RequiredTypeId'] == '') {//需求種類
             if (frm147['FormNeedId'] == '1') {
                 msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredTypeValue'] + '\n');//請選擇設計
                 result = false;
             }
+            
             if (frm147['FormNeedId'] == '2') {
                 msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRequiredType2Value'] + '\n');//請選擇影像
                 result = false;
@@ -788,12 +790,66 @@ function validation(data) {
 
         }
 
+        //debugger;
+        //if (frm147['FormNeedId'] == '1') {
+        //    if (frm147D1['RequiredTypeId'] == 'A5') {
+        //        msgConfirm += (validateMsg['Notice2Value'] + '\n');
+        //        result = window.confirm(msgConfirm);
+        //        //result = msgConfirm;
+        //        // 判斷使用者是否點擊了取消
+        //        if (!result) {
+        //            //console.log("使用者點擊了取消");
+        //            return false;
+        //        }
+        //    }
+           
+        //}
+        
     }
 
 
     if (msg != '') alert(msg);
 
     return msg == '';
+}
+
+function windowsconfrim(data) {
+    debugger;
+    var msgConfirm = '';
+
+    var frm147 = data['FormData']['FRM147'];
+
+    var frm147d1row = '';
+    for (var i = 0; i < 1000; i++) {
+
+        var frm147D1b = data['FormData']['FRM147_D1'][i];
+        if (frm147D1b != undefined) {
+            frm147d1row = frm147D1b['RelationRowGuid'];
+        }
+    }
+
+    for (var i = 0; i < frm147d1row; i++) {
+
+        var frm147D1 = data['FormData']['FRM147_D1'][i];
+        debugger;
+        if (frm147['FormNeedId'] == '1') {
+            if (frm147D1['RequiredTypeId'] == 'A5') {
+                msgConfirm += (validateMsg['Notice2Value'] + '\n');
+                result = window.confirm(msgConfirm);
+                //result = msgConfirm;
+                // 判斷使用者是否點擊了取消
+                if (!result) {
+                    //console.log("使用者點擊了取消");
+                    return false;
+                }
+            }
+
+        }
+
+    }
+
+    return true;
+
 }
 function approveValidation(data) {
     var bpStation = $("#hidBpStation").val();
@@ -917,7 +973,7 @@ function EstimatedDeadlineValue(val, e, target) {//草稿轉顯示方式(預估�
 }
 
 function rblFormNeedIdonclick(obj) {
-    debugger;
+
     //取得需求選項
     var radioButtons = document.getElementsByName("rblFormNeedId");
     var selectedRadioButtonValue;
@@ -933,7 +989,7 @@ function rblFormNeedIdonclick(obj) {
         success: function (response) {
             // Assuming response is already parsed as JSON
             let options = response;
-            debugger;
+
             // 更新 ddlCategoryId 的選項
             var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select');
             ddlCategoryId.empty();
@@ -943,7 +999,7 @@ function rblFormNeedIdonclick(obj) {
             }
         },
         error: function (error) {
-            debugger;
+
             console.error('Error fetching options:', error);
         }
     });

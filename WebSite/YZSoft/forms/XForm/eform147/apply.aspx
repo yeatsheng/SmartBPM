@@ -172,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231214001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231221001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -425,6 +425,7 @@
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
+                    windowsconfrim(data);
                     return applyDoTransaction(data);
                 }
             });
@@ -446,6 +447,8 @@
                 txtRequiredDescriptionValue: '<%= PageLangs.Get("eform147_DescriptionValue1","說明/用途/對象/擺放位置必填") %>',  
                 txtPlacementValue: '<%= PageLangs.Get("eform147_PlacementValue1","規格/尺寸必填") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform147_AttachFilesValue","請上傳附件") %>',
+
+                Notice2Value: '<%= PageLangs.Get("eform147_alertValue","「貼心提醒！【提貨券/折價券】涉及帳務認列、調撥備貨作業，請記得進行相關單位(ex:會計、資訊、商品，以及有關營業單位等)溝通，以利執行順利。」") %>',
             };
         </script>
     </form>
