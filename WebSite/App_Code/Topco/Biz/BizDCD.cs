@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Text;
 using System.Web;
 using Topco.DAL.Services.DB;
 
@@ -95,5 +96,39 @@ public class BizDCD : IBizDCD
             }
             return false;
         }
+    }
+
+
+    /// <summary>
+    /// 取得主要公司別清單
+    /// </summary>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public static string GetParentCocode(string empno)
+    {
+        if (!string.IsNullOrEmpty(empno))
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {   
+                return ee.ExecuteScalar(string.Format(@"select cocode from groupmember where empno = '{0}' ", empno)) as string;
+            }
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// 依deptno抓部門主管dcd002.leader
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <returns></returns>
+    public static string GetLeaderByDeptno(string cocode, string deptno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {  
+            object value = ee.ExecuteScalar(string.Format(@"select leader from dcd002$master where cocode='{0}' and deptno='{1}' ", cocode, deptno));
+            return value == null || value is DBNull ? string.Empty : value.ToString();
+        }
+
     }
 }
