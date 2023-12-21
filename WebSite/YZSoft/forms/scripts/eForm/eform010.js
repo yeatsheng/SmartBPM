@@ -900,7 +900,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 alert(validateMsg['ContractUsageCountValue'] + '\n');               
             }
             else {
-
+                debugger
                 let str = $('#ucSelectCoSign_macCoSign').val();
 
                 if (ApplyEmpNo == SalesID) { SalesID = ''; }
@@ -908,7 +908,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 if (str.includes(SealID)) {
 
                     TOPCO.clearCosignUsers("")
-                    TOPCO.appendCosignUsers("" + extractNumbers(str) + ';' + LSID + ';' + SalesID + "");
+                    TOPCO.appendCosignUsers("" + extractNumbers(str)  + LSID + ';' + SalesID + "");
                 } else {
                     TOPCO.clearCosignUsers("")
                     TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
