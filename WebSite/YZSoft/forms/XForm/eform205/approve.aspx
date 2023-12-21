@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20230614001"></script>
+    <script src="../../scripts/eForm/eform205.js?20231026001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -401,6 +401,9 @@
             TOPCO.FnsReady.push(function () {
 
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform205_FormName", "新人報到通知單") %>'
+            };
         </script>
     </form>
 </body>

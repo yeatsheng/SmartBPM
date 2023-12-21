@@ -22,7 +22,7 @@
     {
         var srv = new FRM055Service(_dbSrv);
 
-        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效主管調整表");
+        uceFormHeader.FormName = PageLangs.Get("eform055_FormName", "績效考核調整表");
 
         year = Request["Year"] ?? "";
         helf = Request["Helf"] ?? "";
@@ -177,39 +177,39 @@
         var grade = "";
         if (score_value >= 95)
         {
-            grade = "優";
+            grade = PageLangs.Get("eform_evaluation_A_double_plus", "優");
         }
         else if (score_value >= 90 && score_value < 95)
         {
-            grade = "甲上";
+            grade = PageLangs.Get("eform_evaluation_A_plus", "甲上");
         }
         else if (score_value >= 85 && score_value < 90)
         {
-            grade = "甲";
+            grade = PageLangs.Get("eform_evaluation_A", "甲");
         }
         else if (score_value >= 80 && score_value < 85)
         {
-            grade = "甲下";
+            grade = PageLangs.Get("eform_evaluation_A_minus", "甲下");
         }
         else if (score_value >= 76 && score_value < 80)
         {
-            grade = "乙上";
+            grade = PageLangs.Get("eform_evaluation_B_plus", "乙上");
         }
         else if (score_value >= 72 && score_value < 76)
         {
-            grade = "乙";
+            grade = PageLangs.Get("eform_evaluation_B", "乙");
         }
         else if (score_value >= 68 && score_value < 72)
         {
-            grade = "乙下";
+            grade = PageLangs.Get("eform_evaluation_B_minus", "乙下");
         }
         else if (score_value >= 60 && score_value < 68)
         {
-            grade = "丙";
+            grade = PageLangs.Get("eform_evaluation_C", "丙");
         }
         else if (score_value < 60)
         {
-            grade = "丁";
+            grade = PageLangs.Get("eform_evaluation_D", "丁");
         }
         return grade;
     }
@@ -288,7 +288,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20230324001"></script>
+    <script src="../../scripts/eForm/eform055.js?20231026001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -378,21 +378,21 @@
                     <div align="left" id="priority"></div>
                     <%--提示訊息--%>
                     <div style="text-align: left; color: blue; margin: 1rem 0;">
-                        <span>親愛的主管：您好!</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_0", "親愛的主管：您好!")%></span>
                         <br>
-                        <span>一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_1", "一、正值系統繁忙時間，請隨時存檔，以免資料遺失。請您儘速完成本表單，以免影響整體考核進度，感謝您的配合。")%></span>
                         <br>
-                        <span>二、調整表評分為甲(含)以上需填寫調整說明。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_2", "二、調整表評分為甲(含)以上需填寫調整說明。")%></span>
                         <br>
-                        <span>三、如果您想看前幾位簽核人的調整說明，請點選該同仁右方的調整說明按鈕</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_3_p1", "三、如果您想看前幾位簽核人的調整說明，請點選該同仁右方的調整說明按鈕")%></span>
                         <img src="../../images/eform/iconExpand_with_commet.png" style="width: 28px;" alt="">
-                        <span>即可觀看。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_3_p2", "即可觀看。")%></span>
                         <br>
-                        <span>四、</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p1", "四、")%></span>
                         <img src="../../images/eform/imgExpand.jpg">
-                        <span>一覽全部的調整說明、</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p2", "一覽全部的調整說明、")%></span>
                         <img src="../../images/eform/imgCollapse.jpg">
-                        <span>一覽全部的評分數進行比例分配。</span>
+                        <span><%=PageLangs.Get("eform055_tips_line_4_p3", "一覽全部的評分數進行比例分配。")%></span>
                     </div>
                     <%--分配人數--%>
                     <div style="margin: 1rem 0;">
@@ -403,16 +403,16 @@
                                         <span>■<%#Eval("groupname") %>考核評等分配表：</span>
                                     </div>
                                     <div class="row TBNOborder">
-                                        <div class="col-2 Title bg-heavy-gray TBborder">分配人數</div>
+                                        <span>■<%#Eval("groupname") %><%=PageLangs.Get("eform055_distribute_title", "考核評等分配表")%>：</span>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col Title bg-light-blue TBborder">考核評等</div>
-                                                <div class="col Title bg-light-blue TBborder">單位人數</div>
-                                                <div class="col Title bg-light-blue TBborder">優等</div>
-                                                <div class="col Title bg-light-blue TBborder">甲等</div>
-                                                <div class="col Title bg-light-blue TBborder">乙等</div>
-                                                <div class="col Title bg-light-blue TBborder">丙等</div>
-                                                <div class="col Title bg-light-blue TBborder">丁等</div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_member_count", "單位人數")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_a_double_plus", "優等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_a", "甲等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_b", "乙等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_c", "丙等")%></div>
+                                                <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_rank_d", "丁等")%></div>
                                             </div>
                                         </div>
                                     </div>
@@ -420,7 +420,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("groupname") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col ContentA AlignC TBborder">分配比例</div>
+                                                <div class="col ContentA AlignC TBborder"><%=PageLangs.Get("eform055_distribute_ratio", "分配比例")%></div>
                                                 <div class="col ContentA AlignC TBborder">100%</div>
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_s_<%#Eval("groupid") %>"><%#Eval("ratio_s") %>%</div>
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_a_<%#Eval("groupid") %>"><%#Eval("ratio_a") %>%</div>
@@ -429,7 +429,7 @@
                                                 <div class="col ContentA AlignC TBborder" id="distri_ratio_d_<%#Eval("groupid") %>"><%#Eval("ratio_d") %>%</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col ContentA AlignC bg-light-gray TBborder">分配人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder"><%=PageLangs.Get("eform055_distribute_count", "分配人數")%></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_total_<%#Eval("groupid") %>"><%#Eval("count_total") %></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_s_<%#Eval("groupid") %>"><%#Eval("count_s") %></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="distri_count_a_<%#Eval("groupid") %>"><%#Eval("count_a") %></div>
@@ -443,7 +443,7 @@
                                         <div class="col-2 Title bg-heavy-gray TBborder"><%#Eval("empname") %> <%#Eval("jobtitle") %></div>
                                         <div class="col-10">
                                             <div class="row">
-                                                <div class="col ContentA AlignC TBborder">實際人數</div>
+                                                <div class="col ContentA AlignC TBborder"><%=PageLangs.Get("eform055_actually_count", "實際人數")%></div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_a_<%#Eval("groupid") %>">0</div>
@@ -452,7 +452,7 @@
                                                 <div class="col ContentA AlignC TBborder" id="marked_count_d_<%#Eval("groupid") %>">0</div>
                                             </div>
                                             <div class="row">
-                                                <div class="col ContentA AlignC bg-light-gray TBborder">差異人數</div>
+                                                <div class="col ContentA AlignC bg-light-gray TBborder"><%=PageLangs.Get("eform055_diff_count", "差異人數")%></div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_total_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_s_<%#Eval("groupid") %>">0</div>
                                                 <div class="col ContentA AlignC bg-light-gray TBborder" id="diff_count_a_<%#Eval("groupid") %>">0</div>
@@ -469,7 +469,7 @@
                     <%--調整清單--%>
                     <div>
                         <div class="col-12 ContentA AlignL">
-                            <span>■績效考核調整表：</span>
+                            <span>■<%=PageLangs.Get("eform055_FormName", "績效考核調整表")%>：</span>
                         </div>
                         <div style="margin-top: 5px;">
                             <ul class="nav nav-tabs">
@@ -613,6 +613,20 @@
             TOPCO.FnsReady.push(function () {
                 ////表單載入後事件
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform055_FormName","績效考核調整表") %>'
+            };
+            grade_langs = {
+                grade_A_double_plus: '<%= PageLangs.Get("eform_evaluation_A_double_plus","優") %>',
+                grade_A_plus: '<%= PageLangs.Get("eform_evaluation_A_plus","甲上") %>',
+                grade_A: '<%= PageLangs.Get("eform_evaluation_A","甲") %>',
+                grade_A_minus: '<%= PageLangs.Get("eform_evaluation_A_minus","甲下") %>',
+                grade_B_plus: '<%= PageLangs.Get("eform_evaluation_B_plus","乙上") %>',
+                grade_B: '<%= PageLangs.Get("eform_evaluation_B","乙") %>',
+                grade_B_minus: '<%= PageLangs.Get("eform_evaluation_B_minus","乙下") %>',
+                grade_C: '<%= PageLangs.Get("eform_evaluation_C","丙") %>',
+                grade_D: '<%= PageLangs.Get("eform_evaluation_D","丁") %>'
+            };
         </script>
     </form>
 </body>
