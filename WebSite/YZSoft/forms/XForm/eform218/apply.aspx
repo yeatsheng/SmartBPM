@@ -155,7 +155,7 @@
                        <div class="col-2 ContentA AlignL">
                             <%=PageLangs.Get("EForm218_MailTypeID", "金額")%>：
                            </div>
-                            <aspxform:XTextBox id="txtTempAmt" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>                             
+                            <aspxform:XTextBox id="txtTempAmt" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>                             
                             <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform094_label_Add","加入") %></button>
                         </div>
 
@@ -202,7 +202,7 @@
                     <aspxform:XTextBox ID="txtRemitEmpName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
-                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False" TextAlign="Right"></aspxform:XTextBox>
                 </td>
                 <td class="text-start" style="background-color:white">
                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
@@ -210,8 +210,8 @@
             </tr>
                         <tr class="table-warning">
                                 <td class="tg-0pky" colspan="5"><%=PageLangs.Get("Total", "合計") %></td>
-                                <td class="tg-0pky table-danger Tb-middle">
-                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>    
+                                <td class="tg-0pky table-danger Tb-middle" style="text-align: right;">
+                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA" TextAlign="Right"></aspxform:XLabel>    
                                     
                                 </td>
                             </tr>
