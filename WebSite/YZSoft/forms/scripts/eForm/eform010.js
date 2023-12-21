@@ -769,7 +769,7 @@ function afterShowUpFiles(files) {
 
 function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
-    //isShowOptionFiles = false; <= 關閉檔案帶入
+    isShowOptionFiles = false; //<= 關閉檔案帶入
     var coCode = YZSoft.LoginUser.CoCode;
     var ApplyEmpNo = YZSoft.LoginUser.Account;
 
@@ -779,6 +779,14 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     var SealID = '';
     var SalesID = '';
     TOPCO.showLoading();
+    let str = $('#ucSelectCoSign_macCoSign').val();
+    TOPCO.clearCosignUsers("");
+    $('#hidLegalEmpNo input').val("");
+    $('#hidSalesmanEmpNo input').val("");
+    $('#hidContractCode input').val("");
+    document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = "";
+    $('#divContractCode').hide();
+    TOPCO.clearUploadFiles();//清空當前表單的附加檔案
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
@@ -901,16 +909,14 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
             }
             else {
                 debugger
-                let str = $('#ucSelectCoSign_macCoSign').val();
-
+                
                 if (ApplyEmpNo == SalesID) { SalesID = ''; }
                 
                 if (str.includes(SealID)) {
 
-                    TOPCO.clearCosignUsers("")
                     TOPCO.appendCosignUsers("" + extractNumbers(str)  + LSID + ';' + SalesID + "");
                 } else {
-                    TOPCO.clearCosignUsers("")
+                   
                     TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
                 }
 
