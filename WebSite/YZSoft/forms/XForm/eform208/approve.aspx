@@ -507,19 +507,19 @@
                                                 <div class="row">
                                                     <div class="col">
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="checkbox" value="1" id="chkPurchasingValue1">
+                                                            <input class="form-check-input" type="checkbox" value="1" id="chkPurchasingValue1" name="chkPurchasing">
                                                             <label class="form-check-label" for="chkPurchasingValue1">
                                                                 <%= PageLangs.Get("eform208_chkPurchasingValue1","原料") %>
                                                             </label>
                                                         </div>
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="checkbox" value="2" id="chkPurchasingValue2">
+                                                            <input class="form-check-input" type="checkbox" value="2" id="chkPurchasingValue2" name="chkPurchasing">
                                                             <label class="form-check-label" for="chkPurchasingValue2">
                                                                 <%= PageLangs.Get("eform208_chkPurchasingValue2","包材") %>
                                                             </label>
                                                         </div>
                                                         <div class="form-check form-check-inline">
-                                                            <input class="form-check-input" type="checkbox" value="0" id="chkPurchasingValue0">
+                                                            <input class="form-check-input" type="checkbox" value="0" id="chkPurchasingValue0" name="chkPurchasing">
                                                             <label class="form-check-label" for="chkPurchasingValue0">
                                                                 <%= PageLangs.Get("eform208_chkPurchasingValue","其他") %>
                                                             </label>
@@ -835,6 +835,10 @@
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
 
                 };
+                //綁定blur事件
+                $("input:checkbox[name^='chkPurchasing']").on('click', function () {
+                    GetB2BAccountList();
+                })
 
             });
             TOPCO.FnAfterPost = function (data) {

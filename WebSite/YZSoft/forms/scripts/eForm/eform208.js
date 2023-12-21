@@ -16,6 +16,12 @@
     if ($('#hidBpStation').val() == '') {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
+
+        //取得checkbox
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'PurchasingValue', getCheckBoxValues('chkPurchasing').join(','));
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'PurchasingName', getCheckBoxTexts('chkPurchasing').join(','));
+
+
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm208.ashx?method=DoTransaction', data['FormData']);
@@ -60,7 +66,7 @@ function atcGlobalUserValueChange(e, row, text) {
 function GetB2BAccountList() {
     //var dt = null;
     //agent.findGridFromTableName('', 'FRM119_D1').clearBlocks();
-    var dt = $("input:checkbox[name^='cbxB2BAccount']:checked").map(function () {
+    var dt = $("input:checkbox[name^='chkPurchasing']:checked").map(function () {
         var $target = $(this).closest('tr').find('label');
         var B2BNameValue = $($target[0]).text();
         var B2BUrlValue = $($target[1]).text();
@@ -84,6 +90,63 @@ function GetB2BAccountList() {
     }
 
 }
+///取得窗口申請執行之作業範圍勾選的清單(input版本)
+function GetCheckBoxListInput() {
+    var dt = null;
+    //agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
+    var dt1 = $("input:checkbox[name^='chkPurchasing']:checked").map(function () {
+        var PurchasingValue = this.value;
+        var PurchasingName = $(this).siblings().text().trim();
+        var temp = '';
+        //if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
+        //    $('#txtWorkScopeItemName1').prop('disabled', false);
+        //    WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
+        //    WorkScopeItemKeyValue = $('#txtWorkScopeItemName1').val();
+        //}
+        temp = { 'PurchasingValue': PurchasingValue, 'PurchasingName': PurchasingName }
+        return temp;
+    })
+
+    //if (agent.urlParams.tid != undefined) {
+    //    $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
+    //    $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+    //}
+    ////退件鎖定
+    //if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//非發單和暫存
+    //    var lockType = true;//鎖定
+    //    $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
+    //    $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+    //}
+
+}
+
+
+function getPurchasing() {
+    var checkboxValues = $("input[name='chkPurchasing']").map(function () {
+        return {
+            PurchasingValue: this.value,
+            PurchasingName: $(this).next('label').text().trim()
+        };
+    }).get();
+    checkboxValues.join(',');
+    console.log(checkboxValues);
+}
+
+function getCheckBoxValues(name) {
+    var checkboxValues = $("input[name=" + name + "]").map(function () {
+        return this.value;
+    }).get();
+    checkboxValues.join(',');
+    console.log(checkboxValues);
+}
+
+function getCheckBoxTexts(name) {
+    var checkboxTexts = $("input[name=" + name + "]").map(function () {
+        return $(this).next('label').text().trim();
+    }).get();
+    checkboxTexts.join(',');
+    console.log(checkboxTexts);
+}
 
 
 //判斷是否為數字
@@ -93,7 +156,7 @@ function IsNaN(val, str, el) {
         $(el).find('input').val('');
     }
     return false;
-} 
+}
 
 console.log('待刪除')
 //帶刪除
