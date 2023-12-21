@@ -89,7 +89,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm218_MailTypeID", "計薪年月")%>
+                                <%=PageLangs.Get("EForm218_ym", "計薪年月")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                                 <aspxform:XLabel ID="lblYM" runat="server"></aspxform:XLabel>
@@ -97,7 +97,7 @@
 
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm218_AcceptDate", "類型")%>
+                                <%=PageLangs.Get("EForm218_SalaryKind", "類型")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidSalaryKind" runat="server" HiddenInput="true" ></aspxform:XTextBox>
@@ -110,14 +110,14 @@
 
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm218_AcceptDate", "名稱")%>
+                            <%=PageLangs.Get("EForm218_SalayrName", "名稱")%>
                             </div>
                         <div class="col-4 ContentB">
                               <aspxform:XLabel ID="lblSalayrName" runat="server"></aspxform:XLabel>
                         </div>
 
                         <div class="col-2 Title bg-gray" id="div1" runat="server">
-                            <%=PageLangs.Get("EForm218_MailTypeID", "批次")%>
+                            <%=PageLangs.Get("EForm218_batch", "批次")%>
                             </div>
 
 <div class="col-4 ContentB">
@@ -130,12 +130,12 @@
     <table class="table table-bordered" id="tableD1" runat="server">
         <thead class="table-secondary">
             <tr>
-                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_ToName","部門代碼") %></th>
-                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_ToAddress","部門名稱") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_ToName","工號") %></th>
-                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_ToAddress","姓名") %></th>
-              <th class="tg-0pky table-danger"><%= PageLangs.Get("eform218_Remark","金額") %></th>
+                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform218_DocSeq","序號") %></th>
+                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_RemitDeptNo","部門代碼") %></th>
+                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_RemitDept","部門名稱") %></th>
+                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform218_RemitEmpNo","工號") %></th>
+                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform218_RemitEmpName","姓名") %></th>
+              <th class="tg-0pky table-danger"><%= PageLangs.Get("eform218_Amt","金額") %></th>
             </tr>
         </thead>
         <tbody>
@@ -154,7 +154,7 @@
 
     <table class="table table-bordered" id="table2" runat="server">
         <tr class="table-warning">
-                                <td class="tg-0pky" ><%=PageLangs.Get("Total", "合計") %></td>
+                                <td class="tg-0pky" ><%=PageLangs.Get("eform218_Total", "合計") %></td>
 
                                 <td class="tg-0pky table-danger Tb-middle" style="text-align: right;">
                                     <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA"></aspxform:XLabel>                                  
@@ -183,7 +183,7 @@
                     </div> -->
                     
 
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm218_caption", "備註")%></h2>
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm218_Remark", "備註")%></h2>
                       <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
 
 
@@ -259,6 +259,15 @@
 
                 txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
                 SalayrNameERROR: '<%= PageLangs.Get("eform218_SalayrNameERROR","不可包含特殊字元") %>',
+
+                txtRemitDeptNoValue: '<%= PageLangs.Get("eform218_RemitDeptNoValue","部門代碼必填") %>',
+                txtRemitDeptValue: '<%= PageLangs.Get("eform218_RemitDeptValue","部門名稱必填") %>',
+                txtRemitEmpNoValue: '<%= PageLangs.Get("eform218_RemitEmpNoValue","員工編號必填") %>',
+                txtRemitEmpNameValue: '<%= PageLangs.Get("eform218_RemitEmpNameValue","員工姓名必填") %>',
+                txtAmtValue: '<%= PageLangs.Get("eform218_AmtValueValue","金額必填") %>',
+
+                check1error: '<%= PageLangs.Get("eform218_check1error","excel姓名與系統姓名不一致") %>',
+                check2error: '<%= PageLangs.Get("eform218_check2error","excel部門名稱與系統部門名稱不一致") %>',
             };
         });
     </script>
