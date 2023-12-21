@@ -618,7 +618,7 @@ function SealTypeChange(val, e, target) {
             });
             let str = $('#ucSelectCoSign_macCoSign').val();
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str)+ "");
+            TOPCO.appendCosignUsers("" + SealID + ',' + extractNumbers(str)+ "");
         }
 
         if (val == 'V2.9') {
@@ -638,7 +638,7 @@ function SealTypeChange(val, e, target) {
             });
             let str = $('#ucSelectCoSign_macCoSign').val();
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str)+ "");
+            TOPCO.appendCosignUsers("" + HRID + ',' + extractNumbers(str)+ "");
         }
 
     }
@@ -786,7 +786,6 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     $('#hidContractCode input').val("");
     document.getElementById('linkContractCode').querySelector('.yz-xform-field-hyperlink').innerText = "";
     $('#divContractCode').hide();
-    TOPCO.clearUploadFiles();//清空當前表單的附加檔案
     $.ajax({
         type: 'Get',
         url: '../../Handlers/eForm010.ashx?method=GetContractCode&cocode=' + coCode + '&FormInstID=' + atcAttachForm,
@@ -914,10 +913,10 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 
                 if (str.includes(SealID)) {
 
-                    TOPCO.appendCosignUsers("" + extractNumbers(str)  + LSID + ';' + SalesID + "");
+                    TOPCO.appendCosignUsers("" + extractNumbers(str)  + LSID + ',' + SalesID + "");
                 } else {
                    
-                    TOPCO.appendCosignUsers("" + LSID + ';' + SalesID + ';' + extractNumbers(str) + "");
+                    TOPCO.appendCosignUsers("" + LSID + ',' + SalesID + ',' + extractNumbers(str) + "");
                 }
 
                 $('#hidLegalEmpNo input').val(LSID);
@@ -1178,7 +1177,7 @@ function IsAddOtherSeal(val, e, target) {
 
             } else {
                 TOPCO.clearCosignUsers("");
-                TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(CoSign) + "");
+                TOPCO.appendCosignUsers("" + SealID + ',' + extractNumbers(CoSign) + "");
             }
         }
     }
