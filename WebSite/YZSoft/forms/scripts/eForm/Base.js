@@ -528,15 +528,7 @@ TOPCO = {
         TOPCO.showLoading(false);
     },//將剛發出的流程回朔
     gotoWebGUI: function (url) {
-        var link = $('<a>', {
-            href: url,
-            target: '_blank',
-            text: 'Link Text',
-            class: 'd-none'
-        });
-        $('body').append(link);
-        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
-        $(link)[0].click();
+        window.parent.location = url;
     },
     showAllAttachDel: function (isShow, prefixId) {
         var prefixSelector = '';

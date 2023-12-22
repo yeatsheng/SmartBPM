@@ -54,7 +54,7 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.js"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/erp/erpPRG.js?20231031"></script>
 </head>
 <body>
