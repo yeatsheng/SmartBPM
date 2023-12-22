@@ -7,7 +7,7 @@
         <%=PageLangs.Get("EForm_EFormHistory", "附加表單")%>
     </div>
     <div class="col-10 ContentB BrText">
-        <cc1:AutoComplete ID="atcAttachForm" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="UsereFormHistoryOnChange"></cc1:AutoComplete>
+        <cc1:AutoComplete ID="atcAttachForm" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="UsereFormHistoryOnChange" OnClientTextDelValue="UsereFormHistoryOntTextDelValue"></cc1:AutoComplete>
         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
     </div>
     <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -27,6 +27,14 @@
 
         showOptionFiles(e, row, text);
     }
+    function UsereFormHistoryOntTextDelValue(target) {
+        var $target = $(target);
+
+        if ($target.val() != '') return;
+
+        $target.closest('table').find('input').val('');
+        $target.closest('div').parent().find('#divFormAttach').remove();
+    }
 
     function setAttachLink(val, constructor, dom) {
         var $a = $(dom).find('a');
@@ -45,7 +53,9 @@
     }
 
     function showOptionFiles(e, row, text) {
-        
+
+        $('#divUsereFormHistory #divFormAttach').remove();
+
         if (isShowOptionFiles !== true) return;
         if (row == null || row == undefined || row.ITEMCLIENT == '') return;
         var postData = {
@@ -69,9 +79,7 @@
                 }
 
                 try {
-                    var $divFormAttach = $('#divUsereFormHistory #divFormAttach');
-                    $divFormAttach.remove();
-
+                   
                     var data = TOPCO.jsonStringToObj(result);
                     if (data.success !== undefined && !data.success) {
                         alert(data.errorMessage);
@@ -79,7 +87,7 @@
                         afterShowUpFilesFunc(undefined);
                         return;
                     }
-
+                  
                     var $div = $('<div id="divFormAttach" class="text-start w-100"></div>');
                     for (var i = 0; i < data.length; i++) {
                         var row = data[i];
