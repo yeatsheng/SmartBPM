@@ -172,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform147.js?20231221001"></script>
+    <script src="../../scripts/eForm/eform147.js?20231221002"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -425,8 +425,11 @@
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
-                    windowsconfrim(data);
+                    windowsconfrim(data); // 显示提示消息
                     return applyDoTransaction(data);
+                     //windowsconfrim(data);
+                    
+       
                 }
             });
 		    TOPCO.FnsReady.push(function () {
