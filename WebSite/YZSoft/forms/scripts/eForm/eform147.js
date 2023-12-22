@@ -5,7 +5,21 @@ function applyDoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
+
+    //if (!windowsconfrim(data)) return true;
+
+    // 显示确认框，根据确认框的结果来决定是否执行后续操作
+    if (windowsconfrim(data)) {
+     
+        checkType = confirm(validateMsg['Notice2Value']);
+        if (!checkType) return false;
+
+    }
+
+
+
     if (!validation(data)) return false;
+    
 
     TOPCO.showLoading();
     $.ajax({
@@ -794,21 +808,21 @@ function validation(data) {
         //if (frm147['FormNeedId'] == '1') {
         //    if (frm147D1['RequiredTypeId'] == 'A5') {
         //        msgConfirm += (validateMsg['Notice2Value'] + '\n');
-        //        result = window.confirm(msgConfirm);
-        //        //result = msgConfirm;
-        //        // 判斷使用者是否點擊了取消
-        //        if (!result) {
-        //            //console.log("使用者點擊了取消");
-        //            return false;
-        //        }
+        //        result = window.alert(msgConfirm);
+        //        //// 判斷使用者是否點擊了取消
+        //        //if (!result) {
+        //        //    //console.log("使用者點擊了取消");
+        //        //    return false;
+        //        //}
         //    }
-           
+            
         //}
         
     }
 
     if (msg != '') alert(msg);
 
+    //if (msgConfirm != '') alert(msgConfirm);
     return msg == '';
 }
 
@@ -816,14 +830,12 @@ function windowsconfrim(data) {
     debugger;
     var frm147 = data['FormData']['FRM147'];
     var frm147d1row = 0;
-
     for (var i = 0; i < 1000; i++) {
         var frm147D1b = data['FormData']['FRM147_D1'][i];
         if (frm147D1b !== undefined) {
             frm147d1row = frm147D1b['RelationRowGuid'];
         }
     }
-
     function buildAlertMessage() {
         var msgAlert = '';
 
@@ -834,26 +846,24 @@ function windowsconfrim(data) {
                 msgAlert += (validateMsg['Notice2Value'] + '\n');
             }
         }
-
         return msgAlert;
     }
-
     var msgAlert = buildAlertMessage();
-
-    //// 显示警告框
+    // 显示警告框
     //window.alert(msgAlert);
+    // 返回 true，表示继续执行后续逻辑
+    return true;
 
-    //// 返回 true，表示继续执行后续逻辑
-    //return true;
+    //// 显示验证消息
+    //if (msgAlert != '') {
+    //    alert(msgAlert);
+    //    return true;
+    //}
 
-    // 显示验证消息
-    if (msgAlert != '') {
-        alert(msgAlert);
-        //return false;
-    }
+    //if (msgConfirm != '') alert(msgConfirm);
 
     // 返回验证结果
-    //return true;
+    //return false;
 
 }
 
