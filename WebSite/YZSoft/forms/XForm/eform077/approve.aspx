@@ -17,9 +17,11 @@
     {
         var masterTable = "FRM077";
         var d1Table = "FRM077_D1";
-        var srv = new FRM169Service(_dbSrv);
+        var formData = GetFormData<Form077Data>();
         uceFormHeader.FormName = PageLangs.Get("eform077_FormName", "返國述職申請單");
-        if (LoginUser.CoCode == "Z")
+        
+        var cocode = formData.APP_EFORM_COMMON.Cocode;
+        if (cocode== "Z")
         {
             uceFormHeader.FormName = PageLangs.Get("eform077_FormName2", "返鄉述職申請單");
         }
@@ -73,7 +75,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray fw-bold">

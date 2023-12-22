@@ -211,6 +211,20 @@ function GetFormatDate(val, stre, el) {
 }
 
 function ApplyShowUI() {
+
+    var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
+    var count = grid.Blocks.length;
+    if (count > 1) {
+        let title = $("th[id=DelD1ItemTitle]");
+        title.show();
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).show();
+        }
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 4)
+    }
     var now = new Date();
     var Today = formatInputDate(now);
     if ($("#dtpSbookingDate input").val() == "") {
