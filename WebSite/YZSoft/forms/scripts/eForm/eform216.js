@@ -111,6 +111,19 @@ function validation(data) {
 
     }
 
+    debugger;
+    if (frm216['ExpCompleteDate'] != "" && frm216['LastDelivDate'] != "") {
+        var cleanedExpComplete = frm216['ExpCompleteDate'].replace(/\//g, '').substring(0, 8);
+        var cleanedLastDelivDate = frm216['LastDelivDate'].replace(/\//g, '').substring(0, 8);
+
+        if (cleanedLastDelivDate < cleanedExpComplete) {
+            msg += (validateMsg['dtpCOMPAREDateValue'] + '\n'); // 日期比大小
+            result = false;
+        }
+    }
+    
+
+
     //其餘必填欄位
     if (frm216['ExpCompleteDate'] == '') {
         msg += (validateMsg['dtpExpCompleteDateValue'] + '\n');
@@ -372,12 +385,21 @@ function PrepFoodValueChange(val, e, target) {//調理
 }
 function OEMValueChange(val, e, target) {//代工
     debugger;
+
+
+    
     // 取得需求類別框元素
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
     const chkOEM = document.getElementById("ext-26");//代工
     const chkprocessing = document.getElementById("ext-27");//加工
-
+    //代工加工擇1
+    if (val == "1" && chkprocessing.checked) {
+        var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
+        chkprocessing.checked = false;
+        alert(checkOEMValueChangealert1);
+        return false;
+    }
     if (chkAquaProd.checked && val == "1" && chkprocessing.checked) {//水產 代工 加工
         document.getElementById("div_change1").style.display = "block";
         document.getElementById("div_change2").style.display = "none";
@@ -443,12 +465,20 @@ function OEMValueChange(val, e, target) {//代工
 }
 function processingValueChange(val, e, target) {//加工
     debugger;
+
+    
     // 获取复选框元素
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
     const chkOEM = document.getElementById("ext-26");//代工
     const chkprocessing = document.getElementById("ext-27");//加工
-
+    //代工加工擇1
+    if (val == "1" && chkOEM.checked) {
+        var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
+        chkOEM.checked = false;
+        alert(checkOEMValueChangealert1);
+        return false;
+    }
     if (chkPrepFood.checked && val == "1" && chkOEM.checked) {//調理 加工 代工
         document.getElementById("div_change1").style.display = "none";
         document.getElementById("div_change2").style.display = "block";
@@ -578,6 +608,19 @@ function addD5Row() {
 function delD5Row(obj) {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM216_D5');
+    var $btn = $(obj);
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
+    grid.deleteBlocks(no - 1, 1);
+}
+function addD6Row() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D6');
+    grid.appendBlock(0);
+}
+
+function delD6Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM216_D6');
     var $btn = $(obj);
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());
     grid.deleteBlocks(no - 1, 1);
