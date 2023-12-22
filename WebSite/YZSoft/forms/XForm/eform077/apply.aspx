@@ -39,9 +39,6 @@
         hidSbookingtime.XDataBind = hidSbookingtime.GetBPMBindingString(masterTable);
         hidEbookingtime.XDataBind = hidEbookingtime.GetBPMBindingString(masterTable);
 
-        //   hidSbookingtime.Express = string.Format("javascript('ClauseNameValueChange',{0})", hidSbookingtime.XDataBind);
-        //   hidClauseName.Express = string.Format("javascript('ClauseNameValueChange',{0})", ddlClause.XDataBind);
-
         tableD1.SetGridAttr(d1Table);
         dptScheduleDate.XDataBind = dptScheduleDate.GetBPMBindingString(d1Table);
         txtVisitor.XDataBind = txtVisitor.GetBPMBindingString(d1Table);
@@ -62,7 +59,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform077.js?20231221"></script>
+    <script src="../../scripts/eForm/eform077.js?20231222"></script>
 </head>
 <body>
     <form runat="server">
@@ -97,12 +94,12 @@
                              <label  ID="lblTitle1_2" runat="server"/>
                             
                          </div>
-                         <div class="col-10 ContentB">
-                            <%-- <aspxform:XTextBox ID="txtSbookingtime"  runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="width: 120px;"></aspxform:XTextBox>--%>
-                             <input type="time" id="txt2Sbookingtime" class="form-control BPMelementA" style="width:145px" onchange="TimeChange(this,1)">
+                         <div class="col-10 ContentB align-middle">
+
+                             <input type="time" id="txt2Sbookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,1)">
                            <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
-                              <input type="time" id="txt2Ebookingtime" class="form-control BPMelementA" style="width:145px" onchange="TimeChange(this,2)">
-                            <%--  <aspxform:XTextBox ID="txtEbookingtime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="width: 120px;"></aspxform:XTextBox>--%>
+                              <input type="time" id="txt2Ebookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,2)">
+
                              <aspxform:XTextBox ID="hidSbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidEbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>
@@ -119,9 +116,9 @@
                             <thead class="table-secondary">
                                 <tr>
                                 <th class="TBborder align-middle" style="display:none;width:5%"/>
-                                <th class="TBborder bg-gray"  id="lblTitle2_1" runat="server"/>
-                                <th class="TBborder bg-gray"  id="lblTitle2_2" runat="server"/>
-                                <th class="TBborder bg-gray"  id="lblTitle2_3" runat="server"/>
+                                <th class="TBborder bg-gray align-middle"  id="lblTitle2_1" runat="server"/>
+                                <th class="TBborder bg-gray align-middle"  id="lblTitle2_2" runat="server"/>
+                                <th class="TBborder bg-gray align-middle"  id="lblTitle2_3" runat="server"/>
                                 <th class="TBborder bg-gray"  style="display:none;width:5%" id="DelD1ItemTitle" runat="server"/>
                              
                                </tr>

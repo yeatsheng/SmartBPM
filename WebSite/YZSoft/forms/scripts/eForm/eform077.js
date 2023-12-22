@@ -63,6 +63,17 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
+    var SbookingDate = new Date(frm077['SbookingDate']);
+    var EbookingDate = new Date(frm077['EbookingDate']);
+    SbookingDate.setHours(0, 0, 0, 0);
+    EbookingDate.setHours(0, 0, 0, 0);
+
+    if (SbookingDate.getTime() > EbookingDate.getTime()) {
+        msg += validateMsg['SbookingDateLateValue'] + '\n';
+        $("label[id=lblTitle1_1]").addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
     if (frm077['Sbookingtime'] == '' || frm077['Sbookingtime'].trim().length == 0) {
         result = false;
         msg += validateMsg['NoTimeValue'] + '\n';
@@ -77,18 +88,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    var SbookingDate = new Date(frm077['SbookingDate']);
-    var EbookingDate = new Date(frm077['EbookingDate']);
-    SbookingDate.setHours(0, 0, 0, 0);
-    EbookingDate.setHours(0, 0, 0, 0);
-
-    if (SbookingDate.getTime() > EbookingDate.getTime()) {
-        msg += validateMsg['SbookingDateLateValue'] + '\n';
-        $("label[id=lblTitle1_1]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    else if (SbookingDate.getTime() == EbookingDate.getTime()) {//處理同一天不同時間的大小
+   if (SbookingDate.getTime() == EbookingDate.getTime()) {//處理同一天不同時間的大小
         let SbookingtimeArr = frm077['Sbookingtime'].split(':');
         let EbookingtimeArr = frm077['Ebookingtime'].split(':');
         SbookingDate.setHours(SbookingtimeArr[0], SbookingtimeArr[1], 0, 0);
@@ -211,7 +211,6 @@ function GetFormatDate(val, stre, el) {
 }
 
 function ApplyShowUI() {
-    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
     if ($("#dtpSbookingDate input").val() == "") {

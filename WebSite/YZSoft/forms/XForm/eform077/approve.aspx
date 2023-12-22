@@ -21,18 +21,18 @@
         uceFormHeader.FormName = PageLangs.Get("eform077_FormName", "返國述職申請單");
         if (LoginUser.CoCode == "Z")
         {
-            uceFormHeader.FormName = PageLangs.Get("eform077_FormName", "返鄉述職申請單");
+            uceFormHeader.FormName = PageLangs.Get("eform077_FormName2", "返鄉述職申請單");
         }
 
-        lblTitle1.Text = PageLangs.Get("eform077_FormName2222", "機票相關資料");
-        lblTitle1_1.InnerText = PageLangs.Get("eform077_FormName2222", "預定日期");
-        lblTitle1_2.InnerText = PageLangs.Get("eform077_FormName2222", "預定時間");
-        lblTo.Text = lblTo2.Text = PageLangs.Get("eform077_FormName2222", "至");
+        lblTitle1.Text = PageLangs.Get("eform077_AirTicket", "機票相關資料");
+        lblTitle1_1.InnerText = PageLangs.Get("eform077_ScheduledDate", "預定日期");
+        lblTitle1_2.InnerText = PageLangs.Get("eform077_ScheduledTime", "預定時間");
+        lblTo.Text = lblTo2.Text = PageLangs.Get("eform077_To", "至");
 
-        lblTitle2.Text = PageLangs.Get("eform077_FormName2222", "預定行程");
-        lblTitle2_1.InnerText = PageLangs.Get("eform077_FormName2222", "日期");
-        lblTitle2_2.InnerText = PageLangs.Get("eform077_FormName2222", "拜訪客戶名稱");
-        lblTitle2_3.InnerText = PageLangs.Get("eform077_FormName2222", "聯絡電話");
+        lblTitle2.Text = PageLangs.Get("eform077_Book_A_Trip", "預定行程");
+        lblTitle2_1.InnerText = PageLangs.Get("eform077_Date", "日期");
+        lblTitle2_2.InnerText = PageLangs.Get("eform077_Visiting_Customer_Name", "拜訪客戶名稱");
+        lblTitle2_3.InnerText = PageLangs.Get("eform077_Contact_Number", "聯絡電話");
 
          lblSbookingDate.XDataBind = lblSbookingDate.GetBPMBindingString(masterTable);
          lblEbookingDate.XDataBind = lblEbookingDate.GetBPMBindingString(masterTable);
@@ -63,7 +63,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform077.js?20231220"></script>
+    <script src="../../scripts/eForm/eform077.js?20231222"></script>
 </head>
 <body>
     <form runat="server">
@@ -115,9 +115,9 @@
                         <thead class="table-secondary">
                             <tr>
                                 
-                                <th class="TBborder bg-gray" id="lblTitle2_1" runat="server" />
-                                <th class="TBborder bg-gray" id="lblTitle2_2" runat="server" />
-                                <th class="TBborder bg-gray" id="lblTitle2_3" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblTitle2_1" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblTitle2_2" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblTitle2_3" runat="server" />
                                 
 
                             </tr>
@@ -131,13 +131,13 @@
                                       
                                     </div>
                                 </td>
-                                <td class="TBborder">
+                                <td class="TBborder  align-middle">
                                     <div class="Title RowStyle justify-content-start">
                                         <aspxform:XLabel ID="lblVisitor" runat="server"></aspxform:XLabel>
                                        
                                     </div>
                                 </td>
-                                <td class="TBborder col-3">
+                                <td class="TBborder col-3  align-middle">
                                     <div class="Title RowStyle justify-content-start">
                                          <aspxform:XLabel ID="lblTelephone" runat="server"></aspxform:XLabel>
                                        
