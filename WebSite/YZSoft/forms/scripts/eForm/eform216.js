@@ -6,6 +6,17 @@ function DoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
+    //if (bpStation == "C") {//改成F
+    //    div_Onchange2.Visible = false;//內袋
+    //    div_Onchange3.Visible = false;//外箱
+    //    //div_change33.Visible = false;
+    //}
+    //else {
+    //    div_Onchange2StationF.Visible = false;
+    //    div_Onchange3StationF.Visible = false;
+    //    divAdd_change34.Visible = false;
+    //}
+
     if (!validation(data)) return false;
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);

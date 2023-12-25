@@ -24,6 +24,9 @@
         var d4Table = "FRM216_D4";
         var d5Table = "FRM216_D5";
         var d6Table = "FRM216_D6";
+        var d6TableF = "FRM216_D6";
+
+
         var srv = new FRM216Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_216", "業務加工需求申請單");
         Title = formName;
@@ -34,6 +37,129 @@
         //var CoCode = LoginUser.CoCode;
         //lblReqDept.Text = CoAbbv;
         //lblReqCompanyID.Text = CoCode;
+
+        if (bpStation == "F") { //生管(F-生產管理)
+            //lbl欄位->內袋隱藏
+            lblSalesType.Visible = false;
+            lblInnerBagMat.Visible = false;
+            lblInnerBagSize.Visible = false;
+            lblInnerBagColor.Visible = false;
+            lblTray.Visible = false;
+            lblLabelType.Visible = false;
+            lblLabelPos.Visible = false;
+            lblInnerPackRemark.Visible = false;
+            //lbl欄位->外箱包裝
+            lblQtyOrPack.Visible = false;
+            lblForeignPackMat.Visible = false;
+            lblForeignPackSize.Visible = false;
+            lblPackingMethod.Visible = false;
+            lblRegNumber.Visible = false;
+            lblForeignLabel.Visible = false;
+            lblForeignLabelPos.Visible = false;
+            lblForeignPackRemark.Visible = false;
+
+            //lbl欄位->貨運及出貨資料
+            lblShipAddress.Visible = false;
+            lblDeliveryQty.Visible = false;
+            lblDeliveryDate.Visible = false;
+            lblReceiverName.Visible = false;
+            lblReceiverPhone.Visible = false;
+            lblLogisticsCo.Visible = false;
+            tableD6.Visible = false;
+            
+
+            using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString)) {
+                //內銷/外銷
+                ddlSalesTypeID.XDataBind = ddlSalesTypeID.GetBPMBindingString(masterTable);
+                hidSalesType.XDataBind = hidSalesType.GetBPMBindingString(masterTable);
+                ddlSalesTypeID.DataSource = srv.GetSalesType(ee);
+                ddlSalesTypeID.DataBind();
+                hidSalesType.HiddenExpress = string.Format("javascript('SalesTypeValueChange',{0})", ddlSalesTypeID.XDataBind);
+                //內袋包材
+                ddlInnerBagMatID.XDataBind = ddlInnerBagMatID.GetBPMBindingString(masterTable);
+                hidInnerBagMat.XDataBind = hidInnerBagMat.GetBPMBindingString(masterTable);
+                ddlInnerBagMatID.DataSource = srv.GetBagMat(ee);
+                ddlInnerBagMatID.DataBind();
+                hidInnerBagMat.HiddenExpress = string.Format("javascript('InnerBagMatValueChange',{0})", ddlInnerBagMatID.XDataBind);
+                txtInnerBagSize.XDataBind = txtInnerBagSize.GetBPMBindingString(masterTable);//內袋大小
+                txtInnerBagColor.XDataBind = txtInnerBagColor.GetBPMBindingString(masterTable);//內袋顏色
+                //托盤
+                ddlTrayID.XDataBind = ddlTrayID.GetBPMBindingString(masterTable);
+                hidTray.XDataBind = hidTray.GetBPMBindingString(masterTable);
+                ddlTrayID.DataSource = srv.GetTray(ee);
+                ddlTrayID.DataBind();
+                hidTray.HiddenExpress = string.Format("javascript('TrayValueChange',{0})", ddlTrayID.XDataBind);
+                //標籤種類
+                ddlLabelTypeID.XDataBind = ddlLabelTypeID.GetBPMBindingString(masterTable);
+                hidLabelType.XDataBind = hidLabelType.GetBPMBindingString(masterTable);
+                ddlLabelTypeID.DataSource = srv.GetLabelType(ee);
+                ddlLabelTypeID.DataBind();
+                hidLabelType.HiddenExpress = string.Format("javascript('LabelTypeIDValueChange',{0})", ddlLabelTypeID.XDataBind);
+                txtLabelPos.XDataBind = txtLabelPos.GetBPMBindingString(masterTable);
+                txtInnerPackRemark.XDataBind = txtInnerPackRemark.GetBPMBindingString(masterTable);
+
+                //定量/定包
+                ddlQtyOrPackID.XDataBind = ddlQtyOrPackID.GetBPMBindingString(masterTable);
+                hidQtyOrPack.XDataBind = hidQtyOrPack.GetBPMBindingString(masterTable);
+                ddlQtyOrPackID.DataSource = srv.GetQtyOrPack(ee);
+                ddlQtyOrPackID.DataBind();
+                hidQtyOrPack.HiddenExpress = string.Format("javascript('QtyOrPackIDValueChange',{0})", ddlQtyOrPackID.XDataBind);
+
+                ddlForeignPackMatID.XDataBind = ddlForeignPackMatID.GetBPMBindingString(masterTable);
+                hidForeignPackMat.XDataBind = hidForeignPackMat.GetBPMBindingString(masterTable);
+                ddlForeignPackMatID.DataSource = srv.GetForeignPackMatID(ee);
+                ddlForeignPackMatID.DataBind();
+                hidForeignPackMat.HiddenExpress = string.Format("javascript('ForeignPackMatIDValueChange',{0})", ddlForeignPackMatID.XDataBind);
+
+                txtForeignPackSize.XDataBind = txtForeignPackSize.GetBPMBindingString(masterTable);
+                txtPackingMethod.XDataBind = txtPackingMethod.GetBPMBindingString(masterTable);
+                txtRegNumber.XDataBind = txtRegNumber.GetBPMBindingString(masterTable);
+
+                //外箱標籤
+                ddlForeignLabelID.XDataBind = ddlForeignLabelID.GetBPMBindingString(masterTable);
+                hidForeignLabel.XDataBind = hidForeignLabel.GetBPMBindingString(masterTable);
+                ddlForeignLabelID.DataSource = srv.GetForeignLabelID(ee);
+                ddlForeignLabelID.DataBind();
+                hidForeignLabel.HiddenExpress = string.Format("javascript('ForeignLabelIDValueChange',{0})", ddlForeignLabelID.XDataBind);
+
+                txtForeignLabelPos.XDataBind = txtForeignLabelPos.GetBPMBindingString(masterTable);
+                txtForeignPackRemark.XDataBind = txtForeignPackRemark.GetBPMBindingString(masterTable);
+
+                //貨運及出貨資料
+                tableD6F.SetGridAttr(d6TableF);
+                txtShipAddress.XDataBind = txtShipAddress.GetBPMBindingString(d6TableF);
+                txtDeliveryQty.XDataBind = txtDeliveryQty.GetBPMBindingString(d6TableF);
+                txtDeliveryDate.XDataBind = txtDeliveryDate.GetBPMBindingString(d6TableF);
+                txtReceiverName.XDataBind = txtReceiverName.GetBPMBindingString(d6TableF);
+                txtReceiverPhone.XDataBind = txtReceiverPhone.GetBPMBindingString(d6TableF);
+                txtLogisticsCo.XDataBind = txtLogisticsCo.GetBPMBindingString(d6TableF);
+            }
+
+        }
+        else
+        {
+            //變更欄位->內袋隱藏
+            ddlSalesTypeID.Visible = false;
+            ddlInnerBagMatID.Visible = false;
+            txtInnerBagSize.Visible = false;
+            txtInnerBagColor.Visible = false;
+            ddlTrayID.Visible = false;
+            ddlLabelTypeID.Visible = false;
+            txtLabelPos.Visible = false;
+            txtInnerPackRemark.Visible = false;
+            //變更欄位->外箱包裝
+            ddlQtyOrPackID.Visible = false;
+            ddlForeignPackMatID.Visible = false;
+            txtForeignPackSize.Visible = false;
+            txtPackingMethod.Visible = false;
+            txtRegNumber.Visible = false;
+            ddlForeignLabelID.Visible = false;
+            txtForeignLabelPos.Visible = false;
+            txtForeignPackRemark.Visible = false;
+
+            tableD6F.Visible = false;
+            btnAddD6.Visible = false;
+        }
 
         // 多國語處理
         InitializeLang();
@@ -189,13 +315,18 @@
         lblCustPackArrivalDate.XDataBind = lblCustPackArrivalDate.GetBPMBindingString(d4Table);
         lblCustPackRemark.XDataBind = lblCustPackRemark.GetBPMBindingString(d4Table);
 
-        tableD6.SetGridAttr(d6Table);
-        lblShipAddress.XDataBind = lblShipAddress.GetBPMBindingString(d6Table);
-        lblDeliveryQty.XDataBind = lblDeliveryQty.GetBPMBindingString(d6Table);
-        lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(d6Table);
-        lblReceiverName.XDataBind = lblReceiverName.GetBPMBindingString(d6Table);
-        lbltxtReceiverPhone.XDataBind = lbltxtReceiverPhone.GetBPMBindingString(d6Table);
-        lblLogisticsCo.XDataBind = lblLogisticsCo.GetBPMBindingString(d6Table);
+        if (bpStation != "F") {
+
+
+            tableD6.SetGridAttr(d6Table);
+            lblShipAddress.XDataBind = lblShipAddress.GetBPMBindingString(d6Table);
+            lblDeliveryQty.XDataBind = lblDeliveryQty.GetBPMBindingString(d6Table);
+            lblDeliveryDate.XDataBind = lblDeliveryDate.GetBPMBindingString(d6Table);
+            lblReceiverName.XDataBind = lblReceiverName.GetBPMBindingString(d6Table);
+            lblReceiverPhone.XDataBind = lblReceiverPhone.GetBPMBindingString(d6Table);
+            lblLogisticsCo.XDataBind = lblLogisticsCo.GetBPMBindingString(d6Table);
+        }
+
 
 
         #endregion
@@ -229,7 +360,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform216.js?20231026001"></script>
+    <script src="../../scripts/eForm/eform216.js?20231225001"></script>
     <style>
         .pink-background {
                 background-color: #f8d7da;
@@ -787,7 +918,7 @@
                             <%=PageLangs.Get("EForm216_InnerPackRemark", "內袋包裝備註")%>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="div_InnerBagStation">
                         <div class="col-2 ContentB LineR">
                             <aspxform:XLabel ID="lblSalesType" runat="server" HiddenInput="true"></aspxform:XLabel>
                             </div>
@@ -815,7 +946,42 @@
 
                     </div>
 
+                    <div class="row TBborder" id="div_InnerBagStationF">
+                        <div class="col-2 ContentB LineR">
+                          <aspxform:XDropDownList ID="ddlSalesTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidSalesType" runat="server" HiddenInput="true"></aspxform:XTextBox>  
+                            </div>
+                        <div class="col-2 ContentB LineR">
+                                <aspxform:XDropDownList ID="ddlInnerBagMatID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidInnerBagMat" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtInnerBagSize" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC LineR">
+                        <aspxform:XTextBox ID="txtInnerBagColor" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 ContentB LineR">
+                                    <aspxform:XDropDownList ID="ddlTrayID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidTray" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 ContentB LineR">
+                                    <aspxform:XDropDownList ID="ddlLabelTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidLabelType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtLabelPos" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC">
+                            <aspxform:XTextBox ID="txtInnerPackRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                        </div>
+
+                    </div>
                 </div>
+
+       
+
+
                     <div class="table-responsive-sm" id="div_Onchange3" style="display:block;">
                       <div class="row TBborder">
                         <div class="col-12 Title bg-gray text-center">
@@ -876,7 +1042,40 @@
 
                     </div>
             
+
+                    <div class="row TBborder" id="div_PaymentTermsStationF">
+                        <div class="col-2 ContentB LineR">
+                             <aspxform:XDropDownList ID="ddlQtyOrPackID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidQtyOrPack" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 ContentB BrText LineR">
+                              <aspxform:XDropDownList ID="ddlForeignPackMatID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidForeignPackMat" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtForeignPackSize" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtPackingMethod" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentB AlignC LineR">
+                            <aspxform:XTextBox ID="txtRegNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 ContentB LineR">
+                               <aspxform:XDropDownList ID="ddlForeignLabelID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidForeignLabel" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtForeignLabelPos" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-1 ContentA AlignC">
+                            <aspxform:XTextBox ID="txtForeignPackRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
                 </div>
+
+                    
+
                     <div class="table-responsive-sm" id="div_change32" style="display:none;">
                       <div class="row TBborder">
                         <div class="col-12 Title pink-background text-center">
@@ -955,16 +1154,75 @@
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblDeliveryQty" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblDeliveryDate" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblReceiverName" runat="server" /></td>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lbltxtReceiverPhone" runat="server" /></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblReceiverPhone" runat="server" /></td>
                                 <td class="tg-0pky"><uc3:ucHtmlText ID="lblLogisticsCo" runat="server" /></td>
           
                             </tr>
                         </tbody>
                     </table>
+
+                        <table class="table table-bordered" id="tableD6F" runat="server">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="tg-0pky table-secondary align-middle" style="padding: 10px"><%= PageLangs.Get("eform216_DocSeq","序號") %></th>
+                                <th class="tg-0pky table-warning"><%=PageLangs.Get("EForm216_ShipAddress", "收貨地址")%></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_DeliveryQty","配送數量") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ShippingDate","配送日期") %></th>
+                                <th class="tg-0pky table-warning"><%=PageLangs.Get("EForm216_ReceiverName", "收貨人姓名")%></th>
+                                <th class="tg-0pky table-warning"><%=PageLangs.Get("EForm216_ReceiverPhone", "收貨人電話")%></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_LogisticsCompany","物流公司(客戶派車請填物流公司)") %></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="XGridLineNoD6F" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky table-light" style="background-color: white; width: 40%;">
+                                    <aspxform:XTextBox ID="txtShipAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtDeliveryQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReceiverName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color: white;">
+                                 <aspxform:XTextBox ID="txtReceiverPhone" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>                                
+                                </td>
+
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtLogisticsCo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                               
+                                <td class="text-start" style="background-color:white">
+                                    <button class="btn btn-secondary" type="button" onclick="delD6Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                            <div class="col-2 tr-box" id ="divAdd_change34" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD6" type="button" onclick="addD6Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                            </div>
                     </div> 
             
                 </div>
 
+                    <div class="table-responsive-sm" id="div_change33StationF" style="display:none;">
+                      <div class="row TBborder">
+                        <div class="col-12 Title pink-background text-center">
+                            <%=PageLangs.Get("EForm216_ShippingInformation", "貨運及出貨資料")%>
+                        </div>
+                      </div>
+                        
+                    <div class="row TBborder">
+                        
+                        
+                    </div> 
+                        
+                </div>
                     <div class="mt-4">
                     <!-- 各表單內容 -->
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

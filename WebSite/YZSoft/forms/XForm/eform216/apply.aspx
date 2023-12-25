@@ -264,7 +264,7 @@
         txtProdStartDate.XDataBind = txtProdStartDate.GetBPMBindingString(masterTable);
         //txtShippingCost.XDataBind = txtShippingCost.GetBPMBindingString(masterTable);
         txtDefAgreement.XDataBind = txtDefAgreement.GetBPMBindingString(masterTable);
-        txtShipAddress.XDataBind = txtShipAddress.GetBPMBindingString(masterTable);
+        //txtShipAddress.XDataBind = txtShipAddress.GetBPMBindingString(masterTable);//D6收貨地址
         txtLogisticsCo.XDataBind = txtLogisticsCo.GetBPMBindingString(masterTable);
         txtReceiverName.XDataBind = txtReceiverName.GetBPMBindingString(masterTable);
         //txtReceiverPhone.XDataBind = txtReceiverPhone.GetBPMBindingString(masterTable);
