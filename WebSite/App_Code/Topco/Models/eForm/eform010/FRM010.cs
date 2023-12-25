@@ -40,5 +40,6 @@
     public string XUserP { get; set; }
     public string XUserD { get; set; }
     public string attBothScanDoc { get; set; }
+    public string SignFinManager { get; set; }
 }
 

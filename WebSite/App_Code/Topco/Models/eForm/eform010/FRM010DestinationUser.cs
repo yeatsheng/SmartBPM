@@ -11,4 +11,5 @@ public class FRM010DestinationUser
     public string DestinationUserB { get; set; }
     public string DestinationUserP { get; set; }
     public string SealTypeID { get; set; }
+    public string SignFinManager { get; set; }
 }

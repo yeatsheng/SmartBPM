@@ -267,7 +267,7 @@
                             </span>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-4 ContentA AlignL">
+                            <div class="col-10 ContentA AlignL">
                                 <aspxform:XLabel ID="lblDocumentType" runat="server"></aspxform:XLabel>                               
                                 <aspxform:XTextBox ID="hidDocumentTypeId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>

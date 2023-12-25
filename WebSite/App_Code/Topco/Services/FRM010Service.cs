@@ -651,7 +651,43 @@ public class FRM010Service
         }
     }
 
- 
+    public string GetBPRoleFinAdmin(string cocode)
+    {
+        string result = "";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT         MemberEmpNo  FROM   APP_BPROLE
+                        WHERE          (BPRoleID = 'Financial_admin') AND (CoCode = '{0}') 
+                                     ", cocode);
+            var dt = ee.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["MemberEmpNo"].ToString().Trim();
+            }
+            return result;
+        }
+    }
+
+    public string GetBPRoleFinEndorsementAdmin(string cocode)
+    {
+        string result = "";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT         MemberEmpNo  FROM   APP_BPROLE
+                        WHERE          (BPRoleID = 'Financial_endorsement_admin') AND (CoCode = '{0}') 
+                                     ", cocode);
+            var dt = ee.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                result = dt.Rows[0]["MemberEmpNo"].ToString().Trim();
+            }
+            return result;
+        }
+    }
+
+
 
     /// <summary>
     /// 取得專案簽核的簽核資訊

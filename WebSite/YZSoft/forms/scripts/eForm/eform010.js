@@ -28,11 +28,12 @@
                 TOPCO.setFormValue('FRM010', 'DestinationUserD', data.DestinationUserD);
                 TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
+                TOPCO.setFormValue('FRM010', 'SignFinManager', data.SignFinManager);
                 
             } catch (e) {
                 return false;
             }
-
+            debugger
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -229,6 +230,15 @@ function validation(data) {
 
         msg += (validateMsg['DocumentTypeIdValue'] + '\n');
         result = false;
+    }
+
+    if ($('#ddlDocumentTypeId select').val() == 'v2.9') {
+      
+        if ($('#ucSelectCoSign_macCoSign').length > 0 && $('#ucSelectCoSign_macCoSign').val().trim() == '') {
+
+            msg += (validateMsg['SelectCoSignValue'] + '\n');
+            result = false;
+        }
     }
 
     if ($('#txtDescription textarea').length > 0 && $('#txtDescription textarea').val().trim() == '') {
@@ -620,27 +630,7 @@ function SealTypeChange(val, e, target) {
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str)+ "");
         }
-
-        if (val == 'V2.9') {
-
-            var HRID = '';
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
-                async: false,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    HRID = data;
-                    return data.success;
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                }
-            });
-            let str = $('#ucSelectCoSign_macCoSign').val();
-            TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str)+ "");
-        }
-
+        
     }
 
     if ($('#ddlSealTypeId select').val() == '7') {
@@ -671,6 +661,22 @@ function DocumentTypeChange(val, e, target) {
     
     var bpStation = $("#hidBpStation").val();
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    var tempData = $("#hfTempData").val();
+    var data;
+    var coCode;
+    if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+        data = JSON.parse(tempData);
+        coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) {
+        //退件的處理方式
+        data = Ext.decode(tempData);
+        coCode = data.APP_EFORM_COMMON.Cocode;
+    }
+    else {
+
+        coCode = YZSoft.LoginUser.CoCode;
+    }
     if (val == '14') {
 
         $('#divOtherDesc').show();
@@ -691,6 +697,30 @@ function DocumentTypeChange(val, e, target) {
         $('#divCustomerName').hide();
         $('#divInvoiceDate').hide();
         $('#divInvoiceNo').hide();
+    }
+
+    debugger
+    if (val == 'v2.9') {
+
+        var HRID = '';
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                HRID = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+        var str = $('#ucSelectCoSign_macCoSign').val();
+        if (!str.includes(HRID)) {
+
+            TOPCO.clearCosignUsers("")
+            TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+        }
     }
 
     return true;
@@ -1327,7 +1357,7 @@ function allowBothScanReadFiles() {
 
 function extractNumbers(inputString) {
     
-    const matches = inputString.match(/[0-9;]+/g);
+    const matches = inputString.match(/[A-Za-z0-9;]+/g);
 
     if (matches) {
         

@@ -34,6 +34,7 @@ public class eForm010 : YZServiceHandler
         result.BpStation = bpStation;
 
         string proJempID = "";
+        string SingFinancial = "";
         var coCode = context.Request.QueryString["cocode"];
 
         if(coCode=="Z" && !string.IsNullOrEmpty(formData.FRM010.ProjNo))
@@ -44,6 +45,7 @@ public class eForm010 : YZServiceHandler
         {
             proJempID = _frmSrv.GetAllUsersInStationP(formData,LoginUser);
         }
+        if (_frmSrv.GetBPRoleFinAdmin(coCode) != _frmSrv.GetBPRoleFinEndorsementAdmin(coCode)) { SingFinancial = "Y"; }
 
         switch (bpStation)
         {
@@ -63,6 +65,7 @@ public class eForm010 : YZServiceHandler
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserP = proJempID;
+                result.SignFinManager = SingFinancial;
 
                 break;
         }
