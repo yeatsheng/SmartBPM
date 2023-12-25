@@ -906,7 +906,27 @@ public class ProcessService
                     where m3.cocode =:cocode and m3.empno =:empno
                 ";
                 IEnumerable<BPFoodChain> appendResult = ee.Query<BPFoodChain>(sql, sqlParams);
-                result = result.Concat(appendResult);
+                result = result.Concat(appendResult.Select(x => new BPFoodChain
+                {
+                    SUPERVISOR = _sharedSrv.ToCorrectUserId(x.SUPERVISOR),
+                    SUNAME = x.SUNAME,
+                    SUDEPT = x.SUDEPT,
+                    SURANK = x.SURANK,
+                    SUQUITDATE = x.SUQUITDATE,
+                    SUGRP_EMPNO = x.SUGRP_EMPNO,
+                    COCODE = x.COCODE,
+                    EMPNO = x.EMPNO,
+                    EMPNAMEC = x.EMPNAMEC,
+                    DEPTNO = x.DEPTNO,
+                    DCLASS = x.DCLASS,
+                    XLEVEL = x.XLEVEL,
+                    ADM_RANK = x.ADM_RANK,
+                    QUITDATE = x.QUITDATE,
+                    DEPTNAMEC = x.DEPTNAMEC,
+                    DEPTABBV = x.DEPTABBV,
+                    G_DEPTNO = x.G_DEPTNO,
+                    GRP_EMPNO = x.GRP_EMPNO
+                }));
             }
 
             return result.OrderBy(x => x.XLEVEL);
