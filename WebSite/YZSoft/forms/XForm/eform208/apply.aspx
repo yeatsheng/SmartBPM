@@ -57,17 +57,21 @@
         lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
         hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
         hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
+        //姓名(工號)hiddem
+        lblDivisionInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidDivisionHandler.XDataBind, hidDivisionHandlerName.XDataBind);
 
         //分案指定人員分析區塊
         lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
         lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
         lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
         //txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
-      
+
         //權責單位主管回覆區塊
         lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
-        txtUnitDirector.XDataBind = txtUnitDirector.GetBPMBindingString(masterTable);
+        hidUnitDirector.XDataBind = hidUnitDirector.GetBPMBindingString(masterTable);
         hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
+        //姓名(工號)hiddem
+        lblUnitDirectorInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidUnitDirector.XDataBind, hidUnitDirectorName.XDataBind);
 
         lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform208_lblUnitDirectorReplyTitle", "權責單位主管回覆");
         lblQuestionResponseTitle.Text = PageLangs.Get("eform208_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
@@ -83,8 +87,9 @@
         //結案區塊
         lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
         lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
-        lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
-
+        //lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
+        lblExceptionHandlingMSG.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "案件編號：");
+        lblCaseNo.XDataBind = lblCaseNo.GetBPMBindingString(masterTable);//案件編號
 
         lblQuestionTitle.Text = PageLangs.Get("eform208_lblQuestionTitle", "問題分類");
 
@@ -160,12 +165,13 @@
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
 
+
                     <%--申請人員進案--%>
                     <div class="mt-4">
                         <%--申請人員進案--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -263,7 +269,7 @@
                         <%--品保主管分案--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblQALeaderTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblQALeaderTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -271,7 +277,6 @@
                         <%--分案指定人員--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblDivisionHandlerTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -288,8 +293,7 @@
                         <%--分案指定人員分析區塊--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -297,23 +301,20 @@
                         <%--反映事項問題分析--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQuestionDescTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblQuestionDesc" runat="server"></aspxform:XLabel>
-                                <%--<aspxform:XTextBox ID="txtQuestionDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                <uc3:ucHtmlText ID="lblQuestionDesc" runat="server" />
                             </div>
                         </div>
                         <%--指派指定人員分析--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblUnitDirectorTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblUnitDirectorInfo" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtUnitDirector" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidUnitDirector" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidUnitDirectorName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -325,8 +326,7 @@
                         <%--權責單位主管回覆--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -334,12 +334,10 @@
                         <%--反映事項回覆(須含原因分析及矯正預防措施)--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQuestionResponseTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblQuestionResponse" runat="server"></aspxform:XLabel>
-                                <%--<aspxform:XTextBox ID="txtQuestionResponse" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                <uc3:ucHtmlText ID="lblQuestionResponse" runat="server" />
                             </div>
                         </div>
 
@@ -350,8 +348,7 @@
                         <%--申請人員回覆--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -359,12 +356,10 @@
                         <%--客戶回覆--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCustomerFeedbackTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblCustomerFeedback" runat="server"></aspxform:XLabel>
-                                <%--<aspxform:XTextBox ID="txtCustomerFeedback" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                <uc3:ucHtmlText ID="lblCustomerFeedback" runat="server" />
                             </div>
                         </div>
 
@@ -375,8 +370,7 @@
                         <%--結案--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblFinishCaseTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblFinishCaseTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
@@ -384,19 +378,20 @@
                         <%--異常處理--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblExceptionHandlingTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <%--ExceptionHandling 異常處理，0：否；1：是--%>
                                 <%--CaseNo 異常處理_案件編號--%>
-                                <uc3:ucHtmlText ID="lblExceptionHandling" runat="server" />
+                                <aspxform:XLabel ID="lblExceptionHandlingMSG" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblCaseNo" runat="server"></aspxform:XLabel>
+
+                                <%--<uc3:ucHtmlText ID="lblExceptionHandling" runat="server" />--%>
                             </div>
                         </div>
                         <%--問題分類--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQuestionTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -405,79 +400,79 @@
                                     <%--原物料採購--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblPurchasingTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--PurchasingValue
                                                 PurchasingName
                                                 PurchasingDesc--%>
-                                            <uc3:ucHtmlText ID="lblPurchasingName" runat="server" />
+                                            <aspxform:XLabel ID="lblPurchasingName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblPurchasingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--生產製程--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblPMPTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--PMPValue
                                                 PMPName
                                                 PMPDesc--%>
-                                            <uc3:ucHtmlText ID="lblPMPName" runat="server" />
+                                            <aspxform:XLabel ID="lblPMPName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblPMPName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--人員操作--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblOperationTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--OperationValue
                                                 OperationName
                                                 OperationDesc--%>
-                                            <uc3:ucHtmlText ID="lblOperationName" runat="server" />
+                                            <aspxform:XLabel ID="lblOperationName" runat="server" CssClass=""></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblOperationName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--系統作業--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblSytemTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--SytemValue
                                                 SytemName
                                                 SytemDesc--%>
-                                            <uc3:ucHtmlText ID="lblSytemName" runat="server" />
+                                            <aspxform:XLabel ID="lblSytemName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblSytemName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--出貨運輸--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblShippingTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--ShippingValue
                                                 ShippingName
                                                 ShippingDesc--%>
-                                            <uc3:ucHtmlText ID="lblShippingName" runat="server" />
+                                            <aspxform:XLabel ID="lblShippingName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblShippingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--其他--%>
                                     <div class="row TBborder " runat="server">
                                         <div class="col-2 Title bg-gray">
-                                            <span class="font-red">*</span>
                                             <aspxform:XLabel ID="lblOtherTitle2" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
                                             <%--OtherValue
                                                 OtherName
                                                 OtherDesc--%>
-                                            <uc3:ucHtmlText ID="lblOtherName" runat="server" />
+                                            <aspxform:XLabel ID="lblOtherName" runat="server"></aspxform:XLabel>
+                                            <%--<uc3:ucHtmlText ID="lblOtherName" runat="server" />--%>
                                         </div>
                                     </div>
 
@@ -509,6 +504,7 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+
         <style>
             /*避免部分格線異常(雙欄、下拉選單)*/
             .TBborder {
@@ -519,36 +515,30 @@
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
                 return applyDoTransaction(data);
-            }
+            };
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
                 return applyDoTransaction(data);
-            }
-
+            };
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 TOPCO.lockRejectForm();
                 validateMsg = {
-                    ddlApplyTypeValue: '<%= PageLangs.Get("eform022_validate_ddlApplyType", "申請類別為必填！") %>',
-                    txtTopicValue: '<%= PageLangs.Get("eform022_validate_txtTopic", "主旨為必填！") %>',
+                    lblProductNameValue: '<%= PageLangs.Get("eform022_validate_lblProductName", "產品名稱為必填！") %>',
+                    lblProductBatchNoValue: '<%= PageLangs.Get("eform022_validate_lblProductBatchNo", "產品批號為必填！") %>',
 
-                    txtContentValue: '<%= PageLangs.Get("eform022_validate_txtContent", "說明為必填！") %>',
+                    lblDivisionHandlerValue: '<%= PageLangs.Get("eform022_validate_lblDivisionHandler", "分案指定人員為必填！") %>',
 
-                    atcAsNoTitleValue: '<%= PageLangs.Get("eform022_validate_atcAsNoTitleValue", "資產編號為必填！") %>',
-                    ddlAsTypeValue: '<%= PageLangs.Get("eform022_validate_ddlAsTypeValue", "資產類別為必填！") %>',
+                    lblQuestionDescValue: '<%= PageLangs.Get("eform022_validate_lblQuestionDesc", "反映事項問題分析為必填！") %>',
+                    lblUnitDirectorValue: '<%= PageLangs.Get("eform022_validate_lblUnitDirector", "指派權責單位主管為必填！") %>',
 
-                    txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "殘值需為整數！") %>',
-                    txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
+                    lblCustomerFeedbackValue: '<%= PageLangs.Get("eform022_validate_lblCustomerFeedback", "客戶回饋為必填！") %>',
 
-                    D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
-                    D1Error1_2_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_1Value", "資產類別已重複！") %>',
-                    D1Error1_2_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_2Value", "編號已重複！") %>',
-                    D1Error1_3Value: '<%= PageLangs.Get("eform022_validate_D1Error1_3Value", "請將附加檔案裡的資產類別加入至資產細目！") %>',
+                    lblQuestionResponseValue: '<%= PageLangs.Get("eform022_validate_lblQuestionResponse", "反映事項回覆為必填！") %>',
 
-                    D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
-                    D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
-                    D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
+                    lblExceptionHandlingValue: '<%= PageLangs.Get("eform022_validate_lblExceptionHandling", "異常處理為必填！") %>',
+                    lblQuestionValue: '<%= PageLangs.Get("eform022_validate_lblQuestion", "問題分類為必填！") %>',
 
                 };
 

@@ -49,9 +49,30 @@ public class eForm208 : YZServiceHandler
                 result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
                 break;
             case "B":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationH(formData);//取得方式同H-分案權責階層主管，將取得人員值存入主表的
+                result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
                 break;
-            case "A":
+            case "G":
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationH(formData);//取得方式同H-分案權責階層主管，將取得人員值存入主表的
+                result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
+                break;
+            case "H":
+                result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationH(formData);//取得方式同H-分案權責階層主管，將取得人員值存入主表的
+                result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
+                break;
+            case "J":
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationH(formData);//取得方式同H-分案權責階層主管，將取得人員值存入主表的
+                result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
+                break;
+            case "K":
+                result.DestinationUserFINISH = _frmSrv.GetAllUsersInStationB(formData);//取得方式同B-品保主管，將取得人員值存入主表的
                 break;
             case "FINISH":
                 break;
@@ -87,7 +108,7 @@ public class eForm208 : YZServiceHandler
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form208Data>();
-        dt = _frmSrv.GetGlobalUsersData( );
+        dt = _frmSrv.GetGlobalUsersData();
         return dt;
     }
 
