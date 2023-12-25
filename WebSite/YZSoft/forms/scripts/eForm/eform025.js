@@ -58,6 +58,8 @@ function validation(data) {
     $("#spanImportantConfirm2").attr('style', 'color:#006fc3');
 
     $('#divFormFileUpload .Title').removeClass('font-red');
+    var ApproveFileCount = $('#uceFormFileUpload_attAttachFiles').children().children().children().length - 1;
+    var ApplyFileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
 
     if ($('#hidBpStation').val() == '' && frm025['NoticeImportant'] == '') {//公開資訊種類
         msg += (validateMsg['ddlNoticeImportantValue'] + '\n');
@@ -97,7 +99,7 @@ function validation(data) {
         $("#spanImportantConfirm2").attr('style', 'color:red');
         if (msg != '') alert(msg);
         return result;
-    } else if ($('#hidBpStation').val() == 'G' && Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1 && files.length == 0) {
+    } else if ($('#hidBpStation').val() == 'G' && Array("0", "1", "3").indexOf(frm025['NoticeImportant']) != -1 && ApproveFileCount <= ApplyFileCount) {
         msg += (validateMsg['ddlAsType_2_Value'] + '\n');//當申請重大訊息、一般訊息或新聞稿時，申請人應附加呈現於公開資訊觀測站資訊畫面。
         result = false;
         $('#divFormFileUpload .Title').addClass('font-red');
