@@ -228,10 +228,12 @@ function rblCarportTypeapply(val, e, target) {
     var msg1 = '';
     var fullDate = new Date();
     var yyyy = fullDate.getFullYear();
-    var MM = (fullDate.getMonth() + 1) >= 10 ? (fullDate.getMonth() + 1) : ("0" + (fullDate.getMonth() + 1));
-    var dd = fullDate.getDate() < 10 ? ("0" + fullDate.getDate()) : fullDate.getDate();
-    var today =  MM + dd;
+    var MM = (fullDate.getMonth() + 1) >= 10 ? (fullDate.getMonth() + 1).toString() : "0" + (fullDate.getMonth() + 1).toString();
+    var dd = fullDate.getDate() < 10 ? "0" + fullDate.getDate().toString() : fullDate.getDate().toString();
+    var today = MM + dd;
 
+
+    debugger;
     //車位種類(rblCarportType)=收費停車位(value=2)開放時間
     if (val == '2') {
         if (!(today >= "1112" && today <= "1212" || today >= "0512" && today <= "0612")) {      
