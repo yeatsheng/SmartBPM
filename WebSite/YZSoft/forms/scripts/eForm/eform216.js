@@ -27,6 +27,8 @@ function validation(data) {
     var msgTRUE = '';
     var frm216 = data['FormData']['FRM216'];
 
+    debugger;
+
     if (frm216['AquaProd'] == '0') {
         if (frm216['PrepFood'] == '0') {
             msg += (validateMsg['CheckPrepFoodValue'] + '\n');
@@ -88,7 +90,7 @@ function validation(data) {
 
     }
     else if (frm216['PrepFood'] == '1' && frm216['processing'] == '1') {//PrepFood調理+加工processing
-
+        debugger;
         if (frm216['FinProdName'] == '') {
             msg += (validateMsg['txtFinProdNameValue'] + '\n');
             result = false;
@@ -442,11 +444,9 @@ function PrepFoodValueChange(val, e, target) {//調理
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function OEMValueChange(val, e, target) {//代工
+function OEMValueChange(val, e, target) {//自製
     debugger;
 
-
-    
     // 取得需求類別框元素
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
@@ -455,29 +455,30 @@ function OEMValueChange(val, e, target) {//代工
     //代工加工擇1
     if (val == "1" && chkprocessing.checked) {
         var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
-        chkprocessing.checked = false;
+        chkOEM.checked = false; //1226
         alert(checkOEMValueChangealert1);
         return false;
     }
-    if (chkAquaProd.checked && val == "1" && chkprocessing.checked) {//水產 代工 加工
-        document.getElementById("div_change1").style.display = "block";
-        document.getElementById("div_change2").style.display = "none";
-        document.getElementById("div_change3").style.display = "none";
-        document.getElementById("div_change21").style.display = "none";
-        document.getElementById("div_change31").style.display = "none";
-        document.getElementById("div_change32").style.display = "none";
-        document.getElementById("div_change33").style.display = "none";
-    }
-    else if (chkPrepFood.checked && val == "1" && chkprocessing.checked) {//調理 代工 加工
-        document.getElementById("div_change1").style.display = "none";
-        document.getElementById("div_change2").style.display = "block";
-        document.getElementById("div_change3").style.display = "block";
-        document.getElementById("div_change21").style.display = "block";
-        document.getElementById("div_change31").style.display = "block";
-        document.getElementById("div_change32").style.display = "block";
-        document.getElementById("div_change33").style.display = "block";
-    }
-    else if (chkAquaProd.checked && val == "1") {//水產 代工
+    //if (chkAquaProd.checked && val == "1" ) {//水產 代工 1226
+    //    document.getElementById("div_change1").style.display = "block";
+    //    document.getElementById("div_change2").style.display = "none";
+    //    document.getElementById("div_change3").style.display = "none";
+    //    document.getElementById("div_change21").style.display = "none";
+    //    document.getElementById("div_change31").style.display = "none";
+    //    document.getElementById("div_change32").style.display = "none";
+    //    document.getElementById("div_change33").style.display = "none";
+    //}
+    //else if (chkPrepFood.checked && val == "1") {//調理 代工
+    //    debugger;
+    //    document.getElementById("div_change1").style.display = "none";
+    //    document.getElementById("div_change2").style.display = "none";//1226
+    //    document.getElementById("div_change3").style.display = "block";
+    //    document.getElementById("div_change21").style.display = "none";//1226
+    //    document.getElementById("div_change31").style.display = "block";
+    //    document.getElementById("div_change32").style.display = "block";
+    //    document.getElementById("div_change33").style.display = "block";
+    //}
+    if (chkAquaProd.checked && val == "1") {//水產 代工
         //沒有需要開啟的div
         document.getElementById("div_change1").style.display = "none";
         document.getElementById("div_change2").style.display = "none";
@@ -534,29 +535,11 @@ function processingValueChange(val, e, target) {//加工
     //代工加工擇1
     if (val == "1" && chkOEM.checked) {
         var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
-        chkOEM.checked = false;
+        chkprocessing.checked = false;
         alert(checkOEMValueChangealert1);
         return false;
     }
-    if (chkPrepFood.checked && val == "1" && chkOEM.checked) {//調理 加工 代工
-        document.getElementById("div_change1").style.display = "none";
-        document.getElementById("div_change2").style.display = "block";
-        document.getElementById("div_change21").style.display = "block";
-        document.getElementById("div_change3").style.display = "block";
-        document.getElementById("div_change31").style.display = "block";
-        document.getElementById("div_change32").style.display = "block";
-        document.getElementById("div_change33").style.display = "block";
-    }
-    else if (chkAquaProd.checked && val == "1") {//水產 加工
-        document.getElementById("div_change1").style.display = "block";
-        document.getElementById("div_change2").style.display = "none";
-        document.getElementById("div_change3").style.display = "none";
-        document.getElementById("div_change21").style.display = "none";
-        document.getElementById("div_change31").style.display = "none";
-        document.getElementById("div_change32").style.display = "none";
-        document.getElementById("div_change33").style.display = "none";
-    }
-    else if (chkPrepFood.checked && val == "1") {//調理 加工
+    if (chkPrepFood.checked && val == "1") {//調理 加工
         document.getElementById("div_change3").style.display = "none";
         document.getElementById("div_change31").style.display = "none";
         document.getElementById("div_change32").style.display = "none";
@@ -565,7 +548,34 @@ function processingValueChange(val, e, target) {//加工
         document.getElementById("div_change2").style.display = "block";
         document.getElementById("div_change21").style.display = "block";
 
+        //document.getElementById("div_change1").style.display = "none";
+        //document.getElementById("div_change2").style.display = "block";
+        //document.getElementById("div_change21").style.display = "block";
+        //document.getElementById("div_change3").style.display = "block";
+        //document.getElementById("div_change31").style.display = "block";
+        //document.getElementById("div_change32").style.display = "block";
+        //document.getElementById("div_change33").style.display = "block";
     }
+    else if (chkAquaProd.checked && val == "1") {//水產 加工
+        debugger;
+        document.getElementById("div_change1").style.display = "block";
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+    }
+    //else if (chkPrepFood.checked && val == "1") {//調理 加工
+    //    document.getElementById("div_change3").style.display = "none";
+    //    document.getElementById("div_change31").style.display = "none";
+    //    document.getElementById("div_change32").style.display = "none";
+    //    document.getElementById("div_change33").style.display = "none";
+    //    document.getElementById("div_change1").style.display = "none";
+    //    document.getElementById("div_change2").style.display = "block";
+    //    document.getElementById("div_change21").style.display = "block";
+
+    //}
     else {
 
     }
