@@ -91,12 +91,15 @@
             lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-            lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
-
+          //  lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
+            attFileID.Text= DB165.Rows[0]["PT_ManualName"].ToString();
+            attFileID.Enabled = false;
             DB165ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB165ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
-
+           
         }
+        
+ 
         var ROCurrency = srv.GetROCurrency();
         ddlPT_ROCurrencyID.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
@@ -252,7 +255,8 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> 
+                                    <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
+                                    <%--<aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> --%>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

@@ -80,24 +80,25 @@ public class FRM166Service
         {
             var sql = string.Format(@"
                           with BPM as (
-                            SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
-                            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-                            inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
-                            inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
-                            WHERE d.Cocode = '{0}'  and IPR_ID = '{1}'
-                            ),
-                            K2 as (
-                            select d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl
-                            from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
-                            inner join [TOPCO_EFORM].[dbo].FRM165 m
-                            on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
-                            inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
-                            on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
-                            WHERE eFormAction = N'START'  and eFormStatus = N'FILED' and d.Cocode = '{0}'  and IPR_ID = '{1}'
-                            )
-                            select * from BPM
-                            union
-                            select * from K2
+                           SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner,  PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
+                           FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+                           inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
+                           inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
+                           WHERE d.Cocode = '{0}'  and IPR_ID = '{1}'
+                           ),
+                           K2 as (
+                           select d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
+                           from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
+                           inner join [TOPCO_EFORM].[dbo].FRM165 m
+                           on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
+                           inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
+                           on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
+                           WHERE eFormAction = N'START'  and eFormStatus = N'FILED' and d.Cocode = '{0}'  and IPR_ID = '{1}'
+                           )
+                           select * from BPM
+                           union
+                           select * from K2
+                           order by FormInstID desc,DocSeq
                                 ", cocode, ipr_id);
             dt = ee.ExecuteDataTable(sql);
         }
