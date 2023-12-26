@@ -20,7 +20,7 @@
         var formData = GetFormData<Form077Data>();
          var cocode = formData.APP_EFORM_COMMON.Cocode;
 
-       uceFormHeader.FormName = PageLangs.Get("eform077_FormName" + cocode, PageLangs.Get("eform078_FormName", "返國述職申請單"));
+       uceFormHeader.FormName = PageLangs.Get("eform077_FormName" + cocode, PageLangs.Get("eform077_FormName", "返國述職申請單"));
 
         lblTitle1.Text = PageLangs.Get("eform077_AirTicket", "機票相關資料");
         lblTitle1_1.InnerText = PageLangs.Get("eform077_ScheduledDate", "預定日期");
