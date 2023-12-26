@@ -31,8 +31,9 @@
         lblPT_Name.XDataBind = lblPT_Name.GetBPMBindingString(d1Table);
         lblPT_Inventor.XDataBind = lblPT_Inventor.GetBPMBindingString(d1Table);
         lblPT_Owner.XDataBind = lblPT_Owner.GetBPMBindingString(d1Table);
-        lblPT_ManualName.XDataBind = lblPT_ManualName.GetBPMBindingString(d1Table);
-
+        hidPT_ManualName.XDataBind = hidPT_ManualName.GetBPMBindingString(d1Table);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM165_D1", colName: "PT_ManualFileID");
+        attFileID.Enabled = false;
         if (GetBPstation().Equals("B") || GetBPstation().Equals("C"))
         {
             uceFormFileUpload.ReadOnly = false;
@@ -57,7 +58,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform165.js?20230921001"></script>
+    <script src="../../scripts/eForm/eform165.js?20231226"></script>
     <style>
         .RowStyle {
             margin-top: 100px;
@@ -142,7 +143,8 @@
                                             <%=PageLangs.Get("eform165_ManualName", "專利說明書")%>
                                         </div>
                                         <div class="col-10 ContentB BrText">
-                                            <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel>
+                                            <aspxform:XAttachments ID="attFileID" runat="server" Width="100%" ></aspxform:XAttachments>
+                                             <aspxform:XTextBox ID="hidPT_ManualName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                 </td>

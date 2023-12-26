@@ -1,4 +1,5 @@
 ﻿function applyDoTransaction(data, action) {
+    FileUpdate(data);
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -44,21 +45,21 @@ function approveDoTransaction(data, action) {
 function validation(data) {    
     var frm165 = data['FormData']['FRM165'];
     var frm165d1s = data['FormData']['FRM165_D1']
-    var containsFiles = [];
-    //取得附加檔案
-    var files = TOPCO.getUploadFiles().map(function (file) {
-        return file;
-    });
-    //檢查上傳檔案是否重複
-    for (var i = 0; i < files.length; i++) {
-        if (containsFiles.indexOf(files[i].filename) == -1) {
-            containsFiles.push(files[i].filename);
-        }
-    }
-    if (containsFiles.length != files.length) {
-        alert(validateMsg["fileUniqueValid"] + '\r\n');
-        return false;
-    }
+    //var containsFiles = [];
+    ////取得附加檔案
+    //var files = TOPCO.getUploadFiles().map(function (file) {
+    //    return file;
+    //});
+    ////檢查上傳檔案是否重複
+    //for (var i = 0; i < files.length; i++) {
+    //    if (containsFiles.indexOf(files[i].filename) == -1) {
+    //        containsFiles.push(files[i].filename);
+    //    }
+    //}
+    //if (containsFiles.length != files.length) {
+    //    alert(validateMsg["fileUniqueValid"] + '\r\n');
+    //    return false;
+    //}
 
     $('#lblTopicTitle').css('color', 'black');
     $('#lblContextTitle').css('color', 'black');
@@ -112,12 +113,7 @@ function validation(data) {
             $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
             return false;
         }
-        else {
-            if (containsFiles.indexOf(frm165d1['PT_ManualName']) == -1) {
-                alert(frm165d1['PT_Name'] + validateMsg["fileUploadValid"] + frm165d1['PT_Name'] + '！ \r\n');
-                return false;
-            }
-        }
+        
     }
     //檢查重複
     if (nationIDs.length != frm165d1s.length) {
@@ -185,4 +181,29 @@ function IsNaN(val, str, el) {
 function NationValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
+}
+
+function FileUpdate(data) {
+    var FileCount = $("#tableD1 tr").length-2;
+    for (var i = 1; i < FileCount + 1; i++) {
+        var fileid = $("#tableD1 tr").eq(i).find("#attFileID").find("[uploadid]").attr("fileid");
+        var filename =$("#tableD1 tr").eq(i).find("#attFileID").find("[uploadid]").attr("filename");
+        if (typeof fileid == 'undefined') {
+            fileid = "";
+        }
+        if (typeof filename == 'undefined') {
+            filename = "";
+        }
+        data.FormData.FRM165_D1[i - 1].PT_ManualFileID = fileid;
+        data.FormData.FRM165_D1[i - 1].PT_ManualName = filename; 
+    }
+       
+}
+function FileUpdateShow(val, str, el) {
+    if (val != "") {
+        arr = val.split(';');
+        if (arr.length > 1) {
+            el.children[0].children[1].children[0].remove();
+        }     
+    }
 }
