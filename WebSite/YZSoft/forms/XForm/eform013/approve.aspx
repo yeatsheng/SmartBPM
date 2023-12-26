@@ -53,6 +53,7 @@
         dtpBeforeModifyDate.XDataBind = dtpBeforeModifyDate.GetBPMBindingString(masterTable);
         rdoApplyItem.XDataBind = rdoApplyItem.GetBPMBindingString(masterTable);
         rdoDirectors.XDataBind = rdoDirectors.GetBPMBindingString(masterTable);
+        rdoEKMDirectory.XDataBind = rdoEKMDirectory.GetBPMBindingString(masterTable);
         uctApplyReason.XDataBind = uctApplyReason.GetBPMBindingString(masterTable);
         uctModifyDescription.XDataBind = uctModifyDescription.GetBPMBindingString(masterTable);
         lblTotalPageNumber.XDataBind = lblTotalPageNumber.GetBPMBindingString(masterTable);
@@ -222,6 +223,26 @@
                              <uc3:ucHtmlText ID="uctApplyReason" runat="server" />
                             </div>
                          </div>
+
+                    <div class="row TBborder">
+  <div class="col-2 Title bg-gray">
+                                                     
+                            <%= PageLangs.Get("eform013_EKMDirectory","文件在eKM平台目錄") %>
+                        </div>
+                    <div class="col-4 ContentB BrText bg_yellw AlignL">
+                            <div class="col-12 tr-box">
+                                                                                                 
+                                    <aspxform:XRadioButtonList id="rdoEKMDirectory" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Selected="True" Value="0">文件申請表所屬公司文件(原文件目錄)</asp:ListItem>
+                                    <asp:ListItem Value="1">集團文件</asp:ListItem>
+                                                                   
+                                </aspxform:XRadioButtonList>
+                               
+                                
+                            </div>
+                          
+                        </div>                                              
+                        </div>
                      <div class="row TBborder">
                         <div class="col-12 ContentB">
                             </div>

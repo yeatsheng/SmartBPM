@@ -28,7 +28,7 @@
         txtVersion.XDataBind = txtVersion.GetBPMBindingString(masterTable);
         rdoApplyItem.XDataBind = rdoApplyItem.GetBPMBindingString(masterTable); 
         rdoDirectors.XDataBind = rdoDirectors.GetBPMBindingString(masterTable);
-        rdoeKMDirectory.XDataBind = rdoeKMDirectory.GetBPMBindingString(masterTable);
+        rdoEKMDirectory.XDataBind = rdoEKMDirectory.GetBPMBindingString(masterTable);
         txtApplyReason.XDataBind = txtApplyReason.GetBPMBindingString(masterTable);
         txtModifyDescription.XDataBind = txtModifyDescription.GetBPMBindingString(masterTable);
         txtTotalPageNumber.XDataBind = txtTotalPageNumber.GetBPMBindingString(masterTable);
@@ -57,6 +57,28 @@
         rdoApplyItem.HiddenExpress = string.Format("javascript('rdoApplyItemchange',{0})", rdoApplyItem.XDataBind);
         #endregion
 
+    }
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        foreach (ListItem listItem in rdoApplyItem.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform013_rdoApplyItem_{0}", listItem.Value), listItem.Text);
+        }
+
+        foreach (ListItem listItem in rdoDirectors.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform013_rdoDirectors_{0}", listItem.Value), listItem.Text);
+        }
+
+        foreach (ListItem listItem in rdoEKMDirectory.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform013_rdoEKMDirectory_{0}", listItem.Value), listItem.Text);
+        }
+     
     }
 
 </script>
@@ -198,12 +220,12 @@
                     <div class="row TBborder">
   <div class="col-2 Title bg-gray">
                                                      
-                            <%= PageLangs.Get("eform013_eKMDirectory","文件在eKM平台目錄") %>
+                            <%= PageLangs.Get("eform013_EKMDirectory","文件在eKM平台目錄") %>
                         </div>
                     <div class="col-4 ContentB BrText bg_yellw AlignL">
                             <div class="col-12 tr-box">
                                                                                                  
-                                    <aspxform:XRadioButtonList id="rdoeKMDirectory" runat="server" RepeatDirection="Horizontal">
+                                    <aspxform:XRadioButtonList id="rdoEKMDirectory" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Selected="True" Value="0">文件申請表所屬公司文件(原文件目錄)</asp:ListItem>
                                     <asp:ListItem Value="1">集團文件</asp:ListItem>
                                                                    
@@ -212,21 +234,7 @@
                                 
                             </div>
                           
-                        </div>
-                         <div class="col-6 ContentB">
-                            
-                             <div style="text-align:left;padding:5px">
-                             <%= PageLangs.Get("eform013_Approach","本辦法制修是否需呈報【董事會】通過") %>
-                                </div> 
-                           
-                               <aspxform:XRadioButtonList id="XRadioButtonList2" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y">是</asp:ListItem>
-                                    <asp:ListItem Selected="True" Value="N">否</asp:ListItem>
-                                   
-                                
-                                </aspxform:XRadioButtonList>
-                              
-                             </div>                         
+                        </div>                                          
                         </div>
                      <div class="row TBborder">
                         <div class="col-12 ContentB">
