@@ -164,7 +164,7 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <%--<uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>--%>
                     <%--<uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>--%>
-                    <%--<uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
+                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <h2 class="SubTitle"><%= PageLangs.Get("eform025_label_SubTitle","注意事項：") %></h2>
                     <p class="ListText font-red"><%= PageLangs.Get("eform025_label_ListText1","1.當申請重大訊息、一般訊息或新聞稿時，申請人上傳成功後，應附加呈現於公開資訊觀測站資訊畫面方可歸檔。") %></p>
                     <div class="mb-4"></div>
