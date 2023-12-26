@@ -51,7 +51,8 @@
         lblOtherTitle.Text = PageLangs.Get("eform208_lblOtherTitle", "其他");
         lblOther.XDataBind = lblOther.GetBPMBindingString(masterTable);
 
-        lblDescriptionTitle.Text = PageLangs.Get("eform208_lblDescriptionTitle", "反映事項說明(須完整詳述)");
+        lblDescriptionTitle1.Text = PageLangs.Get("eform208_lblDescriptionTitle1", "反映事項說明");
+        lblDescriptionTitle2.Text = PageLangs.Get("eform208_lblDescriptionTitle2", "(須完整詳述)");
         lblDescription.XDataBind = lblDescription.GetBPMBindingString(masterTable);
         //單位主管A –單位主管
         if (Array.IndexOf(new string[] { "A" }, GetBPstation()) != -1)
@@ -61,11 +62,19 @@
         //品保主管分案區塊-B關卡顯示autoComplete
         if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
         {
+            atcQA.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "DivisionHandlerName");
+            atcQA.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "DivisionHandler");
             atcQA.Visible = true;//自動完成-顯示
             lblDivisionInfo.Visible = false;//姓名(工號)-不顯示
         }
-        else//autoComlete
+        else
         {
+            hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
+            hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
+
+            //姓名(工號)hiddem
+            lblDivisionInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidDivisionHandler.XDataBind, hidDivisionHandlerName.XDataBind);
+
             atcQA.Visible = false;//自動完成-不顯示
             lblDivisionInfo.Visible = true;//姓名(工號)-顯示
         }
@@ -73,16 +82,16 @@
         lblQALeaderTitle.Text = PageLangs.Get("eform208_lblQALeaderTitle", "品保主管分案");
         //lblDivisionInfo姓名(工號)
         lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
-        hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
-        hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
-        atcQA.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");
-        atcQA.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
-        //姓名(工號)hiddem
-        lblDivisionInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidDivisionHandler.XDataBind, hidDivisionHandlerName.XDataBind);
+
+
 
         //分案指定人員分析區塊
         if (Array.IndexOf(new string[] { "C" }, GetBPstation()) != -1)
         {
+            atcGlobalUser.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "UnitDirectorName");//指派權責單位主管
+            atcGlobalUser.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "UnitDirector");
+            txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
+
             atcGlobalUser.Visible = true; //顯示
             txtQuestionDesc.Visible = true; //顯示
             lblQuestionDesc.Visible = false; //不顯示
@@ -90,6 +99,12 @@
         }//C – 品保人員 textArea顯示
         else
         {
+            hidUnitDirector.XDataBind = hidUnitDirector.GetBPMBindingString(masterTable);
+            hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
+            //姓名(工號)hiddem
+            lblUnitDirectorInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidUnitDirector.XDataBind, hidUnitDirectorName.XDataBind);
+            lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
+
             atcGlobalUser.Visible = false; //不顯示
             txtQuestionDesc.Visible = false; //不顯示
             lblQuestionDesc.Visible = true; //顯示
@@ -97,39 +112,36 @@
         }
         lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
         lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
-        lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
-        txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
-        atcGlobalUser.XDataBindText = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNAMEC");//指派權責單位主管
-        atcGlobalUser.XDataBindValue = atcQA.GetBPMBindingString(tableName: masterTable, colName: "EMPNO");
+
         lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
-        hidUnitDirector.XDataBind = hidUnitDirector.GetBPMBindingString(masterTable);
-        hidUnitDirectorName.XDataBind = hidUnitDirectorName.GetBPMBindingString(masterTable);
-        //姓名(工號)hiddem
-        lblUnitDirectorInfo.HiddenExpress = string.Format("javascript('GetEmpInfo',{0},{1})", hidUnitDirector.XDataBind, hidUnitDirectorName.XDataBind);
+
 
 
         //權責單位主管回覆區塊 D – 分案權責單位主管
         if (Array.IndexOf(new string[] { "D" }, GetBPstation()) != -1)
         {
+            txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
             txtQuestionResponse.Visible = true; //顯示
             lblQuestionResponse.Visible = false; //不顯示
         }
         else
         {
+            lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
             txtQuestionResponse.Visible = false; //不顯示
             lblQuestionResponse.Visible = true; //顯示
         }
 
         lblUnitDirectorReplyTitle.Text = PageLangs.Get("eform208_lblUnitDirectorReplyTitle", "權責單位主管回覆");
-        lblQuestionResponseTitle.Text = PageLangs.Get("eform208_lblQuestionResponseTitle", "反映事項回覆(須含原因分析及矯正預防措施)");
-        lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
-        txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
+        lblQuestionResponseTitle1.Text = PageLangs.Get("eform208_lblQuestionResponseTitle1", "反映事項回覆");
+        lblQuestionResponseTitle2.Text = PageLangs.Get("eform208_lblQuestionResponseTitle2", "(須含原因分析及矯正預防措施)");
+
 
         if (Array.IndexOf(new string[] { "E" }, GetBPstation()) != -1) ucSelectCoSign.ReadOnly = false;//	E – 品保人員：開啟可編輯
 
         //申請人員回覆區塊 	I – 申請人
         if (Array.IndexOf(new string[] { "I" }, GetBPstation()) != -1)// I – 申請人
         {
+            txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
             uceFormFileUpload.ReadOnly = true;
             txtCustomerFeedback.Visible = true; //顯示
             lblCustomerFeedback.Visible = false; //不顯示
@@ -137,32 +149,26 @@
         }
         else
         {
+            lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
             txtCustomerFeedback.Visible = false; //不顯示
             lblCustomerFeedback.Visible = true; //顯示
         }
         lblApplicantsReplyTitle.Text = PageLangs.Get("eform208_lblApplicantsReplyTitle", "申請人員回覆");
         lblCustomerFeedbackTitle.Text = PageLangs.Get("eform208_lblCustomerFeedbackTitle", "客戶回饋");
-        lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
-        txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
 
         //結案區塊
         if (Array.IndexOf(new string[] { "L" }, GetBPstation()) != -1)//L – 品保人員
         {
+            txtCaseNo.XDataBind = txtCaseNo.GetBPMBindingString(masterTable);//案件編號
         }
         else
         {
-
+            lblExceptionHandlingMSG.Text = PageLangs.Get("eform208_ExceptionHandlingMSG", "案件編號：");
+            lblCaseNo.XDataBind = lblCaseNo.GetBPMBindingString(masterTable);//案件編號
         }
 
-        lblExceptionHandlingMSG.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "案件編號：");
-        lblCaseNo.XDataBind = lblCaseNo.GetBPMBindingString(masterTable);//案件編號
         lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
         lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
-
-
-        //lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);//刪除
-
-        txtCaseNo.XDataBind = txtCaseNo.GetBPMBindingString(masterTable);//案件編號
 
         lblQuestionTitle.Text = PageLangs.Get("eform208_lblQuestionTitle", "問題分類");
 
@@ -251,15 +257,15 @@
                     <div class="mt-4">
                         <%--申請人員進案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server"></aspxform:XLabel>
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--受理日期--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblComplainDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -270,7 +276,7 @@
                         </div>
                         <%--客戶名稱--%>
                         <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblCustomerNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
@@ -280,14 +286,14 @@
                         </div>
                         <%--產品資料--%>
                         <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblProductDataTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class="col-12 p-1">
                                     <%--產品名稱--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray ">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span id="spanProductNameTitle" class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblProductNameTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -298,7 +304,7 @@
                                     </div>
                                     <%--產品規格--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray ">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <aspxform:XLabel ID="lblProductSpecTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -308,7 +314,7 @@
                                     </div>
                                     <%--產品批號--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray ">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span id="spanProductBatchNoTitle" class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblProductBatchNoTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -319,7 +325,7 @@
                                     </div>
                                     <%--有效日期--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray ">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <aspxform:XLabel ID="lblExpiryDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -330,7 +336,7 @@
                                     </div>
                                     <%--其他--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray ">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <aspxform:XLabel ID="lblOtherTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -344,10 +350,15 @@
                         </div>
                         <%--反映事項說明(須完整詳述)--%>
                         <div class="row TBborder" runat="server">
-                            <div class="col-2 Title bg-gray ">
-                                <aspxform:XLabel ID="lblDescriptionTitle" runat="server"></aspxform:XLabel>
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                <div class="row-auto">
+                                    <aspxform:XLabel ID="lblDescriptionTitle1" runat="server" CssClass="d-flex justify-content-start"></aspxform:XLabel>
+                                    <div class="row">
+                                        <aspxform:XLabel ID="lblDescriptionTitle2" runat="server" CssClass="d-flex justify-content-start"></aspxform:XLabel>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="lblDescription" runat="server" />
                                 <%--<aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
@@ -359,19 +370,19 @@
                     <div class="mt-4">
                         <%--品保主管分案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblQALeaderTitle" runat="server"></aspxform:XLabel>
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                <aspxform:XLabel ID="lblQALeaderTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--分案指定人員--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanDivisionHandlerTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblDivisionHandlerTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB d-flex align-items-center w-15">
                                 <cc1:AutoComplete ID="atcQA" TextField="EMPNAMEC" ValueField="EMPNAMEC"
                                     runat="server" SearchField="EMPNO,EMPNAMEC" OnClientSelectedValueChanged="atcQAValueChange">
                                     <Columns>
@@ -392,15 +403,15 @@
                     <div class="mt-4">
                         <%--分案指定人員分析區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server"></aspxform:XLabel>
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項問題分析--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanQuestionDescTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblQuestionDescTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -412,7 +423,7 @@
                         </div>
                         <%--指派指定人員分析--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanUnitDirectorTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblUnitDirectorTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -438,18 +449,23 @@
                     <div class="mt-4">
                         <%--權責單位主管回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
-                                <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項回覆(須含原因分析及矯正預防措施)--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanQuestionResponseTitle" class="font-red d-none">*</span>
-                                <aspxform:XLabel ID="lblQuestionResponseTitle" runat="server"></aspxform:XLabel>
+                                <div class="row">
+                                    <aspxform:XLabel ID="lblQuestionResponseTitle1" runat="server" CssClass="d-flex justify-content-start"></aspxform:XLabel>
+                                    <div class="row-auto">
+                                        <aspxform:XLabel ID="lblQuestionResponseTitle2" runat="server" CssClass="d-flex justify-content-start"></aspxform:XLabel>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="lblQuestionResponse" runat="server" />
@@ -464,16 +480,16 @@
                     <div class="mt-4">
                         <%--申請人員回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
-                                <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--客戶回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanCustomerFeedbackTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblCustomerFeedbackTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -490,16 +506,16 @@
                     <div class="mt-4 mb-4">
                         <%--結案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
-                                <aspxform:XLabel ID="lblFinishCaseTitle" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblFinishCaseTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--異常處理--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanExceptionHandlingTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblExceptionHandlingTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -509,7 +525,7 @@
                                 <div name="divL" class="col-12 tr-box">
                                     <div class="form-check form-check-inline d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblExceptionHandling1" name="rblExceptionHandling" onclick="GetExceptionHandling()">
-                                        <label class="form-check-label" for="rblExceptionHandling1">
+                                        <label class="form-check-label" for="rblExceptionHandling1" id="rblExceptionHandling1Title">
                                             <%= PageLangs.Get("eform208_rblExceptionHandling1","是，案件編號：") %>
                                         </label>
                                         <aspxform:XTextBox ID="txtCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -530,7 +546,7 @@
                         </div>
                         <%--問題分類--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <span id="spanQuestionTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblQuestionTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -539,7 +555,7 @@
                                 <div class="col-12 p-1">
                                     <%--原物料採購--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblPurchasingTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -565,11 +581,29 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkPurchasingValue0" name="chkPurchasing" onclick="GetOtherTextBox('chkPurchasingValue0','txtPurchasingDesc')">
-                                                            <label class="form-check-label" for="chkPurchasingValue0">
-                                                                <%= PageLangs.Get("eform208_chkPurchasingValue","其他") %>
+                                                            <label class="form-check-label" for="chkPurchasingValue0" id="chkPurchasingValue0Title">
+                                                                <%= PageLangs.Get("eform208_chkPurchasingValue0","其他") %>
                                                             </label>
                                                             <aspxform:XTextBox ID="txtPurchasingDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                                         </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row-auto">
+                                                <div class="col-12">
+                                                    <div class="form-check form-check-inline justify-content-center ">
+                                                        <input class="form-check-input justify-content-center" type="checkbox" value="1" id="chkPurchasingValue12" name="chkPurchasing">
+                                                        <label class="form-check-label" for="chkPurchasingValue12">
+                                                            原材料
+                                                        </label>
+                                                          <input class="form-check-input justify-content-center" type="checkbox" value="1" id="chkPurchasingValue12" name="chkPurchasing">
+                                                        <label class="form-check-label" for="chkPurchasingValue12">
+                                                            原材料2
+                                                        </label>
+                                                          <input class="form-check-input justify-content-center" type="checkbox" value="1" id="chkPurchasingValue12" name="chkPurchasing">
+                                                        <label class="form-check-label" for="chkPurchasingValue12">
+                                                            原材料3
+                                                        </label>
                                                     </div>
                                                 </div>
                                             </div>
@@ -579,7 +613,7 @@
                                     </div>
                                     <%--生產製程--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblPMPTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -611,7 +645,7 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkPMPValue0" name="chkPMP" onclick="GetOtherTextBox('chkPMPValue0','txtPMPDesc')">
-                                                            <label class="form-check-label" for="chkPMPValue0">
+                                                            <label class="form-check-label" for="chkPMPValue0" id="chkPMPValue0Title">
                                                                 <%= PageLangs.Get("eform208_chkPMPValue0","其他") %>
                                                             </label>
                                                             <aspxform:XTextBox ID="txtPMPDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -625,7 +659,7 @@
                                     </div>
                                     <%--人員操作--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblOperationTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -664,7 +698,7 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkOperationValue0" name="chkOperation" onclick="GetOtherTextBox('chkOperationValue0','txtOperationDesc')">
-                                                            <label class="form-check-label" for="chkOperationValue0">
+                                                            <label class="form-check-label" for="chkOperationValue0" id="chkOperationValue0Title">
                                                                 <%= PageLangs.Get("eform208_chkOperationValue0","其他") %>
                                                             </label>
                                                             <aspxform:XTextBox ID="txtOperationDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -679,7 +713,7 @@
                                     </div>
                                     <%--系統作業--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblSytemTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -705,7 +739,7 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkSytemValue0" name="chkSytem" onclick="GetOtherTextBox('chkSytemValue0','txtSytemDesc')">
-                                                            <label class="form-check-label" for="chkSytemValue0">
+                                                            <label class="form-check-label" for="chkSytemValue0" id="chkSytemValue0Title">
                                                                 <%= PageLangs.Get("eform208_chkSytemValue0","其他") %>
                                                             </label>
                                                             <aspxform:XTextBox ID="txtSytemDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -719,7 +753,7 @@
                                     </div>
                                     <%--出貨運輸--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblShippingTitle" runat="server"></aspxform:XLabel>
                                         </div>
@@ -763,7 +797,7 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkShippingValue0" name="chkShipping" onclick="GetOtherTextBox('chkShippingValue0','txtShippingDesc')">
-                                                            <label class="form-check-label" for="chkShippingValue0">
+                                                            <label class="form-check-label" for="chkShippingValue0" id="chkShippingValue0Title">
                                                                 <%= PageLangs.Get("eform208_chkShippingValue0","其他") %>
                                                             </label>
                                                         </div>
@@ -778,7 +812,7 @@
                                     </div>
                                     <%--其他--%>
                                     <div class="row TBborder " runat="server">
-                                        <div class="col-2 Title bg-gray">
+                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <span class="font-red d-none">*</span>
                                             <aspxform:XLabel ID="lblOtherTitle2" runat="server"></aspxform:XLabel>
                                         </div>
@@ -799,7 +833,7 @@
                                                         </div>
                                                         <div class="form-check form-check-inline">
                                                             <input class="form-check-input" type="checkbox" value="0" id="chkOtherValue0" name="chkOther" onclick="GetOtherTextBox('chkOtherValue0','txtOtherDesc')">
-                                                            <label class="form-check-label" for="chkOtherValue0">
+                                                            <label class="form-check-label" for="chkOtherValue0" id="chkOtherValue0Title">
                                                                 <%= PageLangs.Get("eform208_chkOtherValue0","其他") %>
                                                             </label>
                                                             <aspxform:XTextBox ID="txtOtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -861,99 +895,45 @@
                 var bpStation = $("#hidBpStation").val();
                 //不能刪 A 
                 //if (bpStation == 'G') {
-                    TOPCO.showAllAttachDel(false);
+                TOPCO.showAllAttachDel(false);
                 //}
             }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 validateMsg = {
 
-                    lblProductNameValue: '<%= PageLangs.Get("eform022_validate_lblProductName", "產品名稱為必填！") %>',
-                    lblProductBatchNoValue: '<%= PageLangs.Get("eform022_validate_lblProductBatchNo", "產品批號為必填！") %>',
+                    lblProductNameValue: '<%= PageLangs.Get("eform208_validate_lblProductName", "產品名稱為必填！") %>',
+                    lblProductBatchNoValue: '<%= PageLangs.Get("eform208_validate_lblProductBatchNo", "產品批號為必填！") %>',
 
-                    lblDivisionHandlerValue: '<%= PageLangs.Get("eform022_validate_lblDivisionHandler", "分案指定人員為必填！") %>',
+                    lblDivisionHandlerValue: '<%= PageLangs.Get("eform208_validate_lblDivisionHandler", "分案指定人員為必填！") %>',
 
-                    lblQuestionDescValue: '<%= PageLangs.Get("eform022_validate_lblQuestionDesc", "反映事項問題分析為必填！") %>',
-                    lblUnitDirectorValue: '<%= PageLangs.Get("eform022_validate_lblUnitDirector", "指派權責單位主管為必填！") %>',
+                    lblQuestionDescValue: '<%= PageLangs.Get("eform208_validate_lblQuestionDesc", "反映事項問題分析為必填！") %>',
+                    lblUnitDirectorValue: '<%= PageLangs.Get("eform208_validate_lblUnitDirector", "指派權責單位主管為必填！") %>',
 
-                    lblCustomerFeedbackValue: '<%= PageLangs.Get("eform022_validate_lblCustomerFeedback", "客戶回饋為必填！") %>',
+                    lblQuestionResponseValue: '<%= PageLangs.Get("eform208_validate_lblQuestionResponse", "反映事項回覆為必填！") %>',
 
-                    lblQuestionResponseValue: '<%= PageLangs.Get("eform022_validate_lblQuestionResponse", "反映事項回覆為必填！") %>',
+                    lblCustomerFeedbackValue: '<%= PageLangs.Get("eform208_validate_lblCustomerFeedback", "客戶回饋為必填！") %>',
 
-                    lblExceptionHandlingValue: '<%= PageLangs.Get("eform022_validate_lblExceptionHandling", "異常處理為必填！") %>',
-                    lblQuestionValue: '<%= PageLangs.Get("eform022_validate_lblQuestion", "問題分類為必填！") %>',
+
+                    lblExceptionHandlingValue: '<%= PageLangs.Get("eform208_validate_lblExceptionHandling", "異常處理為必填！") %>',
+                    txtCaseNoValue: '<%= PageLangs.Get("eform208_validate_txtCaseNo", "案件編號為必填！") %>',
+                    lblQuestionValue: '<%= PageLangs.Get("eform208_validate_lblQuestion", "問題分類為必填！") %>',
+
+                    txtPurchasingDescValue: '<%= PageLangs.Get("eform208_validate_txtPurchasingDesc", "1其他為必填！") %>',
+                    txtPMPDescValue: '<%= PageLangs.Get("eform208_validate_txtPMPDesc", "2其他為必填！") %>',
+                    txtOperationDescValue: '<%= PageLangs.Get("eform208_validate_txtOperationDesc", "3其他為必填！") %>',
+                    txtSytemDescValue: '<%= PageLangs.Get("eform208_validate_txtSytemDesc", "4其他為必填！") %>',
+                    txtShippingDescValue: '<%= PageLangs.Get("eform208_validate_txtShippingDesc", "5其他為必填！") %>',
+                    txtOtherDescValue: '<%= PageLangs.Get("eform208_validate_txtOtherDesc", "6其他為必填！") %>',
 
 
                 };
 
-
-                if ($('#hidBpStation').val() == '') {
-                    $('#spanProductNameTitle').removeClass('d-none');
-                    $('#spanProductBatchNoTitle').removeClass('d-none');
-                } else if ($('#hidBpStation').val() == 'B') {
-                    $('#spanDivisionHandlerTitle').removeClass('d-none');
-                } else if ($('#hidBpStation').val() == 'C') {
-                    $('#spanQuestionDescTitle').removeClass('d-none');
-                    $('#spanUnitDirectorTitle').removeClass('d-none');
-                } else if ($('#hidBpStation').val() == 'D') {
-                    $('#spanQuestionResponseTitle').removeClass('d-none');
-                } else if ($('#hidBpStation').val() == 'E') {
-
-                } else if ($('#hidBpStation').val() == 'I') {
-                    $('#spanCustomerFeedbackTitle').removeClass('d-none');
-                } else if ($('#hidBpStation').val() == 'L') {
-                    $('#spanExceptionHandlingTitle').removeClass('d-none');
-                    $('#spanQuestionTitle').removeClass('d-none');
-                }
-
                 console.log('BP:' + $('#hidBpStation').val());
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) {
-                    if (agent.FormTablesByName['FRM208'].Rows[0].ExceptionHandling) {
-                        $('#rblExceptionHandling1').prop('checked', true);
-                        $('#lblExceptionHandlingMSG').removeClass('d-none');
-                        $('#lblCaseNo').removeClass('d-none');
 
-                    } else {
-                        $('#rblExceptionHandling0').prop('checked', false);
-                        $('#lblExceptionHandlingMSG').addClass('d-none');
-                        $('#lblCaseNo').addClass('d-none');
-                    }
-                }
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].PurchasingValue, 'chkPurchasing', 'txtPurchasingDesc');
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].PMPValue, 'chkPMP', 'txtPMPDesc');
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].OperationValue, 'chkOperation', 'txtOperationDesc');
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].SytemValue, 'chkSytem', 'txtSytemDesc');
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].ShippingValue, 'chkShipping', 'txtShippingDesc');
-                if (agent.FormTablesByName['FRM208'].Rows.length > 0) initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].OtherValue, 'chkOther', 'txtOtherDesc');
-
-
-
-
-                if ($('#hidBpStation').val() == 'L') {
-
-                    $("div[name='divL']").removeClass('d-none');
-                    $('#lblExceptionHandlingMSG').addClass('d-none');
-                    $('#lblCaseNo').addClass('d-none');
-
-                    $('#lblPurchasingName').addClass('d-none');
-                    $('#lblPMPName').addClass('d-none');
-                    $('#lblOperationName').addClass('d-none');
-                    $('#lblSytemName').addClass('d-none');
-                    $('#lblShippingName').addClass('d-none');
-                    $('#lblOtherName').addClass('d-none');
-
-                } else {
-                    $("div[name='divL']").addClass('d-none');
-
-                    $('#lblPurchasingName').removeClass('d-none');
-                    $('#lblPMPName').removeClass('d-none');
-                    $('#lblOperationName').removeClass('d-none');
-                    $('#lblSytemName').removeClass('d-none');
-                    $('#lblShippingName').removeClass('d-none');
-                    $('#lblOtherName').removeClass('d-none');
-                }
-
-
+                //初始化UI
+                initUI();
+                initLoadBP_L();
             });
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件              
