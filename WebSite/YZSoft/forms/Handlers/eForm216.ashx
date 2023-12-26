@@ -17,6 +17,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Data;
+
 
 public class eForm216 : YZServiceHandler
 {
@@ -60,5 +62,41 @@ public class eForm216 : YZServiceHandler
 
     }
 
-    
+    public object GetProdCompanyTOProdDept(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cacheName = yzReq.GetString("cacheName", "");
+        var val = yzReq.GetString("newcocode");
+        DataTable prodDeptDataTable = _frmSrv.GetProdDept(val);
+
+        // 将 DataTable 转换为 List
+        var prodDeptList = new List<ProdDeptItem>();
+        foreach (DataRow row in prodDeptDataTable.Rows)
+        {
+            prodDeptList.Add(new ProdDeptItem
+            {
+                StoredValue = row["StoredValue"].ToString(),
+                DisplayValue = row["DisplayValue"].ToString()
+            });
+        }
+
+        return new d1R1Required
+        {
+            success = true,
+            newProdDept = prodDeptList
+        };
+    }
+    class d1R1Required
+    {
+        public bool success { get; set; }
+        public List<ProdDeptItem> newProdDept { get; set; }
+    }
+
+    class ProdDeptItem
+    {
+        public string StoredValue { get; set; }
+        public string DisplayValue { get; set; }
+    }
+
+
 }

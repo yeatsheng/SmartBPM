@@ -340,17 +340,25 @@ public class FRM216Service
 
         return ee.ExecuteDataTable(sql);
     }
-    //生產單位
-    public DataTable GetProdDept(IExecutionEngine ee)
+
+    //生產單位調整
+    public DataTable GetProdDept(string Cocode)
     {
         var sql = string.Format(@"
                         SELECT StoredValue, DisplayValue FROM FRM216_R1
-                            WHERE (FieldID = 'ProdDeptID') AND (Status = 'Y')
-                            ORDER BY OrderNo
-         ");
+                    WHERE (FieldID = 'ProdDeptID') AND (Status = 'Y') 
+				 and useCocode = '{0}'
+               ORDER BY OrderNo
+", Cocode);
 
-        return ee.ExecuteDataTable(sql);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
     }
+
+
     //GetProdDept
     public DataTable GetMatSource(IExecutionEngine ee)
     {

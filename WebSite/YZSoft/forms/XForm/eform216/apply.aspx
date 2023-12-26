@@ -81,12 +81,16 @@
             ddlProdCompanyID.DataBind();
             hidProdCompany.HiddenExpress = string.Format("javascript('ProdCompanyIDValueChange',{0})", ddlProdCompanyID.XDataBind);
 
+            ddlProdDeptID.HiddenExpress = string.Format("javascript('ProdCompanyToProdDeptChange',{0})", ddlProdCompanyID.XDataBind);
             //生產單位
             ddlProdDeptID.XDataBind = ddlProdDeptID.GetBPMBindingString(masterTable);
             hidProdDept.XDataBind = hidProdDept.GetBPMBindingString(masterTable);
-            ddlProdDeptID.DataSource = srv.GetProdDept(ee);
+            //ddlProdDeptID.DataSource = srv.GetProdDept(ee);
+            
+            ddlProdDeptID.DataSource = srv.GetProdDept(hidProdCompany.Text);
             ddlProdDeptID.DataBind();
             hidProdDept.HiddenExpress = string.Format("javascript('ProdDeptIDValueChange',{0})", ddlProdDeptID.XDataBind);
+
 
             //資料來源
             ddlMatSourceID.XDataBind = ddlMatSourceID.GetBPMBindingString(masterTable);
@@ -340,7 +344,7 @@
         txtReceiverName.XDataBind = txtReceiverName.GetBPMBindingString(d6Table);
         txtReceiverPhone.XDataBind = txtReceiverPhone.GetBPMBindingString(d6Table);
         txtLogisticsCo.XDataBind = txtLogisticsCo.GetBPMBindingString(d6Table);
-        
+
 
         #endregion
         Bind(srv);
@@ -374,7 +378,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231221002"></script>
+     <script src="../../scripts/eForm/eform216.js?20231225001"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -443,8 +447,8 @@
                             <%=PageLangs.Get("EForm216_ProdCompany", "生產公司別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlProdCompanyID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidProdCompany" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
+                            <aspxform:XDropDownList ID="ddlProdCompanyID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList> 
+                            <aspxform:XTextBox ID="hidProdCompany" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm216_ProdDept", "生產單位")%>

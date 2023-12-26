@@ -892,92 +892,93 @@
                             <%=PageLangs.Get("EForm216_InnerBag", "內袋包裝")%>
                         </div>
                       </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_SalesType", "內銷/外銷")%>
-                        </div>
-                        <div class="col-2 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_BagMat", "內袋包材")%>
-                        </div>
-                        <div class="col-1 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_BagSize1", "內袋尺寸(長x寬/毫米)")%>
-                        </div>
-                        <div class="col-1 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_BagColor", "內袋顏色")%>
-                        </div>
-                        <div class="col-2 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_Tray", "托盤")%>
-                        </div>
-                        <div class="col-2 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_LabelType", "標籤種類")%>
-                        </div>
-                        <div class="col-1 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_LabelPos", "標籤位置")%>
-                        </div>
-                        <div class="col-1 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_InnerPackRemark", "內袋包裝備註")%>
-                        </div>
-                    </div>
-                    <div class="row TBborder" id="div_InnerBagStation">
-                        <div class="col-2 ContentB LineR">
-                            <aspxform:XLabel ID="lblSalesType" runat="server" HiddenInput="true"></aspxform:XLabel>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_SalesType", "內銷/外銷")%>
                             </div>
-                        <div class="col-2 ContentB LineR">
-                            <aspxform:XLabel ID="lblInnerBagMat" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                            <aspxform:XLabel ID="lblInnerBagSize" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                            <aspxform:XLabel ID="lblInnerBagColor" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-2 ContentB LineR">
-                            <aspxform:XLabel ID="lblTray" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-2 ContentB LineR">
-                            <aspxform:XLabel ID="lblLabelType" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                            <aspxform:XLabel ID="lblLabelPos" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-1 ContentA AlignC">
-                            <aspxform:XLabel ID="lblInnerPackRemark" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-
-                    </div>
-
-                    <div class="row TBborder" id="div_InnerBagStationF">
-                        <div class="col-2 ContentB LineR">
-                          <aspxform:XDropDownList ID="ddlSalesTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidSalesType" runat="server" HiddenInput="true"></aspxform:XTextBox>  
+                            <div class="col-2 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_BagMat", "內袋包材")%>
                             </div>
-                        <div class="col-2 ContentB LineR">
-                                <aspxform:XDropDownList ID="ddlInnerBagMatID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidInnerBagMat" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <div class="col-1 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_BagSize1", "內袋尺寸(長x寬/毫米)")%>
+                            </div>
+                            <div class="col-1 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_BagColor", "內袋顏色")%>
+                            </div>
+                            <div class="col-2 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_Tray", "托盤")%>
+                            </div>
+                            <div class="col-2 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_LabelType", "標籤種類")%>
+                            </div>
+                            <div class="col-1 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_LabelPos", "標籤位置")%>
+                            </div>
+                            <div class="col-1 Title bg-gray LineR">
+                                <%=PageLangs.Get("EForm216_InnerPackRemark", "內袋包裝備註")%>
+                            </div>
                         </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                            <aspxform:XTextBox ID="txtInnerBagSize" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                        <aspxform:XTextBox ID="txtInnerBagColor" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 ContentB LineR">
-                                    <aspxform:XDropDownList ID="ddlTrayID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidTray" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 ContentB LineR">
-                                    <aspxform:XDropDownList ID="ddlLabelTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidLabelType" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-1 ContentA AlignC LineR">
-                            <aspxform:XTextBox ID="txtLabelPos" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
-                        </div>
-                        <div class="col-1 ContentA AlignC">
-                            <aspxform:XTextBox ID="txtInnerPackRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                        <div class="row TBborder" id="div_InnerBagStation">
+                            <div class="col-2 ContentB LineR">
+                                <aspxform:XLabel ID="lblSalesType" runat="server" HiddenInput="true"></aspxform:XLabel>
+                                </div>
+                            <div class="col-2 ContentB LineR">
+                                <aspxform:XLabel ID="lblInnerBagMat" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                                <aspxform:XLabel ID="lblInnerBagSize" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                                <aspxform:XLabel ID="lblInnerBagColor" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2 ContentB LineR">
+                                <aspxform:XLabel ID="lblTray" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2 ContentB LineR">
+                                <aspxform:XLabel ID="lblLabelType" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                                <aspxform:XLabel ID="lblLabelPos" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+                            <div class="col-1 ContentA AlignC">
+                                <aspxform:XLabel ID="lblInnerPackRemark" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            </div>
+
+                            <%--關卡F使用--%>
+                            <div class="col-2 ContentB LineR">
+                              <aspxform:XDropDownList ID="ddlSalesTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                                 <aspxform:XTextBox ID="hidSalesType" runat="server" HiddenInput="true"></aspxform:XTextBox>  
+                                </div>
+                            <div class="col-2 ContentB LineR">
+                                    <aspxform:XDropDownList ID="ddlInnerBagMatID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                                 <aspxform:XTextBox ID="hidInnerBagMat" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                                <aspxform:XTextBox ID="txtInnerBagSize" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                            <aspxform:XTextBox ID="txtInnerBagColor" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2 ContentB LineR">
+                                        <aspxform:XDropDownList ID="ddlTrayID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                                 <aspxform:XTextBox ID="hidTray" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-2 ContentB LineR">
+                                        <aspxform:XDropDownList ID="ddlLabelTypeID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue" ></aspxform:XDropDownList>
+                                 <aspxform:XTextBox ID="hidLabelType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </div>
+                            <div class="col-1 ContentA AlignC LineR">
+                                <aspxform:XTextBox ID="txtLabelPos" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            </div>
+                            <div class="col-1 ContentA AlignC">
+                                <aspxform:XTextBox ID="txtInnerPackRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            </div>
+
                         </div>
 
                     </div>
-                </div>
+
+
 
        
 
@@ -1040,10 +1041,7 @@
                             <aspxform:XLabel ID="lblForeignPackRemark" runat="server" HiddenInput="true"></aspxform:XLabel>
                         </div>
 
-                    </div>
-            
-
-                    <div class="row TBborder" id="div_PaymentTermsStationF">
+                        <%--關卡F使用--%>
                         <div class="col-2 ContentB LineR">
                              <aspxform:XDropDownList ID="ddlQtyOrPackID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
                              <aspxform:XTextBox ID="hidQtyOrPack" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -1072,7 +1070,11 @@
                             <aspxform:XTextBox ID="txtForeignPackRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
-                </div>
+
+                    </div>
+            
+
+
 
                     
 

@@ -6,17 +6,6 @@ function DoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
-    //if (bpStation == "C") {//改成F
-    //    div_Onchange2.Visible = false;//內袋
-    //    div_Onchange3.Visible = false;//外箱
-    //    //div_change33.Visible = false;
-    //}
-    //else {
-    //    div_Onchange2StationF.Visible = false;
-    //    div_Onchange3StationF.Visible = false;
-    //    divAdd_change34.Visible = false;
-    //}
-
     if (!validation(data)) return false;
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm216.ashx?method=DoTransaction', data['FormData']);
@@ -228,9 +217,68 @@ function validation(data) {
 }
 
 function ProdCompanyIDValueChange(val, e, target) {
+    
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+
+
+function ProdCompanyToProdDeptChange(val, e, target) {
+    debugger;
+    // var ddlProdCompanyID = $('#ddlProdCompanyID select').val();
+    var resultdata = TOPCO.ajax('../../Handlers/eForm216.ashx?method=GetProdCompanyTOProdDept&newcocode=' + val);
+    var val123 = resultdata.DisplayValue;
+
+    // 获取对应的下拉选单
+    var ddlProdDept = $('#ddlProdDeptID select');
+
+    // 清空下拉选单中的所有选项
+    ddlProdDept.empty();
+
+    // 遍历resultdata中的newProdDept数组，添加每个选项到下拉选单中
+    for (var i = 0; i < resultdata.newProdDept.length; i++) {
+        var option = $('<option/>');
+        option.attr('value', resultdata.newProdDept[i].StoredValue);
+        option.text(resultdata.newProdDept[i].DisplayValue);
+        ddlProdDept.append(option);
+    }
+
+    return false;
+}
+
+
+
+function ddlProdCompanyIDChange(obj) {
+    debugger;
+    var ddlProdCompanyID = $('#ddlProdCompanyID select').val();
+
+
+    // 使用 AJAX 异步请求
+    $.ajax({
+        url: '../../Handlers/eForm216.ashx?method=GetProdCompanyTOProdDept&newcocode=' + ddlProdCompanyID,
+        
+        type: 'GET',
+        dataType: 'json', // 假设返回的是 JSON 数据
+        
+
+        success: function (result) {
+            // 检查返回值是否包含有效数据
+            if (result && result.success === true && result.newProdDept && result.newProdDept.length > 0) {
+                // 获取 DisplayValue 的值
+                var displayValue = result.newProdDept[0].DisplayValue;
+
+                // 设置下拉列表的选中项文本值
+                $('#ddlProdDeptID option:selected').text(displayValue);
+            } else {
+                //console.error('Invalid data format or missing DisplayValue.');
+            }
+        }
+    });
+}
+
+
+
+
 function ProdDeptIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
