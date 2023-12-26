@@ -12,6 +12,8 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnAfterRecedeApply: undefined,// 退回申請人後事件
+    FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
     getOwnerCt: function () {
@@ -265,7 +267,9 @@ TOPCO = {
         return undefined;
     },
     print: function () {
+        $('#divSignHistory').find('table').removeClass('SignTraceDefault');
         TOPCO.getOwnerCt().btnPrint.click();
+        $('#divSignHistory').find('table').addClass('SignTraceDefault');
     },//列印表單
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
@@ -326,6 +330,7 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
+        if (msg === undefined) return;
         TOPCO.initSwal(function () {
             msg = msg.replaceAll('\n', '<br>');
             Swal.fire({
@@ -510,6 +515,29 @@ TOPCO = {
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
     },//清空自動完成舊資料來源選項(配合CacheName)
+    stepRollBack: function () {
+
+        var info = TOPCO.getUrlParams();
+        var postData = {
+            TaskID: info.tid,
+            StepID: info.pid,
+        };
+
+        TOPCO.showLoading(true);
+        TOPCO.ajax('../../Handlers/Shared.ashx?method=StepRollBack', postData);
+        TOPCO.showLoading(false);
+    },//將剛發出的流程回朔
+    gotoWebGUI: function (url) {
+        var link = $('<a>', {
+            href: url,
+            target: '_blank',
+            text: 'Link Text',
+            class: 'd-none'
+        });
+        $('body').append(link);
+        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
+        $(link)[0].click();
+    },
     showAllAttachDel: function (isShow, prefixId) {
         var prefixSelector = '';
 
@@ -616,20 +644,6 @@ agent.on({
                 targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
             }, 10);
 
-            //將附加表單開放給簽核人員檢視
-            if (TOPCO.getUrlParams().pid != undefined
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                if (!isNaN(taskId)) {
-                    var postData = {
-                        TaskIDs: []
-                    };
-                    postData.TaskIDs.push(taskId);
-                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                }
-            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
@@ -744,7 +758,15 @@ agent.on({
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
-        if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+        if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+            try {
+                TOPCO.stepRollBack();
+            } catch (e) {
+                TOPCO.log(TOPCO.LogLevel.Warning, `送件後異動資料異常，流程回朔失敗(TaskID:${info.TaskID},StepID:${urlParams.pid})`);
+                throw e;
+            }
+            throw new Error('送件後異動資料異常，流程回朔');
+        }
     },
     afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
