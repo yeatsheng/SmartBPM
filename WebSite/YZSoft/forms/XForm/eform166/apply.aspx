@@ -92,8 +92,9 @@
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
           //  lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
-            attFileID.Text= DB165.Rows[0]["PT_ManualName"].ToString();
-            attFileID.Enabled = false;
+         attFileID.XDataBind =  DB165.Rows[0]["PT_ManualFileID"].ToString();//attFileID.GetBPMBindingString(tableName: "FRM165_D1", colName: "PT_ManualFileID");
+          //  attFileID.Text= DB165.Rows[0]["PT_ManualName"].ToString();
+           // attFileID.Enabled = false;
             DB165ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB165ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
            

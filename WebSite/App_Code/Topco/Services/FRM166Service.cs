@@ -80,7 +80,7 @@ public class FRM166Service
         {
             var sql = string.Format(@"
                           with BPM as (
-                           SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner,  PT_ManualName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
+                           SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner,  PT_ManualFileID,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
                            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                            inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
                            inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
