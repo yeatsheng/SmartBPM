@@ -35,14 +35,15 @@
         lblReqCompany.Text = LoginUser.CoAbbv;
         hidReqCompanyID.Text = LoginUser.CoCode;
 
-
-
+        //1226
+        //自製=>代工
+        //加工=>自製
         // 多國語處理
         InitializeLang();
         chkAquaProd.Text = PageLangs.Get("EForm216_chkAquaProd", "水產品");
         chkPrepFood.Text = PageLangs.Get("EForm216_PrepFood", "調理品");
-        chkOEM.Text = PageLangs.Get("EForm216_OEM1", "自製");
-        chkprocessing.Text = PageLangs.Get("EForm216_processing", "加工");
+        chkOEM.Text = PageLangs.Get("EForm216_OEM", "代工");
+        chkprocessing.Text = PageLangs.Get("EForm216_OEM1", "自製");
 
         //水產加工
         chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
@@ -473,8 +474,9 @@
                             <%=PageLangs.Get("EForm216_type", "需求類型")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" />
                             <aspxform:XCheckBox ID="chkprocessing" runat="server" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" />
+                            
                            <aspxform:XTextBox ID="hidOEM" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
                            <aspxform:XTextBox ID="hidprocessing" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
 
@@ -505,6 +507,7 @@
                          <aspxform:XTextBox ID="hidMatSource" runat="server" HiddenInput="true"></aspxform:XTextBox>  
                         </div>
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm216_ArrivalDate", "原料到貨日")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -1375,6 +1378,7 @@
             
             CheckPrepFoodValue: '<%= PageLangs.Get("eform216_CheckPrepFoodValue", "需求類別必填")%>',
             chooseCASValue: '<%= PageLangs.Get("eform216_chooseCASValue", "請選擇CAS需求")%>',
+            dtpArrivalDateValue: '<%= PageLangs.Get("eform216_ArrivalDateValue", "原料到貨日必填")%>',
             txtFinProdNameValue: '<%= PageLangs.Get("eform216_FinProdNameValue", "成品名稱必填")%>',
             txtFinProdSpecValue: '<%= PageLangs.Get("eform216_FinProdSpecValue", "成品規格必填")%>',
             ddlPriceUnitIDValue: '<%= PageLangs.Get("eform216_PriceUnitIDValue", "計價單位必填")%>',

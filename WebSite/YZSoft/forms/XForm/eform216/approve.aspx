@@ -165,8 +165,8 @@
         InitializeLang();
         chkAquaProd.Text = PageLangs.Get("EForm216_chkAquaProd", "水產品");
         chkPrepFood.Text = PageLangs.Get("EForm216_PrepFood", "調理品");
-        chkOEM.Text = PageLangs.Get("EForm216_OEM1", "自製");
-        chkprocessing.Text = PageLangs.Get("EForm216_processing", "加工");
+        chkOEM.Text = PageLangs.Get("EForm216_OEM", "代工");
+        chkprocessing.Text = PageLangs.Get("EForm216_OEM", "自製");
 
         //水產加工
         chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");

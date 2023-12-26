@@ -367,8 +367,8 @@ function CustTempZoneIDValueChange(val, e, target) {
 }
 function AquaProdValueChange(val, e, target) {//水產
     debugger;
-    const chkOEM = document.getElementById("ext-26");//代工
-    const chkprocessing = document.getElementById("ext-27");//加工
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
     //水產不可有調理
@@ -407,8 +407,8 @@ function AquaProdValueChange(val, e, target) {//水產
 }
 function PrepFoodValueChange(val, e, target) {//調理
     debugger;
-    const chkOEM = document.getElementById("ext-26");//代工
-    const chkprocessing = document.getElementById("ext-27");//加工
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
     //選調理品檢查不可有水產品
@@ -450,8 +450,8 @@ function OEMValueChange(val, e, target) {//自製
     // 取得需求類別框元素
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
-    const chkOEM = document.getElementById("ext-26");//代工
-    const chkprocessing = document.getElementById("ext-27");//加工
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
     //代工加工擇1
     if (val == "1" && chkprocessing.checked) {
         var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
@@ -530,8 +530,8 @@ function processingValueChange(val, e, target) {//加工
     // 获取复选框元素
     const chkAquaProd = document.getElementById("ext-24");//水產
     const chkPrepFood = document.getElementById("ext-25");//調理
-    const chkOEM = document.getElementById("ext-26");//代工
-    const chkprocessing = document.getElementById("ext-27");//加工
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
     //代工加工擇1
     if (val == "1" && chkOEM.checked) {
         var checkOEMValueChangealert1 = valueText["checkOEMValueChangealert1Value"];
