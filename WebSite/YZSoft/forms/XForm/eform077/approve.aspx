@@ -18,13 +18,9 @@
         var masterTable = "FRM077";
         var d1Table = "FRM077_D1";
         var formData = GetFormData<Form077Data>();
-        uceFormHeader.FormName = PageLangs.Get("eform077_FormName", "返國述職申請單");
-        
-        var cocode = formData.APP_EFORM_COMMON.Cocode;
-        if (cocode== "Z")
-        {
-            uceFormHeader.FormName = PageLangs.Get("eform077_FormName2", "返鄉述職申請單");
-        }
+         var cocode = formData.APP_EFORM_COMMON.Cocode;
+
+       uceFormHeader.FormName = PageLangs.Get("eform077_FormName" + cocode, PageLangs.Get("eform078_FormName", "返國述職申請單"));
 
         lblTitle1.Text = PageLangs.Get("eform077_AirTicket", "機票相關資料");
         lblTitle1_1.InnerText = PageLangs.Get("eform077_ScheduledDate", "預定日期");
@@ -65,7 +61,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform077.js?20231222"></script>
+    <script src="../../scripts/eForm/eform077.js?20231226"></script>
 </head>
 <body>
     <form runat="server">

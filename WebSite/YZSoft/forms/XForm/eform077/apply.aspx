@@ -17,11 +17,8 @@
     {
         var masterTable = "FRM077";
         var d1Table = "FRM077_D1";
-        uceFormHeader.FormName = PageLangs.Get("eform077_FormName", "返國述職申請單");
-        if(LoginUser.CoCode=="Z")
-            {
-             uceFormHeader.FormName = PageLangs.Get("eform077_FormName2", "返鄉述職申請單");
-            }       
+        var cocode = LoginUser.CoCode;
+        uceFormHeader.FormName = PageLangs.Get("eform077_FormName" + cocode, PageLangs.Get("eform078_FormName", "返國述職申請單"));
         lblTitle1.Text= PageLangs.Get("eform077_AirTicket", "機票相關資料");
         lblTitle1_1.InnerText= PageLangs.Get("eform077_ScheduledDate", "預定日期");
         lblTitle1_2.InnerText= PageLangs.Get("eform077_ScheduledTime", "預定時間");
@@ -59,7 +56,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform077.js?20231222"></script>
+    <script src="../../scripts/eForm/eform077.js?20231226"></script>
 </head>
 <body>
     <form runat="server">
@@ -147,9 +144,9 @@
                                 </td>
 
                                 <td name="DelD1Item" class="TBborder align-middle" style="display:none">
-                                     <a onclick="delD1Row(this);" style="cursor: pointer;">
-                                     <img src="../../images/eform/trash.gif" style="border-width: 0px;">
-                                     </a>
+                                     <button id="btnDel" runat="server" type="button" class="btn btn-link" onclick="delD1Row(this);">
+                                          <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                     </button>
                                 </td>
                             </tr>
                             </tbody>

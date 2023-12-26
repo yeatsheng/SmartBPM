@@ -93,7 +93,7 @@ function validation(data) {
         let EbookingtimeArr = frm077['Ebookingtime'].split(':');
         SbookingDate.setHours(SbookingtimeArr[0], SbookingtimeArr[1], 0, 0);
         EbookingDate.setHours(EbookingtimeArr[0], EbookingtimeArr[1], 0, 0);
-        if (SbookingDate.getTime() > EbookingDate.getTime()) {
+        if (SbookingDate.getTime() >= EbookingDate.getTime()) {
             msg += validateMsg['TimeLateValue'] + '\n';
             $("label[id=lblTitle1_2]").addClass('font-red');
             if (msg != '') alert(msg);
