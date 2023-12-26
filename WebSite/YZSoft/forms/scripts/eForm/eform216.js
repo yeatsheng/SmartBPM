@@ -36,13 +36,18 @@ function validation(data) {
         }
     }
 
-    if (frm216['AquaProd'] == '1' && frm216['processing'] == '1') {//chkAquaProd水產+加工chkprocessing
+    if (frm216['AquaProd'] == '1' && frm216['processing'] == '1') {//chkAquaProd水產+自製chkprocessing
         //CAS需求 
         if (frm216['AquaProdCASReqID'] == '') {
             msg += (validateMsg['chooseCASValue'] + '\n');
             result = false;
         }
+        if (frm216['ArrivalDate'] == '') {
+            msg += (validateMsg['dtpArrivalDateValue'] + '\n');
+            result = false;
+        }
 
+        
     }
     else if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {//PrepFood調理+代工chkOEM
         if (frm216['ProdName'] == '') {
