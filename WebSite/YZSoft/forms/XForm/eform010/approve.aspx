@@ -29,7 +29,7 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         uceFormFileUpload.ReadOnly = true;
-        
+
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         if (!uctApproveType.HasApproveType())
@@ -71,16 +71,16 @@
 
         #endregion
 
-        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);        
+        lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
         lblBorrowDate.HiddenExpress = string.Format("javascript('BorrowDateformat',{0})", lblBorrowDate.XDataBind);
         lblExpectedReturnDate.HiddenExpress = string.Format("javascript('ExpectedReturnDateformat',{0})", lblExpectedReturnDate.XDataBind);
         lblReturnDate.HiddenExpress = string.Format("javascript('ReturnDateformat',{0})", lblReturnDate.XDataBind);
         lblCustomerName.HiddenExpress = string.Format("javascript('CustomerName',{0})", lblCustomerName.XDataBind);
         lblInvoiceDate.HiddenExpress = string.Format("javascript('InvoiceDateformat',{0})", lblInvoiceDate.XDataBind);
         lblInvoiceNo.HiddenExpress = string.Format("javascript('InvoiceNo',{0})", lblInvoiceNo.XDataBind);
-        lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);        
+        lblSealType_OtherDesc.HiddenExpress = string.Format("javascript('SealType_OtherDesc',{0})", lblSealType_OtherDesc.XDataBind);
         hidReturnOriginalContractId.HiddenExpress = string.Format("javascript('ReturnOriginalContractId',{0})", hidReturnOriginalContractId.XDataBind);
-        hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);        
+        hidContractCode.HiddenExpress = string.Format("javascript('linkContractCode',{0})", hidContractCode.XDataBind);
         hidBpStation.Value = bpStation;
 
 
@@ -96,16 +96,19 @@
         chkROCIdItem2.Enabled = false;
         divOtherDesc.Visible = false;
         divAddOtherSealDesc.Visible = false;
-       
+
         if (bpStation == "B" || bpStation == "C")
         {
-            if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
+            if (formData.FRM010.DocumentTypeId!="Z.7")
             {
+                if (srv.Checklegal(LoginUser.CoCode, LoginUser.UserID))
+                {
 
-                divchkROCId.Visible = true;
-                uceFormFileUpload.ReadOnly = false;
-                chkROCIdItem1.Enabled = true;
-                chkROCIdItem2.Enabled = true;
+                    divchkROCId.Visible = true;
+                    uceFormFileUpload.ReadOnly = false;
+                    chkROCIdItem1.Enabled = true;
+                    chkROCIdItem2.Enabled = true;
+                }
             }
         }
         else
@@ -130,7 +133,7 @@
         {
             uceBothScanDoc.ReadOnly = true;
         }
-       
+
 
         if (!string.IsNullOrEmpty(formData.FRM010.DocumentType_OtherDesc))
         {
@@ -163,7 +166,7 @@
         chkROCIdItem2.Text = PageLangs.Get("EForm010_ReturnOriginalContract_2", "正本繳回法務室");
         chkIsAddInvoiceSeal.Text = PageLangs.Get("eform010_chkIsAddInvoiceSeal_1","加蓋發票章");
         chkIsAddOtherSeal.Text = PageLangs.Get("EForm010_chkIsAddInvoiceSeal_2","加蓋其他章(請說明)");
-        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");       
+        uceBothScanDoc.LabelName = PageLangs.Get("eform010_BothScanDoc", "雙方用印後文件掃描檔上傳");
     }
 </script>
 <!DOCTYPE html>
