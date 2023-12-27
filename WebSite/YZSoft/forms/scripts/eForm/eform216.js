@@ -572,6 +572,86 @@ function OEMValueChange(val, e, target) {//自製
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+function OEMValueChangeApprove(val, e, target) {//自製
+    debugger;
+
+    // 取得需求類別框元素
+    const chkAquaProd = document.getElementById("ext-24");//水產
+    const chkPrepFood = document.getElementById("ext-25");//調理
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
+    
+    if (chkAquaProd.checked && val == "1") {//水產 代工
+
+        document.getElementById("div_change1").style.display = "block";//1227調整顯示藍色區塊(水產加工-需求資料)
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+
+        // 获取所有包含 "原料到貨日" 文字的元素
+        var elements = document.querySelectorAll('.col-2.Title.bg-gray');
+
+        // 遍历元素列表
+        elements.forEach(function (element) {
+            // 获取元素的文本内容
+            var textContent = element.textContent || element.innerText;
+
+            // 检查文本内容是否包含 "原料到貨日"
+            if (textContent.includes('原料到貨日')) {
+                // 创建新的 span 元素
+                var spanElement = document.createElement('span');
+                spanElement.className = 'font-red';
+                spanElement.innerHTML = '*';
+
+                // 在目标元素前面插入新的 span 元素
+                element.insertBefore(spanElement, element.firstChild);
+
+                // 如果需要在原文本后添加 *，可以使用以下行
+                // element.innerHTML = '*' + element.innerHTML;
+
+                // 输出修改后的结果
+                console.log('修改后的元素:', element);
+            }
+        });
+    }
+    else if (chkPrepFood.checked && val == "1") {//調理 代工
+        document.getElementById("div_change3").style.display = "block";
+        document.getElementById("div_change31").style.display = "block";
+        document.getElementById("div_change32").style.display = "block";
+        document.getElementById("div_change33").style.display = "block";
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+
+    }
+    else {
+    }
+
+    if (chkPrepFood.checked && val == "" && chkprocessing.checked) {//調理 + 代工val=空 檢查加工=1
+        document.getElementById("div_change2").style.display = "block";
+        document.getElementById("div_change21").style.display = "block";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+    }
+    else if (chkprocessing.checked == false && val == "") {//加工=空 代工=空
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+    }
+    else {
+    }
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
 function processingValueChange(val, e, target) {//加工=>改自製
     debugger;
 
@@ -651,6 +731,101 @@ function processingValueChange(val, e, target) {//加工=>改自製
     //    document.getElementById("div_change21").style.display = "block";
 
     //}
+    else {
+
+    }
+
+    if (chkPrepFood.checked && val == "" && chkOEM.checked) {//調理 + 加工val=空 檢查代工=1
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change3").style.display = "block";
+        document.getElementById("div_change31").style.display = "block";
+        document.getElementById("div_change32").style.display = "block";
+        document.getElementById("div_change33").style.display = "block";
+    }
+    else if (chkAquaProd.checked && val == "" && chkOEM.checked) {//水產 加工val=空 檢查代工=1
+        //全部隱藏 水產+代工 沒東西
+        document.getElementById("div_change1").style.display = "none";
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+    }
+    else if (val == "" && chkOEM.checked == false) {//加工=空 代工=空
+        debugger;
+        document.getElementById("div_change1").style.display = "none";
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+    }
+    else {
+
+    }
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function processingValueChangeApprove(val, e, target) {//加工=>改自製
+    debugger;
+
+
+    // 获取复选框元素
+    const chkAquaProd = document.getElementById("ext-24");//水產
+    const chkPrepFood = document.getElementById("ext-25");//調理
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
+
+    if (chkPrepFood.checked && val == "1") {//調理 加工
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+        document.getElementById("div_change1").style.display = "none";
+        document.getElementById("div_change2").style.display = "block";
+        document.getElementById("div_change21").style.display = "block";
+    }
+    else if (chkAquaProd.checked && val == "1") {//水產 加工
+        debugger;
+        document.getElementById("div_change1").style.display = "block";
+        document.getElementById("div_change2").style.display = "none";
+        document.getElementById("div_change3").style.display = "none";
+        document.getElementById("div_change21").style.display = "none";
+        document.getElementById("div_change31").style.display = "none";
+        document.getElementById("div_change32").style.display = "none";
+        document.getElementById("div_change33").style.display = "none";
+
+        //移除原料到貨日前面星號
+        // 获取所有包含 "原料到貨日" 文字的元素
+        var elements = document.querySelectorAll('.col-2.Title.bg-gray');
+
+        // 遍历元素列表
+        elements.forEach(function (element) {
+            // 获取元素的文本内容
+            var textContent = element.textContent || element.innerText;
+
+            // 检查文本内容是否包含 "原料到貨日"
+            if (textContent.includes('原料到貨日')) {
+                // 查找当前元素内的第一个子元素，即可能存在的 <span class="font-red">*</span>
+                var spanElement = element.querySelector('span.font-red');
+
+                // 如果找到了 <span class="font-red">*</span>，则移除
+                if (spanElement) {
+                    spanElement.remove();
+                }
+
+                // 输出修改后的结果
+                console.log('修改后的元素:', element);
+            }
+        });
+
+
+    }
+
     else {
 
     }

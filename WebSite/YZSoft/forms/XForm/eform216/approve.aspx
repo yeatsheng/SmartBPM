@@ -66,7 +66,7 @@
             lblReceiverPhone.Visible = false;
             lblLogisticsCo.Visible = false;
             tableD6.Visible = false;
-            
+
 
             using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString)) {
                 //內銷/外銷
@@ -249,16 +249,14 @@
         lblProdStartDate.XDataBind = lblProdStartDate.GetBPMBindingString(masterTable);
         lblShippingCost.XDataBind = lblShippingCost.GetBPMBindingString(masterTable);
         lblDefAgreement.XDataBind = lblDefAgreement.GetBPMBindingString(masterTable);
-        //lblShipAddress.XDataBind = lblShipAddress.GetBPMBindingString(masterTable);
-        //lblLogisticsCo.XDataBind = lblLogisticsCo.GetBPMBindingString(masterTable);
-        //lblReceiverName.XDataBind = lblReceiverName.GetBPMBindingString(masterTable);
-        //lblReceiverPhone.XDataBind = lblReceiverPhone.GetBPMBindingString(masterTable);
 
         hidAquaProd.HiddenExpress = string.Format("javascript('AquaProdValueChange',{0})", chkAquaProd.XDataBind);//水產品
         hidPrepFood.HiddenExpress = string.Format("javascript('PrepFoodValueChange',{0})", chkPrepFood.XDataBind);//調理品
 
-        hidOEM.HiddenExpress = string.Format("javascript('OEMValueChange',{0})", chkOEM.XDataBind);//代工
-        hidprocessing.HiddenExpress = string.Format("javascript('processingValueChange',{0})", chkprocessing.XDataBind);//加工
+        //hidOEM.HiddenExpress = string.Format("javascript('OEMValueChange',{0})", chkOEM.XDataBind);//代工
+        //hidprocessing.HiddenExpress = string.Format("javascript('processingValueChange',{0})", chkprocessing.XDataBind);//加工
+        hidOEM.HiddenExpress = string.Format("javascript('OEMValueChangeApprove',{0})", chkOEM.XDataBind);//代工
+        hidprocessing.HiddenExpress = string.Format("javascript('processingValueChangeApprove',{0})", chkprocessing.XDataBind);//加工
         #endregion
 
         #region BPM綁定明細表資料欄位
@@ -360,7 +358,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform216.js?20231225001"></script>
+    <script src="../../scripts/eForm/eform216.js?20231227001"></script>
     <style>
         .pink-background {
                 background-color: #f8d7da;
@@ -1270,7 +1268,45 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
+        };
+
+        //必填欄位
+        validateMsg = {
+
+            CheckPrepFoodValue: '<%= PageLangs.Get("eform216_CheckPrepFoodValue", "需求類別必填")%>',
+            chooseCASValue: '<%= PageLangs.Get("eform216_chooseCASValue", "請選擇CAS需求")%>',
+            dtpArrivalDateValue: '<%= PageLangs.Get("eform216_ArrivalDateValue", "原料到貨日必填")%>',
+            txtFinProdNameValue: '<%= PageLangs.Get("eform216_FinProdNameValue", "成品名稱必填")%>',
+            txtFinProdSpecValue: '<%= PageLangs.Get("eform216_FinProdSpecValue", "成品規格必填")%>',
+            ddlPriceUnitIDValue: '<%= PageLangs.Get("eform216_PriceUnitIDValue", "計價單位必填")%>',
+            txtProdNameValue: '<%= PageLangs.Get("eform216_ProdNameValue", "產品名稱必填")%>',
+            txtProductSpecValue: '<%= PageLangs.Get("eform216_ProductSpecValue", "產品規格必填")%>',
+            ddlCustMatIDValue: '<%= PageLangs.Get("eform216_CustMatIDValue", "客供原料必填")%>',
+            ddlCustPackIDValue: '<%= PageLangs.Get("eform216_CustPackIDValue", "客供包材必填")%>',
+            txtReqQtyValue: '<%= PageLangs.Get("eform216_ReqQtyValue", "需求數量必填")%>',
+            ddlProdTempZoneIDValue: '<%= PageLangs.Get("eform216_ProdTempZoneIDValue", "產品溫層必填")%>',
+            ddlCustLabelIDValue: '<%= PageLangs.Get("eform216_CustLabelIDValue", "客供標籤必填")%>',
+            ddlEightNutriIDValue: '<%= PageLangs.Get("eform216_EightNutriIDValue", "八大營養標示代送檢驗必填必填")%>',
+            chkPrepOEMProdBasedValue: '<%= PageLangs.Get("eform216_PrepOEMProdBasedValue", "期望加工與生產方式(含主產出與副產品)必填")%>',
+            dtpExpCompleteDateValue: '<%= PageLangs.Get("eform216_ExpCompleteDateValue", "期望完成日必填")%>',
+            txtAquaProdDescValue: '<%= PageLangs.Get("eform216_AquaProdDescValue", "請填寫:期望加工與生產方式-說明")%>',
+            dtpCOMPAREDateValue: '<%= PageLangs.Get("eform216_COMPAREDateValue", "最晚交期日不可早於期望完成日")%>',
+
+
+            txtReqSalesTargetValue: '<%= PageLangs.Get("eform216_ReqSalesTargetValue", "銷售對象必填")%>',
+            txtReqSalesScheduleValue: '<%= PageLangs.Get("eform216_ReqSalesScheduleValueValue", "預計銷售日程必填")%>',
+            txtCustRawMatValue: '<%= PageLangs.Get("eform216_CustRawMatValue", "客供原料必填")%>',
+            txtCustMatNameValue: '<%= PageLangs.Get("eform216_CustMatNameValueValue", "原料名稱必填")%>',
+            txtCustArrivalDateValue: '<%= PageLangs.Get("eform216_txtCustArrivalDateValue", "客供原料到貨日必填")%>',
+            ddlCustTempZoneIDValue: '<%= PageLangs.Get("eform216_CustTempZoneIDValue", "溫層必填")%>',
+            txtCustQtyValue: '<%= PageLangs.Get("eform216_CustQtyValue", "數量必填")%>',
+            
+        };
+
+        valueText = {
+            checkboxalert: '<%= PageLangs.Get("eform216_checkboxalert", "需求類別只能選一項")%>',
+            checkOEMValueChangealert1Value: '<%= PageLangs.Get("eform216_checkboxalert2", "需求類型只能選一項")%>',
+        };
         </script>
     </form>
 </body>
