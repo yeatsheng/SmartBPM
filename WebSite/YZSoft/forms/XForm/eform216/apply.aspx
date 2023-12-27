@@ -15,7 +15,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
-    {
+    {//
         var masterTable = "FRM216";
         var d1Table = "FRM216_D1";
         var d2Table = "FRM216_D2";
