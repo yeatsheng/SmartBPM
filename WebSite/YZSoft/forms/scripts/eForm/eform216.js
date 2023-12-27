@@ -41,13 +41,14 @@ function validation(data) {
         if (frm216['AquaProdCASReqID'] == '') {
             msg += (validateMsg['chooseCASValue'] + '\n');
             result = false;
-        }
+        }        
+    }
+    else if (frm216['AquaProd'] == '1' && frm216['OEM'] == '1') {//chkAquaProd水產+代工
+
         if (frm216['ArrivalDate'] == '') {
             msg += (validateMsg['dtpArrivalDateValue'] + '\n');
             result = false;
         }
-
-        
     }
     else if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {//PrepFood調理+代工chkOEM
         if (frm216['ProdName'] == '') {
@@ -484,15 +485,58 @@ function OEMValueChange(val, e, target) {//自製
     //    document.getElementById("div_change33").style.display = "block";
     //}
     if (chkAquaProd.checked && val == "1") {//水產 代工
-        //沒有需要開啟的div
-        document.getElementById("div_change1").style.display = "none";
+       
+        document.getElementById("div_change1").style.display = "block";//1227調整顯示藍色區塊(水產加工-需求資料)
         document.getElementById("div_change2").style.display = "none";
         document.getElementById("div_change3").style.display = "none";
         document.getElementById("div_change21").style.display = "none";
         document.getElementById("div_change31").style.display = "none";
         document.getElementById("div_change32").style.display = "none";
         document.getElementById("div_change33").style.display = "none";
-        /*$("#div_change1,#div_change2,#div_change3,#div_change21,#div_change31,#div_change32,#div_change33").hide();*/
+        //// Get the element containing the Arrival Date
+        //var arrivalDateElement = document.getElementById('dtpArrivalDate');
+
+        //// Check if the element exists
+        //if (arrivalDateElement) {
+        //    // Get the original content of the Arrival Date element
+        //    var originalContent = arrivalDateElement.innerHTML;
+
+        //    // Add the span with the specified class and text before the original content
+        //    arrivalDateElement.innerHTML = '<span class="font-red">*</span>' + originalContent;
+        //}
+        // //Get the element containing the text "原料到貨日"
+
+
+        // 获取所有包含 "原料到貨日" 文字的元素
+        var elements = document.querySelectorAll('.col-2.Title.bg-gray');
+
+        // 遍历元素列表
+        elements.forEach(function (element) {
+            // 获取元素的文本内容
+            var textContent = element.textContent || element.innerText;
+
+            // 检查文本内容是否包含 "原料到貨日"
+            if (textContent.includes('原料到貨日')) {
+                // 创建新的 span 元素
+                var spanElement = document.createElement('span');
+                spanElement.className = 'font-red';
+                spanElement.innerHTML = '*';
+
+                // 在目标元素前面插入新的 span 元素
+                element.insertBefore(spanElement, element.firstChild);
+
+                // 如果需要在原文本后添加 *，可以使用以下行
+                // element.innerHTML = '*' + element.innerHTML;
+
+                // 输出修改后的结果
+                console.log('修改后的元素:', element);
+            }
+        });
+
+
+
+
+
     }
     else if (chkPrepFood.checked && val == "1") {//調理 代工
         document.getElementById("div_change3").style.display = "block";
@@ -528,7 +572,7 @@ function OEMValueChange(val, e, target) {//自製
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function processingValueChange(val, e, target) {//加工
+function processingValueChange(val, e, target) {//加工=>改自製
     debugger;
 
     
@@ -570,6 +614,32 @@ function processingValueChange(val, e, target) {//加工
         document.getElementById("div_change31").style.display = "none";
         document.getElementById("div_change32").style.display = "none";
         document.getElementById("div_change33").style.display = "none";
+
+        //移除原料到貨日前面星號
+        // 获取所有包含 "原料到貨日" 文字的元素
+        var elements = document.querySelectorAll('.col-2.Title.bg-gray');
+
+        // 遍历元素列表
+        elements.forEach(function (element) {
+            // 获取元素的文本内容
+            var textContent = element.textContent || element.innerText;
+
+            // 检查文本内容是否包含 "原料到貨日"
+            if (textContent.includes('原料到貨日')) {
+                // 查找当前元素内的第一个子元素，即可能存在的 <span class="font-red">*</span>
+                var spanElement = element.querySelector('span.font-red');
+
+                // 如果找到了 <span class="font-red">*</span>，则移除
+                if (spanElement) {
+                    spanElement.remove();
+                }
+
+                // 输出修改后的结果
+                console.log('修改后的元素:', element);
+            }
+        });
+
+
     }
     //else if (chkPrepFood.checked && val == "1") {//調理 加工
     //    document.getElementById("div_change3").style.display = "none";
