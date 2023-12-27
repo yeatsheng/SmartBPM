@@ -283,8 +283,6 @@
 
 
     <script type="text/javascript">
-       
-
         $(document).ready(function () {
             //必填欄位
             validateMsg = {

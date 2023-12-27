@@ -5,10 +5,11 @@ function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    if (!d1Check(data)) return false; // 如果 d1Check 返回 false，直接跳出
-    //if (!d1Check(data)) {
-    //    return false; // 如果 d1Check 返回 false，直接跳出
-    //}
+    //if (!d1Check(data)) return false; // 如果 d1Check 返回 false，直接跳出
+
+    if (!d1Check(data)) {
+        return false; // 如果 d1Check 返回 false，直接跳出
+    }
 
 
 
