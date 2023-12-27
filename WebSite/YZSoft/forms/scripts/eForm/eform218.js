@@ -5,8 +5,9 @@ function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    
+    if (!d1Check(data)) return false; // 如果 d1Check 返回 false，直接跳出
     if (!validation(data)) return false;
+    
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
@@ -307,68 +308,32 @@ function ADDExcelChoose() {
     } else {
         alert("找不到 ExcelDataImportButton 物件");
     }
-
-    //alert("檢查檔案");
 }
 
+//setInterval(function () {
+//    calculateTotal();
+//}, 1000);
 
-//function ADDExcelChoose() {
+
+
+
+
+
+//fetchData(function (data) {
 //    debugger;
+//    // 異步操作完成後的回調
+//    // 處理數據...
+//    location.reload(); // 重整畫面
+//});
 
-//    // 使用类名选择元素
-//    var excelDataImportButtons = document.getElementsByClassName('yz-xform-field-excelimportbutton');
-
-//    // 检查是否有匹配的元素
-//    if (excelDataImportButtons.length > 0) {
-//        // 假设您想要选择第一个匹配的元素
-//        var excelDataImportButton = excelDataImportButtons[0];
-
-//        // 创建一个 Promise，以便在 "確認" 按钮被点击时执行
-//        var confirmPromise = new Promise(function (resolve) {
-//            // 添加 "確認" 按钮的点击事件监听器
-//            document.getElementById('button-1043').addEventListener('click', function () {
-//                debugger;
-//                // 在点击 "確認" 按钮后执行 checkDetails 函数
-//                checkDetails();
-//                // 标记 Promise 已完成
-//                resolve();
-//            });
-//        });
-
-//        // 调用 excelDataImportButton 的 click 方法
-//        excelDataImportButton.click();
-
-//        // 在 Promise 完成后执行下一步逻辑
-//        confirmPromise.then(function () {
-//            // 这里是在 "確認" 按钮被点击后执行的代码
-//            alert("確認按鈕被點擊了");
-//        });
-//    } else {
-//        alert("找不到 ExcelDataImportButton 物件");
-//    }
+//calculateTotal(function (data) {
+//    debugger;
+//    // 異步操作完成後的回調
+//    // 處理數據...
+//    location.reload(); // 重整畫面
+//});
 
 
-//    // 创建一个 MutationObserver 实例，并指定回调函数
-//    var observer = new MutationObserver(function (mutations) {
-//        mutations.forEach(function (mutation) {
-//            // 在这里检查是否有新的弹出窗口元素被添加
-//            if (mutation.addedNodes.length > 0) {
-//                // 处理新添加的节点
-//                console.log('检测到新的弹出窗口:', mutation.addedNodes[0]);
-  
-//            }
-//        });
-//    });
-
-//    // 配置 MutationObserver 监测整个文档树的变化
-//    var observerConfig = { childList: true, subtree: true };
-
-//    // 启动观察器
-//    observer.observe(document.body, observerConfig);
-
-
-//    alert("檢查檔案");
-//}
 
 function checkDetails() {
     debugger;

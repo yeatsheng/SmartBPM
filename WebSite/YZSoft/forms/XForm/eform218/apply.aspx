@@ -211,17 +211,13 @@
                         <tr class="table-warning">
                                 <td class="tg-0pky" colspan="5"><%=PageLangs.Get("eform218_Total", "合計") %></td>
                                 <td class="tg-0pky table-danger Tb-middle" style="text-align: right;">
-                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA" TextAlign="Right"></aspxform:XLabel>    
-                                    
+                                    <aspxform:XLabel ID="lblTotal" runat="server" class="form-control BPMelementA" TextAlign="Right" ></aspxform:XLabel>    
+
                                 </td>
                             </tr>
         </tbody>
     </table>
 </div>
-
-
-
-
 
                     <div class="not007">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm218_caption", "注意事項：")%>
@@ -260,7 +256,7 @@
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
             calculateTotal();//總計
-            d1Check(data);//檢查編號及中文
+            //d1Check(data);//檢查編號及中文
             return applyDoTransaction(data);
             
 		}
@@ -268,7 +264,7 @@
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
             calculateTotal();
-            d1Check(data);
+            //d1Check(data);
             return applyDoTransaction(data);
             
 		}
