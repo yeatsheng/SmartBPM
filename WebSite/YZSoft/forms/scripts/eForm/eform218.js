@@ -6,6 +6,12 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     if (!d1Check(data)) return false; // 如果 d1Check 返回 false，直接跳出
+    //if (!d1Check(data)) {
+    //    return false; // 如果 d1Check 返回 false，直接跳出
+    //}
+
+
+
     if (!validation(data)) return false;
     
 
@@ -310,9 +316,9 @@ function ADDExcelChoose() {
     }
 }
 
-//setInterval(function () {
-//    calculateTotal();
-//}, 1000);
+setInterval(function () {
+    calculateTotal();
+}, 1000);
 
 
 
@@ -380,7 +386,9 @@ function check() {
 
 async function d1Check(data) {
     debugger;
-    
+
+    if (validateMsg === undefined) return true;
+
     var msg = '';
     var frm218 = data['FormData']['FRM218'];
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
@@ -423,9 +431,19 @@ async function d1Check(data) {
         } 
     }
 
-    if (msg != '') alert(msg);
+    //if (msg != '') alert(msg);
 
-    return false;
+    //return false;
+    debugger;
+    if (msg != '') {
+        alert(msg);
+        return false;
+    }
+    else {
+        return true; // 如果 msg 為空，返回 true
+    }
+
+    
 }
 
 
