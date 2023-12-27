@@ -65,7 +65,6 @@
         lblDivisionHandlerDetailTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerDetailTitle", "分案指定人員分析");
         lblQuestionDescTitle.Text = PageLangs.Get("eform208_lblQuestionDescTitle", "反映事項問題分析");
         lblQuestionDesc.XDataBind = lblQuestionDesc.GetBPMBindingString(masterTable);
-        //txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
 
         //權責單位主管回覆區塊
         lblUnitDirectorTitle.Text = PageLangs.Get("eform208_lblUnitDirectorTitle", "指派權責單位主管");
@@ -78,18 +77,15 @@
         lblQuestionResponseTitle1.Text = PageLangs.Get("eform208_lblQuestionResponseTitle1", "反映事項回覆");
         lblQuestionResponseTitle2.Text = PageLangs.Get("eform208_lblQuestionResponseTitle2", "(須含原因分析及矯正預防措施)");
         lblQuestionResponse.XDataBind = lblQuestionResponse.GetBPMBindingString(masterTable);
-        //txtQuestionResponse.XDataBind = txtQuestionResponse.GetBPMBindingString(masterTable);
 
         //申請人員回覆區塊
         lblApplicantsReplyTitle.Text = PageLangs.Get("eform208_lblApplicantsReplyTitle", "申請人員回覆");
         lblCustomerFeedbackTitle.Text = PageLangs.Get("eform208_lblCustomerFeedbackTitle", "客戶回饋");
         lblCustomerFeedback.XDataBind = lblCustomerFeedback.GetBPMBindingString(masterTable);
-        //txtCustomerFeedback.XDataBind = txtCustomerFeedback.GetBPMBindingString(masterTable);
 
         //結案區塊
         lblFinishCaseTitle.Text = PageLangs.Get("eform208_lblFinishCaseTitle", "結案");
         lblExceptionHandlingTitle.Text = PageLangs.Get("eform208_lblExceptionHandlingTitle", "異常處理");
-        //lblExceptionHandling.XDataBind = lblExceptionHandling.GetBPMBindingString(masterTable);
         lblExceptionHandlingMSG.Text = PageLangs.Get("eform208_ExceptionHandlingMSG", "案件編號：");
         lblCaseNo.XDataBind = lblCaseNo.GetBPMBindingString(masterTable);//案件編號
 
@@ -117,13 +113,6 @@
         lblOtherName.XDataBind = lblOtherName.GetBPMBindingString(masterTable);
 
 
-
-
-
-        //hidNoticeImportantName.XDataBind = hidNoticeImportantName.GetBPMBindingString(masterTable);
-        //hidNoticeImportantName.HiddenExpress = string.Format("javascript('NoticeImportantChange',{0})", ddlNoticeImportant.XDataBind);
-
-
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
@@ -132,11 +121,15 @@
         if (Request["pid"] == null)
         {
         }
-        //if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1)
-        //{
 
-        //}
+        if (Request["tid"] != null && Request["pid"] != null)//退件時關閉附加檔案、附加表單功能
+        {
+            uceFormFileUpload.ReadOnly = true;
+            ucUsereFormHistory.ReadOnly = true;
+        }
 
+        uceFormFileUpload.IsShowUploader = true;//顯示上傳者
+        uceFormFileUpload.IsShowUploadTime = true;//顯示上傳時間
 
     }
 
@@ -154,7 +147,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform208.js?20231204010"></script>
+    <script src="../../scripts/eForm/eform208.js?20231227001"></script>
 </head>
 <body>
     <form runat="server">
@@ -396,8 +389,6 @@
                                 <%--CaseNo 異常處理_案件編號--%>
                                 <aspxform:XLabel ID="lblExceptionHandlingMSG" runat="server"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblCaseNo" runat="server"></aspxform:XLabel>
-
-                                <%--<uc3:ucHtmlText ID="lblExceptionHandling" runat="server" />--%>
                             </div>
                         </div>
                         <%--問題分類--%>
@@ -414,11 +405,7 @@
                                             <aspxform:XLabel ID="lblPurchasingTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--PurchasingValue
-                                                PurchasingName
-                                                PurchasingDesc--%>
                                             <aspxform:XLabel ID="lblPurchasingName" runat="server"></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblPurchasingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--生產製程--%>
@@ -427,11 +414,7 @@
                                             <aspxform:XLabel ID="lblPMPTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--PMPValue
-                                                PMPName
-                                                PMPDesc--%>
                                             <aspxform:XLabel ID="lblPMPName" runat="server"></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblPMPName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--人員操作--%>
@@ -440,11 +423,7 @@
                                             <aspxform:XLabel ID="lblOperationTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--OperationValue
-                                                OperationName
-                                                OperationDesc--%>
                                             <aspxform:XLabel ID="lblOperationName" runat="server" CssClass=""></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblOperationName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--系統作業--%>
@@ -453,11 +432,7 @@
                                             <aspxform:XLabel ID="lblSytemTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--SytemValue
-                                                SytemName
-                                                SytemDesc--%>
                                             <aspxform:XLabel ID="lblSytemName" runat="server"></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblSytemName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--出貨運輸--%>
@@ -466,11 +441,7 @@
                                             <aspxform:XLabel ID="lblShippingTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--ShippingValue
-                                                ShippingName
-                                                ShippingDesc--%>
                                             <aspxform:XLabel ID="lblShippingName" runat="server"></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblShippingName" runat="server" />--%>
                                         </div>
                                     </div>
                                     <%--其他--%>
@@ -479,11 +450,7 @@
                                             <aspxform:XLabel ID="lblOtherTitle2" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB d-flex align-items-center">
-                                            <%--OtherValue
-                                                OtherName
-                                                OtherDesc--%>
                                             <aspxform:XLabel ID="lblOtherName" runat="server"></aspxform:XLabel>
-                                            <%--<uc3:ucHtmlText ID="lblOtherName" runat="server" />--%>
                                         </div>
                                     </div>
 
@@ -492,10 +459,6 @@
                         </div>
 
                     </div>
-
-
-
-
 
 
                     <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
@@ -534,7 +497,6 @@
             };
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                TOPCO.lockRejectForm();
                 validateMsg = {
 
                     lblProductNameValue: '<%= PageLangs.Get("eform208_validate_lblProductName", "產品名稱為必填！") %>',
@@ -554,15 +516,13 @@
                     txtCaseNoValue: '<%= PageLangs.Get("eform208_validate_txtCaseNo", "案件編號為必填！") %>',
                     lblQuestionValue: '<%= PageLangs.Get("eform208_validate_lblQuestion", "問題分類為必填！") %>',
 
-                    txtPurchasingDescValue: '<%= PageLangs.Get("eform208_validate_txtPurchasingDesc", "1其他為必填！") %>',
-                    txtPMPDescValue: '<%= PageLangs.Get("eform208_validate_txtPMPDesc", "2其他為必填！") %>',
-                    txtOperationDescValue: '<%= PageLangs.Get("eform208_validate_txtOperationDesc", "3其他為必填！") %>',
-                    txtSytemDescValue: '<%= PageLangs.Get("eform208_validate_txtSytemDesc", "4其他為必填！") %>',
-                    txtShippingDescValue: '<%= PageLangs.Get("eform208_validate_txtShippingDesc", "5其他為必填！") %>',
-                    txtOtherDescValue: '<%= PageLangs.Get("eform208_validate_txtOtherDesc", "6其他為必填！") %>',
+                    txtPurchasingDescValue: '<%= PageLangs.Get("eform208_validate_txtPurchasingDesc", "其他為必填！") %>',
+                    txtPMPDescValue: '<%= PageLangs.Get("eform208_validate_txtPMPDesc", "其他為必填！") %>',
+                    txtOperationDescValue: '<%= PageLangs.Get("eform208_validate_txtOperationDesc", "其他為必填！") %>',
+                    txtSytemDescValue: '<%= PageLangs.Get("eform208_validate_txtSytemDesc", "其他為必填！") %>',
+                    txtShippingDescValue: '<%= PageLangs.Get("eform208_validate_txtShippingDesc", "其他為必填！") %>',
+                    txtOtherDescValue: '<%= PageLangs.Get("eform208_validate_txtOtherDesc", "其他為必填！") %>',
                 };
-
-                console.log('BP:' + $('#hidBpStation').val());
 
                 //初始化UI
                 initUI();

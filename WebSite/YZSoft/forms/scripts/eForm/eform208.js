@@ -6,7 +6,6 @@
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val() + ' - ' + frm208['ProductName']);
     }
     if ($('#hidBpStation').val() == 'L') {
@@ -96,7 +95,6 @@ function validation(data) {
         result = false;
         $("div[id=lblQuestionDescTitle]").find('span').addClass('font-red');
         //反映事項問題分析為必填！
-        //} else if (BpStation == 'C' && frm208['UnitDirector'] == '') {
     } else if (BpStation == 'C' && $('#atcGlobalUser input[id *= _txt_Text]').val() == '') {
         msg += (validateMsg['lblUnitDirectorValue'] + '\n');
         result = false;
@@ -164,28 +162,12 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-function atcQAValueChange(e, row, text) {
-    if (row != null) {
-        //$('#hidDivisionHandler input').val(row.EMPNO);
-        //$('#hidDivisionHandlerName input').val(row.EMPNAMEC);
-        ////$('#loadingModal').on('hidden.bs.modal', function (e) {
-        ////    $('#atcQA input').focus();
-        ////})
-    }
-}
-function atcGlobalUserValueChange(e, row, text) {
-    if (row != null) {
-        //$('#hidUnitDirector input').val(row.EMPNO);
-        //$('#hidUnitDirectorName input').val(row.EMPNAMEC);
-    }
 
-}
 //取得同種類的value值
 function getCheckBoxValues(name) {
     var checkboxValues = $("input[name=" + name + "]:checked").map(function () {
         return this.value;
     }).get();
-    //console.log(checkboxValues);
     return checkboxValues.join(',');
 }
 //取得同種類的text值
@@ -198,32 +180,32 @@ function getCheckBoxTexts(name, val) {
             return $(this).next('label').text().trim();
         }
     }).get();
-    //console.log(checkboxTexts);
     if (checkboxTexts.length == 0) checkboxTexts.push('N/A');
     return checkboxTexts.join(',');
 }
 
+//異常處理的radioButton控制
 function GetExceptionHandling() {
     var type = $('input[name=rblExceptionHandling]').prop('checked');
     $('#txtCaseNo input').prop('disabled', true);
     if (type) $('#txtCaseNo input').prop('disabled', false);
 }
-
+//問題分類的共用textBox控制
 function GetOtherTextBox(targetID, setID) {
     var type = $('#' + targetID).prop('checked');
-    $('#' + setID + ' input').prop('disabled', true);//關閉輸入
+    $('#' + setID + ' input').prop('disabled', true);
     $('#' + setID + ' input').val('');
-    if (type) $('#' + setID + ' input').prop('disabled', false);//開啟輸入
+    if (type) $('#' + setID + ' input').prop('disabled', false)
 }
-
+//問題分類的載入資料並初始化Checkbox、textBox控制
 function initCheckboxValue(data, name, txtID) {
-    data = data.split(',');
-    for (var i = 0; i < data.length; i++) {
-        $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true);
-        if (data[i] == '0') {//將其他後方的textBox文字填入
-            //var disableType = true;//預設不鎖定
-            //$('#' + txtID + ' input').prop('disabled', disableType);//預設不鎖定
-            //$("input:checkbox[name^='" + name +"'][value='" + data[i] + "']").parent().find('div').find('input').val(data[i].);
+    if (data != undefined || data == '') {
+        if (data.indexOf(',') > 0) data = data.split(',');
+        for (var i = 0; i < data.length; i++) {
+            $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true);
+            if (data[i] == '0') {
+                $('#' + txtID + ' input').prop('disabled', false);//不鎖定
+            }
         }
     }
 }
@@ -250,11 +232,11 @@ function initUI() {
         $('#spanQuestionTitle').removeClass('d-none');
     }
     $('#txtPurchasingDesc input').prop('disabled', true);//關閉輸入
-    $('#txtPMPDesc input').prop('disabled', true);//關閉輸入
-    $('#txtOperationDesc input').prop('disabled', true);//關閉輸入
-    $('#txtSytemDesc input').prop('disabled', true);//關閉輸入
-    $('#txtShippingDesc input').prop('disabled', true);//關閉輸入
-    $('#txtOtherDesc input').prop('disabled', true);//關閉輸入
+    $('#txtPMPDesc input').prop('disabled', true);
+    $('#txtOperationDesc input').prop('disabled', true);
+    $('#txtSytemDesc input').prop('disabled', true);
+    $('#txtShippingDesc input').prop('disabled', true);
+    $('#txtOtherDesc input').prop('disabled', true);
 
 }
 
@@ -264,9 +246,8 @@ function initLoadBP_L() {
             $('#rblExceptionHandling1').prop('checked', true);
             $('#lblExceptionHandlingMSG').removeClass('d-none');
             $('#lblCaseNo').removeClass('d-none');
-
         } else {
-            $('#rblExceptionHandling0').prop('checked', false);
+            if (agent.FormTablesByName['FRM208'].Rows[0].ExceptionHandling == false) $('#rblExceptionHandling0').prop('checked', true);
             $('#lblExceptionHandlingMSG').addClass('d-none');
             $('#lblCaseNo').addClass('d-none');
         }
@@ -280,13 +261,12 @@ function initLoadBP_L() {
         initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].SytemValue, 'chkSytem', 'txtSytemDesc');
         initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].ShippingValue, 'chkShipping', 'txtShippingDesc');
         initCheckboxValue(agent.FormTablesByName['FRM208'].Rows[0].OtherValue, 'chkOther', 'txtOtherDesc');
-        if (agent.FormTablesByName['FRM208'].Rows[0].CaseNo == '') $('#lblExceptionHandlingMSG').addClass('d-none');
+        if (agent.FormTablesByName['FRM208'].Rows[0].CaseNo == '' && $('#hidBpStation').val() != 'L') $('#divException').addClass('d-none');
 
     }
 
     if ($('#hidBpStation').val() == 'L') {
         $("div[name='divL']").removeClass('d-none');
-        $("div[name='divL']").removeClass('d-none');//radioButton
         $('#lblExceptionHandlingMSG').addClass('d-none');
         $('#lblCaseNo').addClass('d-none');
 
@@ -299,7 +279,6 @@ function initLoadBP_L() {
 
     } else {
         $("div[name='divL']").addClass('d-none');
-        $("div[name='divL']").addClass('d-none');//radioButton
 
         $('#lblPurchasingName').removeClass('d-none');
         $('#lblPMPName').removeClass('d-none');
@@ -309,7 +288,7 @@ function initLoadBP_L() {
         $('#lblOtherName').removeClass('d-none');
     }
 }
-
+//格式化-姓名(工號)
 function GetEmpInfo(EmpNo, EmpName, stre, el) {
     var EmpInfo = '';
     if (EmpNo.length > 0 || EmpName.length > 0) EmpInfo = EmpName + '(' + EmpNo + ')'
@@ -317,4 +296,3 @@ function GetEmpInfo(EmpNo, EmpName, stre, el) {
     return false;
 }
 
- 
