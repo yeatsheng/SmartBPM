@@ -84,9 +84,10 @@ public class FRM208Service
         //1.依據主表的表單公司別({ CoCode })及權責單位主管工號({ UnitDirector })，取得該主管所屬部門代碼
         //2.依照第一點的表單公司別、權責單位主管所屬部門代碼及權責單位主管工號，簽核至總經理層級
         //3.依據上述規則，取得分案權責階層主管節點的所有簽核人員將值存入主表的{ DestinationUserH }
-
+        BPMService bpmService = new BPMService();
+        string DeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, formData.FRM208.UnitDirector);
         var bpChainId = "supers-3";//supers-3 簽到總經理等級
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, DeptNo, formData.FRM208.UnitDirector).Split(';').ToList();
 
         var nextUsers = string.Join(";", Users.ToArray());
 

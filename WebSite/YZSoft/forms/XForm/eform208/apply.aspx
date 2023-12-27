@@ -55,7 +55,7 @@
         //品保主管分案區塊
         lblQALeaderTitle.Text = PageLangs.Get("eform208_lblQALeaderTitle", "品保主管分案");
         //lblDivisionInfo姓名(工號)
-        lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員工號");
+        lblDivisionHandlerTitle.Text = PageLangs.Get("eform208_lblDivisionHandlerTitle", "分案指定人員");
         hidDivisionHandler.XDataBind = hidDivisionHandler.GetBPMBindingString(masterTable);//分案指定人員工號 
         hidDivisionHandlerName.XDataBind = hidDivisionHandlerName.GetBPMBindingString(masterTable);//分案指定人員姓名
         //姓名(工號)hiddem
@@ -536,23 +536,37 @@
                 //表單載入後事件
                 TOPCO.lockRejectForm();
                 validateMsg = {
-                    lblProductNameValue: '<%= PageLangs.Get("eform022_validate_lblProductName", "產品名稱為必填！") %>',
-                    lblProductBatchNoValue: '<%= PageLangs.Get("eform022_validate_lblProductBatchNo", "產品批號為必填！") %>',
 
-                    lblDivisionHandlerValue: '<%= PageLangs.Get("eform022_validate_lblDivisionHandler", "分案指定人員為必填！") %>',
+                    lblProductNameValue: '<%= PageLangs.Get("eform208_validate_lblProductName", "產品名稱為必填！") %>',
+                    lblProductBatchNoValue: '<%= PageLangs.Get("eform208_validate_lblProductBatchNo", "產品批號為必填！") %>',
 
-                    lblQuestionDescValue: '<%= PageLangs.Get("eform022_validate_lblQuestionDesc", "反映事項問題分析為必填！") %>',
-                    lblUnitDirectorValue: '<%= PageLangs.Get("eform022_validate_lblUnitDirector", "指派權責單位主管為必填！") %>',
+                    lblDivisionHandlerValue: '<%= PageLangs.Get("eform208_validate_lblDivisionHandler", "分案指定人員為必填！") %>',
 
-                    lblCustomerFeedbackValue: '<%= PageLangs.Get("eform022_validate_lblCustomerFeedback", "客戶回饋為必填！") %>',
+                    lblQuestionDescValue: '<%= PageLangs.Get("eform208_validate_lblQuestionDesc", "反映事項問題分析為必填！") %>',
+                    lblUnitDirectorValue: '<%= PageLangs.Get("eform208_validate_lblUnitDirector", "指派權責單位主管為必填！") %>',
 
-                    lblQuestionResponseValue: '<%= PageLangs.Get("eform022_validate_lblQuestionResponse", "反映事項回覆為必填！") %>',
+                    lblQuestionResponseValue: '<%= PageLangs.Get("eform208_validate_lblQuestionResponse", "反映事項回覆為必填！") %>',
 
-                    lblExceptionHandlingValue: '<%= PageLangs.Get("eform022_validate_lblExceptionHandling", "異常處理為必填！") %>',
-                    lblQuestionValue: '<%= PageLangs.Get("eform022_validate_lblQuestion", "問題分類為必填！") %>',
+                    lblCustomerFeedbackValue: '<%= PageLangs.Get("eform208_validate_lblCustomerFeedback", "客戶回饋為必填！") %>',
 
+
+                    lblExceptionHandlingValue: '<%= PageLangs.Get("eform208_validate_lblExceptionHandling", "異常處理為必填！") %>',
+                    txtCaseNoValue: '<%= PageLangs.Get("eform208_validate_txtCaseNo", "案件編號為必填！") %>',
+                    lblQuestionValue: '<%= PageLangs.Get("eform208_validate_lblQuestion", "問題分類為必填！") %>',
+
+                    txtPurchasingDescValue: '<%= PageLangs.Get("eform208_validate_txtPurchasingDesc", "1其他為必填！") %>',
+                    txtPMPDescValue: '<%= PageLangs.Get("eform208_validate_txtPMPDesc", "2其他為必填！") %>',
+                    txtOperationDescValue: '<%= PageLangs.Get("eform208_validate_txtOperationDesc", "3其他為必填！") %>',
+                    txtSytemDescValue: '<%= PageLangs.Get("eform208_validate_txtSytemDesc", "4其他為必填！") %>',
+                    txtShippingDescValue: '<%= PageLangs.Get("eform208_validate_txtShippingDesc", "5其他為必填！") %>',
+                    txtOtherDescValue: '<%= PageLangs.Get("eform208_validate_txtOtherDesc", "6其他為必填！") %>',
                 };
 
+                console.log('BP:' + $('#hidBpStation').val());
+
+                //初始化UI
+                initUI();
+                initLoadBP_L();
             });
         </script>
     </form>
