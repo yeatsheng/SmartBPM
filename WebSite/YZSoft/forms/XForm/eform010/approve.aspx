@@ -120,18 +120,18 @@
 
         }
 
-        if (bpStation == "K" || bpStation == "FINISHLEGAL")
+        if (bpStation == "K" || bpStation == "FINISHLEGAL" )
         {
-            uceBothScanDoc.ReadOnly = false;
-
-            if (bpStation == "K")
-            {
-                uceFormApply.HasUnderstand = true;
-            }
+            uceBothScanDoc.ReadOnly = false;           
         }
         else
         {
             uceBothScanDoc.ReadOnly = true;
+        }
+
+        if (bpStation == "K" || bpStation == "B" || bpStation == "D")
+        {
+            uceFormApply.HasUnderstand = true;
         }
 
 
