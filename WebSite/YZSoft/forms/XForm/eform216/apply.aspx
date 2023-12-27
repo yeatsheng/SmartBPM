@@ -461,6 +461,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm216_category", "需求類別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -471,6 +472,7 @@
 
                         </div>
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm216_type", "需求類型")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -735,11 +737,11 @@
                             <tr>
                                 <th class="tg-0pky table-secondary align-middle" style="padding: 10px"><%= PageLangs.Get("eform216_DocSeq","序號") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqPartNum","需求料號") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqFinProdName","成品名稱(部位)") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqSpec","規格") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqFinProdName","成品名稱(部位)") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqSpec","規格") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_RegWeightRange","重量區間") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqPriceUnitID","計價單位") %></th>
-                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqQty","需求數量") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqPriceUnitID","計價單位") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqQty","需求數量") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqAccRange","允收範圍") %></th>
                                 <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqSalesTarget","銷售對象") %></th>
                                 <th class="tg-0pky table-warning"><span class="font-red">*</span> <%= PageLangs.Get("eform216_ReqSalesSchedule1","預計銷售日程(填寫預計銷售完畢時間)") %></th>
