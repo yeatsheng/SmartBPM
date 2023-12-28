@@ -258,8 +258,11 @@
 			//暫存前事件
             calculateTotal();//總計
             //d1Check(data);//檢查編號及中文
+            //return d1CheckTest(data);
             return applyDoTransaction(data);
-            
+
+
+
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
@@ -267,8 +270,8 @@
             calculateTotal();
             //d1Check(data);
             debugger;
-            d1CheckTest(data);
-
+            /*return d1CheckTest(data);*/
+            return d1CheckTest(data);
             return applyDoTransaction(data);
            
 		}

@@ -15,7 +15,24 @@ function applyDoTransaction(data) {
 
 
     if (!validation(data)) return false;
-    
+    var msg = '';
+    var frm218_D1 = data['FormData']['FRM218_D1'];
+    for (var i = 0; i < frm218_D1.length; i++) {
+        var remitEmpName = frm218_D1[i]['RemitEmpName'];
+        var remitEmpNo = frm218_D1[i]['RemitEmpNo'];
+        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo);
+        var empName = resultData.EmpName;
+
+        if (remitEmpName !== empName) {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
+            result = false;
+        }
+    }
+
+    if (msg != '') {
+        alert(msg);
+        return false;
+    }
 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
@@ -449,94 +466,39 @@ function check() {
 //}
 
 function d1CheckTest(data) {
-    //var cocode = row.COCODE;
-    //var empno = row.EMPNO;
     debugger;
     TOPCO.tempData = data;
-    var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
-    var frm218 = data['FormData']['FRM218'];
+    //var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
+    var msg = '';
+
+
     var frm218_D1 = data['FormData']['FRM218_D1'];
 
+    for (var i = 0; i < frm218_D1.length; i++) {
+        var remitEmpName = frm218_D1[i]['RemitEmpName'];
+        //console.log('RemitEmpName ' + (i + 1) + ': ' + remitEmpName);
+        // 在這裡你可以使用 remitEmpName，例如將它添加到一個數組中，或進行其他處理
+        var remitEmpNo = frm218_D1[i]['RemitEmpNo'];
+        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo);
+        // 假設 resultData 是你的 JSON 數據
+        var empName = resultData.EmpName;
 
-    var frm218d1row = '';
-    for (var i = 0; i < 1000; i++) {
-
-        var frm218D1b = data['FormData']['FRM218_D1'][i];
-        if (frm218D1b != undefined) {
-            frm218d1row = frm218D1b['RelationRowGuid'];
-        }
-    }
-
-    for (var i = 0; i < frm218d1row; i++) {
-
-        var frm218D1 = data['FormData']['FRM218_D1'][i];
-
-        if (frm218D1['RemitDeptNo'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptNoValue'] + '\n');
+        if (remitEmpName !== empName) {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
             result = false;
         }
-
-        if (frm218D1['RemitDept'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptValue'] + '\n');
-            result = false;
-        }
-        if (frm218D1['RemitEmpNo'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
-            result = false;
-        }
-        if (frm218D1['RemitEmpName'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
-            result = false;
-        }
-
 
 
     }
 
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        //url: '../../Handlers/eForm049.ashx?method=GetEmpData&CoCode=' + cocode + '&EmpNo=' + empno,
-        url: '../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218_D1['RemitEmpNo'],
 
+    if (msg != '') alert(msg);
 
-        success: function (result) {
-            var data = JSON.parse(result);
-            if (data.success != true) {
-                TOPCO.showLoading(false);
-                return;
-            }
+    return msg == '';
 
-            var nameVal = data.EmpName;
-            if (nameVal != frm218_D1['RemitEmpNo']) {
-                alert("123");
-            }
-
-            //$('#atcOutCocode_xtxt_Value input').val(data.EmpName);
-            //$('#atcOutCocode_txt_Text').val(data.coabbv);
-            //$('#atcOutDeptno_xtxt_Value input').val(data.deptno);
-            //$('#atcOutDeptno_txt_Text').val(data.deptabbv);
-            //$('#lblOutDutyScript').text(data.duty);
-            //$('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
-            //$('#hidOutLeaderEmpno input').val(data.leader);
-            //$('#lblOutLeaderEmpName').text(data.leadername);
-            //$('#lblOutJobTypeName').text(data.jobtypename);
-            //$('#hidOutDClass input').val(data.dclass);
-            //$('#hidNewDClass input').val(data.dclass);
-            //$('#ddlNewDClass select').val(data.dclass);
-            //$('#hidOutJobType input').val(data.jobtype);
-            //$('#ddlNewJobType select').val(data.jobtype);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
-
-
-
+    
 }
+
 
 function d1Check(data) {
     debugger;
