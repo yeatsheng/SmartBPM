@@ -1090,6 +1090,7 @@ function ReturnDateformat(val, e, target) {
                 var formattedValue = year + '/' + month + '/' + day;
 
                 originalValueElement.textContent = formattedValue;
+                $('#lblReturnDate').hide();
             }
         } else {
             console.log('Value not found.');
