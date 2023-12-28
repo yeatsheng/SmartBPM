@@ -517,32 +517,32 @@ function d1CheckTest(data) {
 }
 
 
-function d1Check(data) {
-    debugger;
+//function d1Check(data) {
+//    debugger;
 
-    if (validateMsg === undefined) {
-        return true;
-    }
+//    if (validateMsg === undefined) {
+//        return true;
+//    }
 
-    var msg = '';
-    var frm218d1row = getFrm218D1RowCount(data);
+//    var msg = '';
+//    var frm218d1row = getFrm218D1RowCount(data);
 
-    for (var i = 0; i < frm218d1row; i++) {
-        var frm218D1 = data['FormData']['FRM218_D1'][i];
-        checkRemitEmpNo(frm218D1, i, msg);
-        checkRemitDeptNo(frm218D1, i, msg);
-    }
+//    for (var i = 0; i < frm218d1row; i++) {
+//        var frm218D1 = data['FormData']['FRM218_D1'][i];
+//        checkRemitEmpNo(frm218D1, i, msg);
+//        checkRemitDeptNo(frm218D1, i, msg);
+//    }
 
-    debugger;
+//    debugger;
 
-    if (msg !== '') {
-        // 使用 window.confirm 顯示提示，只有確認按鈕
-        var confirmation = window.confirm(msg + '\n\n確定要繼續嗎？');
-        return !confirmation; // 如果用戶按了確認按鈕，返回 false；否則返回 true
-    } else {
-        return true;
-    }
-}
+//    if (msg !== '') {
+//        // 使用 window.confirm 顯示提示，只有確認按鈕
+//        var confirmation = window.confirm(msg + '\n\n確定要繼續嗎？');
+//        return !confirmation; // 如果用戶按了確認按鈕，返回 false；否則返回 true
+//    } else {
+//        return true;
+//    }
+//}
 
 
 
