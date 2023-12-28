@@ -29,9 +29,12 @@ public class FRM216Service
     {
         var bpChainId = "supers-5";
         var appendUserId = "";
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId); ;
+        var cocodeuse = formData.FRM216.ProdCompanyID;//此表單抓取公司別欄位
 
+        /*var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");*/
+        var chairman = _procSrv.GetBPRoleUser(cocodeuse, "Chairman");//COCODE改成畫面公司別ReqCompany
+        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocodeuse, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
 
         var PrepFood = formData.FRM216.PrepFood;
         var ProdDeptID = formData.FRM216.ProdDeptID;//生產單位
@@ -45,7 +48,7 @@ public class FRM216Service
             var PmcID = pmcInfo.PmcID;
             var PmcDeptID = pmcInfo.PmcDeptID;
             bpChainId = "supers-6";
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocodeuse, bpChainId, PmcDeptID, PmcID, appendUserId);
         }
         //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)
         if (formData.FRM216.AquaProd.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07") && formData.FRM216.ProdDeptID.Equals("2")) {
@@ -53,7 +56,7 @@ public class FRM216Service
             var PmcID = pmcInfo.PmcID;
             var PmcDeptID = pmcInfo.PmcDeptID;
             bpChainId = "supers-4";
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocodeuse, bpChainId, PmcDeptID, PmcID, appendUserId);
         }
         //公司別J07且需求類別勾選水產品(chkAquaProd=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級
         if (formData.FRM216.AquaProd.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07") && formData.FRM216.ProdDeptID.Equals("1"))
@@ -62,7 +65,7 @@ public class FRM216Service
             var PmcID = pmcInfo.PmcID;
             var PmcDeptID = pmcInfo.PmcDeptID;
             bpChainId = "supers-4";
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocodeuse, bpChainId, PmcDeptID, PmcID, appendUserId);
         }
         //公司別J07且需求類別勾選調理品(PrepFood=1)時,取得的生管角色(PmcID)、生管部門(PmcDeptID)，往上簽核至「supers-4(副總經理級)」
         if (formData.FRM216.PrepFood.Equals("1") && formData.FRM216.ProdCompanyID.Equals("J07"))
@@ -71,7 +74,7 @@ public class FRM216Service
             var PmcID = pmcInfo.PmcID;
             var PmcDeptID = pmcInfo.PmcDeptID;
             bpChainId = "supers-4";
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, PmcDeptID, PmcID, appendUserId);
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocodeuse, bpChainId, PmcDeptID, PmcID, appendUserId);
         }
 
         //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
