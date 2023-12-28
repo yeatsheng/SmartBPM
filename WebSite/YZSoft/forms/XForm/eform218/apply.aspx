@@ -266,8 +266,11 @@
 			//送件前事件
             calculateTotal();
             //d1Check(data);
+            debugger;
+            d1CheckTest(data);
+
             return applyDoTransaction(data);
-            
+           
 		}
 		
         TOPCO.FnsReady.push(function () {

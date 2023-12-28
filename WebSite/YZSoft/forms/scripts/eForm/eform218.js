@@ -7,10 +7,11 @@ function applyDoTransaction(data) {
 
     //if (!d1Check(data)) return false; // 如果 d1Check 返回 false，直接跳出
 
-    if (!d1Check(data)) {
-        return false; // 如果 d1Check 返回 false，直接跳出
-    }
+    //if (!d1Check(data)) {
+    //    return false; // 如果 d1Check 返回 false，直接跳出
+    //}
 
+    //if (!d1CheckTest(data)) return false; // 如果 d1Check 返回 false，直接跳出
 
 
     if (!validation(data)) return false;
@@ -447,6 +448,96 @@ function check() {
 
 //}
 
+function d1CheckTest(data) {
+    //var cocode = row.COCODE;
+    //var empno = row.EMPNO;
+    debugger;
+    TOPCO.tempData = data;
+    var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=DoTransaction', data['FormData']);
+    var frm218 = data['FormData']['FRM218'];
+    var frm218_D1 = data['FormData']['FRM218_D1'];
+
+
+    var frm218d1row = '';
+    for (var i = 0; i < 1000; i++) {
+
+        var frm218D1b = data['FormData']['FRM218_D1'][i];
+        if (frm218D1b != undefined) {
+            frm218d1row = frm218D1b['RelationRowGuid'];
+        }
+    }
+
+    for (var i = 0; i < frm218d1row; i++) {
+
+        var frm218D1 = data['FormData']['FRM218_D1'][i];
+
+        if (frm218D1['RemitDeptNo'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptNoValue'] + '\n');
+            result = false;
+        }
+
+        if (frm218D1['RemitDept'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptValue'] + '\n');
+            result = false;
+        }
+        if (frm218D1['RemitEmpNo'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
+            result = false;
+        }
+        if (frm218D1['RemitEmpName'] == '') {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
+            result = false;
+        }
+
+
+
+    }
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        //url: '../../Handlers/eForm049.ashx?method=GetEmpData&CoCode=' + cocode + '&EmpNo=' + empno,
+        url: '../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218_D1['RemitEmpNo'],
+
+
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                return;
+            }
+
+            var nameVal = data.EmpName;
+            if (nameVal != frm218_D1['RemitEmpNo']) {
+                alert("123");
+            }
+
+            //$('#atcOutCocode_xtxt_Value input').val(data.EmpName);
+            //$('#atcOutCocode_txt_Text').val(data.coabbv);
+            //$('#atcOutDeptno_xtxt_Value input').val(data.deptno);
+            //$('#atcOutDeptno_txt_Text').val(data.deptabbv);
+            //$('#lblOutDutyScript').text(data.duty);
+            //$('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
+            //$('#hidOutLeaderEmpno input').val(data.leader);
+            //$('#lblOutLeaderEmpName').text(data.leadername);
+            //$('#lblOutJobTypeName').text(data.jobtypename);
+            //$('#hidOutDClass input').val(data.dclass);
+            //$('#hidNewDClass input').val(data.dclass);
+            //$('#ddlNewDClass select').val(data.dclass);
+            //$('#hidOutJobType input').val(data.jobtype);
+            //$('#ddlNewJobType select').val(data.jobtype);
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+
+
+
+}
+
 function d1Check(data) {
     debugger;
 
@@ -516,20 +607,28 @@ function checkRemitEmpNo(frm218D1, index, msg) {
     debugger;
     return new Promise((resolve, reject) => {
         if (frm218D1['RemitEmpNo'] !== '') {
-            TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']).then(resultdata => {
-                var remitEmpName = resultdata.EmpName;
+            fetch('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo'])
+                .then(response => response.json()) // 將伺服器的回應解析為 JSON
+                .then(resultdata => {
+                    var remitEmpName = resultdata.EmpName;
 
-                if (frm218D1['RemitEmpName'] !== remitEmpName) {
-                    msg += ('序號:' + parseInt(index + 1) + '' + validateMsg['check1error'] + '\n');
-                }
+                    if (frm218D1['RemitEmpName'] !== remitEmpName) {
+                        msg += ('序號:' + parseInt(index + 1) + '' + validateMsg['check1error'] + '\n');
+                    }
 
-                resolve();
-            });
+                    resolve();
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    reject(error);
+                });
         } else {
             resolve();
         }
     });
 }
+
+
 
 // 等待檢查 RemitDeptNo 的 Promise
 function checkRemitDeptNo(frm218D1, index, msg) {
