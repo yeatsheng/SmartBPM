@@ -281,29 +281,29 @@ public class FRM010Service
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
         //再將列表做重新排序，集董一定要在最後一個
-        //if (nextUsersList.Contains(groupChairman))
-        //{
-            
-        //    // 安永除了直屬郭董的同仁外，一律不給郭董簽核
-        //    if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
-        //    {
-        //        if (foodchainuserleaderlist[0].Contains(groupChairman))
-        //        {
-        //            nextUsersList.RemoveAll(x => x == groupChairman);
-        //            nextUsersList.Add(groupChairman);
-        //        }
-        //        else
-        //        {
-        //            nextUsersList.RemoveAll(x => x == groupChairman);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        nextUsersList.RemoveAll(x => x == groupChairman);
-        //        nextUsersList.Add(groupChairman);
-        //    }
-        //}      
-               
+        if (nextUsersList.Contains(groupChairman))
+        {
+
+            // 安永除了直屬郭董的同仁外，一律不給郭董簽核
+            if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
+            {
+                if (foodchainuserleaderlist[0].Contains(groupChairman))
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                    nextUsersList.Add(groupChairman);
+                }
+                else
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                }
+            }
+            else
+            {
+                nextUsersList.RemoveAll(x => x == groupChairman);
+                nextUsersList.Add(groupChairman);
+            }
+        }
+
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
         

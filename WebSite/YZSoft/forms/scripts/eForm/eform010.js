@@ -417,7 +417,7 @@ function validation(data) {
         }
     }
 
-    if (bpStation == 'FINISH') {
+    if (bpStation == 'FINISH' || bpStation == 'FINISHCONTRACT') {
 
         if (msg == '') {
 
@@ -808,6 +808,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
     var LSID = '';
     var SealID = '';
     var SalesID = '';
+    var SalesIDJudg = '';
     TOPCO.showLoading();
     let str = $('#ucSelectCoSign_macCoSign').val();
     TOPCO.clearCosignUsers("");
@@ -938,7 +939,9 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
             }
             else {
                 debugger
-                
+
+                $('#hidSalesmanEmpNo input').val(SalesID);
+
                 if (ApplyEmpNo == SalesID) { SalesID = ''; }
                 
                 if (str.includes(SealID)) {
@@ -950,7 +953,6 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 }
 
                 $('#hidLegalEmpNo input').val(LSID);
-                $('#hidSalesmanEmpNo input').val(SalesID);
 
                 if (ChecklatestContract != "" && ChecklatestContract != undefined) {
 
