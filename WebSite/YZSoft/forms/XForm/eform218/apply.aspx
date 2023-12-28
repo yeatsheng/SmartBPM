@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231219001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231228001"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -270,8 +270,7 @@
             calculateTotal();
             //d1Check(data);
             debugger;
-            /*return d1CheckTest(data);*/
-            return d1CheckTest(data);
+            //return d1CheckTest(data);
             return applyDoTransaction(data);
            
 		}

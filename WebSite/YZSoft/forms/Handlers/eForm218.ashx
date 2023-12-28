@@ -75,7 +75,7 @@ public class eForm218 : YZServiceHandler
     {
         var yz = new YZRequest(context);
         var cacheName = yz.GetString("cacheName", "");
-        var val = yz.GetString("RemitDeptNo");
+        var val = yz.GetString("newcocode");
             var cocode = yz.GetString("cocode");
         return new d1DeptName
         {

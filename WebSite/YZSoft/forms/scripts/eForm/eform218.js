@@ -16,6 +16,8 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
     var msg = '';
+    var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+
     var frm218_D1 = data['FormData']['FRM218_D1'];
     for (var i = 0; i < frm218_D1.length; i++) {
         var remitEmpName = frm218_D1[i]['RemitEmpName'];
@@ -27,7 +29,18 @@ function applyDoTransaction(data) {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
             result = false;
         }
+
+        var remitDeptNo = frm218_D1[i]['RemitDeptNo'];
+        var remitDept = frm218_D1[i]['RemitDept'];
+        var resultData1 = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + remitDeptNo + '&cocode=' + cocodeVal);
+        var deptName = resultData1.DeptName;
+
+        if (remitDept !== deptName) {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
+            result = false;
+        }
     }
+    
 
     if (msg != '') {
         alert(msg);
@@ -476,11 +489,8 @@ function d1CheckTest(data) {
 
     for (var i = 0; i < frm218_D1.length; i++) {
         var remitEmpName = frm218_D1[i]['RemitEmpName'];
-        //console.log('RemitEmpName ' + (i + 1) + ': ' + remitEmpName);
-        // 在這裡你可以使用 remitEmpName，例如將它添加到一個數組中，或進行其他處理
         var remitEmpNo = frm218_D1[i]['RemitEmpNo'];
         var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo);
-        // 假設 resultData 是你的 JSON 數據
         var empName = resultData.EmpName;
 
         if (remitEmpName !== empName) {
@@ -488,7 +498,14 @@ function d1CheckTest(data) {
             result = false;
         }
 
-
+        var remitDept = frm218_D1[i]['RemitDept'];
+        var remitDeptNo = frm218_D1[i]['RemitDeptNo'];
+        var resultData1 = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + remitDeptNo);
+        var remitDept = resultData1.DeptName;
+        if (remitDept !== DeptName) {
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
+            result = false;
+        }
     }
 
 
