@@ -63,57 +63,55 @@ public class FRM077Service
     /// <returns></returns> 
     public string MailReceiver(Form077Data formData)
     {
-        return "02842";
         List<string> UsersTemp = new List<string>();
-        List<string> UsersList = new List<string>();
-        //(2)崇越秘書
-        UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1"));
-        //(3)崇越人事承辦
-        UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2"));
-        //(4)崇越會計一部(00221)主管
-        UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00221"));
-        //(5)崇越會計二部(00222)主管
-        UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00222"));
+        //(1)   取得服務公司別
+        var dt = BizDCD.GetServiceCoCode(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var cocode = BizDCD.GetParentCocode(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (dt.Rows.Count > 0)
+        {
+            cocode = dt.Rows[0]["PRACTICE_COCODE"].ToString();
+        }
 
-        //(1)	取得服務公司別
-        var cocode = GetServiceCoCode(formData);
-        if (cocode == "")
+        if (formData.APP_EFORM_COMMON.Cocode.IndexOf("Z") < 0)
         {
-            cocode = BizDCD.GetParentCocode(formData.APP_EFORM_COMMON.ApplyEmpNo);
+            IEnumerable<string> BPRoleUsersEnumerable = _procSrv.GetBPRoleUsers(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1");
+            foreach (var item in BPRoleUsersEnumerable)
+            {
+                UsersTemp.Add(item);
+            }
+            //(2)崇越秘書
+            UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1"));
+            //(3)崇越人事承辦
+            UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2"));
+            //(4)崇越會計一部(00221)主管
+            UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00221"));
+            //(5)崇越會計二部(00222)主管
+            UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00222"));
+          
+            if (cocode != "")
+            {
+                //(6)服務公司別不為空
+                UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "HR_Assist2"));
+                UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "Account_Admin"));
+            }
+            else// (7) 服務公司別為空
+            {
+                UsersTemp.Add(_procSrv.GetBPRoleUser("T", "HR_Assist2"));
+                UsersTemp.Add(BizDCD.GetLeaderByDeptno("T", "S3010"));
+                UsersTemp.Add(_procSrv.GetBPRoleUser("Z", "HR_Assist2"));
+                UsersTemp.Add(BizDCD.GetLeaderByDeptno("Z", "Z0001"));
+            }
         }
-        if (cocode != "")
+        else
         {
-            //(6)服務公司別不為空
-            UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "HR_Assist2"));
-            UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "Account_Admin"));
-        }
-        else// (7) 服務公司別為空
-        {
-            UsersTemp.Add(_procSrv.GetBPRoleUser("T", "HR_Assist2"));
-            UsersTemp.Add(BizDCD.GetLeaderByDeptno("T", "S3010"));
             UsersTemp.Add(_procSrv.GetBPRoleUser("Z", "HR_Assist2"));
             UsersTemp.Add(BizDCD.GetLeaderByDeptno("Z", "Z0001"));
         }
-        UsersList=UsersTemp.Distinct().ToList();
+
+        List<string> UsersList =UsersTemp.Distinct().ToList();
         var nextUser = string.Join(";", UsersList.ToArray());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-    public string GetServiceCoCode(Form077Data formData)
-    {
-        string result = "";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            string sql = string.Format(@"SELECT practice_cocode FROM dcd003$master WHERE cocode='{0}' AND empno='{1}'", formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-
-            var obj= ee.ExecuteScalar(sql);
-            if (obj is object)
-            {
-                result=(obj as string);
-                return result;
-            }
-            return result;
-
-        }
-    }
+  
 }

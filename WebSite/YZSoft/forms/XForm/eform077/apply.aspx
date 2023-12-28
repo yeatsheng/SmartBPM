@@ -40,6 +40,20 @@
         dptScheduleDate.XDataBind = dptScheduleDate.GetBPMBindingString(d1Table);
         txtVisitor.XDataBind = txtVisitor.GetBPMBindingString(d1Table);
         txtTelephone.XDataBind = txtTelephone.GetBPMBindingString(d1Table);
+        txt2SbookingtimeH.Items.Add(new ListItem("",""));
+        txt2EbookingtimeH.Items.Add(new ListItem("",""));
+        txt2SbookingtimeM.Items.Add(new ListItem("",""));
+        txt2EbookingtimeM.Items.Add(new ListItem("",""));
+        for(int i = 0; i < 24; i++)
+        {
+            txt2SbookingtimeH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+            txt2EbookingtimeH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        }
+        for(int i = 0; i < 12; i++)
+        {
+            txt2SbookingtimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
+            txt2EbookingtimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
+        }
     }
 
 </script>
@@ -56,7 +70,12 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform077.js?20231226"></script>
+    <script src="../../scripts/eForm/eform077.js?2023122622222232233232"></script>
+     <style>
+     .w-10 {
+             width: 11.6% !important;
+           }
+ </style>
 </head>
 <body>
     <form runat="server">
@@ -93,9 +112,18 @@
                          </div>
                          <div class="col-10 ContentB align-middle">
 
-                             <input type="time" id="txt2Sbookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,1)">
-                           <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
-                              <input type="time" id="txt2Ebookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,2)">
+                              <aspxform:XDropDownList ID="txt2SbookingtimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel1" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2SbookingtimeM" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2EbookingtimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2EbookingtimeM" runat="server" CssClass="w-10"/>
+
+
+                            <%-- <input type="time" id="txt2Sbookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,1)">
+                          
+                              <input type="time" id="txt2Ebookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,2)">--%>
 
                              <aspxform:XTextBox ID="hidSbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidEbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

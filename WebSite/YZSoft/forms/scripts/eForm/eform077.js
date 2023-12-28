@@ -1,4 +1,5 @@
 ﻿function applyDoTransaction(data) {
+    TimeUpdate(data);
 
     if (!validation(data)) return false;
     TOPCO.tempData = data;
@@ -211,7 +212,7 @@ function GetFormatDate(val, stre, el) {
 }
 
 function ApplyShowUI() {
-
+    debugger;
     var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
     var count = grid.Blocks.length;
     if (count > 1) {
@@ -234,13 +235,19 @@ function ApplyShowUI() {
         $("#dtpEbookingDate input").val(Today);
     }
     var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
-    if (typeof (Sbookingtime) != 'undefined' && Sbookingtime != '') {
-        $("#txt2Sbookingtime").val(Sbookingtime);
-    }
+    //if (Sbookingtime != "") {
+    //    var SbookingtimeTemp = Sbookingtime.split(":");
+    //    $("#txt2SbookingtimeH").find('select').text(SbookingtimeTemp[0]);
+    //    $("#txt2SbookingtimeM").find('select').text(SbookingtimeTemp[1]);
+    //}
+   
     var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
-    if (typeof (Ebookingtime) != 'undefined' && Ebookingtime != '') {
-        $("#txt2Ebookingtime").val(Ebookingtime);
-    }
+    //if (Ebookingtime != "") {
+    //    var EbookingtimeTemp = Ebookingtime.split(":");
+    //    $("#txt2EbookingtimeH").find('select').text(EbookingtimeTemp[0]);
+    //    $("#txt2EbookingtimeM").find('select').text(EbookingtimeTemp[1]);
+    //}
+   
 }
 
 function ApproveShowUI() {
@@ -258,4 +265,22 @@ function ApproveShowUI() {
         $("div[id=lblScheduleDate]").eq(i).find('span')[0].innerText = ScheduleDate;
     }
 }
+function TimeUpdate(data) {
+    var Sbookingtime = "";
+    var Ebookingtime = "";
+    txt2SbookingtimeH = $("#txt2SbookingtimeH").find('select option:selected').text();
+    txt2SbookingtimeM = $("#txt2SbookingtimeM").find('select option:selected').text();
+    if (txt2SbookingtimeH != '' && txt2SbookingtimeM != '') {
+        Sbookingtime = txt2SbookingtimeH + ":" + txt2SbookingtimeM;
+    }
+    txt2EbookingtimeH = $("#txt2EbookingtimeH").find('select option:selected').text();
+    txt2EbookingtimeM = $("#txt2EbookingtimeM").find('select option:selected').text();
+    if (txt2EbookingtimeH != '' && txt2EbookingtimeM != '') {
+        Ebookingtime = txt2EbookingtimeH + ":" + txt2EbookingtimeM;
+    }
+
+    data.FormData.FRM077.Sbookingtime = Sbookingtime;
+    data.FormData.FRM077.Ebookingtime = Ebookingtime;
+}
+
 

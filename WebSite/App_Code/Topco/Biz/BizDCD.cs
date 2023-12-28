@@ -131,4 +131,19 @@ public class BizDCD : IBizDCD
         }
 
     }
+    /// <summary>
+    /// 取得申請人服務公司別
+    /// </summary>
+    /// <param name="Cocode"></param>
+    /// <param name="EmpNo"></param>
+    /// <returns></returns>
+    public static DataTable GetServiceCoCode(string Cocode,string EmpNo)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            string sql = string.Format(@"SELECT practice_cocode FROM dcd003$master WHERE cocode='{0}' AND empno='{1}'", Cocode, EmpNo);
+            var dt = ee.ExecuteDataTable(sql);
+            return dt;
+        }
+    }
 }
