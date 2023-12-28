@@ -385,80 +385,16 @@ function check() {
 }
 
 
-async function d1Check(data) {
-    debugger;
+//async function d1Check(data) {
+//    debugger;
 
-    if (validateMsg === undefined) return true;
-
-    var msg = '';
-    var frm218 = data['FormData']['FRM218'];
-    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
-    var frm218d1row = '';
-    for (var i = 0; i < 1000; i++) {
-        var frm218D1b = data['FormData']['FRM218_D1'][i];
-        if (frm218D1b != undefined) {
-            frm218d1row = frm218D1b['RelationRowGuid'];
-        }
-    }
-
-    for (var i = 0; i < frm218d1row; i++) {
-        
-        var frm218D1 = data['FormData']['FRM218_D1'][i];
-
-        // 1219新增-工號撈取姓名 比較系統姓名與excel
-        if (frm218D1['RemitEmpNo'] != '') {
-            let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
-            var remitEmpName = resultdata.EmpName;//系統性名
-
-            if (frm218D1['RemitEmpName'] != remitEmpName) {
-                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
-            }
-        }
-        debugger;
-        // 1219新增-比較系統部門與excel
-        if (frm218D1['RemitDeptNo'] != '') {
-            //var cocode222 = "";
-            //cocode222 = APP_EFOR_COMMON.CoCode;
-
-            // url: '../../Handlers/eForm049.ashx?method=GetEmpData&CoCode=' + cocode + '&EmpNo=' + empno,
-
-            /*let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + frm218D1['RemitDeptNo']);*/
-            let DeptNameresultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&RemitDeptNo=' + frm218D1['RemitDeptNo'] + '&cocode=' + APP_EFORM_COMMON['Cocode']);
-            var RemitDept = DeptNameresultdata.DeptName;
-
-            if (frm218D1['RemitDept'] != RemitDept) {
-                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
-            }
-        } 
-    }
-
-    //if (msg != '') alert(msg);
-
-    //return false;
-    debugger;
-    if (msg != '') {
-        alert(msg);
-        return false;
-    }
-    else {
-        return true; // 如果 msg 為空，返回 true
-    }
-
-    
-}
-
-
-
-
-//function d1Check(data) {
-
+//    if (validateMsg === undefined) return true;
 
 //    var msg = '';
 //    var frm218 = data['FormData']['FRM218'];
-
+//    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
 //    var frm218d1row = '';
 //    for (var i = 0; i < 1000; i++) {
-
 //        var frm218D1b = data['FormData']['FRM218_D1'][i];
 //        if (frm218D1b != undefined) {
 //            frm218d1row = frm218D1b['RelationRowGuid'];
@@ -466,42 +402,165 @@ async function d1Check(data) {
 //    }
 
 //    for (var i = 0; i < frm218d1row; i++) {
-//        debugger;
+
 //        var frm218D1 = data['FormData']['FRM218_D1'][i];
 
-//        //let resultdata = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+//        // 1219新增-工號撈取姓名 比較系統姓名與excel
+//        if (frm218D1['RemitEmpNo'] != '') {
+//            let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
+//            var remitEmpName = resultdata.EmpName;//系統性名
 
-//        //// Call the GetRemitEmpName method to get the employee name
-//        //var remitEmpName = resultdata.EmpName;
-
-
-//        //1219新增
-//        if (frm218D1['RemitEmpNo'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
-//            result = false;
+//            if (frm218D1['RemitEmpName'] != remitEmpName) {
+//                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
+//            }
 //        }
-//        else
-//        {
-//            let resultdata = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']);
-//            var remitEmpName = resultdata.EmpName;
+//        debugger;
+//        // 1219新增-比較系統部門與excel
+//        if (frm218D1['RemitDeptNo'] != '') {
+//            //var cocode222 = "";
+//            //cocode222 = APP_EFOR_COMMON.CoCode;
 
-//            frm218D1['RemitEmpName'] == remitEmpName;
-//            parseInt(i + 1).txtRemitEmpName.value = remitEmpName;
+//            // url: '../../Handlers/eForm049.ashx?method=GetEmpData&CoCode=' + cocode + '&EmpNo=' + empno,
 
-//            //if (remitEmpName == '') {
-//            //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
-//            //    result = false;
-//            //} else {
-//            //    // Update the RemitEmpName field with the retrieved value
-//            //    frm218D1['RemitEmpName'] = remitEmpName;
-//            //}
+//            /*let resultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + frm218D1['RemitDeptNo']);*/
+//            let DeptNameresultdata = await TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&RemitDeptNo=' + frm218D1['RemitDeptNo'] + '&cocode=' + APP_EFORM_COMMON['Cocode']);
+//            var RemitDept = DeptNameresultdata.DeptName;
+
+//            if (frm218D1['RemitDept'] != RemitDept) {
+//                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
+//            }
 //        }
-
-
 //    }
 
-//    if (msg != '') alert(msg);
+//    //if (msg != '') alert(msg);
 
-//    return msg == '';
+//    //return false;
+//    debugger;
+//    if (msg != '') {
+//        alert(msg);
+//        return false;
+//    }
+//    else {
+//        return true; // 如果 msg 為空，返回 true
+//    }
+
 
 //}
+
+function d1Check(data) {
+    debugger;
+
+    if (validateMsg === undefined) {
+        return true;
+    }
+
+    var msg = '';
+    var frm218d1row = getFrm218D1RowCount(data);
+
+    for (var i = 0; i < frm218d1row; i++) {
+        var frm218D1 = data['FormData']['FRM218_D1'][i];
+        checkRemitEmpNo(frm218D1, i, msg);
+        checkRemitDeptNo(frm218D1, i, msg);
+    }
+
+    debugger;
+
+    if (msg !== '') {
+        // 使用 window.confirm 顯示提示，只有確認按鈕
+        var confirmation = window.confirm(msg + '\n\n確定要繼續嗎？');
+        return !confirmation; // 如果用戶按了確認按鈕，返回 false；否則返回 true
+    } else {
+        return true;
+    }
+}
+
+
+
+//function d1Check(data) {
+//    debugger;
+//    return new Promise((resolve, reject) => {
+//        debugger;
+
+//        if (validateMsg === undefined) {
+//            resolve(true);
+//            return;
+//        }
+
+//        var msg = '';
+//        var frm218d1row = getFrm218D1RowCount(data);
+//        var promises = [];
+
+//        for (var i = 0; i < frm218d1row; i++) {
+//            var frm218D1 = data['FormData']['FRM218_D1'][i];
+//            promises.push(checkRemitEmpNo(frm218D1, i, msg));
+//            promises.push(checkRemitDeptNo(frm218D1, i, msg));
+//        }
+
+//        Promise.all(promises).then(() => {
+//            debugger;
+
+//            if (msg !== '') {
+//                alert(msg);
+//                resolve(false);
+//            } else {
+//                resolve(true);
+//            }
+//        });
+//    });
+//}
+
+// 其他輔助函數保持不變...
+
+// 等待檢查 RemitEmpNo 的 Promise
+function checkRemitEmpNo(frm218D1, index, msg) {
+    debugger;
+    return new Promise((resolve, reject) => {
+        if (frm218D1['RemitEmpNo'] !== '') {
+            TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + frm218D1['RemitEmpNo']).then(resultdata => {
+                var remitEmpName = resultdata.EmpName;
+
+                if (frm218D1['RemitEmpName'] !== remitEmpName) {
+                    msg += ('序號:' + parseInt(index + 1) + '' + validateMsg['check1error'] + '\n');
+                }
+
+                resolve();
+            });
+        } else {
+            resolve();
+        }
+    });
+}
+
+// 等待檢查 RemitDeptNo 的 Promise
+function checkRemitDeptNo(frm218D1, index, msg) {
+    debugger;
+    return new Promise((resolve, reject) => {
+        if (frm218D1['RemitDeptNo'] !== '') {
+            TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&RemitDeptNo=' + frm218D1['RemitDeptNo'] + '&cocode=' + APP_EFORM_COMMON['Cocode']).then(DeptNameresultdata => {
+                var RemitDept = DeptNameresultdata.DeptName;
+
+                if (frm218D1['RemitDept'] !== RemitDept) {
+                    msg += ('序號:' + parseInt(index + 1) + '' + validateMsg['check2error'] + '\n');
+                }
+
+                resolve();
+            });
+        } else {
+            resolve();
+        }
+    });
+}
+
+// Helper function to get the count of rows in FRM218_D1
+function getFrm218D1RowCount(data) {
+    var frm218d1row = 0;
+    for (var i = 0; i < 1000; i++) {
+        var frm218D1b = data['FormData']['FRM218_D1'][i];
+        if (frm218D1b !== undefined) {
+            frm218d1row = frm218D1b['RelationRowGuid'];
+        }
+    }
+    return frm218d1row;
+}
+
+

@@ -113,6 +113,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <br />
+                    <div id="error-msg"></div>
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
