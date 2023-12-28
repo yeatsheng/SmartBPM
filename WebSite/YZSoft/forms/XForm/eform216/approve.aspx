@@ -166,7 +166,7 @@
         chkAquaProd.Text = PageLangs.Get("EForm216_chkAquaProd", "水產品");
         chkPrepFood.Text = PageLangs.Get("EForm216_PrepFood", "調理品");
         chkOEM.Text = PageLangs.Get("EForm216_OEM", "代工");
-        chkprocessing.Text = PageLangs.Get("EForm216_OEM", "自製");
+        chkprocessing.Text = PageLangs.Get("EForm216_OEM1", "自製");
 
         //水產加工
         chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
@@ -358,7 +358,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform216.js?20231227001"></script>
+    <script src="../../scripts/eForm/eform216.js?20231228001"></script>
     <style>
         .pink-background {
                 background-color: #f8d7da;
@@ -453,8 +453,9 @@
                             <%=PageLangs.Get("EForm216_type", "需求類型")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
                             <aspxform:XCheckBox ID="chkprocessing" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
+                            <aspxform:XCheckBox ID="chkOEM" runat="server" checkedValue="1" class="form-check-input" Enabled="false"/>
+                            
                             <aspxform:XTextBox ID="hidOEM" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
                            <aspxform:XTextBox ID="hidprocessing" runat="server" HiddenInput="true" style="text-align:Left;display: none;"></aspxform:XTextBox>   
 
