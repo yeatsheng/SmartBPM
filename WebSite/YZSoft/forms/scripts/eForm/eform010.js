@@ -1103,7 +1103,11 @@ function ReturnDateformat(val, e, target) {
     if (bpStation == 'FINISH') {
         $('#divReturnDate').show();
         $('#dtpReturnDate').show();
-        $('#lblReturnDate').hide();
+        $('#divlblReturnDate').hide();
+    }
+    debugger
+    if (bpStation == '') {
+        $('#divlblReturnDate').hide();
     }
 
 }

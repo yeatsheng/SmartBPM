@@ -381,9 +381,12 @@
                         </div>
 
                         <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-12 tr-box AlignL">
+                            <div class="col-5 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpReturnDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <aspxform:XLabel ID="lblReturnDate" runat="server"></aspxform:XLabel>
+                               
+                            </div>
+                             <div class="col-5 ContentB" id="divlblReturnDate">
+                                 <aspxform:XLabel ID="lblReturnDate" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
