@@ -147,7 +147,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform208.js?20231227001"></script>
+    <script src="../../scripts/eForm/eform208.js?20231227002"></script>
 </head>
 <body>
     <form runat="server">
@@ -461,7 +461,7 @@
                     </div>
 
 
-                    <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" ></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>

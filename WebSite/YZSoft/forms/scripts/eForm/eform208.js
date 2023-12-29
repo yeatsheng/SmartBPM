@@ -62,7 +62,8 @@ function validation(data) {
     $("div[id=lblUnitDirectorTitle]").find('span').removeClass('font-red');
 
     $("div[id=lblCustomerFeedbackTitle]").find('span').removeClass('font-red');
-    $("div[id=lblQuestionResponseTitle]").find('span').removeClass('font-red');
+    $("div[id=lblQuestionResponseTitle1]").find('span').removeClass('font-red');
+    $("div[id=lblQuestionResponseTitle2]").find('span').removeClass('font-red');
     $("div[id=lblExceptionHandlingTitle]").find('span').removeClass('font-red');
     $("#rblExceptionHandling1Title").removeClass('font-red');
     $("div[id=lblQuestionTitle]").find('span').removeClass('font-red');
@@ -103,7 +104,8 @@ function validation(data) {
     } else if (BpStation == 'D' && frm208['QuestionResponse'] == '') {
         msg += (validateMsg['lblQuestionResponseValue'] + '\n');
         result = false;
-        $("div[id=lblQuestionResponseTitle]").find('span').addClass('font-red');
+        $("div[id=lblQuestionResponseTitle1]").find('span').addClass('font-red');
+        $("div[id=lblQuestionResponseTitle2]").find('span').addClass('font-red');
         //反映事項回覆為必填！
     } else if (BpStation == 'I' && frm208['CustomerFeedback'] == '') {
         msg += (validateMsg['lblCustomerFeedbackValue'] + '\n');
@@ -238,6 +240,7 @@ function initUI() {
     $('#txtShippingDesc input').prop('disabled', true);
     $('#txtOtherDesc input').prop('disabled', true);
 
+    if (agent.FormTablesByName['APP_EFORM_COSIGN'].Rows.length == 0) $('#divSelectCoSign').addClass('d-none');
 }
 
 function initLoadBP_L() {
