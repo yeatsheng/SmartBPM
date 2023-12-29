@@ -118,7 +118,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204010"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204011"></script>
 </head>
 <body>
     <form runat="server">
@@ -352,9 +352,24 @@
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);
-                } 
+                }
                 $('#txtLeeamt input').on('blur', function () {
                     checkLeeamt(this);
+                })
+
+                $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
+                    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
+                    if ($this.find('input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
+                        $($this).parent().parent().find('#ddlAsType select').val('');
+                        $($this).parent().parent().find('#hidAsNo input').val('');
+                        $($this).parent().parent().find('#txtAsDesc input').val('');
+                        $($this).parent().parent().find('#txtLeeamt input').val('');
+                        $($this).parent().parent().find('#dtpGetDate input').val('');
+                        $($this).parent().parent().find('#txtKeepUser input').val('');
+                        $($this).parent().parent().find('#txtKeepUserName input').val('');
+                        $($this).parent().parent().find('#txtKeepUserInfo input').val('');
+                        $($this).parent().parent().find('#txtStorage input').val('');
+                    }
                 })
             });
         </script>
