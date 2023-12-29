@@ -120,11 +120,6 @@
                               <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
                               <aspxform:XDropDownList ID="txt2EbookingtimeM" runat="server" CssClass="w-10"/>
 
-
-                            <%-- <input type="time" id="txt2Sbookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,1)">
-                          
-                              <input type="time" id="txt2Ebookingtime" class="form-control" style="width:145px;height:auto" onchange="TimeChange(this,2)">--%>
-
                              <aspxform:XTextBox ID="hidSbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidEbookingtime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>
