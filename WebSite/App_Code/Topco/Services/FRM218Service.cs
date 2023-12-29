@@ -28,7 +28,6 @@ public class FRM218Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form218Data formData)
     {
-        //var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
@@ -49,10 +48,6 @@ public class FRM218Service
     ORDER BY empno
 ", cocode);
 
-
-        //Select empno, empnamec from dcd003 where cocode ={ 公司別}
-        //and estatus<>'3' and(quitdate is null or quitdate >= to_char(last_day(add_months(sysdate, -2)) + 1, 'yyyyMMdd')) order by empno;
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
@@ -70,9 +65,6 @@ public class FRM218Service
     ORDER BY deptno
 ", cocode);
 
-
-        //Select empno, empnamec from dcd003 where cocode ={ 公司別}
-        //and estatus<>'3' and(quitdate is null or quitdate >= to_char(last_day(add_months(sysdate, -2)) + 1, 'yyyyMMdd')) order by empno;
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
@@ -107,7 +99,6 @@ ORDER BY SORTNO
                                WHERE (COCODE = '{0}' AND EMPNO = '{1}') OR (COCODE = '{0}' AND DEPTNO = '{2}' AND NULLIF(EMPNO, '') IS NULL)
         ", cocode, empno, DEPTNO);
 
-            //var sqlParams = new { CoCode = cocode, Empno = empno, ApplyDate = date };
             var dt = ee.ExecuteDataTable(sql);
             if (dt.Rows.Count > 0)
             {
@@ -133,13 +124,6 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
     ORDER BY m1.deptno
 ", cocode);
 
-        //var sql = @"
-        //    select m1.cocode,m1.coabbv,m2.deptno,m2.deptabbv,m1.coabbv ||'(' || m1.cocode||')' || m2.deptabbv || '('||m2.deptno||')' as text
-        //    from dcd001$master m1
-        //    inner join dcd002$master m2 on m1.cocode = m2.cocode 
-        //    where m1.eip_active = 'Y' and m2.status = '1' and m2.pdeptno is not null
-        //    order by m2.cocode,m2.deptno
-        //";
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
@@ -173,9 +157,6 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
                        and (quitdate is null or quitdate>= to_char(last_day(add_months(sysdate,-2))+1,'yyyyMMdd'))
         ", empno);
 
-
-        //select empno,empnamec from dcd003 where cocode={公司別} and estatus<>'3' and (quitdate is null or quitdate>= to_char(last_day(add_months(sysdate,-2))+1,'yyyyMMdd')) and empno={Excel工號};
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var result = ee.ExecuteScalar(sql);
@@ -192,7 +173,6 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
                        
         ", deptno,cocode);
 
-        //select deptno,deptabbv from dcd002 where cocode={公司別} and status='1' and deptno={Excel部門代碼} ;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var result = ee.ExecuteScalar(sql);

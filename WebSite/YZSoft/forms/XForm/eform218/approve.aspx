@@ -26,7 +26,7 @@
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
-        //hfBpStation.Value = bpStation;
+        hfBpStation.Value = bpStation;
         if (bpStation == "C" || bpStation == "FINISH" || bpStation == "")
         {
 
@@ -37,7 +37,7 @@
         else {
             div1.Visible = false;
             XExcelDataExportButton1.Visible = false;
-            XExcelDataExportButton1.ToolTip = "2023檔案下載";
+            //XExcelDataExportButton1.ToolTip = "檔案下載";
         }
 
         lblYM.XDataBind = lblYM.GetBPMBindingString(masterTable);
@@ -72,7 +72,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231206001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231229001"></script>
     
 </head>
 <body id="table1">
@@ -188,14 +188,16 @@
 
 
                     
-                    
-                    <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <div class="mt-4">
+                        <!-- 各表單內容 -->
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
                         <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    </div>
+                    
                 </div>
             </SECTION>
             <FOOTER>
@@ -219,13 +221,16 @@
 		};
 
         TOPCO.FnBeforeSubmit = function (data) {
-            debugger;
+            
 		//送件前事件
             return approveDoTransaction(data);
 		};
 		
-		TOPCO.FnsReady.push(function () {
+        TOPCO.FnsReady.push(function () {
+                debugger;
 			//表單載入後事件
+            var bpStation = $("#hfBpStation").val();
+
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -236,19 +241,11 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
 		};
-    </script>
+        </script>
     </form>
 
     <script type="text/javascript">
         $(document).ready(function () {
-
-            //debugger;
-            ////獲取元素的值
-            //var lblYMElement = $('#lblYM');
-            //var valueToExport = lblYMElement.find('.yz-xform-field-label').text();
-
-            ////設置XExcelDataExportButton1的ToolTip
-            //XExcelDataExportButton1.ToolTip = valueToExport;
 
             //必填欄位
             validateMsg = {

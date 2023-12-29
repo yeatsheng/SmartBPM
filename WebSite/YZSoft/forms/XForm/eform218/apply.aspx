@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231228001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231229001"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -254,25 +254,22 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
+
+        setInterval(function () {
+            calculateTotal();
+
+        }, 1000);
+
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
             calculateTotal();//總計
-            //d1Check(data);//檢查編號及中文
-            //return d1CheckTest(data);
             return applyDoTransaction(data);
-
-
-
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
             calculateTotal();
-            //d1Check(data);
-            debugger;
-            //return d1CheckTest(data);
             return applyDoTransaction(data);
-           
 		}
 		
         TOPCO.FnsReady.push(function () {
