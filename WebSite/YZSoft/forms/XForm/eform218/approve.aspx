@@ -265,6 +265,7 @@
 
                 check1error: '<%= PageLangs.Get("eform218_check1error","excel姓名與系統姓名不一致") %>',
                 check2error: '<%= PageLangs.Get("eform218_check2error","excel部門名稱與系統部門名稱不一致") %>',
+                check3error: '<%= PageLangs.Get("eform218_check3error","請檢查登入公司別與明細中部門是否符合") %>',
             };
         });
     </script>
