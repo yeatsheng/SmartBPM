@@ -24,10 +24,16 @@ function applyDoTransaction(data) {
         var remitDept = frm218_D1[i]['RemitDept'];
         var resultData1 = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetDeptName&newcocode=' + remitDeptNo + '&cocode=' + cocodeVal);
         var deptName = resultData1.DeptName;
-
-        if (remitDept !== deptName) {
+        if (deptName == "") {//新增檢查登入公司別與匯入d1明細的部門是否符合
+            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check3error'] + '\n');
+            result = false;
+        }
+        else if (remitDept !== deptName) {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
             result = false;
+        }
+        else {
+
         }
     }
     

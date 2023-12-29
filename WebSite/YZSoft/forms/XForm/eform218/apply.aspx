@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231229001"></script>
+    <script src="../../scripts/eForm/eform218.js?20231229002"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -305,6 +305,7 @@
 
                 check1error: '<%= PageLangs.Get("eform218_check1error","excel姓名與系統姓名不一致") %>',
                 check2error: '<%= PageLangs.Get("eform218_check2error","excel部門名稱與系統部門名稱不一致") %>',
+                check3error: '<%= PageLangs.Get("eform218_check3error","請檢查登入公司別與部門是否符合") %>',
             };
         });
     </script>
