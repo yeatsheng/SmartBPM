@@ -240,7 +240,6 @@ function initUI() {
     $('#txtShippingDesc input').prop('disabled', true);
     $('#txtOtherDesc input').prop('disabled', true);
 
-    if (agent.FormTablesByName['APP_EFORM_COSIGN'].Rows.length == 0) $('#divSelectCoSign').addClass('d-none');
 }
 
 function initLoadBP_L() {
