@@ -80,10 +80,12 @@ public class BizDCD : IBizDCD
         {
             try
             {
-                dt = ee.ExecuteDataTable(string.Format(@"select cocode, empno, empnamec, location, quitdate, estatus 
+                var sqlParams = new { CoCode = cocode, EmpNo = empno };
+                string sql = string.Format(@"select cocode, empno, empnamec, location, quitdate, estatus 
                              from dcd003 
-                             where cocode='{0}' and empno='{1}' and empno not like 'T%' and empno not like 'A%' 
-                             and estatus <> '3' and (quitdate='' or quitdate is null)", cocode, empno));
+                             where cocode=:CoCode and empno=:EmpNo and empno not like 'T%' and empno not like 'A%' 
+                             and estatus <> '3' and (quitdate='' or quitdate is null)");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
 
                 if (dt != null && dt.Rows.Count > 0)
                 {
@@ -109,8 +111,10 @@ public class BizDCD : IBizDCD
         if (!string.IsNullOrEmpty(empno))
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-            {   
-                return ee.ExecuteScalar(string.Format(@"select cocode from groupmember where empno = '{0}' ", empno)) as string;
+            {
+                var sqlParams = new { EmpNo = empno };
+                string sql = string.Format(@"select cocode from groupmember where empno =:EmpNo");
+                return ee.ExecuteScalar(sql, sqlParams) as string;
             }
         }
         return null;
@@ -125,8 +129,10 @@ public class BizDCD : IBizDCD
     public static string GetLeaderByDeptno(string cocode, string deptno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {  
-            object value = ee.ExecuteScalar(string.Format(@"select leader from dcd002$master where cocode='{0}' and deptno='{1}' ", cocode, deptno));
+        {
+            var sqlParams = new { CoCode = cocode, DeptNo = deptno };
+            string sql = string.Format(@"select leader from dcd002$master where cocode=:CoCode and deptno=:DeptNo");
+            object value = ee.ExecuteScalar(sql, sqlParams);
             return value == null || value is DBNull ? string.Empty : value.ToString();
         }
 
@@ -141,8 +147,9 @@ public class BizDCD : IBizDCD
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            string sql = string.Format(@"SELECT practice_cocode FROM dcd003$master WHERE cocode='{0}' AND empno='{1}'", Cocode, EmpNo);
-            var dt = ee.ExecuteDataTable(sql);
+            var sqlParams = new { CoCode = Cocode, EmpNo = EmpNo };
+            string sql = string.Format(@"SELECT practice_cocode FROM dcd003$master WHERE cocode=:CoCode AND empno=:EmpNo");
+            var dt = ee.ExecuteDataTable(sql, sqlParams);
             return dt;
         }
     }

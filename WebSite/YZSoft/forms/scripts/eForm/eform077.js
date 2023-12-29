@@ -212,7 +212,6 @@ function GetFormatDate(val, stre, el) {
 }
 
 function ApplyShowUI() {
-    debugger;
     var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
     var count = grid.Blocks.length;
     if (count > 1) {
@@ -235,19 +234,41 @@ function ApplyShowUI() {
         $("#dtpEbookingDate input").val(Today);
     }
     var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
-    //if (Sbookingtime != "") {
-    //    var SbookingtimeTemp = Sbookingtime.split(":");
-    //    $("#txt2SbookingtimeH").find('select').text(SbookingtimeTemp[0]);
-    //    $("#txt2SbookingtimeM").find('select').text(SbookingtimeTemp[1]);
-    //}
-   
+    if (Sbookingtime != "") {
+        var SbookingtimeTemp = Sbookingtime.split(":");
+        var countH = $("#txt2SbookingtimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txt2SbookingtimeH select").get(0).options[i].text == SbookingtimeTemp[0]) {
+                $("#txt2SbookingtimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txt2SbookingtimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txt2SbookingtimeM select").get(0).options[i].text == SbookingtimeTemp[1]) {
+                $("#txt2SbookingtimeM select").get(0).options[i].selected = true;
+            }
+        }
+        
+    }
+    
     var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
-    //if (Ebookingtime != "") {
-    //    var EbookingtimeTemp = Ebookingtime.split(":");
-    //    $("#txt2EbookingtimeH").find('select').text(EbookingtimeTemp[0]);
-    //    $("#txt2EbookingtimeM").find('select').text(EbookingtimeTemp[1]);
-    //}
-   
+    if (Ebookingtime != "") {
+        var EbookingtimeTemp = Ebookingtime.split(":");
+        var countH = $("#txt2EbookingtimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txt2EbookingtimeH select").get(0).options[i].text == EbookingtimeTemp[0]) {
+                $("#txt2EbookingtimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txt2EbookingtimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txt2EbookingtimeM select").get(0).options[i].text == EbookingtimeTemp[1]) {
+                $("#txt2EbookingtimeM select").get(0).options[i].selected = true;
+            }
+        }
+
+    }
+  
 }
 
 function ApproveShowUI() {

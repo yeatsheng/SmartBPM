@@ -77,35 +77,86 @@ public class FRM077Service
             IEnumerable<string> BPRoleUsersEnumerable = _procSrv.GetBPRoleUsers(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1");
             foreach (var item in BPRoleUsersEnumerable)
             {
-                UsersTemp.Add(item);
+                if (!string.IsNullOrEmpty(item))
+                {
+                    UsersTemp.Add(item);
+                }             
             }
             //(2)崇越秘書
-            UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1"));
+            var Return_Assist1 = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Return_Assist1");
+            if (!string.IsNullOrEmpty(Return_Assist1))
+            {
+                UsersTemp.Add(Return_Assist1);
+            }
             //(3)崇越人事承辦
-            UsersTemp.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2"));
+            var HR_Assist2=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "HR_Assist2");
+            if (!string.IsNullOrEmpty(HR_Assist2))
+            {
+                UsersTemp.Add(HR_Assist2);
+            }
             //(4)崇越會計一部(00221)主管
-            UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00221"));
+            var Dept00221=BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00221");
+            if (!string.IsNullOrEmpty(Dept00221))
+            {
+                UsersTemp.Add(Dept00221);
+            }
             //(5)崇越會計二部(00222)主管
-            UsersTemp.Add(BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00222"));
-          
+            var Dept00222= BizDCD.GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, "00222");
+            if (!string.IsNullOrEmpty(Dept00222))
+            {
+                UsersTemp.Add(Dept00222);
+            }
+
             if (cocode != "")
             {
                 //(6)服務公司別不為空
-                UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "HR_Assist2"));
-                UsersTemp.Add(_procSrv.GetBPRoleUser(cocode, "Account_Admin"));
+                var HR_Assist2Temp=_procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+                if (!string.IsNullOrEmpty(HR_Assist2Temp))
+                {
+                    UsersTemp.Add(HR_Assist2Temp);
+                }
+                var Account_Admin=_procSrv.GetBPRoleUser(cocode, "Account_Admin");
+                if (!string.IsNullOrEmpty(Account_Admin))
+                {
+                    UsersTemp.Add(Account_Admin);
+                }
             }
             else// (7) 服務公司別為空
             {
-                UsersTemp.Add(_procSrv.GetBPRoleUser("T", "HR_Assist2"));
-                UsersTemp.Add(BizDCD.GetLeaderByDeptno("T", "S3010"));
-                UsersTemp.Add(_procSrv.GetBPRoleUser("Z", "HR_Assist2"));
-                UsersTemp.Add(BizDCD.GetLeaderByDeptno("Z", "Z0001"));
+                var HR_Assist2T=_procSrv.GetBPRoleUser("T", "HR_Assist2");
+                if (!string.IsNullOrEmpty(HR_Assist2T))
+                {
+                    UsersTemp.Add(HR_Assist2T);
+                }
+                var S3010=BizDCD.GetLeaderByDeptno("T", "S3010");
+                if (!string.IsNullOrEmpty(S3010))
+                {
+                    UsersTemp.Add(S3010);
+                }
+                var HR_Assist2Z=_procSrv.GetBPRoleUser("Z", "HR_Assist2");
+                if (!string.IsNullOrEmpty(HR_Assist2Z))
+                {
+                    UsersTemp.Add(HR_Assist2Z);
+                }
+               var Z0001=BizDCD.GetLeaderByDeptno("Z", "Z0001");
+                if (!string.IsNullOrEmpty(Z0001))
+                {
+                    UsersTemp.Add(Z0001);
+                }
             }
         }
         else
         {
-            UsersTemp.Add(_procSrv.GetBPRoleUser("Z", "HR_Assist2"));
-            UsersTemp.Add(BizDCD.GetLeaderByDeptno("Z", "Z0001"));
+           var HR_Assist2Z=_procSrv.GetBPRoleUser("Z", "HR_Assist2");
+            if (!string.IsNullOrEmpty(HR_Assist2Z))
+            {
+                UsersTemp.Add(HR_Assist2Z);
+            }
+            var Z0001 = BizDCD.GetLeaderByDeptno("Z", "Z0001");
+            if (!string.IsNullOrEmpty(Z0001))
+            {
+                UsersTemp.Add(Z0001);
+            }
         }
 
         List<string> UsersList =UsersTemp.Distinct().ToList();
