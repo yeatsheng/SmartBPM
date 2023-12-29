@@ -139,8 +139,8 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-50">
+                            <div class="col-10 ContentB">
+                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -310,6 +310,10 @@
             .TBborder {
                 margin-top: -1px !important;
             }
+              .tbAuto {
+                height: 38.6px !important
+            }
+
         </style>
 
         <script type="text/javascript">
