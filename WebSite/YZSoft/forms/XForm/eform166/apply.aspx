@@ -12,6 +12,8 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
+
 <script runat="server">
 
     public string DB165ApplyEmpno { get; set; }
@@ -91,16 +93,13 @@
             lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-          //  lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
-         attFileID.XDataBind =  DB165.Rows[0]["PT_ManualFileID"].ToString();//attFileID.GetBPMBindingString(tableName: "FRM165_D1", colName: "PT_ManualFileID");
-          //  attFileID.Text= DB165.Rows[0]["PT_ManualName"].ToString();
-           // attFileID.Enabled = false;
+
+            ucFileDownload.Fileid= DB165.Rows[0]["PT_ManualFileID"].ToString();
             DB165ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB165ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
-           
+
         }
-        
- 
+
         var ROCurrency = srv.GetROCurrency();
         ddlPT_ROCurrencyID.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
@@ -112,22 +111,22 @@
                     CurrencyName=PageLangs.Get("eform166_TWD", "新台幣");
                     break;
                 case "美金":
-                     CurrencyName=PageLangs.Get("eform166_USD", "美金");
+                    CurrencyName=PageLangs.Get("eform166_USD", "美金");
                     break;
                 case "人民幣":
-                     CurrencyName=PageLangs.Get("eform166_CNY", "人民幣");
+                    CurrencyName=PageLangs.Get("eform166_CNY", "人民幣");
                     break;
                 case "歐元":
-                     CurrencyName=PageLangs.Get("eform166_EUR", "歐元");
+                    CurrencyName=PageLangs.Get("eform166_EUR", "歐元");
                     break;
                 case "日圓":
-                     CurrencyName=PageLangs.Get("eform166_JPY", "日圓");
+                    CurrencyName=PageLangs.Get("eform166_JPY", "日圓");
                     break;
                 case "韓圜":
-                     CurrencyName=PageLangs.Get("eform166_KRW", "韓圜");
+                    CurrencyName=PageLangs.Get("eform166_KRW", "韓圜");
                     break;
                 case "新加坡幣":
-                     CurrencyName=PageLangs.Get("eform166_SGD", "新加坡幣");
+                    CurrencyName=PageLangs.Get("eform166_SGD", "新加坡幣");
                     break;
                 default:
                     break;
@@ -169,7 +168,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20231114"></script>
+    <script src="../../scripts/eForm/eform166.js?20240102"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -255,9 +254,8 @@
 
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
-                                    <%--<aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> --%>
+                                <td class="col-10 TBborder text-left align-middle">                                  
+                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
