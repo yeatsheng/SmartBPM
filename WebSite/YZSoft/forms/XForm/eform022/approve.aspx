@@ -35,6 +35,10 @@
         lblApplyEmpPraCoCode.XDataBind = lblApplyEmpPraCoCode.GetBPMBindingString(masterTable);
         lblApplyEmpPraCoCode.Text = LoginUser.Practice_Cocode;
 
+        hidHasClassA.XDataBind = hidHasClassA.GetBPMBindingString(masterTable);
+        hidHasClassB.XDataBind = hidHasClassB.GetBPMBindingString(masterTable);
+        hidHasClassC.XDataBind = hidHasClassC.GetBPMBindingString(masterTable);
+        
         //明細表
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
@@ -115,6 +119,9 @@
 
                     <div class="mt-4">
                         <aspxform:XLabel ID="lblApplyEmpPraCoCode" runat="server" Visible="false"></aspxform:XLabel>
+                        <aspxform:XTextBox ID="hidHasClassA" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidHasClassB" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="hidHasClassC" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                         <%--申請類別--%>
                         <div class="row TBborder " runat="server">
