@@ -160,10 +160,77 @@ public class FRM010Service
             }
         }
 
+        //文件信質為以下條件增加該公司董事長
+        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        {
+            if (formData.APP_EFORM_COMMON.Cocode == "P")
+            {
+                if (formData.FRM010.DocumentTypeId == "7" || formData.FRM010.DocumentTypeId == "9" || formData.FRM010.DocumentTypeId == "10")
+                {
+
+                }
+                else
+                {                    
+                    appendUserId += originalChairman + ";";
+                }
+            }
+            if (formData.APP_EFORM_COMMON.Cocode == "J10")
+            {
+                if (formData.FRM010.SealTypeId == "11")
+                {
+
+                }
+                else
+                {
+                    appendUserId += originalChairman + ";";
+                }
+            }
+            if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
+            {
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                {
+                    appendUserId += originalChairman + ";";
+                }
+                else
+                {
+
+                }
+            }
+            if (formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+            {
+                //銀行往來合同(Z.14)
+                if (formData.FRM010.DocumentTypeId == "Z.14")
+                {
+                    appendUserId += originalChairman + ";";
+                }
+            }
+        }
+        else
+        {
+
+            if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
+            {
+                if ((formData.FRM010.IsGroupProject.Equals("1") && formData.APP_EFORM_COMMON.Cocode == "A")) //選擇「集團專案」已有加簽崇越董事長，碰到A公司不用再處理避免重複
+                {
+                }
+                else
+                {
+                    appendUserId += originalChairman + ";";
+                }
+            }
+        }
+
         //有選擇「集團專案」：加簽崇越董事長
         if (formData.FRM010.IsGroupProject.Equals("1"))
         {
-            appendUserId = masterChairman;
+            if (!string.IsNullOrEmpty(appendUserId))
+            {
+                appendUserId += masterChairman+";";
+            }
+            else
+            {
+                appendUserId += masterChairman;
+            }
         }
         else
         {
@@ -179,65 +246,7 @@ public class FRM010Service
         var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
 
-        //文件信質為以下條件增加該公司董事長
-        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
-        {
-            if (formData.APP_EFORM_COMMON.Cocode == "P")
-            {
-                if (formData.FRM010.DocumentTypeId == "7" || formData.FRM010.DocumentTypeId == "9" || formData.FRM010.DocumentTypeId == "10")
-                {
-
-                }
-                else
-                {
-                    foodchainuserlist.Add(originalChairman);
-                }
-            }
-            if (formData.APP_EFORM_COMMON.Cocode == "J10")
-            {
-                if (formData.FRM010.SealTypeId == "11")
-                {
-
-                }
-                else
-                {
-                    foodchainuserlist.Add(originalChairman);
-                }
-            }
-            if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
-            {
-                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
-                {
-                    foodchainuserlist.Add(originalChairman);
-                }
-                else
-                {
-
-                }
-            }
-            if (formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
-            {
-                //銀行往來合同(Z.14)
-                if (formData.FRM010.DocumentTypeId == "Z.14")
-                {
-                    foodchainuserlist.Add(originalChairman);
-                }
-            }
-        }
-        else
-        {
-
-            if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
-            {
-                if ((formData.FRM010.IsGroupProject.Equals("1") && formData.APP_EFORM_COMMON.Cocode == "A")) //選擇「集團專案」已有加簽崇越董事長，碰到A公司不用再處理避免重複
-                {
-                }
-                else
-                {
-                    foodchainuserlist.Add(originalChairman);
-                }
-            }
-        }
+       
         //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
         {
