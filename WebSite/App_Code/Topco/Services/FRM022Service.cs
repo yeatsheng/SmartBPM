@@ -78,8 +78,7 @@ public class FRM022Service
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10)
         //且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
-        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10")
-            && formData.FRM022.HasClassA == "N" && formData.FRM022.HasClassC == "N" && formData.FRM022.HasClassB == "Y")
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassB == "Y")
         {
             Users.Remove(groupChairman);
         }
@@ -100,6 +99,7 @@ public class FRM022Service
         var BPRoleID = "CEO"; //1.預設簽核角色CEO
         var bpChainId = "supers-5";//協理
         List<string> Users = new List<string>();
+        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID).Split(';').ToList();
         //2.若申請類別ApplyType = 5(調撥移轉)，則取得簽核至協理層級的最後一人
         if (formData.FRM022.ApplyType == "5")
         {
@@ -107,7 +107,20 @@ public class FRM022Service
         }
         else
         {
-            Users = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID).Split(';').ToList();
+            Users = CEO;
+        }
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 簽核角色(CEO)不是集董
+        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !CEO.Equals(directLeader))
+        {
+            Users.Remove(groupChairman);
+        }
+        //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管不是集董 且 ((表單公司別 =J10或 主表{ApplyEmpPraCoCode})=J10) 且 主表{HasClassB}=Y
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) &&
+            (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassB == "Y")
+        {
+            Users.Remove(groupChairman);
         }
 
         var nextUsers = string.Join(";", Users.ToArray());

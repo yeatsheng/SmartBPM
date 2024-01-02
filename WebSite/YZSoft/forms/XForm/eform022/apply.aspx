@@ -362,6 +362,8 @@
                 })
 
                 $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
+
+                    //$('#hidAsNo input').val($('#tableD1').find('tr #divAtcAsNoData:eq(' + 0 + ') input[id *= _txt_Text]').val('3333'));
                     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
                     if ($this.find('input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
                         $($this).parent().parent().find('#ddlAsType select').val('');
@@ -373,6 +375,8 @@
                         $($this).parent().parent().find('#txtKeepUserName input').val('');
                         $($this).parent().parent().find('#txtKeepUserInfo input').val('');
                         $($this).parent().parent().find('#txtStorage input').val('');
+                    } else {
+
                     }
                 })
             });
