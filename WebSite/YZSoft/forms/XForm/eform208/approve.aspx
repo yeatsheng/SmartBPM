@@ -92,7 +92,7 @@
             atcGlobalUser.XDataBindText = atcGlobalUser.GetBPMBindingString(tableName: masterTable, colName: "UnitDirectorName");//指派權責單位主管
             atcGlobalUser.XDataBindValue = atcGlobalUser.GetBPMBindingString(tableName: masterTable, colName: "UnitDirector");
             txtQuestionDesc.XDataBind = txtQuestionDesc.GetBPMBindingString(masterTable);
-              foreach (AutoCompleteColumn column in atcGlobalUser.Columns)
+            foreach (AutoCompleteColumn column in atcGlobalUser.Columns)
             {
                 column.Title = PageLangs.Get(string.Format("eform208_atcGlobalUser{0}", column.BaseFieldName), column.Title);
             }
@@ -212,7 +212,7 @@
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
-            //uceFormComment.Visible = false;
+            uceFormComment.Visible = false;
         }
         uceFormFileUpload.IsShowUploader = true;//顯示上傳者
         uceFormFileUpload.IsShowUploadTime = true;//顯示上傳時間
