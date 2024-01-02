@@ -50,7 +50,7 @@
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
         UcAtcAsNoInfo.CoCode = LoginUser.CoCode;
-        hidAsNo.XDataBind = hidAsNo.GetBPMBindingString(d1Table);
+        txtAsNo.XDataBind = txtAsNo.GetBPMBindingString(d1Table);
 
         lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");
 
@@ -62,7 +62,7 @@
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "B"), "B類 – 一般資產"), "B"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "C"), "C類 – 租賃資產"), "C"));
         hidAsTypeName.HiddenExpress = string.Format("javascript('AsTypeValueChange',{0})", ddlAsType.XDataBind);
-        hidAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlApplyType.XDataBind);
+        txtAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlApplyType.XDataBind);
 
 
 
@@ -118,7 +118,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204011"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204012"></script>
 </head>
 <body>
     <form runat="server">
@@ -197,7 +197,15 @@
                                                 <div id="divAtcAsNoData" class=" w-100 d-flex align-items-center">
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                 </div>
-                                                <aspxform:XTextBox ID="hidAsNo" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                            </div>
+                                            <div class="col-6 ContentB">
+                                                <div class="d-flex justify-content-start align-items-center mr-2">
+                                                    <input class="form-check-input m-0" type="checkbox" value="1" name="chkCheckNoAsNo" onclick="GetCheckNoAsNo(this)">
+                                                    <label class="form-check-label ml-4" for="chkCheckNoAsNo">
+                                                        <%= PageLangs.Get("eform022_chkCheckNoAsNo","查無資產編號") %>
+                                                    </label>
+                                                </div>
+                                                <aspxform:XTextBox ID="txtAsNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--資產類別、資產名稱--%>
@@ -310,10 +318,10 @@
             .TBborder {
                 margin-top: -1px !important;
             }
-              .tbAuto {
+
+            .tbAuto {
                 height: 38.6px !important
             }
-
         </style>
 
         <script type="text/javascript">
@@ -362,12 +370,10 @@
                 })
 
                 $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
-
-                    //$('#hidAsNo input').val($('#tableD1').find('tr #divAtcAsNoData:eq(' + 0 + ') input[id *= _txt_Text]').val('3333'));
                     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
                     if ($this.find('input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
                         $($this).parent().parent().find('#ddlAsType select').val('');
-                        $($this).parent().parent().find('#hidAsNo input').val('');
+                        $($this).parent().parent().find('#txtAsNo input').val('');
                         $($this).parent().parent().find('#txtAsDesc input').val('');
                         $($this).parent().parent().find('#txtLeeamt input').val('');
                         $($this).parent().parent().find('#dtpGetDate input').val('');
@@ -375,10 +381,9 @@
                         $($this).parent().parent().find('#txtKeepUserName input').val('');
                         $($this).parent().parent().find('#txtKeepUserInfo input').val('');
                         $($this).parent().parent().find('#txtStorage input').val('');
-                    } else {
-
-                    }
+                    }  
                 })
+
             });
         </script>
     </form>

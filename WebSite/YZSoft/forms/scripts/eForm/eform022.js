@@ -8,7 +8,13 @@
         var changeKeepUser = $($('#txtKeepUserInfo input')[i]).val();
         if (KeepUser == changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = null;
         if (KeepUser != changeKeepUser) frm022_D1[i]['ChangedKeepUser'] = changeKeepUser;
-        data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val();//避免自動完成值消失
+        if ($($("input[name=chkCheckNoAsNo] ")[i]).prop('checked')) {
+            data['FormData']['FRM022_D1'][i]['AsNo'] = $($('#txtAsNo input')[i]).val();
+        } else {
+            data['FormData']['FRM022_D1'][i]['AsNo'] = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val();//避免自動完成值消失
+        }
+        data['FormData']['FRM022_D1'][i]['CheckNoAsNo'] = $($("input[name=chkCheckNoAsNo] ")[i]).prop('checked');
+
     }
 
 
@@ -130,12 +136,7 @@ function validationD1(data) {
                 msg += (validateMsg['atcAsNoTitleValue'] + '\n');
                 $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
-            }
-            else if ($('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
-                msg += (validateMsg['atcAsNoTitleValue'] + '\n');
-                $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
-                if (msg != '') return msg;
-            }
+            }  
             if (frm022_D1[i]['AsType'].length == 0) {//資產類別
                 msg += (validateMsg['ddlAsTypeValue'] + '\n');
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
@@ -200,7 +201,7 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         var text = $($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();
         $($this).parent().parent().find('#hidAsTypeName input').val(text);
 
-        $($this).parent().parent().find('#hidAsNo input').val(row.ASNO);
+        $($this).parent().parent().find('#txtAsNo input').val(row.ASNO);
         $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);
         $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT);
         var getdate = '';
@@ -213,10 +214,11 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
 
         $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);
+        $($this).parent().find('#txtAsNo input').val('');
 
     } else {
         $($this).parent().parent().find('#ddlAsType select').val('');
-        $($this).parent().parent().find('#hidAsNo input').val('');
+        $($this).parent().parent().find('#txtAsNo input').val('');
         $($this).parent().parent().find('#txtAsDesc input').val('');
         $($this).parent().parent().find('#txtLeeamt input').val('');
         $($this).parent().parent().find('#dtpGetDate input').val('');
@@ -239,11 +241,27 @@ function initD1AutoComplete(data) {
         var realId = TOPCO.resetAutoComplete($table, rownum);
         if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
 
-        $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
-        $($("div[id=hidAsNo] ")[i]).find('input').val(data[i].AsNo);
+        var CheckNoAsNo = data[i].CheckNoAsNo;
+        $($("div[id=txtAsNo] ")[i]).find('input').prop('disabled', true);
+        if (CheckNoAsNo) {
+            $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').prop('disabled', true);
+            $($("input[name=chkCheckNoAsNo] ")[i]).prop('checked', CheckNoAsNo);
+            $($("div[id=txtAsNo] ")[i]).find('input').prop('disabled', false);
+            $($("div[id=txtAsNo] ")[i]).find('input').val(data[i].AsNo);
+            $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val('');
+        } else {
+            $($("div[id=txtAsNo] ")[i]).find('input').val('');
+            $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
+        }
         UIChange();
     }
 
+}
+
+function GetCheckNoAsNo(e) {
+    var chkVal = $(e).prop('checked');
+    $(e).parent().parent().parent().find('input[id *= _txt_Text]').prop('disabled', chkVal);
+    $(e).parent().parent().find('div[id=txtAsNo] input').prop('disabled', !chkVal);
 }
 function initD1KeepUser(data) {
     for (var i = 0; i < data.length; i++) {
@@ -263,6 +281,7 @@ function addD1Row() {
     grid.appendBlock(0);//增加1行明細
     $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
     $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
+    $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
     $('#txtLeeamt input').on('blur', function () {
         checkLeeamt(this);
     })
