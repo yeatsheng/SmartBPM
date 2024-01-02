@@ -96,6 +96,7 @@
         chkROCIdItem2.Enabled = false;
         divOtherDesc.Visible = false;
         divAddOtherSealDesc.Visible = false;
+        chkROCIdItem1.Checked = true;
 
         if (bpStation == "B" || bpStation == "C")
         {
@@ -106,7 +107,6 @@
 
                     divchkROCId.Visible = true;
                     uceFormFileUpload.ReadOnly = false;
-                    chkROCIdItem1.Enabled = true;
                     chkROCIdItem2.Enabled = true;
                 }
             }
@@ -122,7 +122,7 @@
 
         if (bpStation == "K" || bpStation == "FINISHLEGAL" )
         {
-            uceBothScanDoc.ReadOnly = false;           
+            uceBothScanDoc.ReadOnly = false;
         }
         else
         {
@@ -182,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202312286"></script>
+    <script src="../../scripts/eForm/eform010.js?20240102"></script>
 </head>
 <body>
     <form runat="server">

@@ -64,11 +64,7 @@
                 OriginalContractIdJS += '2;';
                 OriginalContractJS += validateMsg['OriginalContractValue2'];
             }
-            if (!ischkROCIdItem1Checked && !ischkROCIdItem2Checked) {
-
-                alert(validateMsg['OriginalContractValue3']);
-                return false;
-            }
+            
 
             TOPCO.setFormValue('FRM010', 'ReturnOriginalContractId', OriginalContractIdJS);
             TOPCO.setFormValue('FRM010', 'ReturnOriginalContract', OriginalContractJS);
