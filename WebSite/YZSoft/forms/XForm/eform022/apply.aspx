@@ -199,7 +199,7 @@
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                     <%--</div>--%>
                                                 </div>
-                                                <div class="d-flex justify-content-start pt-1">
+                                                <div class="d-flex justify-content-start">
                                                     <div class="d-flex align-items-center mr-2">
                                                         <input class="form-check-input m-0" type="checkbox" value="1" name="chkCheckNoAsNo" onclick="GetCheckNoAsNo(this)">
                                                         <label class="form-check-label ml-4" for="chkCheckNoAsNo">
