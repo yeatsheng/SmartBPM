@@ -66,12 +66,12 @@ public class FRM167Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
             var sql = string.Format(@"
                          SELECT ApplyCaseNo, NationName, PT_Name, PT_Owner, PT_Inventor, RegisterNo, PT_MaintainYear, SUser, SUserName
                         FROM [TOPCO_CONTRACT].[dbo].[IPR_MAIN]
-                        WHERE CoCode= '{0}' AND IPR_ID= '{1}' AND Category='PT'
-                                ", cocode, ipr_id);
-            dt = ee.ExecuteDataTable(sql);
+                        WHERE CoCode=@CoCode AND IPR_ID=@IPR_ID AND Category='PT'");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
         return dt;
@@ -87,12 +87,12 @@ public class FRM167Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
             var sql = string.Format(@"
                          SELECT top 1 FileName
                         FROM [TOPCO_CONTRACT].[dbo].[IPR_FILE]
-                        WHERE CoCode= '{0}' AND IPR_ID= '{1}' AND Category='PT' AND FileTypeName= N'專利說明書' ORDER BY XDatetime DESC
-                                ", cocode, ipr_id);
-            dt = ee.ExecuteDataTable(sql);
+                        WHERE CoCode=@CoCode AND IPR_ID=@IPR_ID AND Category='PT' AND FileTypeName= N'專利說明書' ORDER BY XDatetime DESC");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
         return dt;
@@ -107,14 +107,11 @@ public class FRM167Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-          
-
             var sql = string.Format(@"SELECT a.empno, a.empnamec, a.cocode ,a.xdate || a.xtime AS xdatetime
                                     FROM dcd003$master a , dcd001$master b
                                     WHERE LENGTH (a.empno)>0 AND a.quitdate IS NULL AND a.estatus IN ('1','2')
 	                                      AND a.CoCode = b.CoCode AND b.eip_active = 'Y'
-                                    ORDER BY a.cocode,a.empno
-                            ");
+                                    ORDER BY a.cocode,a.empno");
             dt = ee.ExecuteDataTable(sql);
         }
 
@@ -134,8 +131,7 @@ public class FRM167Service
 
 
             var sql = string.Format(@"SELECT SID, CurrencyName
-                                    FROM [TOPCO_CONTRACT].[dbo].[IPR_CURRENCY]
-                            ");
+                                    FROM [TOPCO_CONTRACT].[dbo].[IPR_CURRENCY]");
             dt = ee.ExecuteDataTable(sql);
         }
 
@@ -149,14 +145,9 @@ public class FRM167Service
             try
             {
                 ee.BeginTransaction();
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), FormInstID = formData.APP_EFORM_COMMON.FormInstID, IPR_ID = formData.FRM167.IPR_ID };
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
-                                            values ('{0}','PT','{1}','{2}','{3}',0,'167','{4}','{5}')",
-                                                formData.APP_EFORM_COMMON.Cocode,
-                                                formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                                formData.APP_EFORM_COMMON.ApplyEmpName,
-                                                 now.ToString("yyyy-MM-dd HH:mm:ss"),
-                                                formData.APP_EFORM_COMMON.FormInstID,
-                                                formData.FRM167.IPR_ID));
+                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'167',@FormInstID,@IPR_ID)"), sqlParams);
 
                 ee.Commit();
                 return "true";
