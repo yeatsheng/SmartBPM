@@ -580,6 +580,9 @@ public class ProcessService
                 {
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+
+                    if (int.Parse(currentUseridRank) < int.Parse(bpchain.TargetRankType)) returnValue = string.Empty;//上一位是層級不夠而簽到時，不用再繼續簽核同層級人員
+
                     break;
                 }
                 #endregion
