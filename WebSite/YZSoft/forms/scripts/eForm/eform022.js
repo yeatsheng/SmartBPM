@@ -262,6 +262,11 @@ function GetCheckNoAsNo(e) {
     var chkVal = $(e).prop('checked');
     $(e).parent().parent().parent().find('input[id *= _txt_Text]').prop('disabled', chkVal);
     $(e).parent().parent().find('div[id=txtAsNo] input').prop('disabled', !chkVal);
+    if (chkVal) {
+        $(e).parent().parent().parent().find('input[id *= _txt_Text]').val('');
+    } else {
+        $(e).parent().parent().find('div[id=txtAsNo] input').val('');
+    }
 }
 function initD1KeepUser(data) {
     for (var i = 0; i < data.length; i++) {

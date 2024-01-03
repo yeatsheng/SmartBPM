@@ -118,7 +118,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204012"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204013"></script>
 </head>
 <body>
     <form runat="server">
@@ -368,6 +368,7 @@
                 $('#txtLeeamt input').on('blur', function () {
                     checkLeeamt(this);
                 })
+                $($("div[id=txtAsNo] ")).find('input').prop('disabled', true);
 
                 $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
                     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
