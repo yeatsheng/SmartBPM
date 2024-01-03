@@ -288,7 +288,7 @@ public class ProcessService
                 if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
                 {
                     var insertIndex = result.IndexOf(insetAfterUser) + 1;
-                    if (insertIndex >= 0) result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                    if (insertIndex >= 0 && !result.Contains(insetUsers)) result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
                 #endregion
 
@@ -300,7 +300,7 @@ public class ProcessService
                 if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
                 {
                     var appendIndex = result.IndexOf(appendPreUser);
-                    if (appendIndex >= 0) result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                    if (appendIndex >= 0 && !result.Contains(appendUsers)) result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
                 #endregion
 
