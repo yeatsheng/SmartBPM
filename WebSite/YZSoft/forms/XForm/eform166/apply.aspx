@@ -35,7 +35,6 @@
         lblManualNameTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "專利說明書");
         lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
         lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
-        lblOfficalDocNameNote.Text = PageLangs.Get("eform166_Note1", "注意：此欄位填寫官方意見書的檔名，檔名需與附加檔案一致，檔案一律在附加檔案上傳");
         lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
         lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
         lblPT_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
@@ -44,22 +43,26 @@
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
 
         txtPT_ApplyCaseNo.XDataBind = txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-        txtPT_OfficalDocName.XDataBind = txtPT_OfficalDocName.GetBPMBindingString(masterTable);
+        hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
         txtPT_AdminMemo.XDataBind = txtPT_AdminMemo.GetBPMBindingString(masterTable);
         ddlPT_ROCurrencyID.XDataBind = ddlPT_ROCurrencyID.GetBPMBindingString(masterTable);
         hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
         hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
 
         tableD1.SetGridAttr(d1Table);
-        
+
         hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
         txtPT_ROofficialfee.XDataBind = txtPT_ROofficialfee.GetBPMBindingString(d1Table);
         txtPT_ROagentfee.XDataBind = txtPT_ROagentfee.GetBPMBindingString(d1Table);
         txtPT_ROofficefee.XDataBind = txtPT_ROofficefee.GetBPMBindingString(d1Table);
         txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
         txtPT_ROother.XDataBind = txtPT_ROother.GetBPMBindingString(d1Table);
+
+        attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+
         var CoCode = "";
         var IPR_ID = "";
         if(formData != null && formData.FRM166.AttachFRM165CoCode!="")
@@ -168,7 +171,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240102"></script>
+    <script src="../../scripts/eForm/eform166.js?20240103"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -273,8 +276,8 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XTextBox ID="txtPT_OfficalDocName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                                    <aspxform:XLabel ID="lblOfficalDocNameNote" runat="server" CssClass="TableText font-red"></aspxform:XLabel>
+                                     <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
+                                     <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -476,19 +479,16 @@
                 ROofficefeeValue: '<%= PageLangs.Get("eform166_Officefee","事務所費用") %>',
                 ROotherfeeValue: '<%= PageLangs.Get("eform166_Otherfee","其他費用") %>',
                 ROotherValue: '<%= PageLangs.Get("eform166_Other","其他說明") %>',
-
                 NoApplyEmpnoValue: '<%= PageLangs.Get("eform166_validate_NoApplyEmpnoValue","申請人為必填！") %>',
                 NoApplyCaseNoValue: '<%= PageLangs.Get("eform166_validate_NoApplyCaseNoValue","申請案號為必填！") %>',
                 NoOfficalDocNameValue: '<%= PageLangs.Get("eform166_validate_NoOfficalDocNameValue","官方意見書為必填！") %>',
                 NoAdminMemoValue: '<%= PageLangs.Get("eform166_validate_NoAdminMemoValue","意見為必填！") %>',
                 NoROCurrencyIDValue: '<%= PageLangs.Get("eform166_validate_NoROCurrencyIDValue","答辯選項幣別為必填！") %>',
-
                 NoROofficialfeeValue: '<%= PageLangs.Get("eform166_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
                 NoROagentfeeValue: '<%= PageLangs.Get("eform166_validate_NoROagentfeeValue","代理人費用為必填！") %>',
                 NoROofficefeeValue: '<%= PageLangs.Get("eform166_validate_NoROofficefeeValue","事務所費用為必填！") %>',
                 NoROotherfeeValue: '<%= PageLangs.Get("eform166_validate_NoROotherfeeValue","其他費用為必填！") %>',
                 NoROotherValue: '<%= PageLangs.Get("eform166_validate_NoROotherValue","其他說明為必填！") %>',
-                NoFileValue: '<%= PageLangs.Get("eform166_validate_NoFileValue","請上傳官方意見書並且檔名標示官方意見書！") %>',
                 MathValue: '<%= PageLangs.Get("eform166_validate_MathValue","需為數字！") %>',
                 OverFlowValue: '<%= PageLangs.Get("eform166_validate_OverFlowValue","費用不符合！") %>',
                 

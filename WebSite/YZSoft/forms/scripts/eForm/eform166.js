@@ -1,6 +1,7 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
 
+    FileUpdate(data);
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
     TOPCO.tempData = data;
@@ -96,26 +97,6 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    var File = $('#uceFormFileUpload_attAttachFiles').children().children().children();
-    if (File.length-1 <= 0) {
-        result = false;
-    }
-    else {
-        result = false; 
-        for (var i = 0; i < File.length - 1; i++) {
-            if (File.eq(i).text().substring(0, File.eq(i).text().lastIndexOf('-'))  == frm166['PT_OfficalDocName'].toString()) {
-                result = true;
-                break;
-            }
-            
-        }
-    }
-    if (result == false) {
-        msg += validateMsg['NoFileValue'] + '\n';
-        if (msg != '') alert(msg);
-        return false;
-    }
-   
     return result;
 }
 function approvevalidation(data) {
@@ -386,3 +367,25 @@ function ReplyOptionChange(val, str, el) {
         }
     }
 }
+function FileUpdate(data) {
+        var fileid = $("#attFileID").find("[uploadid]").attr("fileid");
+        var filename = $("#attFileID").find("[uploadid]").attr("filename");
+        if (typeof fileid == 'undefined') {
+            fileid = "";
+        }
+        if (typeof filename == 'undefined') {
+            filename = "";
+        }
+        data.FormData.FRM166.PT_OfficalDocFileID = fileid;
+        data.FormData.FRM166.PT_OfficalDocName = filename;
+}
+
+function FileUpdateShow(val, str, el) {
+    if (val != "") {
+        arr = val.split(';');
+        if (arr.length > 1) {
+            el.children[0].children[1].children[0].remove();
+        }
+    }
+}
+

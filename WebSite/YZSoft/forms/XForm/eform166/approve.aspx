@@ -39,7 +39,6 @@
                 rdoReplyOption3.Text = PageLangs.Get("eform166_ReplyOption3", "由事務所提供進一步意見");
                 lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
                 lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-                lblPT_OfficalDocName.XDataBind = lblPT_OfficalDocName.GetBPMBindingString(masterTable);
                 uctPT_AdminMemo.XDataBind = uctPT_AdminMemo.GetBPMBindingString(masterTable);
                 lblPT_ROCurrency.XDataBind = lblPT_ROCurrency.GetBPMBindingString(masterTable);
                 rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
@@ -48,7 +47,10 @@
                 hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
                 hidPT_ApplyEmpno.XDataBind = hidPT_ApplyEmpno.GetBPMBindingString(masterTable);
                 hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
-                hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
+                hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);  
+                hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
+                attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
+                attFileID.Enabled = false;
 
                 tableD1.SetGridAttr(d1Table);
                 txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -128,7 +130,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20231114"></script>
+    <script src="../../scripts/eForm/eform166.js?20240103"></script>
 </head>
 <body>
     <form runat="server">
@@ -225,7 +227,9 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblPT_OfficalDocName" runat="server"></aspxform:XLabel>  
+                                     <aspxform:XAttachments ID="attFileID" runat="server" Width="100%" ></aspxform:XAttachments>
+                                     <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
