@@ -136,7 +136,7 @@ function validationD1(data) {
                 msg += (validateMsg['atcAsNoTitleValue'] + '\n');
                 $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
-            }  
+            }
             if (frm022_D1[i]['AsType'].length == 0) {//資產類別
                 msg += (validateMsg['ddlAsTypeValue'] + '\n');
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
@@ -186,7 +186,7 @@ function AsNoValueChange(val, e, target) {
     //明細內自動完成特殊寫法
     var $tr = $(target).parent().parent();
     var $table = $tr.find('div#divAtcAsNoData table');
-    var rowd1Num = $tr.parent().parent().find('#gnoD1 span').html();
+    var rowd1Num = $tr.parent().parent().parent().find('#gnoD1 span').html();
     var rowNum = parseInt(rowd1Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
@@ -264,8 +264,12 @@ function GetCheckNoAsNo(e) {
     $(e).parent().parent().find('div[id=txtAsNo] input').prop('disabled', !chkVal);
     if (chkVal) {
         $(e).parent().parent().parent().find('input[id *= _txt_Text]').val('');
+        $(e).parent().parent().parent().find('input[id *= UcAtcAsNoInfo_atcAsNo]').parent().parent().parent().parent().addClass('bg-light');
+        $(e).parent().parent().find('div[id=txtAsNo]').removeClass('bg-light');
     } else {
         $(e).parent().parent().find('div[id=txtAsNo] input').val('');
+        $(e).parent().parent().parent().find('input[id *= UcAtcAsNoInfo_atcAsNo]').parent().parent().parent().parent().removeClass('bg-light');
+        $(e).parent().parent().find('div[id=txtAsNo]').addClass('bg-light');
     }
 }
 function initD1KeepUser(data) {
@@ -287,6 +291,7 @@ function addD1Row() {
     $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
     $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
     $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
+    $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
     $('#txtLeeamt input').on('blur', function () {
         checkLeeamt(this);
     })

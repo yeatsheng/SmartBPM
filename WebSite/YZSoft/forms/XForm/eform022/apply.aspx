@@ -118,7 +118,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204013"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204014"></script>
 </head>
 <body>
     <form runat="server">
@@ -193,19 +193,21 @@
                                                 <span class="font-red">*</span>
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-4 ContentB">
-                                                <div id="divAtcAsNoData" class=" w-100 d-flex align-items-center">
+                                            <div class="col-10 d-flex flex-wrap ContentB">
+                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45">
+                                                    <%-- <div class=" d-flex align-items-center">--%>
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
+                                                    <%--</div>--%>
                                                 </div>
-                                            </div>
-                                            <div class="col-6 ContentB">
-                                                <div class="d-flex justify-content-start align-items-center mr-2">
-                                                    <input class="form-check-input m-0" type="checkbox" value="1" name="chkCheckNoAsNo" onclick="GetCheckNoAsNo(this)">
-                                                    <label class="form-check-label ml-4" for="chkCheckNoAsNo">
-                                                        <%= PageLangs.Get("eform022_chkCheckNoAsNo","查無資產編號") %>
-                                                    </label>
+                                                <div class="d-flex justify-content-start pt-1">
+                                                    <div class="d-flex align-items-center mr-2">
+                                                        <input class="form-check-input m-0" type="checkbox" value="1" name="chkCheckNoAsNo" onclick="GetCheckNoAsNo(this)">
+                                                        <label class="form-check-label ml-4" for="chkCheckNoAsNo">
+                                                            <%= PageLangs.Get("eform022_chkCheckNoAsNo","查無資產編號") %>
+                                                        </label>
+                                                    </div>
+                                                    <aspxform:XTextBox ID="txtAsNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50"></aspxform:XTextBox>
                                                 </div>
-                                                <aspxform:XTextBox ID="txtAsNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                         <%--資產類別、資產名稱--%>
@@ -302,7 +304,6 @@
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
                     <div class="mb-4"></div>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
-
                 </div>
             </section>
             <footer>
@@ -369,6 +370,7 @@
                     checkLeeamt(this);
                 })
                 $($("div[id=txtAsNo] ")).find('input').prop('disabled', true);
+                $($("div[id=txtAsNo] ")).addClass('bg-light');
 
                 $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
                     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
@@ -382,7 +384,7 @@
                         $($this).parent().parent().find('#txtKeepUserName input').val('');
                         $($this).parent().parent().find('#txtKeepUserInfo input').val('');
                         $($this).parent().parent().find('#txtStorage input').val('');
-                    }  
+                    }
                 })
 
             });
