@@ -182,7 +182,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                                <tr id="trD1">
                                     <td class="TBborder bg-yellow col-auto align-middle Border-right-0 d-none" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </td>
@@ -373,17 +373,18 @@
                 $($("div[id=txtAsNo] ")).addClass('bg-light');
 
                 $('input[name^=UcAtcAsNoInfo').on('blur', function (e) {
-                    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
-                    if ($this.find('input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
-                        $($this).parent().parent().find('#ddlAsType select').val('');
-                        $($this).parent().parent().find('#txtAsNo input').val('');
-                        $($this).parent().parent().find('#txtAsDesc input').val('');
-                        $($this).parent().parent().find('#txtLeeamt input').val('');
-                        $($this).parent().parent().find('#dtpGetDate input').val('');
-                        $($this).parent().parent().find('#txtKeepUser input').val('');
-                        $($this).parent().parent().find('#txtKeepUserName input').val('');
-                        $($this).parent().parent().find('#txtKeepUserInfo input').val('');
-                        $($this).parent().parent().find('#txtStorage input').val('');
+                    var $this = $('#' + e.target.id).parent()
+                    if ($($this).find('input[id *= _txt_Text]').val().length == 0) {//資產編號為必填！
+                        var $target = $('#' + e.target.id).closest('#trD1')
+                        $($target).find('#ddlAsType select').val('');
+                        $($target).find('#txtAsNo input').val('');
+                        $($target).find('#txtAsDesc input').val('');
+                        $($target).find('#txtLeeamt input').val('');
+                        $($target).find('#dtpGetDate input').val('');
+                        $($target).find('#txtKeepUser input').val('');
+                        $($target).find('#txtKeepUserName input').val('');
+                        $($target).find('#txtKeepUserInfo input').val('');
+                        $($target).find('#txtStorage input').val('');
                     }
                 })
 

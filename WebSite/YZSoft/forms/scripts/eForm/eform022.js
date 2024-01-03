@@ -266,6 +266,17 @@ function GetCheckNoAsNo(e) {
         $(e).parent().parent().parent().find('input[id *= _txt_Text]').val('');
         $(e).parent().parent().parent().find('input[id *= UcAtcAsNoInfo_atcAsNo]').parent().parent().parent().parent().addClass('bg-light');
         $(e).parent().parent().find('div[id=txtAsNo]').removeClass('bg-light');
+        var $target = $(e).closest('#trD1');
+        $($target).find('#ddlAsType select').val('');
+        $($target).find('#txtAsNo input').val('');
+        $($target).find('#txtAsDesc input').val('');
+        $($target).find('#txtLeeamt input').val('');
+        $($target).find('#dtpGetDate input').val('');
+        $($target).find('#txtKeepUser input').val('');
+        $($target).find('#txtKeepUserName input').val('');
+        $($target).find('#txtKeepUserInfo input').val('');
+        $($target).find('#txtStorage input').val('');
+
     } else {
         $(e).parent().parent().find('div[id=txtAsNo] input').val('');
         $(e).parent().parent().parent().find('input[id *= UcAtcAsNoInfo_atcAsNo]').parent().parent().parent().parent().removeClass('bg-light');
