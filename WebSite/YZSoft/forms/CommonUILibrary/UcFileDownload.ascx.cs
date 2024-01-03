@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 using XFormDesigner.Framework;
 
-public partial class YZSoft_forms_CommonUILibrary_UceFormFile : BaseUserControl
+public partial class YZSoft_forms_CommonUILibrary_UcFileDownload : BaseUserControl
 {
     public string Fileid { get; set; }
     protected void Page_Load(object sender, EventArgs e)

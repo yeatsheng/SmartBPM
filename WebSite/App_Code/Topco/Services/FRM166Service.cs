@@ -78,13 +78,14 @@ public class FRM166Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
             var sql = string.Format(@"
                           with BPM as (
                            SELECT d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner,  PT_ManualFileID,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
                            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                            inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
                            inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
-                           WHERE d.Cocode = '{0}'  and IPR_ID = '{1}'
+                           WHERE d.Cocode = @CoCode  and IPR_ID = @IPR_ID
                            ),
                            K2 as (
                            select d.FormInstID + ' '+ Folio as FormName,d.FormInstID as FormInstID,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
@@ -93,14 +94,13 @@ public class FRM166Service
                            on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
                            inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
                            on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
-                           WHERE eFormAction = N'START'  and eFormStatus = N'FILED' and d.Cocode = '{0}'  and IPR_ID = '{1}'
+                           WHERE eFormAction = N'START'  and eFormStatus = N'FILED' and d.Cocode = @CoCode  and IPR_ID = @IPR_ID
                            )
                            select * from BPM
                            union
                            select * from K2
-                           order by FormInstID desc,DocSeq
-                                ", cocode, ipr_id);
-            dt = ee.ExecuteDataTable(sql);
+                           order by FormInstID desc,DocSeq");
+            dt = ee.ExecuteDataTable(sql,sqlParams);
         }
 
         return dt;
@@ -157,24 +157,13 @@ public class FRM166Service
             try
             {
                 ee.BeginTransaction();
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM166.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM166.PT_OfficalDocName,Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
 
-                   
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
-                                            values ('{0}','{1}','{2}','{3}','PT',N'官方意見書','{4}','{5}')",
-                                                formData.APP_EFORM_COMMON.Cocode,
-                                                formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                                formData.APP_EFORM_COMMON.ApplyEmpName,
-                                                now.ToString("yyyy-MM-dd HH:mm:ss"),
-                                                formData.FRM166.IPR_ID,
-                                                formData.FRM166.PT_OfficalDocName));
+                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'官方意見書',@IPR_ID,@PT_OfficalDocName)"), sqlParams);
+                                              
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
-                                            values ('{0}','PT','{1}','{2}','{3}',0,'166','{4}','{5}')",
-                                                formData.APP_EFORM_COMMON.Cocode,
-                                                formData.APP_EFORM_COMMON.ApplyEmpNo,
-                                                formData.APP_EFORM_COMMON.ApplyEmpName,
-                                                 now.ToString("yyyy-MM-dd HH:mm:ss"),
-                                                formData.APP_EFORM_COMMON.FormInstID,
-                                                formData.FRM166.IPR_ID));
+                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'166',@FormInstID,@IPR_ID)"), sqlParams);
 
                 ee.Commit();
                 return "true";

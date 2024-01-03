@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
 
             protected void Page_Load(object sender, EventArgs e)
@@ -84,7 +85,7 @@
                     lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
                     lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
                     lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-                    lblManualName.Text = DB165.Rows[0]["PT_ManualName"].ToString();
+                    ucFileDownload.Fileid= DB165.Rows[0]["PT_ManualFileID"].ToString();
 
 
                 }
@@ -208,8 +209,7 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XLabel ID="lblManualName" runat="server"></aspxform:XLabel> 
-
+                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>                                   
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
