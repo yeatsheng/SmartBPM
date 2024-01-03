@@ -5,6 +5,7 @@ using NLog.LayoutRenderers;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -24,6 +25,7 @@ public class FRM022Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "022";
+    private const string FORM_NO = "FRM022";
     public FRM022Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -269,6 +271,7 @@ public class FRM022Service
     //呼叫api
     public DataTable GetAsNoByTT(string cocode, out string msg)
     {
+        var stopwatch = Stopwatch.StartNew();
         msg = string.Empty;
         DataTable dt = new DataTable();
         List<string> list = new List<string>();
@@ -317,6 +320,9 @@ public class FRM022Service
             dt = null;
             _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}\r\n {3}", Proj_Name, "GetAsNoByTT", ex.Message, ex.StackTrace);
         }
+        
+        stopwatch.Stop();
+        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
         return dt;
     }
     #endregion
