@@ -191,6 +191,7 @@ function GetExceptionHandling() {
     var type = $('input[name=rblExceptionHandling]').prop('checked');
     $('#txtCaseNo input').prop('disabled', true);
     if (type) $('#txtCaseNo input').prop('disabled', false);
+    if (!type) $('#txtCaseNo input').val('');
 }
 //問題分類的共用textBox控制
 function GetOtherTextBox(targetID, setID) {
@@ -243,13 +244,17 @@ function initUI() {
 }
 
 function initLoadBP_L() {
+    $('#rblExceptionHandling1').prop('checked', false);
+    $('#rblExceptionHandling0').prop('checked', false);
+    $('#txtCaseNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM208'].Rows.length > 0) {
         if (agent.FormTablesByName['FRM208'].Rows[0].ExceptionHandling) {
             $('#rblExceptionHandling1').prop('checked', true);
             $('#lblExceptionHandlingMSG').removeClass('d-none');
             $('#lblCaseNo').removeClass('d-none');
+            $('#txtCaseNo input').prop('disabled', false);
         } else {
-            if (agent.FormTablesByName['FRM208'].Rows[0].ExceptionHandling == false) $('#rblExceptionHandling0').prop('checked', true);
+            if (agent.FormTablesByName['FRM208'].Rows[0].ExceptionHandling === false) $('#rblExceptionHandling0').prop('checked', true);
             $('#lblExceptionHandlingMSG').addClass('d-none');
             $('#lblCaseNo').addClass('d-none');
         }
