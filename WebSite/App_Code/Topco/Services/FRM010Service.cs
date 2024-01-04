@@ -490,14 +490,14 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select COUNT(*) AS CNT FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON
+                        select TOP 1 FRM106.FormInstID as FormInstID FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON
                         where 1=1
                         and FRM106.TaskID = BPMInstTasks.TaskID
                         and FRM106.TaskID =　APP_EFORM_COMMON.TaskID
-                        and BPMInstTasks.State ='Approved'
+                        and BPMInstTasks.State <>'Deleted'
                         and FRM106.CoCode ='{0}'
-                        and FRM106.FormInstID ='{1}'
-                        and FRM106.ContractCode ='{2}' 
+                        and FRM106.ContractCode ='{2}'
+                        ORDER BY APP_EFORM_COMMON.ApplyDate DESC
                                      ", cocode, AttachForm, ContractCode);
             return ee.ExecuteDataTable(sql);
         }
@@ -508,13 +508,12 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select COUNT(*) AS CNT FROM FRM106
+                        select TOP 1 FORMINSTID as FormInstID FROM FRM106
                         where 1=1
-                        and FRM106.Status ='FILED'
-                        and FRM106.Action = 'FINISH'
-                        and FRM106.CoCode ='{0}'
-                        and FRM106.FormInstID ='{1}'
-                        and FRM106.ContractCode ='{2}' 
+                        and FRM106.Status ='FILED'                     
+                        and FRM106.CoCode ='{0}'            
+                        and FRM106.ContractCode ='{2}'
+                        ORDER BY SDateTime DESC
                                      ", cocode, AttachForm, ContractCode);
             return ee.ExecuteDataTable(sql);
         }
@@ -525,14 +524,15 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"
-                        select COUNT(*) AS CNT from odmga106,resda 
+                        select TOP 1 odmga106002 as FormInstID from odmga106,resda 
 
-                        where (cocode ='HXX' or cocode ='H01')
+                        where 1=1
+                        and odmga106.cocode ='{0}'
                         and odmga106.odmga106001 = resda.resda001
-                        and odmga106.odmga106002 = resda.resda002
-                        and odmga106.odmga106002 ='{1}'
+                        and odmga106.odmga106002 = resda.resda002                      
                         and odmga106.contractcode ='{2}'
-                        and resda.resda021='2'
+                        and resda.resda021<>'4'
+                        ORDER　by odmga106.CREATE_DATE DESC
                                      ", cocode, AttachForm, ContractCode);
             return ee.ExecuteDataTable(sql);
         }

@@ -209,17 +209,17 @@ public class eForm010 : YZServiceHandler
 
         if (BPMlatestContractDT.Rows.Count > 0)
         {
-            tResult = BPMlatestContractDT.Rows[0]["CNT"].ToString().Trim();
+            tResult = BPMlatestContractDT.Rows[0]["FormInstID"].ToString().Trim();
         }
 
         if (K2latestContractDT.Rows.Count > 0)
         {
-            tResult = K2latestContractDT.Rows[0]["CNT"].ToString().Trim();
+            tResult = K2latestContractDT.Rows[0]["FormInstID"].ToString().Trim();
         }
 
         if (EFlatestContractDT.Rows.Count > 0)
         {
-            tResult = EFlatestContractDT.Rows[0]["CNT"].ToString().Trim();
+            tResult = EFlatestContractDT.Rows[0]["FormInstID"].ToString().Trim();
         }
 
         return tResult;

@@ -977,19 +977,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                     error: function (jqXHR, textStatus, errorThrown) {
                     }
                 });
-
-                $.ajax({
-                    type: 'Get',
-                    url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
-                    async: false,
-                    success: function (result) {
-                        var data = JSON.parse(result);
-                        ChecklatestContract = data;
-                        return data.success;
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                    }
-                });
+              
             }
 
 
