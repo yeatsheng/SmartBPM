@@ -234,7 +234,7 @@ function ApplyShowUI() {
         $("#dtpEbookingDate input").val(Today);
     }
     var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
-    if (Sbookingtime != "") {
+    if (typeof (Sbookingtime) != "undefined") {
         var SbookingtimeTemp = Sbookingtime.split(":");
         var countH = $("#txt2SbookingtimeH select")[0].length;
         for (var i = 0; i < countH; i++) {
@@ -252,7 +252,7 @@ function ApplyShowUI() {
     }
     
     var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
-    if (Ebookingtime != "") {
+    if (typeof (Ebookingtime) != "undefined") {
         var EbookingtimeTemp = Ebookingtime.split(":");
         var countH = $("#txt2EbookingtimeH select")[0].length;
         for (var i = 0; i < countH; i++) {
