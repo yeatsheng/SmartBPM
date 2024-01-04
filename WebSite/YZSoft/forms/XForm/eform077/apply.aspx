@@ -150,7 +150,7 @@
                                              <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>
                                          </div>
                                      </td>
-                                 <td class="TBborder col-2">
+                                 <td class="TBborder col-3">
                                      <div class="Title RowStyle">
                                          <aspxform:XDateTimePicker ID="dptScheduleDate" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
                                      </div>
