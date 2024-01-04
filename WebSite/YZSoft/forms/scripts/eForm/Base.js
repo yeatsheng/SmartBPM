@@ -488,6 +488,9 @@ TOPCO = {
         return text;
     },//轉換字串格式為html
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
