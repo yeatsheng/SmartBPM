@@ -33,6 +33,8 @@
             item.Attributes["ExpDateTitleKey"] = dataTable.Rows[i]["ExpDateTitleKey"].ToString();
             item.Attributes["MaxExpMonths"] = dataTable.Rows[i]["MaxExpMonths"].ToString();
             item.Attributes["ExpDateRequired"] = dataTable.Rows[i]["ExpDateRequired"].ToString();
+            string text = string.Format("{0}{1}", "EForm029_ExpNote", dataTable.Rows[i]["SystemId"].ToString());
+            item.Attributes["ExpDateTitleText"] = PageLangs.Get(text, "");
         }
         ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
@@ -250,7 +252,7 @@
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <div class="col-10 tr-box">
+                            <div class="col-12 tr-box">
                                 <div class="DateElement">
                                     <span class="datepicker-toggle">
                                         <span class="datepicker-toggle-button"></span>
@@ -266,14 +268,14 @@
                                     </span>
                                 </div>
                                 &nbsp;
-                                <input type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
                                     value="三個月" />
                                 &nbsp;
-                                <input type="button" name="btnHalfYear" id="btnHalfYear" runat="server" onclick="setExpDate(6);" value="半年" />
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnHalfYear" id="btnHalfYear" runat="server" onclick="setExpDate(6);" value="半年" />
                                 &nbsp;
-                                <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
                             </div>
-                            <p id="pExpDataTip" class="TableText font-red"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                            <p id="pExpDataTip" class="TableText font-red mt-2"></p>
                         </div>
                     </div>
 
@@ -398,6 +400,6 @@
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js?20230725001"></script>
+    <script src="../../scripts/eForm/eForm029.js?20231101"></script>
 </body>
 </html>
