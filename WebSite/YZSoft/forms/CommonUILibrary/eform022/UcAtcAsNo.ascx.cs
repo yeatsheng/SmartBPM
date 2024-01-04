@@ -57,7 +57,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform022_UcAtcAsNo : BaseUserC
             }
             catch (Exception ex)
             {
-                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, "{0}：{1}：{2}  \r\n {3}", ProcessName, "GetAsNoByTT", ex.Message, ex.StackTrace);
+                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}：{1}：{2}  \r\n {3}", ProcessName, "GetClassABCAssets", ex.Message, ex.StackTrace));
                 //script = string.Format("alert({0})", ex.Message);
                 //Page.ClientScript.RegisterStartupScript(this.GetType(), "alert", script, true);
             }

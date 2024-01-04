@@ -304,7 +304,7 @@ public class FRM022Service
                     {
                         dt = null;
                         msg = result;
-                        _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}", Proj_Name, "GetAsNoByTT", result);
+                        _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
                     }
                 }
             }///連線相關錯誤
@@ -312,17 +312,17 @@ public class FRM022Service
             {
                 dt = null;
                 msg = result;
-                _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}", Proj_Name, "GetAsNoByTT", result);
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
             }
         }
         catch (Exception ex)
         {
             dt = null;
-            _logSrv.Log(LogLevel.Information, "{0}：{1}：{2}\r\n {3}", Proj_Name, "GetAsNoByTT", ex.Message, ex.StackTrace);
+            _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}\r\n {3}", Proj_Name, "GetClassABCAssets", ex.Message, ex.StackTrace));
         }
-        
+
         stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+        _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：所花費時間為：{2}毫秒", Proj_Name, "GetClassABCAssets", stopwatch.ElapsedMilliseconds));
         return dt;
     }
     #endregion
