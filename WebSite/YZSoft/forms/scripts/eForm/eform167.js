@@ -1,8 +1,7 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
-
     if (!validation(data)) return false;
-    if (!validationD1(data)) return false;
+
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm167.ashx?method=DoTransaction', data['FormData']);
@@ -57,7 +56,6 @@ function validation(data) {
     var frm167 = data['FormData']['FRM167'];
 
     $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
-    $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
     $("label[id=lblOfficalDocNameTitle]").removeClass('font-red');
     $("label[id=lblMemoTitle]").removeClass('font-red');
     $("label[id=lblReplyCurrencyTitle]").removeClass('font-red');
@@ -69,13 +67,6 @@ function validation(data) {
 
         return false;
     }
-    if (frm167['PT_ApplyCaseNo'] == '' || frm167['PT_ApplyCaseNo'].trim().length == 0) {
-        msg += validateMsg['NoApplyCaseNoValue'] + '\n';
-        $("label[id=lblApplyCaseNoTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }  
    
     if (frm167['PT_ReplyCurrencyID'] == '') {
         msg += validateMsg['NoReplyCurrencyIDValue'] + '\n';
@@ -83,6 +74,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
+    if (!validationD1(data)) return false;
     if (frm167['PT_Memo'] == '' || frm167['PT_Memo'].trim().length == 0) {
         msg += validateMsg['NoAdminMemoValue'] + '\n';
         $("label[id=lblMemoTitle]").addClass('font-red');

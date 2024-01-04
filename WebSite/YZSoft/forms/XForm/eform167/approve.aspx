@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
 
             protected void Page_Load(object sender, EventArgs e)
@@ -40,7 +41,7 @@
 
                 lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
                 lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-                lblPT_ManualName.XDataBind = lblPT_ManualName.GetBPMBindingString(masterTable);
+                
                 lblPT_ReplyCurrency.XDataBind = lblPT_ReplyCurrency.GetBPMBindingString(masterTable);
                 rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
                 rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
@@ -90,6 +91,11 @@
                     lblMaintenYear.Text = DBMain.Rows[0]["PT_MaintainYear"].ToString();
 
                 }
+                 var DBPlatform = srv.DBPlatform(CoCode, IPR_ID);
+                 if (DBPlatform.Rows.Count > 0)
+                 {
+                     ucFileDownload.Fileid= DBPlatform.Rows[0]["PT_ManualFileID"].ToString();
+                 }
                 if (GetBPstation().Equals("A"))
                 {
                     hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
@@ -125,7 +131,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform167.js?2023111302"></script>
+    <script src="../../scripts/eForm/eform167.js?20240104"></script>
 </head>
 <body>
     <form runat="server">
@@ -222,8 +228,7 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel> 
-
+                                    <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                 </td>
                             </tr>
 

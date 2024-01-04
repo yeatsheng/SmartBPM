@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
 
     public string DBMainApplyEmpno { get; set; }
@@ -45,13 +46,13 @@
         txtPT_Memo.XDataBind = txtPT_Memo.GetBPMBindingString(masterTable);
         lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         ddlPT_ReplyCurrencyID.XDataBind = ddlPT_ReplyCurrencyID.GetBPMBindingString(masterTable);
-        lblPT_ManualName.XDataBind = lblPT_ManualName.GetBPMBindingString(masterTable);
         lblPT_RegisterNo.XDataBind = lblPT_RegisterNo.GetBPMBindingString(masterTable);
         lblPT_MaintainYear.XDataBind = lblPT_MaintainYear.GetBPMBindingString(masterTable);
         hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
         hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ReplyCurrency.XDataBind = hidPT_ReplyCurrency.GetBPMBindingString(masterTable);
+
 
         tableD1.SetGridAttr(d1Table);
         hidPT_Replytotalcost.XDataBind = hidPT_Replytotalcost.GetBPMBindingString(d1Table);
@@ -101,7 +102,7 @@
         var DBPlatform = srv.DBPlatform(CoCode, IPR_ID);
         if (DBPlatform.Rows.Count > 0)
         {
-            lblPT_ManualName.Text = DBPlatform.Rows[0]["FileName"].ToString();
+            ucFileDownload.Fileid= DBPlatform.Rows[0]["PT_ManualFileID"].ToString();
         }
         var ROCurrency = srv.GetROCurrency();
         ddlPT_ReplyCurrencyID.Items.Add(new ListItem("", ""));
@@ -171,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform167.js?202311102221621221"></script>
+    <script src="../../scripts/eForm/eform167.js?20240104"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -274,7 +275,7 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblPT_ManualName" runat="server"></aspxform:XLabel> 
+                                    <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

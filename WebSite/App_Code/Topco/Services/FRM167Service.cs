@@ -88,10 +88,10 @@ public class FRM167Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
-            var sql = string.Format(@"
-                         SELECT top 1 FileName
-                        FROM [TOPCO_CONTRACT].[dbo].[IPR_FILE]
-                        WHERE CoCode=@CoCode AND IPR_ID=@IPR_ID AND Category='PT' AND FileTypeName= N'專利說明書' ORDER BY XDatetime DESC");
+            var sql = string.Format(@"SELECT Top(1) PT_ManualFileID
+                                        FROM [TOPCO_BPM].[dbo].[FRM165_D1]
+                                        WHERE TaskID = (SELECT TaskID  FROM [TOPCO_BPM].[dbo].[FRM165] WHERE IPR_ID=@IPR_ID AND CoCode=@CoCode)
+                                        order by TaskID asc");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
