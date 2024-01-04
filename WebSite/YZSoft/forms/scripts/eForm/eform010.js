@@ -305,13 +305,21 @@ function validation(data) {
     if (bpStation == '') {
         debugger
         if (targresultJS == '106') {
-
+             
             if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1') || $('#ddlDocumentTypeId select').val() =='Z.1' || $('#ddlDocumentTypeId select').val() =='Z.2') {
+              
+                var FormFileUpload = '';
+                // 查找 divFormAttach 元素下的文件链接
+                let divFormAttach = document.querySelector('#divFormAttach');
+                if (divFormAttach) {
+                    let linkElement = divFormAttach.querySelector('a');
+                    if (linkElement) {
+                        let fileLink = linkElement.getAttribute('href');
+                        FormFileUpload = fileLink;
+                    } 
+                }
 
-                var FormFileUpload = data.FormData.APP_EFORM_COMMON.AttachFiles;
-
-                if (FormFileUpload == '') {
-
+                 if (FormFileUpload == '') {
                     msg += (validateMsg['NoAdditionalValue'] + '\n');
                     result = false;
                 }
