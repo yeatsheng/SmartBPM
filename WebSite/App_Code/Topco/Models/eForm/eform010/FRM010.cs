@@ -29,6 +29,7 @@
     public string Description { get; set; }
     public string LegalEmpNo { get; set; }
     public string SalesmanEmpNo { get; set; }
+    public string SealID { get; set; }
     public string ApproveType { get; set; }
     public string ProjNo { get; set; }
     public string ProjName { get; set; }

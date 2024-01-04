@@ -68,7 +68,7 @@
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
         hidSealTypeId.XDataBind = hidSealTypeId.GetBPMBindingString(masterTable);
-
+        hidSealID.XDataBind = hidSealID.GetBPMBindingString(masterTable);
         #endregion
 
         lblIsGroupProject.HiddenExpress = string.Format("javascript('lblIsGroupProjecttran',{0})", lblIsGroupProject.XDataBind);
@@ -182,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?20240102"></script>
+    <script src="../../scripts/eForm/eform010.js?20240104"></script>
 </head>
 <body>
     <form runat="server">
@@ -460,6 +460,14 @@
                         </div>
                     </div>
                     
+                    <div class="row TBborder" id="divSealID" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_SealID", "執行秘書")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidSealID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
                     <br />
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

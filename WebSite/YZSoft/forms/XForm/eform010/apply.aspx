@@ -59,7 +59,8 @@
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
-
+        hidSealID.XDataBind = hidSealID.GetBPMBindingString(masterTable);
+    
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -167,7 +168,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform010.js?202312213"></script>
+    <script src="../../scripts/eForm/eform010.js?20240104"></script>
 </head>
 <body>
     <form runat="server">
@@ -463,6 +464,15 @@
                             <aspxform:XTextBox ID="hidSalesmanEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
+
+                    <div class="row TBborder" id="divSealID" style="display:none">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm010_SealID", "執行秘書")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="hidSealID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
                     <br />
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
@@ -578,8 +588,11 @@
                 SealTypeIdValue: "<%= PageLangs.Get("eform010_validate_SealTypeId","請選擇文件性質！") %>",
                 DescriptionValue: "<%= PageLangs.Get("eform010_validate_Description","請填寫說明！") %>",
                 ReminderValue: "<%= PageLangs.Get("EForm010_Reminder","（正本稽催）") %>",
-                DocumentType_OtherDescValue: "<%= PageLangs.Get("EForm010_DocumentType_OtherDesc","請填寫其他文件性質說明!") %>",               
-                
+                DocumentType_OtherDescValue: "<%= PageLangs.Get("EForm010_DocumentType_OtherDesc","請填寫其他文件性質說明!") %>",
+                SalesmanEmpNoValue: "<%= PageLangs.Get("EForm010_SalesmanEmpNo","會簽人員必須包含負責業務!") %>",
+                LegalEmpNoValue: "<%= PageLangs.Get("EForm010_LegalEmpNo","會簽人員必須包含負責法務!") %>",
+                SealIDValue: "<%= PageLangs.Get("EForm010_SealID","會簽人員必須包含執行秘書!") %>",
+               
             };
                    
             function GetPreSiteURL() {

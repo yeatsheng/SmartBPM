@@ -303,13 +303,14 @@ function validation(data) {
     }
 
     if (bpStation == '') {
+        debugger
         if (targresultJS == '106') {
 
             if ($('#ddlDocumentTypeId select').val() == '1' || $('#ddlDocumentTypeId select').val() == '5' || $('#ddlDocumentTypeId select').val() == '13' || $('#ddlDocumentTypeId select').val().startsWith('v2.1') || $('#ddlDocumentTypeId select').val() =='Z.1' || $('#ddlDocumentTypeId select').val() =='Z.2') {
 
-                var FormFileUploadlen = data.FormData.APP_EFORM_COMMON.AttachFiles.split(';').length;
+                var FormFileUpload = data.FormData.APP_EFORM_COMMON.AttachFiles;
 
-                if (FormFileUploadlen < 1) {
+                if (FormFileUpload == '') {
 
                     msg += (validateMsg['NoAdditionalValue'] + '\n');
                     result = false;
@@ -361,6 +362,46 @@ function validation(data) {
             }
         }
 
+        if ($('#hidSalesmanEmpNo input').val() != '') {
+
+            var SalesmanEmpNojs = '';
+            var ApplyEmpNo = YZSoft.LoginUser.Account;
+            SalesmanEmpNojs = $('#hidSalesmanEmpNo input').val();
+
+            if (ApplyEmpNo != SalesmanEmpNojs) {
+                var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+                if (!macCoSign.includes(SalesmanEmpNojs)) {
+
+                    msg += (validateMsg['SalesmanEmpNoValue'] + '\n');
+                    result = false;
+                }
+            }
+        }
+
+        if ($('#hidLegalEmpNo input').val() != '') {
+
+            var LegalEmpNojs = '';
+            LegalEmpNojs = $('#hidLegalEmpNo input').val();
+            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+            if (!macCoSign.includes(LegalEmpNojs)) {
+
+                msg += (validateMsg['LegalEmpNoValue'] + '\n');
+                result = false;
+            }
+        }
+
+        if ($('#hidSealID input').val() != '') {
+
+            var SealIDjs = '';
+            SealIDjs = $('#hidSealID input').val();
+            var macCoSign = $('#ucSelectCoSign_macCoSign').val();
+            if (!macCoSign.includes(SealIDjs)) {
+
+                msg += (validateMsg['SealIDValue'] + '\n');
+                result = false;
+            }
+        }
+       
     }
 
 
@@ -606,9 +647,17 @@ function SealTypeChange(val, e, target) {
             }
         }
 
+        var IsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
+        var isIsAddOtherSealChecked = IsAddOtherSeal.checked;
+        if (isIsAddOtherSealChecked) {
+            
+        }
+        else {
+            $('#hidSealID input').val('');
+        }
 
         if (val == '7') {
-
+            
             var SealID = '';
             $.ajax({
                 type: 'Get',
@@ -623,6 +672,15 @@ function SealTypeChange(val, e, target) {
                 }
             });
             let str = $('#ucSelectCoSign_macCoSign').val();
+
+            var SealIDJS = $('#hidSealID input').val();
+            if (SealIDJS.includes(SealID)) {
+
+            }
+            else {
+                $('#hidSealID input').val(SealID);
+            }
+
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str)+ "");
         }
@@ -1183,7 +1241,6 @@ function IsAddOtherSeal(val, e, target) {
 
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
-
     if (ischkIsAddOtherSealChecked) {
         $('#divAddOtherSealDesc').show();
         var coCode = YZSoft.LoginUser.CoCode;
@@ -1204,6 +1261,13 @@ function IsAddOtherSeal(val, e, target) {
             });
 
             var CoSign = $('#ucSelectCoSign_macCoSign').val();
+            var SealIDJS = $('#hidSealID input').val();
+            if (SealIDJS.includes(SealID)) {
+               
+            }
+            else {
+                $('#hidSealID input').val(SealID);
+            }
             
             if (CoSign.includes(SealID)) {
 
@@ -1214,7 +1278,12 @@ function IsAddOtherSeal(val, e, target) {
         }
     }
     else {
+        debugger
         $('#divAddOtherSealDesc').hide();
+        var SealTypeIdJS = $('#ddlSealTypeId select').val();
+        if (SealTypeIdJS != '7') {
+            $('#hidSealID input').val('');
+        }
     }
     $('#divContractCode').hide();
 }
