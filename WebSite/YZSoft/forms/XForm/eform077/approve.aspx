@@ -123,7 +123,7 @@
                         <tbody>
                             <tr>
                                
-                                <td class="TBborder col-3">
+                                <td class="TBborder col-2">
                                     <div class="Title RowStyle">
                                         <aspxform:XLabel ID="lblScheduleDate" runat="server"></aspxform:XLabel>
                                       
