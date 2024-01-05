@@ -325,6 +325,26 @@ public class FRM010Service
     }
 
     /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGC(Form010Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-1";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
+
+    /// <summary>
     /// 取得集董前一個簽核人
     /// </summary>
     /// <param name="formData"></param>
