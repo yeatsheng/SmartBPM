@@ -73,7 +73,7 @@ public class FRM022Service
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 主表{ DestinationUserE } 不包含集董
-        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && UsersStationE.Contains(groupChairman))
+        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && UsersStationE.Equals(groupChairman))
         {
             Users.Remove(groupChairman);
         }
@@ -114,7 +114,7 @@ public class FRM022Service
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 簽核角色(CEO)不是集董
-        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !CEO.Equals(directLeader))
+        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !CEO.Contains(groupChairman))
         {
             Users.Remove(groupChairman);
         }
