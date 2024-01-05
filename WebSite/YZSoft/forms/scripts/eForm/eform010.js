@@ -967,7 +967,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
                 $.ajax({
                     type: 'Get',
-                    url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCodeJS,
+                    url: '../../Handlers/eForm010.ashx?method=ChecklatestContract&cocode=' + coCode + '&FormInstID=' + atcAttachForm + '&ContractCode=' + ContractCode,
                     async: false,
                     success: function (result) {
                         var data = JSON.parse(result);
@@ -1004,7 +1004,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
                 $('#hidLegalEmpNo input').val(LSID);
 
-                if (ChecklatestContract != "" && ChecklatestContract != undefined) {
+                if (ChecklatestContract != "" && ChecklatestContract != undefined && ChecklatestContract == atcAttachForm) {
 
                     var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
 
@@ -1042,7 +1042,7 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                     $('#ucUsereFormHistory_atcAttachForm_txt_Value').val('');
                     $('#ucUsereFormHistory_atcAttachForm_txt_Text').val('');
                     alert(validateMsg['ChecklatestContractValue'] + '\n');
-
+                    TOPCO.clearCosignUsers("")
                 }
             }
 
