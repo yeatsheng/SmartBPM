@@ -140,7 +140,7 @@
                                 <aspxform:XLabel ID="lblApplyTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-25">
+                                <aspxform:XDropDownList ID="ddlApplyType" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
