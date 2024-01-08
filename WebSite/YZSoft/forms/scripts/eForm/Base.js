@@ -626,7 +626,7 @@ TOPCO = {
 try {
 
     TOPCO.initSwal();
-
+    TOPCO.OrigAlert = window.alert;
     alert = function (msg, func, icon) {
         TOPCO.alert(msg, func, icon);
     }
