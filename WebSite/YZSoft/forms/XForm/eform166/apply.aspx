@@ -64,7 +64,7 @@
         attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
 
         var CoCode = "";
-        var IPR_ID = "";
+        var FormInstID = "";
         if(formData != null && formData.FRM166.AttachFRM165CoCode!="")
         {
             CoCode = formData.FRM166.AttachFRM165CoCode;
@@ -74,21 +74,20 @@
             CoCode = Request["CoCode"].ToString();
             hidAttachFRM165CoCode.Text = CoCode;
         }
-        if(formData != null && formData.FRM166.IPR_ID!="")
+        if(formData != null && formData.FRM166.AttachFRM165!="")
         {
-            IPR_ID = formData.FRM166.IPR_ID;
+            FormInstID = formData.FRM166.AttachFRM165;
         }
-        else if (Request["IPR_ID"] != null)
+        else if (Request["FormInstID"] != null)
         {
-            IPR_ID = Request["IPR_ID"].ToString();
-            hidIPR_ID.Text = IPR_ID;
+            FormInstID = Request["FormInstID"].ToString();
+            hidAttachFRM165.Text = FormInstID;
         }
         Bind(srv);
-        var DB165 = srv.GetAttach(CoCode, IPR_ID);
+        var DB165 = srv.GetAttach(CoCode, FormInstID);
         if (DB165.Rows.Count > 0)
         {
-            var row = DB165.Rows[0];
-            hidAttachFRM165.Text = DB165.Rows[0]["FormInstID"].ToString();
+            var row = DB165.Rows[0];           
             lblAttach.NavigateUrl = DB165.Rows[0]["FormUrl"].ToString();
             lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
 
