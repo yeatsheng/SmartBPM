@@ -1,19 +1,20 @@
-﻿function applyDoTransaction(data) {
+﻿function applyDoTransaction(data,index) {
     FileUpdate(data);
     TOPCO.tempData = data;
     if (!validation(data)) return false;
+    if (index == 1) {
+        var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
-
-    if (resultData == null) {
-        return false;
-    }
-    //將要寫入的資料補充進去
-    for (let i = 0; i < Object.keys(resultData).length; i++) {
-        var key = Object.keys(resultData)[i];
-        var val = resultData[key];
-        if (val != null) {
-            TOPCO.setFormValue('FRM163', key, val);
+        if (resultData == null) {
+            return false;
+        }
+        //將要寫入的資料補充進去
+        for (let i = 0; i < Object.keys(resultData).length; i++) {
+            var key = Object.keys(resultData)[i];
+            var val = resultData[key];
+            if (val != null) {
+                TOPCO.setFormValue('FRM163', key, val);
+            }
         }
     }
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
@@ -55,6 +56,7 @@ function validation(data) {
     $("label[name=lblTM_ColorTitle]").removeClass('font-red');
     $("label[name=lblTM_LogoTitle]").removeClass('font-red');
     $("label[name=lblTM_ProductsTitle]").removeClass('font-red');
+    var Nation = [];
     for (var i = 0; i < frm163d1s.length; i++) {
         let frm163d1 = frm163d1s[i];
         if (frm163d1['TM_NationID'] == '' || frm163d1['TM_NationID'].trim().length == 0) {
@@ -85,6 +87,13 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
+        if (!frm163d1['TM_LogoName'].toLowerCase().endsWith(".jpg") && !frm163d1['TM_LogoName'].toLowerCase().endsWith(".gif") && !frm163d1['TM_LogoName'].toLowerCase().endsWith(".png")) {
+            result = false;
+            msg += validateMsg['NoPicValue'] + '\n';
+            $("label[name=lblTM_LogoTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm163d1['TM_Products'] == '' || frm163d1['TM_Products'].trim().length == 0) {
             result = false;
             msg += validateMsg['NoProductsValue'] + '\n';
@@ -92,8 +101,17 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
+        Nation.push(frm163d1['TM_NationID']); 
     }
+    var resultD1 = Nation.filter((item, index, arr) => {
+        return arr.indexOf(item) === index;
+    })//去除陣列重複值
+    if (resultD1.length != frm163d1s.length) {
+        msg += validateMsg['ReNationValue'] + '\n';
+        if (msg != '') alert(msg);
+        return false;
 
+    }
     return true;
 }
 function addD1Row() {
@@ -140,8 +158,11 @@ function delD1Row(obj) {
     grid.deleteBlocks(index - 1, 1);
     var count = grid.Blocks.length;
     if (count == 1) {
-        let title = $("td[id=DelD1ItemTitle]");
-        title.hide();
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).hide();
+        }
         let item = $("td[name=DelD1Item]");
         var rows = item.length;
         for (var i = 0; i < rows; i++) {

@@ -63,7 +63,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform163.js?2023112232322223232422222252322"></script>
+     <script src="../../scripts/eForm/eform163.js?20231122323222232324222222225222322"></script>
 </head>
 <body>
     <form runat="server">
@@ -100,11 +100,11 @@
                         <table id="tableD1" runat="server" class="table table-bordered">
                             <thead>
                                 <tr class="text-center table-secondary">
-                                    <td id="D1ItemIdTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                    <td class="TBborder align-middle" style="display: none; width: 10%"></td>
                                     <td class="TBborder align-middle" style="display: none;">
                                     </td>
                                   
-                                    <td id="DelD1ItemTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                    <td class="TBborder align-middle" style="display: none; width: 10%"></td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -214,12 +214,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,0);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,1);
 		}
 		
 		TOPCO.FnsReady.push(function () {
@@ -235,11 +235,13 @@
                 ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
                 LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
                 ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
-                NoNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","國別為必填！") %>',   
+                NoNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","請選擇要申請的國別資料！") %>',   
                 NoNameValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標名稱為必填！") %>', 
                 NoColorValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標顏色為必填！") %>',   
                 NoLogoValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標圖形為必填！") %>', 
                 NoProductsValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","使用產品為必填！") %>',   
+                ReNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","國別不能重複！") %>',
+                NoPicValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","請上傳圖片類型！") %>',
             };
 
         </script>

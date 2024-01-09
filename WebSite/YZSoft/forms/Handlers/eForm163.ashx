@@ -34,22 +34,17 @@ public class eForm163 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-          //      result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-          
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);  
+                //智財編號 先select後update 
+                result.IPR_ID = DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
+                 _frmSrv.UpdatePatentNumber(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "C":
-        //        result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                break;
-            case "E":
-        //        result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                break;
-            case "F":
-       //         result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData); 
                 break;
             default:
                 break;
         }
-
         return result;
     }
 }
