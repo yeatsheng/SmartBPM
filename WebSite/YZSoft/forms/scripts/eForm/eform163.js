@@ -1,6 +1,7 @@
-﻿function applyDoTransaction(data, action) {
+﻿function applyDoTransaction(data) {
     FileUpdate(data);
     TOPCO.tempData = data;
+    if (!validation(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
 
@@ -18,119 +19,137 @@
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;
 }
-function approveDoTransaction(data, action) {
+function approveDoTransaction(data) {
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;
 }
-function validation(data) {    
-    var frm165 = data['FormData']['FRM165'];
-    var frm165d1s = data['FormData']['FRM165_D1']
-    //var containsFiles = [];
-    ////取得附加檔案
-    //var files = TOPCO.getUploadFiles().map(function (file) {
-    //    return file;
-    //});
-    ////檢查上傳檔案是否重複
-    //for (var i = 0; i < files.length; i++) {
-    //    if (containsFiles.indexOf(files[i].filename) == -1) {
-    //        containsFiles.push(files[i].filename);
-    //    }
-    //}
-    //if (containsFiles.length != files.length) {
-    //    alert(validateMsg["fileUniqueValid"] + '\r\n');
-    //    return false;
-    //}
+function validation(data) {
+    
+    var result = true;
+    var msg = '';
+    var frm163 = data['FormData']['FRM163'];
+    var frm163d1s = data['FormData']['FRM163_D1']
 
-    $('#lblTopicTitle').css('color', 'black');
-    $('#lblContextTitle').css('color', 'black');
-    //檢查主旨&說明
-    if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        alert(validateMsg["txtTopicValue"] + '\r\n');
-        $('#lblTopicTitle').css('color', 'red');
+    $("label[id=lblTopicTitle]").removeClass('font-red');
+    $("label[id=lblContextTitle]").removeClass('font-red');
+
+    if (frm163['Topic'] == '' || frm163['Topic'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoTopicValue'] + '\n';
+        $("label[id=lblTopicTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
         return false;
     }
-    if (frm165['Context'] == '' || frm165['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        alert(validateMsg["txtContextVaule"] + '\r\n');
-        $('#lblContextTitle').css('color', 'red');
+    if (frm163['Context'] == '' || frm163['Context'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoContextValue'] + '\n';
+        $("label[id=lblContextTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
         return false;
     }
     var nationIDs = [];
+    debugger;
     //檢查專利明細
-    for (var i = 0; i < frm165d1s.length; i++) {
-        let frm165d1 = frm165d1s[i];
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'black');
-
-        if (nationIDs.indexOf(frm165d1['PT_NationID']) == -1) {
-            nationIDs.push(frm165d1['PT_NationID']);
-        }
-
-        if (frm165d1['PT_NationID'] == '') {
-            alert(validateMsg["ddlPT_NationIDValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'red');
+    $("label[name=lblTM_NationTitle]").removeClass('font-red');
+    $("label[name=lblTM_NameTitle]").removeClass('font-red');
+    $("label[name=lblTM_ColorTitle]").removeClass('font-red');
+    $("label[name=lblTM_LogoTitle]").removeClass('font-red');
+    $("label[name=lblTM_ProductsTitle]").removeClass('font-red');
+    for (var i = 0; i < frm163d1s.length; i++) {
+        let frm163d1 = frm163d1s[i];
+        if (frm163d1['TM_NationID'] == '' || frm163d1['TM_NationID'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoNationValue'] + '\n';
+            $("label[name=lblTM_NationTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Name'] == '' || frm165d1['PT_Name'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_NameValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'red');
+        if (frm163d1['TM_Name'] == '' || frm163d1['TM_Name'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoNameValue'] + '\n';
+            $("label[name=lblTM_NameTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Inventor'] == '' || frm165d1['PT_Inventor'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_InventorValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'red');
+        if (frm163d1['TM_Color'] == '' || frm163d1['TM_Color'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoColorValue'] + '\n';
+            $("label[name=lblTM_ColorTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Owner'] == '' || frm165d1['PT_Owner'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_OwnerValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'red');
+        if (frm163d1['TM_LogoFileID'] == '' || frm163d1['TM_LogoFileID'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoLogoValue'] + '\n';
+            $("label[name=lblTM_LogoTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_ManualName'] == '' || frm165d1['PT_ManualName'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_ManualNameValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
+        if (frm163d1['TM_Products'] == '' || frm163d1['TM_Products'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoProductsValue'] + '\n';
+            $("label[name=lblTM_ProductsTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        
-    }
-    //檢查重複
-    if (nationIDs.length != frm165d1s.length) {
-        alert(validateMsg["nationUniqueValid"] + '\r\n');
-        return false;
     }
 
     return true;
 }
 function addD1Row() {
-    var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM163_D1');
     grid.appendBlock(0);//增加一行明細
-    //初始化設定
-    $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
-    /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
-    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
-    //明細數量大於1個時
-    if (grid.Blocks.length > 1) {
-        $('#thDelete').removeClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    var count = grid.Blocks.length;
+    let lblNationTitle = $("label[name=lblTM_NationTitle]");
+    let lblNameTitle = $("label[name=lblTM_NameTitle]");
+    let lblColorTitle = $("label[name=lblTM_ColorTitle]");
+    let lblLogoTitle = $("label[name=lblTM_LogoTitle]");
+    let lblProductsTitle = $("label[name=lblTM_ProductsTitle]");
+
+    for (var i = lblNationTitle.length-1; i < lblNationTitle.length; i++) {
+        lblNationTitle[i].innerText = validateMsg['NationValue'];
+        lblNameTitle[i].innerText = validateMsg['NameValue'];
+        lblColorTitle[i].innerText = validateMsg['ColorValue'];
+        lblLogoTitle[i].innerText = validateMsg['LogoValue'];
+        lblProductsTitle[i].innerText = validateMsg['ProductsValue'];
+
     }
-    else {
-        $('#thDelete').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+    if (count > 1) {
+
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).show();
+        }
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).show();
+        }
+
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 4)
     }
 }
 function delD1Row(obj) {
-    var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
+    var grid = agent.findGridFromTableName('', 'FRM163_D1');
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
-    var grid = agent.findGridFromTableName('', 'FRM165_D1');
+
     grid.deleteBlocks(index - 1, 1);
-
-    var rowcount = $('#tableD1 >tbody >tr').length;
-
-    if (rowcount === 3)
-        showdelBtn();
+    var count = grid.Blocks.length;
+    if (count == 1) {
+        let title = $("td[id=DelD1ItemTitle]");
+        title.hide();
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).hide();
+        }
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 2)
+    }
 }
 
 function ApplyShowUI() {
@@ -155,37 +174,36 @@ function ApplyShowUI() {
     }
 
 }
+function ApproveShowUI() {
+    debugger;
+    
+    var count = agent.FormTablesByName.FRM163_D1.Rows.length;
+    let lblNationTitle = $("label[name=lblTM_NationTitle]");
+    let lblNameTitle = $("label[name=lblTM_NameTitle]");
+    let lblColorTitle = $("label[name=lblTM_ColorTitle]");
+    let lblLogoTitle = $("label[name=lblTM_LogoTitle]");
+    let lblProductsTitle = $("label[name=lblTM_ProductsTitle]");
 
-//預設明細第一筆資料刪除欄位不顯示
-function showdelBtn() {
-    var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
+    for (var i = 0; i < lblNationTitle.length; i++) {
+        lblNationTitle[i].innerText = validateMsg['NationValue'];
+        lblNameTitle[i].innerText = validateMsg['NameValue'];
+        lblColorTitle[i].innerText = validateMsg['ColorValue'];
+        lblLogoTitle[i].innerText = validateMsg['LogoValue'];
+        lblProductsTitle[i].innerText = validateMsg['ProductsValue'];
 
-    //初始化設定
-    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
-    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
-
-    //明細數量只有一個時
-    if (grid.Blocks.length < 2) {
-        $('#thDelete').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
-        $('#thGno').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
     }
-}
-//判斷是否為數字
-function IsNaN(val, str, el) {
-    if (isNaN(val) == true) {
-        alert(validateMsg['txtQtyIsNaNValue'] + '\n');
-        $(el).find('input').val('');
+    if (count > 1) {
+
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).show();
+        }
     }
-    return false;
-}
-function NationValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
 }
 
 function FileUpdate(data) {
+    debugger;
     var FileCount = $("#tableD1 tr").length-2;
     for (var i = 1; i < FileCount + 1; i++) {
         var fileid = $("#tableD1 tr").eq(i).find("#attFileID").find("[uploadid]").attr("fileid");
@@ -196,16 +214,21 @@ function FileUpdate(data) {
         if (typeof filename == 'undefined') {
             filename = "";
         }
-        data.FormData.FRM165_D1[i - 1].PT_ManualFileID = fileid;
-        data.FormData.FRM165_D1[i - 1].PT_ManualName = filename; 
+        data.FormData.FRM163_D1[i - 1].TM_LogoFileID = fileid;
+        data.FormData.FRM163_D1[i - 1].TM_LogoName = filename; 
     }
        
 }
 function FileUpdateShow(val, str, el) {
+    debugger;
     if (val != "") {
         arr = val.split(';');
         if (arr.length > 1) {
             el.children[0].children[1].children[0].remove();
         }     
     }
+}
+function NationNameValueChange(val, e, target) {
+    debugger;
+    return $(target).parent().find('select option:selected').text();
 }

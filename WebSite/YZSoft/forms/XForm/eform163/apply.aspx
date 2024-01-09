@@ -11,7 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -24,21 +24,29 @@
         lblContextTitle.InnerText=PageLangs.Get("eform163_date", "說明");
         btnAdd.InnerText = PageLangs.Get("eform163_Add_new_items", "新增申請");
         btnDel.InnerText=PageLangs.Get("eform163_D1DelItem", "刪除");
+        txtTM_Color.Text = PageLangs.Get("eform163_FormName", "墨色");
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
-        //tableD1.SetGridAttr(d1Table);
-        //attTM_LogoFileID.XDataBind = attTM_LogoFileID.GetBPMBindingString(d1Table);
-        //hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
+
+        tableD1.SetGridAttr(d1Table);
+        ddlTM_NationID.XDataBind = ddlTM_NationID.GetBPMBindingString(d1Table);
+        hidTM_NationName.XDataBind = hidTM_NationName.GetBPMBindingString(d1Table);
+        txtTM_Name.XDataBind = txtTM_Name.GetBPMBindingString(d1Table);
+        txtTM_Color.XDataBind = txtTM_Color.GetBPMBindingString(d1Table);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
+        hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
+        hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
+        txtTM_Products.XDataBind = txtTM_Products.GetBPMBindingString(d1Table);
         var Nation = srv.GetNation();
-        ddlTM_Nation.Items.Add(new ListItem("", ""));
+        ddlTM_NationID.Items.Add(new ListItem("", ""));
         foreach(var item in Nation)
         {
             ListItem listitem = new ListItem(item.NationName, item.SID);
-            //listitem.Attributes.Add("titlekey", item.TitleKey);
-            //listitem.Attributes.Add("bproleid", item.BpRoleID);
-            ddlTM_Nation.Items.Add(listitem);
+            ddlTM_NationID.Items.Add(listitem);
         }
+         attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+         hidTM_NationName.Express = string.Format("javascript('NationNameValueChange',{0})", ddlTM_NationID.XDataBind);
     }
 
 </script>
@@ -55,7 +63,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform163.js?2023112322"></script>
+     <script src="../../scripts/eForm/eform163.js?2023112232322223232422222252322"></script>
 </head>
 <body>
     <form runat="server">
@@ -88,86 +96,104 @@
                          </div>
                      </div>
 
+                    <div class="mt-4">
+                        <table id="tableD1" runat="server" class="table table-bordered">
+                            <thead>
+                                <tr class="text-center table-secondary">
+                                    <td id="D1ItemIdTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                    <td class="TBborder align-middle" style="display: none;">
+                                    </td>
+                                  
+                                    <td id="DelD1ItemTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="rowD1" class="bg-white text-center">
+                                    <td name="D1ItemId" class="Tb-middle TBborder bg-yellow" style="display: none; width: 10%">
+                                        <div>
+                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                        </div>
+                                    </td>
+                                    
+                                    <td class="TBborder" style="padding:0px">
+                                         <div class="row TBborder">
+                                             <div class="col-2 Title bg-gray">
+                                                 <span class="font-red">*</span>
+                                                    <label name="lblTM_NationTitle" runat="server"/>
+       
+                                             </div>
+                                             <div class="col-10 ContentB">
+                                                  <aspxform:XDropDownList ID="ddlTM_NationID" runat="server" CssClass="w-25">
+                                                     </aspxform:XDropDownList>
+                                                     <aspxform:XTextBox ID="hidTM_NationName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                             </div>
+                                         </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                <span class="font-red">*</span>
+                                                      <label name="lblTM_NameTitle" runat="server"/>
+       
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                              <aspxform:XTextBox ID="txtTM_Name" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                            </div>
+                                        </div>
+                                       <div class="row TBborder">
+                                          <div class="col-2 Title bg-gray">
+                                              <span class="font-red">*</span>
+                                                 <label name="lblTM_ColorTitle" runat="server"/>
+       
+                                          </div>
+                                          <div class="col-10 ContentB">
+                                                <aspxform:XTextBox ID="txtTM_Color" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                          </div>
+                                      </div>
+                                         <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                <span class="font-red">*</span>
+                                                                                      <label name="lblTM_LogoTitle" runat="server"/>
+       
+                                            </div>
+                                            <div class="col-10 ContentB">                                                
 
-                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
-                        <tbody>
-                            <tr>
-                                <td class="text-center align-middle col-1 bg-LYellow" rowspan="5">
-                                    <div>
-                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
-                                    </div>
-                                </td>
-                                <td class="col-2 bg-min-gray align-middle">
-                                    <span class="font-red">*</span>
-                                    <label name="lblTM_NationTitle" runat="server"/>
-                                </td>
-                                <td class="TBborder align-middle text-left ">
-                                    <aspxform:XDropDownList ID="ddlTM_Nation" runat="server" CssClass="w-25"/>
-                                   
+                                                                                       <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
+                                                                                    <aspxform:XTextBox ID="hidTM_LogoName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                          <div class="row TBborder">
+                                             <div class="col-2 Title bg-gray">
+                                                 <span class="font-red">*</span>
+                                                                                        <label name="lblTM_ProductsTitle" runat="server"/>
+       
+                                             </div>
+                                             <div class="col-10 ContentB">
+                                                                                       <aspxform:XTextBox ID="txtTM_Products" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="6" TextMode="MultiLine" />
+                                             </div>
+                                         </div>
+                                    </td>
+                                  
 
-                                </td>
-                                <td name="DelD1Item" class="col-1 align-middle" rowspan="5">
-                                   <button id="btnDel" runat="server" type="button" class="btn btn-danger" onclick="delD1Row(this);"></button>
-                                </td>
+                                    <td name="DelD1Item" class="align-middle" style="display: none; width: 10%">
+                                        <button id="btnDel" runat="server" type="button" class="btn btn-danger" onclick="delD1Row(this);"></button>
+                                       
 
-                            </tr>
-                            <tr>
-                                <td class="col-2 bg-min-gray align-middle">
-                                    <span class="font-red">*</span>
-                                    <label name="lblTM_NameTitle" runat="server"/>
-                                </td>
-                                <td class="TBborder align-middle">
-
-                                    <aspxform:XTextBox ID="XTex2222tBox1" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-2 bg-min-gray align-middle">
-                                    <span class="font-red">*</span>
-                                    <label name="lblTM_ColorTitle" runat="server"/>
-                                </td>
-                                <td class="TBborder text-left align-middle">
-
-                                    <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-2 bg-min-gray align-middle">
-                                    <span class="font-red">*</span>
-                                    <label name="lblTM_LogoTitle" runat="server"/>
-                                </td>
-                                <td class="TBborder">
-
-                                    <aspxform:XAttachments ID="attTM_LogoFileID" runat="server" Width="100%"></aspxform:XAttachments>
-                                    <aspxform:XTextBox ID="hidTM_LogoName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                    </td>
+                                </tr>
 
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="col-2 bg-min-gray align-middle">
-                                    <span class="font-red">*</span>
-                                    <label name="lblTM_ProductsTitle" runat="server"/>
-                                </td>
-                                <td class="TBborder">
-
-                                    <aspxform:XTextBox ID="XTextBox4" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="6" TextMode="MultiLine" />
-
-                                </td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
+                            </tbody>
+                            <tfoot>
                                 <tr class="bg-white text-center ">
-                                    <td id="AddD1Item" class="tg-0pky TBLastborder" colspan="4">
+                                    <td id="AddD1Item" class="tg-0pky TBLastborder">
                                         <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
                                     </td>
                                 </tr>
 
                             </tfoot>
+                        </table>
 
-                    </table>
+                      
+                    </div>
                      <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -188,24 +214,32 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
+            TOPCO.lockRejectForm();
         });
             validateMsg = {
-                
-            NationValue: '<%= PageLangs.Get("eform163_Agentfee","國別") %>',
-            NameValue: '<%= PageLangs.Get("eform163_Officefee","商標名稱") %>',
-            ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
-            LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
-            ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
-
+                NoTopicValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","主旨為必填！") %>',   
+                NoContextValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","說明為必填！") %>', 
+                NationValue: '<%= PageLangs.Get("eform163_Agentfee","國別") %>',
+                NameValue: '<%= PageLangs.Get("eform163_Officefee","商標名稱") %>',
+                ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
+                LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
+                ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
+                NoNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","國別為必填！") %>',   
+                NoNameValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標名稱為必填！") %>', 
+                NoColorValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標顏色為必填！") %>',   
+                NoLogoValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標圖形為必填！") %>', 
+                NoProductsValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","使用產品為必填！") %>',   
             };
 
         </script>

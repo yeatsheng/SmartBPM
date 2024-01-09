@@ -11,11 +11,27 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+     var masterTable = "FRM163";
+     var d1Table = "FRM163_D1";
+     var srv = new FRM163Service(_dbSrv);
+     uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
+     lblTopicTitle.InnerText=PageLangs.Get("eform163_date", "主旨");
+     lblContextTitle.InnerText=PageLangs.Get("eform163_date", "說明");
+     lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+     uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
+    tableD1.SetGridAttr(d1Table);
+     lblTM_NationName.XDataBind = lblTM_NationName.GetBPMBindingString(d1Table);
+     lblTM_Name.XDataBind = lblTM_Name.GetBPMBindingString(d1Table);
+     lblTM_Color.XDataBind = lblTM_Color.GetBPMBindingString(d1Table);
+     uctTM_Products.XDataBind = uctTM_Products.GetBPMBindingString(d1Table);
+    attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
+    attFileID.Enabled = false;
+
     }
 
 </script>
@@ -32,6 +48,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform163.js?20231122323222232324222222252322"></script>
 </head>
 <body>
     <form runat="server">
@@ -43,13 +60,113 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">                          
+                            <label id="lblTopicTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblContextTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                            <uc3:ucHtmlText ID="uctContext" runat="server" />
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <table id="tableD1" runat="server" class="table table-bordered">
+                            <thead>
+                                <tr class="text-center table-secondary">
+                                    <td id="D1ItemIdTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                    <td class="TBborder align-middle" style="display: none;"></td>
+
+                                    <td id="DelD1ItemTitle" class="TBborder align-middle" style="display: none; width: 10%"></td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr id="rowD1" class="bg-white text-center">
+                                    <td name="D1ItemId" class="Tb-middle TBborder bg-yellow" style="display: none; width: 10%">
+                                        <div>
+                                            <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                        </div>
+                                    </td>
+
+                                    <td class="TBborder" style="padding: 0px">
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                              
+                                                <label name="lblTM_NationTitle" runat="server" />
+
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                <aspxform:XLabel ID="lblTM_NationName" runat="server"></aspxform:XLabel>
+                                              
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                
+                                                <label name="lblTM_NameTitle" runat="server" />
+
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                 <aspxform:XLabel ID="lblTM_Name" runat="server"></aspxform:XLabel>
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                
+                                                <label name="lblTM_ColorTitle" runat="server" />
+
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                 <aspxform:XLabel ID="lblTM_Color" runat="server"></aspxform:XLabel>
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                               
+                                                <label name="lblTM_LogoTitle" runat="server" />
+
+                                            </div>
+                                            <div class="col-10 ContentB">
+
+                                                <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
+                                                <aspxform:XTextBox ID="hidTM_LogoName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
+                                        <div class="row TBborder">
+                                            <div class="col-2 Title bg-gray">
+                                                
+                                                <label name="lblTM_ProductsTitle" runat="server" />
+
+                                            </div>
+                                            <div class="col-10 ContentB">
+                                                <uc3:ucHtmlText ID="uctTM_Products" runat="server" />
+                                               
+                                            </div>
+                                        </div>
+                                    </td>                                  
+                                </tr>
+                            </tbody>                         
+                        </table>
+                    </div>
+
+                    <div class="mt-4">
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </SECTION>
             <FOOTER>
@@ -65,10 +182,12 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -78,8 +197,16 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
-    </script>
+            };
+            validateMsg = {
+              NationValue: '<%= PageLangs.Get("eform163_Agentfee","國別") %>',
+              NameValue: '<%= PageLangs.Get("eform163_Officefee","商標名稱") %>',
+              ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
+              LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
+              ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
+
+          };
+        </script>
     </form>
 </body>
 </html>
