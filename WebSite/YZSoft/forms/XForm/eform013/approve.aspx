@@ -351,6 +351,12 @@
                 TOPCO.FnBeforeSubmit = function (data) {
                     return DoTransaction(data);
                 }
+
+                TOPCO.FnBeforeRecede = function () {
+                    var result = false;
+                    //檢核有過才回傳ture
+                    return result;
+                }
             });
             TOPCO.FnsReady.push(function () {
                
