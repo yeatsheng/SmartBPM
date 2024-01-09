@@ -56,6 +56,8 @@ public class FRM010Service
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var originalChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//所屬公司董事長
+        var ParentCompanyCFO = _procSrv.GetBPRoleUser("A", "CFO");//母公司財務長
+        var originalGM = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GM");//所屬公司總經理
         var appendUserId = "";
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
@@ -201,6 +203,7 @@ public class FRM010Service
                 //銀行往來合同(Z.14)
                 if (formData.FRM010.DocumentTypeId == "Z.14")
                 {
+                    appendUserId += ParentCompanyCFO + ";";
                     appendUserId += originalChairman + ";";
                 }
             }
@@ -253,6 +256,37 @@ public class FRM010Service
             foodchainuserlist.RemoveAll(x => x == groupChairman);
             foodchainuserlist.Add(groupChairman);
         }
+
+        //Z開頭公司以及T01、T02、T03，銀行往來合同(Z.14)，母公司財務長須排在總經理跟董事長之前
+        if (formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode == "T04" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        {
+            //銀行往來合同(Z.14)
+            if (formData.FRM010.DocumentTypeId == "Z.14")
+            {
+                
+                if (foodchainuserlist.Contains(ParentCompanyCFO))
+                {
+                 
+                    foodchainuserlist.RemoveAll(x => x == ParentCompanyCFO);
+                }
+
+                // 找到 originalGM 
+                int index = foodchainuserlist.IndexOf(originalGM);
+
+                // 檢查 originalGM 是否在列表中
+                if (index != -1)
+                {
+                    // 在 originalGM 之前插入 ParentCompanyCFO
+                    foodchainuserlist.Insert(index, ParentCompanyCFO);
+                }
+                else
+                {
+                    // 如果 originalGM 不在列表中，則將 ParentCompanyCFO 加到列表末尾
+                    foodchainuserlist.Add(ParentCompanyCFO);
+                }
+            }
+        }
+
         //策略長室流程，先帶入申請人和階層主管原本簽核人的第一位
         bpchainnextuser = foodchainuserlist[0];
         nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
