@@ -638,6 +638,7 @@ public class SharedService
         {
             #region BPM & K2
             sql = string.Format(@"
+            set transaction isolation level snapshot;
             with BPM_BASE as (
 	            SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
 	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
