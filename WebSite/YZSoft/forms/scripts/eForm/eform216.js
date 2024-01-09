@@ -373,16 +373,10 @@ function CustTempZoneIDValueChange(val, e, target) {
 }
 function AquaProdValueChange(val, e, target) {//水產
     debugger;
-    //const chkprocessing = document.getElementById("ext-26");//自製
-    //const chkOEM = document.getElementById("ext-27");//代工
-    //const chkAquaProd = document.getElementById("ext-24");//水產
-    //const chkPrepFood = document.getElementById("ext-25");//調理
-
-    const chkprocessing = document.getElementById("ext-element-26");//自製
-    const chkOEM = document.getElementById("ext-element-27");//代工
-    const chkAquaProd = document.getElementById("ext-element-24");//水產
-    const chkPrepFood = document.getElementById("ext-element-25");//調理
-
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
+    const chkAquaProd = document.getElementById("ext-24");//水產
+    const chkPrepFood = document.getElementById("ext-25");//調理
     //水產不可有調理
     if (val == "1" && chkPrepFood.checked) {
         var checkboxalert = valueText["checkboxalert"];
@@ -420,16 +414,10 @@ function AquaProdValueChange(val, e, target) {//水產
 
 function PrepFoodValueChange(val, e, target) {//調理
     debugger;
-    //const chkprocessing = document.getElementById("ext-26");//自製
-    //const chkOEM = document.getElementById("ext-27");//代工
-    //const chkAquaProd = document.getElementById("ext-24");//水產
-    //const chkPrepFood = document.getElementById("ext-25");//調理
-
-    const chkprocessing = document.getElementById("ext-element-26");//自製
-    const chkOEM = document.getElementById("ext-element-27");//代工
-    const chkAquaProd = document.getElementById("ext-element-24");//水產
-    const chkPrepFood = document.getElementById("ext-element-25");//調理
-
+    const chkprocessing = document.getElementById("ext-26");//自製
+    const chkOEM = document.getElementById("ext-27");//代工
+    const chkAquaProd = document.getElementById("ext-24");//水產
+    const chkPrepFood = document.getElementById("ext-25");//調理
     //選調理品檢查不可有水產品
     if (val == "1" && chkAquaProd.checked) {
         var checkboxalert = valueText["checkboxalert"];
