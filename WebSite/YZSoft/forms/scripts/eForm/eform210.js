@@ -127,6 +127,7 @@ function doTransaction(data) {
     if (resultData == null) {
         return false;
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM210.DeptName + ' ' + Common['FormTitle']);
     return true;
 }
 function validation(data) {

@@ -10,7 +10,8 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM205', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM205', 'DestinationUserB', resultData.cosignusers);
     TOPCO.setFormValue('FRM205', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
-
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
+        + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
     return true;
 }
 function approveDoTransaction(data) {
@@ -18,6 +19,8 @@ function approveDoTransaction(data) {
 
     TOPCO.tempData = data;
 
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
+        + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
     return true;
 }
 function fillD1Table(data) {
