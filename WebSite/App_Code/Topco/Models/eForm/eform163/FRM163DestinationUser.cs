@@ -10,5 +10,5 @@ public class FRM163DestinationUser
     public string DestinationUserA { get; set; }
     public string DestinationUserH { get; set; }
     public string LegalIPR { get; set; }
-    public string IPR_ID { get; set; } 
+    public string IPR_ID { get; set; }
 }

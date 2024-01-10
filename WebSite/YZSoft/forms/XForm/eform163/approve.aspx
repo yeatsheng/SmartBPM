@@ -20,8 +20,8 @@
      var d1Table = "FRM163_D1";
      var srv = new FRM163Service(_dbSrv);
      uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
-     lblTopicTitle.InnerText=PageLangs.Get("eform163_date", "主旨");
-     lblContextTitle.InnerText=PageLangs.Get("eform163_date", "說明");
+     lblTopicTitle.InnerText=PageLangs.Get("eform163_Purpose", "主旨");
+     lblContextTitle.InnerText=PageLangs.Get("eform163_illustrate", "說明");
      lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
      uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
     tableD1.SetGridAttr(d1Table);
@@ -199,11 +199,11 @@
 			//退件給非申請人事件
             };
             validateMsg = {
-              NationValue: '<%= PageLangs.Get("eform163_Agentfee","國別") %>',
-              NameValue: '<%= PageLangs.Get("eform163_Officefee","商標名稱") %>',
-              ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
-              LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
-              ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
+                NationValue: '<%= PageLangs.Get("eform163_Country","國別") %>',
+                NameValue: '<%= PageLangs.Get("eform163_TradeName","商標名稱") %>',
+                ColorValue: '<%= PageLangs.Get("eform163_TrademarkColor","商標顏色") %>',
+                LogoValue: '<%= PageLangs.Get("eform163_TrademarkGraphics","商標圖形") %>',
+                ProductsValue: '<%= PageLangs.Get("eform163_Product","使用產品") %>',
 
           };
         </script>

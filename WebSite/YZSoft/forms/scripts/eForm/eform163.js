@@ -1,6 +1,8 @@
 ﻿function applyDoTransaction(data,index) {
     FileUpdate(data);
+    debugger;
     TOPCO.tempData = data;
+
     if (!validation(data)) return false;
     if (index == 1) {
         var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
@@ -20,6 +22,7 @@
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;
 }
+
 function approveDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;

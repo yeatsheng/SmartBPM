@@ -20,11 +20,11 @@
         var d1Table = "FRM163_D1";
         var srv = new FRM163Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
-        lblTopicTitle.InnerText=PageLangs.Get("eform163_date", "主旨");
-        lblContextTitle.InnerText=PageLangs.Get("eform163_date", "說明");
+        lblTopicTitle.InnerText=PageLangs.Get("eform163_Purpose", "主旨");
+        lblContextTitle.InnerText=PageLangs.Get("eform163_illustrate", "說明");
         btnAdd.InnerText = PageLangs.Get("eform163_Add_new_items", "新增申請");
         btnDel.InnerText=PageLangs.Get("eform163_D1DelItem", "刪除");
-        txtTM_Color.Text = PageLangs.Get("eform163_FormName", "墨色");
+        txtTM_Color.Text = PageLangs.Get("eform163_Inkcolor", "墨色");
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
@@ -42,6 +42,7 @@
         ddlTM_NationID.Items.Add(new ListItem("", ""));
         foreach(var item in Nation)
         {
+            item.NationName=PageLangs.Get("eform163_Nation"+item.SID, item.NationName);
             ListItem listitem = new ListItem(item.NationName, item.SID);
             ddlTM_NationID.Items.Add(listitem);
         }
@@ -63,7 +64,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform163.js?20231122323222232324222222225222322"></script>
+     <script src="../../scripts/eForm/eform163.js?2023112232322223232422222222252222322"></script>
 </head>
 <body>
     <form runat="server">
@@ -221,27 +222,29 @@
 			//送件前事件
             return applyDoTransaction(data,1);
 		}
-		
+         
+
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
             TOPCO.lockRejectForm();
         });
+
             validateMsg = {
-                NoTopicValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","主旨為必填！") %>',   
-                NoContextValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","說明為必填！") %>', 
-                NationValue: '<%= PageLangs.Get("eform163_Agentfee","國別") %>',
-                NameValue: '<%= PageLangs.Get("eform163_Officefee","商標名稱") %>',
-                ColorValue: '<%= PageLangs.Get("eform163_Otherfee","商標顏色") %>',
-                LogoValue: '<%= PageLangs.Get("eform163_Other","商標圖形") %>',
-                ProductsValue: '<%= PageLangs.Get("eform163_Other","使用產品") %>',
-                NoNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","請選擇要申請的國別資料！") %>',   
-                NoNameValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標名稱為必填！") %>', 
-                NoColorValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標顏色為必填！") %>',   
-                NoLogoValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","商標圖形為必填！") %>', 
-                NoProductsValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","使用產品為必填！") %>',   
-                ReNationValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","國別不能重複！") %>',
-                NoPicValue: '<%= PageLangs.Get("eform163_validate_NoDateValue","請上傳圖片類型！") %>',
+                NoTopicValue: '<%= PageLangs.Get("eform163_validate_NoSubject","主旨為必填！") %>',   
+                NoContextValue: '<%= PageLangs.Get("eform163_validate_NoDescription","說明為必填！") %>', 
+                NationValue: '<%= PageLangs.Get("eform163_Country","國別") %>',
+                NameValue: '<%= PageLangs.Get("eform163_TradeName","商標名稱") %>',
+                ColorValue: '<%= PageLangs.Get("eform163_TrademarkColor","商標顏色") %>',
+                LogoValue: '<%= PageLangs.Get("eform163_TrademarkGraphics","商標圖形") %>',
+                ProductsValue: '<%= PageLangs.Get("eform163_Product","使用產品") %>',
+                NoNationValue: '<%= PageLangs.Get("eform163_validate_NoCountryValue","請選擇要申請的國別資料！") %>',   
+                NoNameValue: '<%= PageLangs.Get("eform163_validate_NoTrademarkNameValue","商標名稱為必填！") %>', 
+                NoColorValue: '<%= PageLangs.Get("eform163_validate_NoTrademarkColorValue","商標顏色為必填！") %>',   
+                NoLogoValue: '<%= PageLangs.Get("eform163_validate_NoTrademarkGraphicsValue","商標圖形為必填！") %>', 
+                NoProductsValue: '<%= PageLangs.Get("eform163_validate_NoProductUsageValue","使用產品為必填！") %>',   
+                ReNationValue: '<%= PageLangs.Get("eform163_validate_Repeate_CountryValue","國別不能重複！") %>',
+                NoPicValue: '<%= PageLangs.Get("eform163_validate_NoImageTypeValue","請上傳圖片類型！") %>',
             };
 
         </script>
