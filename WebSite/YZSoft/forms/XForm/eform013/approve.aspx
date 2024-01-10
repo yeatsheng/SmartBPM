@@ -337,6 +337,7 @@
                     txtFormFileUploadValue: '<%= PageLangs.Get("eform013_validate_FormFileUpload","請附辦法全文檔案!") %>',
                     txtFormFileUploadAllValue: '<%= PageLangs.Get("eform013_validate_FormFileUploadAll","請附辦法全文檔案及修訂對照表檔案!") %>',
                     txtSerialNumberValue: '<%= PageLangs.Get("eform013_validate_SerialNumber","序號:") %>',
+                    CommentValue: '<%= PageLangs.Get("eform013_validate_Comment","退件時請輸入意見欄位!") %>',
             };
 
             $(document).ready(function () {
@@ -355,6 +356,12 @@
                 TOPCO.FnBeforeRecede = function () {
                     var result = false;
                     //檢核有過才回傳ture
+                    var comment = $("#uceFormComment_divComment textarea").val().trim();
+                    if (comment === '') {
+                        alert(validateMsg['CommentValue']);
+                        return false;
+                    }
+                    result = true;
                     return result;
                 }
             });
