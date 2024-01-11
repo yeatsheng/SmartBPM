@@ -30,7 +30,13 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
             var _commonSrv = new CommonService();
             var _configSrv = new ConfigService();
             var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjects");
-            object postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
+            var postdata = new { CoCode = CoCode, EmpNo = EmpNo, QueryDate = DateTime.Now.ToString("yyyyMMdd") };
+
+            if (LoginUser.CoCode == "Z")
+            {
+                url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetZProjects");
+            }
+
             if (!string.IsNullOrEmpty(EmpNo))
             {
                 if (_commonSrv.PostAPI(EmpNo, LoginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result))
