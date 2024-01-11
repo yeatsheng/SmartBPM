@@ -267,7 +267,9 @@ TOPCO = {
         return undefined;
     },
     print: function () {
+        $('#divSignHistory').find('table').removeClass('SignTraceDefault');
         TOPCO.getOwnerCt().btnPrint.click();
+        $('#divSignHistory').find('table').addClass('SignTraceDefault');
     },//列印表單
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
@@ -624,7 +626,7 @@ TOPCO = {
 try {
 
     TOPCO.initSwal();
-
+    TOPCO.OrigAlert = window.alert;
     alert = function (msg, func, icon) {
         TOPCO.alert(msg, func, icon);
     }

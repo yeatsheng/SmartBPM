@@ -361,6 +361,184 @@ public class SharedService
         }
     }
     /// <summary>
+    /// 取得各表單附加檔案資訊
+    /// </summary>
+    /// <param name="query"></param>
+    /// <returns></returns>
+    public IEnumerable<FormFilesInfoModel> GetFormFilesInfo(FormFilesInfoQueryModel query)
+    {
+        var defResult = new List<FormFilesInfoModel>();
+        query = query ?? new FormFilesInfoQueryModel();
+
+        #region BPM表單抓取
+        if (query.Url.StartsWith("/BPM/"))
+        {
+            var sql = string.Empty;
+            var tid = string.Empty;
+            try
+            {
+                var taskid = -1;
+                var urlParams = query.Url.Split('?').LastOrDefault().Split('&');
+                var useSQL = " select * from t1 ";
+                tid = urlParams.FirstOrDefault(x => x.Contains("tid")).Split('=').LastOrDefault();
+
+                if (query.FromFormId == "010")
+                {
+                    useSQL = @"
+	                select * from t1 where t1.rid = 1 and t1.formid = '106'
+	                union
+	                select * from t1 where CHARINDEX('106',t1.formid) = 0
+                    ";
+                }
+
+                sql = string.Format(@"
+                with t1 as (
+	                select c.TaskID
+	                ,LEFT(REPLACE(c.FormInstID,c.Cocode+'.',''),3) as 'formid',at.*,DENSE_RANK () OVER(ORDER BY DATEDIFF(n,at.LastUpdate,GETDATE()) ,at.OwnerAccount) as 'rid'
+	                from TOPCO_BPM.dbo.APP_EFORM_COMMON c
+	                inner join BPMDB.dbo.YZAppAttachment at on CHARINDEX(at.FileID,c.AttachFiles) > 0
+	                where TaskID = @taskid
+                ),
+                t2 as ({0})
+                select t2.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+ t2.FileID as 'DownLoadUrl', u.DisplayName +'(' + t2.OwnerAccount + ')' as 'Uploader'
+                from t2
+                inner join BPMDB.dbo.BPMSysUsers u on u.Account = t2.OwnerAccount
+            ", useSQL);
+
+                if (int.TryParse(tid, out taskid))
+                {
+                    var sqlParams = new
+                    {
+                        taskid = taskid
+                    };
+                    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                    {
+                        return ee.Query<FormFilesInfoModel>(sql, sqlParams);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("{0} tid={1}", sql, tid));
+            }
+
+            return defResult;
+        }
+        #endregion
+
+        #region K2表單抓取
+        if (query.Url.StartsWith("/eForm/"))
+        {
+            var sql = string.Empty;
+            var cocode = string.Empty;
+            var forminstid = string.Empty;
+
+            try
+            {
+                var urlParams = query.Url.Split('?').LastOrDefault().Split('&');
+                var useSQL = " select * from t1 ";
+                cocode = urlParams.FirstOrDefault(x => x.Contains("cocode")).Split('=').LastOrDefault();
+                forminstid = urlParams.FirstOrDefault(x => x.Contains("FormInstSN")).Split('=').LastOrDefault();
+
+                if (query.FromFormId == "010")
+                {
+                    useSQL = @"
+	                select * from t1 where LEFT(t1.eForminstid,3) = '106' and t1.rid = 1
+	                union
+	                select * from t1 where CHARINDEX('106',LEFT(t1.eForminstid,3)) = 0
+                    ";
+                }
+
+                var sqlParams = new
+                {
+                    CoCode = cocode,
+                    Forminstid = forminstid,
+                };
+                sql = string.Format(@"
+                    with t1 as (
+	                    select u.CoCode,u.eFormInstID,u.UploadID,u.XUser,u.XUserName,u.FileName,DENSE_RANK () OVER(ORDER BY DATEDIFF(n,u.XDateTime,GETDATE()) ,u.XUser) as 'rid'
+	                    from TOPCO_EFORM.dbo.APP_EFORM_UPLOAD u
+	                    where u.CoCode =@CoCode and u.eFormInstID=@Forminstid
+                    ),
+                    t2 as ({0})
+                    select t2.FileName as 'FileName','/eForm/getUpload.aspx?cocode='+ t2.CoCode +'&eformInstId='+ t2.eFormInstID +'&uploadId='+ CONVERT(varchar,t2.UploadID) as 'DownLoadUrl',t2.XUserName+'('+t2.XUser+')' as 'Uploader'
+                    from t2
+                ", useSQL);
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+                {
+                    return ee.Query<FormFilesInfoModel>(sql, sqlParams);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("{0} CoCode={1},Forminstid={2}", sql, cocode, forminstid));
+            }
+            return defResult;
+        }
+        #endregion
+
+        #region EF表單抓取
+        if (query.Url.StartsWith("/EFNET/"))
+        {
+            var sql = string.Empty;
+            var resde001 = string.Empty;
+            var resde002 = string.Empty;
+
+            try
+            {
+                var urlParams = query.Url.Split('?').LastOrDefault().Split('&');
+                var useSQL = @"
+                    select t1.resde001,t1.resde002,t1.resde003,t1.resde004,t1.resde006,resak.resak001,resak.resak002 ,'/EFNET/src/FRM/CommonUILibrary/ucDLFile.aspx?form='+t1.resde001+'&sheetNo='+t1.resde002+'&fileCode='+t1.resde006+'' as URL
+	                from t1,resda,resak
+	                where t1.resde001 = resda.resda001 and t1.resde002 = resda.resda002 and t1.CREATOR = resak.resak001 and resda.resda021 ='2' 
+                ";
+                resde001 = urlParams.FirstOrDefault(x => x.Contains("ProgramId")).Split('=').LastOrDefault();
+                resde002 = urlParams.FirstOrDefault(x => x.Contains("SheetNo")).Split('=').LastOrDefault();
+
+                if (query.FromFormId == "010")
+                {
+                    useSQL = @"
+                    select t1.resde001,t1.resde002,t1.resde003,t1.resde004,t1.resde006,resak.resak001,resak.resak002
+	                ,'/EFNET/src/FRM/CommonUILibrary/ucDLFile.aspx?form='+t1.resde001+'&sheetNo='+t1.resde002+'&fileCode='+t1.resde006+'' as URL
+	                from t1,(select a.resde001,a.resde002,a.resde008 from (select * from t1)a,(select resde001,resde002,max(resde003)as resde003 from t1 where 1=1 group by resde001,resde002)b　where 1=1　and a.resde001 =b.resde001　and a.resde002 =b.resde002　and a.resde003 =b.resde003) T2,resda,resak
+	                where t1.resde001 = T2.resde001 and t1.resde002 = T2.resde002 and t1.resde008 = T2.resde008 and t1.resde001 = resda.resda001 and t1.resde002 = resda.resda002 and t1.CREATOR = resak.resak001 and t1.resde001='ODMGA106' and resda.resda021 ='2'
+	                union 
+	                select t1.resde001,t1.resde002,t1.resde003,t1.resde004,t1.resde006,resak.resak001,resak.resak002 ,'/EFNET/src/FRM/CommonUILibrary/ucDLFile.aspx?form='+t1.resde001+'&sheetNo='+t1.resde002+'&fileCode='+t1.resde006+'' as URL
+	                from t1,resda,resak
+	                where t1.resde001 = resda.resda001 and t1.resde002 = resda.resda002 and t1.CREATOR = resak.resak001 and resda.resda021 ='2' and CHARINDEX('ODMGA106',t1.resde001) = 0
+                    ";
+                }
+
+                var sqlParams = new
+                {
+                    resde001 = resde001,
+                    resde002 = resde002
+                };
+                sql = string.Format(@"
+                with t1 as (
+	                select *
+	                from [EFNETDB].[dbo].[resde]
+	                where resde001 = @resde001 and resde002 = @resde002
+                ),
+                t2 as ({0})
+                select t2.resde004 as 'FileName', t2.URL as 'DownLoadUrl',t2.resak002 + '(' + t2.resak001 + ')' as 'Uploader'
+                from t2
+                ", useSQL);
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+                {
+                    return ee.Query<FormFilesInfoModel>(sql, sqlParams);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(LogLevel.Information, ex, string.Format("{0} resde001={1},resde002={2}", sql, resde001, resde002));
+            }
+            return defResult;
+        }
+        #endregion
+
+        return defResult;
+    }
     /// 將指定使用者控件轉換輸出成html格式
     /// </summary>
     /// <param name="ctrlPath"></param>
@@ -438,7 +616,6 @@ public class SharedService
 
         }
     }
-
     public DataTable GetFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
     {
         var extraBPMSQL = string.Empty;
@@ -461,6 +638,7 @@ public class SharedService
         {
             #region BPM & K2
             sql = string.Format(@"
+            set transaction isolation level snapshot;
             with BPM_BASE as (
 	            SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
 	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
