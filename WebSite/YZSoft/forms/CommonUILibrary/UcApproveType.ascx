@@ -7,9 +7,9 @@
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-auto">
-        <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
-         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
-         <aspxform:XTextBox ID="hidProjName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server"></aspxform:XDropDownList>
+        <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
+        <aspxform:XTextBox ID="hidProjName" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-12 TableText font-red">
         <aspxform:XLabel ID="lblExp" runat="server" CssClass="d-none"></aspxform:XLabel>
@@ -31,4 +31,42 @@
             $(target).find('input').val($(target).parent().find('select option:selected').text());
         return true;
     }
+    TOPCO.FnsReady.push(function () {
+        var isReadOnly = '<%= ReadOnly %>'.toLocaleLowerCase() == 'true'
+
+        if (isReadOnly === true) return;
+
+        var postData = { CoCode: "<%= CoCode %>", EmpNo: "<%= EmpNo %>", QueryDate: "<%= DateTime.Now.ToString("yyyyMMdd") %>" };
+        var apiName = postData.CoCode == 'Z' ? 'GetZProjects' : 'GetProjects';
+        var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
+
+
+        $.ajax({
+            type: 'Post',
+            url: postUrl,
+            async: false,
+            data: postData,
+            success: function (result) {
+
+                try {
+                    var $select = $('#<%= this.ddlProjNo.ClientID%> select');
+                    for (let index = 0; index < result.ResponseData.length; index++) {
+                        var row = result.ResponseData[index];
+                        $select.append($('<option>', {
+                            value: row.PROJNO,
+                            text: row.PROJNO + ' ' + row.DSC
+                        }));
+                    }
+
+                } catch (e) {
+                    return false;
+                }
+
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+        });
+
+    });
 </script>
