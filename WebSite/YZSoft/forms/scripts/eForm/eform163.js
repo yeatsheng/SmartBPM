@@ -1,6 +1,5 @@
 ﻿function applyDoTransaction(data,index) {
     FileUpdate(data);
-    debugger;
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -51,8 +50,6 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    var nationIDs = [];
-    debugger;
     //檢查專利明細
     $("label[name=lblTM_NationTitle]").removeClass('font-red');
     $("label[name=lblTM_NameTitle]").removeClass('font-red');
@@ -118,7 +115,6 @@ function validation(data) {
     return true;
 }
 function addD1Row() {
-    debugger;
     var grid = agent.findGridFromTableName('', 'FRM163_D1');
     grid.appendBlock(0);//增加一行明細
     var count = grid.Blocks.length;
@@ -177,11 +173,6 @@ function delD1Row(obj) {
 }
 
 function ApplyShowUI() {
-    //var grid = agent.findGridFromTableName('', 'FRM163_D1');//取得BPM明細物件
-    //if (grid.getBlockCountDom() <= 1) {
-    //    grid.appendBlock(1);//增加2行明細
-    //}
-    debugger;
     let lblNationTitle = $("label[name=lblTM_NationTitle]");
     let lblNameTitle = $("label[name=lblTM_NameTitle]");
     let lblColorTitle = $("label[name=lblTM_ColorTitle]");
@@ -199,8 +190,6 @@ function ApplyShowUI() {
 
 }
 function ApproveShowUI() {
-    debugger;
-    
     var count = agent.FormTablesByName.FRM163_D1.Rows.length;
     let lblNationTitle = $("label[name=lblTM_NationTitle]");
     let lblNameTitle = $("label[name=lblTM_NameTitle]");
@@ -227,7 +216,6 @@ function ApproveShowUI() {
 }
 
 function FileUpdate(data) {
-    debugger;
     var FileCount = $("#tableD1 tr").length-2;
     for (var i = 1; i < FileCount + 1; i++) {
         var fileid = $("#tableD1 tr").eq(i).find("#attFileID").find("[uploadid]").attr("fileid");
@@ -244,7 +232,6 @@ function FileUpdate(data) {
        
 }
 function FileUpdateShow(val, str, el) {
-    debugger;
     if (val != "") {
         arr = val.split(';');
         if (arr.length > 1) {
@@ -253,6 +240,5 @@ function FileUpdateShow(val, str, el) {
     }
 }
 function NationNameValueChange(val, e, target) {
-    debugger;
     return $(target).parent().find('select option:selected').text();
 }

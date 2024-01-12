@@ -55,7 +55,15 @@ public class FRM163Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-
+    /// <summary>
+    /// 取得法務承辦
+    /// </summary>
+    /// <param name="Cocode"></param>
+    /// <returns></returns>
+    public string GetLegal_IPR(string Cocode)
+    {
+        return _procSrv.GetBPRoleUser(Cocode, "Legal_IPR");
+    }
     /// <summary>
     /// 取得國別資料
     /// </summary>

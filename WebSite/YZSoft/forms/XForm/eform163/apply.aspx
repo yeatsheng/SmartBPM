@@ -28,6 +28,7 @@
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
+        hidLegalIPR.XDataBind = hidLegalIPR.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         ddlTM_NationID.XDataBind = ddlTM_NationID.GetBPMBindingString(d1Table);
@@ -38,6 +39,7 @@
         hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
         hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
         txtTM_Products.XDataBind = txtTM_Products.GetBPMBindingString(d1Table);
+        hidLegalIPR.Text=srv.GetLegal_IPR(LoginUser.CoCode);
         var Nation = srv.GetNation();
         ddlTM_NationID.Items.Add(new ListItem("", ""));
         foreach(var item in Nation)
@@ -64,7 +66,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform163.js?2023112232322223232422222222252222322"></script>
+     <script src="../../scripts/eForm/eform163.js?20240112"></script>
 </head>
 <body>
     <form runat="server">
@@ -123,10 +125,12 @@
                                                     <label name="lblTM_NationTitle" runat="server"/>
        
                                              </div>
-                                             <div class="col-10 ContentB">
-                                                  <aspxform:XDropDownList ID="ddlTM_NationID" runat="server" CssClass="w-25">
+                                             <div class="col-10 col-sm-2 ContentB">
+                                                 
+                                                  <aspxform:XDropDownList ID="ddlTM_NationID" runat="server">
                                                      </aspxform:XDropDownList>
                                                      <aspxform:XTextBox ID="hidTM_NationName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                     
                                              </div>
                                          </div>
                                         <div class="row TBborder">
@@ -145,7 +149,7 @@
                                                  <label name="lblTM_ColorTitle" runat="server"/>
        
                                           </div>
-                                          <div class="col-10 ContentB">
+                                          <div class="col-10 col-sm-2 ContentB">
                                                 <aspxform:XTextBox ID="txtTM_Color" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                           </div>
                                       </div>
@@ -195,6 +199,7 @@
 
                       
                     </div>
+                    <aspxform:XTextBox ID="hidLegalIPR" runat="server" HiddenInput="true"></aspxform:XTextBox>
                      <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>

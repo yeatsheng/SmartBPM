@@ -16,21 +16,30 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-     var masterTable = "FRM163";
-     var d1Table = "FRM163_D1";
-     var srv = new FRM163Service(_dbSrv);
-     uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
-     lblTopicTitle.InnerText=PageLangs.Get("eform163_Purpose", "主旨");
-     lblContextTitle.InnerText=PageLangs.Get("eform163_illustrate", "說明");
-     lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
-     uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
-    tableD1.SetGridAttr(d1Table);
-     lblTM_NationName.XDataBind = lblTM_NationName.GetBPMBindingString(d1Table);
-     lblTM_Name.XDataBind = lblTM_Name.GetBPMBindingString(d1Table);
-     lblTM_Color.XDataBind = lblTM_Color.GetBPMBindingString(d1Table);
-     uctTM_Products.XDataBind = uctTM_Products.GetBPMBindingString(d1Table);
-    attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
-    attFileID.Enabled = false;
+        var masterTable = "FRM163";
+        var d1Table = "FRM163_D1";
+        var srv = new FRM163Service(_dbSrv);
+        var BPstation=GetBPstation();
+        uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
+        lblTopicTitle.InnerText = PageLangs.Get("eform163_Purpose", "主旨");
+        lblContextTitle.InnerText = PageLangs.Get("eform163_illustrate", "說明");
+        lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+        uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
+        tableD1.SetGridAttr(d1Table);
+        lblTM_NationName.XDataBind = lblTM_NationName.GetBPMBindingString(d1Table);
+        lblTM_Name.XDataBind = lblTM_Name.GetBPMBindingString(d1Table);
+        lblTM_Color.XDataBind = lblTM_Color.GetBPMBindingString(d1Table);
+        uctTM_Products.XDataBind = uctTM_Products.GetBPMBindingString(d1Table);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
+        attFileID.Enabled = false;
+        if (BPstation.Equals("B") || BPstation.Equals("C"))
+        {
+            uceFormFileUpload.ReadOnly = false;
+        }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
 
     }
 
@@ -48,7 +57,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform163.js?20231122323222232324222222252322"></script>
+    <script src="../../scripts/eForm/eform163.js?20240112"></script>
 </head>
 <body>
     <form runat="server">
