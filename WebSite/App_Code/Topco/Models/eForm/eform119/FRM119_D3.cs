@@ -34,7 +34,7 @@ public class FRM119_D3
     public string newB2BUrl { get; set; }
     public string newAccountName { get; set; }
     public string newSubAccountName { get; set; }
-
+    public string ItemDocSeq { get; set; }
 
 }
  

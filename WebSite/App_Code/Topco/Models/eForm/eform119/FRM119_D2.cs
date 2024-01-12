@@ -7,6 +7,7 @@ public class FRM119_D2
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string DocSeq { get; set; }
+    public string ChangeDocSeq { get; set; }
     public string WorkScopeID { get; set; }
     public string WorkScopeName { get; set; }
     public string WorkScopeItemID { get; set; }

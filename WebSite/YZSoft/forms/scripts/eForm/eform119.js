@@ -15,8 +15,27 @@
 
             data['FormData']['FRM119_D3'][i].ChangeContactEmail = $('#tableD3').find('tr #lblChangeContactEmail:eq(' + i + ') span').text();
         }
-     
+
     }
+    //異動資料-窗口人員
+    if ($('#hidBpStation').val() == '' && frm119.ApplyType == '2') {
+        var frm119_D2 = data['FormData']['FRM119_D2'];
+        var frm119_D3 = data['FormData']['FRM119_D3'];
+        data['FormData']['FRM119_D2'] = [];
+        for (var i = 0; i < frm119_D3.length; i++) {
+            var temp = null;
+            /*  var D2_ItemDocSeq = 0;*/
+            //if (data['FormData']['FRM119_D2'].length != undefined) D2_ItemDocSeq = data['FormData']['FRM119_D2'].length;//依此張資料表比數產生流水號
+            var D2_ItemDocSeq = 0;
+            var D3_ItemDocSeq = i + 1;//起始值1
+            frm119_D3[i].ItemDocSeq = D3_ItemDocSeq;
+            temp = GetCheckBoxListInputApplyType2($($('tr[name=trD3]')[i]), D3_ItemDocSeq, D2_ItemDocSeq);
+            for (var j = 0; j < temp.length; j++) {
+                data['FormData']['FRM119_D2'].push(temp[j]);
+            }
+        }
+    }
+
     TOPCO.tempData = data;
 
 
@@ -193,6 +212,7 @@ function validation(data) {
         return result;
     }
 
+
     if (msg != '') alert(msg);
 
     return result;
@@ -222,7 +242,7 @@ function validationD2(data) {
     var msg = '';
     var frm119_D2 = data['FormData']['FRM119_D2'];
 
-    $("div[id=lblWorkScopeItemIDTitle]").find('span').removeClass('font-red');
+    $("div[id=lblApplyType1WorkScopeItemIDTitle]").find('span').removeClass('font-red');
     $("div[id=lblWorkScopeName1]").find('span').removeClass('font-red');
     $("div[id=lblWorkScopeName2]").find('span').removeClass('font-red');
 
@@ -230,7 +250,7 @@ function validationD2(data) {
     if (frm119_D2.length == 0) {
         msg += (validateMsg['cb1WorkScopeIDValue'] + '\n');
         result = false;
-        $("div[id=lblWorkScopeItemIDTitle]").find('span').addClass('font-red');
+        $("div[id=lblApplyType1WorkScopeItemIDTitle]").find('span').addClass('font-red');
         if (msg != '')
             return msg;
     } else {
@@ -273,6 +293,7 @@ function validationD2(data) {
 //異動作業功能(可複選)FRM119_D3
 function validationD3(data) {
     var msg = '';
+    var frm119_D2 = data['FormData']['FRM119_D2'];
     var frm119_D3 = data['FormData']['FRM119_D3'];
     var strRegex = "^((https|http|ftp|rtsp|mms)?:\\/\\/)?" +
         "(([0-9a-zA-Z_!~*'().&=+$%-]+:)?[0-9a-zA-Z_!~*'().&=+$%-]+@)?" + //ftp的user@
@@ -300,10 +321,25 @@ function validationD3(data) {
     $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
     $("div[id=gnoD3]").find('span').removeClass('font-red');
 
+    $("div[id=lblApplyType2WorkScopeItemIDTitle]").find('span').removeClass('font-red');
+    $("div[id=lblApplyType2WorkScopeName1]").find('span').removeClass('font-red');
+    $("div[id=lblApplyType2WorkScopeName2]").find('span').removeClass('font-red');
+
     //確認是否有選取
 
     for (var i = 0; i < frm119_D3.length; i++) {
-
+        var frm119_D2Count = 0;
+        //WorkScopeID 一、接收、確認/回覆資訊
+        var checkCount1 = 0;
+        var checkCount2 = 0;
+        for (var j = 0; j < frm119_D2.length; j++) {
+            if (frm119_D3[i].ItemDocSeq == frm119_D2[j].ChangeDocSeq) {
+                frm119_D2Count++;
+                //判斷其他是否有填寫textBox
+                if (frm119_D2[j]['WorkScopeID'] == '1' && frm119_D2[j]['WorkScopeItemID'] == '10' && frm119_D2[j]['WorkScopeItemName'] == '') checkCount1++;
+                if (frm119_D2[j]['WorkScopeID'] == '2' && frm119_D2[j]['WorkScopeItemID'] == '10' && frm119_D2[j]['WorkScopeItemName'] == '') checkCount2++;
+            }
+        }
         if (frm119_D3[i]['B2BName'].length == 0) {//公司/網域名稱為必填！
             msg += (validateMsg['ddlB2BNameInfoValue'] + '\n');
             result = false;
@@ -365,7 +401,33 @@ function validationD3(data) {
             $($("div[id=lblChangeReasonTitle]")[i]).find('span').addClass('font-red');
             if (msg != '')
                 return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && frm119_D2Count == 0) {// 窗口申請執行之作業範圍(可複選)   //確認是否有選取
+            msg += (validateMsg['cb1WorkScopeIDValue'] + '\n');
+            result = false;
+            $($("div[id=lblApplyType2WorkScopeItemIDTitle]")[i]).find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && (checkCount1 > 0 && checkCount2 > 0)) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $($("div[id=lblApplyType2WorkScopeName1]")[i]).find('span').addClass('font-red');
+            $($("div[id=lblApplyType2WorkScopeName2]")[i]).find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && checkCount1 > 0) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $($("div[id=lblApplyType2WorkScopeName1]")[i]).find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
+        } else if (frm119_D3[i]['ChangeType'] == '1' && checkCount2 > 0) {
+            msg += (validateMsg['cb1WorkScopeNameValue'] + '\n');
+            result = false;
+            $($("div[id=lblApplyType2WorkScopeName2]")[i]).find('span').addClass('font-red');
+            if (msg != '')
+                return msg;
         }
+
     }
     var checkIndex = -1;
     checkIndex = checkRepeatApply(frm119_D3);
@@ -411,8 +473,12 @@ function ApplyTypeChange(val, e, target) {
     //if ($('#hidBpStation').val() == '') {
     if ($('#hidDataTid').val() == undefined) {
         $("input:checkbox[name^='cbxB2BAccount_']").prop('checked', false);
-        $("input:checkbox[name^='cbxWorkScope1']").prop('checked', false);
-        $("input:checkbox[name^='cbxWorkScope2']").prop('checked', false);
+        $("input:checkbox[name^='cbxWorkScopeApplyType1_1']").prop('checked', false);
+        $("input:checkbox[name^='cbxWorkScopeApplyType1_2']").prop('checked', false);
+        $("#txtWorkScopeItemNameApplyType1_1").val('');
+        $("#txtWorkScopeItemNameApplyType1_1").prop('disabled', true);
+        $("#txtWorkScopeItemNameApplyType1_2").val('');
+        $("#txtWorkScopeItemNameApplyType1_2").prop('disabled', true);
         $('#txtRemarks input').val('');
         if (val == '1') {//新增使用人員
             agent.findGridFromTableName('', 'FRM119_D3').clearBlocks();
@@ -462,6 +528,12 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#txtChangeReason input').val('');
         $($this).find('input[name^=UcAtcB2BNameInfo]').val('');
         $($this).find('input[name^=UcAtcChangeContact]').val('');
+        //清除非必要參數(異動原因儲存欄位)
+        $($this).find("input:checkbox[name^='cbxWorkScopeApplyType2_']").prop('checked', false);
+        $($this).find('#txtWorkScopeItemNameApplyType2_1').prop('disabled', false);
+        $($this).find("input[name^='txtWorkScopeItemNameApplyType2_1']").val('')
+        $($this).find('#txtWorkScopeItemNameApplyType2_2').prop('disabled', false);
+        $($this).find("input[name^='txtWorkScopeItemNameApplyType2_2']").val('')
         //清除紅色提示字
         $("div[id=lblB2BNameTitle]").removeClass('font-red');
         $("span[id=lblChangeAccountNameTitle1]").removeClass('font-red');
@@ -477,6 +549,10 @@ function ChangeTypeChange(val, e, target) {
 
         $("span[id=lblChangeSubAccountNameTitle1]").removeClass('font-red');
         $("span[id=lblChangeSubAccountNameTitle2]").removeClass('font-red');
+
+        $("div[id=lblApplyType2WorkScopeItemIDTitle]").find('span').removeClass('font-red');
+        $("div[id=lblApplyType2WorkScopeName1]").find('span').removeClass('font-red');
+        $("div[id=lblApplyType2WorkScopeName2]").find('span').removeClass('font-red');
     }
     var BlockCount = 0;
     if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0 && $('#hidDataTid').val() != undefined) {//避免經辦夾、代辦夾無法使用 agent.findGridFromTableName('', 'FRM119_D3').getBlockCountDom()
@@ -519,6 +595,7 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#divChangeContactEmp').removeClass('d-none');
         $($this).find('#divChangeAccountName').addClass('d-none');
         $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
+        $($this).find('#divWorkScope').removeClass('d-none');
     } else if (val == '2') {//刪除帳號
         $($this).find('#lblB2BUrlTitle1').addClass('d-none');
         $($this).find('#lblB2BUrlTitle2').removeClass('fw-bold');
@@ -533,6 +610,7 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#divChangeContactEmp').addClass('d-none');
         $($this).find('#divChangeAccountName').addClass('d-none');
         $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
+        $($this).find('#divWorkScope').addClass('d-none');
     } else if (val == '3') {//異動B2B網址
         $($this).find('#lblB2BUrlTitle1').removeClass('d-none');
         $($this).find('#lblB2BUrlTitle2').addClass('fw-bold');
@@ -548,6 +626,7 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#divChangeAccountName').addClass('d-none');
 
         $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeB2BUrl'));
+        $($this).find('#divWorkScope').addClass('d-none');
     } else if (val == '4') {//異動帳號
         $($this).find('#lblB2BUrlTitle1').addClass('d-none');
         $($this).find('#lblB2BUrlTitle2').removeClass('fw-bold');
@@ -562,6 +641,7 @@ function ChangeTypeChange(val, e, target) {
         $($this).find('#divChangeContactEmp').addClass('d-none');
         $($this).find('#divChangeAccountName').removeClass('d-none');
         $($this).find('#divChangeReason').insertAfter($($this).find('#divChangeContactEmp'));
+        $($this).find('#divWorkScope').addClass('d-none');
     }
 
     return true;
@@ -683,6 +763,8 @@ function initD3AutoComplete(data) {
 function addD3Row() {
     var grid = agent.findGridFromTableName('', 'FRM119_D3');//取得BPM明細物件
     grid.appendBlock(0);//增加1行明細
+    init_txtWorkScopeItemNameApplyType2('1', $('tr[name=trD3]').length - 1);
+    init_txtWorkScopeItemNameApplyType2('2', $('tr[name=trD3]').length - 1);
 }
 //異動明細-刪除
 var delCount = 0;//紀錄目前刪除數量
@@ -719,14 +801,14 @@ function delD3Row(obj) {
 function init_txtWorkScopeItemName(workScopeID) {
     var $div = $('<div>');
     var $input = $('<input>');
-    $input.attr('id', 'txtWorkScopeItemName' + workScopeID + '').attr('type', 'text').prop('disabled', true);
+    $input.attr('id', 'txtWorkScopeItemNameApplyType1_' + workScopeID + '').attr('type', 'text').prop('disabled', true);
     //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
     $input.addClass('BPMelementA').addClass('form-control');
     $input.css('display', 'inline');
     $input.css('padding-left', '6px');
     $input.css('padding-right', '6px');
     $div.append($input);
-    $("input:checkbox[name^='cbxWorkScope" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
+    $("input:checkbox[name^='cbxWorkScopeApplyType1_" + workScopeID + "'][value='" + 10 + "']").parent().append($div);
 }
 //WorkScopeItemName數據填充共用apply、approve
 function init_WorkScopeItemData(data, disableType) {
@@ -735,21 +817,21 @@ function init_WorkScopeItemData(data, disableType) {
     if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
         disableType = true;
     }
-    $("input:checkbox[name^='cbxWorkScope1']").prop('disabled', disableType);
-    $("input:checkbox[name^='cbxWorkScope2']").prop('disabled', disableType);
+    $("input:checkbox[name^='cbxWorkScopeApplyType1_1']").prop('disabled', disableType);
+    $("input:checkbox[name^='cbxWorkScopeApplyType1_2']").prop('disabled', disableType);
     for (var i = 0; i < data.length; i++) {
         if (data[i].WorkScopeID == '1') {
-            $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity', '1');
+            $("input:checkbox[name^='cbxWorkScopeApplyType1_1'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
-                $('#txtWorkScopeItemName1').prop('disabled', disableType);
-                $("input:checkbox[name^='cbxWorkScope1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
+                $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', disableType);
+                $("input:checkbox[name^='cbxWorkScopeApplyType1_1'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
             }
         }
         if (data[i].WorkScopeID == '2') {
-            $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity', '1');
+            $("input:checkbox[name^='cbxWorkScopeApplyType1_2'][value='" + data[i].WorkScopeItemID + "']").prop('checked', true).prop('disabled', disableType).css('opacity', '1');
             if (data[i].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
-                $('#txtWorkScopeItemName2').prop('disabled', disableType);
-                $("input:checkbox[name^='cbxWorkScope2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
+                $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', disableType);
+                $("input:checkbox[name^='cbxWorkScopeApplyType1_2'][value='" + data[i].WorkScopeItemID + "']").parent().find('div').find('input').val(data[i].WorkScopeItemName);
             }
         }
 
@@ -763,31 +845,31 @@ function init_WorkScopeItemData(data, disableType) {
 function GetCheckBoxListInput() {
     var dt = null;
     agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
-    var dt1 = $("input:checkbox[name^='cbxWorkScope1']:checked").map(function () {
-        var WorkScopeIDValue = $('#hidWorkScopeID1 input').val();
-        var WorkScopeNameValue = $('#lblWorkScopeName1 span').text();
+    var dt1 = $("input:checkbox[name^='cbxWorkScopeApplyType1_1']:checked").map(function () {
+        var WorkScopeIDValue = $('#hidApplyType1WorkScopeID1 input').val();
+        var WorkScopeNameValue = $('#lblApplyType1WorkScopeName1 span').text();
         var WorkScopeItemIDValue = this.value;
         var WorkScopeItemNameValue = $(this).siblings().text();
         var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
         var temp = '';
         if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
-            $('#txtWorkScopeItemName1').prop('disabled', false);
-            WorkScopeItemNameValue = $('#txtWorkScopeItemName1').val();
-            WorkScopeItemKeyValue = $('#txtWorkScopeItemName1').val();
+            $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', false);
+            WorkScopeItemNameValue = $('#txtWorkScopeItemNameApplyType1_1').val();
+            WorkScopeItemKeyValue = $('#txtWorkScopeItemNameApplyType1_1').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
     })
-    var dt2 = $("input:checkbox[name^='cbxWorkScope2']:checked").map(function () {
-        var WorkScopeIDValue = $('#hidWorkScopeID2 input').val();
-        var WorkScopeNameValue = $('#lblWorkScopeName2 span').text();
+    var dt2 = $("input:checkbox[name^='cbxWorkScopeApplyType1_2']:checked").map(function () {
+        var WorkScopeIDValue = $('#hidApplyType1WorkScopeID2 input').val();
+        var WorkScopeNameValue = $('#lblApplyType1WorkScopeName2 span').text();
         var WorkScopeItemIDValue = this.value;
         var WorkScopeItemNameValue = $(this).siblings().text();
         var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
         if (this.value == '10') {
-            $('#txtWorkScopeItemName2').prop('disabled', false);
-            WorkScopeItemNameValue = $('#txtWorkScopeItemName2').val();
-            WorkScopeItemKeyValue = $('#txtWorkScopeItemName2').val();
+            $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', false);
+            WorkScopeItemNameValue = $('#txtWorkScopeItemNameApplyType1_2').val();
+            WorkScopeItemKeyValue = $('#txtWorkScopeItemNameApplyType1_2').val();
         }
         temp = { 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
         return temp;
@@ -809,22 +891,22 @@ function GetCheckBoxListInput() {
     }
 
     if (checkCount1 == 0) {
-        $('#txtWorkScopeItemName1').prop('disabled', true);
-        $('#txtWorkScopeItemName1').val('');
+        $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', true);
+        $('#txtWorkScopeItemNameApplyType1_1').val('');
     };
     if (checkCount2 == 0) {
-        $('#txtWorkScopeItemName2').prop('disabled', true);
-        $('#txtWorkScopeItemName2').val('')
+        $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', true);
+        $('#txtWorkScopeItemNameApplyType1_2').val('')
     };
     if (agent.urlParams.tid != undefined) {
-        $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
-        $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', true);//鎖定
     }
     //退件鎖定
     if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//非發單和暫存
         var lockType = true;//鎖定
-        $('#txtWorkScopeItemName1').prop('disabled', true);//鎖定
-        $('#txtWorkScopeItemName2').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', true);//鎖定
     }
 }
 
@@ -915,3 +997,140 @@ function checkRepeatApply(d) {
     }
     return array.lastIndexOf(true);
 }
+
+
+//異動資料區塊20240112
+//初始化WorkScopeItemName-異動資料
+function init_txtWorkScopeItemNameApplyType2(workScopeID, BlockIndex) {
+    var $div = $('<div>');
+    var $input = $('<input>');
+    $input.attr('name', 'txtWorkScopeItemNameApplyType2_' + workScopeID + '').attr('type', 'text').prop('disabled', true);
+    //$input.attr('BorderColor', '#DCDCDC').attr('BorderWidth', '1')
+    $input.addClass('BPMelementA').addClass('form-control');
+    $input.css('display', 'inline');
+    $input.css('padding-left', '6px');
+    $input.css('padding-right', '6px');
+    $div.append($input);
+    //if (BlockIndex == null) BlockIndex = $('tr[name=trD3]').length - 1;
+    $($("input:checkbox[name^='cbxWorkScopeApplyType2_" + workScopeID + "'][value='" + 10 + "']")[BlockIndex]).parent().append($div);
+    //初始化"其他"事件
+    $($("input:checkbox[name^='cbxWorkScopeApplyType2_" + workScopeID + "'][value='" + 10 + "']")[BlockIndex]).on('click', function () {
+        txtWorkScopeItemEvent(this);
+    })
+}
+//WorkScopeItemName數據填充共用apply、approve-異動資料
+function init_WorkScopeItemDataApplyType2(data, disableType) {
+    //disableType=false 關閉 ,disableType=true 開啟
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+        disableType = true;
+    }
+    $("input:checkbox[name^='cbxWorkScopeApplyType2_1']").prop('disabled', disableType);
+    $("input:checkbox[name^='cbxWorkScopeApplyType2_2']").prop('disabled', disableType);
+
+    var dataD2 = agent['FormTablesByName']['FRM119_D2'].Rows; //作業範圍
+    var dataD3 = agent['FormTablesByName']['FRM119_D3'].Rows; //Row
+
+    for (var i = 0; i < dataD3.length; i++) {
+        init_txtWorkScopeItemNameApplyType2('1', i);
+        init_txtWorkScopeItemNameApplyType2('2', i);
+        for (var j = 0; j < dataD2.length; j++) {
+            if (dataD3[i].ItemDocSeq == dataD2[j].ChangeDocSeq) {
+
+                if (dataD2[j].WorkScopeID == '1') {
+                    $($("input:checkbox[name^='cbxWorkScopeApplyType2_1'][value='" + dataD2[j].WorkScopeItemID + "']")[i]).prop('checked', true).css('opacity', '1');
+                    if (dataD2[j].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
+                        $($("input[name^='txtWorkScopeItemNameApplyType2_1']")[i]).prop('disabled', disableType);
+                        $($("input:checkbox[name^='cbxWorkScopeApplyType2_1'][value='" + dataD2[j].WorkScopeItemID + "']")[i]).parent().find('div').find('input').val(dataD2[j].WorkScopeItemName);
+                    }
+                }
+                if (dataD2[j].WorkScopeID == '2') {
+                    $($("input:checkbox[name^='cbxWorkScopeApplyType2_2'][value='" + dataD2[j].WorkScopeItemID + "']")[i]).prop('checked', true).prop('disabled', disableType).css('opacity', '1');
+                    if (dataD2[j].WorkScopeItemID == '10') {//將其他後方的textBox文字填入
+                        $($("input[name^='txtWorkScopeItemNameApplyType2_2']")[i]).prop('disabled', disableType);
+                        $($("input:checkbox[name^='cbxWorkScopeApplyType2_2'][value='" + dataD2[j].WorkScopeItemID + "']")[i]).parent().find('div').find('input').val(dataD2[j].WorkScopeItemName);
+                    }
+                }
+            }
+
+        }
+    }
+    //if ($('#hidDataTid').val() == undefined) {//解決經辦夾、代辦夾異常問題
+    //    GetCheckBoxListInput();//依照勾選資料產生FRM119_D2
+    //}
+}
+
+//異動資料-點選"其他"對textBox控制
+function txtWorkScopeItemEvent(e) {
+    if ($(e).prop('checked')) {
+        $(e).parent().find("input[name^='txtWorkScopeItemNameApplyType2_']").prop('disabled', false)
+    } else {
+        $(e).parent().find("input[name^='txtWorkScopeItemNameApplyType2_']").prop('disabled', true)
+        $(e).parent().find("input[name^='txtWorkScopeItemNameApplyType2_']").val('');
+    }
+    if (agent.urlParams.tid != undefined) {
+        $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', true);//鎖定
+    }
+    //退件鎖定
+    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//非發單和暫存
+        var lockType = true;//鎖定
+        $('#txtWorkScopeItemNameApplyType1_1').prop('disabled', true);//鎖定
+        $('#txtWorkScopeItemNameApplyType1_2').prop('disabled', true);//鎖定
+    }
+}
+
+///取得窗口申請執行之作業範圍勾選的清單(input版本)
+function GetCheckBoxListInputApplyType2(target, D3ItemDocSeq, D2ItemDocSeq) {
+    var dt = null;
+    var frm119_D2 = [];
+
+    //agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
+    var dt1 = $(target).find("input:checkbox[name^='cbxWorkScopeApplyType2_1']:checked").map(function () {
+        D2ItemDocSeq = D2ItemDocSeq + 1;
+        var WorkScopeIDValue = $($(this).closest("tr[name='trD3']")).find('#hidApplyType2WorkScopeID1 input').val();
+        var WorkScopeNameValue = $($(this).closest("tr[name='trD3']")).find('#lblApplyType2WorkScopeName1 span').text();
+        var WorkScopeItemIDValue = this.value;
+        var WorkScopeItemNameValue = $(this).siblings().text();
+        var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
+        var temp = '';
+        if (this.value == '10') {//選項為其他時,需取得後放的textBox的值
+            $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_1']").prop('disabled', false);;
+            WorkScopeItemNameValue = $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_1']").val();
+            WorkScopeItemKeyValue = $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_1']").val();
+        }
+        temp = { 'ItemDocSeq': D2ItemDocSeq, 'ChangeDocSeq': D3ItemDocSeq, 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
+        return temp;
+    })
+    var dt2 = $(target).find("input:checkbox[name^='cbxWorkScopeApplyType2_2']:checked").map(function () {
+        D2ItemDocSeq = D2ItemDocSeq + 1;
+        var WorkScopeIDValue = $($(this).closest("tr[name='trD3']")).find('#hidApplyType2WorkScopeID2 input').val();
+        var WorkScopeNameValue = $($(this).closest("tr[name='trD3']")).find('#lblApplyType2WorkScopeName2 span').text();
+        var WorkScopeItemIDValue = this.value;
+        var WorkScopeItemNameValue = $(this).siblings().text();
+        var WorkScopeItemKeyValue = $(this).siblings().data('workscopeitemkey');
+        if (this.value == '10') {
+            $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_2']").prop('disabled', false);;
+            WorkScopeItemNameValue = $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_2']").val();
+            WorkScopeItemKeyValue = $(this).parent().find("input[name^='txtWorkScopeItemNameApplyType2_2']").val();
+        }
+        temp = { 'ItemDocSeq': D2ItemDocSeq, 'ChangeDocSeq': D3ItemDocSeq, 'WorkScopeID': WorkScopeIDValue, 'WorkScopeName': WorkScopeNameValue, 'WorkScopeItemID': WorkScopeItemIDValue, 'WorkScopeItemName': WorkScopeItemNameValue, 'WorkScopeItemKey': WorkScopeItemKeyValue }
+        return temp;
+    })
+    dt = $.merge(dt1, dt2);
+    var checkCount1 = 0;
+    var checkCount2 = 0;
+    if (dt.length > 0) {
+        for (var i = 0; i < dt.length; i++) {
+            if (dt[i].WorkScopeID == '1' && dt[i].WorkScopeItemID == '10') checkCount1++;
+            if (dt[i].WorkScopeID == '2' && dt[i].WorkScopeItemID == '10') checkCount2++;
+            frm119_D2[i] = dt[i];
+            console.log('');
+        }
+    }
+    return frm119_D2;
+
+}
+
+
+//異動資料區塊20240112

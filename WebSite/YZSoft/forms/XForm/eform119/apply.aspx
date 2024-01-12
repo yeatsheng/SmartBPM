@@ -48,12 +48,17 @@
         txtRemarks.XDataBind = txtRemarks.GetBPMBindingString(masterTable);
 
         ///取得窗口申請執行之作業範圍
-        lblWorkScopeItemIDTitle.Text = PageLangs.Get("eform119_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
-        hidWorkScopeID1.Text = "1";
-        lblWorkScopeName1.Text = PageLangs.Get("eform119_WorkScopeItemID1", "一、接收、確認/回覆資訊");
-        hidWorkScopeID2.Text = "2";
-        lblWorkScopeName2.Text = PageLangs.Get("eform119_WorkScopeItemID2", "二、查詢資訊");
-
+        lblApplyType1WorkScopeItemIDTitle.Text = PageLangs.Get("eform119_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
+        hidApplyType1WorkScopeID1.Text = "1";
+        lblApplyType1WorkScopeName1.Text = PageLangs.Get("eform119_WorkScopeItemID1", "一、接收、確認/回覆資訊");
+        hidApplyType1WorkScopeID2.Text = "2";
+        lblApplyType1WorkScopeName2.Text = PageLangs.Get("eform119_WorkScopeItemID2", "二、查詢資訊");
+        ///取得窗口申請執行之作業範圍-異動帳號
+        lblApplyType2WorkScopeItemIDTitle.Text = PageLangs.Get("eform119_WorkScopeItemID", "窗口申請執行之作業範圍(可複選)");
+        hidApplyType2WorkScopeID1.Text = "1";
+        lblApplyType2WorkScopeName1.Text = PageLangs.Get("eform119_WorkScopeItemID1", "一、接收、確認/回覆資訊");
+        hidApplyType2WorkScopeID2.Text = "2";
+        lblApplyType2WorkScopeName2.Text = PageLangs.Get("eform119_WorkScopeItemID2", "二、查詢資訊");
         //綁定明細表
         ///B2B帳號(可複選)
         tableD1.SetGridAttr(d1Table);
@@ -69,6 +74,7 @@
         hidWorkScopeItemID.XDataBind = hidWorkScopeItemID.GetBPMBindingString(d2Table);
         hidWorkScopeItemName.XDataBind = hidWorkScopeItemName.GetBPMBindingString(d2Table);
         hidWorkScopeItemKey.XDataBind = hidWorkScopeItemKey.GetBPMBindingString(d2Table);
+        hidChangeDocSeq.XDataBind = hidChangeDocSeq.GetBPMBindingString(d2Table);
         ////使用者帳號區塊 End ////
 
 
@@ -106,6 +112,7 @@
         lblContactEmail.XDataBind = lblContactEmail.GetBPMBindingString(d3Table);
         //SeqNo
         hidSeqNo.XDataBind = hidSeqNo.GetBPMBindingString(d3Table);
+        hidItemDocSeq.XDataBind = hidItemDocSeq.GetBPMBindingString(d3Table);
 
         ////異動前窗口人員 
         hidContactEmpName.XDataBind = hidContactEmpName.GetBPMBindingString(d3Table);
@@ -161,25 +168,44 @@
         rptB2BAccount.DataSource = srv.GetB2BAcountInfo(LoginUser.CoCode);
         rptB2BAccount.DataBind();
 
-        ///取得窗口申請執行之作業範圍
-        string workScopeID1 = hidWorkScopeID1.Text;
-        System.Data.DataTable dtWorkScope1 = srv.GetWorkScope(workScopeID1, eformID);
-        foreach (System.Data.DataRow row in dtWorkScope1.Rows)
+        ////使用者帳號區塊////
+        ///取得窗口申請執行之作業範圍-
+        string ApplyType1workScopeID1 = hidApplyType1WorkScopeID1.Text;
+        System.Data.DataTable ApplyTypeDtWorkScope1 = srv.GetWorkScope(ApplyType1workScopeID1, eformID);
+        foreach (System.Data.DataRow row in ApplyTypeDtWorkScope1.Rows)
         {
             row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
         }
-        rptWorkScope1.DataSource = dtWorkScope1;
-        rptWorkScope1.DataBind();
+        rptApplyType1WorkScope1.DataSource = ApplyTypeDtWorkScope1;
+        rptApplyType1WorkScope1.DataBind();
 
-        string workScopeID2 = hidWorkScopeID2.Text;
-        System.Data.DataTable dtWorkScope2 = srv.GetWorkScope(workScopeID2, eformID);
-        foreach (System.Data.DataRow row in dtWorkScope2.Rows)
+        string ApplyType1workScopeID2 = hidApplyType1WorkScopeID2.Text;
+        System.Data.DataTable ApplyType1DtWorkScope2 = srv.GetWorkScope(ApplyType1workScopeID2, eformID);
+        foreach (System.Data.DataRow row in ApplyType1DtWorkScope2.Rows)
         {
             row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
         }
-        rptWorkScope2.DataSource = dtWorkScope2;
-        rptWorkScope2.DataBind();
+        rptApplyType1WorkScope2.DataSource = ApplyType1DtWorkScope2;
+        rptApplyType1WorkScope2.DataBind();
 
+        ////異動資料區塊////
+        string ApplyType2workScopeID1 = hidApplyType1WorkScopeID1.Text;
+        System.Data.DataTable ApplyType2DtWorkScope1 = srv.GetWorkScope(ApplyType2workScopeID1, eformID);
+        foreach (System.Data.DataRow row in ApplyType2DtWorkScope1.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScopeApplyType2_1.DataSource = ApplyType2DtWorkScope1;
+        rptWorkScopeApplyType2_1.DataBind();
+
+        string ApplyType2workScopeID2 = hidApplyType1WorkScopeID2.Text;
+        System.Data.DataTable ApplyType2DtWorkScope2 = srv.GetWorkScope(ApplyType2workScopeID2, eformID);
+        foreach (System.Data.DataRow row in ApplyType2DtWorkScope2.Rows)
+        {
+            row["WorkScopeItemName"] = PageLangs.Get(row["WorkScopeItemKey"].ToString(), row["WorkScopeItemName"].ToString()).ToString();
+        }
+        rptWorkScopeApplyType2_2.DataSource = ApplyType2DtWorkScope2;
+        rptWorkScopeApplyType2_2.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -195,7 +221,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20231006011"></script>
+    <script src="../../scripts/eForm/eform119.js?20240112001"></script>
 
 </head>
 <body>
@@ -322,14 +348,14 @@
                                         <div class="row TBborder" runat="server">
                                             <div class="col-2 Title bg-gray ">
                                                 <span class="font-red">*</span>
-                                                <aspxform:XLabel ID="lblWorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblApplyType1WorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <%--一、接收、確認/回覆資訊--%>
                                             <div class="col-5 ContentB">
                                                 <div class="col-12 text-left pl-0">
-                                                    <aspxform:XTextBox ID="hidWorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
-                                                    <aspxform:XLabel ID="lblWorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
-                                                    <asp:Repeater ID="rptWorkScope1" runat="server">
+                                                    <aspxform:XTextBox ID="hidApplyType1WorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblApplyType1WorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptApplyType1WorkScope1" runat="server">
                                                         <HeaderTemplate>
                                                             <table>
                                                         </HeaderTemplate>
@@ -337,9 +363,9 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline d-flex align-items-center ">
-                                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'
-                                                                            name='<%# "cbxWorkScope1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <label class="mr-2" for='<%# "cbxWorkScope1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                                        <input class="form-check-input" type="checkbox" <%--id='<%# "cbxWorkScopeApplyType1_1_" + Container.ItemIndex %>'--%>
+                                                                            name='<%# "cbxWorkScopeApplyType1_1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <label class="mr-2" for='<%# "cbxWorkScopeApplyType1_1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
                                                             </tr>
@@ -354,9 +380,9 @@
                                             <%--二、查詢資訊”--%>
                                             <div class="col-5 ContentB">
                                                 <div class="col-12 text-left pl-0">
-                                                    <aspxform:XTextBox ID="hidWorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
-                                                    <aspxform:XLabel ID="lblWorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
-                                                    <asp:Repeater ID="rptWorkScope2" runat="server">
+                                                    <aspxform:XTextBox ID="hidApplyType1WorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblApplyType1WorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptApplyType1WorkScope2" runat="server">
                                                         <HeaderTemplate>
                                                             <table>
                                                         </HeaderTemplate>
@@ -364,8 +390,9 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline  d-flex align-items-center">
-                                                                        <input class="form-check-input" type="checkbox" id='<%# "cbxWorkScope2_" + Container.ItemIndex %>' name='<%# "cbxWorkScope2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <label class="mr-2" for='<%# "cbxWorkScope2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                                        <input class="form-check-input" type="checkbox" <%--id='<%# "cbxWorkScopeApplyType1_2_" + Container.ItemIndex %>' --%>
+                                                                            name='<%# "cbxWorkScopeApplyType1_2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <label class="mr-2" for='<%# "cbxWorkScopeApplyType1_2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
                                                             </tr>
@@ -417,7 +444,7 @@
                     </table>
 
                     <%--窗口申請執行之作業範圍(可複選)明細表--%>
-                    <table class="table d-none" id="tableD2" runat="server" style="width: 100%">
+                    <table class="table  " id="tableD2" runat="server" style="width: 100%">
                         <thead>
                             <tr class="TBborder">
                                 <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
@@ -443,6 +470,9 @@
                                 <td class="BorderedA text-right">
                                     <aspxform:XLabel ID="hidWorkScopeItemKey" runat="server"></aspxform:XLabel>
                                 </td>
+                                <td class="BorderedA text-right">
+                                    <aspxform:XLabel ID="hidChangeDocSeq" runat="server"></aspxform:XLabel>
+                                </td>
                             </tr>
                         </tbody>
                         <tfoot>
@@ -458,12 +488,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                                <tr name="trD3">
                                     <td class="TBborder bg-yellow col-auto align-middle Border-right-0" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD3" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
 
                                     </td>
                                     <td class="col-11 p-0">
+                                        <aspxform:XTextBox ID="hidItemDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <%--異動作業--%>
                                         <div class="row TBborder" runat="server">
                                             <div class="col-2 Title bg-gray " id="divChangeTypeTitle">
@@ -623,6 +654,69 @@
                                                 <aspxform:XTextBox ID="txtChangeReason" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
+                                        <%--窗口申請執行之作業範圍(可複選)--%>
+                                        <div id="divWorkScope" class="row TBborder" runat="server">
+                                            <div class="col-2 Title bg-gray ">
+                                                <span class="font-red">*</span>
+                                                <aspxform:XLabel ID="lblApplyType2WorkScopeItemIDTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <%--一、接收、確認/回覆資訊--%>
+                                            <div class="col-5 ContentB">
+                                                <div class="col-12 text-left pl-0">
+                                                    <aspxform:XTextBox ID="hidApplyType2WorkScopeID1" runat="server" HiddenInput="true">1</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblApplyType2WorkScopeName1" runat="server">一、接收、確認/回覆資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptWorkScopeApplyType2_1" runat="server">
+                                                        <HeaderTemplate>
+                                                            <table>
+                                                        </HeaderTemplate>
+                                                        <ItemTemplate>
+                                                            <tr>
+                                                                <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
+                                                                    <div class="form-check form-check-inline d-flex align-items-center ">
+                                                                        <input class="form-check-input" type="checkbox" <%-- id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'--%>
+                                                                            name='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <%--  onclick=" GetCheckBoxListInputApplyType2(this);" />--%>
+                                                                        <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </ItemTemplate>
+                                                        <FooterTemplate>
+                                                            </table>
+                                       
+                                                        </FooterTemplate>
+                                                    </asp:Repeater>
+                                                </div>
+                                            </div>
+                                            <%--二、查詢資訊”--%>
+                                            <div class="col-5 ContentB">
+                                                <div class="col-12 text-left pl-0">
+                                                    <aspxform:XTextBox ID="hidApplyType2WorkScopeID2" runat="server" HiddenInput="true">2</aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="lblApplyType2WorkScopeName2" runat="server">二、查詢資訊</aspxform:XLabel>
+                                                    <asp:Repeater ID="rptWorkScopeApplyType2_2" runat="server">
+                                                        <HeaderTemplate>
+                                                            <table>
+                                                        </HeaderTemplate>
+                                                        <ItemTemplate>
+                                                            <tr>
+                                                                <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
+                                                                    <div class="form-check form-check-inline  d-flex align-items-center">
+                                                                        <input class="form-check-input" type="checkbox" <%--id='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>'--%>
+                                                                            name='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
+                                                                        <%--    onclick=" GetCheckBoxListInputApplyType2(this);" />--%>
+                                                                        <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </ItemTemplate>
+                                                        <FooterTemplate>
+                                                            </table>
+                                       
+                                                        </FooterTemplate>
+                                                    </asp:Repeater>
+                                                </div>
+                                            </div>
+                                        </div>
 
                                     </td>
                                     <td class=" col-1 align-middle" id="divDel" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
@@ -736,19 +830,34 @@
                 init_txtWorkScopeItemName('2');
                 //載入帳號使用-明細暫存資料D2
                 if (agent['FormTablesByName']['FRM119_D2'].Rows.length > 0) {
-                    init_WorkScopeItemData(agent['FormTablesByName']['FRM119_D2'].Rows, false);
+                    if (agent['FormTablesByName']['FRM119'].Rows[0].ApplyType == '1') {
+                        init_WorkScopeItemData(agent['FormTablesByName']['FRM119_D2'].Rows, false);
+                    } else if (agent['FormTablesByName']['FRM119'].Rows[0].ApplyType == '2') {
+                        init_WorkScopeItemDataApplyType2(agent['FormTablesByName']['FRM119_D2'].Rows, false);
+                    }
                 }
 
                 //綁定blur事件
                 $("input:checkbox[name^='cbxB2BAccount']").on('click', function () {
                     GetB2BAccountList();
                 })
-                $("input:checkbox[name^='cbxWorkScope']").on('click', function () {
+                $("input:checkbox[name^='cbxWorkScopeApplyType1_']").on('click', function () {
                     GetCheckBoxListInput();
                 })
-                $("input:text[id^='txtWorkScopeItemName']").on('blur', function () {
+                $("input:text[id^='txtWorkScopeItemNameApplyType1_']").on('blur', function () {
                     GetCheckBoxListInput();
                 })
+                //異動資料區塊20240112
+
+                //初始化 checkbox click
+                //$("input:checkbox[name^='cbxWorkScopeApplyType2_']").on('click', function () {
+                //    GetCheckBoxListInputApplyType2();
+                //})
+                //初始化 textBox blur
+                $("input:text[id^='txtWorkScopeItemNameApplyType2_']").on('blur', function () {
+                    //eventCheckBoxToTextBox();
+                })
+                //異動資料區塊20240112
 
                 if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0) {
                     initD3AutoComplete(agent['FormTablesByName']['FRM119_D3'].Rows);

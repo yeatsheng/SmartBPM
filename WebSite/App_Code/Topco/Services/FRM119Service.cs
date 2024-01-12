@@ -413,58 +413,96 @@ public class FRM119Service
 
                         ee.Query<string>(sql_Insert_FRM118_R2, sqlParams_Insert_FRM118_R2);
 
-                        //–新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；若無，依據相同條件查詢出異動前窗口人員的資料。依據異動前窗口人員資料新增出異動後窗口人員資料。
-                        var sqlParams_DataCount_FRM118_D2_R1 = new
+                        ////–新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；若無，依據相同條件查詢出異動前窗口人員的資料。依據異動前窗口人員資料新增出異動後窗口人員資料。
+                        //var sqlParams_DataCount_FRM118_D2_R1 = new
+                        //{
+                        //    B2BUrl = B2BUrl,
+                        //    AccountName = AccountName,
+                        //    SubAccountName = SubAccountName,
+                        //    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                        //    ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
+                        //    ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
+                        //};
+                        //var sql_DataCount_FRM118_D2_R1 = string.Format(@"
+                        //            SELECT COUNT(*) DataCount
+                        //            FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1]
+                        //            WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                        //          AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
+                        //            ");
+
+                        //int DataCount_FRM118_D2_R1 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_D2_R1, sqlParams_DataCount_FRM118_D2_R1);
+                        //if (DataCount_FRM118_D2_R1 == 0)//新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；
+                        //                                //若無，依據相同條件查詢出異動前窗口人員的資料。依據異動前窗口人員資料新增出異動後窗口人員資料
+                        //{
+                        //    //寫入異動後的FRM118_D2_R1 
+                        //    var sqlParams_Insert_FRM118_D2_R1 = new
+                        //    {
+                        //        B2BUrl = B2BUrl,
+                        //        AccountName = AccountName,
+                        //        SubAccountName = SubAccountName,
+                        //        PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                        //        PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
+                        //        PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
+                        //        ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
+                        //        ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
+                        //        CoCode = formData.APP_EFORM_COMMON.Cocode,
+                        //        FormInstID = formData.APP_EFORM_COMMON.FormInstID
+                        //    };
+                        //    var sql_Insert_FRM118_D2_R1 = string.Format(@"
+                        //        insert [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
+                        //      (
+                        //       [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
+                        //            ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
+                        //            ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
+                        //      ) 
+                        //     SELECT  @CoCode [CoCode], @FormInstID [FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
+                        //               ,[PermitCoCode],@ChangeContactDeptNo [PermitDeptNo],@ChangeContactEmpNo [PermitEmpNo],[WorkScopeID]
+                        //               ,[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
+                        //        FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
+                        //        WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+                        //          AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+                        //                ");
+
+                        //    ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
+                        //}
+                        //增核准人員執行之作業範圍資料(FRM118_R2_D1)
+                        DataTable data = new DataTable();
+                        for (int j = 0; j < formData.FRM119_D2.Count; j++)
                         {
-                            B2BUrl = B2BUrl,
-                            AccountName = AccountName,
-                            SubAccountName = SubAccountName,
-                            CoCode = formData.APP_EFORM_COMMON.Cocode,
-                            ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
-                            ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo
-                        };
-                        var sql_DataCount_FRM118_D2_R1 = string.Format(@"
-                                    SELECT COUNT(*) DataCount
-                                    FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1]
-                                    WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @CoCode AND PermitDeptNo = @ChangeContactDeptNo AND PermitEmpNo = @ChangeContactEmpNo
-                                    ");
-                        int DataCount_FRM118_D2_R1 = (int)ee.ExecuteScalar(sql_DataCount_FRM118_D2_R1, sqlParams_DataCount_FRM118_D2_R1);
-                        if (DataCount_FRM118_D2_R1 == 0)//新增核准人員執行之作業範圍資料(FRM118_R2_D1)：依據相同條件(B2Burl、AccountName、SubAccountName、PermitCoCode、PermitDeptNo及PermitEmpNo)查詢資料若有資料無需處理；
-                                                        //若無，依據相同條件查詢出異動前窗口人員的資料。依據異動前窗口人員資料新增出異動後窗口人員資料
-                        {
-                            //寫入異動後的FRM118_D2_R1 
-                            var sqlParams_Insert_FRM118_D2_R1 = new
+                            if (formData.FRM119_D3[i].ItemDocSeq == formData.FRM119_D2[j].ChangeDocSeq)
                             {
-                                B2BUrl = B2BUrl,
-                                AccountName = AccountName,
-                                SubAccountName = SubAccountName,
-                                PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
-                                PermitDeptNo = formData.FRM119_D3[i].ContactDeptNo,
-                                PermitEmpNo = formData.FRM119_D3[i].ContactEmpNo,
-                                ChangeContactDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
-                                ChangeContactEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
-                                CoCode=formData.APP_EFORM_COMMON.Cocode,
-                                FormInstID=formData.APP_EFORM_COMMON.FormInstID
-                            };
-                            var sql_Insert_FRM118_D2_R1 = string.Format(@"
-                                insert [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
-		                            (
-		                             [CoCode],[FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
-                                    ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
-                                    ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
-		                            ) 
-	                            SELECT  @CoCode [CoCode], @FormInstID [FormInstID],[DocSeq],[B2BUrl],[AccountName],[SubAccountName]
-                                       ,[PermitCoCode],@ChangeContactDeptNo [PermitDeptNo],@ChangeContactEmpNo [PermitEmpNo],[WorkScopeID]
-                                       ,[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
-                                FROM [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
-                                WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
-		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
-                                        ");
+                                var sqlParams_Insert_FRM118_D2_R1 = new
+                                {
+                                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                                    FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                                    B2BUrl = B2BUrl,
+                                    AccountName = AccountName,
+                                    SubAccountName = SubAccountName,
+                                    PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                                    PermitDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
+                                    PermitEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
+                                    WorkScopeID = formData.FRM119_D2[j].WorkScopeID,
+                                    WorkScopeName = formData.FRM119_D2[j].WorkScopeName,
+                                    WorkScopeItemID = formData.FRM119_D2[j].WorkScopeItemID,
+                                    WorkScopeItemName = formData.FRM119_D2[j].WorkScopeItemName,
+                                    WorkScopeItemKey = formData.FRM119_D2[j].WorkScopeItemKey
+                                };
+                                var sql_Insert_FRM118_D2_R1 = string.Format(@"
+                                 insert [TOPCO_BPM].[dbo].[FRM118_R2_D1]
+                                  (	   [CoCode],[FormInstID],[B2BUrl],[AccountName],[SubAccountName]
+                                      ,[PermitCoCode],[PermitDeptNo],[PermitEmpNo]
+                                      ,[WorkScopeID],[WorkScopeName],[WorkScopeItemID],[WorkScopeItemName],[WorkScopeItemKey]
+	                               )values(
+	                                   @CoCode,@FormInstID,@B2BUrl,@AccountName,@SubAccountName
+                                      ,@PermitCoCode,@PermitDeptNo,@PermitEmpNo
+                                      ,@WorkScopeID,@WorkScopeName,@WorkScopeItemID,@WorkScopeItemName,@WorkScopeItemKey
+	                                  )
+                                    ");
 
-                            ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
+                                ee.Query<string>(sql_Insert_FRM118_D2_R1, sqlParams_Insert_FRM118_D2_R1);
+                            }
+
                         }
-
 
 
                         //更新窗口人員資料(FRM118_R1)：依據條件(CoCode、B2Burl、AccountName、SubAccountName)，
