@@ -29,42 +29,6 @@ public class FRM021Service
         _logSrv = new LogService();
     }
     /// <summary>
-    /// 取得專案簽核的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationP(Form021Data formData, UserInfoModel loginUser)
-    {
-        var nextUser = string.Empty;
-
-        if (!string.IsNullOrEmpty(formData.FRM021.ProjNo))
-        {
-            List<string> applylist = new List<string>();
-            List<string> projempnolist = new List<string>();
-            applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-            var projectData = GetProjectData(formData, loginUser);
-            if (projectData.Contains("_"))
-            {
-                var projectInfo = projectData.Split('_');
-                if (!string.IsNullOrEmpty(projectInfo[1]))
-                {
-                    return "API_" + projectInfo[1];
-                }
-            }
-            else
-            {
-                projempnolist = projectData.Split(';').ToList(); //專案簽核人員資料
-            }
-
-            List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
-            var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
-            projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
-            nextUser = string.Join(";", projlist);
-        }
-
-        return nextUser;
-    }
-    /// <summary>
     /// 取得會簽人員的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
