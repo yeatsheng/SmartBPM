@@ -379,7 +379,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform216.js?20231227001"></script>
+     <script src="../../scripts/eForm/eform216.js?20240110001"></script>
 <style>
 .pink-background {
         background-color: #f8d7da;
@@ -637,6 +637,23 @@
                             <aspxform:XTextBox ID="txtProductSpec" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div> 
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtReqQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XDropDownList ID="ddlProdTempZoneID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                             <aspxform:XTextBox ID="hidProdTempZone" runat="server" HiddenInput="true"></aspxform:XTextBox>   
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -655,23 +672,7 @@
                              <aspxform:XTextBox ID="hidCustPack" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>  
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtReqQty" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlProdTempZoneID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
-                             <aspxform:XTextBox ID="hidProdTempZone" runat="server" HiddenInput="true"></aspxform:XTextBox>   
-                        </div>
-                    </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -872,13 +873,13 @@
                         <thead class="table-secondary">
                             <tr>
                                 <th class="tg-0pky table-secondary align-middle" style="padding: 10px"><%= PageLangs.Get("eform216_DocSeq","序號") %></th>
-                                <th class="tg-0pky table-warning" style="color: red;"><span class="font-red">*</span><%= PageLangs.Get("eform216_CustRawMat","客供原料") %></th>
-                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_CustMatName","原料名稱") %></th>
+                                <th class="tg-0pky table-warning" style="color: red;"><%= PageLangs.Get("eform216_CustRawMat","客供原料") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_CustMatName","原料名稱") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_Remark","規格") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_CustTempZone","溫層") %></th>
-                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_CustQty","數量") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_CustQty","數量") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_CustResQty","預備量(≧5%)") %></th>
-                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_CustArrivalDate","到貨日") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_CustArrivalDate","到貨日") %></th>
                                 <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm216_Remark","備註") %></th>
                             </tr>
                         </thead>
@@ -1108,7 +1109,7 @@
                       </div>
                         <div class="row TBborder">
                         <div class="col-2 Title bg-gray LineR">
-                            <%=PageLangs.Get("EForm216_QtyOrPack", "定量/定包")%>
+                            <%=PageLangs.Get("EForm216_QtyOrPack", "定重/定包")%>
                         </div>
                         <div class="col-2 Title bg-gray LineR">
                             <%=PageLangs.Get("EForm216_ForeignPackMat", "外箱包材")%>
