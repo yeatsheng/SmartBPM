@@ -221,7 +221,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20240112001"></script>
+    <script src="../../scripts/eForm/eform119.js?20240112002"></script>
 
 </head>
 <body>
@@ -444,7 +444,7 @@
                     </table>
 
                     <%--窗口申請執行之作業範圍(可複選)明細表--%>
-                    <table class="table  " id="tableD2" runat="server" style="width: 100%">
+                    <table class="table d-none" id="tableD2" runat="server" style="width: 100%">
                         <thead>
                             <tr class="TBborder">
                                 <%--<td class="d-none" style="width: 100px;" id="thGno" runat="server"></td>--%>
@@ -673,9 +673,8 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline d-flex align-items-center ">
-                                                                        <input class="form-check-input" type="checkbox" <%-- id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'--%>
+                                                                        <input class="form-check-input" type="checkbox" 
                                                                             name='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <%--  onclick=" GetCheckBoxListInputApplyType2(this);" />--%>
                                                                         <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
@@ -701,9 +700,8 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline  d-flex align-items-center">
-                                                                        <input class="form-check-input" type="checkbox" <%--id='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>'--%>
+                                                                        <input class="form-check-input" type="checkbox" 
                                                                             name='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>' />
-                                                                        <%--    onclick=" GetCheckBoxListInputApplyType2(this);" />--%>
                                                                         <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
                                                                     </div>
                                                                 </td>
@@ -847,17 +845,6 @@
                 $("input:text[id^='txtWorkScopeItemNameApplyType1_']").on('blur', function () {
                     GetCheckBoxListInput();
                 })
-                //異動資料區塊20240112
-
-                //初始化 checkbox click
-                //$("input:checkbox[name^='cbxWorkScopeApplyType2_']").on('click', function () {
-                //    GetCheckBoxListInputApplyType2();
-                //})
-                //初始化 textBox blur
-                $("input:text[id^='txtWorkScopeItemNameApplyType2_']").on('blur', function () {
-                    //eventCheckBoxToTextBox();
-                })
-                //異動資料區塊20240112
 
                 if (agent['FormTablesByName']['FRM119_D3'].Rows.length > 0) {
                     initD3AutoComplete(agent['FormTablesByName']['FRM119_D3'].Rows);

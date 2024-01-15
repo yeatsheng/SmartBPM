@@ -208,7 +208,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform119.js?20240112001"></script>
+    <script src="../../scripts/eForm/eform119.js?20240112002"></script>
 </head>
 <body>
     <form runat="server">
@@ -588,7 +588,7 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline d-flex align-items-center ">
-                                                                        <input class="form-check-input" type="checkbox" <%-- id='<%# "cbxWorkScope1_" + Container.ItemIndex %>'--%>
+                                                                        <input class="form-check-input" type="checkbox" 
                                                                             name='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>'
                                                                             onclick=" GetCheckBoxListInputApplyType2(this);" />
                                                                         <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_1_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
@@ -616,7 +616,7 @@
                                                             <tr>
                                                                 <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                                     <div class="form-check form-check-inline  d-flex align-items-center">
-                                                                        <input class="form-check-input" type="checkbox" <%--id='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>'--%>
+                                                                        <input class="form-check-input" type="checkbox" 
                                                                             name='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' value='<%# Eval("WorkScopeItemID") %>'
                                                                             onclick=" GetCheckBoxListInputApplyType2(this);" />
                                                                         <label class="mr-2" for='<%# "cbxWorkScopeApplyType2_2_" + Container.ItemIndex %>' data-workscopeitemkey="<%# Eval("WorkScopeItemKey") %>"><%# Eval("WorkScopeItemName") %></label>
@@ -731,12 +731,7 @@
                 //初始化WorkScopeItemName(TextBox)
                 init_txtWorkScopeItemName('1');
                 init_txtWorkScopeItemName('2');
-                ////載入暫存資料(Checkbox)
-                //if (agent['FormTablesByName']['FRM119_D2'].Rows.length > 0) {
-                //    init_WorkScopeItemData(agent['FormTablesByName']['FRM119_D2'].Rows, true);
-                //}
-
-                //2.0
+              
                 //載入帳號使用-明細暫存資料D2
                 if (agent['FormTablesByName']['FRM119_D2'].Rows.length > 0) {
                     if (agent['FormTablesByName']['FRM119'].Rows[0].ApplyType == '1') {
@@ -744,8 +739,7 @@
                     } else if (agent['FormTablesByName']['FRM119'].Rows[0].ApplyType == '2') {
                         init_WorkScopeItemDataApplyType2(agent['FormTablesByName']['FRM119_D2'].Rows, true);
                     }
-                }
-                //2.0
+                } 
 
             });
         </script>

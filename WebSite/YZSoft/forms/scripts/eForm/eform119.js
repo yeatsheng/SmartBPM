@@ -999,8 +999,7 @@ function checkRepeatApply(d) {
 }
 
 
-//異動資料區塊20240112
-//初始化WorkScopeItemName-異動資料
+//初始化WorkScopeItemName--異動資料-窗口人員
 function init_txtWorkScopeItemNameApplyType2(workScopeID, BlockIndex) {
     var $div = $('<div>');
     var $input = $('<input>');
@@ -1011,14 +1010,13 @@ function init_txtWorkScopeItemNameApplyType2(workScopeID, BlockIndex) {
     $input.css('padding-left', '6px');
     $input.css('padding-right', '6px');
     $div.append($input);
-    //if (BlockIndex == null) BlockIndex = $('tr[name=trD3]').length - 1;
     $($("input:checkbox[name^='cbxWorkScopeApplyType2_" + workScopeID + "'][value='" + 10 + "']")[BlockIndex]).parent().append($div);
     //初始化"其他"事件
     $($("input:checkbox[name^='cbxWorkScopeApplyType2_" + workScopeID + "'][value='" + 10 + "']")[BlockIndex]).on('click', function () {
         txtWorkScopeItemEvent(this);
     })
 }
-//WorkScopeItemName數據填充共用apply、approve-異動資料
+//WorkScopeItemName數據填充共用apply、approve--異動資料-窗口人員
 function init_WorkScopeItemDataApplyType2(data, disableType) {
     //disableType=false 關閉 ,disableType=true 開啟
     //退件鎖定
@@ -1054,13 +1052,10 @@ function init_WorkScopeItemDataApplyType2(data, disableType) {
             }
 
         }
-    }
-    //if ($('#hidDataTid').val() == undefined) {//解決經辦夾、代辦夾異常問題
-    //    GetCheckBoxListInput();//依照勾選資料產生FRM119_D2
-    //}
+    } 
 }
 
-//異動資料-點選"其他"對textBox控制
+//異動資料-點選"其他"對textBox控制-異動資料-窗口人員
 function txtWorkScopeItemEvent(e) {
     if ($(e).prop('checked')) {
         $(e).parent().find("input[name^='txtWorkScopeItemNameApplyType2_']").prop('disabled', false)
@@ -1080,12 +1075,10 @@ function txtWorkScopeItemEvent(e) {
     }
 }
 
-///取得窗口申請執行之作業範圍勾選的清單(input版本)
+///取得窗口申請執行之作業範圍勾選的清單(input版本)-異動資料-窗口人員
 function GetCheckBoxListInputApplyType2(target, D3ItemDocSeq, D2ItemDocSeq) {
     var dt = null;
     var frm119_D2 = [];
-
-    //agent.findGridFromTableName('', 'FRM119_D2').clearBlocks();
     var dt1 = $(target).find("input:checkbox[name^='cbxWorkScopeApplyType2_1']:checked").map(function () {
         D2ItemDocSeq = D2ItemDocSeq + 1;
         var WorkScopeIDValue = $($(this).closest("tr[name='trD3']")).find('#hidApplyType2WorkScopeID1 input').val();
@@ -1125,12 +1118,8 @@ function GetCheckBoxListInputApplyType2(target, D3ItemDocSeq, D2ItemDocSeq) {
             if (dt[i].WorkScopeID == '1' && dt[i].WorkScopeItemID == '10') checkCount1++;
             if (dt[i].WorkScopeID == '2' && dt[i].WorkScopeItemID == '10') checkCount2++;
             frm119_D2[i] = dt[i];
-            console.log('');
         }
     }
     return frm119_D2;
 
 }
-
-
-//異動資料區塊20240112
