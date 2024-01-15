@@ -170,7 +170,7 @@ public class ProcessService
     {
         if (cosigns == null || !cosigns.Any()) return string.Empty;
 
-        if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
+        if (IsCosignByAdd) return string.Join(";", cosigns.Where(x => !string.IsNullOrEmpty(x.CosignUser)).Select(x => x.CosignUser));
 
         #region 依照組織階層層級進行人員排序
         var whereEmpnos = string.Join(",", cosigns.Select(x => string.Format("'{0}'", x.CosignUser)));
