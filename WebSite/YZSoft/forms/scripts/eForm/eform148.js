@@ -18,42 +18,22 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     
 
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Post',
-        url: '../../Handlers/eForm148.ashx?method=DoTransaction',
-        async: false,
-        data: JSON.stringify(data['FormData']),
-        success: function (result) {
-
-            try {
-                var data = JSON.parse(result);
-
-                //將要寫入的資料補充進去
-                TOPCO.setFormValue('FRM148', 'DestinationUserA', data.DestinationUserA);
-                TOPCO.setFormValue('FRM148', 'DestinationUserD', data.DestinationUserD);
-
-            } catch (e) {
-                return false;
-            }
-            finally {
-                TOPCO.showLoading(false);
-            }
-
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            return false;
-        }
-    });
-
-
-
+    
     var resultData = TOPCO.ajax('../../Handlers/eForm148.ashx?method=DoTransaction', data['FormData']);
-    var frm148 = data['FormData']['FRM148'];
+    TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
+
+    //專案簽核API出錯訊息
+    if (resultData.DestinationUserP != null && resultData.DestinationUserP.indexOf('API') != -1) {
+        alert(resultData.DestinationUserP);
+        return false;
+    }
+
+    //var resultData = TOPCO.ajax('../../Handlers/eForm148.ashx?method=DoTransaction', data['FormData']);
+    //var FRM148 = data['FormData']['FRM148'];
     
     //TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM148', 'DestinationUserE', resultData.DestinationUserE);
+    //TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
 
     
 
@@ -119,57 +99,23 @@ function approveDoTransaction(data, action) {
 }
 
 
-
-
-
-function CategoryValueChange(val, e, target) {//案件類別(ABC)
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-
-
-
-function CategoryExpress(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return ;
-}
-
-
-
-function RequiredValueChange(val, e, target) { //設計
-
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-} 
-function RequiredExpress(val, e, target) { //設計
-
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return ;
-}
-
 function validation(data) {
     var bpStation = $("#hidBpStation").val();
-
-    if (validateMsg === undefined) return true;
+    debugger;
+    //if (validateMsg === undefined) return true;
 
     var msgConfirm = '';
     var msg = '';
     var frm148 = data['FormData']['FRM148'];
 
-    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    var attachmentCount = attachmentItems.length;
-    if (attachmentCount < 1) {//附件數量
-        msg += (validateMsg['AttachFilesValue'] + '\n');
-        result = false;
-    }
+    
 
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
     if ($('#hidIsShowApproveType').val() == '') {
         //沒選擇簽核類別
-        if (frm005['ApproveType'] == '') {
+        if (frm148['ApproveType'] == '') {
             msg += (validateMsg['uctApproveTypeValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') {
@@ -179,7 +125,7 @@ function validation(data) {
             return result;
         }
         //選擇專案但沒選專案編號
-        else if (frm005['ApproveType'] == 'PRJ' && frm005['ProjNo'] == '') {
+        else if (frm148['ApproveType'] == 'PRJ' && frm148['ProjNo'] == '') {
             msg += (validateMsg['uctProjValue'] + '\n');
             $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
             if (msg != '') {
@@ -190,19 +136,19 @@ function validation(data) {
         }
         //簽核類別後欄位依序檢核
         else {
-            if (validationD1(data) != '') {
-                result = false;
-                alert(validationD1(data));
-            }
-            return result;
+            //if (validationD1(data) != '') {
+            //    result = false;
+            //    alert(validationD1(data));
+            //}
+            //return result;
         }
     }
     //無專案簽核時依序檢核各欄位
     else {
-        if (validationD1(data) != '') {
-            result = false;
-            alert(validationD1(data));
-        }
+        //if (validationD1(data) != '') {
+        //    result = false;
+        //    alert(validationD1(data));
+        //}
         return result;
     }
 
@@ -213,12 +159,21 @@ function validation(data) {
     return msg == '';
 }
 function validationD1(data) {
+    debugger;
     var msg = '';
-    $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
-    $("div[id=lblTopicTitle]").find('span').removeClass('font-red');
-    $("div[id=lblContextTitle]").find('span').removeClass('font-red');
-    $("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
+    //$("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
+    //$("div[id=lblTopicTitle]").find('span').removeClass('font-red');
+    //$("div[id=lblContextTitle]").find('span').removeClass('font-red');
+    //$("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
     var frm148 = data['FormData']['FRM148'];
+
+    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    //var attachmentCount = attachmentItems.length;
+    //if (attachmentCount < 1) {//附件數量
+    //    msg += (validateMsg['AttachFilesValue'] + '\n');
+    //    result = false;
+    //}
 
     //if (frm005['ApplyType'] == '') {
     //    msg += (validateMsg['ddlApplyTypeValue'] + '\n');

@@ -84,7 +84,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform148.js?20240115002"></script>
+    <script src="../../scripts/eForm/eform148.js?20240115003"></script>
 
 </head>
 <body>
@@ -216,16 +216,7 @@
             //必填欄位
             validateMsg = {
                 
-                txtFormNeedIdValue: '<%= PageLangs.Get("eform148_FormNeedIdValue","表單需求為必填") %>',
-                txtCaseNameValue: '<%= PageLangs.Get("eform148_CaseNameValue","案件名稱為必填") %>',            
-                ddlCategoryIDValue: '<%= PageLangs.Get("eform148_CategoryIDValue","請選擇案件類別") %>', 
-                txtCategoryOtherDescValue: '<%= PageLangs.Get("eform148_CategoryOtherDescValue","其他為必填") %>',
-                atcTakerEmpNoValue: '<%= PageLangs.Get("eform148_TakerEmpNoValue","請選擇接單人") %>',
-                txtRequiredTypeValue: '<%= PageLangs.Get("eform148_RequiredTypeValue","請選擇設計") %>',
-                txtRequiredType2Value: '<%= PageLangs.Get("eform148_RequiredType2Value","請選擇影像") %>',
-                txtRequiredQtyValue: '<%= PageLangs.Get("eform148_RequiredQtyValue1","數量(份)必填") %>',
-                txtRequiredDescriptionValue: '<%= PageLangs.Get("eform148_DescriptionValue1","說明/用途/對象/擺放位置必填") %>',  
-                txtPlacementValue: '<%= PageLangs.Get("eform148_PlacementValue1","規格/尺寸必填") %>',
+
                 AttachFilesValue: '<%= PageLangs.Get("eform148_AttachFilesValue","請上傳附件") %>',
 
             };

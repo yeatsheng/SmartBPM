@@ -48,7 +48,7 @@ public class eForm148 : YZServiceHandler
         {
             success = true,
             DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData),
+            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser),
         };
     }
     class RespData
@@ -77,29 +77,29 @@ public class eForm148 : YZServiceHandler
         HttpContext.Current.Session[cacheName] = dt;
     }
 
-    
 
 
-    
-    public System.Data.DataTable GetFormNeedIdValCache(HttpContext context)
-    {
-        //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var FormNeed = yzReq.GetString("newcocode");
 
-        return _frmSrv.GetR3TYPE(FormNeed);
 
-    }
-   
-    public object rblFormNeedIdonclickUSE(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var val = yzReq.GetString("newcocode");
-        //return _frmSrv.Get147r1(val);
-        return _frmSrv.GetR1TYPE(val);
-    }
+    //public System.Data.DataTable GetFormNeedIdValCache(HttpContext context)
+    //{
+    //    //ddlCategoryID的onclick使用，點選後充新撈取後面[設計、攝影項目]
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var FormNeed = yzReq.GetString("newcocode");
+
+    //    return _frmSrv.GetR3TYPE(FormNeed);
+
+    //}
+
+    //public object rblFormNeedIdonclickUSE(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var val = yzReq.GetString("newcocode");
+    //    //return _frmSrv.Get147r1(val);
+    //    return _frmSrv.GetR1TYPE(val);
+    //}
 
     public object GetCategory(HttpContext context)
     {
@@ -119,20 +119,20 @@ public class eForm148 : YZServiceHandler
         public string Category { get; set; }
     }
 
-    public object GetRequiredType(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var val = yzReq.GetString("newcocode","");
-        return new RequiredTypeData
-        {
-            success = true,
-            RequiredType = _frmSrv.GetDraft_R3(val),
-        };
-    }
-    class RequiredTypeData
-    {
-        public bool success { get; set; }
-        public string RequiredType { get; set; }
-    }
+    //public object GetRequiredType(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var val = yzReq.GetString("newcocode","");
+    //    return new RequiredTypeData
+    //    {
+    //        success = true,
+    //        RequiredType = _frmSrv.GetDraft_R3(val),
+    //    };
+    //}
+    //class RequiredTypeData
+    //{
+    //    public bool success { get; set; }
+    //    public string RequiredType { get; set; }
+    //}
 }
