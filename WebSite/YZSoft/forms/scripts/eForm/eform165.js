@@ -1,186 +1,221 @@
-﻿function applyDoTransaction(data, action) {
+﻿function applyDoTransaction(data, index) {
     FileUpdate(data);
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
+    if (index == 1) {
+        var resultData = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
 
-    var result = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
-    var doTransactionresult = false;
-    if (result == null) {
-        return doTransactionresult;
-    }
-    if ($('#hfDataTid').val().length > 0) {
-        doTransactionresult = true;
-    }
-    else {
-        try {
-            //將要寫入的資料補充進去
-            if (result.BpStation == "") {
-                TOPCO.setFormValue('FRM165', 'LegalIPR', result.LegalIPR);
-                TOPCO.setFormValue('FRM165', 'DestinationUserA', result.DestinationUserA);
-                TOPCO.setFormValue('FRM165', 'DestinationUserH', result.DestinationUserH);
-                TOPCO.setFormValue('FRM165', 'IPR_ID', result.IPR_ID);
+        if (resultData == null) {
+            return false;
+        }
+        //將要寫入的資料補充進去
+        for (let i = 0; i < Object.keys(resultData).length; i++) {
+            var key = Object.keys(resultData)[i];
+            var val = resultData[key];
+            if (val != null) {
+                TOPCO.setFormValue('FRM165', key, val);
             }
-
-            //action為送件則略過集董簽核
-            if ($('#hidIsReportToChairman').val() == 'NO') {
-                var groupChairman = $('#hidGroupChairman').val();
-                var destinationuserH = $("#hidDestinationUserA").val();
-                if (action == '送件' && destinationuserH.indexOf(groupChairman) >= 0)
-                    destinationuserH = destinationuserH.replace(';' + groupChairman, '');
-                TOPCO.setFormValue('FRM165', 'DestinationUserA', destinationuserH);
-            }
-            doTransactionresult = true;
-        } catch (e) {
-            doTransactionresult = false;
-            return;
         }
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM165.Topic);
+    return true;
 
-    return doTransactionresult;
 }
-function approveDoTransaction(data, action) {
+function approveDoTransaction(data) {
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM165.Topic);
     return true;
 }
 function validation(data) {    
+    var result = true;
+    var msg = '';
+
     var frm165 = data['FormData']['FRM165'];
     var frm165d1s = data['FormData']['FRM165_D1']
-    //var containsFiles = [];
-    ////取得附加檔案
-    //var files = TOPCO.getUploadFiles().map(function (file) {
-    //    return file;
-    //});
-    ////檢查上傳檔案是否重複
-    //for (var i = 0; i < files.length; i++) {
-    //    if (containsFiles.indexOf(files[i].filename) == -1) {
-    //        containsFiles.push(files[i].filename);
-    //    }
-    //}
-    //if (containsFiles.length != files.length) {
-    //    alert(validateMsg["fileUniqueValid"] + '\r\n');
-    //    return false;
-    //}
 
-    $('#lblTopicTitle').css('color', 'black');
-    $('#lblContextTitle').css('color', 'black');
+    $("label[id=lblTopicTitle]").removeClass('font-red');
+    $("label[id=lblContextTitle]").removeClass('font-red');
+
     //檢查主旨&說明
-    if (frm165['Topic'] == '' || frm165['Topic'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        alert(validateMsg["txtTopicValue"] + '\r\n');
-        $('#lblTopicTitle').css('color', 'red');
+    if (frm165['Topic'] == '' || frm165['Topic'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoTopicValue'] + '\n';
+        $("label[id=lblTopicTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
         return false;
+
     }
-    if (frm165['Context'] == '' || frm165['Context'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-        alert(validateMsg["txtContextVaule"] + '\r\n');
-        $('#lblContextTitle').css('color', 'red');
+    if (frm165['Context'] == '' || frm165['Context'].trim().length == 0) {
+        result = false;
+        msg += validateMsg['NoContextValue'] + '\n';
+        $("label[id=lblContextTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
         return false;
+
     }
-    var nationIDs = [];
-    //檢查專利明細
+    $("label[name=lblPT_NationTitle]").removeClass('font-red');
+    $("label[name=lblPT_NameTitle]").removeClass('font-red');
+    $("label[name=lblPT_InventorTitle]").removeClass('font-red');
+    $("label[name=lblPT_OwnerTitle]").removeClass('font-red');
+    $("label[name=lblPT_ManualNameTitle]").removeClass('font-red');
+    var Nation = [];
     for (var i = 0; i < frm165d1s.length; i++) {
         let frm165d1 = frm165d1s[i];
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'black');
-        $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'black');
-
-        if (nationIDs.indexOf(frm165d1['PT_NationID']) == -1) {
-            nationIDs.push(frm165d1['PT_NationID']);
-        }
-
-        if (frm165d1['PT_NationID'] == '') {
-            alert(validateMsg["ddlPT_NationIDValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(0).css('color', 'red');
+        if (frm165d1['PT_NationID'] == '' || frm165d1['PT_NationID'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoNationValue'] + '\n';
+            $("label[name=lblPT_NationTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Name'] == '' || frm165d1['PT_Name'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_NameValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(1).css('color', 'red');
+        if (frm165d1['PT_Name'] == '' || frm165d1['PT_Name'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoNameValue'] + '\n';
+            $("label[name=lblPT_NameTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Inventor'] == '' || frm165d1['PT_Inventor'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_InventorValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(2).css('color', 'red');
+        if (frm165d1['PT_Inventor'] == '' || frm165d1['PT_Inventor'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoInventorValue'] + '\n';
+            $("label[name=lblPT_InventorTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_Owner'] == '' || frm165d1['PT_Owner'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_OwnerValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(3).css('color', 'red');
+        if (frm165d1['PT_Owner'] == '' || frm165d1['PT_Owner'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoOwnerValue'] + '\n';
+            $("label[name=lblPT_OwnerTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        if (frm165d1['PT_ManualName'] == '' || frm165d1['PT_ManualName'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
-            alert(validateMsg["txtPT_ManualNameValue"] + '\r\n');
-            $('#tableD1').find('.pt-0').eq(i).find('.row').find('.Title').eq(4).css('color', 'red');
+        if (frm165d1['PT_ManualFileID'] == '' || frm165d1['PT_ManualFileID'].trim().length == 0) {
+            result = false;
+            msg += validateMsg['NoManualNameValue'] + '\n';
+            $("label[name=lblPT_ManualNameTitle]").eq(i).addClass('font-red');
+            if (msg != '') alert(msg);
             return false;
         }
-        
+       
+        Nation.push(frm165d1['PT_NationID']);
     }
-    //檢查重複
-    if (nationIDs.length != frm165d1s.length) {
-        alert(validateMsg["nationUniqueValid"] + '\r\n');
+    var resultD1 = Nation.filter((item, index, arr) => {
+        return arr.indexOf(item) === index;
+    })//去除陣列重複值
+    if (resultD1.length != frm165d1s.length) {
+        msg += validateMsg['ReNationValue'] + '\n';
+        if (msg != '') alert(msg);
         return false;
+
+    }
+    return true;
+
+}
+function ApplyShowUI() {
+    let lblNationTitle = $("label[name=lblPT_NationTitle]");
+    let lblNameTitle = $("label[name=lblPT_NameTitle]");
+    let lblInventorTitle = $("label[name=lblPT_InventorTitle]");
+    let lblOwnerTitle = $("label[name=lblPT_OwnerTitle]");
+    let lblManualNameTitle = $("label[name=lblPT_ManualNameTitle]");
+
+    for (var i = 0; i < lblNationTitle.length; i++) {
+        lblNationTitle[i].innerText = validateMsg['NationValue'];
+        lblNameTitle[i].innerText = validateMsg['NameValue'];
+        lblInventorTitle[i].innerText = validateMsg['InventorValue'];
+        lblOwnerTitle[i].innerText = validateMsg['OwnerValue'];
+        lblManualNameTitle[i].innerText = validateMsg['ManualNameValue'];
+
     }
 
-    return true;
 }
+function ApproveShowUI() {
+    var count = agent.FormTablesByName.FRM165_D1.Rows.length;
+    let lblNationTitle = $("label[name=lblPT_NationTitle]");
+    let lblNameTitle = $("label[name=lblPT_NameTitle]");
+    let lblInventorTitle = $("label[name=lblPT_InventorTitle]");
+    let lblOwnerTitle = $("label[name=lblPT_OwnerTitle]");
+    let lblManualNameTitle = $("label[name=lblPT_ManualNameTitle]");
+
+    for (var i = 0; i < lblNationTitle.length; i++) {
+        lblNationTitle[i].innerText = validateMsg['NationValue'];
+        lblNameTitle[i].innerText = validateMsg['NameValue'];
+        lblInventorTitle[i].innerText = validateMsg['InventorValue'];
+        lblOwnerTitle[i].innerText = validateMsg['OwnerValue'];
+        lblManualNameTitle[i].innerText = validateMsg['ManualNameValue'];
+
+    }
+    if (count > 1) {
+
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).show();
+        }
+    }
+}
+
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
-    //初始化設定
-    $('#tableD1 tr:eq(1) div button').parent().parent().removeClass('d-none');
-    /*$('#tableD1 tr:eq(1) div button').addClass('d-none');*/
-    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().removeClass('d-none');
-    //明細數量大於1個時
-    if (grid.Blocks.length > 1) {
-        $('#thDelete').removeClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().removeClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().removeClass('d-none');
+    var count = grid.Blocks.length;
+    let lblNationTitle = $("label[name=lblPT_NationTitle]");
+    let lblNameTitle = $("label[name=lblPT_NameTitle]");
+    let lblInventorTitle = $("label[name=lblPT_InventorTitle]");
+    let lblOwnerTitle = $("label[name=lblPT_OwnerTitle]");
+    let lblManualNameTitle = $("label[name=lblPT_ManualNameTitle]");
+
+    for (var i = 0; i < lblNationTitle.length; i++) {
+        lblNationTitle[i].innerText = validateMsg['NationValue'];
+        lblNameTitle[i].innerText = validateMsg['NameValue'];
+        lblInventorTitle[i].innerText = validateMsg['InventorValue'];
+        lblOwnerTitle[i].innerText = validateMsg['OwnerValue'];
+        lblManualNameTitle[i].innerText = validateMsg['ManualNameValue'];
+
     }
-    else {
-        $('#thDelete').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+
+    if (count > 1) {
+
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).show();
+        }
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).show();
+        }
+
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 4)
     }
+
 }
 function delD1Row(obj) {
-    var index = parseInt($(obj).parent().parent().parent().find('td span').first().html());
-    if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM165_D1');
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+
     grid.deleteBlocks(index - 1, 1);
-
-    var rowcount = $('#tableD1 >tbody >tr').length;
-
-    if (rowcount === 3)
-        showdelBtn();
-}
-
-//預設明細第一筆資料刪除欄位不顯示
-function showdelBtn() {
-    var grid = agent.findGridFromTableName('', 'FRM165_D1');//取得BPM明細物件
-
-    //初始化設定
-    $('#tableD1 tr:eq(1) div button').parent().parent().addClass('d-none');
-    $('#tableD1 tr:eq(1) div button').parent().parent().parent().find('td').first().addClass('d-none');
-
-    //明細數量只有一個時
-    if (grid.Blocks.length < 2) {
-        $('#thDelete').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().addClass('d-none');
-        $('#thGno').addClass('d-none');
-        $('#tableD1 tr:eq(2) div button').parent().parent().parent().find('td').first().addClass('d-none');
+    var count = grid.Blocks.length;
+    if (count == 1) {
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).hide();
+        }
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).hide();
+        }
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 2)
     }
 }
-//判斷是否為數字
-function IsNaN(val, str, el) {
-    if (isNaN(val) == true) {
-        alert(validateMsg['txtQtyIsNaNValue'] + '\n');
-        $(el).find('input').val('');
-    }
-    return false;
-}
+
 function NationValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
+    return $(target).parent().find('select option:selected').text();
 }
 
 function FileUpdate(data) {

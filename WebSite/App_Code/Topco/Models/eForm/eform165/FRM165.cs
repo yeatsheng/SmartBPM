@@ -6,6 +6,7 @@ public class FRM165
     public string Topic { get; set; }
     public string Context { get; set; }
     public string LegalIPR { get; set; }
+    public string IPR_ID { get; set; }
     public string DestinationUserA { get; set; }
     public string DestinationUserH { get; set; }
     public string XUserA { get; set; }

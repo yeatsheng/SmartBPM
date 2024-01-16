@@ -41,7 +41,6 @@ public class eForm165 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form165Data>();
         var result = new FRM165DestinationUser();
-        result.LegalIPR = _frmSrv.GetBPRoleUserId(formData.APP_EFORM_COMMON.Cocode, "Legal_IPR");
 
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
@@ -49,32 +48,25 @@ public class eForm165 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);;
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                if (formData.APP_EFORM_COMMON.FormInstID.Equals(string.Empty))//退件重送不再寫入
+                {
+                    //智財編號 select
+                    result.IPR_ID=formData.FRM165.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
+                    //智財編號 update +新增智財權平台資料
+                    if (_frmSrv.UpdatePatentNumber(formData).Equals(string.Empty)){
+
+                        result = null;
+                    }
+                }
+
+                break;
+            case "C":
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 break;
             default:
                 break;
         }
-        //送出表單時每列給專利系統編號 先select後update
-        if (bpStation == "")
-        {
-            var patentNo = DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
-            result.IPR_ID = patentNo;
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EIPDBConnString))
-            {
-                ee.BeginTransaction();
-                try
-                {
-                    _frmSrv.UpdatePatentNumber(ee, formData.APP_EFORM_COMMON.Cocode);
-                    ee.Commit();
-                }
-                catch (Exception ex)
-                {
-                    ee.Rollback();
-                    _logSrv.Log(LogLevel.Warning, string.Format("FRM165 Filed Failed; ex= {0}", ex));
-                }
-            }
-        }
-
         return result;
     }
 }

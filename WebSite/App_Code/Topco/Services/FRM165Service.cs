@@ -8,6 +8,7 @@ using System.Web;
 using System.Windows.Forms;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM165Service 的摘要描述
@@ -16,10 +17,12 @@ public class FRM165Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "165";
     public FRM165Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
     /// <summary>
@@ -53,6 +56,16 @@ public class FRM165Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 取得法務承辦
+    /// </summary>
+    /// <param name="Cocode"></param>
+    /// <returns></returns>
+    public string GetLegal_IPR(string Cocode)
+    {
+        return _procSrv.GetBPRoleUser(Cocode, "Legal_IPR");
+    }
+
     /// <summary>
     /// 取得國別資料
     /// </summary>
@@ -90,14 +103,26 @@ public class FRM165Service
     /// <param name="cocode"></param>
     /// <param name="year"></param>
     /// <returns></returns>
-    public int UpdatePatentNumber(IExecutionEngine ee, string cocode)
+    public string UpdatePatentNumber(Form165Data formData)
     {
-        var sql = string.Format(@"UPDATE [TOPCO_CONTRACT].[dbo].[IPR_ID] SET CurrentNo = CurrentNo + 1 WHERE CoCode = @cocode AND Category='PT' AND YM= @ym");
-        var sqlParams = new { cocode = cocode, ym = DateTime.Now.ToString("yyyy") };
-        return ee.Execute(sql, sqlParams);
-    }
-    public string GetBPRoleUserId(string cocode, string bprole)
-    {
-        return _procSrv.GetBPRoleUser(cocode, bprole);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var sql = string.Format(@"UPDATE [TOPCO_CONTRACT].[dbo].[IPR_ID] SET CurrentNo = CurrentNo + 1 WHERE CoCode = @cocode AND Category='PT' AND YM= @ym");
+                var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode, ym = DateTime.Now.ToString("yyyy") };
+                ee.Execute(sql, sqlParams);
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("更新智財編號資料失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }
+
     }
 }
