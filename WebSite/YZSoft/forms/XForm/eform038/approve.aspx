@@ -31,15 +31,30 @@
 
         hfJsonFormData.Value = GetJsonFormData<Form038Data>();
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
-
-        txtObj_no.XDataBind = txtObj_no.GetBPMBindingString(masterTable);
-        txtObj_year.XDataBind = txtObj_year.GetBPMBindingString(masterTable);
-        txtObj_ver.XDataBind = txtObj_ver.GetBPMBindingString(masterTable);
+        
+        lblCocode.XDataBind = lblCocode.GetBPMBindingString(masterTable);
+        lblObj_no.XDataBind = lblObj_no.GetBPMBindingString(masterTable);
+        lblObj_year.XDataBind = lblObj_year.GetBPMBindingString(masterTable);
+        lblObj_ver.XDataBind = lblObj_ver.GetBPMBindingString(masterTable);
         lblT_weight.XDataBind = lblT_weight.GetBPMBindingString(masterTable);
         lblWt_face1.XDataBind = lblWt_face1.GetBPMBindingString(masterTable);
         lblWt_face2.XDataBind = lblWt_face2.GetBPMBindingString(masterTable);
-
+        lblRole_no.XDataBind = lblRole_no.GetBPMBindingString(masterTable);
         uctFuture.XDataBind = uctFuture.GetBPMBindingString(masterTable);
+        
+        tableD1.SetGridAttr(d1Table);
+        lblFace.XDataBind = lblFace.GetBPMBindingString(d1Table);
+        lblDoc_seq.XDataBind = lblDoc_seq.GetBPMBindingString(d1Table);
+        lblObj_des.XDataBind = lblObj_des.GetBPMBindingString(d1Table);
+        lblKPI_no.XDataBind = lblKPI_no.GetBPMBindingString(d1Table);
+        lblKPI_des.XDataBind = lblKPI_des.GetBPMBindingString(d1Table);
+        lblS_weight.XDataBind = lblS_weight.GetBPMBindingString(d1Table);
+        lblStanda_a.XDataBind = lblStanda_a.GetBPMBindingString(d1Table);
+        lblStanda_b.XDataBind = lblStanda_b.GetBPMBindingString(d1Table);
+        lblStanda_c.XDataBind = lblStanda_c.GetBPMBindingString(d1Table);
+        lblPlan_memo.XDataBind = lblPlan_memo.GetBPMBindingString(d1Table);
+        lblObj_type.XDataBind = lblObj_type.GetBPMBindingString(d1Table);
+        lblCal_type.XDataBind = lblCal_type.GetBPMBindingString(d1Table);
 
         hfBPStation.Value = GetBPstation();
 
@@ -278,16 +293,13 @@
                         <input class="hidden" id="hfBPStation" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <input type="hidden" id="hfCocode" runat="server">
-                        <aspxform:XTextBox ID="txtCocode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtObj_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtObj_year" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtObj_ver" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtSupervisor" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtT_weight" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtWt_face1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtWt_face2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="txtRole_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                        <%--<table id="tableD1" runat="server" class="w-100">
+                        <aspxform:XLabel ID="lblCocode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblObj_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblObj_year" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblObj_ver" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblSupervisor" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblRole_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                        <table id="tableD1" runat="server" class="w-100">
                             <tbody>
                                 <tr>
                                     <th style="background: #f6f6f6;">#</th>
@@ -306,43 +318,46 @@
                                         <aspxform:XGridLineNo ID="XGridLineNo1" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtFace" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblFace" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtObj_des" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblDoc_seq" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtKPI_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblObj_des" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtKPI_des" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblKPI_no" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtS_weight" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblKPI_des" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtStanda_a" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblS_weight" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtStanda_b" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblStanda_a" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtStanda_c" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblStanda_b" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtPlan_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblStanda_c" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtObj_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblPlan_memo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                     <td>
-                                        <aspxform:XTextBox ID="txtCal_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                        <aspxform:XLabel ID="lblObj_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
+                                    </td>
+                                    <td>
+                                        <aspxform:XLabel ID="lblCal_type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XLabel>
                                     </td>
                                 </tr>
                             </tbody>
                             <tfoot>
                             </tfoot>
-                        </table>--%>
+                        </table>
                     </div>
                 </div>
             </section>
