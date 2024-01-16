@@ -63,10 +63,10 @@ function approveDoTransaction(data, action) {
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserA = $("#hidDestinationUserA").val();
-        if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
-            destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-        TOPCO.setFormValue('FRM148', 'DestinationUserA', destinationuserA);
+        var destinationuserD = $("#hidDestinationUserD").val();
+        if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0)
+            destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+        TOPCO.setFormValue('FRM148', 'DestinationUserD', destinationuserD);
     }
 
     TOPCO.tempData = data;
@@ -93,10 +93,10 @@ function approveDoTransaction(data, action) {
                 //action為送件則略過集董簽核
                 if ($('#hidIsReportToChairman').val() == 'NO') {
                     var groupChairman = $('#hidGroupChairman').val();
-                    var destinationuserA = $("#hidDestinationUserA").val();
-                    if (action == '送件' && destinationuserA.indexOf(groupChairman) >= 0)
-                        destinationuserA = destinationuserA.replace(';' + groupChairman, '');
-                    TOPCO.setFormValue('FRM148', 'DestinationUserA', destinationuserA);
+                    var destinationuserD = $("#hidDestinationUserD").val();
+                    if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0)
+                        destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+                    TOPCO.setFormValue('FRM148', 'DestinationUserD', destinationuserD);
                 }
 
 

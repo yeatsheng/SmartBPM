@@ -34,7 +34,7 @@ public class FRM148Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form148Data formData)
     {
-        var bpChainId = "supers-6";
+        var bpChainId = "supers-1";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
 

@@ -55,7 +55,7 @@ public class eForm148 : YZServiceHandler
     {
         public bool success { get; set; }
         public string DestinationUserA { get; set; }
-        public string DestinationUserd { get; set; }
+        public string DestinationUserD { get; set; }
     }
 
     public System.Data.DataTable GetDeptList(HttpContext context)
@@ -64,10 +64,6 @@ public class eForm148 : YZServiceHandler
         var cocode = yz.GetString("newcocode");
         return _frmSrv.GetDeptList(cocode);
     }
-
-
-    
-
 
     public void SetAssistListCache(HttpContext context)
     {
