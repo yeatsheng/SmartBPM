@@ -26,6 +26,7 @@
 
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
         txtContext.XDataBind = txtContext.GetBPMBindingString(masterTable);
+        hidLegalIPR.XDataBind = hidLegalIPR.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         ddlPT_NationID.XDataBind = ddlPT_NationID.GetBPMBindingString(d1Table);
