@@ -9,6 +9,23 @@ variables:
   NUGET_SOURCE: "topco"
   TARGET_PATH: "C:\\Program Files (x86)\\Smartsoft\\SmartBPM.NET 6"
 
+test publish:
+  before_script: 
+    - chcp 65001
+  stage: publish
+  only:
+    - /^test.*$/
+  tags:
+    - bpm
+    - dev 
+    - web
+    - win 
+  variables:
+    URL: "http://10.129.8.62:5010/v3/index.json" 
+  script:      
+    - echo "==================================== 產出異動檔案清單 ===================================="  
+    - git diff-tree -r --no-commit-id --name-only HEAD HEAD^ | sed 's,/,\\\\,g' > ChangeFiles.txt
+
 dev publish:
   before_script: 
     - chcp 65001
