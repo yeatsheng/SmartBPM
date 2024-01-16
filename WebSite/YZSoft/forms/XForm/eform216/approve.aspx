@@ -608,7 +608,23 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblProductSpec" runat="server" HiddenInput="true"></aspxform:XLabel> 
                         </div>
-                    </div> 
+                    </div>
+                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblReqQty" runat="server" HiddenInput="true"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblProdTempZone" runat="server" HiddenInput="true"></aspxform:XLabel>   
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -625,22 +641,7 @@
                             <aspxform:XLabel ID="lblCustPack" runat="server" HiddenInput="true"></aspxform:XLabel>  
                         </div>
                     </div>  
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblReqQty" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblProdTempZone" runat="server" HiddenInput="true"></aspxform:XLabel>   
-                        </div>
-                    </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>

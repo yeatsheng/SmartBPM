@@ -181,41 +181,42 @@ function validation(data) {
         }
     }
 
-    if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {
-        var frm216d3row = 0; // 将frm216d3row初始化为0，表示暂时没有有效行数
+    //取消客供原物料必填
+    //if (frm216['PrepFood'] == '1' && frm216['OEM'] == '1') {
+    //    var frm216d3row = 0; // 将frm216d3row初始化为0，表示暂时没有有效行数
 
-        for (var i = 0; i < 1000; i++) {
-            var frm216D3b = data['FormData']['FRM216_D3'][i];
-            if (frm216D3b != undefined) {
-                frm216d3row++; // 每次找到有效数据时，增加frm216d3row的值
+    //    for (var i = 0; i < 1000; i++) {
+    //        var frm216D3b = data['FormData']['FRM216_D3'][i];
+    //        if (frm216D3b != undefined) {
+    //            frm216d3row++; // 每次找到有效数据时，增加frm216d3row的值
 
-                // 在这里创建一个新的frm216D3对象，以便在后续的代码中使用
-                var frm216D3 = frm216D3b;
+    //            // 在这里创建一个新的frm216D3对象，以便在后续的代码中使用
+    //            var frm216D3 = frm216D3b;
 
-                // 在这里进行frm216D3的属性检查和其他操作
-                if (frm216D3['CustRawMat'] == '') {
-                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustRawMatValue'] + '\n');
-                    result = false;
-                }
-                if (frm216D3['CustMatName'] == '') {
-                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustMatNameValue'] + '\n');
-                    result = false;
-                }
-                if (frm216D3['CustTempZoneID'] == '') {//溫層
-                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['ddlCustTempZoneIDValue'] + '\n');
-                    result = false;
-                }
-                if (frm216D3['CustQty'] == '') {//數量
-                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustQtyValue'] + '\n');
-                    result = false;
-                }
-                if (frm216D3['CustArrivalDate'] == '') {//到貨日
-                    msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustArrivalDateValue'] + '\n');
-                    result = false;
-                }
-            }
-        }
-    }
+    //            // 在这里进行frm216D3的属性检查和其他操作
+    //            if (frm216D3['CustRawMat'] == '') {
+    //                msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustRawMatValue'] + '\n');
+    //                result = false;
+    //            }
+    //            if (frm216D3['CustMatName'] == '') {
+    //                msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustMatNameValue'] + '\n');
+    //                result = false;
+    //            }
+    //            if (frm216D3['CustTempZoneID'] == '') {//溫層
+    //                msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['ddlCustTempZoneIDValue'] + '\n');
+    //                result = false;
+    //            }
+    //            if (frm216D3['CustQty'] == '') {//數量
+    //                msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustQtyValue'] + '\n');
+    //                result = false;
+    //            }
+    //            if (frm216D3['CustArrivalDate'] == '') {//到貨日
+    //                msg += ('[客供原料]序號:' + parseInt(i + 1) + '' + validateMsg['txtCustArrivalDateValue'] + '\n');
+    //                result = false;
+    //            }
+    //        }
+    //    }
+    //}
 
 
 
