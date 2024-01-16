@@ -149,7 +149,7 @@ function validation(data) {
         //    result = false;
         //    alert(validationD1(data));
         //}
-        return result;
+        //return result;
     }
 
 

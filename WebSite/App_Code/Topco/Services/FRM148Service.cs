@@ -186,40 +186,7 @@ ORDER BY A.EMPNO";
             return ee.ExecuteDataTable(sql, sqlParams); ;
         }
     }
-    
-    
-    public DataTable GetFRM148_R1() //類別r1
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"
-                        select CategoryId,Category from FRM148_R1 where Status = 'Y' order by CategorySeq
-");
 
-            return ee.ExecuteDataTable(sql);
-
-        }
-
-    }
-
-    public DataTable GetTakerEmpno()
-    {
-        var sql = string.Format(@"
-                        SELECT empno, empnamec 
-                        from dcd003$master d003　
-                          WHERE cocode IN ('J10') and quitdate is null 
- AND (deptno = '11600' OR deptno = '16200' OR deptno = '01100')
-                              
-        ");
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-
-
-            //return !(DT == null || DT.Rows.Count.Equals(0));
-
-            return ee.ExecuteDataTable(sql);
-        }
-    }
 
     // <summary>
     // 取得集董前一個簽核人
@@ -298,85 +265,5 @@ ORDER BY A.EMPNO";
         }
     }
 
-    public string GetEstimatedDeadline(string cocode, DateTime applicationDate)
-    {
-        DateTime estimatedDeadline = applicationDate;
-        int workdaysRemaining = 10;
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
-        {
-            while (workdaysRemaining > 0)
-            {
-                estimatedDeadline = estimatedDeadline.AddDays(1);
-                var isHoliday = IsHoliday(cocode, estimatedDeadline);
-
-                // 如果不是休假日，减少剩余的工作日数量
-                if (isHoliday != "N")
-                {
-                    workdaysRemaining--;
-                }
-            }
-        }
-        return estimatedDeadline.ToString("yyyy/MM/dd");
-
-    }
-
-    private string IsHoliday(string cocode, DateTime date)
-    {
-        var workday = "";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
-        {
-            string sql = "SELECT ISOFF FROM DHR005 WHERE COCODE=:cocode AND OFFDATE=:OFFDATE";
-            var parameters = new { COCODE = cocode, OFFDATE = date.ToString("yyyyMMdd") };
-            var result = ee.ExecuteScalar(sql, parameters);
-
-
-            if (result == null)//如果SQL找不到就看是否為平日
-            {
-                if (date.DayOfWeek >= DayOfWeek.Monday && date.DayOfWeek <= DayOfWeek.Friday)
-                {
-                    //return false; // 周一到周五认为是工作日
-                    workday = "Y";
-                    return workday;
-                }
-                workday = "N";
-                return workday;
-            }
-
-            if (result != null && result.ToString() == "Y")
-            {
-                workday = "N";
-                return workday;
-            }
-            else
-            {
-                workday = "Y";
-            }
-        }
-        return workday;
-    }
-
-    //改
-    public string GetDraft_R1(string val)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            //var val2 = "A";
-            var dfCosignUsers = "";
-            //var sql = "SELECT Category FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue";
-            var sql = "SELECT Category FROM FRM148_R1 WHERE CategoryId = @val";
-            var sqlParams = new { val };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-
-            if (result != null)
-            {
-                return result.ToString();
-            }
-            else
-            {
-                return null; // 或者你可以返回其他預設值或處理方式
-            }
-        }
-    }
 
 }

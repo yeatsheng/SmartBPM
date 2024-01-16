@@ -101,23 +101,23 @@ public class eForm148 : YZServiceHandler
     //    return _frmSrv.GetR1TYPE(val);
     //}
 
-    public object GetCategory(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var val = yzReq.GetString("newcocode", "");
+    //public object GetCategory(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cacheName = yzReq.GetString("cacheName", "");
+    //    var val = yzReq.GetString("newcocode", "");
 
-        return new CategoryData
-        {
-            success = true,
-            Category = _frmSrv.GetDraft_R1(val),
-        };
-    }
-    class CategoryData
-    {
-        public bool success { get; set; }
-        public string Category { get; set; }
-    }
+    //    return new CategoryData
+    //    {
+    //        success = true,
+    //        Category = _frmSrv.GetDraft_R1(val),
+    //    };
+    //}
+    //class CategoryData
+    //{
+    //    public bool success { get; set; }
+    //    public string Category { get; set; }
+    //}
 
     //public object GetRequiredType(HttpContext context)
     //{

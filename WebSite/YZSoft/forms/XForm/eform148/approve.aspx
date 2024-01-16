@@ -37,12 +37,10 @@
         uctApproveType.BindTable = masterTable;
 
         chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
-        ddlSealTypeId.XDataBind = ddlSealTypeId.GetBPMBindingString(masterTable);
-        hidSealType.XDataBind = hidSealType.GetBPMBindingString(masterTable);
-        ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
-        hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
-        txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
-        txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
+        lblSealType.XDataBind = lblSealType.GetBPMBindingString(masterTable);
+        lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
+        lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
+        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
 
 
 
@@ -57,12 +55,12 @@
 
         if (Request["pid"] != null)
         {
-            if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("A") || !allowDept) && !allowCocode)
+            if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("D") || !allowDept) && !allowCocode)
             {
                 uceFormApply.HasUnderstand = true;
                 uceFormApply.HasApprove = false;
             }
-            if (bpStation.Equals("B") || bpStation.Equals("F"))
+            if (bpStation.Equals("D") )
             {
                 uceFormApply.HasUnderstand = true;
 
@@ -152,7 +150,7 @@
                                 <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="false" />
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
                             </div>
                         </div>
 
@@ -161,7 +159,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "集團專案")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" />
+                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" Enabled="false"/>
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -170,10 +168,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "用印種類")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
-                                <asp:ListItem Value="9" Text="登入印鑑"></asp:ListItem>
-                            </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidSealType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblSealType" runat="server" Text="" ></aspxform:XLabel>
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -182,11 +177,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "文件性質")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlDocumentTypeId" runat="server">
-                                <asp:ListItem Value="A" Text="公函"></asp:ListItem>
-                                <asp:ListItem Value="B" Text="公函(重要)"></asp:ListItem>
-                            </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidDocumentType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblDocumentType" runat="server" Text="" ></aspxform:XLabel>                           
                             </div>
                         </div>
 
@@ -197,7 +188,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "主旨")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblGist" runat="server" Text="" ></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -206,7 +197,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "說明")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <uc3:ucHtmlText ID="uctDescription" runat="server" />
                             </div>
                         </div>
 
@@ -215,9 +206,18 @@
 
                    
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
                         <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                        <div class="not007" id="DesignRemark" >
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm148_caption2", "1.用印申請流程回到發起人後，請按「送件」至下一節點：印章保管人。並準備欲用印文件，至印章保管人處用印。無須印出【公函審閱用印單】")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                                <%=PageLangs.Get("EForm148_caption3", "2.若欲用印文件與原用印申請說明不符，印章保管人將回退此流程，請發起人重起簽核流程。")%>
+                                </P>  
+                            </div>
+                        
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
