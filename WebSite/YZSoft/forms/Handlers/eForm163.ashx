@@ -39,7 +39,7 @@ public class eForm163 : YZServiceHandler
                     //智財編號 select
                     result.IPR_ID=formData.FRM163.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
                     //智財編號 update +新增智財權平台資料
-                    if (_frmSrv.UpdatePatentNumber(formData).Equals(string.Empty)||_frmSrv.SetDataStation(formData).Equals(string.Empty)){
+                    if (_frmSrv.UpdatePatentNumber(formData).Equals(string.Empty)){
     
                             result = null;
                     }  
