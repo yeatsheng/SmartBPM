@@ -38,15 +38,18 @@ public class eForm005 : YZServiceHandler
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserA);
                 result.MailReceiver = _frmSrv.GetMailReceiver(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserA);
                 break;
             case "D":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserA);
                 break;
             case "P":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, LoginUser);

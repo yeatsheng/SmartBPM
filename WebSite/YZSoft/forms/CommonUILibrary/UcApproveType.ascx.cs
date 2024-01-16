@@ -55,7 +55,6 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         ddlProjNo.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
         ddlProjNo.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
         hidProjName.XDataBind = hidProjName.GetBPMBindingString(BindTable);
-        hidDestinationUserP.XDataBind = hidDestinationUserP.GetBPMBindingString(BindTable);
 
         rblApproveType.Enabled = !ReadOnly;
         if (!ReadOnly) ddlProjNo.CssClass = ddlProjNo.CssClass.Replace("d-none", "");

@@ -10,7 +10,6 @@
         <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidProjName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-        <aspxform:XTextBox ID="hidDestinationUserP" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-12 TableText font-red">
         <aspxform:XLabel ID="lblExp" runat="server" CssClass="d-none"></aspxform:XLabel>
@@ -28,7 +27,6 @@
     function ProjNoChange(val, e, target) {
 
         var projName = '';
-        var signUsersInP = '';
 
         if (val != '') {
             var $option = $(target).parent().find('select option:selected');
@@ -40,15 +38,15 @@
 
             projName = $(target).parent().find('select option:selected').text();
 
-            var projSignUserInfo = TOPCO.ajax('../../Handlers/Shared.ashx?method=GetSignUsers', { CoCode: '<%= CoCode %>', ProjId: val });
+           
             if (typeof (projSignUserInfo) == 'object' && projSignUserInfo['success'] === true) signUsersInP = projSignUserInfo['msg'];
         }
 
         $(target).find('input').val(projName);
-        $('#<%= hidDestinationUserP.ClientID %> input').val(signUsersInP);
 
         return true;
     }
+
     function ddlProjNoInit(val) {
         var postData = { CoCode: "<%= CoCode %>", EmpNo: "<%= EmpNo %>", QueryDate: "<%= DateTime.Now.ToString("yyyyMMdd") %>" };
         var apiName = postData.CoCode == 'Z' ? 'GetZProjects' : 'GetProjects';
@@ -84,7 +82,7 @@
     TOPCO.FnsReady.push(function () {
         var isReadOnly = '<%= ReadOnly %>'.toLocaleLowerCase() == 'true'
 
-        if (isReadOnly === true) return;     
+        if (isReadOnly === true) return; 
 
         ddlProjNoInit();
     });

@@ -22,11 +22,23 @@ public class FRM021Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "021";
+    private readonly ProjectService _projSrv;
     public FRM021Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
+        _projSrv = new ProjectService();
+    }
+    public string GetAllUsersInStationP(Form021Data formData, params string[] removeValues)
+    {
+        var nextUser = _projSrv.GetSignUsers(new ProjectQueryModel
+        {
+            CoCode = formData.APP_EFORM_COMMON.Cocode,
+            ProjId = formData.FRM021.ProjNo
+        }, FORM_ID);
+
+        return nextUser.RemoveRepeatSigner(removeValues);
     }
     /// <summary>
     /// 取得會簽人員的簽核資訊
@@ -51,7 +63,7 @@ public class FRM021Service
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
         var overseasGroupForm = new List<string>() { "T*", "Z*" };
-        
+
         if (!string.IsNullOrEmpty(formData.FRM021.DocType) && formData.FRM021.DocType.Equals("E"))
         {
             bpChainId = "supers-1";
@@ -59,7 +71,7 @@ public class FRM021Service
                 && overseasGroupForm.Contains(formData.FRM021.GroupForm))
                 appendUserId = chairman;
         }
-        else if(!string.IsNullOrEmpty(formData.FRM021.NeedSeal) && formData.FRM021.NeedSeal.Equals("Y") 
+        else if (!string.IsNullOrEmpty(formData.FRM021.NeedSeal) && formData.FRM021.NeedSeal.Equals("Y")
                 && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))
         {
             bpChainId = "supers-2";
@@ -108,7 +120,7 @@ public class FRM021Service
         var _commonSrv = new CommonService();
         var _configSrv = new ConfigService();
         var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
-        object postdata = new { ProjNo = formData.FRM021.ProjNo };        
+        object postdata = new { ProjNo = formData.FRM021.ProjNo };
         try
         {
             var postapi = _commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
@@ -164,12 +176,12 @@ public class FRM021Service
         {
             var sql = string.Format(@"select sbu from DCD002$master 
                                       where cocode=:cocode and deptno=:deptno");
-            var sqlParams = new { cocode=formData.APP_EFORM_COMMON.Cocode,deptno=formData.APP_EFORM_COMMON.ApplyDeptNO };
+            var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode, deptno = formData.APP_EFORM_COMMON.ApplyDeptNO };
             result = ee.ExecuteScalar(sql, sqlParams);
             string sbu = Convert.ToString(result);
             if (string.IsNullOrEmpty(sbu))
             {
-                _logSrv.Log(LogLevel.Information, string.Format("GetIsSbu_{0}_{1}: the sbu is empty in dcd002$master.", 
+                _logSrv.Log(LogLevel.Information, string.Format("GetIsSbu_{0}_{1}: the sbu is empty in dcd002$master.",
                     formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO));
             }
             else
@@ -264,28 +276,28 @@ public class FRM021Service
     //        sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
     //                              FROM FRM021_R1
     //                              WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		  //                        OR (StartDate IS NULL AND GETDATE() < EndDate)
-		  //                        OR (EndDate IS NULL AND GETDATE() > StartDate)
-		  //                        OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	   //                           AND Status = 'Y' AND CoCode = @cocode ORDER BY OrderNo");
+    //                        OR (StartDate IS NULL AND GETDATE() < EndDate)
+    //                        OR (EndDate IS NULL AND GETDATE() > StartDate)
+    //                        OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+    //                           AND Status = 'Y' AND CoCode = @cocode ORDER BY OrderNo");
     //        if (ee.ExecuteDataTable(sql,sqlParams).Rows.Count.Equals(0))
     //        {
     //            sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
     //                                  FROM FRM021_R1
     //                                  WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		  //                            OR (StartDate IS NULL AND GETDATE() < EndDate)
-		  //                            OR (EndDate IS NULL AND GETDATE() > StartDate)
-		  //                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	   //                               AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 ORDER BY OrderNo");
+    //                            OR (StartDate IS NULL AND GETDATE() < EndDate)
+    //                            OR (EndDate IS NULL AND GETDATE() > StartDate)
+    //                            OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+    //                               AND Status = 'Y' AND CoCode = '*' AND CHARINDEX(@cocode, GroupCoCode) > 0 ORDER BY OrderNo");
     //            if (ee.ExecuteDataTable(sql, sqlParams).Rows.Count.Equals(0))
     //            {
     //                sql = string.Format(@"SELECT DocNo, DocName, DocType,DocClass, IsPersonal
     //                                      FROM FRM021_R1
     //                                      WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		  //                                OR (StartDate IS NULL AND GETDATE() < EndDate)
-		  //                                OR (EndDate IS NULL AND GETDATE() > StartDate)
-		  //                                OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
-	   //                                   AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' ORDER BY OrderNo");
+    //                                OR (StartDate IS NULL AND GETDATE() < EndDate)
+    //                                OR (EndDate IS NULL AND GETDATE() > StartDate)
+    //                                OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+    //                                   AND Status = 'Y' AND CoCode = '*' AND GroupCoCode = '*' ORDER BY OrderNo");
     //            }
     //        }
     //        dt = ee.ExecuteDataTable(sql, sqlParams);
@@ -341,7 +353,7 @@ public class FRM021Service
 		                              OR (FRM021_R3.EndDate IS NULL AND GETDATE() > FRM021_R3.StartDate)
 		                              OR (FRM021_R3.StartDate IS NOT NULL AND FRM021_R3.EndDate IS NOT NULL 
 				                      AND GETDATE() BETWEEN FRM021_R3.StartDate AND FRM021_R3.EndDate))
-	                                  AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = '*'");                
+	                                  AND FRM021_R3.Status = 'Y' AND FRM021_R3.CoCode = '*'");
             }
             result = ee.Query<FRM021_R2>(sql, sqlParams);
         }

@@ -20,11 +20,13 @@ public class FRM005Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "005";
+    private readonly ProjectService _projSrv;
     public FRM005Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
+        _projSrv = new ProjectService();
     }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
@@ -36,6 +38,16 @@ public class FRM005Service
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
+    }
+    public string GetAllUsersInStationP(Form005Data formData, params string[] removeValues)
+    {
+        var nextUser = _projSrv.GetSignUsers(new ProjectQueryModel
+        {
+            CoCode = formData.APP_EFORM_COMMON.Cocode,
+            ProjId = formData.FRM005.ProjNo
+        }, FORM_ID);
+
+        return nextUser.RemoveRepeatSigner(removeValues);
     }
     /// <summary>
     /// 取得階層主管的簽核資訊

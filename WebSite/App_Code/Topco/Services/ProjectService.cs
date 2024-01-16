@@ -23,11 +23,9 @@ public class ProjectService
     /// <param name="query"></param>
     /// <param name="extraInfo">純粹記錄用</param>
     /// <returns></returns>
-    public IEnumerable<ProjectSignUser> GetSignUsers(ProjectQueryModel query, string extraInfo = "")
+    public string GetSignUsers(ProjectQueryModel query, string extraInfo = "")
     {
-        var result = new List<ProjectSignUser>().AsEnumerable();
-
-        if (query == null) return result;
+        if (query == null) return string.Empty;
 
         var sql = @"
             select resaq.resaq003 as 'empno'
@@ -58,20 +56,20 @@ public class ProjectService
             {
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SJDBConnString))
                 {
-                    result = ee.Query<ProjectSignUser>(sql, new
+                    var result = ee.Query<ProjectSignUser>(sql, new
                     {
                         PROJNO = query.ProjId
                     });
 
                     if (!result.Any()) _logSrv.Log(LogLevel.Information, string.Format("抓取專案簽核人員資料時，沒有取到對應簽核人員資料(SJDBConnString)，專案代號：{0},{1}", query.ProjId, extraInfo));
 
-                    return result;
+                    return string.Join(";", result.Select(x => x.EmpNo));
                 }
             }
             catch (Exception ex)
             {
                 _logSrv.Log(LogLevel.Warning, ex, string.Format("抓取專案簽核人員資料出錯(SJDBConnString)，專案代號：{0},{1}", query.ProjId, extraInfo));
-                return result;
+                return string.Empty;
             }
         }
         #endregion
@@ -80,12 +78,14 @@ public class ProjectService
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
             {
-                result = ee.Query<ProjectSignUser>(sql, new
+                var result = ee.Query<ProjectSignUser>(sql, new
                 {
                     resaq001 = query.ProjId
                 });
 
                 if (!result.Any()) _logSrv.Log(LogLevel.Information, string.Format("抓取專案簽核人員資料時，沒有取到對應簽核人員資料(EasyFlowConnString)，專案代號：{0},{1}", query.ProjId, extraInfo));
+
+                return string.Join(";", result.Select(x => x.EmpNo));
             }
         }
         catch (Exception ex)
@@ -93,6 +93,6 @@ public class ProjectService
             _logSrv.Log(LogLevel.Warning, ex, string.Format("抓取專案簽核人員資料出錯(EasyFlowConnString)，專案代號：{0},{1}", query.ProjId, extraInfo));
         }
 
-        return result;
+        return string.Empty;
     }
 }

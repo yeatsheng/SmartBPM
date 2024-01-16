@@ -319,33 +319,5 @@ namespace Topco.Handler
 
             return result;
         }
-        /// <summary>
-        /// 取得專案簽核人資料
-        /// </summary>
-        /// <param name="context"></param>
-        /// <returns></returns>
-        public object GetSignUsers(HttpContext context)
-        {
-            var yzReq = new YZRequest(context);
-            var postData = yzReq.GetFromPostData<ProjectQueryModel>();
-            try
-            {
-                var result = _projSrv.GetSignUsers(postData, context.Request.UrlReferrer.Query);
-                return new Result
-                {
-                    success = true,
-                    msg = string.Join(";", result.Select(x => x.EmpNo))
-                };
-            }
-            catch (Exception ex)
-            {
-                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex, JsonConvert.ToString(postData));
-                return new Result
-                {
-                    success = false,
-                    msg = ex.Message
-                };
-            }
-        }
     }
 }
