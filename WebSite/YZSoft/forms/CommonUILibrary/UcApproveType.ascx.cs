@@ -50,21 +50,16 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
         this.FormId = this.FormId ?? base.FormId;
 
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
-        ddlProjNo.PromptText = PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…");
-        ddlProjNo.XDataBind = ddlProjNo.GetBPMBindingString(BindTable);
-        ddlProjNo.Express = string.Format("javascript('Resetddl',{0})", rblApproveType.XDataBind);
-        ddlProjNo.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
+        hidProjNo.XDataBind = hidProjNo.GetBPMBindingString(BindTable);
+        hidProjNo.DisableExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
         hidProjName.XDataBind = hidProjName.GetBPMBindingString(BindTable);
 
         rblApproveType.Enabled = !ReadOnly;
-        if (!ReadOnly) ddlProjNo.CssClass = ddlProjNo.CssClass.Replace("d-none", "");
         if (!ReadOnly) lblExp.CssClass = lblExp.CssClass.Replace("d-none", "");
         if (ReadOnly) lblProjName.CssClass = lblProjName.CssClass.Replace("d-none", "");
         lblExp.Text = PageLangs.Get("EForm_SelectApproveType", "(請務必選取簽核流程路徑)");
         lblProjName.XDataBind = lblProjName.GetBPMBindingString(BindTable);
         lblProjName.HiddenExpress = string.Format("javascript('Disableddl',{0})", rblApproveType.XDataBind);
-        //hidProjName.Express = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
-        hidProjName.HiddenExpress = string.Format("javascript('ProjNoChange',{0})", ddlProjNo.XDataBind);
 
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_false", "非專案"), "HR"));
         rblApproveType.Items.Add(new ListItem(PageLangs.Get("EForm_Projects_true", "專案"), "PRJ"));
