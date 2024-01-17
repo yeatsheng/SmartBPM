@@ -140,8 +140,8 @@ public class FRM163Service
                     ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_MAIN] (CoCode, Category, IPR_ID, FormInstID, SUser, SUserName, SDateTime, XUser, XUserName, XDateTime, XStatus, NationName, TM_Name, TM_Color, TM_ProductName) 
                                             values (@CoCode,'TM',@IPR_ID,@FormInstID,@ApplyEmpNo,@ApplyEmpName,@Time,@ApplyEmpNo,@ApplyEmpName,@Time,'1',@NationName,@TM_Name,@TM_Color,@TM_ProductName)"), IPRMain_SqlParams);
                 }
-                var IPRTemp2_SqlParams = new { IPR_ID = formData.FRM163.IPR_ID };
-                data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FILE] where IPR_ID  = @IPR_ID"), IPRTemp2_SqlParams));
+                var IPRTemp2_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM163.IPR_ID };
+                data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FILE] where CoCode=@CoCode and Category='TM' and IPR_ID  = @IPR_ID"), IPRTemp2_SqlParams));
                 if (data == 0)
                 {
                     var IPRFile_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM163.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), TM_LogoName = formData.FRM163_D1[0].TM_LogoName };
