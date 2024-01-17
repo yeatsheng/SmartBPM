@@ -7,7 +7,7 @@
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-auto">
-        <select id="ddlProjNo" class="d-none" onchange="ddlProjNoChage(this);">
+        <select id="ddlProjNo" class="d-none form-select" onchange="ddlProjNoChage(this);">
             <option value=""><%= PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…") %></option>
         </select>
         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
@@ -20,9 +20,18 @@
 </div>
 <script>
     function Disableddl(val) {
+        debugger;
         var disabled = false;
-        if (val != 'PRJ') disabled = true;
-        $('#ddlProjNo').prop('disabled', disabled);
+        var $ddlProjNo = $('#ddlProjNo');
+
+        if (val != 'PRJ') {
+            disabled = true;
+            $ddlProjNo.val('');
+            $('#<%= hidProjName.ClientID %> input').val('');
+            $('#<%= hidProjNo.ClientID %> input').val('');
+        }
+
+        $ddlProjNo.prop('disabled', disabled);
     }
     function ddlProjNoChage(obj) {
         var val = $(obj).val();
