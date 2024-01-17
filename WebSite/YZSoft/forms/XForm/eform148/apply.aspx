@@ -73,15 +73,19 @@
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
         hidIsGroupProject.HiddenExpress = string.Format("javascript('chkIsGroupProjectChange',{0})", chkIsGroupProjectVal.XDataBind);
-
         hidSealType.HiddenExpress = string.Format("javascript('SealTypeIdValueChange',{0})", ddlSealTypeId.XDataBind);
         hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeIdValueChange',{0})", ddlDocumentTypeId.XDataBind);
 
 
         chkIsGroupProjectVal.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
+        if (Request["did"] != null)//草稿
+        {
+            //集團專案等於Y顯示勾選
+            chkIsGroupProjectVal.HiddenExpress = string.Format("javascript('hidIsGroupProjectShow',{0})", hidIsGroupProject.XDataBind);
+
+        }
         InitializeLang();
         Bind(srv);
-
     }
     private void Bind(FRM148Service srv)
     {
@@ -145,9 +149,9 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XCheckBox ID="chkIsGroupProjectVal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" />
-                            <aspxform:XTextBox ID="hidIsGroupProject" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            
                             </div>
-                        
+                        <aspxform:XTextBox ID="hidIsGroupProject" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -237,11 +241,7 @@
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
-
                     return applyDoTransaction(data);
-                     //windowsconfrim(data);
-                    
-       
                 }
 
             });
@@ -251,6 +251,7 @@
             });
             //必填欄位
             validateMsg = {
+                uctApproveTypeValue: '<%= PageLangs.Get("eform021_validate_uctApproveType","請選擇簽核類別！") %>',
                 ddlSealTypeIdValue: '<%= PageLangs.Get("eform148_SealTypeIdValue","請選擇用印種類") %>',
                 ddlDocumentTypeIdValue: '<%= PageLangs.Get("eform148_DocumentTypeIdValue","請選擇文件性質") %>',
                 txtGistValue: '<%= PageLangs.Get("eform148_GistValue","主旨必填") %>',

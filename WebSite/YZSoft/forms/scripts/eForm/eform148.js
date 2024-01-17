@@ -309,3 +309,17 @@ function chkIsGroupProjectChange(val, e, target) {
     $(target).find('input').val(convertedValue);
     return true;
 }
+function hidIsGroupProjectShow(val, e, target) {
+    debugger;
+
+    var checkbox = $(target).find('input');
+
+    if (val === 'Y') {
+        checkbox.prop('checked', true);
+    } else {
+        checkbox.prop('checked', false);
+    }
+
+    return false;
+}
+

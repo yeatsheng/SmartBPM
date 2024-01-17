@@ -253,14 +253,10 @@
                     //暫存前事件
                     return approveDoTransaction(data);
                 }
-
                 TOPCO.FnBeforeSubmit = function (data, action) {
                     //送件前事件
                     return approveDoTransaction(data, action);
                 }
-
-                
-
             });
             //必填欄位
             validateMsg = {
