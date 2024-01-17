@@ -32,7 +32,7 @@
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
         }

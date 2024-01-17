@@ -26,7 +26,7 @@
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
         uctApproveType.EmpNo = LoginUser.UserID;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";

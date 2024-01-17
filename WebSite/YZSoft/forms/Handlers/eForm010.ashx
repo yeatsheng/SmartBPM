@@ -33,18 +33,9 @@ public class eForm010 : YZServiceHandler
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
 
-        string proJempID = "";
         string SingFinancial = "";
         var coCode = context.Request.QueryString["cocode"];
 
-        if(coCode=="Z" && !string.IsNullOrEmpty(formData.FRM010.ProjNo))
-        {
-            proJempID = _frmSrv.GetZProjectData(formData, LoginUser);
-        }
-        if((coCode=="H"||coCode=="H01") && !string.IsNullOrEmpty(formData.FRM010.ProjNo))
-        {
-            proJempID = _frmSrv.GetAllUsersInStationP(formData,LoginUser);
-        }
         if (_frmSrv.GetBPRoleFinAdmin(coCode) != _frmSrv.GetBPRoleFinEndorsementAdmin(coCode)) { SingFinancial = "Y"; }
 
         switch (bpStation)
@@ -55,8 +46,8 @@ public class eForm010 : YZServiceHandler
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
-            case "P":
-                result.DestinationUserP = proJempID;
+            case "P":                
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
 
                 break;
             case "Finish":
@@ -64,7 +55,7 @@ public class eForm010 : YZServiceHandler
             default:
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserP = proJempID;
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
                 result.SignFinManager = SingFinancial;
 
                 break;
