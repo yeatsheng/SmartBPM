@@ -125,4 +125,53 @@ public class FRM165Service
         }
 
     }
+    public string SetDataStationFinish(Form165Data formData)
+    {
+        DateTime now = DateTime.Now;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            try
+            {
+                ee.BeginTransaction();
+                var IPRTemp1_SqlParams = new { FormInstID = formData.APP_EFORM_COMMON.FormInstID };
+                var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_MAIN] where FormInstID  = @FormInstID"), IPRTemp1_SqlParams));
+                if (data == 0)
+                {
+                    var IPRMain_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID, FormInstID = formData.APP_EFORM_COMMON.FormInstID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), NationName = formData.FRM165_D1[0].PT_NationName, PT_Name = formData.FRM165_D1[0].PT_Name, PT_Inventor = formData.FRM165_D1[0].PT_Inventor, PT_Owner = formData.FRM165_D1[0].PT_Owner };
+
+                    ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_MAIN] (CoCode, Category, IPR_ID, FormInstID, SUser, SUserName, SDateTime, XUser, XUserName, XDateTime, XStatus, NationName, PT_Name, PT_Inventor, PT_Owner) 
+                                            values (@CoCode,'PT',@IPR_ID,@FormInstID,@ApplyEmpNo,@ApplyEmpName,@Time,@ApplyEmpNo,@ApplyEmpName,@Time,'1',@NationName,@PT_Name,@PT_Inventor,@PT_Owner)"), IPRMain_SqlParams);
+                }
+                var IPRTemp2_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID };
+                data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FILE] where CoCode=@CoCode and Category='PT' and IPR_ID  = @IPR_ID"), IPRTemp2_SqlParams));
+                if (data == 0)
+                {
+                    var IPRFile_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), PT_ManualName = formData.FRM165_D1[0].PT_ManualName };
+
+                    ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
+                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'專利說明書',@IPR_ID,@PT_ManualName)"), IPRFile_SqlParams);
+                }
+
+                data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FORM] where FormInstID  = @FormInstID"), IPRTemp1_SqlParams));
+                if (data == 0)
+                {
+                    var IPRForm_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID, FormInstID = formData.APP_EFORM_COMMON.FormInstID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss") };
+
+                    ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
+                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'165',@FormInstID,@IPR_ID)"), IPRForm_SqlParams);
+
+                }
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料寫入智財權平台失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return "";
+            }
+        }
+
+    }
+
 }

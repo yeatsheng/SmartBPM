@@ -23,6 +23,11 @@
 
 }
 function approveDoTransaction(data) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM165.Topic);
     return true;
 }

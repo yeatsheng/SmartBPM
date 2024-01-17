@@ -25,6 +25,8 @@
 
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
+        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+        hidLegalIPR.XDataBind = hidLegalIPR.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblPT_NationName.XDataBind = lblPT_NationName.GetBPMBindingString(d1Table);
@@ -58,7 +60,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform165.js?20240116"></script>
+    <script src="../../scripts/eForm/eform165.js?20240117"></script>
 </head>
 <body>
     <form runat="server">
@@ -146,6 +148,8 @@
                             </tr>
                         </tbody>
                     </table>
+                     <aspxform:XTextBox ID="hidLegalIPR" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
