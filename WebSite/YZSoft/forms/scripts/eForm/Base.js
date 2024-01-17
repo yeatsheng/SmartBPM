@@ -12,6 +12,7 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnBeforeRecede: undefined,//退件前觸發事件
     FnAfterRecedeApply: undefined,// 退回申請人後事件
     FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
