@@ -32,7 +32,6 @@
     function ProjNoChange(val) {
         var projName = '';
         if (val != '') projName = $('#ddlProjNo option:selected').text();
-        debugger;
         $('#<%= hidProjName.ClientID %> input').val(projName);
     }
 
