@@ -36,6 +36,12 @@
         }
         uctApproveType.BindTable = masterTable;
 
+        if (bpStation.Equals("C"))
+        {
+            this.uceFormFileUpload.ReadOnly = false;
+
+        }
+
         chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
         lblSealType.XDataBind = lblSealType.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
@@ -233,6 +239,8 @@
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidApproveType" runat="server">
                 <input type="hidden" id="hidDestinationUserD" runat="server">
+                <input type="hidden" id="hidDestinationUserP" runat="server">
+
                 <input type="hidden" id="hidIsReportToChairman" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
             </div>

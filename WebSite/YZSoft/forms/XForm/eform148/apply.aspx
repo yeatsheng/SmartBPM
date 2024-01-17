@@ -24,7 +24,19 @@
         var srv = new FRM148Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform148_FormName", "公函審閱用印");
         var bpStation = GetBPstation();
+        var cocodeVal = LoginUser.CoCode;
 
+        if (!(cocodeVal == "H" || cocodeVal == "H01"))
+        {
+            // 如果条件满足，隐藏指定的 ListItem
+            ListItem itemToRemove = ddlDocumentTypeId.Items.FindByValue("B");
+            if (itemToRemove != null)
+            {
+                ddlDocumentTypeId.Items.Remove(itemToRemove);
+            }
+        }
+
+        
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
@@ -36,7 +48,9 @@
         }
         uctApproveType.BindTable = masterTable;
 
-        chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
+        chkIsGroupProjectVal.XDataBind = chkIsGroupProjectVal.GetBPMBindingString(masterTable);
+        hidIsGroupProject.XDataBind = hidIsGroupProject.GetBPMBindingString(masterTable);
+        
         ddlSealTypeId.XDataBind = ddlSealTypeId.GetBPMBindingString(masterTable);
         hidSealType.XDataBind = hidSealType.GetBPMBindingString(masterTable);
         ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
@@ -44,10 +58,13 @@
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
+        hidIsGroupProject.HiddenExpress = string.Format("javascript('chkIsGroupProjectChange',{0})", chkIsGroupProjectVal.XDataBind);
+
+        hidSealType.HiddenExpress = string.Format("javascript('SealTypeIdValueChange',{0})", ddlSealTypeId.XDataBind);
+        hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeIdValueChange',{0})", ddlDocumentTypeId.XDataBind);
 
 
-
-        chkIsGroupProject.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
+        chkIsGroupProjectVal.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
         InitializeLang();
         Bind(srv);
 
@@ -64,8 +81,8 @@
     /// </summary>
     private void InitializeLang()
     {
-        
-        
+
+
 
     }
 
@@ -84,7 +101,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform148.js?20240115004"></script>
+    <script src="../../scripts/eForm/eform148.js?20240116002"></script>
 
 </head>
 <body>
@@ -110,16 +127,18 @@
 
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span><%=PageLangs.Get("eform148_FormNeed", "集團專案")%></span>
+                                <span><%=PageLangs.Get("eform148_IsGroupProject", "集團專案")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" />
+                                <aspxform:XCheckBox ID="chkIsGroupProjectVal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" />
+                            <aspxform:XTextBox ID="hidIsGroupProject" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
+                        
                         </div>
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "用印種類")%></span>
+                                <span><%=PageLangs.Get("eform148_SealTypeId", "用印種類")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
@@ -131,7 +150,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "文件性質")%></span>
+                                <span><%=PageLangs.Get("eform148_DocumentTypeId", "文件性質")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlDocumentTypeId" runat="server">
@@ -146,7 +165,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "主旨")%></span>
+                                <span><%=PageLangs.Get("eform148_Gist", "主旨")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -155,7 +174,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "說明")%></span>
+                                <span><%=PageLangs.Get("eform148_Description", "說明")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -186,6 +205,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
+                
             </div>
             <div Style="display: none">
                 
@@ -215,8 +235,11 @@
             });
             //必填欄位
             validateMsg = {
-                
-
+                ddlSealTypeIdValue: '<%= PageLangs.Get("eform148_SealTypeIdValue","請選擇用印種類") %>',
+                ddlDocumentTypeIdValue: '<%= PageLangs.Get("eform148_DocumentTypeIdValue","請選擇文件性質") %>',
+                txtGistValue: '<%= PageLangs.Get("eform148_GistValue","主旨必填") %>',
+                txtDescriptionValue: '<%= PageLangs.Get("eform148_DescriptionValue","說明必填") %>',
+                uctProjValue: '<%= PageLangs.Get("eform021_validate_uctProj","請選擇專案案號！") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform148_AttachFilesValue","請上傳附件") %>',
 
             };

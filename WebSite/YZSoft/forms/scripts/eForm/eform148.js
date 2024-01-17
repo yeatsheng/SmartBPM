@@ -1,6 +1,6 @@
 ﻿var formId = "FRM148";
 debugger;
-function applyDoTransaction(data) {
+function applyDoTransaction(data, action) {
     TOPCO.tempData = data;
     debugger;
     var bpStation = $("#hidBpStation").val();
@@ -20,8 +20,15 @@ function applyDoTransaction(data) {
 
     
     var resultData = TOPCO.ajax('../../Handlers/eForm148.ashx?method=DoTransaction', data['FormData']);
+    if (resultData == null) {
+        return false;
+    }
+
+    //var FRM148 = data['FormData']['FRM148'];
     TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM148', 'DestinationUserP', resultData.DestinationUserP);
+
 
     //專案簽核API出錯訊息
     if (resultData.DestinationUserP != null && resultData.DestinationUserP.indexOf('API') != -1) {
@@ -35,7 +42,15 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
 
-    
+    //action為送件則略過集董簽核
+    if ($('#hidIsReportToChairman').val() == 'NO') {
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserD = $("#hidDestinationUserD").val();
+        if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
+            destinationuserD = destinationuserA.replace(';' + groupChairman, '');
+            TOPCO.setFormValue('FRM148', 'DestinationUserD', destinationuserD);
+        }
+    }
 
     return true;
 }
@@ -100,16 +115,9 @@ function approveDoTransaction(data, action) {
 
 
 function validation(data) {
-    var bpStation = $("#hidBpStation").val();
-    debugger;
-    //if (validateMsg === undefined) return true;
-
-    var msgConfirm = '';
     var msg = '';
+    var result = true;
     var frm148 = data['FormData']['FRM148'];
-
-    
-
 
     $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
     //有專案簽核時先檢核簽核類別再依序檢核各欄位
@@ -136,27 +144,26 @@ function validation(data) {
         }
         //簽核類別後欄位依序檢核
         else {
-            //if (validationD1(data) != '') {
-            //    result = false;
-            //    alert(validationD1(data));
-            //}
-            //return result;
+            if (validationD1(data) != '') {
+                result = false;
+                alert(validationD1(data));
+            }
+            return result;
         }
     }
     //無專案簽核時依序檢核各欄位
     else {
-        //if (validationD1(data) != '') {
-        //    result = false;
-        //    alert(validationD1(data));
-        //}
-        //return result;
+        if (validationD1(data) != '') {
+            result = false;
+            alert(validationD1(data));
+        }
+        return result;
     }
-
 
     if (msg != '') alert(msg);
 
-    //if (msgConfirm != '') alert(msgConfirm);
-    return msg == '';
+    return result;
+
 }
 function validationD1(data) {
     debugger;
@@ -167,24 +174,44 @@ function validationD1(data) {
     //$("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
     var frm148 = data['FormData']['FRM148'];
 
-    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    //var attachmentCount = attachmentItems.length;
-    //if (attachmentCount < 1) {//附件數量
-    //    msg += (validateMsg['AttachFilesValue'] + '\n');
-    //    result = false;
-    //}
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    var attachmentCount = attachmentItems.length;
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['AttachFilesValue'] + '\n');
+        result = false;
+        $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
+        if (msg != '')
+            return msg;
+    }
+    
+    if (frm148['SealTypeId'] == '') {
+        msg += (validateMsg['ddlSealTypeIdValue'] + '\n');
+        result = false;
+        if (msg != '')
+            return msg;
+    }
+    if (frm148['DocumentTypeId'] == '') {
+        msg += (validateMsg['ddlDocumentTypeIdValue'] + '\n');
+        result = false;
+        if (msg != '')
+            return msg;
+    }
+    if (frm148['Gist'] == '') {
+        msg += (validateMsg['txtGistValue'] + '\n');
+        result = false;
+        if (msg != '')
+            return msg;
+    }
+    if (frm148['Description'] == '') {
+        msg += (validateMsg['txtDescriptionValue'] + '\n');
+        result = false;
+        if (msg != '')
+            return msg;
+    }
 
-    //if (frm005['ApplyType'] == '') {
-    //    msg += (validateMsg['ddlApplyTypeValue'] + '\n');
-    //    result = false;
-    //    $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
-    //    if (msg != '')
-    //        return msg;
-    //}
 
-
-    return msg;
+        return msg;
 }
 
 function approveValidation(data) {
@@ -203,19 +230,37 @@ function approveValidation(data) {
     }
 
 
-    if (bpStation === 'D') {
-        var uploadedFiles = TOPCO.getUploadFiles();
-        if (uploadedFiles.length <= 1) {
-            var files = uploadedFiles.map(function (file) {
-                msg += (validateMsg['AttachFilesValue'] + '\n');
-                return false;
-            });
-        }
+    //if (bpStation === 'C') {//控卡上傳附件
+    //    var uploadedFiles = TOPCO.getUploadFiles();
+    //    if (uploadedFiles.length <= 1) {
+    //        var files = uploadedFiles.map(function (file) {
+    //            msg += (validateMsg['AttachFilesValue'] + '\n');
+    //            return false;
+    //        });
+    //    }
 
-    }
+    //}
 
     if (msg != '') alert(msg);
 
     return msg == '';
 
+}
+function DocumentTypeIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function SealTypeIdValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function chkIsGroupProjectChange(val, e, target) {
+    debugger;
+
+    // 將 val 值轉換為相應的字母
+    var convertedValue = (val === 1) ? 'Y' : 'N';
+
+    // 將轉換後的值設定給 input 元素
+    $(target).find('input').val(convertedValue);
+    return true;
 }

@@ -42,21 +42,92 @@ public class eForm148 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form148Data>();
-        //var hiredate = formData.FRM147.HireDate;
-
-        return new RespData
+        var result = new FRM148DestinationUser();
+        var bpStation = GetBPstation();
+        switch (bpStation)
         {
-            success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser),
-        };
+            case "":
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                break;
+            case "A":
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                break;
+            case "P":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                break;
+
+            case "F":
+                break;
+            case "Finish":
+                break;
+        }
+
+        return result;
     }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string DestinationUserD { get; set; }
-    }
+
+    //public object DoTransaction(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form148Data>();
+    //    //var hiredate = formData.FRM147.HireDate;
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+    //        DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser),
+    //        DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser),
+
+    //    };
+
+    //}
+    //class RespData
+    //{
+    //    public bool success { get; set; }
+    //    public string DestinationUserA { get; set; }
+    //    public string DestinationUserD { get; set; }
+    //    public string DestinationUserP { get; set; }
+    //}
+
+    //public object DoTransaction(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form148Data>();
+    //    var result = new RespData { success = true };
+
+    //    var bpStation = GetBPstation();
+
+    //    switch (bpStation)
+    //    {
+    //        case "":
+    //        case "A":
+    //        case "P":
+    //            result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+    //            result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+    //            result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
+    //            break;
+
+    //        case "F":
+    //        case "Finish":
+    //            // Handle cases where bpStation is "F" or "Finish"
+    //            // You can add specific logic for these cases if needed
+    //            break;
+    //    }
+
+    //    return result;
+    //}
+
+    //class RespData
+    //{
+    //    public bool success { get; set; }
+    //    public string DestinationUserA { get; set; }
+    //    public string DestinationUserD { get; set; }
+    //    public string DestinationUserP { get; set; }
+    //}
+
 
     public System.Data.DataTable GetDeptList(HttpContext context)
     {
