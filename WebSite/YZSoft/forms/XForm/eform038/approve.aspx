@@ -78,6 +78,11 @@
                 }
             }
         }
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
     protected void PageInit(FRM038Service srv, Form038Data formData)
     {
