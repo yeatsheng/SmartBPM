@@ -7,44 +7,33 @@
         </aspxform:XRadioButtonList>
     </div>
     <div class="col-auto">
-        <aspxform:XDropDownList ID="ddlProjNo" DataValueField="Value" DataTextField="Text" runat="server" CssClass="d-none"></aspxform:XDropDownList>
+        <select id="ddlProjNo" class="d-none" onchange="ddlProjNoChage(this);">
+            <option value=""><%= PageLangs.Get("EForm_PleaseSelectProjects", "請選擇專案案號…") %></option>
+        </select>
         <aspxform:XLabel ID="lblProjName" runat="server" CssClass="d-none"></aspxform:XLabel>
         <aspxform:XTextBox ID="hidProjName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <aspxform:XTextBox ID="hidProjNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-12 TableText font-red">
         <aspxform:XLabel ID="lblExp" runat="server" CssClass="d-none"></aspxform:XLabel>
     </div>
 </div>
 <script>
-    function Resetddl() {
-        return '';
-    }
     function Disableddl(val) {
-        if (val != 'PRJ') {
-            return true;
-        }
+        var disabled = false;
+        if (val != 'PRJ') disabled = true;
+        $('#ddlProjNo').prop('disabled', disabled);
     }
-    function ProjNoChange(val, e, target) {
-
+    function ddlProjNoChage(obj) {
+        var val = $(obj).val();
+        $('#<%= hidProjNo.ClientID %> input').val(val);
+        ProjNoChange(val);
+    }
+    function ProjNoChange(val) {
         var projName = '';
-
-        if (val != '') {
-            var $option = $(target).parent().find('select option:selected');
-            if ($option.val() == $option.text()) {
-                $option.remove();
-                ddlProjNoInit();
-                $(target).parent().find('select').val(val);
-            }
-
-            projName = $(target).parent().find('select option:selected').text();
-
-           
-            if (typeof (projSignUserInfo) == 'object' && projSignUserInfo['success'] === true) signUsersInP = projSignUserInfo['msg'];
-        }
-
-        $(target).find('input').val(projName);
-
-        return true;
+        if (val != '') projName = $('#ddlProjNo option:selected').text();
+        debugger;
+        $('#<%= hidProjName.ClientID %> input').val(projName);
     }
 
     function ddlProjNoInit(val) {
@@ -52,7 +41,7 @@
         var apiName = postData.CoCode == 'Z' ? 'GetZProjects' : 'GetProjects';
         var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
 
-        if($('#<%= this.ddlProjNo.ClientID%> select option').length > 1) return;
+        if ($('#ddlProjNo option').length > 1) return;
 
         $.ajax({
             type: 'Post',
@@ -61,7 +50,7 @@
             data: postData,
             success: function (result) {
                 try {
-                    var $select = $('#<%= this.ddlProjNo.ClientID%> select');
+                    var $select = $('#ddlProjNo');
                     for (let index = 0; index < result.ResponseData.length; index++) {
                         var row = result.ResponseData[index];
                         $select.append($('<option>', {
@@ -69,7 +58,7 @@
                             text: row.PROJNO + ' ' + row.DSC
                         }));
                     }
-
+                    $select.val(agent.FormTablesByName['<%= BindTable %>'].Rows[0]['ProjNo']);
                 } catch (e) {
                     return false;
                 }
@@ -80,10 +69,12 @@
         });
     }
     TOPCO.FnsReady.push(function () {
+      
         var isReadOnly = '<%= ReadOnly %>'.toLocaleLowerCase() == 'true'
 
-        if (isReadOnly === true) return; 
+        if (isReadOnly === true) return;
 
+        $('#ddlProjNo').removeClass("d-none");
         ddlProjNoInit();
     });
 </script>
