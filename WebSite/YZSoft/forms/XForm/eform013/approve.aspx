@@ -95,7 +95,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js?2022110801"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js?2022110802"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform013.js?2022110824"></script>
+    <script src="../../scripts/eForm/eform013.js?20240117"></script>
 </head>
 <body>
     <form runat="server">
@@ -343,8 +343,8 @@
             $(document).ready(function () {
                 $('input[name=rdoApplyItem]').attr("disabled", true);
                 $('input[name=rdoDirectors]').attr("disabled", true);
-             
-               
+                $('input[name=rdoEKMDirectory]').attr("disabled", true);
+                
                 TOPCO.FnBeforeDraft = function (data) {
                     return DoTransaction(data);
                 }
