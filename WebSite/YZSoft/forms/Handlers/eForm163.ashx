@@ -48,11 +48,13 @@ public class eForm163 : YZServiceHandler
             case "C":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 break;
+            case "FINISH":
+                result.DestinationFinish = _frmSrv.SetDataStationFinish(formData);
+                break;
             default:
                 break;
         }
         return result;
     }
-
 }
 

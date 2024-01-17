@@ -23,6 +23,11 @@
 }
 
 function approveDoTransaction(data) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
+
+    if (resultData == null) {
+        return false;
+    }
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;
 }
@@ -114,6 +119,7 @@ function validation(data) {
     }
     return true;
 }
+
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM163_D1');
     grid.appendBlock(0);//增加一行明細

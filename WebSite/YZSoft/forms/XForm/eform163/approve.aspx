@@ -25,13 +25,17 @@
         lblContextTitle.InnerText = PageLangs.Get("eform163_illustrate", "說明");
         lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
+        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+        hidLegalIPR.XDataBind = hidLegalIPR.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
         lblTM_NationName.XDataBind = lblTM_NationName.GetBPMBindingString(d1Table);
         lblTM_Name.XDataBind = lblTM_Name.GetBPMBindingString(d1Table);
         lblTM_Color.XDataBind = lblTM_Color.GetBPMBindingString(d1Table);
         uctTM_Products.XDataBind = uctTM_Products.GetBPMBindingString(d1Table);
+        hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
         attFileID.Enabled = false;
+         
         if (BPstation.Equals("B") || BPstation.Equals("C"))
         {
             uceFormFileUpload.ReadOnly = false;
@@ -57,7 +61,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform163.js?20240112"></script>
+    <script src="../../scripts/eForm/eform163.js?20240117"></script>
 </head>
 <body>
     <form runat="server">
@@ -166,6 +170,8 @@
                             </tbody>                         
                         </table>
                     </div>
+                     <aspxform:XTextBox ID="hidLegalIPR" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -199,7 +205,7 @@
             ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
