@@ -15,28 +15,42 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 
 <script runat="server">
-
+    private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM148";
-
-
         var srv = new FRM148Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform148_FormName", "公函審閱用印");
         var bpStation = GetBPstation();
-        var cocodeVal = LoginUser.CoCode;
 
-        if (!(cocodeVal == "H" || cocodeVal == "H01"))
-        {
-            // 如果条件满足，隐藏指定的 ListItem
-            ListItem itemToRemove = ddlDocumentTypeId.Items.FindByValue("B");
-            if (itemToRemove != null)
-            {
-                ddlDocumentTypeId.Items.Remove(itemToRemove);
-            }
-        }
+        hfCocode.Value = _tamSrv.LoginUser.CoCode;
 
-        
+        //var cocodeVal = LoginUser.CoCode;
+        //if (!(cocodeVal == "H" || cocodeVal == "H01"))
+        //{
+        //    // 如果条件满足，隐藏指定的 ListItem
+        //    ListItem itemToRemove = ddlDocumentTypeId.Items.FindByValue("B");
+        //    if (itemToRemove != null)
+        //    {
+        //        ddlDocumentTypeId.Items.Remove(itemToRemove);
+        //    }
+        //    //加上用印種類隱藏
+        //    ListItem itemToRemove16 = ddlSealTypeId.Items.FindByValue("16");
+        //    if (itemToRemove16 != null)
+        //    {
+        //        ddlSealTypeId.Items.Remove(itemToRemove16);
+        //    }
+        //}
+        //else { 
+        //     //非HXX隱藏
+        //    ListItem itemToRemove9 = ddlSealTypeId.Items.FindByValue("9");
+        //    if (itemToRemove9 != null)
+        //    {
+        //        ddlSealTypeId.Items.Remove(itemToRemove9);
+        //    }
+        //}
+
+
 
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
@@ -50,7 +64,7 @@
 
         chkIsGroupProjectVal.XDataBind = chkIsGroupProjectVal.GetBPMBindingString(masterTable);
         hidIsGroupProject.XDataBind = hidIsGroupProject.GetBPMBindingString(masterTable);
-        
+
         ddlSealTypeId.XDataBind = ddlSealTypeId.GetBPMBindingString(masterTable);
         hidSealType.XDataBind = hidSealType.GetBPMBindingString(masterTable);
         ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
@@ -101,7 +115,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform148.js?20240116002"></script>
+    <script src="../../scripts/eForm/eform148.js?20240116003"></script>
 
 </head>
 <body>
@@ -143,6 +157,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
                                 <asp:ListItem Value="9" Text="登入印鑑"></asp:ListItem>
+                                    <asp:ListItem Value="16" Text="公文條戳"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidSealType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -205,7 +220,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
-                
+                <input type="hidden" id="hfCocode" runat="server">
             </div>
             <div Style="display: none">
                 
@@ -228,6 +243,7 @@
                     
        
                 }
+
             });
 		    TOPCO.FnsReady.push(function () {
 			    //表單載入後事件

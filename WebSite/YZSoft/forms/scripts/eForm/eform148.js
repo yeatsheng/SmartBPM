@@ -1,5 +1,5 @@
 ﻿var formId = "FRM148";
-debugger;
+
 function applyDoTransaction(data, action) {
     TOPCO.tempData = data;
     debugger;
@@ -246,11 +246,56 @@ function approveValidation(data) {
     return msg == '';
 
 }
-function DocumentTypeIdValueChange(val, e, target) {
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
+function DocumentTypeIdValueChange(val, e, target) {//文件性質
+    debugger;
+    var cocodeval = $('#hfCocode').val();
+    if (cocodeval === 'H' || cocodeval === 'H01') {
+        //var selectElement = document.getElementById("ext-element-21");
+        //// 找到要隐藏的<option>元素
+        //var optionToHide = selectElement.querySelector('option[value="16"]');
+
+        //// 将找到的<option>元素从<select>中移除
+        //if (optionToHide) {
+        //    optionToHide.remove();
+        //}
+    }
+    else {//預設公司*:顯示: 公函，儲存值: A，預設選取。
+
+        var selectElement = document.getElementById("ext-element-21");
+        // 找到要隐藏的<option>元素
+        var optionToHide = selectElement.querySelector('option[value="B"]');
+
+        // 将找到的<option>元素从<select>中移除
+        if (optionToHide) {
+            optionToHide.remove();
+        }
+    }
 }
-function SealTypeIdValueChange(val, e, target) {
+function SealTypeIdValueChange(val, e, target) {//用印種類
+    debugger;
+    var cocodeval = $('#hfCocode').val();
+    if (cocodeval === 'H' || cocodeval === 'H01') {//建越、建越台中顯示: 公文條戳，儲存值: 16，預設選取。
+
+        var selectElement = document.getElementById("ext-element-19");
+        // 找到要隐藏的<option>元素
+        var optionToHide = selectElement.querySelector('option[value="9"]');
+
+        // 将找到的<option>元素从<select>中移除
+        if (optionToHide) {
+            optionToHide.remove();
+        }
+    }
+    else {
+        var selectElement = document.getElementById("ext-element-19");
+        // 找到要隐藏的<option>元素
+        var optionToHide = selectElement.querySelector('option[value="16"]');
+
+        // 将找到的<option>元素从<select>中移除
+        if (optionToHide) {
+            optionToHide.remove();
+        }
+    }
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
