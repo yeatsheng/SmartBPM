@@ -227,6 +227,9 @@ TOPCO = {
             url += '&' + qParams[i];
         }
 
+        if (url.indexOf('tid=') < 0 && agent !== undefined && agent.urlParams.tid !== undefined) url += ('&tid=' + agent.urlParams.tid);
+        if (url.indexOf('pid=') < 0 && agent !== undefined && agent.urlParams.pid !== undefined) url += ('&pid=' + agent.urlParams.pid);
+
         returnData = null;
         $.ajax({
             type: type,
