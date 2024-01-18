@@ -47,7 +47,6 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
     protected void Page_Load(object sender, EventArgs e)
     {
         this.Visible = IsActive;
-        this.FormId = this.FormId ?? base.FormId;
 
         rblApproveType.XDataBind = rblApproveType.GetBPMBindingString(BindTable);
         hidProjNo.XDataBind = hidProjNo.GetBPMBindingString(BindTable);
@@ -85,7 +84,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcApproveType : BaseUserContro
                 )
                 select count(*) from a
                 ";
-        var sqlParams = new { CoCode = CoCode, DeptNo = DeptNo, FormId = FormId };
+        var sqlParams = new { CoCode = CoCode, DeptNo = DeptNo, FormId = (this.FormId ?? base.FormId) };
 
         try
         {
