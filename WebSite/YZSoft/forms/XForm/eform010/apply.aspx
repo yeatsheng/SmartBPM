@@ -23,9 +23,7 @@
         var formName = PageLangs.Get("EFormName_010", "用印申請單");
         Title = formName;
         uceFormHeader.FormName = formName;
-        uctApproveType.CoCode = LoginUser.CoCode;
-        uctApproveType.DeptNo = LoginUser.UserDeptNo;
-        uctApproveType.EmpNo = LoginUser.UserID;
+        
         if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
@@ -60,7 +58,7 @@
         hidLegalEmpNo.XDataBind = hidLegalEmpNo.GetBPMBindingString(masterTable);
         hidSalesmanEmpNo.XDataBind = hidSalesmanEmpNo.GetBPMBindingString(masterTable);
         hidSealID.XDataBind = hidSealID.GetBPMBindingString(masterTable);
-    
+
         #endregion
 
         hidSealType.Express = string.Format("javascript('SealTypeChange',{0})", ddlSealTypeId.XDataBind);
@@ -106,7 +104,7 @@
             this.divFirstCaption.Visible = false;
             this.divSecondCaption.Visible = true;
         }
-        
+
     }
     /// <summary>
     /// 資料繫結
