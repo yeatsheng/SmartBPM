@@ -162,7 +162,7 @@
 
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <span><%=PageLangs.Get("eform148_FormNeed", "集團專案")%></span>
+                                <span><%=PageLangs.Get("eform148_IsGroupProject", "集團專案")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblIsGroupProject" runat="server" Text="" ></aspxform:XLabel>
@@ -171,7 +171,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "用印種類")%></span>
+                                <span><%=PageLangs.Get("eform148_SealTypeId", "用印種類")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblSealType" runat="server" Text="" ></aspxform:XLabel>
@@ -180,7 +180,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "文件性質")%></span>
+                                <span><%=PageLangs.Get("eform148_DocumentTypeId", "文件性質")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblDocumentType" runat="server" Text="" ></aspxform:XLabel>                           
@@ -191,7 +191,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "主旨")%></span>
+                                <span><%=PageLangs.Get("eform148_Gist", "主旨")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblGist" runat="server" Text="" ></aspxform:XLabel>
@@ -200,7 +200,7 @@
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform148_FormNeed", "說明")%></span>
+                                <span><%=PageLangs.Get("eform148_Description", "說明")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucHtmlText ID="uctDescription" runat="server" />
