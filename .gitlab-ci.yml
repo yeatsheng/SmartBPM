@@ -17,7 +17,7 @@ test publish:
     - /^test.*$/
   tags:
     - bpm
-    - dev 
+    - new_stage 
     - web
     - win 
   variables:
@@ -25,6 +25,8 @@ test publish:
   script:      
     - echo "==================================== 產出異動檔案清單 ===================================="  
     - git diff-tree -r --no-commit-id --name-only HEAD HEAD^ | sed 's,/,\\\\,g' > ChangeFiles.txt
+    - $CurrentPath = Get-Location
+    - .\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
 
 dev publish:
   before_script: 
