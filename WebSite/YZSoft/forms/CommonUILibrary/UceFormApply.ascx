@@ -161,6 +161,8 @@
 
     RecedeBack = function (btn_ele) {
 
+        if (typeof (TOPCO.FnBeforeRecede) === 'function' && TOPCO.FnBeforeRecede() === false) return false;
+
         if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         var $txtComment = $('#uceFormComment_txtComment');

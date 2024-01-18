@@ -53,6 +53,7 @@
         dtpBeforeModifyDate.XDataBind = dtpBeforeModifyDate.GetBPMBindingString(masterTable);
         rdoApplyItem.XDataBind = rdoApplyItem.GetBPMBindingString(masterTable);
         rdoDirectors.XDataBind = rdoDirectors.GetBPMBindingString(masterTable);
+        rdoEKMDirectory.XDataBind = rdoEKMDirectory.GetBPMBindingString(masterTable);
         uctApplyReason.XDataBind = uctApplyReason.GetBPMBindingString(masterTable);
         uctModifyDescription.XDataBind = uctModifyDescription.GetBPMBindingString(masterTable);
         lblTotalPageNumber.XDataBind = lblTotalPageNumber.GetBPMBindingString(masterTable);
@@ -94,7 +95,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js?2022110801"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js?2022110802"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform013.js?2022110824"></script>
+    <script src="../../scripts/eForm/eform013.js?20240117"></script>
 </head>
 <body>
     <form runat="server">
@@ -222,6 +223,26 @@
                              <uc3:ucHtmlText ID="uctApplyReason" runat="server" />
                             </div>
                          </div>
+
+                    <div class="row TBborder">
+  <div class="col-2 Title bg-gray">
+                                                     
+                            <%= PageLangs.Get("eform013_EKMDirectory","文件在eKM平台目錄") %>
+                        </div>
+                    <div class="col-4 ContentB BrText bg_yellw AlignL">
+                            <div class="col-12 tr-box">
+                                                                                                 
+                                    <aspxform:XRadioButtonList id="rdoEKMDirectory" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Selected="True" Value="0">文件申請表所屬公司文件(原文件目錄)</asp:ListItem>
+                                    <asp:ListItem Value="1">集團文件</asp:ListItem>
+                                                                   
+                                </aspxform:XRadioButtonList>
+                               
+                                
+                            </div>
+                          
+                        </div>                                              
+                        </div>
                      <div class="row TBborder">
                         <div class="col-12 ContentB">
                             </div>
@@ -316,19 +337,32 @@
                     txtFormFileUploadValue: '<%= PageLangs.Get("eform013_validate_FormFileUpload","請附辦法全文檔案!") %>',
                     txtFormFileUploadAllValue: '<%= PageLangs.Get("eform013_validate_FormFileUploadAll","請附辦法全文檔案及修訂對照表檔案!") %>',
                     txtSerialNumberValue: '<%= PageLangs.Get("eform013_validate_SerialNumber","序號:") %>',
+                    CommentValue: '<%= PageLangs.Get("eform013_validate_Comment","退件時請輸入意見欄位!") %>',
             };
 
             $(document).ready(function () {
                 $('input[name=rdoApplyItem]').attr("disabled", true);
                 $('input[name=rdoDirectors]').attr("disabled", true);
-             
-               
+                $('input[name=rdoEKMDirectory]').attr("disabled", true);
+                
                 TOPCO.FnBeforeDraft = function (data) {
                     return DoTransaction(data);
                 }
 
                 TOPCO.FnBeforeSubmit = function (data) {
                     return DoTransaction(data);
+                }
+
+                TOPCO.FnBeforeRecede = function () {
+                    var result = false;
+                    //檢核有過才回傳ture
+                    var comment = $("#uceFormComment_divComment textarea").val().trim();
+                    if (comment === '') {
+                        alert(validateMsg['CommentValue']);
+                        return false;
+                    }
+                    result = true;
+                    return result;
                 }
             });
             TOPCO.FnsReady.push(function () {

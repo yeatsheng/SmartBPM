@@ -56,7 +56,7 @@ public partial class Forms_Read : System.Web.UI.Page
     {
         if (Context.Request.UrlReferrer == null) return;//不是藉由其他專案連結開啟
 
-        var allowProj = new System.Collections.Generic.List<string> { "/BPM", "/EFORM", "/EFNET", "/WEBROOT", "/WEBERP2" };
+        var allowProj = new System.Collections.Generic.List<string> { "/BPM", "/EFORM", "/EFNET", "/WEBROOT", "/WEBERP2", "/TOPCOWEBCORE" };
         var fromUrl = Context.Request.UrlReferrer.AbsoluteUri.ToUpper();
         var tid = new YZRequest(Context).GetInt32("tid", -1);
         var logSrv = new LogService();
@@ -80,7 +80,7 @@ public partial class Forms_Read : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            logSrv.Log(LogLevel.Error, ex, string.Format("開放表單(tid:{0})權限失敗，對象：{1}", tid, tamSrv.LoginUser.UserID));
+            logSrv.Log(LogLevel.Information, ex, string.Format("開放表單(tid:{0})權限失敗，對象：{1}", tid, tamSrv.LoginUser.UserID));
         }
     }
 }
