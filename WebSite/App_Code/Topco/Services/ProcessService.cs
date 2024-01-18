@@ -171,7 +171,7 @@ public class ProcessService
     {
         if (cosigns == null || !cosigns.Any()) return string.Empty;
 
-        if (IsCosignByAdd) return string.Join(";", cosigns.Select(x => x.CosignUser));
+        if (IsCosignByAdd) return string.Join(";", cosigns.Where(x => !string.IsNullOrEmpty(x.CosignUser)).Select(x => x.CosignUser));
 
         #region 依照組織階層層級進行人員排序
         var whereEmpnos = string.Join(",", cosigns.Select(x => string.Format("'{0}'", x.CosignUser)));
@@ -289,7 +289,7 @@ public class ProcessService
                 if (!string.IsNullOrEmpty(insetAfterUser) && !string.IsNullOrEmpty(insetUsers))
                 {
                     var insertIndex = result.IndexOf(insetAfterUser) + 1;
-                    if (insertIndex >= 0) result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                    if (insertIndex >= 0 && !result.Contains(insetUsers)) result.InsertRange(insertIndex, insetUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
                 #endregion
 
@@ -301,7 +301,7 @@ public class ProcessService
                 if (!string.IsNullOrEmpty(appendPreUser) && !string.IsNullOrEmpty(appendUsers))
                 {
                     var appendIndex = result.IndexOf(appendPreUser);
-                    if (appendIndex >= 0) result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
+                    if (appendIndex >= 0 && !result.Contains(appendUsers)) result.InsertRange(appendIndex, appendUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)));
                 }
                 #endregion
 
@@ -581,6 +581,9 @@ public class ProcessService
                 {
                     ////回傳currentUser的主管
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
+
+                    if (int.Parse(currentUseridRank) < int.Parse(bpchain.TargetRankType)) returnValue = string.Empty;//上一位是層級不夠而簽到時，不用再繼續簽核同層級人員
+
                     break;
                 }
                 #endregion
