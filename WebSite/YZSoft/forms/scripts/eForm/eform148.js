@@ -270,6 +270,8 @@ function DocumentTypeIdValueChange(val, e, target) {//文件性質
             optionToHide.remove();
         }
     }
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }
 function SealTypeIdValueChange(val, e, target) {//用印種類
     debugger;
@@ -322,4 +324,22 @@ function hidIsGroupProjectShow(val, e, target) {
 
     return false;
 }
+function ApproveIsGroupProjectShow(val, e, target) {
+    debugger;
+
+    var checkbox = $(target).find('input');
+    var label = $(target).find('.yz-xform-field-label');
+
+    if (val === 'Y') {
+        checkbox.prop('checked', true);
+        label.text('是');
+    } else {
+        checkbox.prop('checked', false);
+        label.text('否');
+    }
+
+    return false;
+}
+
+
 

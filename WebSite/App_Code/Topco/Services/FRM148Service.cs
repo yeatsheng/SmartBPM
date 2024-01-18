@@ -67,6 +67,7 @@ public class FRM148Service
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
+        var checkVal = formData.FRM148.IsGroupProject;//是否勾選集團專案
         //預設簽核至董事長
         //appendUserIdList.Add(chairman);
 
@@ -77,9 +78,27 @@ public class FRM148Service
         //}
         //appendUserId = string.Join(";", appendUserIdList.ToArray());
 
+        if (checkVal == "Y")//勾選集團專案要簽核崇越董事長
+        {
+            appendUserId = _procSrv.GetBPRoleUser("A", "Chairman");
+        }
+            
+
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
+
+        //if (checkVal == "Y")//勾選集團專案要簽核崇越董事長
+        //{
+        //    // 將 masterChairman 加入 foodchainuserlist
+        //    foodchainuserlist.Add(masterChairman);
+        //    if (foodchainuserlist.Contains(masterChairman))//檢查foodchainuserlist裡面是否有崇越董事長(masterChairman)
+        //    {
+        //        foodchainuserlist.RemoveAll(x => x == masterChairman);
+        //        foodchainuserlist.Add(masterChairman);//如果有放到最後一個
+        //    }
+        //}
+
         //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
         {
@@ -121,14 +140,14 @@ public class FRM148Service
         }
 
         //若最後簽核人非該公司董事長角色，加簽該公司董事長角色
-        //然後將簽核人list做重複過濾
-        nextUsersList = nextUsersList.Distinct().ToList();
-        //再將列表做重新排序，公司董事長一定要在最後一個
-        if (nextUsersList.Contains(chairman))
-        {
-            nextUsersList.RemoveAll(x => x == chairman);
-            nextUsersList.Add(chairman);
-        }
+        ////然後將簽核人list做重複過濾
+        //nextUsersList = nextUsersList.Distinct().ToList();
+        ////再將列表做重新排序，公司董事長一定要在最後一個
+        //if (nextUsersList.Contains(chairman))
+        //{
+        //    nextUsersList.RemoveAll(x => x == chairman);
+        //    nextUsersList.Add(chairman);
+        //}
 
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
@@ -138,6 +157,7 @@ public class FRM148Service
             nextUsersList.RemoveAll(x => x == groupChairman);
             nextUsersList.Add(groupChairman);
         }
+
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
 

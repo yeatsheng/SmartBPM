@@ -149,7 +149,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XCheckBox ID="chkIsGroupProjectVal" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" />
-                            
                             </div>
                         <aspxform:XTextBox ID="hidIsGroupProject" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -239,7 +238,6 @@
                     //暫存前事件
                     return applyDoTransaction(data);
                 }
-
                 TOPCO.FnBeforeSubmit = function (data) {
                     return applyDoTransaction(data);
                 }

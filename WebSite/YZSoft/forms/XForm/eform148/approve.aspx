@@ -42,11 +42,16 @@
 
         }
 
-        chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
+
+        lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
+        //lblIsGroupProject.Text = lblIsGroupProject.Text == "Y" ? "是" : "否";
+        //chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
         lblSealType.XDataBind = lblSealType.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
+        //集團專案等於Y顯示勾選
+        lblIsGroupProject.HiddenExpress = string.Format("javascript('ApproveIsGroupProjectShow',{0})", lblIsGroupProject.XDataBind);
 
 
 
@@ -100,7 +105,7 @@
             hidDestinationUserD.Value = formData.FRM148.DestinationUserD;
         }
 
-        chkIsGroupProject.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
+        //chkIsGroupProject.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
         InitializeLang();
         Bind(srv);
 
@@ -136,7 +141,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-<script src="../../scripts/eForm/eform148.js?20240115003"></script>
+<script src="../../scripts/eForm/eform148.js?20240115004"></script>
     
 </head>
 <body>
@@ -165,7 +170,7 @@
                                 <span><%=PageLangs.Get("eform148_FormNeed", "集團專案")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XCheckBox ID="chkIsGroupProject" runat="server" class="form-check-input" type="checkbox" checkedValue="Y" Enabled="false"/>
+                                <aspxform:XLabel ID="lblIsGroupProject" runat="server" Text="" ></aspxform:XLabel>
                             </div>
                         </div>
                     <div class="row TBborder">
