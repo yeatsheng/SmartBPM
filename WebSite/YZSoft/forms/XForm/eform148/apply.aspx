@@ -25,33 +25,6 @@
 
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
 
-        //var cocodeVal = LoginUser.CoCode;
-        //if (!(cocodeVal == "H" || cocodeVal == "H01"))
-        //{
-        //    // 如果条件满足，隐藏指定的 ListItem
-        //    ListItem itemToRemove = ddlDocumentTypeId.Items.FindByValue("B");
-        //    if (itemToRemove != null)
-        //    {
-        //        ddlDocumentTypeId.Items.Remove(itemToRemove);
-        //    }
-        //    //加上用印種類隱藏
-        //    ListItem itemToRemove16 = ddlSealTypeId.Items.FindByValue("16");
-        //    if (itemToRemove16 != null)
-        //    {
-        //        ddlSealTypeId.Items.Remove(itemToRemove16);
-        //    }
-        //}
-        //else { 
-        //     //非HXX隱藏
-        //    ListItem itemToRemove9 = ddlSealTypeId.Items.FindByValue("9");
-        //    if (itemToRemove9 != null)
-        //    {
-        //        ddlSealTypeId.Items.Remove(itemToRemove9);
-        //    }
-        //}
-
-
-
         uctApproveType.CoCode = LoginUser.CoCode;
         uctApproveType.DeptNo = LoginUser.UserDeptNo;
         uctApproveType.EmpNo = LoginUser.UserID;
@@ -119,7 +92,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform148.js?20240116003"></script>
+    <script src="../../scripts/eForm/eform148.js?20240118001"></script>
 
 </head>
 <body>

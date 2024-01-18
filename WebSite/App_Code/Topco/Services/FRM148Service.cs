@@ -36,23 +36,6 @@ public class FRM148Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    //public string GetAllUsersInStationD(Form148Data formData)
-    //{
-    //    var bpChainId = "supers-1";
-    //    var appendUserId = "";
-    //    var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-
-    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    return nextUsers;
-    //}
-
-    /// <summary>
-    /// 取得階層主管的簽核資訊D
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
     public string GetAllUsersInStationD(Form148Data formData, UserInfoModel loginUser)
     {
         var nextUser = "";
@@ -71,12 +54,6 @@ public class FRM148Service
         //預設簽核至董事長
         //appendUserIdList.Add(chairman);
 
-        ////上呈集團董事長勾選需要(Y)：加簽該集團董事長
-        //if (formData.FRM148.IsReportToChairman.Equals("Y"))
-        //{
-        //    appendUserIdList.Add(groupChairman);
-        //}
-        //appendUserId = string.Join(";", appendUserIdList.ToArray());
 
         if (checkVal == "Y")//勾選集團專案要簽核崇越董事長
         {
@@ -88,16 +65,6 @@ public class FRM148Service
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
 
-        //if (checkVal == "Y")//勾選集團專案要簽核崇越董事長
-        //{
-        //    // 將 masterChairman 加入 foodchainuserlist
-        //    foodchainuserlist.Add(masterChairman);
-        //    if (foodchainuserlist.Contains(masterChairman))//檢查foodchainuserlist裡面是否有崇越董事長(masterChairman)
-        //    {
-        //        foodchainuserlist.RemoveAll(x => x == masterChairman);
-        //        foodchainuserlist.Add(masterChairman);//如果有放到最後一個
-        //    }
-        //}
 
         //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
@@ -139,16 +106,6 @@ public class FRM148Service
             nextUsersList.RemoveAll(x => x == chairman);
         }
 
-        //若最後簽核人非該公司董事長角色，加簽該公司董事長角色
-        ////然後將簽核人list做重複過濾
-        //nextUsersList = nextUsersList.Distinct().ToList();
-        ////再將列表做重新排序，公司董事長一定要在最後一個
-        //if (nextUsersList.Contains(chairman))
-        //{
-        //    nextUsersList.RemoveAll(x => x == chairman);
-        //    nextUsersList.Add(chairman);
-        //}
-
         //然後將簽核人list做重複過濾
         nextUsersList = nextUsersList.Distinct().ToList();
         //再將列表做重新排序，集董一定要在最後一個
@@ -164,50 +121,6 @@ public class FRM148Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-
-    /// <summary>
-    /// 取得專案簽核的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    //public string GetAllUsersInStationP(Form148Data formData, UserInfoModel loginUser)
-    //{
-    //    var nextUser = "";
-    //    List<string> applylist = new List<string>();
-    //    List<string> projempnolist = new List<string>();
-    //    applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-
-    //    if (!string.IsNullOrEmpty(formData.FRM148.ProjNo))
-    //    {
-    //        string projData = GetProjectData(formData, loginUser);
-
-    //        if (projData.Contains("_"))
-    //        {
-    //            string projDataEmpnoList = projData.Split('_')[0];
-    //            string projDataMSG = projData.Split('_')[1];
-    //            if (!string.IsNullOrEmpty(projDataMSG))
-    //            {
-    //                return "API_" + projDataMSG;
-    //            }
-    //            else
-    //            {
-    //                projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
-    //            }
-    //        }
-
-    //        projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
-
-    //        List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
-    //        var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
-    //        projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
-    //        var projempno = string.Join(";", projlist);
-
-    //        nextUser = projempno;
-    //    }
-
-    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-    //    return nextUser;
-    //}
 
 
     /// <summary>
@@ -318,62 +231,6 @@ public class FRM148Service
     }
 
 
-    public DataTable GetDeptList(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = @" SELECT DEPTNO, DEPTNO || DEPTABBV AS DEPTABBV FROM DCD002$MASTER WHERE COCODE=:COCODE AND STATUS='1' ORDER BY DEPTNO";
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-            return ee.ExecuteDataTable(sql, sqlParams);
-        }
-    }
-    public DataTable GetEmpnoList(string cocode)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = @"SELECT B.DEPTABBV as deptname, A.EMPNO, A.EMPNAMEC
-FROM DCD003$MASTER A, DCD002$MASTER B 
-WHERE A.COCODE = B.COCODE AND A.DEPTNO = B.DEPTNO AND A.COCODE=:COCODE
-AND A.QUITDATE IS NULL
-AND SUBSTR(EMPNO, 1,1) NOT IN  (' ', '!', '#', '*', '?', '@')
-AND A.ESTATUS <> 3
-ORDER BY A.EMPNO";
-            var sqlParams = new
-            {
-                cocode = cocode
-            };
-
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-        }
-    }
-
-
-    // <summary>
-    // 取得集董前一個簽核人
-    // </summary>
-    // <param name = "formData" ></ param >
-    // < returns ></ returns >
-    //public string ReportToPreSigner(Form148Data formData)//ex005
-    //{
-    //    var reporttopresigner = "";
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-    //    List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
-    //    //var loginUserID = userID;
-
-
-    //    for (var i = 0; i < stationASigners.Count; i++)
-    //    {
-    //        if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
-    //            reporttopresigner = stationASigners[i - 1];
-    //    }
-    //    return reporttopresigner;
-    //}
-
-
-
     /// <summary>
     /// 取得集董前一個簽核人
     /// </summary>
@@ -390,42 +247,6 @@ ORDER BY A.EMPNO";
                 reporttopresigner = stationASigners[i - 1];
         }
         return reporttopresigner;
-    }
-
-
-    public string CompareLogin(Form148Data formData, string userID)
-    {
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        List<string> stationASigners = GetAllUsersInStationA(formData).Split(';').ToList(); //階層主管簽核人員資料
-        var loginUserID = userID;
-
-        string lastStationASigner = GetLastValue(stationASigners);
-
-
-        if (loginUserID == lastStationASigner)
-        {
-            return loginUserID;
-
-        }
-        else {
-            return null;
-        }
-        //return null; // 或者根據您的需求返回合適的值
-    }
-    public string GetLastValue(List<string> list)
-    {
-        if (list.Count > 1)
-        {
-            return list[list.Count - 2]; // 获取倒数第二个值
-        }
-        else if (list.Count == 1)
-        {
-            return list[0]; // 如果只有一个元素，则返回这个元素
-        }
-        else
-        {
-            return null; // 或者根据您的需求返回合适的值
-        }
     }
 
 

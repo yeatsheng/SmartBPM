@@ -42,18 +42,13 @@
 
         }
 
-
         lblIsGroupProject.XDataBind = lblIsGroupProject.GetBPMBindingString(masterTable);
-        //lblIsGroupProject.Text = lblIsGroupProject.Text == "Y" ? "是" : "否";
-        //chkIsGroupProject.XDataBind = chkIsGroupProject.GetBPMBindingString(masterTable);
         lblSealType.XDataBind = lblSealType.GetBPMBindingString(masterTable);
         lblDocumentType.XDataBind = lblDocumentType.GetBPMBindingString(masterTable);
         lblGist.XDataBind = lblGist.GetBPMBindingString(masterTable);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
         //集團專案等於Y顯示勾選
         lblIsGroupProject.HiddenExpress = string.Format("javascript('ApproveIsGroupProjectShow',{0})", lblIsGroupProject.XDataBind);
-
-
 
         //各關卡是否開放同意及瞭解鈕
         var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -141,7 +136,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-<script src="../../scripts/eForm/eform148.js?20240115004"></script>
+<script src="../../scripts/eForm/eform148.js?20240118001"></script>
     
 </head>
 <body>

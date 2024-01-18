@@ -31,7 +31,7 @@
         uctApproveType.EmpNo = LoginUser.UserID;
         if (!uctApproveType.HasApproveType())
         {
-            divApproveType.Visible = false;
+            //divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
         hidFormName.Value = PageLangs.Get("eform005_FormName", "簽呈");

@@ -5,16 +5,6 @@ function applyDoTransaction(data, action) {
     debugger;
     var bpStation = $("#hidBpStation").val();
 
-    ////提示訊息
-    //var result = windowsconfrim(data);
-    //if (result) {
-    //    checkType = confirm(validateMsg['Notice2Value']);
-    //    if (!checkType) return false;
-
-    //} else {
-
-    //}
-
     if (!validation(data)) return false;
     
 
@@ -35,12 +25,6 @@ function applyDoTransaction(data, action) {
         alert(resultData.DestinationUserP);
         return false;
     }
-
-    //var resultData = TOPCO.ajax('../../Handlers/eForm148.ashx?method=DoTransaction', data['FormData']);
-    //var FRM148 = data['FormData']['FRM148'];
-    
-    //TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -168,10 +152,6 @@ function validation(data) {
 function validationD1(data) {
     debugger;
     var msg = '';
-    //$("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
-    //$("div[id=lblTopicTitle]").find('span').removeClass('font-red');
-    //$("div[id=lblContextTitle]").find('span').removeClass('font-red');
-    //$("div[id=lblIsReportToChairmanTitle]").find('span').removeClass('font-red');
     var frm148 = data['FormData']['FRM148'];
 
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
@@ -229,18 +209,6 @@ function approveValidation(data) {
         }
     }
 
-
-    //if (bpStation === 'C') {//控卡上傳附件
-    //    var uploadedFiles = TOPCO.getUploadFiles();
-    //    if (uploadedFiles.length <= 1) {
-    //        var files = uploadedFiles.map(function (file) {
-    //            msg += (validateMsg['AttachFilesValue'] + '\n');
-    //            return false;
-    //        });
-    //    }
-
-    //}
-
     if (msg != '') alert(msg);
 
     return msg == '';
@@ -250,14 +218,7 @@ function DocumentTypeIdValueChange(val, e, target) {//文件性質
     debugger;
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {
-        //var selectElement = document.getElementById("ext-element-21");
-        //// 找到要隐藏的<option>元素
-        //var optionToHide = selectElement.querySelector('option[value="16"]');
 
-        //// 将找到的<option>元素从<select>中移除
-        //if (optionToHide) {
-        //    optionToHide.remove();
-        //}
     }
     else {//預設公司*:顯示: 公函，儲存值: A，預設選取。
 
@@ -340,6 +301,3 @@ function ApproveIsGroupProjectShow(val, e, target) {
 
     return false;
 }
-
-
-
