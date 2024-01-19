@@ -25,16 +25,23 @@
         var formData = GetFormData<Form148Data>();
         uceFormHeader.FormName = PageLangs.Get("eform148_FormName", "公函審閱用印");
         var bpStation = GetBPstation();
-
-        uctApproveType.CoCode = LoginUser.CoCode;
-        uctApproveType.DeptNo = LoginUser.UserDeptNo;
-        uctApproveType.EmpNo = LoginUser.UserID;
-        if (!uctApproveType.HasApproveType())
+        uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
+        uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        if (!uctApproveType.IsActive)
         {
-            //divApproveType.Visible = false;
-            hidIsShowApproveType.Value = "false";
+            divApproveType.Visible = false;
         }
+
         uctApproveType.BindTable = masterTable;
+        //uctApproveType.CoCode = LoginUser.CoCode;
+        //uctApproveType.DeptNo = LoginUser.UserDeptNo;
+        //uctApproveType.EmpNo = LoginUser.UserID;
+        //if (!uctApproveType.HasApproveType())
+        //{
+        //    //divApproveType.Visible = false;
+        //    hidIsShowApproveType.Value = "false";
+        //}
+        //uctApproveType.BindTable = masterTable;
 
         if (bpStation.Equals("C"))
         {
@@ -149,8 +156,15 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
-                   
-                    <div id="divApproveType" class="row TBborder" runat="server">
+                   <div id="divApproveType" class="row TBborder" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true"/>
+                            </div>
+                        </div>
+                    <%--<div id="divApproveType" class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
@@ -158,7 +172,7 @@
                             <div class="col-10 ContentB">
                                 <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
                             </div>
-                        </div>
+                        </div>--%>
 
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
