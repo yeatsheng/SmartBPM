@@ -127,12 +127,12 @@ public class FRM148Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationP(Form005Data formData, params string[] removeValues)
+    public string GetAllUsersInStationP(Form148Data formData, params string[] removeValues)
     {
         var nextUser = _projSrv.GetSignUsers(new ProjectQueryModel
         {
             CoCode = formData.APP_EFORM_COMMON.Cocode,
-            ProjId = formData.FRM005.ProjNo
+            ProjId = formData.FRM148.ProjNo
         }, FORM_ID);
 
         return nextUser.RemoveRepeatSigner(removeValues);
