@@ -29,7 +29,7 @@
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         if (!uctApproveType.IsActive)
         {
-            divApproveType.Visible = false;
+            //divApproveType.Visible = false;
         }
 
         uctApproveType.BindTable = masterTable;
