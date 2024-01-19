@@ -26,9 +26,11 @@
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
         if (!uctApproveType.IsActive)
         {
-            //divApproveType.Visible = false;
+            divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
+
         }
+
         uctApproveType.BindTable = masterTable;
         //uctApproveType.CoCode = LoginUser.CoCode;
         //uctApproveType.DeptNo = LoginUser.UserDeptNo;
