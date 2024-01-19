@@ -63,7 +63,7 @@ public partial class Forms_Read : System.Web.UI.Page
 
         if (!allowProj.Any(x => fromUrl.Contains(x)))
         {
-            logSrv.Log(LogLevel.Warning, string.Format("非限定專案嘗試開啟表單(tid:{0})，對象：{1}", tid, tamSrv.LoginUser.UserID));
+            logSrv.Log(LogLevel.Information, string.Format("非限定專案嘗試開啟表單(tid:{0})，對象：{1}", tid, tamSrv.LoginUser.UserID));
             return;
         }
 
@@ -80,7 +80,7 @@ public partial class Forms_Read : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            logSrv.Log(LogLevel.Warning, ex, string.Format("開放表單(tid:{0})權限失敗，對象：{1}", tid, tamSrv.LoginUser.UserID));
+            logSrv.Log(LogLevel.Information, ex, string.Format("開放表單(tid:{0})權限失敗，對象：{1}", tid, tamSrv.LoginUser.UserID));
         }
     }
 }
