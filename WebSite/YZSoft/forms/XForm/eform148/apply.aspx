@@ -24,14 +24,7 @@
         var bpStation = GetBPstation();
 
         hfCocode.Value = _tamSrv.LoginUser.CoCode;
-        if (!uctApproveType.IsActive)
-        {
-            divApproveType.Visible = false;
-            hidIsShowApproveType.Value = "false";
-
-        }
-
-        uctApproveType.BindTable = masterTable;
+        
         //uctApproveType.CoCode = LoginUser.CoCode;
         //uctApproveType.DeptNo = LoginUser.UserDeptNo;
         //uctApproveType.EmpNo = LoginUser.UserID;
@@ -53,9 +46,25 @@
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
         hidIsGroupProject.HiddenExpress = string.Format("javascript('chkIsGroupProjectChange',{0})", chkIsGroupProjectVal.XDataBind);
-        hidSealType.HiddenExpress = string.Format("javascript('SealTypeIdValueChange',{0})", ddlSealTypeId.XDataBind);
-        hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeIdValueChange',{0})", ddlDocumentTypeId.XDataBind);
+        
 
+
+        if (!uctApproveType.IsActive)
+        {
+            divApproveType.Visible = false;
+            hidIsShowApproveType.Value = "false";
+            //無專案
+            hidSealType.HiddenExpress = string.Format("javascript('SealTypeIdValueChange',{0})", ddlSealTypeId.XDataBind);
+            hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeIdValueChange',{0})", ddlDocumentTypeId.XDataBind);
+        }
+        else { 
+            //有專案
+            hidSealType.HiddenExpress = string.Format("javascript('SealTypeIdValueProject',{0})", ddlSealTypeId.XDataBind);
+            hidDocumentType.HiddenExpress = string.Format("javascript('DocumentTypeIdValueProject',{0})", ddlDocumentTypeId.XDataBind);
+
+        }
+
+        uctApproveType.BindTable = masterTable;
 
         chkIsGroupProjectVal.Text = PageLangs.Get("EForm148_CheckItem1", "集團專案");
         if (Request["did"] != null)//草稿
@@ -99,7 +108,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform148.js?20240118001"></script>
+    <script src="../../scripts/eForm/eform148.js?20240119002"></script>
 
 </head>
 <body>
