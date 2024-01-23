@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-<%@ WebHandler Language="C#" Class="eForm022" %>
+<%@ WebHandler Language = "C#" Class="eForm022" %>
 
 using System;
 using System.Web;
@@ -74,7 +74,54 @@ public class eForm022 : YZServiceHandler
     }
 
     #region UI Data
+    public void initAtcAsNoAPI(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcAsNoResult AtcAsNoResult = yzReq.GetFromPostData<AtcAsNoResult>();
+        DataTable dt = new DataTable();
+        if (AtcAsNoResult.AsNoData != null)
+        {
+            dt = ConvertListToDataTable(AtcAsNoResult.AsNoData);
+        }
+        HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
+    }
 
+    //autoComplete呼叫API
+    public void initAtcAsNo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcAsNoResult AtcAsNoResult = yzReq.GetFromPostData<AtcAsNoResult>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetAsNo(AtcAsNoResult.CoCode);
+        HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
+    }
+
+    static DataTable ConvertListToDataTable(List<AtcAsNo> list)
+    {
+        DataTable table = new DataTable();
+
+        // 取得所有屬性的名稱
+        var properties = typeof(AtcAsNo).GetProperties();
+
+        // 新增 DataTable 的欄位
+        foreach (var property in properties)
+        {
+            table.Columns.Add(property.Name, property.PropertyType);
+        }
+
+        // 新增資料到 DataTable
+        foreach (var item in list)
+        {
+            DataRow row = table.NewRow();
+            foreach (var property in properties)
+            {
+                row[property.Name] = property.GetValue(item, null);
+            }
+            table.Rows.Add(row);
+        }
+
+        return table;
+    }
     #endregion
 
 

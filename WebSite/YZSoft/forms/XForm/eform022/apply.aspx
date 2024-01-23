@@ -13,6 +13,8 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform022/UcAtcAsNo.ascx" TagPrefix="uc3" TagName="UcAtcAsNo" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform022/UcAtcNewKeepUser.ascx" TagPrefix="uc3" TagName="UcAtcNewKeepUser" %>
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -24,6 +26,14 @@
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
         System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
+        var FileID = "022V2.xlsx";
+        var FileName = "資產匯入範例TEST.xlsx";
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        var url = string.Format("{0}/CommonApi/api/SharedFile?FileId={1}&type=bpm&FileName={2}", preSiteURL, FileID, FileName);
+        //var url = preSiteURL + "/CommonApi/api/SharedFile?FileId={檔案放置路徑}&type=bpm&FileName={資產匯入範例.xlsx }";
+        hidPreSiteURL.Value = preSiteURL;
+        downloadXLS.HRef = url;
+
         foreach (System.Data.DataRow row in dtApplyType.Rows)
         {
             row["ApplyTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ApplyTypeName"].ToString());
@@ -84,10 +94,19 @@
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         txtStorage.XDataBind = txtStorage.GetBPMBindingString(d1Table);
 
+        lblNewKeepUserTitle.Text = PageLangs.Get("eform022_lblNewKeepUserTitle", "新原管理人");
+        hidNewKeepUser.XDataBind = hidNewKeepUser.GetBPMBindingString(d1Table);
+        hidNewKeepUserName.XDataBind = hidNewKeepUserName.GetBPMBindingString(d1Table);
+
+        lblNewStorageTitle.Text = PageLangs.Get("eform022_lblNewStorageTitle", "新原存放地點");
+        txtNewStorage.XDataBind = txtNewStorage.GetBPMBindingString(d1Table);
+
         lblContentTitleD1.Text = PageLangs.Get("eform022_lblContentTitleD1", "其他說明");
         tx1Content.XDataBind = tx1Content.GetBPMBindingString(d1Table);
 
-
+        UcAtcNewKeepUserInfo.DataBind();
+        BizDCD bizDCD = new BizDCD();
+        hidTTType.Value = bizDCD.GetTT_CocodeScope(LoginUser.CoCode).ToString();
 
         if (Request["tid"] != null)
         {
@@ -175,14 +194,36 @@
                                 <tr class=" col-2 bg-gray ">
                                     <td class="d-none" style="width: 100px;" id="thGnoA" runat="server"></td>
                                     <td colspan="6" class="text-left" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                        <span id="lblD1Title2" class="pt-1 pb-1">
-                                            <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%> (<font id="lblD1Title1" class="text-primary blue"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
-                                        </span>
+                                        <div class="d-flex bd-highlight">
+                                            <div class="flex-grow-1 bd-highlight align-self-center">
+                                                <span id="lblD1Title2" class="pt-1 pb-1">
+                                                    <%=PageLangs.Get("eform022_lblD1Title2", "資產細目說明")%> (<font id="lblD1Title1" class="text-primary blue"><%=PageLangs.Get("eform022_lblD1Title1", "細目資料請洽行政")%></font>)
+                                                </span>
+                                            </div>
+                                            <div class="bd-highlight align-self-center">
+                                                <a href="url" runat="server" id="downloadXLS">資產匯入範例下載</a>
+                                            </div>
+                                            <%--    <div class="bd-highlight align-self-center">
+                                                <aspxform:XExcelDataImportButton ID="XExcelDataImportButton2" runat="server" Text="匯入"
+                                                    Width="78px"
+                                                    ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False"
+                                                    Height="45px"
+                                                    DataMap="A->BPMFORMDBConnString:FRM022_D1.AsNo;"></aspxform:XExcelDataImportButton>
+                                            </div>--%>
+
+                                            <%--20240119--%>
+                                            <div class="bd-highlight align-self-center">
+                                                <input type="file" multiple="" title="upload" id="fileUpload">
+                                                <%--<input type="button" value="上傳BPM" onclick="uploadExcelByBPM();" />--%>
+                                                <input type="button" value="上傳" onclick="uploadExcelV2();" class="btn btn-secondary" />
+                                            </div>
+                                            <%--20240119--%>
+                                        </div>
                                     </td>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr id="trD1">
+                                <tr id="trD1" name="trD1">
                                     <td class="TBborder bg-yellow col-auto align-middle Border-right-0 d-none" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </td>
@@ -268,6 +309,32 @@
                                                 <aspxform:XTextBox ID="txtStorage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
+                                        <%--新原管理人、新原存放地點--%>
+                                        <div class="row TBborder d-none" runat="server" name="divNewKeepUser">
+                                            <%--新原管理人--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <span class="font-red">*</span>
+                                                <aspxform:XLabel ID="lblNewKeepUserTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <div id="divAtcNewKeepUserData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45">
+                                                    <%-- <div class=" d-flex align-items-center">--%>
+                                                    <uc3:UcAtcNewKeepUser runat="server" ID="UcAtcNewKeepUserInfo" />
+                                                    <%--</div>--%>
+                                                </div>
+                                                <%--<aspxform:XTextBox ID="hidNewKeepUser" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                                <aspxform:XTextBox ID="hidNewKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidNewKeepUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </div>
+                                            <%--新原存放地點--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <span class="font-red">*</span>
+                                                <aspxform:XLabel ID="lblNewStorageTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XTextBox ID="txtNewStorage" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                            </div>
+                                        </div>
                                         <%--其他說明--%>
                                         <div class="row TBborder" runat="server">
                                             <div class="col-2 Title bg-gray ">
@@ -311,6 +378,8 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidTTType" runat="server">
+                <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -351,6 +420,9 @@
                     txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "殘值需為整數！") %>',
                     txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
 
+                    atcNewKeepUserValue: '<%= PageLangs.Get("eform022_validate_atcNewKeepUser", "新管理人為必填！") %>',
+                    txtNewStorageValue: '<%= PageLangs.Get("eform022_validate_txtNewStorage", "新存放地點為必填！") %>',
+
                     D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
                     D1Error1_2_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_1Value", "資產類別已重複！") %>',
                     D1Error1_2_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_2Value", "編號已重複！") %>',
@@ -361,7 +433,7 @@
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
 
                 };
-
+                initAtcAsNoSource();//20240119
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);

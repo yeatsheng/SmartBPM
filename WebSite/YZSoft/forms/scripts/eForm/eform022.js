@@ -1,4 +1,5 @@
-﻿function applyDoTransaction(data, action) {
+﻿var Proj_Name = 'FRM022';
+function applyDoTransaction(data, action) {
 
     var frm022 = data['FormData']['FRM022'];
     var frm022_D1 = data['FormData']['FRM022_D1'];
@@ -73,6 +74,8 @@ function validation(data) {
     $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
     $('#divSelectCoSign .Title').removeClass('font-red');
     $("div[id=gnoD1]").find('span').removeClass('font-red');
+    $("div[id=lblNewKeepUserTitle]").find('span').removeClass('font-red');
+    $("div[id=lblNewStorageTitle]").find('span').removeClass('font-red');
 
     if (frm022['ApplyType'] == '') {
         msg += (validateMsg['ddlApplyTypeValue'] + '\n');
@@ -144,17 +147,25 @@ function validationD1(data) {
             }
         }
 
-        if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
-            msg += (validateMsg['D1Error2Value'] + '\n');
-            $($('#divSelectCoSign .Title')[i]).addClass('font-red');
-            if (msg != '') return msg;
-        } else if (IsNaN(frm022_D1[i]['Leeamt'])) {
+        if (IsNaN(frm022_D1[i]['Leeamt'])) {
             msg += (validateMsg['txtLeeamtIsNaNValue'] + '\n');
-            $($('#lblLeeamtTitle .Title')[i]).addClass('font-red');
+            $($('#lblLeeamtTitle')[i]).addClass('font-red');
             if (msg != '') return msg;
         } else if (frm022_D1[i]['Leeamt'].length > 9) {
             msg += (validateMsg['txtLeeamtValue'] + '\n');
-            $($('#lblLeeamtTitle .Title')[i]).addClass('font-red');
+            $($('#lblLeeamtTitle')[i]).addClass('font-red');
+            if (msg != '') return msg;
+        } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewKeepUser'].length == 0) {
+            msg += (validateMsg['atcNewKeepUserValue'] + '\n');
+            $($('#lblNewKeepUserTitle')[i]).addClass('font-red');
+            if (msg != '') return msg;
+        } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewStorage'].length == 0) {
+            msg += (validateMsg['txtNewStorageValue'] + '\n');
+            $($('#lblNewStorageTitle')[i]).addClass('font-red');
+            if (msg != '') return msg;
+        } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
+            msg += (validateMsg['D1Error2Value'] + '\n');
+            $($('#divSelectCoSign .Title')[i]).addClass('font-red');
             if (msg != '') return msg;
         }
     }
@@ -173,6 +184,8 @@ function validationD1(data) {
 
 function ApplyTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $("div[name='divNewKeepUser']").addClass('d-none');
+    if (val == '5') $("div[name='divNewKeepUser']").removeClass('d-none');
     return true;
 }
 
@@ -183,13 +196,20 @@ function AsTypeValueChange(val, e, target) {
 
 //資產編號明細表 AutoComplete
 function AsNoValueChange(val, e, target) {
-    //明細內自動完成特殊寫法
+    //資產編號-明細內自動完成特殊寫法
     var $tr = $(target).parent().parent();
     var $table = $tr.find('div#divAtcAsNoData table');
     var rowd1Num = $tr.parent().parent().parent().find('#gnoD1 span').html();
     var rowNum = parseInt(rowd1Num) + delCount;
     var realId = TOPCO.resetAutoComplete($table, rowNum);
     if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
+
+    //新管理人-明細內自動完成特殊寫法
+    var $trD1 = $(target).closest('#trD1');
+    var $tableNewKeepUserData = $trD1.find('div#divAtcNewKeepUserData table');
+    var realIdNewKeepUser = TOPCO.resetAutoComplete($tableNewKeepUserData, rowNum);
+    if (realIdNewKeepUser != '') $trD1.find('div#divAtcNewKeepUserData #' + realIdNewKeepUser).removeClass('d-none');
+
 }
 
 //資產編號明細表-填值
@@ -198,36 +218,66 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
         $($this).parent().parent().find('#ddlAsType select').val(row.ASTYPE);
+        $($this).parent().parent().find('#ddlAsType select').prop('disabled', true);
         var text = $($this).parent().parent().find('#ddlAsType select').find('option[value=' + row.ASTYPE + ']').text();
         $($this).parent().parent().find('#hidAsTypeName input').val(text);
 
         $($this).parent().parent().find('#txtAsNo input').val(row.ASNO);
         $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);
+        $($this).parent().parent().find('#txtAsDesc input').prop('disabled', true);
+
         $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT);
+        $($this).parent().parent().find('#txtLeeamt input').prop('disabled', true);
         var getdate = '';
         if (row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
         if (row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);
+        $($this).parent().parent().find('#dtpGetDate input').prop('disabled', true);
+        $($this).parent().parent().find('#dtpGetDate').addClass('yz-xform-field-disabled')
 
         $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);
         $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
+        $($this).parent().parent().find('#txtKeepUserInfo input').prop('disabled', true);
 
         $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);
+        $($this).parent().parent().find('#txtStorage input').prop('disabled', true);
         $($this).parent().find('#txtAsNo input').val('');
-
     } else {
         $($this).parent().parent().find('#ddlAsType select').val('');
+        $($this).parent().parent().find('#ddlAsType select').prop('disabled', false);
         $($this).parent().parent().find('#txtAsNo input').val('');
         $($this).parent().parent().find('#txtAsDesc input').val('');
+        $($this).parent().parent().find('#txtAsDesc input').prop('disabled', false);
         $($this).parent().parent().find('#txtLeeamt input').val('');
+        $($this).parent().parent().find('#txtLeeamt input').prop('disabled', false);
         $($this).parent().parent().find('#dtpGetDate input').val('');
+        $($this).parent().parent().find('#dtpGetDate').removeClass('yz-xform-field-disabled')
         $($this).parent().parent().find('#txtKeepUser input').val('');
         $($this).parent().parent().find('#txtKeepUserName input').val('');
         $($this).parent().parent().find('#txtKeepUserInfo input').val('');
+        $($this).parent().parent().find('#txtKeepUserInfo input').prop('disabled', false);
         $($this).parent().parent().find('#txtStorage input').val('');
+        $($this).parent().parent().find('#txtStorage input').prop('disabled', false);
     }
     UIChange();
+}
+//異動後窗口人員-初始化-切換帶出原始資料控件 AutoComplete
+
+//新管理人明細表-填值
+
+function atcNewKeepUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
+    if (row != null) {
+        $($this).parent().parent().find('#hidNewKeepUser input').val(row.EMPNO);
+        $($this).parent().parent().find('#hidNewKeepUserName input').val(row.EMPNAMEC);
+        //$($this).parent().parent().find('#txtKeepUserInfo input').val(row.EMPNO + ' ' + row.EMPNAMEC);
+    } else {
+        $($this).parent().parent().find('#hidNewKeepUser input').val('');
+        $($this).parent().parent().find('#hidNewKeepUserName input').val('');
+        $($this).parent().parent().find('#txtKeepUserInfo input').val('');
+    }
+    //UIChange();
 }
 //異動後窗口人員-初始化-切換帶出原始資料控件 AutoComplete
 
@@ -253,8 +303,16 @@ function initD1AutoComplete(data) {
             $($("div[id=txtAsNo] ")[i]).find('input').val('');
             $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
         }
-        UIChange();
+        //20240115新管理人
+        var $tableNewKeepUserData = $tr.find('div#divAtcNewKeepUserData table');
+        var realIdNewKeepUser = TOPCO.resetAutoComplete($tableNewKeepUserData, rownum);
+        if (realIdNewKeepUser != '') $tr.find('div#divAtcNewKeepUserData #' + realIdNewKeepUser).removeClass('d-none');
+        $('#tableD1').find('tr #divAtcNewKeepUserData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].NewKeepUser + ' ' + data[i].NewKeepUserName);
+        //20240115
     }
+    UIChange();
+    if (agent['FormTablesByName']['FRM022'].Rows[0].ApplyType == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
+
 
 }
 
@@ -268,14 +326,20 @@ function GetCheckNoAsNo(e) {
         $(e).parent().parent().find('div[id=txtAsNo]').removeClass('bg-light');
         var $target = $(e).closest('#trD1');
         $($target).find('#ddlAsType select').val('');
+        $($target).find('#ddlAsType select').prop('disabled', false);
         $($target).find('#txtAsNo input').val('');
         $($target).find('#txtAsDesc input').val('');
+        $($target).find('#txtAsDesc input').prop('disabled', false);
         $($target).find('#txtLeeamt input').val('');
+        $($target).find('#txtLeeamt input').prop('disabled', false);
         $($target).find('#dtpGetDate input').val('');
+        $($target).find('#dtpGetDate').removeClass('yz-xform-field-disabled')
         $($target).find('#txtKeepUser input').val('');
         $($target).find('#txtKeepUserName input').val('');
         $($target).find('#txtKeepUserInfo input').val('');
+        $($target).find('#txtKeepUserInfo input').prop('disabled', false);
         $($target).find('#txtStorage input').val('');
+        $($target).find('#txtStorage input').prop('disabled', false);
 
     } else {
         $(e).parent().parent().find('div[id=txtAsNo] input').val('');
@@ -293,7 +357,14 @@ function initD1KeepUser(data) {
             $($("div [id=txtKeepUserInfo]")[i]).find('input').val(data[i].ChangedKeepUser);
             $($("div [id=lblKeepUserInfo]")[i]).find('span').text(data[i].ChangedKeepUser);
         }
+        if (data[i].NewKeepUser != '') {
+            var NewKeepUser = data[i].NewKeepUser + ' ' + data[i].NewKeepUserName;
+            $($("div [id=lblNewKeepUserInfo]")[i]).find('span').text(NewKeepUser);
+        }
     }
+    if ($('#hidApplyType input').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
+
+
 }
 //明細表-新增
 function addD1Row() {
@@ -303,6 +374,7 @@ function addD1Row() {
     $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
     $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
     $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
+    if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
     $('#txtLeeamt input').on('blur', function () {
         checkLeeamt(this);
     })
@@ -371,6 +443,12 @@ function formatDate(inputDate) {
     var formattedDate = year + '/' + month + '/' + day;
     return formattedDate;
 }
+function GetNewKeepUserInfo(val, stre, el) {
+
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
+
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
@@ -427,4 +505,260 @@ function checkRepeatAsNo(d) {
         }
     }
     return array.lastIndexOf(true);
+}
+
+
+//20240119
+function initAtcAsNoSource() {
+    //20240119
+    //呼叫API取得資料
+    try {
+        var checkTTDB = $('#hidTTType').val();
+        var Proj_Name = 'FRM022'
+        var atcAsNoCacheName = UcAtcAsNoInfo_atcAsNo_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+        if (checkTTDB == 'True') {
+            var dbData = null;
+            var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
+            var APIPostData = { CoCode: APIcocode };
+            var targetUrl = $('#hidPreSiteURL').val();
+            var APIResultData = getAPIData(targetUrl + '/CommonApi/EIP/GetClassABCAssets?', APIPostData);
+            if (APIResultData != null) dbData = APIResultData.ResponseData;
+
+            var AtcPostData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                cacheName: atcAsNoCacheName,
+                AsNoData: dbData
+            };
+            TOPCO.ajax('../../Handlers/eForm022.ashx?method=initAtcAsNoAPI', AtcPostData);//更換autoComplete data 
+        } else {
+            var AtcPostData = {
+                CoCode: YZSoft.LoginUser.CoCode,
+                cacheName: atcAsNoCacheName,
+                AsNoData: null
+            };
+            TOPCO.ajax('../../Handlers/eForm022.ashx?method=initAtcAsNo', AtcPostData);//更換autoComplete data
+        }
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+
+}
+//20240119 End
+
+//upload 20240119
+//檔案上傳區塊 20240123
+function uploadExcelV2() {
+    var checkTTDB = $('#hidTTType').val();
+    var targetUrl = $('#hidPreSiteURL').val();
+    var form_data = new FormData();
+    var file = $('#fileUpload')[0].files[0];
+    if (file == undefined) {
+        alert('請選擇檔案!');
+        console.log('file null');
+        return;
+    }
+    //傳入檔案與參數
+    form_data.append("CoCode", YZSoft.LoginUser.CoCode);
+    form_data.append("fileToUpload", file);
+
+    var fileName = file.name;
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'POST',
+        url: '../../Handlers/FileUploadHandler.ashx',
+        data: form_data,
+        cache: false,
+        processData: false,
+        contentType: false,
+    }).done(function (data) {//上傳成功
+        console.log(JSON.parse(data));
+        console.log('upload ok');
+        //取得資料後開始進行明細表清理
+        agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();
+        var result = JSON.parse(data);
+        var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
+        var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
+        var APIAsNoList = "'" + aryAsNoList.join("','") + "'";
+        if (checkTTDB == 'True') {
+            //呼叫API
+            var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
+            var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
+            var dbData = getAPIData(targetUrl + '/CommonApi/EIP/GetClassABCAssets?', APIPostData);
+            result['dbData'] = null;
+            if (dbData != null) {
+                result['dbData'] = dbData.ResponseData;
+            }
+            setAtcAsNoV2(result);
+            console.log('')
+        } else {// call service 
+            setAtcAsNoV2(result)
+        }
+        //確認是否呼叫API End 20240122
+    }).fail(function () {
+        console.log('upload file');
+    });
+    TOPCO.showLoading(false);
+}
+function setAtcAsNoV2(sourceData) {
+    var excelSheetName = Object.keys(sourceData['rawData'])[0];//取第一個sheetName
+    var rawData = sourceData['rawData'][excelSheetName];
+    var dbData = sourceData['dbData'];
+
+    for (var i = 0; i < rawData.length; i++) {
+
+        //依照上傳筆數新增BPM畫面上的明細表與事件
+        var $trCount = $($('tr[name=trD1]')).length
+        if ($trCount < rawData.length) {
+            var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
+            grid.appendBlock(0);//增加1行明細
+            $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
+            $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
+            $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
+            $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
+            if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
+            $('#txtLeeamt input').on('blur', function () {
+                checkLeeamt(this);
+            })
+        }
+
+        var thisRow = null;//當次db資料
+        var checkCount = 0;
+        for (var j = 0; j < dbData.length; j++) {
+            if (i == 0) {//避免多種回傳資料大小寫不一致問題
+                //強制轉大寫
+                dbData[j] = objConvertToUpper(dbData[j]);
+            }
+            if (rawData[i]['A'] == dbData[j]['ASNO']) {
+                checkCount++;
+                thisRow = dbData[j];
+            }
+        }
+        console.log(dbData);
+        //填入BPM明細表畫面
+        var dbType = false;
+        //判斷是否有資料庫資料,如果為否則使用填入上傳的資產編號
+        if (checkCount > 0) {
+            dbType = true;
+        } else {
+            thisRow = rawData[i];
+        }
+        setValueDetail(dbType, thisRow, i)
+    }
+
+}
+
+//填入BPM明細表畫面
+//dbType: true(將資料填入各欄位) ，false(僅填入資產編號)
+//dbRow:當前資料
+//i:當前位置
+function setValueDetail(dbType, dbRow, i) {
+    var targetID = $($('tr[name=trD1]')[i]);
+    if (dbType) {
+        console.log(dbRow);
+        //有部分欄位短缺或是null該開啟欄位填寫還是? 20240122
+        $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(dbRow.ASNO);
+        //$($("input[name=chkCheckNoAsNo] ")[i]).prop('checked',  dbRow.CheckNoAsNo);
+        $(targetID).find('#ddlAsType select').val(dbRow.ASTYPE);
+        $(targetID).find('#ddlAsType select').prop('disabled', true);
+        var text = $(targetID).find('#ddlAsType select').find('option[value=' + dbRow.ASTYPE + ']').text();
+        $(targetID).find('#hidAsTypeName input').val(text);
+
+        $(targetID).find('#txtAsNo input').val(dbRow.ASNO);
+        $(targetID).find('#txtAsDesc input').val(dbRow.ASDESC);
+        $(targetID).find('#txtAsDesc input').prop('disabled', true);
+
+        $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT);
+        $(targetID).find('#txtLeeamt input').prop('disabled', true);
+        var getdate = '';
+        if (dbRow.GETDATE != null && dbRow.GETDATE.length == 8) getdate = formatDate(dbRow.GETDATE);
+        if (dbRow.GETDATE != null && dbRow.GETDATE.length >= 9) getdate = formatDate(dbRow.GETDATE.substring(0, 9).trim());
+        $(targetID).find('#dtpGetDate input').val(getdate);
+        $(targetID).find('#dtpGetDate input').prop('disabled', true);
+
+        $(targetID).find('#txtKeepUser input').val(dbRow.KEEPUSER);
+        $(targetID).find('#txtKeepUserName input').val(dbRow.KEEPUSERNAME);
+        $(targetID).find('#txtKeepUserInfo input').val(dbRow.KEEPUSER + ' ' + dbRow.KEEPUSERNAME);
+        $(targetID).find('#txtKeepUserInfo input').prop('disabled', true);
+
+        $(targetID).find('#txtStorage input').val(dbRow.STORAGE);
+        $(targetID).find('#txtStorage input').prop('disabled', true);
+        $(targetID).find('#txtAsNo input').val('');
+
+    } else {
+        $($("input[name=chkCheckNoAsNo] ")[i]).prop('checked', true);
+        $(targetID).find('#txtAsNo input').prop('disabled', false);
+        GetCheckNoAsNo($($("input[name=chkCheckNoAsNo] ")[i]));
+        $(targetID).find('#txtAsNo input').val(dbRow.A);
+    }
+}
+
+
+//資料表轉大寫 ok
+function objConvertToUpper(obj) {
+    var newobj = null;
+    var keys = Object.keys(obj);
+    for (var i = 0; i < keys.length; i++) {
+        var oldKey = keys[i];
+        if (obj.hasOwnProperty(oldKey) && oldKey != oldKey.toString().toUpperCase()) {
+            obj[oldKey.toString().toUpperCase()] = obj[oldKey];
+            delete obj[oldKey];
+        }
+    }
+    return obj;
+}
+
+///呼叫API共用JS
+function getAPIData(url, APIPostData) {
+    try {
+        APIResultData = null;
+        var async = false;
+        $.ajax({
+            type: 'POST',
+            url: url,
+            async: async,
+            contentType: 'application/json',
+            data: JSON.stringify(APIPostData),
+            success: function (result) {
+                try {
+                    var data = TOPCO.jsonStringToObj(result);
+                    if (data.success !== undefined && !data.success) {
+                        alert(data.errorMessage);
+                        return;
+                    }
+                    if (data.ResponseNo == '0000') {
+                        if (data.ResponseData != null) {
+                            APIResultData = data;
+                        } else {//API錯誤
+                            APIResultData = null;
+                            var msgResult = data.ResponseNa;
+                            var msg = Proj_Name + ': ' + 'GetClassABCAssets' + ': ' + msgResult;
+                            TOPCO.log(TOPCO.LogLevel.Information, msg);
+                        }
+                    } else {//連線錯誤
+                        APIResultData = null;
+                        var msgResult = JSON.stringify(data);
+                        var msg = Proj_Name + ': ' + 'GetClassABCAssets' + ': ' + msgResult;
+                        TOPCO.log(TOPCO.LogLevel.Information, msg);
+                    }
+                } catch (e) {
+                    APIResultData = null;
+                    var msg = Proj_Name + ': ' + 'GetClassABCAssets' + ': ' + e.ErrorMessage + '\r\n' + e.stack;
+                    TOPCO.log(TOPCO.LogLevel.Information, msg);
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                APIResultData = null;
+                //var msg = Proj_Name + ': ' + 'GetClassABCAssets' + ': ' + textStatus + '\r\n' + errorThrown;
+                //TOPCO.log(TOPCO.LogLevel.Information, msg);
+                return;
+            }
+        });
+    } catch (ex) {
+        APIResultData = null;
+        var msg = Proj_Name + ': ' + 'GetClassABCAssets' + ': ' + ex.ErrorMessage + '\r\n' + ex.stack;
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return APIResultData;
 }

@@ -268,63 +268,132 @@ public class FRM022Service
         }
         return dt;
     }
-    //呼叫api
-    public DataTable GetAsNoByTT(string cocode, out string msg)
+    ////呼叫api
+    //public DataTable GetAsNoByTT(string cocode, out string msg)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    msg = string.Empty;
+    //    DataTable dt = new DataTable();
+    //    List<string> list = new List<string>();
+    //    var result = string.Empty;
+    //    string Proj_Name = "FRM022";
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetClassABCAssets");
+    //    object postdata = new { CoCode = cocode.PadRight(3, 'X') };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].ToString() == "0000")
+    //                {
+    //                    if (data["ResponseData"] != null)
+    //                    {
+    //                        var responsedata = data["ResponseData"].ToString();
+    //                        dt = JsonConvert.DeserializeObject<DataTable>(responsedata);
+    //                        msg = string.Empty;
+    //                    }
+    //                }
+    //                else//API錯誤
+    //                {
+    //                    dt = null;
+    //                    msg = result;
+    //                    _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
+    //                }
+    //            }
+    //        }///連線相關錯誤
+    //        else
+    //        {
+    //            dt = null;
+    //            msg = result;
+    //            _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        dt = null;
+    //        _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}\r\n {3}", Proj_Name, "GetClassABCAssets", ex.Message, ex.StackTrace));
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：所花費時間為：{2}毫秒", Proj_Name, "GetClassABCAssets", stopwatch.ElapsedMilliseconds));
+    //    return dt;
+    //}
+
+    /// <summary>
+    ///取得人員資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetNewKeepUser()
     {
-        var stopwatch = Stopwatch.StartNew();
-        msg = string.Empty;
         DataTable dt = new DataTable();
-        List<string> list = new List<string>();
-        var result = string.Empty;
-        string Proj_Name = "FRM022";
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetClassABCAssets");
-        object postdata = new { CoCode = cocode.PadRight(3, 'X') };
-        try
         {
-            var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].ToString() == "0000")
-                    {
-                        if (data["ResponseData"] != null)
-                        {
-                            var responsedata = data["ResponseData"].ToString();
-                            dt = JsonConvert.DeserializeObject<DataTable>(responsedata);
-                            msg = string.Empty;
-                        }
-                    }
-                    else//API錯誤
-                    {
-                        dt = null;
-                        msg = result;
-                        _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
-                    }
-                }
-            }///連線相關錯誤
-            else
-            {
-                dt = null;
-                msg = result;
-                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}", Proj_Name, "GetClassABCAssets", result));
+                //var sqlParamsByFormCocode = new { cocode = cocode };
+                var sqlByFormCocode = string.Format(@"
+                select distinct empno,empnamec, (empno || ' ' || empnamec) as formattext from 
+                (
+                    select distinct c.*, row_number() over(partition by c.empno order by c.cocode asc) n 
+                    from(
+                        select distinct a.cocode,a.empno,a.empnamec,a.empnamee
+                        from jps.dcd003$master a
+                        inner join jps.dcd001$master b on a.cocode=b.cocode
+                        where a.cocode not in ('C') and b.eip_active='Y' 
+                                and a.quitdate is null 
+                                and instr(a.EMPNO, '$') = 0 and instr(a.EMPNO, '!') = 0 and instr(a.EMPNO, '*') = 0 
+                                and instr(a.EMPNO, '#') = 0 and instr(a.EMPNO, '?') = 0 and instr(a.EMPNO, '@') = 0
+                    ) c
+                ) d
+
+                                                 ");
+                dt = ee.ExecuteDataTable(sqlByFormCocode, null);
             }
         }
-        catch (Exception ex)
-        {
-            dt = null;
-            _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}\r\n {3}", Proj_Name, "GetClassABCAssets", ex.Message, ex.StackTrace));
-        }
+        return dt;
+    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：所花費時間為：{2}毫秒", Proj_Name, "GetClassABCAssets", stopwatch.ElapsedMilliseconds));
+    /// <summary>
+    ///取得特定資產編號的資產資料的SQL,
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetAsNo(string cocode, string[] aryAsNo)
+    {
+        DataTable dt = new DataTable();
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            {
+                string strAsNo = string.Join("','", aryAsNo);
+                strAsNo = string.Format("'{0}'", strAsNo);
+                var sqlParams = new
+                {
+                    cocode = cocode
+                };
+                var sql = string.Format(@"
+                            select a.cocode, a.astype, a.asno, a.asdesc, a.getdate, 
+		                            a.leeamt, a.keepuser, b.empnamec keepusername, a.storage  
+                            from dfx011 a
+                            left join dcd003 b on a.cocode = b.cocode and a.keepuser = b.empno 
+                            where a.asstatus = '0' and a.astype in ('A', 'B', 'C') and a.cocode =:cocode
+                                  and a.asno in (:asno) 
+                            order by a.storage, a.glsort, a.asno
+
+                                    ");
+                sql = sql.Replace(":asno", strAsNo);
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
         return dt;
     }
     #endregion
+
 
 }
