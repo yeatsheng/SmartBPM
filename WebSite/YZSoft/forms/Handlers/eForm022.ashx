@@ -12,6 +12,7 @@ using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 using System.Data;
+using Newtonsoft.Json.Linq;
 
 public class eForm022 : YZServiceHandler
 {
@@ -74,6 +75,20 @@ public class eForm022 : YZServiceHandler
     }
 
     #region UI Data
+    //autoComplete呼叫serivce重新取得來源資料
+    public object GetTTType(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        BizDCD bizDCD = new BizDCD();
+        string TTtype = bizDCD.GetTT_CocodeScope(yzReq.GetString("CoCode")).ToString();
+        var result = new
+        {
+            Result = TTtype
+        };
+        return result;
+    }
+
+
     //autoComplete呼叫serivce重新取得來源資料
     public void initAtcAsNoAPI(HttpContext context)
     {

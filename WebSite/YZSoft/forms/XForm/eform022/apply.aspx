@@ -210,14 +210,10 @@
                                                     Height="45px"
                                                     DataMap="A->BPMFORMDBConnString:FRM022_D1.AsNo;"></aspxform:XExcelDataImportButton>
                                             </div>--%>
-
-                                            <%--20240119--%>
                                             <div class="bd-highlight align-self-center">
                                                 <input type="file" multiple="" title="upload" id="fileUpload">
-                                                <%--<input type="button" value="上傳BPM" onclick="uploadExcelByBPM();" />--%>
-                                                <input type="button" value="上傳" onclick="uploadExcelV2();" class="btn btn-secondary" />
+                                                <input type="button" value="上傳" onclick="uploadExcel();" class="btn btn-secondary p-2" />
                                             </div>
-                                            <%--20240119--%>
                                         </div>
                                     </td>
                                 </tr>
@@ -431,9 +427,13 @@
                     D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
                     D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
+                    fileUploadValue: '<%= PageLangs.Get("eform022_validate_fileUploadValue", "匯入內容的格式錯誤，請參考“資產匯入範例下載”的內容格式！") %>',
 
                 };
-                initAtcAsNoSource();//20240119
+                if (agent['FormTablesByName']['APP_EFORM_COMMON'].Rows.length > 0) {
+                    initGetTTtype(agent['FormTablesByName']['APP_EFORM_COMMON'].Rows);
+                } 
+                initAtcAsNoSource(); 
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);

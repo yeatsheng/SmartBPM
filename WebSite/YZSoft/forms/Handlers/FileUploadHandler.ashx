@@ -68,27 +68,7 @@ public class FileUploadHandler : IHttpHandler
                 int dataRowIndex = 2;
                 //bool ignoreCellException = true;//是否忽略欄位是null
                 DataSet ds = LoadExcel(file.InputStream, fileName, titleRowIndex - 1, dataRowIndex - 1, true);
-
-                ////查詢自動完成(資料庫)確認是否有資產資料
-                ////需判斷CoCode來確認連線資料庫
-                //List<string> AsNo = new List<string>();
-                //IEnumerable<string> asnos;
-                //int index = 0;
-                //foreach (DataTable dataTable in ds.Tables)
-                //{
-                //    asnos = dataTable.AsEnumerable().Select(x => x["AsNo"].ToString()).Distinct();
-                //    for (int i = 0; i < dataTable.Rows.Count; i++)
-                //    {
-                //        AsNo.Add(dataTable.Rows[i]["A"].ToString());//取得A欄位資料
-                //    }
-                //    index++;
-                //}
-
-                //DataTable dt = _frmSrv.GetAsNo(cocode, AsNo.ToArray());
-
-
-
-
+ 
                 // 回傳上傳成功資訊
                 var Result = new
                 {

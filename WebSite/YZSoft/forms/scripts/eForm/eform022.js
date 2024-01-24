@@ -149,23 +149,19 @@ function validationD1(data) {
 
         if (IsNaN(frm022_D1[i]['Leeamt'])) {
             msg += (validateMsg['txtLeeamtIsNaNValue'] + '\n');
-            $($('#lblLeeamtTitle')[i]).addClass('font-red');
+            $($("div[id=lblLeeamtTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if (frm022_D1[i]['Leeamt'].length > 9) {
             msg += (validateMsg['txtLeeamtValue'] + '\n');
-            $($('#lblLeeamtTitle')[i]).addClass('font-red');
+            $($("div[id=lblLeeamtTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewKeepUser'].length == 0) {
             msg += (validateMsg['atcNewKeepUserValue'] + '\n');
-            $($('#lblNewKeepUserTitle')[i]).addClass('font-red');
+            $($("div[id=lblNewKeepUserTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewStorage'].length == 0) {
             msg += (validateMsg['txtNewStorageValue'] + '\n');
-            $($('#lblNewStorageTitle')[i]).addClass('font-red');
-            if (msg != '') return msg;
-        } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
-            msg += (validateMsg['D1Error2Value'] + '\n');
-            $($('#divSelectCoSign .Title')[i]).addClass('font-red');
+            $($("div[id=lblNewStorageTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         }
     }
@@ -177,6 +173,10 @@ function validationD1(data) {
     } else if ($('#hidBpStation').val() == '' && checkIndexAsNo != -1) {//其他申請類別，檢查資產編號是否重複
         msg += (validateMsg['D1Error1_1Value'] + (checkIndexAsNo + 1) + validateMsg['D1Error1_2_2Value'] + '\n');
         $($("div[id=gnoD1]")[checkIndexAsNo]).find('span').addClass('font-red');
+        if (msg != '') return msg;
+    } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
+        msg += (validateMsg['D1Error2Value'] + '\n');
+        $($('#divSelectCoSign .Title')).addClass('font-red');
         if (msg != '') return msg;
     }
     return msg;
@@ -507,8 +507,15 @@ function checkRepeatAsNo(d) {
     return array.lastIndexOf(true);
 }
 
-
-//呼叫API取得資料
+//取得連線至API或資料庫資訊(避免暫存時登入者cocode與表單有差異)
+function initGetTTtype(data) {
+    var formCoCode = data[0].Cocode;
+    var TTResult = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetTTType&CoCode=' + formCoCode);
+    if (TTResult['Result'] != null && TTResult['Result'] == 'True') {
+        $('#hidTTType').val('True');
+    }
+}
+//呼叫API取得資料並變更autoComplete資料來源
 function initAtcAsNoSource() {
 
     try {
@@ -544,10 +551,8 @@ function initAtcAsNoSource() {
 
 }
 
-
-
 //檔案上傳區塊  
-function uploadExcelV2() {
+function uploadExcel() {
     var checkTTDB = $('#hidTTType').val();
     var targetUrl = $('#hidPreSiteURL').val();
     var form_data = new FormData();
@@ -577,11 +582,26 @@ function uploadExcelV2() {
         agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();
         var result = JSON.parse(data);
         var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
-        var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
-        var APIAsNoList = aryAsNoList.join(",");
         //呼叫API參數
+        var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
+        if (aryAsNoList.length == 0 ||
+            (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
+        ) {//上傳檔案無短缺A欄位或格式錯誤
+            alert(validateMsg['fileUploadValue']);
+            var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
+            grid.appendBlock(0);//增加1行明細
+            $('#tableD1').find('td[name="divGno"]').addClass('d-none');
+            $('#tableD1').find('td[name="divDel"]').addClass('d-none');
+            $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
+            $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
+            if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
+            $('#txtLeeamt input').on('blur', function () {
+                checkLeeamt(this);
+            })
+            return;
+        }
+        var APIAsNoList = aryAsNoList.join(",");
         result['dbData'] = null;
-
         if (checkTTDB == 'True') {
             var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
             var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
@@ -589,7 +609,7 @@ function uploadExcelV2() {
             if (dbData != null) {
                 result['dbData'] = dbData.ResponseData;
             }
-            setAtcAsNoV2(result);
+            initBPMDetail(result);
         } else {// call service 
             var APIcocode = YZSoft.LoginUser.CoCode;
             var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
@@ -597,14 +617,15 @@ function uploadExcelV2() {
             if (dbData != null) {
                 result['dbData'] = dbData;
             }
-            setAtcAsNoV2(result)
+            initBPMDetail(result)
         }
     }).fail(function () {
-        console.log('upload file');
+        return;
     });
     TOPCO.showLoading(false);
 }
-function setAtcAsNoV2(sourceData) {
+//重新初始化BPM明細表控件與事件
+function initBPMDetail(sourceData) {
     var excelSheetName = Object.keys(sourceData['rawData'])[0];//取第一個sheetName
     var rawData = sourceData['rawData'][excelSheetName];
     var dbData = sourceData['dbData'];
@@ -662,7 +683,6 @@ function setValueDetail(dbType, dbRow, i) {
         console.log(dbRow);
 
         $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(dbRow.ASNO);
-        //$($("input[name=chkCheckNoAsNo] ")[i]).prop('checked',  dbRow.CheckNoAsNo);
         $(targetID).find('#ddlAsType select').val(dbRow.ASTYPE);
         $(targetID).find('#ddlAsType select').prop('disabled', true);
         var text = $(targetID).find('#ddlAsType select').find('option[value=' + dbRow.ASTYPE + ']').text();
@@ -679,6 +699,7 @@ function setValueDetail(dbType, dbRow, i) {
         if (dbRow.GETDATE != null && dbRow.GETDATE.length >= 9) getdate = formatDate(dbRow.GETDATE.substring(0, 9).trim());
         $(targetID).find('#dtpGetDate input').val(getdate);
         $(targetID).find('#dtpGetDate input').prop('disabled', true);
+        $(targetID).find('#dtpGetDate').addClass('yz-xform-field-disabled')
 
         $(targetID).find('#txtKeepUser input').val(dbRow.KEEPUSER);
         $(targetID).find('#txtKeepUserName input').val(dbRow.KEEPUSERNAME);
@@ -694,18 +715,20 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#txtAsNo input').prop('disabled', false);
         GetCheckNoAsNo($($("input[name=chkCheckNoAsNo] ")[i]));
         $(targetID).find('#txtAsNo input').val(dbRow.A);
+        $(targetID).find('#dtpGetDate').removeClass('yz-xform-field-disabled')
     }
 }
 
-
-//資料表轉大寫 ok
+//資料表轉大寫,並處理資料內容
 function objConvertToUpper(obj) {
     var newobj = null;
     var keys = Object.keys(obj);
     for (var i = 0; i < keys.length; i++) {
         var oldKey = keys[i];
         if (obj.hasOwnProperty(oldKey) && oldKey != oldKey.toString().toUpperCase()) {
-            obj[oldKey.toString().toUpperCase()] = obj[oldKey];
+            var Value = obj[oldKey];//如果無資料則預設空白;
+            if (obj[oldKey] == null) Value = '';
+            obj[oldKey.toString().toUpperCase()] = Value;
             delete obj[oldKey];
         }
     }
