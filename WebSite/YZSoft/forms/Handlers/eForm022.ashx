@@ -74,6 +74,7 @@ public class eForm022 : YZServiceHandler
     }
 
     #region UI Data
+    //autoComplete呼叫serivce重新取得來源資料
     public void initAtcAsNoAPI(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -86,7 +87,7 @@ public class eForm022 : YZServiceHandler
         HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
     }
 
-    //autoComplete呼叫API
+    //autoComplete呼叫serivce重新取得來源資料
     public void initAtcAsNo(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -96,6 +97,15 @@ public class eForm022 : YZServiceHandler
         HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
     }
 
+    public DataTable GetAsNo(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<AsNo>();
+        dt = _frmSrv.GetAsNo(formData.CoCode, formData.AsNoList);
+        return dt;
+    }
+    //解析ListToDataTable
     static DataTable ConvertListToDataTable(List<AtcAsNo> list)
     {
         DataTable table = new DataTable();
@@ -122,6 +132,8 @@ public class eForm022 : YZServiceHandler
 
         return table;
     }
+
+
     #endregion
 
 

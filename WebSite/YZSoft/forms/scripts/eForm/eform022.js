@@ -303,12 +303,12 @@ function initD1AutoComplete(data) {
             $($("div[id=txtAsNo] ")[i]).find('input').val('');
             $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
         }
-        //20240115新管理人
+
         var $tableNewKeepUserData = $tr.find('div#divAtcNewKeepUserData table');
         var realIdNewKeepUser = TOPCO.resetAutoComplete($tableNewKeepUserData, rownum);
         if (realIdNewKeepUser != '') $tr.find('div#divAtcNewKeepUserData #' + realIdNewKeepUser).removeClass('d-none');
         $('#tableD1').find('tr #divAtcNewKeepUserData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].NewKeepUser + ' ' + data[i].NewKeepUserName);
-        //20240115
+
     }
     UIChange();
     if (agent['FormTablesByName']['FRM022'].Rows[0].ApplyType == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
@@ -508,10 +508,9 @@ function checkRepeatAsNo(d) {
 }
 
 
-//20240119
+//呼叫API取得資料
 function initAtcAsNoSource() {
-    //20240119
-    //呼叫API取得資料
+
     try {
         var checkTTDB = $('#hidTTType').val();
         var Proj_Name = 'FRM022'
@@ -544,10 +543,10 @@ function initAtcAsNoSource() {
     }
 
 }
-//20240119 End
 
-//upload 20240119
-//檔案上傳區塊 20240123
+
+
+//檔案上傳區塊  
 function uploadExcelV2() {
     var checkTTDB = $('#hidTTType').val();
     var targetUrl = $('#hidPreSiteURL').val();
@@ -579,22 +578,27 @@ function uploadExcelV2() {
         var result = JSON.parse(data);
         var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
         var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
-        var APIAsNoList = "'" + aryAsNoList.join("','") + "'";
+        var APIAsNoList = aryAsNoList.join(",");
+        //呼叫API參數
+        result['dbData'] = null;
+
         if (checkTTDB == 'True') {
-            //呼叫API
             var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
             var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
             var dbData = getAPIData(targetUrl + '/CommonApi/EIP/GetClassABCAssets?', APIPostData);
-            result['dbData'] = null;
             if (dbData != null) {
                 result['dbData'] = dbData.ResponseData;
             }
             setAtcAsNoV2(result);
-            console.log('')
         } else {// call service 
+            var APIcocode = YZSoft.LoginUser.CoCode;
+            var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
+            var dbData = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetAsNo', APIPostData);
+            if (dbData != null) {
+                result['dbData'] = dbData;
+            }
             setAtcAsNoV2(result)
         }
-        //確認是否呼叫API End 20240122
     }).fail(function () {
         console.log('upload file');
     });
@@ -656,7 +660,7 @@ function setValueDetail(dbType, dbRow, i) {
     var targetID = $($('tr[name=trD1]')[i]);
     if (dbType) {
         console.log(dbRow);
-        //有部分欄位短缺或是null該開啟欄位填寫還是? 20240122
+
         $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(dbRow.ASNO);
         //$($("input[name=chkCheckNoAsNo] ")[i]).prop('checked',  dbRow.CheckNoAsNo);
         $(targetID).find('#ddlAsType select').val(dbRow.ASTYPE);
