@@ -412,6 +412,25 @@ public class FRM119Service
                                     ");
 
                         ee.Query<string>(sql_Insert_FRM118_R2, sqlParams_Insert_FRM118_R2);
+
+                        //新增核准人員執行之作業範圍資料(FRM118_R2_D1)：若已有核准人員資料，刪除此核准人員的執行之作業範圍所有資料並重新新增資料
+                        //刪除FRM118_R2_D1 多筆
+                        var sqlParams_Del_FRM118_D2_R1 = new
+                        {
+                            B2BUrl = B2BUrl,
+                            AccountName = AccountName,
+                            SubAccountName = SubAccountName,
+                            PermitCoCode = formData.APP_EFORM_COMMON.Cocode,
+                            PermitDeptNo = formData.FRM119_D3[i].ChangeContactDeptNo,
+                            PermitEmpNo = formData.FRM119_D3[i].ChangeContactEmpNo,
+                        };
+                        var sql_Del_FRM118_D2_R1 = string.Format(@"
+                               DELETE [TOPCO_BPM].[dbo].[FRM118_R2_D1] 
+                               WHERE B2BUrl = @B2BUrl AND  AccountName = @AccountName AND SubAccountName = @SubAccountName
+		                                AND PermitCoCode = @PermitCoCode AND PermitDeptNo = @PermitDeptNo AND PermitEmpNo = @PermitEmpNo
+                                    ");
+
+                        ee.Query<string>(sql_Del_FRM118_D2_R1, sqlParams_Del_FRM118_D2_R1);
                         //增核准人員執行之作業範圍資料(FRM118_R2_D1)
                         DataTable data = new DataTable();
                         for (int j = 0; j < formData.FRM119_D2.Count; j++)
