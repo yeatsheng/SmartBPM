@@ -57,52 +57,130 @@ public class Shared : YZServiceHandler
     /// <returns></returns>
     public object DeleteForm(HttpContext context)
     {
+
         var yzReq = new YZRequest(context);
         var data = yzReq.GetFromPostData<HandleFormModel>();
+        LoginUser = new TAMService(context).LoginUser;
+
+        #region 刪除暫存表單
+        if (!string.IsNullOrEmpty(data.dfaftid) && !data.taskid.HasValue && !data.stepid.HasValue)
+        {
+            var isSuccess = _bpmSrv.DeleteDraft(data.dfaftid);
+            var msg = isSuccess ? PageLangs.Get("DeleteFormMsg2", "刪除成功") : PageLangs.Get("DeleteFormMsg1", "刪除表單失敗");
+            return new HandlerResultModel
+            {
+                success = isSuccess,
+                msg = msg
+            };
+        }
+        #endregion
+
+        if (!data.taskid.HasValue || !data.stepid.HasValue)
+        {
+            var info = "刪除表單失敗：無完整對應資料可以進行處理 ";
+            if (data.taskid.HasValue) info += string.Format("taskid:{0} ", data.taskid.Value);
+            if (data.stepid.HasValue) info += string.Format("stepid:{0} ", data.stepid.Value);
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, info);
+            return new HandlerResultModel
+            {
+                msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+            };
+        }
+
+        var stepInfo = _bpmSrv.GetProcStep(data.taskid.Value, data.stepid.Value);
+
+        if (stepInfo.OwnerAccount != LoginUser.UserID && stepInfo.AgentAccount != LoginUser.UserID && stepInfo.ConsignOwnerAccount != LoginUser.UserID)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}刪除表單失敗：非表單當前簽核人員", LoginUser.UserID));
+            return new HandlerResultModel
+            {
+                msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+            };
+        }
+
+        if (stepInfo == null)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}刪除表單失敗：查無對應表單流程資料 taskid:{1},stepid:{2}", LoginUser.UserID, data.taskid.Value, data.stepid.Value));
+            return new HandlerResultModel
+            {
+                msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+            };
+        }
 
         using (var conn = _bpmClientSrv.GetConnection())
         {
-            if (data.taskid.HasValue)
+            var bpmProc = new BPM.Client.BPMProcess();
+            bpmProc.Load(conn, stepInfo.ProcessName, Version.Parse(stepInfo.ProcessVersion));
+
+            var matchNode = bpmProc.Nodes.FirstOrDefault(x => x.Name == stepInfo.NodeName);
+
+            if (matchNode == null)
             {
-                try
+                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}刪除表單失敗：抓取不到對應的流程檔案節點資訊 taskid:{1},stepid:{2},ProcessName:{3},Version:{4},NodeName:{5}"
+                    , LoginUser.UserID, data.taskid.Value, data.stepid.Value, stepInfo.ProcessName, stepInfo.ProcessVersion, stepInfo.NodeName));
+                return new HandlerResultModel
                 {
-                    _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
-                }
-                catch (BPM.BPMException bpmEx)
-                {
-                    switch (bpmEx.ExceptionType)
-                    {
-                        case BPM.BPMExceptionType.TaskDeleteErrPermDenied:
-                            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, bpmEx, string.Format("{0}刪除表單失敗，啟用共用帳號協助刪除", conn.UID));
-                            using (var svConn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
-                            {
-                                _bpmClientSrv.HandleTask(svConn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
-                            }
-                            break;
-                        default:
-                            throw bpmEx;
-                    }
-                }
-
-                try
-                {
-                    _sharedSrv.DoExtAfterFormDelete(data.taskid.Value);
-                }
-                catch (Exception ex)
-                {
-                    _bpmSrv.CancelDelete(data.taskid.Value);
-                    throw ex;
-                }
-                return null;
-
+                    msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+                };
             }
 
-            if (!string.IsNullOrEmpty(data.dfaftid))
+            var jsonPermission = Newtonsoft.Json.Linq.JValue.FromObject(matchNode).Value<Newtonsoft.Json.Linq.JArray>("Permision");
+            var nodePermission = YZJsonHelper.JsonDeserialize<List<string>>(jsonPermission.ToString());
+
+            if (!nodePermission.Contains("Abort") && !nodePermission.Contains("Delete"))
             {
-                _bpmClientSrv.DeleteDraft(conn, data.dfaftid);
+                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}刪除表單失敗：該關卡沒有開啟刪除設定 taskid:{1},stepid:{2},ProcessName:{3},Version:{4},NodeName:{5}"
+                   , LoginUser.UserID, data.taskid.Value, data.stepid.Value, stepInfo.ProcessName, stepInfo.ProcessVersion, stepInfo.NodeName));
+                return new HandlerResultModel
+                {
+                    msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+                };
             }
+
+            #region 刪除表單任務
+            try
+            {
+                _bpmClientSrv.HandleTask(conn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+            }
+            catch (BPM.BPMException bpmEx)
+            {
+                switch (bpmEx.ExceptionType)
+                {
+                    case BPM.BPMExceptionType.TaskDeleteErrPermDenied:
+                        _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, bpmEx, string.Format("{0}刪除表單({1})失敗，啟用共用帳號協助刪除", LoginUser.UserID, data.taskid.Value));
+                        using (var svConn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
+                        {
+                            _bpmClientSrv.HandleTask(svConn, data.taskid.Value, Topco.Utility.Services.TaskAction.Delete);
+                        }
+                        break;
+                    default:
+                        throw bpmEx;
+                }
+            }
+            #endregion
         }
-        return null;
+
+        #region 刪除表單後，需要額外做的資料異動處理
+        try
+        {
+            _sharedSrv.DoExtAfterFormDelete(data.taskid.Value);
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, string.Format("{0}刪除表單後，額外做的資料異動處理失敗 taskid:{1}", LoginUser.UserID, data.taskid.Value));
+            _bpmSrv.CancelDelete(data.taskid.Value);
+            return new HandlerResultModel
+            {
+                msg = PageLangs.Get("DeleteFormMsg1", "刪除表單失敗")
+            };
+        }
+        #endregion
+
+        return new HandlerResultModel
+        {
+            success = true,
+            msg = PageLangs.Get("DeleteFormMsg2", "刪除成功")
+        };
     }
     /// <summary>
     /// 設定關卡補充資訊
