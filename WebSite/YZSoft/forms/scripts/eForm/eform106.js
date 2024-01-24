@@ -11,11 +11,20 @@ window.onload = function () {
         });
     });
 
-    // 禁用
-    var ddlPriority = document.getElementById('ext-element-6');
-    if (ddlPriority !== null) {
-        ddlPriority.disabled = true;
-    }
+    //// 获取下拉列表元素
+    //var ddlPriority = document.getElementById("uceFormApplyInfoHR1_ddlPriority");
+
+    //// 禁用点击事件
+    //ddlPriority.addEventListener("click", function (event) {
+    //    event.preventDefault();
+    //});
+
+
+    //// 禁用
+    //var ddlPriority = document.getElementById('ext-element-6');
+    //if (ddlPriority !== null) {
+    //    ddlPriority.disabled = true;
+    //}
 
     //debugger;
     ////1211新增,退件控卡內容無法變更，新增退件可上傳附檔

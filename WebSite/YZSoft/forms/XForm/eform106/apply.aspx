@@ -898,7 +898,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301212003"></script>
+    <script src="../../scripts/eForm/eform106.js?202301212004"></script>
 
     <style>
         .XLabel46Style {
@@ -3219,12 +3219,12 @@
 
                 };
 
-                debugger;
-                // 禁用
-                var ddlPriority = document.getElementById('ext-element-6');
-                if (ddlPriority !== null) {
-                    ddlPriority.disabled = true;
-                }
+                //debugger;
+                //// 禁用
+                //var ddlPriority = document.getElementById('ext-element-6');
+                //if (ddlPriority !== null) {
+                //    ddlPriority.disabled = true;
+                //}
             });
 
             TOPCO.FnBeforeDraft = function (data) {
@@ -3244,6 +3244,8 @@
             //};
             TOPCO.FnsReady.push(function () {
                 debugger;
+                $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
+
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 //1211新增
