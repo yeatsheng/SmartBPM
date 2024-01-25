@@ -113,7 +113,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204015"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204016"></script>
 </head>
 <body>
     <form runat="server">
@@ -325,6 +325,7 @@
                 validateMsg = {
                     ddlApplyTypeValue: '<%= PageLangs.Get("eform022_validate_ddlApplyType", "申請類別為必填！") %>',
                     txtTopicValue: '<%= PageLangs.Get("eform022_validate_txtTopic", "主旨為必填！") %>',
+
                     txtContentValue: '<%= PageLangs.Get("eform022_validate_txtContent", "說明為必填！") %>',
 
                     atcAsNoTitleValue: '<%= PageLangs.Get("eform022_validate_atcAsNoTitleValue", "資產編號為必填！") %>',
@@ -333,13 +334,20 @@
                     txtLeeamtIsNaNValue: '<%= PageLangs.Get("eform022_validate_txtLeeamtIsNaN", "殘值需為整數！") %>',
                     txtLeeamtValue: '<%= PageLangs.Get("eform022_validate_txtLeeamt", "整數只支援9位數！") %>',
 
+                    atcNewKeepUserValue: '<%= PageLangs.Get("eform022_validate_atcNewKeepUser", "新管理人為必填！") %>',
+                    txtNewStorageValue: '<%= PageLangs.Get("eform022_validate_txtNewStorage", "新存放地點為必填！") %>',
+
                     D1Error1_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_1Value", "第") %>',
                     D1Error1_2_1Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_1Value", "資產類別已重複！") %>',
                     D1Error1_2_2Value: '<%= PageLangs.Get("eform022_validate_D1Error1_2_2Value", "編號已重複！") %>',
+                    D1Error1_3Value: '<%= PageLangs.Get("eform022_validate_D1Error1_3Value", "請將附加檔案裡的資產類別加入至資產細目！") %>',
+
                     D1Error2Value: '<%= PageLangs.Get("eform022_validate_D1Error2Value", "請選擇會簽資產新保管者！") %>',
                     D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
-
+                    fileUploadValue: '<%= PageLangs.Get("eform022_validate_fileUploadValue", "匯入內容的格式錯誤，請參考“資產匯入範例下載”的內容格式！") %>',
+                    fileNullValue: '<%= PageLangs.Get("eform022_validate_fileNullValue", "請選擇檔案！") %>',
+                    
                 };
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);

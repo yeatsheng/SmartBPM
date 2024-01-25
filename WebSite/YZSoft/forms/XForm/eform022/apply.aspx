@@ -27,7 +27,7 @@
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
         System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
         var FileID = "022V2.xlsx";
-        var FileName = "資產匯入範例TEST.xlsx";
+        var FileName = "資產匯入範例.xlsx";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = string.Format("{0}/CommonApi/api/SharedFile?FileId={1}&type=bpm&FileName={2}", preSiteURL, FileID, FileName);
         //var url = preSiteURL + "/CommonApi/api/SharedFile?FileId={檔案放置路徑}&type=bpm&FileName={資產匯入範例.xlsx }";
@@ -137,7 +137,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204015"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204016"></script>
 </head>
 <body>
     <form runat="server">
@@ -201,7 +201,7 @@
                                                 </span>
                                             </div>
                                             <div class="bd-highlight align-self-center">
-                                                <a href="url" runat="server" id="downloadXLS">資產匯入範例下載</a>
+                                                <a href="url" runat="server" id="downloadXLS"> <%= PageLangs.Get("eform022_downloadXLS","資產匯入範例下載") %></a>
                                             </div>
                                             <%--    <div class="bd-highlight align-self-center">
                                                 <aspxform:XExcelDataImportButton ID="XExcelDataImportButton2" runat="server" Text="匯入"
@@ -212,7 +212,7 @@
                                             </div>--%>
                                             <div class="bd-highlight align-self-center">
                                                 <input type="file" multiple="" title="upload" id="fileUpload">
-                                                <input type="button" value="上傳" onclick="uploadExcel();" class="btn btn-secondary p-2" />
+                                                <input type="button" value="<%= PageLangs.Get("eform022_upload","上傳") %>" onclick="uploadExcel();" class="btn btn-secondary p-2" />
                                             </div>
                                         </div>
                                     </td>
@@ -428,6 +428,7 @@
                     D1Error3Value: '<%= PageLangs.Get("eform022_validate_D1Error3Value", "需提供報廢前之照片給會計承辦人員向國稅局申請報備！") %>',
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
                     fileUploadValue: '<%= PageLangs.Get("eform022_validate_fileUploadValue", "匯入內容的格式錯誤，請參考“資產匯入範例下載”的內容格式！") %>',
+                    fileNullValue: '<%= PageLangs.Get("eform022_validate_fileNullValue", "請選擇檔案！") %>',
 
                 };
                 if (agent['FormTablesByName']['APP_EFORM_COMMON'].Rows.length > 0) {

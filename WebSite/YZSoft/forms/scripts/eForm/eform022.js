@@ -558,7 +558,7 @@ function uploadExcel() {
     var form_data = new FormData();
     var file = $('#fileUpload')[0].files[0];
     if (file == undefined) {
-        alert('請選擇檔案!');
+        alert(validateMsg['fileNullValue']);
         console.log('file null');
         return;
     }
