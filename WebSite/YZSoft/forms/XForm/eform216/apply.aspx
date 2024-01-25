@@ -46,13 +46,13 @@
         chkprocessing.Text = PageLangs.Get("EForm216_OEM1", "自製");
 
         //水產加工
-        chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkAquaProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         //調理品加工
-        chkPrepProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkPrepProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkPrepProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         //調理品代工
-        chkPrepOEMProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkPrepOEMProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkPrepOEMProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         if (Request["did"] != null)//草稿
         {
