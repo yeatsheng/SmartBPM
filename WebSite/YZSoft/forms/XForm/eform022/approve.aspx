@@ -68,6 +68,15 @@
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
 
+        lblNewKeepUserTitle.Text = PageLangs.Get("eform022_lblNewKeepUserTitle", "新原管理人");
+        hidNewKeepUser.XDataBind = hidNewKeepUser.GetBPMBindingString(d1Table);
+        hidNewKeepUserName.XDataBind = hidNewKeepUserName.GetBPMBindingString(d1Table);
+        lblNewKeepUserInfo.HiddenExpress = string.Format("javascript('GetNewKeepUserInfo',{0})", hidNewKeepUser.XDataBind);
+
+        lblNewStorageTitle.Text = PageLangs.Get("eform022_lblNewStorageTitle", "新原存放地點");
+        lblNewStorage.XDataBind = lblNewStorage.GetBPMBindingString(d1Table);
+
+
         lblContentTitleD1.Text = PageLangs.Get("eform022_lblContentTitleD1", "其他說明");
         lblContent.XDataBind = lblContent.GetBPMBindingString(d1Table);
 
@@ -104,7 +113,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204014"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204015"></script>
 </head>
 <body>
     <form runat="server">
@@ -168,7 +177,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
+                                <tr id="trD1" name="trD1">
                                     <td class="TBborder bg-yellow col-auto align-middle Border-right-0 d-none" name="divGno" style="width: 50px; margin-top: -1px" id="divGno">
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </td>
@@ -233,6 +242,25 @@
                                             </div>
                                             <div class="col-4 ContentB">
                                                 <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <%--新原管理人、新原存放地點--%>
+                                        <div class="row TBborder d-none" runat="server" name="divNewKeepUser">
+                                            <%--新原管理人--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblNewKeepUserTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblNewKeepUserInfo" runat="server"></aspxform:XLabel>
+                                                <aspxform:XTextBox ID="hidNewKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidNewKeepUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            </div>
+                                            <%--新原存放地點--%>
+                                            <div class="col-2 Title bg-gray ">
+                                                <aspxform:XLabel ID="lblNewStorageTitle" runat="server"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-4 ContentB">
+                                                <aspxform:XLabel ID="lblNewStorage" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <%--其他說明--%>
