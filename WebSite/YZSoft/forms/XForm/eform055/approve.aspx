@@ -52,6 +52,11 @@
         rptGroups.DataBind();
         rptDistri.DataSource = dt;
         rptDistri.DataBind();
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
     /// <summary>
     /// 根據groupid載入多個部門
