@@ -462,6 +462,10 @@ public class FRM010Service
 
     public DataTable GetBPMContractCode(string cocode, string FormInstID)
     {
+        if (!BPMTableExists("FRM106"))
+        {          
+            return new DataTable();
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -473,6 +477,7 @@ public class FRM010Service
 
     public DataTable GetK2ContractCode(string cocode, string FormInstID)
     {
+        
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -543,6 +548,10 @@ public class FRM010Service
 
     public DataTable CheckBPMlatestContract(string cocode, string AttachForm, string ContractCode)
     {
+        if (!BPMTableExists("FRM106"))
+        {
+            return new DataTable();
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -561,6 +570,7 @@ public class FRM010Service
 
     public DataTable CheckK2latestContract(string cocode, string AttachForm, string ContractCode)
     {
+        
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -596,6 +606,10 @@ public class FRM010Service
 
     public DataTable GetBPMLegal(string cocode, string FormInstID)
     {
+        if (!BPMTableExists("FRM106"))
+        {
+            return new DataTable();
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -607,6 +621,10 @@ public class FRM010Service
 
     public DataTable GetBPMSales(string cocode, string FormInstID)
     {
+        if (!BPMTableExists("FRM106"))
+        {
+            return new DataTable();
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -618,6 +636,7 @@ public class FRM010Service
 
     public DataTable GetK2Legal(string cocode, string FormInstID)
     {
+       
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
             var sql = string.Format(@"
@@ -752,7 +771,15 @@ public class FRM010Service
         }
     }
 
-
+    private bool BPMTableExists(string tableName)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var checkTableSql = string.Format("SELECT COUNT(*) FROM information_schema.tables WHERE table_name = '{0}'", tableName);
+            var count = (int)ee.ExecuteScalar(checkTableSql);
+            return count > 0;
+        }
+    }
 
     /// <summary>
     /// 取得專案簽核的簽核資訊
