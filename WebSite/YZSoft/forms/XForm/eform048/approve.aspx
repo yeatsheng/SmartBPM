@@ -141,6 +141,11 @@
         {
              hidStation.Text = "0";            
         }
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 </script>
 <!DOCTYPE html>

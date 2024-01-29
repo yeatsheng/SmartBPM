@@ -44,6 +44,11 @@
         uctComment.XDataBind = uctComment.GetBPMBindingString(d1Table);
 
         hfLoginUser.Value = _tamSrv.LoginUser.UserID;
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 </script>
 <!DOCTYPE html>
