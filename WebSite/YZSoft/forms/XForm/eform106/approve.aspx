@@ -1919,8 +1919,9 @@
                                                     <div class="DownText">
                                                         <aspxform:XTextBox ID="hidSpotDistributionExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                         <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Horizontal">
-                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="獨家範圍"></asp:ListItem>
+                                                            
                                                             <asp:ListItem Value="2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
+                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
                                                             <asp:ListItem Value="3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
                                                         </aspxform:XRadioButtonList>
                                                         <aspxform:XLabel ID="lblUpload1_2A" Style="color: #831E16" runat="server" Enabled="false" Text="(上傳客戶名單)"></aspxform:XLabel>

@@ -1447,6 +1447,23 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         document.getElementById("dtpDeliveryDateAndPriceDeliveryDate").style.display = "block";
         document.getElementById("txtDeliveryDateAndPriceExtaxPrice").style.display = "block";
         document.getElementById("XLabel55").style.display = "block";
+
+        debugger;
+        // 获取新增附件的父元素
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+
+        // 创建一个新的段落元素
+        var errorMessageElement = document.createElement('p');
+
+        // 设置段落元素的文本和样式
+        errorMessageElement.textContent = '「交期、價格」選擇單次交易合約：請上傳報價單和訂單!';
+        errorMessageElement.classList.add('TableText', 'font-red');
+
+        // 将段落元素插入到新增附件的下方
+        attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
+
+
+
     }
     else if (val == "3") {
         $('#txtDeliveryDateAndPrice_OtherDesc input').attr('disabled', false);
@@ -1458,6 +1475,11 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         document.getElementById("dtpDeliveryDateAndPriceDeliveryDate").style.display = "none";
         document.getElementById("txtDeliveryDateAndPriceExtaxPrice").style.display = "none";
         document.getElementById("XLabel55").style.display = "none";
+
+        //20240129新增附加檔案下面提示
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+        // 移除特定字样的段落元素
+        $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();
     }
     else if (val == "1") {
         $('#txtDeliveryDateAndPrice_OtherDesc input').val('');
@@ -1470,11 +1492,21 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         document.getElementById("dtpDeliveryDateAndPriceDeliveryDate").style.display = "none";
         document.getElementById("txtDeliveryDateAndPriceExtaxPrice").style.display = "none";
         document.getElementById("XLabel55").style.display = "none";
+
+        //20240129新增附加檔案下面提示
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+        // 移除特定字样的段落元素
+        $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();
     }
     else {
         document.getElementById("dtpDeliveryDateAndPriceDeliveryDate").style.display = "none";
         document.getElementById("txtDeliveryDateAndPriceExtaxPrice").style.display = "none";
         document.getElementById("XLabel55").style.display = "none";
+
+        //20240129新增附加檔案下面提示
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+        // 移除特定字样的段落元素
+        $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -1594,6 +1626,7 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {
         document.getElementById("dtpdash1b").style.display = "none";
     }
 
+    
 
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
@@ -1806,6 +1839,14 @@ function PerfBondWarrantyIdValueChange(val, e, target) {
 }
 //1c
 function OurWorkContentIdValueChange(val, e, target) {
+    debugger;
+    // 移除特定字样的段落元素
+    var removeErrorMessage = function () {
+        // 获取新增附件的父元素
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+        $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")').remove();
+    };
+
     if (val == "1") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', false);
         $('#txtOurWorkContentCaseFullName input').attr('disabled', true);
@@ -1818,7 +1859,8 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
-
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
     }
     else if (val == "2") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1832,6 +1874,8 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
     }
     else if (val == "3") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1844,6 +1888,9 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentDeviceName input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
+        
     }
     else if (val == "4") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1856,6 +1903,19 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
+
+        //20240129新增附加檔案下面提示
+        // 获取新增附件的父元素
+        var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+        // 移除特定字样的段落元素
+        $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")').remove();
+        // 创建一个新的段落元素
+        var errorMessageElement = document.createElement('p');
+        // 设置段落元素的文本和样式
+        errorMessageElement.textContent = '有選擇「我方責任事項」：請上傳報價單!';
+        errorMessageElement.classList.add('TableText', 'font-red');
+        // 将段落元素插入到新增附件的下方
+        attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
     }
     else if (val == "5") {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1870,6 +1930,8 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
     }
 
     else if (val == "6") {
@@ -1884,6 +1946,8 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentCapacity input').val('');
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
     }
     else {
         $('#txtOurWorkContentDeviceName input').attr('disabled', true);
@@ -1899,7 +1963,9 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContentSite input').val('');
         $('#txtOurWorkContentCorTreatmentPlant input').val('');
         $('#txtOurWorkContent_OtherDesc input').val('');
-    }
+        //20240129新增附加檔案下面提示
+        removeErrorMessage();
+        }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
@@ -2337,24 +2403,30 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
 
 
     if (selectedrblContractTargetIdValue == "A") {
+
         if (val == "1") {
             $("#div_all, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_1A").show();
+            
         }
         else if (val == "2") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_2A").show();
+
         }
         else if (val == "5") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_16k").hide();
             $("#div_5A").show();
+
         }
         else if (val == "3" || val == "4" || val == "6") {
             $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_all").show();
+
         }
         else if (val == "6") {
             $('#txtOurSideIdentity_OtherDesc input').prop('disabled', false);
+
         }
         else {
 
@@ -2365,6 +2437,7 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
         if (val == "1") {
             $("#div_all, #div_1A, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_1B").show();
+
         }
         else if (val == "2") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
@@ -2380,6 +2453,8 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
     }
 
     if (selectedrblContractTargetIdValue == "C") {
+
+
         if (val == "1") {
             $("#div_all, #div_1A, #div_1B, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_1C").show();
@@ -2398,6 +2473,7 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
     }
 
     if (selectedrblContractTargetIdValue == "D") {
+
         if (val == "3") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_3D").show();
@@ -2408,6 +2484,7 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
     }
 
     if (selectedrblContractTargetIdValue == "E") {
+
         if (val == "4") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_5A, #div_16k").hide();
             $("#div_4E").show();
@@ -2418,10 +2495,10 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
     }
 
     if (selectedrblContractTargetIdValue == "F") {
+
         $("#div_all").show();
         $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
     }
-
 
 
     if (val == "6") {
@@ -2595,6 +2672,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "B") {
             $("#div_all").hide();
@@ -2608,6 +2686,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "C") {
             $("#div_all").hide();
@@ -2621,6 +2700,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
@@ -2634,6 +2714,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else {
             // Handle other cases if needed
@@ -2653,6 +2734,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "B") {
             $("#div_all").hide();
@@ -2666,6 +2748,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "C") {
             $("#div_all").hide();
@@ -2679,6 +2762,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
@@ -2692,6 +2776,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else {
             // 处理其他情况的代码
@@ -2711,6 +2796,7 @@ function ContractTargetIdValueChange(val, e, target) {
             $("#div_4E").hide();
             $("#div_5A").hide();
             $("#div_16k").hide();
+
         }
         else if (val == "A" || val == "B" || val == "C" || val == "E" || val == "F") {
             $("#div_all").show();
@@ -2735,6 +2821,7 @@ function ContractTargetIdValueChange(val, e, target) {
         if (val == "E") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_4E").show();
+
         }
         else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").show();
@@ -2748,10 +2835,12 @@ function ContractTargetIdValueChange(val, e, target) {
         if (val == "A") {
             $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_5A").show();
+
         }
         else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
             $("#div_5A").hide();
+
         }
     }
 
@@ -2768,6 +2857,7 @@ function ContractTargetIdValueChange(val, e, target) {
         $('#txtContractTarget_OtherDesc input').val('');//清空
     }
 
+    
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 }
