@@ -86,7 +86,7 @@
                              <span class="font-red">*</span>
                               <aspxform:XLabel ID="lblDateTitle" runat="server"></aspxform:XLabel>    
                          </div>
-                         <div class="col-10 ContentB">
+                         <div class="col-10 ContentA AlignL">
                             <aspxform:XDateTimePicker ID="dtpSexpectDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
                              <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dtpEexpectDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
@@ -154,7 +154,6 @@
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
