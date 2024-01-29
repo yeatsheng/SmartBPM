@@ -544,6 +544,9 @@ TOPCO = {
         });
     },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
