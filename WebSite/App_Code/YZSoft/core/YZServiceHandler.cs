@@ -186,7 +186,13 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
                     var expDic = cache.Get(cacheKey) as Dictionary<string, string>;
                     var expType = bpmException.ExceptionType.ToString();
 
-                    if (expDic != null && expDic.ContainsKey(expType)) errorMessage = expDic[expType];
+                    if (expDic != null)
+                    {
+                        var hasKey = expDic.ContainsKey(expType);
+
+                        if (hasKey) errorMessage = expDic[expType];
+                        if (!hasKey) _logSrv.Log(LogLevel.Information, string.Format("BPMException沒有對應的訊息代號設定：{0}", expType));
+                    }
                 }
             }
             catch (Exception ex)
