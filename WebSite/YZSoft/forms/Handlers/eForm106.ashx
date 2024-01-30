@@ -61,7 +61,7 @@ public class eForm106 : YZServiceHandler
         {
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼，因為沒有databind抓不到
-            if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
+            if (ContractRequirementIdValue == "1" || ContractCodeValue == "" || ContractRequirementIdValue == "3")//0126新增需求=3判斷
             {
                 try
                 {
@@ -120,7 +120,7 @@ public class eForm106 : YZServiceHandler
         {
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼，因為沒有databind抓不到
-            if (ContractRequirementIdValue == "1" || ContractCodeValue == "")
+            if (ContractRequirementIdValue == "1" || ContractCodeValue == "" || ContractRequirementIdValue == "3")//0126新增需求=3
             {
                 try
                 {
