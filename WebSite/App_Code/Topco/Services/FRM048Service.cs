@@ -24,6 +24,21 @@ public class FRM048Service
         _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
+    static ConnStringEnum GetConnStringEnumByCocode(string cocode)
+    {
+        if (cocode == "T")
+        {
+            return ConnStringEnum.SHDBConnString;
+        }
+        else if (cocode == "Z")
+        {
+            return ConnStringEnum.SJDBConnString;
+        }
+        else
+        {
+            return ConnStringEnum.TPDBConnString;
+        }
+    }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -32,34 +47,12 @@ public class FRM048Service
     /// <returns></returns> 
     public string GetAllUsersInStationB(Form048Data formData)
     {
-      
-        DataTable D2 = new DataTable();
-        var nextUsers = "";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-
-            string sql = string.Format("select Supervisor from FRM048_D2 where FormInstID = '{0}' and Doc_seq!='001' order by cast(Doc_seq as integer) asc", formData.APP_EFORM_COMMON.FormInstID);
-            D2 = ee.ExecuteDataTable(sql);
-        }
-        for(int i = 0; i < D2.Rows.Count; i++)
-        {
-            if(i != D2.Rows.Count-1)
-            {
-                nextUsers += D2.Rows[i]["SUPERVISOR"].ToString()+";";
-            }
-            else
-            {
-                nextUsers+= D2.Rows[i]["SUPERVISOR"].ToString();
-            }
-           
-        }
-        
+        var nextUsers = string.Join(";", formData.FRM048_D2.OrderBy(o => o.Doc_seq).Where(w => w.Doc_seq != "001").Select(s => s.Supervisor));
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    public string GetaStation(Form048Data formData,string empno)
+    public string GetaStation(Form048Data formData, string empno)
     {
-
         DataTable D2 = new DataTable();
         int Doc_seq = 0;
 
@@ -81,22 +74,7 @@ public class FRM048Service
         }
         return Doc_seq.ToString();
     }
-    static ConnStringEnum GetConnStringEnumByCocode(string cocode)
-    {
-        if (cocode == "T")
-        {
-            return ConnStringEnum.SHDBConnString;
-        }
-        else if (cocode == "Z")
-        {
-            return ConnStringEnum.SJDBConnString;
-        }
-        else
-        {
-            return ConnStringEnum.TPDBConnString;
-        }
-    }
-    
+
     public DataTable GetSentMBOItems(string taskId, string face)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -110,12 +88,12 @@ public class FRM048Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-    public DataTable GetSentOtherItems(string Cocode, string face,string obj_no)
+    public DataTable GetSentOtherItems(string Cocode, string face, string obj_no)
     {
         using (var other = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(Cocode)))
         {
             string sql = "";
-            if(face=="C")
+            if (face == "C")
             {
                 sql = string.Format("select * from dhr623 where obj_no = '{0}'", obj_no);
             }
@@ -123,213 +101,151 @@ public class FRM048Service
             {
                 sql = string.Format("select * from dhr624 where obj_no = '{0}'", obj_no);
             }
-                   
+
             return other.ExecuteDataTable(sql);
         }
     }
-   
-    public string SetDataStationA(Form048Data formData)
+    public string UpdateEvaluationOracleDB(Form048Data formData, string loginUserId)
     {
-        DataTable FRM048Main = new DataTable();
-        DataTable D1= new DataTable();
-        DataTable D2= new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            string sql = string.Format("select * from FRM048 where FormInstID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
-            FRM048Main = ee.ExecuteDataTable(sql);
-            sql = string.Format("select * from FRM048_D1 where FormInstID = '{0}' order by Doc_seq asc", formData.APP_EFORM_COMMON.FormInstID);
-            D1 =ee.ExecuteDataTable(sql);
-            sql = string.Format("select * from FRM048_D2 where FormInstID = '{0}' order by cast(Doc_seq as integer) asc", formData.APP_EFORM_COMMON.FormInstID);
-            D2 =ee.ExecuteDataTable(sql);
-
-        }
-        using (var other = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(formData.APP_EFORM_COMMON.Cocode)))
+        using (var ee = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(formData.APP_EFORM_COMMON.Cocode)))
         {
             try
             {
-                other.BeginTransaction();
-                string sql = "";
-               //dmb005
-                sql = string.Format("UPDATE dmb005 SET V_START_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,SIGNSELF='{3}',LAST_SIGN='{3}',XUSER='{4}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), "N",formData.APP_EFORM_COMMON.ApplyEmpName, formData.APP_EFORM_COMMON.ApplyEmpNo+"-"+ D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.ApplyEmpNo);
-                other.Execute(sql);
-                //dhr621
-                sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[0]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
-                other.Execute(sql);
-                //dhr622
-                for (int i = 0; i < D1.Rows.Count; i++)
+                ee.BeginTransaction();
+
+                var score_column = "signself";
+                var comment_column = "";
+                var status = "N";
+
+                var current_FRM048_R2 = formData.FRM048_D2.Where(w => w.Supervisor == loginUserId).Any() ? formData.FRM048_D2.Where(w => w.Supervisor == loginUserId).First() : null;
+
+                if (current_FRM048_R2 != null)
                 {
-                    sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',SERINO='{4}',XUSER='{5}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
-                        FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
-                    other.Execute(sql);
-                }
-                //dhr623/dhr624
-                for (int i = 3; i <= 4; i++)
-                {
-                    sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                        FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo,i.ToString());
-                    other.Execute(sql);
-                }
-                //dhr625
-                sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{1}', OBJ_CLASS=null,OBJ_COMMENT='{2}',SERINO='{3}',XUSER='{4}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='001'",
-                       FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[0]["Obj_score"].ToString(),  D2.Rows[0]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo);
-                other.Execute(sql);
-
-                other.Commit();
-                return "true";
-            }
-            catch (Exception ex)
-            {
-                other.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-                return string.Empty;
-            }
-        }
-
-    }
-    public string SetDataStationB(Form048Data formData)
-    {
-        DataTable FRM048Main = new DataTable();
-        DataTable D1 = new DataTable();
-        DataTable D2 = new DataTable();
-        int Doc_seqIdx = 0;
-        string Status = "N";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            try
-            {
-                string sql = string.Format("select * from FRM048 where FormInstID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
-                FRM048Main = ee.ExecuteDataTable(sql);
-                sql = string.Format("select * from FRM048_D1 where FormInstID = '{0}' order by Doc_seq asc", formData.APP_EFORM_COMMON.FormInstID);
-                D1 = ee.ExecuteDataTable(sql);
-                sql = string.Format("select * from FRM048_D2 where FormInstID = '{0}' order by cast(Doc_seq as integer) asc", formData.APP_EFORM_COMMON.FormInstID);
-                D2 = ee.ExecuteDataTable(sql);
-
-
-                //check now B station
-                
-                for (int i = 0; i < D2.Rows.Count; i++)
-                {
-                    if (D2.Rows[i]["Supervisor"].ToString().Contains(FRM048Main.Rows[0]["XUserB"].ToString()))
+                    if (current_FRM048_R2.Doc_seq == "001")
                     {
-                        Doc_seqIdx = i;
-              
-                        break;
+                        score_column = "signself";
+                    }
+                    else
+                    {
+                        var number_seq = Convert.ToInt16(current_FRM048_R2.Doc_seq) - 1;
+                        score_column = "signuser" + number_seq.ToString("00");
+                        comment_column = "v_memo" + number_seq.ToString();
+                    }
+                    if (formData.FRM048_D2.IndexOf(current_FRM048_R2) == formData.FRM048_D2.Count() - 1)
+                    {
+                        status = "P";
                     }
                 }
-                if (Doc_seqIdx == D2.Rows.Count - 1)
-                {//歸檔
-                    ee.BeginTransaction();
-                    Status = "P";
-                    sql = string.Format("UPDATE [TOPCO].[dbo].[EVALUATION_FORMID_MAPPING] SET Status='{1}' where ProcInstID = '{0}'",formData.APP_EFORM_COMMON.TaskID, Status);
-                    ee.Execute(sql);
-                    ee.Commit();
+                else
+                {
+                    _logSrv.Log(LogLevel.Information, string.Format(""));
+                    return "N";
                 }
+
+                //更新dmb005對應欄位 sign_self / sign_user01 / ... => 對應DHR625 V_MEMO1 / V_MEMO2 => 對應DHR625 LAST_SIGN
+                var sqlStr = "UPDATE dmb005 SET V_END_DATE = sysdate, V_STATUS = :V_STATUS, V_LAST_UPDATED = :V_LAST_UPDATED, V_LAST_UPDATEDTIME = sysdate, LAST_SIGN = :LAST_SIGN, signself = :SCORE, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO";
+                if (comment_column.Length > 0)
+                {
+                    sqlStr = "UPDATE dmb005 SET V_END_DATE = sysdate, V_STATUS = :V_STATUS, V_LAST_UPDATED = :V_LAST_UPDATED, V_LAST_UPDATEDTIME = sysdate, LAST_SIGN = :LAST_SIGN, " + score_column + " = :SCORE, " + comment_column + " = :MEMO, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO";
+                }
+                var sqlParaDMB005 = new
+                {
+                    V_STATUS = status,
+                    V_LAST_UPDATED = current_FRM048_R2.Super_name,
+                    LAST_SIGN = current_FRM048_R2.Supervisor + "-" + current_FRM048_R2.Obj_score,
+                    SCORE = current_FRM048_R2.Supervisor + "-" + current_FRM048_R2.Obj_score,
+                    MEMO = current_FRM048_R2.Obj_Comment,
+                    XUSER = loginUserId,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    OBJ_NO = formData.FRM048.Obj_no
+                };
+                ee.Execute(sqlStr, sqlParaDMB005);
+
+                //更新DHR621
+                sqlStr = "UPDATE dhr621 SET TOTAL_SCORE = :TOTAL_SCORE, SERINO = :SERINO, STATUS = :STATUS, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO";
+                var sqlParaDHR621 = new
+                {
+                    TOTAL_SCORE = current_FRM048_R2.Obj_score,
+                    SERINO = formData.APP_EFORM_COMMON.FormInstID,
+                    STATUS = status,
+                    XUSER = loginUserId,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    OBJ_NO = formData.FRM048.Obj_no
+                };
+                ee.Execute(sqlStr, sqlParaDHR621);
+
+                //更新DHR622
+                foreach (var MBOItem in formData.FRM048_D1)
+                {
+                    sqlStr = "UPDATE dhr622 SET SELF_SCORE = :SELF_SCORE, SELF_MEMO = :SELF_MEMO, MANAGER_SCORE = :MANAGER_SCORE, MANAGER_MEMO = :MANAGER_MEMO, SERINO = :SERINO, STATUS = :STATUS, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO AND DOC_SEQ = :DOC_SEQ";
+                    var sqlParaDHR622 = new
+                    {
+                        SELF_SCORE = MBOItem.self_score,
+                        SELF_MEMO = MBOItem.self_memo,
+                        MANAGER_SCORE = MBOItem.manager_score,
+                        MANAGER_MEMO = MBOItem.manager_memo,
+                        SERINO = formData.APP_EFORM_COMMON.FormInstID,
+                        STATUS = status,
+                        XUSER = loginUserId,
+                        XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                        XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                        OBJ_NO = formData.FRM048.Obj_no,
+                        DOC_SEQ = MBOItem.Doc_seq
+                    };
+                    ee.Execute(sqlStr, sqlParaDHR622);
+                }
+                //更新DHR623
+                sqlStr = "UPDATE dhr623 SET SERINO = :SERINO, STATUS = :STATUS, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO";
+                var sqlParaDHR623 = new
+                {
+                    SERINO = formData.APP_EFORM_COMMON.FormInstID,
+                    STATUS = status,
+                    XUSER = loginUserId,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    OBJ_NO = formData.FRM048.Obj_no
+                };
+                ee.Execute(sqlStr, sqlParaDHR623);
+
+                //更新DHR624
+                sqlStr = "UPDATE dhr624 SET SERINO = :SERINO, STATUS = :STATUS, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO";
+                var sqlParaDHR624 = new
+                {
+                    SERINO = formData.APP_EFORM_COMMON.FormInstID,
+                    STATUS = status,
+                    XUSER = loginUserId,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    OBJ_NO = formData.FRM048.Obj_no
+                };
+                ee.Execute(sqlStr, sqlParaDHR624);
+
+                //更新DHR625
+                sqlStr = "UPDATE dhr625 SET OBJ_SCORE = :OBJ_SCORE, OBJ_COMMENT = :OBJ_COMMENT, SERINO = :SERINO, STATUS = :STATUS, XUSER = :XUSER, XDATE = :XDATE, XTIME = :XTIME WHERE OBJ_NO = :OBJ_NO AND DOC_SEQ = :DOC_SEQ";
+                var sqlParaDHR625 = new
+                {
+                    OBJ_SCORE = current_FRM048_R2.Obj_score,
+                    OBJ_COMMENT = current_FRM048_R2.Obj_Comment,
+                    SERINO = formData.APP_EFORM_COMMON.FormInstID,
+                    STATUS = status,
+                    XUSER = loginUserId,
+                    XDATE = DateTime.Now.ToString("yyyyMMdd"),
+                    XTIME = DateTime.Now.ToString("HH:mm:ss"),
+                    OBJ_NO = formData.FRM048.Obj_no,
+                    DOC_SEQ = current_FRM048_R2.Doc_seq
+                };
+                ee.Execute(sqlStr, sqlParaDHR625);
+
+                ee.Commit();
+                return "Y";
             }
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-                return string.Empty;
+                return "N";
             }
         }
-        using (var other = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(formData.APP_EFORM_COMMON.Cocode)))
-        {
-            
-            try
-            {
-                other.BeginTransaction();
-                string sql = "";
-                string TimeNow = DateTime.Now.ToString("yyyyMMdd HH:mm:ss");
-                //dmb005
-                if (Doc_seqIdx == D2.Rows.Count - 1)
-                {//歸檔
-                    sql = string.Format("UPDATE dmb005 SET V_END_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,LAST_SIGN='{3}',SIGNUSER{4}='{3}',V_MEMO{5}='{6}',XUSER='{7}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), Status, D2.Rows[D2.Rows.Count - 1]["Super_name"].ToString(), D2.Rows[D2.Rows.Count - 1]["Supervisor"].ToString() + "-" + D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), (D2.Rows.Count - 1).ToString("00"), (D2.Rows.Count - 1).ToString(), D2.Rows[D2.Rows.Count-1]["Obj_Comment"].ToString(), D2.Rows[D2.Rows.Count - 1]["Supervisor"].ToString());
-                }
-                else
-                {
-                    sql = string.Format("UPDATE dmb005 SET V_START_DATE=sysdate, V_STATUS='{1}',V_LAST_UPDATED='{2}',V_LAST_UPDATEDTIME=sysdate,LAST_SIGN='{3}',SIGNUSER{4}='{3}',V_MEMO{5}='{6}',XUSER='{7}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                   FRM048Main.Rows[0]["Obj_no"].ToString(), Status, D2.Rows[Doc_seqIdx]["Super_name"].ToString(), D2.Rows[Doc_seqIdx]["Supervisor"].ToString() + "-" + D2.Rows[Doc_seqIdx]["Obj_score"].ToString(), (Doc_seqIdx).ToString("00"), (Doc_seqIdx).ToString(), D2.Rows[Doc_seqIdx]["Obj_Comment"].ToString(), D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
-                }
-                other.Execute(sql);
-
-                //dhr621
-                if (Doc_seqIdx == D2.Rows.Count - 1)
-                {//歸檔
-                    sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',STATUS='P' ,XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                    FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
-                }
-                else
-                {
-                    sql = string.Format("UPDATE dhr621 SET TOTAL_SCORE='{1}',SERINO='{2}',XUSER='{3}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                   FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[Doc_seqIdx]["Obj_score"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
-                }
-                other.Execute(sql);
-
-                //dhr622
-                for (int i = 0; i < D1.Rows.Count; i++)
-                {
-                    if (Doc_seqIdx == D2.Rows.Count - 1)
-                    {//歸檔
-                        sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',STATUS='{6}',XUSER='{7}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
-                     FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), D1.Rows[i]["manager_score"].ToString(), D1.Rows[i]["manager_memo"].ToString(), Status, D2.Rows[D2.Rows.Count - 1]["Supervisor"].ToString());
-                    }
-                    else
-                    {
-                        sql = string.Format("UPDATE dhr622 SET SELF_SCORE='{2}', SELF_MEMO='{3}',MANAGER_SCORE='{4}',MANAGER_MEMO='{5}',SERINO='{6}',XUSER='{7}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
-                      FRM048Main.Rows[0]["Obj_no"].ToString(), D1.Rows[i]["Doc_seq"].ToString(), D1.Rows[i]["self_score"].ToString(), D1.Rows[i]["self_memo"].ToString(), D1.Rows[i]["manager_score"].ToString(), D1.Rows[i]["manager_memo"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
-                    }
-                       
-                    other.Execute(sql);
-                }
-                
-                //dhr623/dhr624
-                for (int i = 3; i <= 4; i++)
-                {
-                    if (Doc_seqIdx == D2.Rows.Count - 1)
-                    {//歸檔
-                        sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',STATUS='P',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                        FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString(), i.ToString());
-                    }
-                    else
-                    {
-                        sql = string.Format("UPDATE dhr62{3} SET SERINO='{1}',XUSER='{2}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}'",
-                       FRM048Main.Rows[0]["Obj_no"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString(), i.ToString());
-                    }
-                    other.Execute(sql);
-                }
-                //dhr625
-                for (int i = 0; i < D2.Rows.Count; i++)
-                {
-                    if (Doc_seqIdx == D2.Rows.Count - 1)
-                    {//歸檔
-                        sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS=null,OBJ_COMMENT='{3}',SERINO='{4}',STATUS='P',XUSER='{5}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
-                       FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[D2.Rows.Count - 1]["Doc_seq"].ToString(), D2.Rows[D2.Rows.Count - 1]["Obj_score"].ToString(), D2.Rows[D2.Rows.Count - 1]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[D2.Rows.Count - 1]["Supervisor"].ToString());
-                        other.Execute(sql);
-                        break;
-                    }
-                    else if(Doc_seqIdx==i)
-                    {
-                        sql = string.Format("UPDATE dhr625 SET OBJ_SCORE='{2}', OBJ_CLASS=null,OBJ_COMMENT='{3}',SERINO='{4}',XUSER='{5}',XDATE=to_char(sysdate,'YYYYMMDD'),XTIME=to_char(sysdate,'HH24:MI:SS') where obj_no = '{0}' and doc_seq='{1}'",
-                        FRM048Main.Rows[0]["Obj_no"].ToString(), D2.Rows[i]["Doc_seq"].ToString(), D2.Rows[i]["Obj_score"].ToString(), D2.Rows[i]["Obj_Comment"].ToString(), formData.APP_EFORM_COMMON.FormInstID, D2.Rows[Doc_seqIdx]["Supervisor"].ToString());
-                        other.Execute(sql);
-                        break;
-                    }
-                   
-                }
-
-                other.Commit();
-                return "true";
-            }
-            catch (Exception ex)
-            {
-                other.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-                return string.Empty;
-            }
-        }
-
     }
 }
