@@ -31,34 +31,19 @@ public class eForm048 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form048Data>();
         var result = new FRM048DestinationUser();
         var bpStation = GetBPstation();
+        var loginUserId = LoginUser.UserID;
         result.BpStation = bpStation;
-       // result.DestinationUserB = "";
         switch (bpStation)
         {
             case "A":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
+            case "B":
+                break;
             default:
                 break;
         }
-
-        return result;
-    }
-    public object AHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form048Data>();
-        var result = new FRM048DestinationUser();
-        result.DestinationUserFinishA=_frmSrv.SetDataStationA(formData);
-
-        return result;
-    }
-    public object BHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form048Data>();
-        var result = new FRM048DestinationUser();
-        result.DestinationUserFinishB=_frmSrv.SetDataStationB(formData);
+        result.DestinationUserFinishB = _frmSrv.UpdateEvaluationOracleDB(formData, loginUserId);
 
         return result;
     }

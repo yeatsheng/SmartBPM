@@ -39,6 +39,10 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     /// </summary>
     public bool IsShowOptionFiles { get; set; }
     /// <summary>
+    /// 是否夾帶附加表單的附件做為表單附件
+    /// </summary>
+    public bool IsAttachOptionFiles { get; set; }
+    /// <summary>
     /// 附加表單的附件顯示後的JS事件呼叫的function
     /// </summary>
     public string AfterShowUpFiles { get; set; }
