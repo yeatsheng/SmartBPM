@@ -789,6 +789,12 @@ function validation(data) {
                     msg += (validateMsg['txtOurWorkContentCorTreatmentPlant'] + '\n');
                     result = false;
                 }
+                //20240129— 有顯示（1 + C）區塊 且 「我方工作內容」選擇"廢棄物清除(rblOurWorkContentId=4)" 且 「附加檔案」數量<1，提示「「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!」
+                if (attachmentCount < 1) {
+                    msg += (validateMsg['AttachFilesValue_1COurWorkContentId'] + '\n');
+                    result = false;
+                }
+
             }
             if (frm106['OurWorkContentId'] == '6') {
                 if (frm106['txtOurWorkContent_OtherDesc'] == '') {
@@ -830,6 +836,7 @@ function validation(data) {
                 msg += (validateMsg['AttachFilesValue_1C'] + '\n');
                 result = false;
             }
+
         }
 
         //2a
@@ -1188,10 +1195,7 @@ function validation(data) {
                     msg += (validateMsg['txtLeaseSubjectMatterAddressValue'] + '\n');
                     result = false;
                 }
-                if (attachmentCount < 2) {
-                    msg += (validateMsg['AttachFilesValue_3D'] + '\n');
-                    result = false;
-                }
+                
                 //控卡不動產承租目的
                 if (frm106['LeasePurposeId'] == '') {
                     msg += (validateMsg['rblLeasePurposeIdValue'] + '\n');
@@ -1208,6 +1212,18 @@ function validation(data) {
                 if (frm106['LeaseSubjectMatter_OtherDesc'] == '') {
                     msg += (validateMsg['txtLeaseSubjectMatter_OtherDescValue'] + '\n');
                     result = false;
+                }
+            }
+            //20240129-有顯示（3 + D）區塊 且 「租賃標的物」選擇不動產，提示「租賃標的物」選擇不動產：請上傳謄本、產權證明!」
+            if (frm106['LeaseSubjectMatterId'] == '1') {
+                msgConfirm += (validateMsg['Notice3Value'] + '\n');
+                result = window.confirm(msgConfirm);
+                //result = true;
+
+                // 判斷使用者是否點擊了取消
+                if (!result) {
+                    //console.log("使用者點擊了取消");
+                    return false;
                 }
             }
             if (frm106['MonthlyRent'] == '') {
@@ -1557,22 +1573,24 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         $('#txtOurResponsibilities1A_OtherDesc input').val('');
     }
     if (value.includes("3")) {
-        //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
-        //showDateS.style.display = "block";
-        document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
-        document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
+        //document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
+        //document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
+        document.getElementById("txtOurResponsibilitiesStartDate1A").style.display = "block";
+        document.getElementById("txtOurResponsibilitiesEndDate1A").style.display = "block";
         document.getElementById("dtpdash1a1").style.display = "block";
 
     }
     else {
-        //var showDateS = document.getElementById("dtpOurResponsibilitiesStartDate1A") + '~';
-        //showDateS.style.display = "none";
-        document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
-        document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
+        //document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
+        //document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
+        document.getElementById("txtOurResponsibilitiesStartDate1A").style.display = "none";
+        document.getElementById("txtOurResponsibilitiesEndDate1A").style.display = "none";
         document.getElementById("dtpdash1a1").style.display = "none";
 
-        $('#dtpOurResponsibilitiesStartDate1A input').val('');
-        $('#dtpOurResponsibilitiesEndDate1A input').val('');
+        //$('#dtpOurResponsibilitiesStartDate1A input').val('');
+        //$('#dtpOurResponsibilitiesEndDate1A input').val('');
+        $('#txtOurResponsibilitiesStartDate1A input').val('');
+        $('#txtOurResponsibilitiesEndDate1A input').val('');
     }
 
 
@@ -1607,23 +1625,38 @@ function IsJointBiddingOrContractingValueChange(val, e, target) {
 
 function OurResponsibilitiesId1BValueChange(val, e, target) {//1B-我方責任事項
     debugger;
+    //if (val.includes("5")) {
+    //    $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', false);
+    //    $('#dtpOurResponsibilitiesEndDate1B input').attr('disabled', false);
+    //    document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "block";
+    //    document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "block";
+    //    document.getElementById("dtpdash1b").style.display = "block";
+    //}
+    //else {
+    //    $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', true);
+    //    $('#dtpOurResponsibilitiesEndDate1B input').attr('disabled', true);
+    //    $('#dtpOurResponsibilitiesStartDate1B input').val('');
+    //    $('#dtpOurResponsibilitiesEndDate1B input').val('');
+    //    document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "none";
+    //    document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "none";
+    //    document.getElementById("dtpdash1b").style.display = "none";
+    //}
     if (val.includes("5")) {
-        $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', false);
-        $('#dtpOurResponsibilitiesEndDate1B input').attr('disabled', false);
-        document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "block";
-        document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "block";
+        $('#txtOurResponsibilitiesStartDate1B input').attr('disabled', false);
+        $('#txtOurResponsibilitiesEndDate1B input').attr('disabled', false);
+        document.getElementById("txtOurResponsibilitiesStartDate1B").style.display = "block";
+        document.getElementById("txtOurResponsibilitiesEndDate1B").style.display = "block";
         document.getElementById("dtpdash1b").style.display = "block";
     }
     else {
-        $('#dtpOurResponsibilitiesStartDate1B input').attr('disabled', true);
-        $('#dtpOurResponsibilitiesEndDate1B input').attr('disabled', true);
-        $('#dtpOurResponsibilitiesStartDate1B input').val('');
-        $('#dtpOurResponsibilitiesEndDate1B input').val('');
-        document.getElementById("dtpOurResponsibilitiesStartDate1B").style.display = "none";
-        document.getElementById("dtpOurResponsibilitiesEndDate1B").style.display = "none";
+        $('#txtOurResponsibilitiesStartDate1B input').attr('disabled', true);
+        $('#txtOurResponsibilitiesEndDate1B input').attr('disabled', true);
+        $('#txtOurResponsibilitiesStartDate1B input').val('');
+        $('#txtOurResponsibilitiesEndDate1B input').val('');
+        document.getElementById("txtOurResponsibilitiesStartDate1B").style.display = "none";
+        document.getElementById("txtOurResponsibilitiesEndDate1B").style.display = "none";
         document.getElementById("dtpdash1b").style.display = "none";
     }
-
     //20240129新增附加檔案下面提示
     if (val != "") {
         // 获取新增附件的父元素
@@ -3371,18 +3404,56 @@ function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
     return true;
 }
-function CommAgencyPaymentTermId2AValueChange(val, e, target) {
+
+function SpotDistributionPaymentTermId2AValueChange(val, e, target) {//現品經銷 付款條件
+    //尚未調整 規格無欄位
+    //if (val == "4") {
+    //    $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', false);//其他
+    //    $('#txtCommAgencyPaymentTermDays2A input').attr('disabled', false);
+    //    document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "block";//其他
+
+    //    document.getElementById("XLabel50").style.display = "none";
+    //    document.getElementById("txtCommAgencyPaymentTermDays2A").style.display = "none";
+    //    document.getElementById("XLabel51").style.display = "none";
+
+
+    //} else {
+    //    $('#txtCommAgencyPaymentTerm2A_OtherDesc input').val('');
+    //    $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', true);
+
+    //    document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "none";//其他
+    //    document.getElementById("XLabel50").style.display = "block";
+    //    document.getElementById("txtCommAgencyPaymentTermDays2A").style.display = "block";
+    //    document.getElementById("XLabel51").style.display = "block";
+    //}
+
+
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    //return true;
+}
+function CommAgencyPaymentTermId2AValueChange(val, e, target) {//佣金代理 付款條件
     if (val == "4") {
         $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', false);
         $('#txtCommAgencyPaymentTermDays2A input').attr('disabled', false);
+        document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "block";//其他
+
+        document.getElementById("XLabel24").style.display = "none";
+        document.getElementById("txtCommAgencyPaymentTermDays2A").style.display = "none";
+        document.getElementById("XLabel25").style.display = "none";
+        
 
     } else {
         $('#txtCommAgencyPaymentTerm2A_OtherDesc input').val('');
-        $('#txtCommAgencyPaymentTermDays2A input').val('');
+        //$('#txtCommAgencyPaymentTermDays2A input').val('');
         $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', true);
-        $('#txtCommAgencyPaymentTermDays2A input').attr('disabled', true);
+        //$('#txtCommAgencyPaymentTermDays2A input').attr('disabled', true);
+        
+        document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "none";//其他
+        document.getElementById("XLabel24").style.display = "block";
+        document.getElementById("txtCommAgencyPaymentTermDays2A").style.display = "block";
+        document.getElementById("XLabel25").style.display = "block";
     }
-
+    
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
@@ -3491,6 +3562,20 @@ function IsSetLiquidatedDamagesValueChange(val, e, target) {
     }
 }
 
+function IsProductOriginalFactoryOrMfrValueChange(val, e, target) { //2a 產品原廠/製造商
+    debugger;
+    if (val == "N") {
+        $('#txtProductOriginalFactoryOrMfr input').attr('disabled', false);
+        document.getElementById("txtProductOriginalFactoryOrMfr").style.display = "block";
+        //document.getElementById("lblTitl11_2A").style.display = "block";
+    }
+    else {
+        $('#txtProductOriginalFactoryOrMfr input').attr('disabled', true);
+        $('#txtProductOriginalFactoryOrMfr input').val('');
+        document.getElementById("txtProductOriginalFactoryOrMfr").style.display = "none";
+        //document.getElementById("lblTitl11_2A").style.display = "none";
+    }
+}
 //2c
 function TypeId2CValueChange(val, e, target) {
     var $hidContractTargetValue = $('#hidContractTarget input').val();
