@@ -259,7 +259,9 @@ $(document).ready(function () {
             if (!isIllegal) return true;
 
             TOPCO.clearCosignUsers();
-            users.pop();
+            users = users.filter(function (u) {
+                return u !== '';
+            });
 
             var $macCoSign = $('#ucSelectCoSign_macCoSign');
             var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');

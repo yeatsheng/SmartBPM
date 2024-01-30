@@ -12,6 +12,7 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnBeforeRecede: undefined,//退件前觸發事件
     FnAfterRecedeApply: undefined,// 退回申請人後事件
     FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
@@ -550,6 +551,9 @@ TOPCO = {
         });
     },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
@@ -628,6 +632,25 @@ TOPCO = {
     getBPStation: function () {
         return agent.StepName.split('-')[0];
     },//取得當前關卡編號
+    setAutoComplete: function (acId, text, value) {
+
+        if (typeof (TOPCO.SetACQue) === 'undefined') TOPCO.SetACQue = [];
+        TOPCO.SetACQue.push({ acId: acId, text: text, value: value });
+        $(document).ready(function () {
+            if (typeof (TOPCO.SetACQue) === 'undefined') return;
+            if (Array.isArray(TOPCO.SetACQue) === false) return;
+            if (TOPCO.SetACQue.length === 0) return;
+
+            var data = TOPCO.SetACQue.pop();
+            var $target = $('#' + data.acId);
+            $target.find('#' + data.acId + '_txt_Text').val(data.text);
+            $target.find('#' + data.acId + '_txt_Value').val(data.value);
+
+            $target.find('#' + data.acId + '_xtxt_Text input').val(data.text);
+            $target.find('#' + data.acId + '_xtxt_Value input').val(data.value);
+
+        });
+    },
     appendFilesFromHisForm: function (data) {
         var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
         var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;

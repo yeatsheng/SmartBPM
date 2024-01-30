@@ -13,7 +13,8 @@
 		public string ApplyReason { get; set; }
 		public string ModifyDescription { get; set; }
 	    public string TotalPageNumber { get; set; }
-	    public string DestinationUserD { get; set; }
+        public string EKMDirectory { get; set; }
+        public string DestinationUserD { get; set; }
 	    public string DestinationUserB { get; set; }
 	    public string XUserD { get; set; }
 	    public string XUserB { get; set; }

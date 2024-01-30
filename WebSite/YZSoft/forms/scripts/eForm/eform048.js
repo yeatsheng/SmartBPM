@@ -1,4 +1,4 @@
-﻿function applySave(data) {
+﻿function tempDoTransaction(data) {
     
     TOPCO.tempData = data;
     var VerTemp = validateMsg['EndOfYearValue'];
