@@ -127,12 +127,12 @@ function diffDistribu(group) {
     $('#marked_count_d_' + group).html(marked_count_d);
 
     //計算分配人數與實際人數差值
-    let diff_count_total = count_total._value - marked_count_total;
-    let diff_count_s = count_s._value - marked_count_s;
-    let diff_count_a = count_a._value - marked_count_a;
-    let diff_count_b = count_b._value - marked_count_b;
-    let diff_count_c = count_c._value - marked_count_c;
-    let diff_count_d = count_d._value - marked_count_d;
+    let diff_count_total = marked_count_total - count_total._value;
+    let diff_count_s = marked_count_s - count_s._value;
+    let diff_count_a = marked_count_a - count_a._value;
+    let diff_count_b = marked_count_b - count_b._value;
+    let diff_count_c = marked_count_c - count_c._value;
+    let diff_count_d = marked_count_d - count_d._value;
     //計算完後寫入表格
     $('#diff_count_total_' + group).html(diff_count_total);
     $('#diff_count_s_' + group).html(diff_count_s);
