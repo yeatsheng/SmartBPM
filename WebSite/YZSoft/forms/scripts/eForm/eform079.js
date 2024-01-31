@@ -216,5 +216,23 @@ function TimeUpdate(data) {
     data.FormData.FRM079.SexpectTime = SexpectTime;
     data.FormData.FRM079.EexpectTime = EexpectTime;
 }
-
-
+function txtHolidayIsNaN(val, str, el) {
+    if ($(el).find('input').val() != '') {
+        var realval = Number($(el).find('input').val());
+        if (isNaN(realval) == true || realval<0) {
+            alert(validateMsg['NanHolidayValue'] + '\n');
+            $(el).find('input').val('');
+        }       
+    }
+    return false;
+}
+function txtLeaveDayIsNaN(val, str, el) {
+    if ($(el).find('input').val() != '') {
+        var realval = Number($(el).find('input').val());
+        if (isNaN(realval) == true || realval<0) {
+            alert(validateMsg['NanLeaveDayValue'] + '\n');
+            $(el).find('input').val('');
+        }
+    }
+    return false;
+}

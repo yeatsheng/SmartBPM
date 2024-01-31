@@ -34,6 +34,8 @@
         txtHoliday.XDataBind = txtHoliday.GetBPMBindingString(masterTable);
         txtLeaveDay.XDataBind = txtLeaveDay.GetBPMBindingString(masterTable);
         txtReason.XDataBind = txtReason.GetBPMBindingString(masterTable);
+        txtHoliday.HiddenExpress = string.Format("javascript('txtHolidayIsNaN',{0})", txtHoliday.XDataBind);
+        txtLeaveDay.HiddenExpress = string.Format("javascript('txtLeaveDayIsNaN',{0})", txtLeaveDay.XDataBind);
         txt2SexpectTimeH.Items.Add(new ListItem("",""));
         txt2EexpectTimeH.Items.Add(new ListItem("",""));
         txt2SexpectTimeM.Items.Add(new ListItem("",""));
@@ -64,7 +66,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform079.js?20240123"></script>
+    <script src="../../scripts/eForm/eform079.js?20240131"></script>
      <style>
      .w-10 {
              width: 11.6% !important;
@@ -191,6 +193,8 @@
                 NoReasonValue: '<%= PageLangs.Get("eform079_Validate_Reason","事由為必填！") %>',
                 DateLateValue: '<%= PageLangs.Get("eform079_validate_DateLateValue","預定啟程日期不可晚於預定回程日期！") %>',
                 TimeLateValue: '<%= PageLangs.Get("eform079_validate_TimeLateValue","預定日期為同一日時，啟程時間不可大於等於回程時間！") %>',
+                NanHolidayValue: '<%= PageLangs.Get("eform079_validate_NanHolidayValue","國定假日天數需為數字！") %>',
+                NanLeaveDayValue: '<%= PageLangs.Get("eform079_validate_NanLeaveDayValue","請假天數需為數字！") %>',
 
            };
         </script>
