@@ -23,4 +23,6 @@ public class FormFilesInfoModel
     public string FileName { get; set; }
     public string DownLoadUrl { get; set; }
     public string Uploader { get; set; }
+    public string From { get; set; }
+    public string FileID { get; set; }
 }

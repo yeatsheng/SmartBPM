@@ -149,7 +149,12 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-        if (userids.forEach === undefined) userids = userids.split(',');
+
+        if (userids.indexOf(';') >= 0) userids = userids.split(';');
+        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
+
+        if (Array.isArray(userids) === false) return;
+
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
@@ -189,7 +194,6 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
@@ -223,6 +227,9 @@ TOPCO = {
 
             url += '&' + qParams[i];
         }
+
+        if (url.indexOf('tid=') < 0 && agent !== undefined && agent.urlParams.tid !== undefined) url += ('&tid=' + agent.urlParams.tid);
+        if (url.indexOf('pid=') < 0 && agent !== undefined && agent.urlParams.pid !== undefined) url += ('&pid=' + agent.urlParams.pid);
 
         returnData = null;
         $.ajax({
@@ -544,6 +551,9 @@ TOPCO = {
         });
     },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
@@ -640,7 +650,22 @@ TOPCO = {
             $target.find('#' + data.acId + '_xtxt_Value input').val(data.value);
 
         });
-    }
+    },
+    appendFilesFromHisForm: function (data) {
+        var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
+        var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+
+        for (let index = 0; index < formAttaches.length; index++) {
+            var $a = $(formAttaches[index]);
+            var fileid = $a.data('fileid');
+            var from = $a.data('from');
+
+            if (from != 'BPM') fileid = from + '^' + fileid;
+
+            if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
+        }
+        data.FormData['APP_EFORM_COMMON'].AttachFiles = attachFiles;
+    }//將附加表單的附件夾帶至表單附加檔案
 };
 
 try {
@@ -787,6 +812,10 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -813,6 +842,11 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
