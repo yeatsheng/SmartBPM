@@ -156,7 +156,7 @@
         rblDeliveryDateAndPriceId.XDataBind = rblDeliveryDateAndPriceId.GetBPMBindingString(masterTable);
         hidDeliveryDateAndPrice.XDataBind = hidDeliveryDateAndPrice.GetBPMBindingString(masterTable);
         txtDeliveryDateAndPriceExtaxPrice.XDataBind = txtDeliveryDateAndPriceExtaxPrice.GetBPMBindingString(masterTable);//未稅價格
-        dtpDeliveryDateAndPriceDeliveryDate.XDataBind = dtpDeliveryDateAndPriceDeliveryDate.GetBPMBindingString(masterTable);//交貨日
+        txtDeliveryDateAndPriceDeliveryDate.XDataBind = txtDeliveryDateAndPriceDeliveryDate.GetBPMBindingString(masterTable);//交貨日
         txtDeliveryDateAndPrice_OtherDesc.XDataBind = txtDeliveryDateAndPrice_OtherDesc.GetBPMBindingString(masterTable);
         txtPaymentTerms1A.XDataBind = txtPaymentTerms1A.GetBPMBindingString(masterTable);//付款條件
         chkQualityBasisId1A.XDataBind = chkQualityBasisId1A.GetBPMBindingString(masterTable);//品質依據
@@ -191,13 +191,13 @@
         rblIsJointBiddingOrContracting.XDataBind = rblIsJointBiddingOrContracting.GetBPMBindingString(masterTable);
         chkOurResponsibilitiesId1B.XDataBind = chkOurResponsibilitiesId1B.GetBPMBindingString(masterTable);//我方責任事項
         hidOurResponsibilities1B.XDataBind = hidOurResponsibilities1B.GetBPMBindingString(masterTable);
-        dtpOurResponsibilitiesStartDate1B.XDataBind = dtpOurResponsibilitiesStartDate1B.GetBPMBindingString(masterTable);//保固期間
-        dtpOurResponsibilitiesEndDate1B.XDataBind = dtpOurResponsibilitiesEndDate1B.GetBPMBindingString(masterTable);
-        dtpStartDate1B.XDataBind = dtpStartDate1B.GetBPMBindingString(masterTable);
-        dtpEndDate1B.XDataBind = dtpEndDate1B.GetBPMBindingString(masterTable);
-        dtpTrialPeriodStartDate.XDataBind = dtpTrialPeriodStartDate.GetBPMBindingString(masterTable);
-        dtpTrialPeriodEndDate.XDataBind = dtpTrialPeriodEndDate.GetBPMBindingString(masterTable);
-        dtpEstimatedAccDate.XDataBind = dtpEstimatedAccDate.GetBPMBindingString(masterTable);
+        txtOurResponsibilitiesStartDate1B.XDataBind = txtOurResponsibilitiesStartDate1B.GetBPMBindingString(masterTable);//保固期間
+        txtOurResponsibilitiesEndDate1B.XDataBind = txtOurResponsibilitiesEndDate1B.GetBPMBindingString(masterTable);
+        txtStartDate1B.XDataBind = txtStartDate1B.GetBPMBindingString(masterTable);
+        txtEndDate1B.XDataBind = txtEndDate1B.GetBPMBindingString(masterTable);
+        txtTrialPeriodStartDate.XDataBind = txtTrialPeriodStartDate.GetBPMBindingString(masterTable);
+        txtTrialPeriodEndDate.XDataBind = txtTrialPeriodEndDate.GetBPMBindingString(masterTable);
+        txtEstimatedAccDate.XDataBind = txtEstimatedAccDate.GetBPMBindingString(masterTable);
         txtCurrentProjectProgress.XDataBind = txtCurrentProjectProgress.GetBPMBindingString(masterTable);
         txtExtaxTotalPrice1B.XDataBind = txtExtaxTotalPrice1B.GetBPMBindingString(masterTable);//「未稅」總價(欄位id問題Ex-taxTotalPrice1B)
         rblPricingModelId.XDataBind = rblPricingModelId.GetBPMBindingString(masterTable);//計價模式
@@ -288,16 +288,27 @@
 
         hidCommAgencyPaymentTerm2A.XDataBind = hidCommAgencyPaymentTerm2A.GetBPMBindingString(masterTable);//付款條件
         rblCommAgencyPaymentTermId2A.XDataBind = rblCommAgencyPaymentTermId2A.GetBPMBindingString(masterTable);
+        txtCommAgencyPaymentTermDays2A.XDataBind = txtCommAgencyPaymentTermDays2A.GetBPMBindingString(masterTable);
+        txtCommAgencyPaymentTermDays2A_1Days.XDataBind = txtCommAgencyPaymentTermDays2A_1Days.GetBPMBindingString(masterTable);
+        txtCommAgencyPaymentTermDays2A_2Days.XDataBind = txtCommAgencyPaymentTermDays2A_2Days.GetBPMBindingString(masterTable);
+        txtCommAgencyPaymentTermDays2A_3Days.XDataBind = txtCommAgencyPaymentTermDays2A_3Days.GetBPMBindingString(masterTable);
+
         txtCommAgencyPaymentTerm2A_OtherDesc.XDataBind = txtCommAgencyPaymentTerm2A_OtherDesc.GetBPMBindingString(masterTable);
         txtCommAgencyPaymentTermDays2A.XDataBind = txtCommAgencyPaymentTermDays2A.GetBPMBindingString(masterTable);
         txtCommAgencyEffect.XDataBind = txtCommAgencyEffect.GetBPMBindingString(masterTable);//隱匿客戶訂單，效果
         hidProcurementOrOEMDelivery.XDataBind = hidProcurementOrOEMDelivery.GetBPMBindingString(masterTable);//佣金代理，交期
         rblProcurementOrOEMDeliveryDateId.XDataBind = rblProcurementOrOEMDeliveryDateId.GetBPMBindingString(masterTable);
-        dtpProcurementOrOEMDeliveryDate.XDataBind = dtpProcurementOrOEMDeliveryDate.GetBPMBindingString(masterTable);
+        txtProcurementOrOEMDeliveryDate.XDataBind = txtProcurementOrOEMDeliveryDate.GetBPMBindingString(masterTable);
         txtProcurementOrOEMDeliveryDate_OtherDesc.XDataBind = txtProcurementOrOEMDeliveryDate_OtherDesc.GetBPMBindingString(masterTable);
         hidProcurementOrOEMPriceItem.XDataBind = hidProcurementOrOEMPriceItem.GetBPMBindingString(masterTable);//價格
         rblProcurementOrOEMPriceItemId.XDataBind = rblProcurementOrOEMPriceItemId.GetBPMBindingString(masterTable);
         txtProcurementOrOEMUntaxedAmount.XDataBind = txtProcurementOrOEMUntaxedAmount.GetBPMBindingString(masterTable);
+        rblProcurementOrOEMPaymentTermId2A.XDataBind = rblProcurementOrOEMPaymentTermId2A.GetBPMBindingString(masterTable);
+        hidProcurementOrOEMPaymentTerm2A.XDataBind = hidProcurementOrOEMPaymentTerm2A.GetBPMBindingString(masterTable);
+        txtProcurementOrOEMPaymentTermDays2A_1Days.XDataBind = txtProcurementOrOEMPaymentTermDays2A_1Days.GetBPMBindingString(masterTable);
+        txtProcurementOrOEMPaymentTermDays2A_2Days.XDataBind = txtProcurementOrOEMPaymentTermDays2A_2Days.GetBPMBindingString(masterTable);
+        txtProcurementOrOEMPaymentTermDays2A_3Days.XDataBind = txtProcurementOrOEMPaymentTermDays2A_3Days.GetBPMBindingString(masterTable);
+        txtProcurementOrOEMPaymentTermDays2A_OtherDesc.XDataBind = txtProcurementOrOEMPaymentTermDays2A_OtherDesc.GetBPMBindingString(masterTable);
 
         chkOtherSideResponsibilitiesId.XDataBind = chkOtherSideResponsibilitiesId.GetBPMBindingString(masterTable);//對方責任事項
         hidOtherSideResponsibilities.XDataBind = hidOtherSideResponsibilities.GetBPMBindingString(masterTable);
@@ -360,13 +371,15 @@
         txtInternalConsMatters.XDataBind = txtInternalConsMatters.GetBPMBindingString(masterTable);
         txtInternalConsFee.XDataBind = txtInternalConsFee.GetBPMBindingString(masterTable);
         txtInternalConsPaymentTerms.XDataBind = txtInternalConsPaymentTerms.GetBPMBindingString(masterTable);
-        dtpInternalConsStartDate.XDataBind = dtpInternalConsStartDate.GetBPMBindingString(masterTable);//期間起
-        dtpInternalConsEndDate.XDataBind = dtpInternalConsEndDate.GetBPMBindingString(masterTable);//期間迄
+        //dtpInternalConsStartDate.XDataBind = dtpInternalConsStartDate.GetBPMBindingString(masterTable);//期間起
+        //dtpInternalConsEndDate.XDataBind = dtpInternalConsEndDate.GetBPMBindingString(masterTable);//期間迄
+        txtInternalConsStartDate.XDataBind = txtInternalConsStartDate.GetBPMBindingString(masterTable);//期間起
+        txtInternalConsEndDate.XDataBind = txtInternalConsEndDate.GetBPMBindingString(masterTable);//期間迄
         txtIndustryUnivCoopProjectName.XDataBind = txtIndustryUnivCoopProjectName.GetBPMBindingString(masterTable);
         txtIndustryUnivCoopTotalCost.XDataBind = txtIndustryUnivCoopTotalCost.GetBPMBindingString(masterTable);
         txtIndustryUnivCoopPaymentTerms.XDataBind = txtIndustryUnivCoopPaymentTerms.GetBPMBindingString(masterTable);
-        dtpIndustryUnivCoopStartDate.XDataBind = dtpIndustryUnivCoopStartDate.GetBPMBindingString(masterTable);
-        dtpIndustryUnivCoopEndDate.XDataBind = dtpIndustryUnivCoopEndDate.GetBPMBindingString(masterTable);
+        txtIndustryUnivCoopStartDate.XDataBind = txtIndustryUnivCoopStartDate.GetBPMBindingString(masterTable);
+        txtIndustryUnivCoopEndDate.XDataBind = txtIndustryUnivCoopEndDate.GetBPMBindingString(masterTable);
         rblIndustryUnivCoopIPRId.XDataBind = rblIndustryUnivCoopIPRId.GetBPMBindingString(masterTable);//成果的智財權
         hidIndustryUnivCoopIPRType.XDataBind = hidIndustryUnivCoopIPRType.GetBPMBindingString(masterTable);
         txtIndustryUnivCoopIPR_OtherDesc.XDataBind = txtIndustryUnivCoopIPR_OtherDesc.GetBPMBindingString(masterTable);
@@ -389,8 +402,8 @@
         txtMonthlyRentTotalRent.XDataBind = txtMonthlyRentTotalRent.GetBPMBindingString(masterTable);
         txtDeposit.XDataBind = txtDeposit.GetBPMBindingString(masterTable);//押金
         txtOtherFee.XDataBind = txtOtherFee.GetBPMBindingString(masterTable);//物業、管理等其他費用
-        dtpLeaseStartDate.XDataBind = dtpLeaseStartDate.GetBPMBindingString(masterTable);
-        dtpLeaseEndDate.XDataBind = dtpLeaseEndDate.GetBPMBindingString(masterTable);
+        txtLeaseStartDate.XDataBind = txtLeaseStartDate.GetBPMBindingString(masterTable);
+        txtLeaseEndDate.XDataBind = txtLeaseEndDate.GetBPMBindingString(masterTable);
         txtOtherDesc3D.XDataBind = txtOtherDesc3D.GetBPMBindingString(masterTable);
         hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
         hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
@@ -400,8 +413,8 @@
         rblTypeId4E.XDataBind = rblTypeId4E.GetBPMBindingString(masterTable);
         hidType4E.XDataBind = hidType4E.GetBPMBindingString(masterTable);
         txtCreditBankLineofCredit.XDataBind = txtCreditBankLineofCredit.GetBPMBindingString(masterTable);
-        dtpCreditBankStartDate.XDataBind = dtpCreditBankStartDate.GetBPMBindingString(masterTable);
-        dtpCreditBankEndDate.XDataBind = dtpCreditBankEndDate.GetBPMBindingString(masterTable);
+        txtCreditBankStartDate.XDataBind = txtCreditBankStartDate.GetBPMBindingString(masterTable);
+        txtCreditBankEndDate.XDataBind = txtCreditBankEndDate.GetBPMBindingString(masterTable);
         chkCreditBankGuarId.XDataBind = chkCreditBankGuarId.GetBPMBindingString(masterTable);//銀行 授信銀行擔保、連帶保證人、本票、無、其他
         txtCreditBankGuar_OtherDesc.XDataBind = txtCreditBankGuar_OtherDesc.GetBPMBindingString(masterTable);
         hidCreditBankGuar.XDataBind = hidCreditBankGuar.GetBPMBindingString(masterTable);
@@ -433,8 +446,8 @@
         txtOurInfo.XDataBind = txtOurInfo.GetBPMBindingString(masterTable);
         txtOtherPartyInfo.XDataBind = txtOtherPartyInfo.GetBPMBindingString(masterTable);
         rblIsProvidedToThirdParty.XDataBind = rblIsProvidedToThirdParty.GetBPMBindingString(masterTable);
-        dtpConfidentialityPeriodStartDate.XDataBind = dtpConfidentialityPeriodStartDate.GetBPMBindingString(masterTable);
-        dtpConfidentialityPeriodEndDate.XDataBind = dtpConfidentialityPeriodEndDate.GetBPMBindingString(masterTable);
+        txtConfidentialityPeriodStartDate.XDataBind = txtConfidentialityPeriodStartDate.GetBPMBindingString(masterTable);
+        txtConfidentialityPeriodEndDate.XDataBind = txtConfidentialityPeriodEndDate.GetBPMBindingString(masterTable);
         txtOtherDescK.XDataBind = txtOtherDescK.GetBPMBindingString(masterTable);
 
         //（任何不在上開組合的情況）區塊
@@ -874,17 +887,21 @@
             margin-bottom: 0px;
         }
         .dtpOurResponsibilitiesStartDate1A {
-            margin-left: 78px;
+            margin-left: 125px;
+            margin-bottom: -20px;
+        }
+        .XLabel521a1styl {
+           margin-left: 78px;
             margin-bottom: -20px;
         }
         .dtpdash1a1styl {
             /*margin-left: 227px;*/
-            margin-left: 178px; /*textbox使用*/
+            margin-left: 240px; /*textbox使用*/
             margin-bottom: -20px;
         }
         .dtpOurResponsibilitiesEndDate1A {
             /*margin-left: 236px;*/
-            margin-left: 199px;  /*textbox使用*/
+            margin-left: 290px;  /*textbox使用*/
             margin-bottom: -20px;
         }
         
@@ -946,6 +963,69 @@
             margin-top: 26px;
             width: 55px;
         }
+        .XLabel50Style { /*2a現品經銷 付款條件 lbl*/
+            margin-left: 126px;
+            margin-top: 10px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txt2A_1DaysStyle { /*2a現品經銷 付款條件 天數text*/
+            margin-left: 157px;
+            margin-top: 10px;
+            padding: 0px;
+            height: 22px;
+        }
+        .XLabel51Style { /*2a現品經銷 付款條件 天lbl*/
+            margin-left: 263px;
+            margin-top: 10px;
+            padding: 0px;
+            height: 22px;
+        }
+
+        .XLabel53Style { /*2a現品經銷 付款條件 lbl*/
+            margin-left: 126px;
+            margin-top: 34px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txt2A_2DaysStyle { /*2a現品經銷 付款條件 天數text*/
+            margin-left: 157px;
+            margin-top: 34px;
+            padding: 0px;
+            height: 22px;
+        }
+        .XLabel54Style { /*2a現品經銷 付款條件 天lbl*/
+            margin-left: 263px;
+            margin-top: 34px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txt2A_3DaysStyle { /*2a現品經銷 付款條件 天數text*/
+            margin-left: 157px;
+            margin-top: 79px;
+            padding: 0px;
+            height: 22px;
+        }
+        .XLabel59Style { /*2a現品經銷 付款條件  後lbl*/
+            margin-left: 263px;
+            margin-top: 79px;
+            padding: 0px;
+            height: 22px;
+        }
+
+        .XLabel60Style { /*2a現品經銷 付款條件 天lbl*/
+            margin-left: 405px;
+            margin-top: 79px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txt2A_3DayOtherDescsStyle { /*2a現品經銷 付款條件 其他text*/
+            margin-left: 296px;
+            margin-top: 79px;
+            padding: 0px;
+            height: 22px;
+        }
+
 
         .txtOtherSide1style { /*2a-對方責任事項*/
             margin-left: -9px;
@@ -1395,7 +1475,7 @@
                                     <asp:ListItem Value="3" id="rblDeliveryDateAndPriceId_3" type="radio" name="DeliveryDateAndPriceIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
 
-                                <aspxform:XDateTimePicker ID="dtpDeliveryDateAndPriceDeliveryDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
+                                <aspxform:XTextBox ID="txtDeliveryDateAndPriceDeliveryDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
                                 <aspxform:XLabel ID="XLabel55" runat="server" Enabled="false" Text="，未稅金額"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" Style="margin-top: 20px; height: 25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x" />
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" Height="22px" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
@@ -1425,10 +1505,12 @@
                                     <asp:ListItem Text="保固" Value="3" />
                                     <asp:ListItem Text="其他" Value="4" />
                                 </aspxform:XCheckBoxList>
+                                <aspxform:XLabel ID="XLabel52" runat=server text="起算點" Style="display: none; height: 25px" CssClass="XLabel521a1styl position-absolute top-2 start-0"></aspxform:XLabel>
+
                                 <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-0 start-0" Style="height: 30px"></aspxform:XTextBox>
                                 <%--<aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                                 <aspxform:XTextBox ID="txtOurResponsibilitiesStartDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesStartDate1A position-absolute top-2 start-0" Style="height: 25px"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="dtpdash1a1" runat=server text="~" Style="display: none; height: 25px" CssClass="dtpdash1a1styl position-absolute top-2 start-0"></aspxform:XLabel>
+                                <aspxform:XLabel ID="dtpdash1a1" runat=server text="~期間" Style="display: none; height: 25px" CssClass="dtpdash1a1styl position-absolute top-2 start-0"></aspxform:XLabel>
                                 <%--<aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                                 <aspxform:XTextBox ID="txtOurResponsibilitiesEndDate1A" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesEndDate1A position-absolute top-2 start-0" Style="height: 25px"></aspxform:XTextBox>
 
@@ -1532,9 +1614,9 @@
                                     <asp:ListItem Text="太陽能核備作業辦理" Value="4" />
                                     <asp:ListItem Text="保固（期間" Value="5" />
                                 </aspxform:XCheckBoxList>
-                                <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesStartDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
+                                <aspxform:XTextBox ID="txtOurResponsibilitiesStartDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
                                 <span id="dtpdash1b" runat="server" Style="display: none">~</span>
-                            <aspxform:XDateTimePicker ID="dtpOurResponsibilitiesEndDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
+                            <aspxform:XTextBox ID="txtOurResponsibilitiesEndDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 10px; height: 25px;" />
 
                             </div>
                         </div>
@@ -1547,18 +1629,18 @@
 
                                 <aspxform:XLabel ID="XLabel3" runat="server" Enabled="false" Text="開工日"></aspxform:XLabel>
 
-                                <aspxform:XDateTimePicker ID="dtpStartDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" class="datepicker-toggle-button" />
+                                <aspxform:XTextBox ID="txtStartDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" class="datepicker-toggle-button" />
 
                                 <aspxform:XLabel ID="XLabel2" runat="server" Enabled="false" Text="完工日"></aspxform:XLabel></br>
-                                <aspxform:XDateTimePicker ID="dtpEndDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtEndDate1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
                                 <aspxform:XLabel ID="XLabel4" runat="server" Enabled="false" Text="試車期"></aspxform:XLabel></br>
-                                <aspxform:XDateTimePicker ID="dtpTrialPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtTrialPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                 </br><span id="dtpdash1b2" runat="server" Style="display: inline-block">~</span>
-                                <aspxform:XDateTimePicker ID="dtpTrialPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtTrialPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
                                 <aspxform:XLabel ID="XLabel5" runat="server" Enabled="false" Text="預計驗收通過日"></aspxform:XLabel></br>
-                                <aspxform:XDateTimePicker ID="dtpEstimatedAccDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtEstimatedAccDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
 
                             </div>
@@ -1952,6 +2034,36 @@
 
                                             </div>
                                         </div>
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel49" runat="server" Text="付款條件"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText"> 
+                                                    <aspxform:XRadioButtonList ID="rblSpotDistributionPaymentTermId2A" runat="server" Enabled="false" RepeatDirection="Vertical">
+                                                        <asp:ListItem Value="1" id="rblSpotDistributionPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblSpotDistributionPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblSpotDistributionPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
+                                                        <asp:ListItem Value="4" id="rblSpotDistributionPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XTextBox ID="hidSpotDistributionPaymentTermId2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel50" runat="server" Text="後，" CssClass="XLabel50Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_1Days" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txt2A_1DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel51" runat="server" Text="天" CssClass="XLabel51Style position-absolute top-0 start-0"></aspxform:XLabel>
+
+                                                    <aspxform:XLabel ID="XLabel53" runat="server" Text="後，" CssClass="XLabel53Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_2Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_2DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel54" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    
+                                                    <aspxform:XLabel ID="XLabel59" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel60" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermId2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                              
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
 
                                         <div class="row">
                                             <div class="col-3 Title">
@@ -2065,6 +2177,38 @@
                                                 <aspxform:XLabel ID="XLabel22" runat="server" Text="付款條件"></aspxform:XLabel>
                                             </div>
                                             <div class="col-9">
+                                                <div class="DownText">   
+                                                    <aspxform:XTextBox ID="hidCommAgencyPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblCommAgencyPaymentTermId2A" runat="server" Enabled="false" RepeatDirection="Vertical">
+                                                        <asp:ListItem Value="1" id="rblCommAgencyPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblCommAgencyPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblCommAgencyPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
+                                                        <asp:ListItem Value="4" id="rblCommAgencyPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A" runat="server" Enabled="false" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel63" runat="server" Text="後，"  CssClass="XLabel50Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A_1Days" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txt2A_1DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel25" runat="server" Text="天" CssClass="XLabel51Style position-absolute top-0 start-0"></aspxform:XLabel>
+
+                                                    <aspxform:XLabel ID="XLabel61" runat="server" Text="後，" CssClass="XLabel53Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A_2Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_2DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel62" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    
+                                                    <aspxform:XLabel ID="XLabel24" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel64" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                              
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <%--<div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel22" runat="server" Text="付款條件"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
                                                 <div class="DownText">
                                                     <aspxform:XTextBox ID="hidCommAgencyPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     <aspxform:XRadioButtonList ID="rblCommAgencyPaymentTermId2A" runat="server" Enabled="false" RepeatDirection="Horizontal">
@@ -2079,7 +2223,7 @@
                                                     <aspxform:XLabel ID="XLabel25" runat="server" Text="天"></aspxform:XLabel>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div>--%>
                                         <div class="row Border-bottom">
                                             <div class="col-3 Title">
                                                 <aspxform:XLabel ID="XLabel21" runat="server" Text="如對方隱匿客戶訂單，效果"></aspxform:XLabel>
@@ -2114,7 +2258,7 @@
                                                         <asp:ListItem Value="2" id="rblProcurementOrOEMDeliveryDateId_2" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
                                                         <asp:ListItem Value="3" id="rblProcurementOrOEMDeliveryDateId_3" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="其他"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XDateTimePicker ID="dtpProcurementOrOEMDeliveryDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                                     <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
 
                                                 </div>
@@ -2136,6 +2280,37 @@
                                             </div>
                                         </div>
 
+                                        <div class="row Border-bottom">
+                                            <div class="col-3 Title">
+                                                <aspxform:XLabel ID="XLabel65" runat="server" Text="付款條件"></aspxform:XLabel>
+                                            </div>
+                                            <div class="col-9">
+                                                <div class="DownText">   
+                                                         
+                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMPaymentTermId2A" runat="server" RepeatDirection="Vertical" Enabled="false">>
+                                                        <asp:ListItem Value="1" id="rblProcurementOrOEMPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
+                                                        <asp:ListItem Value="2" id="rblProcurementOrOEMPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
+                                                        <asp:ListItem Value="3" id="rblProcurementOrOEMPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
+                                                        <asp:ListItem Value="4" id="rblProcurementOrOEMPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
+                                                    </aspxform:XRadioButtonList>
+                                                    <aspxform:XTextBox ID="hidProcurementOrOEMPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel66" runat="server" Text="後，"  CssClass="XLabel50Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_1Days" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txt2A_1DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel67" runat="server" Text="天" CssClass="XLabel51Style position-absolute top-0 start-0"></aspxform:XLabel>
+
+                                                    <aspxform:XLabel ID="XLabel68" runat="server" Text="後，" CssClass="XLabel53Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_2Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_2DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel69" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    
+                                                    <aspxform:XLabel ID="XLabel70" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XLabel ID="XLabel71" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"> CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                              
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
 
                                 </div>
@@ -2279,7 +2454,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_2CInternalConsultant" style="display: none;">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_InternalConsultant", "內部顧問")%>
@@ -2320,9 +2495,11 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel32" runat="server" Enabled="false" Text="期間，起"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpInternalConsStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <%--<aspxform:XDateTimePicker ID="dtpInternalConsStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />--%>
+                                                    <aspxform:XTextBox ID="txtInternalConsStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel33" runat="server" Enabled="false" Text="，迄"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpInternalConsEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <%--<aspxform:XDateTimePicker ID="dtpInternalConsEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />--%>
+                                                    <aspxform:XTextBox ID="txtInternalConsEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2331,7 +2508,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_2CIndustryUniversityCooperation" style="display: none;">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_IndustryUniversityCooperation", "產學合作")%>
@@ -2371,9 +2548,9 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel40" runat="server" Enabled="false" Text="期間，起"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpIndustryUnivCoopStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <aspxform:XTextBox ID="txtIndustryUnivCoopStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                                     <aspxform:XLabel ID="XLabel41" runat="server" Enabled="false" Text="，迄"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpIndustryUnivCoopEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <aspxform:XTextBox ID="txtIndustryUnivCoopEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
                                                 </div>
                                             </div>
@@ -2457,7 +2634,7 @@
                                 <aspxform:XTextBox ID="txtLeaseSubjectMatter_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtLeaseSubjectMatter_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_3DLeasePurpose" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_LeasePurpose", "不動產承租目的")%>
@@ -2534,9 +2711,9 @@
                                 <%=PageLangs.Get("EForm106_LeaseDate", "租賃期間")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpLeaseStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                 ~
-                                     <aspxform:XDateTimePicker ID="dtpLeaseEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                     <aspxform:XTextBox ID="txtLeaseEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
 
@@ -2570,7 +2747,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_4EBankTrusting" style="display: none;">
                             <div class="col-2 Title bg-gray Border-right">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_BankTrusting", "銀行-授信銀行")%>
@@ -2590,9 +2767,9 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel34" runat="server" Enabled="false" Text="授信期間，起"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpCreditBankStartDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XDateTimePicker>
+                                                    <aspxform:XTextBox ID="txtCreditBankStartDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel36" runat="server" Enabled="false" Text="，迄"></aspxform:XLabel>
-                                                    <aspxform:XDateTimePicker ID="dtpCreditBankEndDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XDateTimePicker>
+                                                    <aspxform:XTextBox ID="txtCreditBankEndDate" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
 
                                                 </div>
                                             </div>
@@ -2619,7 +2796,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_4ENonAccredited" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_NonAccredited", "銀行-非授信銀行")%>
@@ -2634,7 +2811,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_4EInvestmentRelated" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_InvestmentRelated", "投資相關")%>
@@ -2806,9 +2983,9 @@
                                 <%=PageLangs.Get("EForm106_ConfidentialityPeriod", "保密期")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtConfidentialityPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                 ~
-                                     <aspxform:XDateTimePicker ID="dtpConfidentialityPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                     <aspxform:XTextBox ID="txtConfidentialityPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
 
