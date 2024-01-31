@@ -154,16 +154,16 @@ function validationD1(data) {
     var msg = '';
     var frm148 = data['FormData']['FRM148'];
 
-    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    var attachmentCount = attachmentItems.length;
-    if (attachmentCount < 1) {//附件數量
-        msg += (validateMsg['AttachFilesValue'] + '\n');
-        result = false;
-        $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
-        if (msg != '')
-            return msg;
-    }
+    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    //var attachmentCount = attachmentItems.length;
+    //if (attachmentCount < 1) {//附件數量
+    //    msg += (validateMsg['AttachFilesValue'] + '\n');
+    //    result = false;
+    //    $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
+    //    if (msg != '')
+    //        return msg;
+    //}
     
     if (frm148['SealTypeId'] == '') {
         msg += (validateMsg['ddlSealTypeIdValue'] + '\n');
