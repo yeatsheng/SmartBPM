@@ -273,10 +273,14 @@ public class ERPPRGService : TriggerEvent
     /// <returns></returns>
     string GetBPChainID(DPU151 master)
     {
+        if (master.COCODE == "J21") return "WebERP3";
+
         if (master.AMT1 <= 10000) return "WebERP6";
         if (master.AMT1 <= 20000) return "WebERP5";
         if (master.AMT1 <= 30000) return "WebERP4";
         if (master.AMT1 <= 50000) return "WebERP3";
+
+        if ( (master.COCODE == "M" || master.COCODE=="I") && master.AMT1 > 50000) return "WebERP3";
 
         return "WebERP1";
     }
