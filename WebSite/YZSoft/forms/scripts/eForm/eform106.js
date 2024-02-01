@@ -1286,6 +1286,12 @@ function validation(data) {
                         result = false;
                     }
                 }
+                if (frm106['CreditBankGuarId'] == '1') {
+                    if (frm106['CreditBankGuar_JointGuarantor'] == '') {
+                        msg += (validateMsg['txtCreditBankGuar_JointGuarantorValue'] + '\n');
+                        result = false;
+                    }
+                }
             }
             if (frm106['TypeId4E'] == '2') {
                 if (frm106['NonAccreditedBankDesc'] == '') {
@@ -2690,6 +2696,7 @@ function ContractTypeIdValueChange(val, e, target) {
         $('#rblContractTargetId_6 input').attr('disabled', false);
         document.getElementById("txtContractName").disabled = false;
         document.getElementById("div_16k").style.display = "none";
+        $("#div_ContractTarget").show();
     }
     else if (val == "K") {
         $('#rblContractTargetId_1 input').attr('disabled', true);
@@ -3662,6 +3669,86 @@ function ProcurementOrOEMPriceItemIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+function ProcurementOrOEMPaymentTermId2AValueChange(val, e, target) {//採購/代工 付款條件
+
+    debugger;
+    if (val == "1") {
+        $('#txtProcurementOrOEMPaymentTermDays2A_1Days input').attr('disabled', false);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_1Days").style.display = "block";
+        document.getElementById("XLabel66").style.display = "block";
+        document.getElementById("XLabel67").style.display = "block";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_2Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_2Days").style.display = "none";
+        document.getElementById("XLabel68").style.display = "none";
+        document.getElementById("XLabel69").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_3Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_3Days").style.display = "none";
+        document.getElementById("XLabel70").style.display = "none";
+        document.getElementById("XLabel71").style.display = "none";
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_OtherDesc").style.display = "none";
+
+    }
+    else if (val == "2") {
+        $('#txtProcurementOrOEMPaymentTermDays2A_1Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_1Days").style.display = "none";
+        document.getElementById("XLabel66").style.display = "none";
+        document.getElementById("XLabel67").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_2Days input').attr('disabled', false);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_2Days").style.display = "block";
+        document.getElementById("XLabel68").style.display = "block";
+        document.getElementById("XLabel69").style.display = "block";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_3Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_3Days").style.display = "none";
+        document.getElementById("XLabel70").style.display = "none";
+        document.getElementById("XLabel71").style.display = "none";
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_OtherDesc").style.display = "none";
+
+    }
+    else if (val == "4") {
+        $('#txtProcurementOrOEMPaymentTermDays2A_1Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_1Days").style.display = "none";
+        document.getElementById("XLabel66").style.display = "none";
+        document.getElementById("XLabel67").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_2Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_2Days").style.display = "none";
+        document.getElementById("XLabel68").style.display = "none";
+        document.getElementById("XLabel69").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_3Days input').attr('disabled', false);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_3Days").style.display = "block";
+        document.getElementById("XLabel70").style.display = "block";
+        document.getElementById("XLabel71").style.display = "block";
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_OtherDesc").style.display = "block";
+    }
+    else {
+        $('#txtProcurementOrOEMPaymentTermDays2A_1Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_1Days").style.display = "none";
+        document.getElementById("XLabel66").style.display = "none";
+        document.getElementById("XLabel67").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_2Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_2Days").style.display = "none";
+        document.getElementById("XLabel68").style.display = "none";
+        document.getElementById("XLabel69").style.display = "none";
+
+        $('#txtProcurementOrOEMPaymentTermDays2A_3Days input').attr('disabled', true);
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_3Days").style.display = "none";
+        document.getElementById("XLabel70").style.display = "none";
+        document.getElementById("XLabel71").style.display = "none";
+        document.getElementById("txtProcurementOrOEMPaymentTermDays2A_OtherDesc").style.display = "none";
+
+    }
+
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
 function OtherSideResponsibilitiesIdValueChange(val, e, target) {
 
     if (val.includes("3")) {
@@ -3725,7 +3812,7 @@ function IsProductOriginalFactoryOrMfrValueChange(val, e, target) { //2a 產品�
     }
 }
 //2c
-function TypeId2CValueChange(val, e, target) {
+function TypeId2CValueChange(val, e, target) {//我方接單後的發包內容（上傳客戶訂單或合約、報價單和我方採購單）
     var $hidContractTargetValue = $('#hidContractTarget input').val();
     var $hidNonOrderTypeValue = $('#hidNonOrderType input').val();
     var $ddlNonOrderTypeValue = $('#ddlNonOrderType input').val();
@@ -3779,6 +3866,13 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblIndustryUnivCoopIPRId input').val('');
         $('#txtNonOrder_OtherDesc input').val('');
         $('#txtOtherContent textarea').val('');
+        //顯示隱藏div框
+        $("#div_2COurOrderContentTIL").show();
+        //非接單區塊的要隱藏
+        $("#div_2CInternalConsultant").hide();
+        $("#div_2CIndustryUniversityCooperation").hide();
+        $("#div_2COTHER").hide();
+
 
         //20240129新增附加檔案下面提示
         // 获取新增附件的父元素
@@ -3792,12 +3886,17 @@ function TypeId2CValueChange(val, e, target) {
         errorMessageElement.classList.add('TableText', 'font-red');
         // 将段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
+
+
+
     }
     else if (val == "2") {
         $('#rblNonOrderTypeId_1 input').attr('disabled', false);
         $('#rblNonOrderTypeId_2 input').attr('disabled', false);
         $('#rblNonOrderTypeId_3 input').attr('disabled', false);
         /*$('#txtOtherContent textarea').val('');*/
+        //顯示隱藏div框
+        $("#div_2COurOrderContentTIL").hide();
         if (val == "2" && $hidNonOrderTypeValue == "內部顧問") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
             $('#rblNonOrderTypeId input').attr('disabled', false);
@@ -3830,7 +3929,7 @@ function TypeId2CValueChange(val, e, target) {
             //$('#rblIndustryUnivCoopIPRId input').val('');
             $('#txtNonOrder_OtherDesc input').val('');
             $('#txtOtherContent textarea').val('');
-
+            
 
         }
         else if (val == "2" && $hidNonOrderTypeValue == "產學合作") {
@@ -3867,6 +3966,8 @@ function TypeId2CValueChange(val, e, target) {
             /*$('#dtpInternalConsEndDate input').val('');*/
             $('#txtInternalConsEndDate input').val('');
             $('#txtOtherContent textarea').val('');
+            //顯示隱藏div框
+            $("#div_2COurOrderContentTIL").hide();
         }
         else if (val == "2" && $hidNonOrderTypeValue == "其他") {
             $('#txtOurOrderContent textarea').attr('disabled', true);
@@ -3908,6 +4009,8 @@ function TypeId2CValueChange(val, e, target) {
             $('#txtIndustryUnivCoopEndDate input').val('');
             $('#rblIndustryUnivCoopIPRId input').val('');
             /*$('#txtNonOrder_OtherDesc input').val('');*/
+            //顯示隱藏div框
+            $("#div_2COurOrderContentTIL").hide();
 
         }
 
@@ -3961,6 +4064,8 @@ function TypeId2CValueChange(val, e, target) {
         $('#rblIndustryUnivCoopIPRId input').val('');
         $('#txtNonOrder_OtherDesc input').val('');
         $('#txtOtherContent textarea').val('');
+        //顯示隱藏div框
+        $("#div_2COurOrderContentTIL").hide();
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -4008,6 +4113,7 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         //顯示及隱藏DIV區塊
         $("#div_2CInternalConsultant").show();
         $("#div_2CIndustryUniversityCooperation").hide();
+        $("#div_2COTHER").hide();
 
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();//2b的
@@ -4052,6 +4158,7 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         //顯示及隱藏DIV區塊
         $("#div_2CInternalConsultant").hide();
         $("#div_2CIndustryUniversityCooperation").show();
+        $("#div_2COTHER").hide();
 
         // 获取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
@@ -4114,6 +4221,7 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         //顯示及隱藏DIV區塊
         $("#div_2CInternalConsultant").hide();
         $("#div_2CIndustryUniversityCooperation").hide();
+        $("#div_2COTHER").show();
 
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
@@ -4131,6 +4239,10 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
     }
     else {
         $('#txtNonOrder_OtherDesc input').attr('disabled', true);
+        //顯示及隱藏DIV區塊
+        $("#div_2CInternalConsultant").hide();
+        $("#div_2CIndustryUniversityCooperation").hide();
+        $("#div_2COTHER").hide();
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -4332,6 +4444,10 @@ function TypeId4EValueChange(val, e, target) {
         document.getElementById('chkCreditBankGuarId_2').disabled = true;
         document.getElementById('chkCreditBankGuarId_3').disabled = true;
         $('#txtNonAccreditedBankDesc textarea').attr('disabled', true);
+        //顯示及隱藏DIV區塊
+        $("#div_4EBankTrusting").hide();
+        $("#div_4ENonAccredited").hide();
+        $("#div_4EInvestmentRelated").hide();
     }
 
 
@@ -4347,10 +4463,20 @@ function CreditBankGuarIdValueChange(val, e, target) {
 
     if (val.includes("4")) {
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
+        $("#txtCreditBankGuar_OtherDesc").show();
+    }
+    else if (val.includes("1"))
+    {
+        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', false);
+        $("#txtCreditBankGuar_JointGuarantor").show();
     }
     else {
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
         $('#txtCreditBankGuar_OtherDesc input').val('');
+        $("#txtCreditBankGuar_OtherDesc").hide();
+        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true);
+        $('#txtCreditBankGuar_JointGuarantor input').val('');
+        $("#txtCreditBankGuar_JointGuarantor").hide();
     }
 
     return true;

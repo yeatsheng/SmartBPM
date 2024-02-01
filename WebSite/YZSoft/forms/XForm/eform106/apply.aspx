@@ -61,6 +61,7 @@
         rblContractTypeId.XDataBind = rblContractTypeId.GetBPMBindingString(masterTable);//文件
         hidContractType.XDataBind = hidContractType.GetBPMBindingString(masterTable);
         txtContractName.XDataBind = txtContractName.GetBPMBindingString(masterTable);
+        txtContractEffectiveDate.XDataBind = txtContractEffectiveDate.GetBPMBindingString(masterTable);
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
@@ -70,7 +71,7 @@
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
-        hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
+        //hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
         hidContractTarget.HiddenExpress = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);
 
 
@@ -314,6 +315,7 @@
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
         hidProcurementOrOEMPriceItem.HiddenExpress = string.Format("javascript('ProcurementOrOEMPriceItemIdValueChange',{0})", rblProcurementOrOEMPriceItemId.XDataBind);
+        hidProcurementOrOEMPaymentTerm2A.HiddenExpress = string.Format("javascript('ProcurementOrOEMPaymentTermId2AValueChange',{0})", rblProcurementOrOEMPaymentTermId2A.XDataBind);//採購/代工 付款條件
         hidOtherSideResponsibilities.HiddenExpress = string.Format("javascript('OtherSideResponsibilitiesIdValueChange',{0})", chkOtherSideResponsibilitiesId.XDataBind);
         rblIsSetLiquidatedDamages.HiddenExpress = string.Format("javascript('IsSetLiquidatedDamagesValueChange',{0})", rblIsSetLiquidatedDamages.XDataBind);
         txtTransPattern2A_OtherDesc.XDataBind = txtTransPattern2A_OtherDesc.GetBPMBindingString(masterTable);
@@ -385,10 +387,12 @@
         txtCreditBankStartDate.XDataBind = txtCreditBankStartDate.GetBPMBindingString(masterTable);
         txtCreditBankEndDate.XDataBind = txtCreditBankEndDate.GetBPMBindingString(masterTable);
         chkCreditBankGuarId.XDataBind = chkCreditBankGuarId.GetBPMBindingString(masterTable);//銀行 授信銀行擔保、連帶保證人、本票、無、其他
+        txtCreditBankGuar_JointGuarantor.XDataBind = txtCreditBankGuar_JointGuarantor.GetBPMBindingString(masterTable);
         txtCreditBankGuar_OtherDesc.XDataBind = txtCreditBankGuar_OtherDesc.GetBPMBindingString(masterTable);
         hidCreditBankGuar.XDataBind = hidCreditBankGuar.GetBPMBindingString(masterTable);
         txtNonAccreditedBankDesc.XDataBind = txtNonAccreditedBankDesc.GetBPMBindingString(masterTable);
         txtInvestmentRelatedDesc.XDataBind = txtInvestmentRelatedDesc.GetBPMBindingString(masterTable);
+        rblIsApplyEndGuaranteeAmount.XDataBind = rblIsApplyEndGuaranteeAmount.GetBPMBindingString(masterTable);
         txtOtherDesc4E.XDataBind = txtOtherDesc4E.GetBPMBindingString(masterTable);
 
         hidType4E.HiddenExpress = string.Format("javascript('TypeId4EValueChange',{0})", rblTypeId4E.XDataBind);
@@ -405,6 +409,7 @@
         txtPaymentTerms5A.XDataBind = txtPaymentTerms5A.GetBPMBindingString(masterTable);
         rblIsSetLimitofOurTotalLiability5A.XDataBind = rblIsSetLimitofOurTotalLiability5A.GetBPMBindingString(masterTable);//是否設定我方總賠償責任上限
         txtLimitofOurTotalLiabilityDesc5A.XDataBind = txtLimitofOurTotalLiabilityDesc5A.GetBPMBindingString(masterTable);
+        txtProductsOnTheShelves.XDataBind = txtProductsOnTheShelves.GetBPMBindingString(masterTable);
         txtOtherDesc5A.XDataBind = txtOtherDesc5A.GetBPMBindingString(masterTable);
 
         hidTransPattern5A.HiddenExpress = string.Format("javascript('TransPatternId5AValueChange',{0})", rblTransPatternId5A.XDataBind);
@@ -891,6 +896,10 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm106_CreditBankGuarId_{0}", listItem.Value), listItem.Text);
         }
+        foreach (ListItem listItem in rblIsApplyEndGuaranteeAmount.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm106_IsApplyEnd_{0}", listItem.Value), listItem.Text);
+        }
         //5A
         foreach (ListItem listItem in rblTransPatternId5A.Items)
         {
@@ -936,7 +945,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240131001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240201002"></script>
 
     <style>
         .XLabel46Style {
@@ -1290,6 +1299,18 @@
             width: 200px;
         }
 
+        .txt4E_CreditBankGuarStyle { /*4e 擔保 連帶保證人 text*/
+            margin-left: 175px;
+            margin-top: 22px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txt4E_OtherDescStyle { /*4e 擔保 其他 text*/
+            margin-left: 175px;
+            margin-top: 87px;
+            padding: 0px;
+            height: 22px;
+        }
         .txtOurInvoiceObjectStyle { /*5a我方發票開立對象text*/
             margin-left: 296px;
             margin-bottom: 10px;
@@ -1521,6 +1542,16 @@
                         </div>
                     </div>
 
+
+                    <h2></h2>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm106_ContractEffectiveDate", "合約生效日")%>
+                        </div>
+                        <div class="col-10 ContentB" id="divContractEffectiveDate">
+                            <aspxform:XTextBox ID="txtContractEffectiveDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                        </div>
+                    </div>
                     <h2></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -1542,7 +1573,7 @@
                     <h2></h2>
                     
 
-                    <div class="row TBborder" id="div_ContractTarget">
+                    <div class="row TBborder" id="div_ContractTarget" style="display: none;">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_ContractTarget", "標的")%>
@@ -2591,7 +2622,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_2COurOrderContentTIL" style="display:none;">
                             <div class="col-2 Title bg-gray Border-right">
                                 <div>
                                     <span class="TableText font-red">*</span>
@@ -2738,7 +2769,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
+                        <div class="row TBborder" id="div_2COTHER" style="display:none;">
                             <div class="col-2 Title bg-gray Border-right">
                                 <div>
                                     <span class="TableText font-red">*</span>
@@ -2938,13 +2969,14 @@
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel43" runat="server" Text="擔保"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="hidCreditBankGuar" runat="server" HiddenInput="true" class="form-check-input"></aspxform:XTextBox>
-                                                    <aspxform:XCheckBoxList ID="chkCreditBankGuarId" runat="server" RepeatDirection="Horizontal">
+                                                    <aspxform:XCheckBoxList ID="chkCreditBankGuarId" runat="server" RepeatDirection="Vertical">
                                                         <asp:ListItem Text="連帶保證人" Value="1" />
                                                         <asp:ListItem Text="本票" Value="2" />
                                                         <asp:ListItem Text="無" Value="3" />
                                                         <asp:ListItem Text="其他" Value="4" />
                                                     </aspxform:XCheckBoxList>
-                                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCreditBankGuar_JointGuarantor" style="display: none;" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_CreditBankGuarStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" style="display: none;" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2982,10 +3014,23 @@
                                     <aspxform:XTextBox ID="txtInvestmentRelatedDesc" runat="server" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
                                 </div>
                             </div>
+                            <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_IsApplyEndGuaranteeAmount", "財務申請背書保證額度")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XRadioButtonList ID="rblIsApplyEndGuaranteeAmount" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsApplyEndGuaranteeAmount_Y" type="radio" name="IsApplyEndGuaranteeAmountOptions" Text="已申請"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsApplyEndGuaranteeAmount_N" type="radio" name="IsApplyEndGuaranteeAmountOptions" Text="未申請"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+                            </div>
                         </div>
+                        </div>
+                        
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項")%>
+                                <%=PageLangs.Get("EForm106_IsApplyEndGuaranteeAmount", "其他說明事項")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc4E" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -3077,6 +3122,15 @@
                                 <aspxform:XLabel ID="lblTitl11_5A" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc5A" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl12_5A" runat="server"></aspxform:XLabel></br>
+                            </div>
+                        </div>
+
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm106_ProductsOnTheShelves", "上架通路的產品")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtProductsOnTheShelves" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -3417,6 +3471,7 @@
                     txtCreditBankLineofCreditValue: '<%= PageLangs.Get("EForm106_CreditBankLineofCreditValue","請填寫授信額度") %>',
                     chkCreditBankGuarIdValue: '<%= PageLangs.Get("EForm106_CreditBankGuarIdValue","請選擇擔保") %>',
                     txtCreditBankGuar_OtherDescValue: '<%= PageLangs.Get("EForm106_QualityBasis1A_OtherDescValue","請填寫其他") %>',
+                    txtCreditBankGuar_JointGuarantorValue: '<%= PageLangs.Get("EForm106_CreditBankGuar_JointGuarantorValue","連帶保證人欄位必填") %>',
                     txtNonAccreditedBankDescValue: '<%= PageLangs.Get("EForm106_NonAccreditedBankDescValue","請填寫需求說明") %>',
                     txtInvestmentRelatedDescValue: '<%= PageLangs.Get("EForm106_InvestmentRelatedDescValue","請填寫投資條件及架構") %>',
                     //5A
