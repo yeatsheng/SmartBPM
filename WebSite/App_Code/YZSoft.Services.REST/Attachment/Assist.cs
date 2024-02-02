@@ -14,6 +14,8 @@ using BPM;
 using BPM.Client;
 using BPM.Client.Security;
 using YZSoft.Web.DAL;
+using System.Linq;
+using Topco.DAL;
 
 namespace YZSoft.Services.REST.Attachment
 {
@@ -28,7 +30,7 @@ namespace YZSoft.Services.REST.Attachment
             {
                 using (IDbConnection cn = provider.OpenConnection())
                 {
-                     rv = AttachmentManager.GetAttachmentInfo(provider, cn, fileid);
+                    rv = AttachmentManager.GetAttachmentInfo(provider, cn, fileid);
                 }
             }
 
@@ -67,7 +69,7 @@ namespace YZSoft.Services.REST.Attachment
             }
 
             AttachmentInfoCollection rv = new AttachmentInfoCollection();
-            foreach(string id in ids)
+            foreach (string id in ids)
             {
                 AttachmentInfo attachmentInfo = attachments.TryGetItem(id);
                 if (attachmentInfo != null)
@@ -128,7 +130,8 @@ namespace YZSoft.Services.REST.Attachment
                 }
             }
 
-            return new {
+            return new
+            {
                 width = size.Width,
                 height = size.Height
             };
@@ -137,7 +140,7 @@ namespace YZSoft.Services.REST.Attachment
         public JObject GetFileInfoFromFileIDs(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string idstr = request.GetString("fileids","");
+            string idstr = request.GetString("fileids", "");
 
             JObject rv = new JObject();
             rv["success"] = true;
@@ -147,7 +150,7 @@ namespace YZSoft.Services.REST.Attachment
 
             if (!String.IsNullOrEmpty(idstr))
             {
-                string[] ids = idstr.Split(',', ';');
+                string[] ids = idstr.Split(',', ';').Where(x => !string.IsNullOrEmpty(x)).ToArray();
                 AttachmentInfoCollection attachments;
 
                 using (IYZDbProvider provider = YZDbProviderManager.DefaultProvider)
@@ -156,6 +159,13 @@ namespace YZSoft.Services.REST.Attachment
                     {
                         attachments = AttachmentManager.GetAttachmentsInfo(provider, cn, ids);
                     }
+                }
+
+                if (ids.Length != attachments.Count)
+                {
+                    var shareSrv = new SharedService();
+                    var othersAttaches = shareSrv.GetFormFilesInfoByFileID(ids);
+                    attachments.AddRange(othersAttaches);
                 }
 
                 foreach (AttachmentInfo attachment in attachments)
@@ -169,6 +179,14 @@ namespace YZSoft.Services.REST.Attachment
                     file["size"] = attachment.Size;
                     file["account"] = attachment.OwnerAccount;
                     file["xdate"] = attachment.LastUpdate.ToString("yyyy/MM/dd HH:mm");
+
+                    if (!attachment.FileID.Contains("^")) continue;
+
+                    var configSrv = new ConfigService();
+                    var items = attachment.FileID.Split('^');
+                    file["from"] = items[0];
+
+                    if (attachment.FileID.StartsWith("K2")) file["url"] = string.Format("/eForm/getUpload.aspx?cocode={0}&eformInstId={1}&uploadId={2}", items[1], items[2], items[3]);
                 }
             }
 
@@ -206,7 +224,7 @@ namespace YZSoft.Services.REST.Attachment
             }
 
             AttachmentInfo attachment;
-            string filePath = this.GetImageFileFromFileID(fileid,scale,width,height,format,out attachment);
+            string filePath = this.GetImageFileFromFileID(fileid, scale, width, height, format, out attachment);
             if (String.IsNullOrEmpty(filePath))
             {
                 if (YZMimeMapping.isVedioFile(attachment.Ext))

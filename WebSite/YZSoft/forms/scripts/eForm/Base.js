@@ -12,6 +12,7 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnBeforeRecede: undefined,//退件前觸發事件
     FnAfterRecedeApply: undefined,// 退回申請人後事件
     FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
@@ -148,7 +149,12 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-        if (userids.forEach === undefined) userids = userids.split(',');
+
+        if (userids.indexOf(';') >= 0) userids = userids.split(';');
+        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
+
+        if (Array.isArray(userids) === false) return;
+
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
@@ -188,7 +194,6 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
@@ -222,6 +227,9 @@ TOPCO = {
 
             url += '&' + qParams[i];
         }
+
+        if (url.indexOf('tid=') < 0 && agent !== undefined && agent.urlParams.tid !== undefined) url += ('&tid=' + agent.urlParams.tid);
+        if (url.indexOf('pid=') < 0 && agent !== undefined && agent.urlParams.pid !== undefined) url += ('&pid=' + agent.urlParams.pid);
 
         returnData = null;
         $.ajax({
@@ -543,6 +551,9 @@ TOPCO = {
         });
     },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
@@ -620,7 +631,41 @@ TOPCO = {
     },//隱藏或顯示指定檔案編號的刪除按鈕
     getBPStation: function () {
         return agent.StepName.split('-')[0];
-    }//取得當前關卡編號
+    },//取得當前關卡編號
+    setAutoComplete: function (acId, text, value) {
+
+        if (typeof (TOPCO.SetACQue) === 'undefined') TOPCO.SetACQue = [];
+        TOPCO.SetACQue.push({ acId: acId, text: text, value: value });
+        $(document).ready(function () {
+            if (typeof (TOPCO.SetACQue) === 'undefined') return;
+            if (Array.isArray(TOPCO.SetACQue) === false) return;
+            if (TOPCO.SetACQue.length === 0) return;
+
+            var data = TOPCO.SetACQue.pop();
+            var $target = $('#' + data.acId);
+            $target.find('#' + data.acId + '_txt_Text').val(data.text);
+            $target.find('#' + data.acId + '_txt_Value').val(data.value);
+
+            $target.find('#' + data.acId + '_xtxt_Text input').val(data.text);
+            $target.find('#' + data.acId + '_xtxt_Value input').val(data.value);
+
+        });
+    },
+    appendFilesFromHisForm: function (data) {
+        var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
+        var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+
+        for (let index = 0; index < formAttaches.length; index++) {
+            var $a = $(formAttaches[index]);
+            var fileid = $a.data('fileid');
+            var from = $a.data('from');
+
+            if (from != 'BPM') fileid = from + '^' + fileid;
+
+            if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
+        }
+        data.FormData['APP_EFORM_COMMON'].AttachFiles = attachFiles;
+    }//將附加表單的附件夾帶至表單附加檔案
 };
 
 try {
@@ -767,6 +812,10 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -793,6 +842,11 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;

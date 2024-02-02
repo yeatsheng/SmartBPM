@@ -3,7 +3,7 @@ Ext.USE_NATIVE_JSON = false;
 
 var YZSoft = YZSoft || {};
 
-Ext.apply(YZSoft,{
+Ext.apply(YZSoft, {
     version: '1.0.0',
     versionDetail: {
         major: 1,
@@ -18,16 +18,16 @@ Ext.apply(YZSoft,{
 var _alert = window.alert;
 window.alert = function (message) {
     _alert(Ext.htmlDecode(message));
-} 
+}
 //String.format = Ext.String.format;
 
 YZSoft.trimRightRegex = /[\x09\x0a\x0b\x0c\x0d\x20\xa0\u1680\u180e\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000]+$/g,
-String.prototype.trimRight = function () {
-    if (string) {
-        string = string.replace(YZSoft.trimRightRegex, '');
-    }
-    return string || '';
-};
+    String.prototype.trimRight = function () {
+        if (string) {
+            string = string.replace(YZSoft.trimRightRegex, '');
+        }
+        return string || '';
+    };
 
 Number.prototype.toFixedSaved = Number.prototype.toFixed;
 Number.prototype.toFixed = function (column) {
@@ -61,8 +61,8 @@ $S = YZSoft.EnvSetting = {
         width: 200,
         width_tabnavleft: 170
     },
-    form:{
-        collapseCommentsPanel:true
+    form: {
+        collapseCommentsPanel: true
     },
     loadMask: {
         start: 200,
@@ -77,7 +77,7 @@ $S = YZSoft.EnvSetting = {
             xx: 500,
             xxx: 800,
             taskopt: 500,
-            taskoptquick:300
+            taskoptquick: 300
         },
         first: {
             loadMask: {
@@ -174,11 +174,11 @@ $S = YZSoft.EnvSetting = {
 };
 
 YZSoft.WellKnownSID = {
-    Administrators : 'S_GS_B639EB43-67D7-42fb-BD2E-B754BB11915B',
-    Everyone : 'S_GS_90674E5E-AC3C-4032-9EDF-7477F2247542',
-    EnterpriseManagerUsers : 'S_GS_D7DF3159-4621-4781-B558-9DDC65DA4253',
-    OrganizationManagerUsers : 'S_GS_D3DF3828-25DC-464b-8CE6-55E0086DFAD3',
-    SystemReportUsers : 'S_GS_4EE27F53-EF71-4732-A0F0-BFCBE888B3A9',
+    Administrators: 'S_GS_B639EB43-67D7-42fb-BD2E-B754BB11915B',
+    Everyone: 'S_GS_90674E5E-AC3C-4032-9EDF-7477F2247542',
+    EnterpriseManagerUsers: 'S_GS_D7DF3159-4621-4781-B558-9DDC65DA4253',
+    OrganizationManagerUsers: 'S_GS_D3DF3828-25DC-464b-8CE6-55E0086DFAD3',
+    SystemReportUsers: 'S_GS_4EE27F53-EF71-4732-A0F0-BFCBE888B3A9',
     SA: '9864A43A-876C-46e6-829B-A7223D8B6B76'
 };
 
@@ -358,10 +358,10 @@ Ext.define('YZSoft.override.String', {
         var args = [];
 
         for (var i = 0, l = arguments.length; i < l; i++) {
-            if( i== 0)
+            if (i == 0)
                 args.push(RS.$1(arguments[0]));
             else
-                args.push(YZSoft.HttpUtility.htmlEncode(arguments[i],true));
+                args.push(YZSoft.HttpUtility.htmlEncode(arguments[i], true));
         }
 
         return Ext.String.format.apply(this, args);
@@ -418,7 +418,7 @@ RS = {
                 method: 'GET',
                 disableCaching: true,
                 async: false,
-                params: { method:'GetString', assembly: assembly, namespace: namespace, lcid: userInfo ? userInfo.LCID : '' },
+                params: { method: 'GetString', assembly: assembly, namespace: namespace, lcid: userInfo ? userInfo.LCID : '' },
                 url: url,
                 success: function (response) {
                     var result = Ext.decode(response.responseText);
@@ -455,141 +455,141 @@ YZSoft.MemberProperties = [
     { propName: '.Department', type: 'String' }
 ],
 
-YZSoft.UserProperties = [
-    { propName: '.Account', type: 'String' },
-    { propName: '.Birthday', type: 'DateTime' },
-    { propName: '.CostCenter', type: 'String' },
-    { propName: '.DateHired', type: 'DateTime' },
-    { propName: '.Description', type: 'String' },
-    { propName: '.DisplayName', type: 'String' },
-    { propName: '.EMail', type: 'String' },
-    { propName: '.HomePhone', type: 'String' },
-    { propName: '.HRID', type: 'String' },
-    { propName: '.Mobile', type: 'String' },
-    { propName: '.Office', type: 'String' },
-    { propName: '.OfficePhone', type: 'String' },
-    { propName: '.Sex.ToString()', type: 'String' },
-    { propName: '.WWWHomePage', type: 'String' },
-    { propName: Ext.String.format('["{0}"]', RS.$('All_ExtAttr')), type: 'String' }
-],
+    YZSoft.UserProperties = [
+        { propName: '.Account', type: 'String' },
+        { propName: '.Birthday', type: 'DateTime' },
+        { propName: '.CostCenter', type: 'String' },
+        { propName: '.DateHired', type: 'DateTime' },
+        { propName: '.Description', type: 'String' },
+        { propName: '.DisplayName', type: 'String' },
+        { propName: '.EMail', type: 'String' },
+        { propName: '.HomePhone', type: 'String' },
+        { propName: '.HRID', type: 'String' },
+        { propName: '.Mobile', type: 'String' },
+        { propName: '.Office', type: 'String' },
+        { propName: '.OfficePhone', type: 'String' },
+        { propName: '.Sex.ToString()', type: 'String' },
+        { propName: '.WWWHomePage', type: 'String' },
+        { propName: Ext.String.format('["{0}"]', RS.$('All_ExtAttr')), type: 'String' }
+    ],
 
-Ext.define('YZSoft.CodeHelper5', {
-    singleton: true,
+    Ext.define('YZSoft.CodeHelper5', {
+        singleton: true,
 
-    isWellFormatedUIString: function (text) {
-        return YZSoft.Utility.isString(text);
-    },
+        isWellFormatedUIString: function (text) {
+            return YZSoft.Utility.isString(text);
+        },
 
-    isInteger: function (text) {
-        for (var i = 0, n = text.length; i < n; i++) {
-            var ch = text[i];
-            if (ch < '0' || ch > '9')
-                return false;
-        }
-
-        return true;
-    },
-
-    isDecimal: function (text) {
-        var dotFind = false;
-        for (var i = 0, n = text.length; i < n; i++) {
-            var ch = text[i];
-            if (ch < '0' || ch > '9') {
-                if (!dotFind && ch == '.')
-                    dotFind = true;
-                else
+        isInteger: function (text) {
+            for (var i = 0, n = text.length; i < n; i++) {
+                var ch = text[i];
+                if (ch < '0' || ch > '9')
                     return false;
             }
-        }
 
-        return true;
-    },
-
-    isCode: function (text) {
-        var me = this;
-
-        if (me.isInteger(text) ||
-            me.isDecimal(text) ||
-            YZSoft.CodeHelper5.isWellFormatedUIString(text))
-            return false;
-
-        if (text.indexOf('.') != -1 ||
-            text.indexOf('new') != -1 ||
-            Ext.String.startsWith(text, 'Initiator') ||
-            Ext.String.startsWith(text, 'CurStep') ||
-            Ext.String.startsWith(text, 'LoginUser') ||
-            Ext.String.startsWith(text, 'FormDataSet'))
             return true;
-        else
-            return false;
-    },
+        },
 
-    getUIString: function (value) {
-        var text;
+        isDecimal: function (text) {
+            var dotFind = false;
+            for (var i = 0, n = text.length; i < n; i++) {
+                var ch = text[i];
+                if (ch < '0' || ch > '9') {
+                    if (!dotFind && ch == '.')
+                        dotFind = true;
+                    else
+                        return false;
+                }
+            }
 
-        if (Ext.isString(value))
-            text = '"' + value + '"';
-        else if (Ext.isObject(value))
-            text = value.CodeText;
-        else
-            text = value;
+            return true;
+        },
 
-        return text;
-    },
+        isCode: function (text) {
+            var me = this;
 
-    changeType: function (text, tagType, allowCode, force) {
-        var me = this,
-            text = Ext.String.trim(text || '');
+            if (me.isInteger(text) ||
+                me.isDecimal(text) ||
+                YZSoft.CodeHelper5.isWellFormatedUIString(text))
+                return false;
 
-        if (!text)
-            return null;
+            if (text.indexOf('.') != -1 ||
+                text.indexOf('new') != -1 ||
+                Ext.String.startsWith(text, 'Initiator') ||
+                Ext.String.startsWith(text, 'CurStep') ||
+                Ext.String.startsWith(text, 'LoginUser') ||
+                Ext.String.startsWith(text, 'FormDataSet'))
+                return true;
+            else
+                return false;
+        },
 
-        if (Ext.String.startsWith(text, 'return'))
-            return { CodeText: text };
+        getUIString: function (value) {
+            var text;
 
-        switch (tagType) {
-            case 'Decimal':
-            case 'Double':
-            case 'Single':
-                if (me.isDecimal(text))
-                    return Number(text);
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : (force ? { CodeText: text} : null);
-            case 'Int16':
-            case 'Int32':
-            case 'Int64':
-            case 'SByte':
-            case 'UInt16':
-            case 'UInt32':
-            case 'UInt64':
-            case 'Byte':
-                if (me.isInteger(text))
-                    return Number(text);
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : (force ? { CodeText: text} : null);
-            case 'Boolean':
-                if (text == '0' || String.Equ(text, 'false'))
-                    return false;
+            if (Ext.isString(value))
+                text = '"' + value + '"';
+            else if (Ext.isObject(value))
+                text = value.CodeText;
+            else
+                text = value;
 
-                if (text == '1' || String.Equ(text, 'true'))
-                    return true;
+            return text;
+        },
 
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : true;
-            case 'DateTime':
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : (force ? { CodeText: text} : null);
-            case 'String':
-                if (YZSoft.CodeHelper5.isWellFormatedUIString(text))
-                    return text.substr(1, text.length - 2);
+        changeType: function (text, tagType, allowCode, force) {
+            var me = this,
+                text = Ext.String.trim(text || '');
 
-                if (allowCode && me.isCode(text))
-                    return { CodeText: text };
+            if (!text)
+                return null;
 
-                return text;
-            case 'Binary':
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : (force ? { CodeText: text} : null);
-            default:
-                return (allowCode && me.isCode(text)) ? { CodeText: text} : (force ? { CodeText: text} : null);
+            if (Ext.String.startsWith(text, 'return'))
+                return { CodeText: text };
+
+            switch (tagType) {
+                case 'Decimal':
+                case 'Double':
+                case 'Single':
+                    if (me.isDecimal(text))
+                        return Number(text);
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : (force ? { CodeText: text } : null);
+                case 'Int16':
+                case 'Int32':
+                case 'Int64':
+                case 'SByte':
+                case 'UInt16':
+                case 'UInt32':
+                case 'UInt64':
+                case 'Byte':
+                    if (me.isInteger(text))
+                        return Number(text);
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : (force ? { CodeText: text } : null);
+                case 'Boolean':
+                    if (text == '0' || String.Equ(text, 'false'))
+                        return false;
+
+                    if (text == '1' || String.Equ(text, 'true'))
+                        return true;
+
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : true;
+                case 'DateTime':
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : (force ? { CodeText: text } : null);
+                case 'String':
+                    if (YZSoft.CodeHelper5.isWellFormatedUIString(text))
+                        return text.substr(1, text.length - 2);
+
+                    if (allowCode && me.isCode(text))
+                        return { CodeText: text };
+
+                    return text;
+                case 'Binary':
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : (force ? { CodeText: text } : null);
+                default:
+                    return (allowCode && me.isCode(text)) ? { CodeText: text } : (force ? { CodeText: text } : null);
+            }
         }
-    }
-});
+    });
 
 Ext.define('YZSoft.CodeHelper', {
     singleton: true,
@@ -866,7 +866,7 @@ Ext.define('YZSoft.Enum', {
             case 'http':
                 Ext.Msg.show({
                     title: this.title || RS.$('All_MsgTitle_Error'),
-                    msg: YZSoft.HttpUtility.htmlEncode(this.msg,true),
+                    msg: YZSoft.HttpUtility.htmlEncode(this.msg, true),
                     buttons: Ext.Msg.OK,
                     icon: Ext.Msg.ERROR
                 });
@@ -876,7 +876,7 @@ Ext.define('YZSoft.Enum', {
             case 'customError':
                 Ext.Msg.show({
                     title: this.title || RS.$('All_Warning'),
-                    msg: YZSoft.HttpUtility.htmlEncode(this.msg,true),
+                    msg: YZSoft.HttpUtility.htmlEncode(this.msg, true),
                     buttons: Ext.Msg.OK,
                     icon: this.icon || Ext.Msg.ERROR
                 });
@@ -890,7 +890,7 @@ Ext.define('YZSoft.Enum', {
             default:
                 Ext.Msg.show({
                     title: this.title || RS.$('All_MsgTitle_Error'),
-                    msg: YZSoft.HttpUtility.htmlEncode(this.msg,true),
+                    msg: YZSoft.HttpUtility.htmlEncode(this.msg, true),
                     buttons: Ext.Msg.OK,
                     icon: Ext.Msg.ERROR
                 });
@@ -923,8 +923,8 @@ Ext.define('YZSoft.Enum', {
             }
 
             var me = this,
-            method = me.raise.caller,
-            msg, name;
+                method = me.raise.caller,
+                msg, name;
 
             if (method) {
                 if (!err.sourceMethod && (name = method.$name)) {
@@ -984,7 +984,7 @@ window.onerror = function (message, url, line, column, error) {
     url = YZSoft.errorUrl || url;
     delete YZSoft.errorUrl;
 
-    Ext.log({level:'warn'},Ext.String.format('[Uncatch Error!!!] {0}, url:{1}, line:{2}', message, url, line));
+    Ext.log({ level: 'warn' }, Ext.String.format('[Uncatch Error!!!] {0}, url:{1}, line:{2}', message, url, line));
 
     var err;
 
@@ -1075,7 +1075,7 @@ Ext.define('YZSoft.override.Component', {
         var me = this,
             setting = $S.loadMask,
             stays = setting.stays,
-            stay, maskEl ;
+            stay, maskEl;
 
         if (Ext.isObject(msg)) {
             me.callParent([msg.msg, msgCls || msg.msgCls, elHeight]);
@@ -1420,7 +1420,7 @@ Ext.define('YZSoft.override.Store', {
     //reload時不繼承loadMask和mbox
     reload: function () {
         var me = this,
-            loadMask,mbox;
+            loadMask, mbox;
 
         if (me.lastOptions) {
             loadMask = me.lastOptions.loadMask;
@@ -1552,7 +1552,7 @@ Ext.define('YZSoft.Ajax', {
                 }
                 else { //立即呈現mask
                     me.beginTime = Ext.Date.now();
-                    me.target.rendered && me.target.mask(me.msg ,me.msgCls);
+                    me.target.rendered && me.target.mask(me.msg, me.msgCls);
                 }
             },
             onFailure: function (request, fn) {
@@ -1637,10 +1637,18 @@ Ext.define('YZSoft.Ajax', {
 
                 fail = function (action) {
                     wait.onFailure(me, function () {
-                        if (config.failure)
-                            config.failure.call(config.scope || config, action);
-                        else
-                            YZSoft.alert(action.result.errorMessage);
+                       
+                        var matchMethod = ['RecedeBack', 'ReturnToInitiator', 'Post'];//特定對象需要屏蔽的錯誤訊息
+                        var iframe = document.getElementsByTagName('iframe')[0];
+                        var window = iframe === undefined ? this : iframe.contentWindow;
+                        if (window.YZSoft.TOPCO.HiddenPostResultMessage === true && (matchMethod.indexOf(config.params.method) >= 0 || matchMethod.indexOf(config.params.Method) >= 0)) {
+                            window.TOPCO.gotoInBox();
+                            return;
+                        }
+
+                        if (config.failure) config.failure.call(config.scope || config, action);
+                        
+                        YZSoft.alert(action.result.errorMessage);
                     });
                 };
 
@@ -1660,7 +1668,7 @@ Ext.define('YZSoft.Ajax', {
                         result: {
                             success: false,
                             clientError: true,
-                            errorMessage:e.message || e
+                            errorMessage: e.message || e
                         },
                         response: response,
                         responseText: response.responseText
@@ -1768,7 +1776,7 @@ Ext.define('YZZoft.override.data.JsonStore', {
         var err;
 
         try {
-            err = Ext.decode(response.responseText || {errorMessage:''});
+            err = Ext.decode(response.responseText || { errorMessage: '' });
         }
         catch (exp) {
             Ext.log.warn(Ext.String.format(RS.$('All_JsonDecodeError'), store.url, response.responseText));
@@ -1788,28 +1796,28 @@ Ext.define('YZSoft.override.view.AbstractView', {
 Ext.define('YZSoft.override.Date', {
     override: 'Ext.Date',
     monthNames: [
-       RS.$('All_Month1'),
-       RS.$('All_Month2'),
-       RS.$('All_Month3'),
-       RS.$('All_Month4'),
-       RS.$('All_Month5'),
-       RS.$('All_Month6'),
-       RS.$('All_Month7'),
-       RS.$('All_Month8'),
-       RS.$('All_Month9'),
-       RS.$('All_Month10'),
-       RS.$('All_Month11'),
-       RS.$('All_Month12')
+        RS.$('All_Month1'),
+        RS.$('All_Month2'),
+        RS.$('All_Month3'),
+        RS.$('All_Month4'),
+        RS.$('All_Month5'),
+        RS.$('All_Month6'),
+        RS.$('All_Month7'),
+        RS.$('All_Month8'),
+        RS.$('All_Month9'),
+        RS.$('All_Month10'),
+        RS.$('All_Month11'),
+        RS.$('All_Month12')
     ],
-    dayNames:[
-       RS.$('All_Week7Short'),
-       RS.$('All_Week1Short'),
-       RS.$('All_Week2Short'),
-       RS.$('All_Week3Short'),
-       RS.$('All_Week4Short'),
-       RS.$('All_Week5Short'),
-       RS.$('All_Week6Short'),
-       RS.$('All_Week7Short')
+    dayNames: [
+        RS.$('All_Week7Short'),
+        RS.$('All_Week1Short'),
+        RS.$('All_Week2Short'),
+        RS.$('All_Week3Short'),
+        RS.$('All_Week4Short'),
+        RS.$('All_Week5Short'),
+        RS.$('All_Week6Short'),
+        RS.$('All_Week7Short')
     ],
     dayNamesW: [
         RS.$('All_Week7'),
@@ -1843,8 +1851,8 @@ Ext.define('YZSoft.override.DatePicker', {
 });
 
 Ext.define('YZSoft.override.form.field.Date', {
-    override:'Ext.form.field.Date',
-    format:'Y-m-d'
+    override: 'Ext.form.field.Date',
+    format: 'Y-m-d'
 });
 
 Ext.define('YZSoft.override.toolbar.Paging', {
@@ -1866,7 +1874,7 @@ Ext.define('YZSoft.override.window.Window', {
 });
 
 Ext.define('YZSoft.override.window.MessageBox', {
-    override:'Ext.window.MessageBox',
+    override: 'Ext.window.MessageBox',
     buttonText: {
         ok: RS.$('All_OK'),
         cancel: RS.$('All_Cancel'),
@@ -2166,7 +2174,7 @@ Ext.findParent = function (selector, root, dom) {
 
 Ext.define('YZSoft.override.window.MessageBox', {
     override: 'Ext.window.MessageBox',
-    defaultButtonCls:'yz-btn-default',
+    defaultButtonCls: 'yz-btn-default',
 
     initComponent: function (cfg) {
         var me = this,
@@ -2256,11 +2264,11 @@ Date.prototype.toString = function () {
     //return this.format('Y-m-d H:i:s');以下代碼效率更高
     var pad = YZSoft.util.pad;
     return this.getFullYear() + '-' +
-                pad(this.getMonth() + 1) + '-' +
-                pad(this.getDate()) + ' ' +
-                pad(this.getHours()) + ':' +
-                pad(this.getMinutes()) + ':' +
-                pad(this.getSeconds());
+        pad(this.getMonth() + 1) + '-' +
+        pad(this.getDate()) + ' ' +
+        pad(this.getHours()) + ':' +
+        pad(this.getMinutes()) + ':' +
+        pad(this.getSeconds());
 };
 
 Ext.JSON.encodeDate = function (o) {
@@ -2325,7 +2333,7 @@ Ext.apply(Ext.form.VTypes, {
         return true;
     },
 
-    objnameText:Ext.String.format(RS.$('All_ObjectNameIncludeInvalidChar'), '\\\/:*?"<>|'),
+    objnameText: Ext.String.format(RS.$('All_ObjectNameIncludeInvalidChar'), '\\\/:*?"<>|'),
     passwordText: RS.$('All_PwdCfm_Diff')
 });
 
@@ -2381,7 +2389,7 @@ Ext.define('YZSoft.Utility', {
         if (this.isNumber(w))
             return Number(w);
 
-        if (this.isString(w)){
+        if (this.isString(w)) {
             w = Ext.String.trim(w);
             return w.substr(1, w.length - 2);
         }
@@ -2497,7 +2505,7 @@ YZSoft.HttpUtility = {
         }
 
         return chs.join('');
-    } 
+    }
 };
 
 YZSoft.Render = {
@@ -2853,7 +2861,7 @@ Ext.define('YZSoft.override.grid.Panel', {
                         return model.getIdFromData(srcRec.data) == model.getIdFromData(selRec.data);
                 });
 
-                if(!rec)
+                if (!rec)
                     removeRecs.push(tagRec);
             }
         });
@@ -3187,7 +3195,7 @@ Ext.define('YZSoft.override.form.field.Display', {
     emptyConvert: function (display) {
         if (Ext.isEmpty(display) && this.emptyText) {
             if (this.emptyText === true)
-                display = Ext.String.format('<span style="color:#999">{0}</span>',RS.$('All_DisplayFieldEmptyText'));
+                display = Ext.String.format('<span style="color:#999">{0}</span>', RS.$('All_DisplayFieldEmptyText'));
             else
                 display = this.emptyText;
         }
@@ -3369,7 +3377,7 @@ Ext.define('YZSoft.override.grid.plugin.CellEditing', {
                 if (me.grid.getSelectionModel().isRowSelected(record)) {
                     me.defer = Ext.defer(function () {
                         if (me.defer)
-                            me.view.fireEvent('yzcellstartedit', view, cell, colIdx, record, row, rowIdx,e);
+                            me.view.fireEvent('yzcellstartedit', view, cell, colIdx, record, row, rowIdx, e);
                     }, me.editDelay);
                 }
             }, me);
@@ -3388,7 +3396,7 @@ Ext.define('YZSoft.override.form.Panel', {
     override: 'Ext.form.Panel',
 
     getValuesSubmit: function () {
-        return this.getForm().getValues(false,false,false,true,true);
+        return this.getForm().getValues(false, false, false, true, true);
     }
 });
 
@@ -3413,8 +3421,8 @@ Ext.define('YZSoft.override.form.CheckboxGroup', {
                         bucket = values[name];
                         if (!Ext.isArray(bucket)) {
                             bucket = values[name] = [
-                                    bucket
-                                ];
+                                bucket
+                            ];
                         }
                         bucket.push(inputValue);
                     } else {
@@ -3559,7 +3567,7 @@ Ext.define('YZSoft.override.form.field.ComboBox', {
 
     setValue: function (v) {
         if (this.value2Record)
-            v = this.value2Record(this,v);
+            v = this.value2Record(this, v);
         this.callParent([v]);
     }
 });
@@ -3574,7 +3582,7 @@ Ext.apply(YZSoft, {
     },
     logout: function () {
         var params = {
-            action:'logout',
+            action: 'logout',
             ReturnUrl: window.location.href
         };
         window.location.href = Ext.String.urlAppend(YZSoft.loginUrl, Ext.Object.toQueryString(params));
@@ -3707,7 +3715,7 @@ Ext.define('YZSoft.override.button.Button', {
     _noBadgeCls: 'yz-nobadge',
     afterTpl: [
         '<span id="{id}-badgeEl" data-ref="badgeEl" class="yz-badge">' +
-            ' {badgeText}' +
+        ' {badgeText}' +
         '</span>'
     ],
 
@@ -3798,7 +3806,7 @@ Ext.define('YZSoft.override.form.field.ComboBox', {
 
         rv = me.callParent();
 
-        me.store.addFilter(filters,true);
+        me.store.addFilter(filters, true);
         return rv;
     }
 });
@@ -3969,7 +3977,7 @@ Ext.define('YZSoft.override.grid.ViewDropZone', {
             view = me.view,
             targetRecord = view.getRecord(node);
 
-        if (view.fireEvent('nodedragover', targetRecord, null, data, e) === false){
+        if (view.fireEvent('nodedragover', targetRecord, null, data, e) === false) {
             me.invalidateDrop();
             return false;
         }
@@ -4099,7 +4107,7 @@ Ext.define('YZSoft.override.window.Window', {
                 minimizable: false,
                 maximizable: false,
                 draggable: false,
-                height:'100%'
+                height: '100%'
             }
         }
 
@@ -4147,7 +4155,7 @@ Ext.define('YZSoft.override.window.Window', {
         }
     },
 
-    onShow: function(animateTarget, callback, scope) {
+    onShow: function (animateTarget, callback, scope) {
         var me = this,
             dock = me.dock,
             duration = 350,
@@ -4323,7 +4331,7 @@ Ext.define('YZSoft.override.window.Window', {
 Ext.define('YZSoft.override.column.RowNumberer', {
     override: 'Ext.grid.column.RowNumberer',
     width: 34,
-    resizable:true
+    resizable: true
 });
 
 Ext.define('YZSoft.override.event.publisher.Gesture', {
@@ -4377,7 +4385,7 @@ Ext.define('YZSoft.override.dd.DragDropManager', {
         me.ids[sGroup] = {};
 
         while (items.length) {
-            for (var i = 0; i < items.length; i++){
+            for (var i = 0; i < items.length; i++) {
                 var item = items[i],
                     child;
 
@@ -4605,7 +4613,7 @@ Ext.define('YZSoft.override.dd.DragDropManager', {
         } else {
             // fire over events
             for (i = 0, len = overEvts.length; i < len; ++i) {
-               // Ext.log('overEvts:' + overEvts[i].id);
+                // Ext.log('overEvts:' + overEvts[i].id);
                 //delete dragCurrent.cachedTarget;
 
                 dragCurrent.b4DragOver(e, overEvts[i].id);
@@ -4624,7 +4632,7 @@ Ext.define('YZSoft.override.dd.DragDropManager', {
             // These are fires on mouseup/pointerup/touchend
             // in addition to the dropEvt, so must happen *after* the drop
             for (i = 0, len = outEvts.length; i < len; ++i) {
-                 //Ext.log('outEvts:' + outEvts[i].id);
+                //Ext.log('outEvts:' + outEvts[i].id);
                 //delete dragCurrent.cachedTarget;
                 dragCurrent.b4DragOut(e, outEvts[i].id);
                 dragCurrent.onDragOut(e, outEvts[i].id);
@@ -4669,7 +4677,7 @@ Ext.define('YZSoft.override.dd.DragDrop', {
     addToGroup: function (sGroup) {
         var me = this;
 
-        if (Ext.isArray(sGroup)){
+        if (Ext.isArray(sGroup)) {
             Ext.each(sGroup, function (group) {
                 me.addToGroup(group);
             });
