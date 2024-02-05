@@ -1010,7 +1010,14 @@ public class ProcessService
 
         using (var ee = _dbSrv.CreateExecutionEngine(connStrEnum))
         {
-            return ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
+            var result = ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
+
+            if (result == null)
+            {
+                _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
+            }
+
+            return result;
         }
     }
     /// <summary>
