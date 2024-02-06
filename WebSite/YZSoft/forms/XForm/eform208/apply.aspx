@@ -165,10 +165,10 @@
                     <div class="mt-4">
                         <%--申請人員進案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--受理日期--%>
@@ -176,7 +176,7 @@
                             <div class="col-2 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblComplainDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB p-1">
                                 <aspxform:XDateTimePicker ID="dtpComplainDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
@@ -230,7 +230,7 @@
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
                                             <aspxform:XLabel ID="lblExpiryDateTitle" runat="server"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-10 ContentB">
+                                        <div class="col-10 ContentB p-1">
                                             <aspxform:XDateTimePicker ID="dtpExpiryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                         </div>
                                     </div>
@@ -267,10 +267,10 @@
                     <div class="mt-4">
                         <%--品保主管分案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblQALeaderTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--分案指定人員--%>
@@ -291,10 +291,10 @@
                     <div class="mt-4">
                         <%--分案指定人員分析區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項問題分析--%>
@@ -324,10 +324,10 @@
                     <div class="mt-4">
                         <%--權責單位主管回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項回覆(須含原因分析及矯正預防措施)--%>
@@ -351,10 +351,10 @@
                     <div class="mt-4">
                         <%--申請人員回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--客戶回覆--%>
@@ -373,10 +373,10 @@
                     <div class="mt-4 mb-4">
                         <%--結案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblFinishCaseTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--異常處理--%>
