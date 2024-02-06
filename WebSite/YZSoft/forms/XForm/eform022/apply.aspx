@@ -72,7 +72,6 @@
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "B"), "B類 – 一般資產"), "B"));
         ddlAsType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform022_ddlAsType_{0}", "C"), "C類 – 租賃資產"), "C"));
         hidAsTypeName.HiddenExpress = string.Format("javascript('AsTypeValueChange',{0})", ddlAsType.XDataBind);
-        txtAsNo.Express = string.Format("javascript('AsNoValueChange',{0})", ddlApplyType.XDataBind);
 
 
 
@@ -201,7 +200,7 @@
                                                 </span>
                                             </div>
                                             <div class="bd-highlight align-self-center">
-                                                <a href="url" runat="server" id="downloadXLS"> <%= PageLangs.Get("eform022_downloadXLS","資產匯入範例下載") %></a>
+                                                <a href="url" runat="server" id="downloadXLS"><%= PageLangs.Get("eform022_downloadXLS","資產匯入範例下載") %></a>
                                             </div>
                                             <%--    <div class="bd-highlight align-self-center">
                                                 <aspxform:XExcelDataImportButton ID="XExcelDataImportButton2" runat="server" Text="匯入"
@@ -212,7 +211,8 @@
                                             </div>--%>
                                             <div class="bd-highlight align-self-center">
                                                 <input type="file" multiple="" title="upload" id="fileUpload">
-                                                <input type="button" value="<%= PageLangs.Get("eform022_upload","上傳") %>" onclick="uploadExcel();" class="btn btn-secondary p-2" />
+                                                <%--<input type="button" value="<%= PageLangs.Get("eform022_upload","匯入") %>" onclick="uploadExcel();" class="btn btn-secondary p-2" />--%>
+                                                <button type="button" class="btn btn-secondary" onclick="uploadExcel();"><%=PageLangs.Get("eform022_upload", "匯入")%></button>
                                             </div>
                                         </div>
                                     </td>
@@ -343,7 +343,7 @@
 
                                     </td>
                                     <td class=" col-1 align-middle d-none" id="divDel" name="divDel" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                        <button id="btnDel" type="button" class="btn btn-danger" onclick="delD1Row(this);"><%=PageLangs.Get("eform022_D1DelItem", "刪除")%></button>
+                                        <button id="btnDel" name="btnDel" type="button" class="btn btn-danger" onclick="delD1Row(this);"><%=PageLangs.Get("eform022_D1DelItem", "刪除")%></button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -386,7 +386,12 @@
             }
 
             .tbAuto {
-                height: 38.6px !important
+                height: 38.6px !important;
+                padding-left: 0.4rem !important
+            }
+
+            input:disabled {
+                opacity: 0.5;
             }
         </style>
 
@@ -429,12 +434,13 @@
                     D1Error4Value: '<%= PageLangs.Get("eform022_validate_D1Error4Value", "是否有收到報廢前照片，是否已向國稅局申請報備！") %>',
                     fileUploadValue: '<%= PageLangs.Get("eform022_validate_fileUploadValue", "匯入內容的格式錯誤，請參考“資產匯入範例下載”的內容格式！") %>',
                     fileNullValue: '<%= PageLangs.Get("eform022_validate_fileNullValue", "請選擇檔案！") %>',
+                    fileExtValue: '<%= PageLangs.Get("eform022_validate_fileExtValue", "匯入檔案類型不符，僅支援副檔名為 *.xls, *.xlsx！") %>',
 
                 };
                 if (agent['FormTablesByName']['APP_EFORM_COMMON'].Rows.length > 0) {
                     initGetTTtype(agent['FormTablesByName']['APP_EFORM_COMMON'].Rows);
-                } 
-                initAtcAsNoSource(); 
+                }
+                initAtcAsNoSource();
                 if (agent['FormTablesByName']['FRM022_D1'].Rows.length > 0) {
                     initD1AutoComplete(agent['FormTablesByName']['FRM022_D1'].Rows);
                     initD1KeepUser(agent['FormTablesByName']['FRM022_D1'].Rows);

@@ -13,7 +13,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 using System.Data;
 using Newtonsoft.Json.Linq;
-
+    using Topco.Utility.Extends;
 public class eForm022 : YZServiceHandler
 {
     private readonly IDbService _dbSrv;
@@ -94,10 +94,12 @@ public class eForm022 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         AtcAsNoResult AtcAsNoResult = yzReq.GetFromPostData<AtcAsNoResult>();
+
         DataTable dt = new DataTable();
+        List<string> list = new List<string>();
         if (AtcAsNoResult.AsNoData != null)
         {
-            dt = ConvertListToDataTable(AtcAsNoResult.AsNoData);
+            dt = AtcAsNoResult.AsNoData.ToDataTable();
         }
         HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
     }
@@ -120,35 +122,7 @@ public class eForm022 : YZServiceHandler
         dt = _frmSrv.GetAsNo(formData.CoCode, formData.AsNoList);
         return dt;
     }
-    //解析ListToDataTable
-    static DataTable ConvertListToDataTable(List<AtcAsNo> list)
-    {
-        DataTable table = new DataTable();
-
-        // 取得所有屬性的名稱
-        var properties = typeof(AtcAsNo).GetProperties();
-
-        // 新增 DataTable 的欄位
-        foreach (var property in properties)
-        {
-            table.Columns.Add(property.Name, property.PropertyType);
-        }
-
-        // 新增資料到 DataTable
-        foreach (var item in list)
-        {
-            DataRow row = table.NewRow();
-            foreach (var property in properties)
-            {
-                row[property.Name] = property.GetValue(item, null);
-            }
-            table.Rows.Add(row);
-        }
-
-        return table;
-    }
-
-
+    
     #endregion
 
 

@@ -194,24 +194,6 @@ function AsTypeValueChange(val, e, target) {
     return true;
 }
 
-//資產編號明細表 AutoComplete
-function AsNoValueChange(val, e, target) {
-    //資產編號-明細內自動完成特殊寫法
-    var $tr = $(target).parent().parent();
-    var $table = $tr.find('div#divAtcAsNoData table');
-    var rowd1Num = $tr.parent().parent().parent().find('#gnoD1 span').html();
-    var rowNum = parseInt(rowd1Num) + delCount;
-    var realId = TOPCO.resetAutoComplete($table, rowNum);
-    if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
-
-    //新管理人-明細內自動完成特殊寫法
-    var $trD1 = $(target).closest('#trD1');
-    var $tableNewKeepUserData = $trD1.find('div#divAtcNewKeepUserData table');
-    var realIdNewKeepUser = TOPCO.resetAutoComplete($tableNewKeepUserData, rowNum);
-    if (realIdNewKeepUser != '') $trD1.find('div#divAtcNewKeepUserData #' + realIdNewKeepUser).removeClass('d-none');
-
-}
-
 //資產編號明細表-填值
 
 function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
@@ -302,6 +284,13 @@ function initD1AutoComplete(data) {
         } else {
             $($("div[id=txtAsNo] ")[i]).find('input').val('');
             $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(data[i].AsNo);
+            $tr.find('#ddlAsType select').prop('disabled', true);
+            $tr.find('#txtAsDesc input').prop('disabled', true);
+            $tr.find('#txtLeeamt input').prop('disabled', true);
+            $tr.find('#dtpGetDate').addClass('yz-xform-field-disabled')
+            $tr.find('#dtpGetDate input').prop('disabled', true);
+            $tr.find('#txtKeepUserInfo input').prop('disabled', true);
+            $tr.find('#txtStorage input').prop('disabled', true);
         }
 
         var $tableNewKeepUserData = $tr.find('div#divAtcNewKeepUserData table');
@@ -372,9 +361,10 @@ function addD1Row() {
     grid.appendBlock(0);//增加1行明細
     $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
     $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
-    $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
-    $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
+    $("div[id=txtAsNo] ").find('input').last().prop('disabled', true);
+    $("div[id=txtAsNo] ").last().addClass('bg-light');
     if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
+    initAutocomplete();
     $('#txtLeeamt input').on('blur', function () {
         checkLeeamt(this);
     })
@@ -517,7 +507,7 @@ function initGetTTtype(data) {
 }
 //呼叫API取得資料並變更autoComplete資料來源
 function initAtcAsNoSource() {
-
+    initAutocomplete();
     try {
         var checkTTDB = $('#hidTTType').val();
         var Proj_Name = 'FRM022'
@@ -559,9 +549,20 @@ function uploadExcel() {
     var file = $('#fileUpload')[0].files[0];
     if (file == undefined) {
         alert(validateMsg['fileNullValue']);
-        console.log('file null');
+        //console.log('file null');
         return;
     }
+    var fileName = file.name;
+    var fileExt = '';
+    if (fileName.indexOf('.') != -1) {
+        fileExt = fileName.toLowerCase().split('.').pop();
+    }
+    if (Array("xls", "xlsx").indexOf(fileExt) == -1) {
+        alert(validateMsg['fileExtValue']);
+        return;
+    }
+
+
     //傳入檔案與參數
     form_data.append("CoCode", YZSoft.LoginUser.CoCode);
     form_data.append("fileToUpload", file);
@@ -576,16 +577,23 @@ function uploadExcel() {
         processData: false,
         contentType: false,
     }).done(function (data) {//上傳成功
-        console.log(JSON.parse(data));
-        console.log('upload ok');
+        //console.log(JSON.parse(data));
+        //console.log('upload ok');
         //取得資料後開始進行明細表清理
-        agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();
+        //agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();//取代模式
+        //累加模式
+        var thisMaxTr = $($('tr[name=trD1]')).length;
+        if (checkD1Data(thisMaxTr) == false) delD1Row($($('button[name=btnDel]')[thisMaxTr - 1]))
+
         var result = JSON.parse(data);
         var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
         //呼叫API參數
         var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
-        if (aryAsNoList.length == 0 ||
-            (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
+        aryAsNoList = aryAsNoList.filter(function (item) { return item !== ''; }) //排除空白
+
+        if (aryAsNoList.length == 0
+            || (result['schema'][excelSheetName]['A'].length == 0)
+            || (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
         ) {//上傳檔案無短缺A欄位或格式錯誤
             alert(validateMsg['fileUploadValue']);
             var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
@@ -620,6 +628,7 @@ function uploadExcel() {
             initBPMDetail(result)
         }
     }).fail(function () {
+        //$($('#fileUpload')[0]).val('')
         return;
     });
     TOPCO.showLoading(false);
@@ -634,17 +643,11 @@ function initBPMDetail(sourceData) {
 
         //依照上傳筆數新增BPM畫面上的明細表與事件
         var $trCount = $($('tr[name=trD1]')).length
-        if ($trCount < rawData.length) {
-            var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
-            grid.appendBlock(0);//增加1行明細
-            $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
-            $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
-            $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
-            $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
-            if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
-            $('#txtLeeamt input').on('blur', function () {
-                checkLeeamt(this);
-            })
+        //var rowCount = rawData.length;//取代模式
+        var rowCount = $trCount + rawData.length;//累加模式
+
+        if ($trCount < rowCount) {
+            addD1Row();
         }
 
         var thisRow = null;//當次db資料
@@ -659,7 +662,7 @@ function initBPMDetail(sourceData) {
                 thisRow = dbData[j];
             }
         }
-        console.log(dbData);
+        //console.log(dbData);
         //填入BPM明細表畫面
         var dbType = false;
         //判斷是否有資料庫資料,如果為否則使用填入上傳的資產編號
@@ -668,7 +671,8 @@ function initBPMDetail(sourceData) {
         } else {
             thisRow = rawData[i];
         }
-        setValueDetail(dbType, thisRow, i)
+        //setValueDetail(dbType, thisRow, i);//取代模式
+        setValueDetail(dbType, thisRow, $trCount);//累加模式
     }
 
 }
@@ -680,7 +684,7 @@ function initBPMDetail(sourceData) {
 function setValueDetail(dbType, dbRow, i) {
     var targetID = $($('tr[name=trD1]')[i]);
     if (dbType) {
-        console.log(dbRow);
+        //console.log(dbRow);
 
         $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val(dbRow.ASNO);
         $(targetID).find('#ddlAsType select').val(dbRow.ASTYPE);
@@ -689,6 +693,8 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#hidAsTypeName input').val(text);
 
         $(targetID).find('#txtAsNo input').val(dbRow.ASNO);
+        $(targetID).find('#txtAsNo input').prop('disabled', true);
+        $(targetID).find('#txtAsNo').addClass('bg-light');
         $(targetID).find('#txtAsDesc input').val(dbRow.ASDESC);
         $(targetID).find('#txtAsDesc input').prop('disabled', true);
 
@@ -712,10 +718,10 @@ function setValueDetail(dbType, dbRow, i) {
 
     } else {
         $($("input[name=chkCheckNoAsNo] ")[i]).prop('checked', true);
-        $(targetID).find('#txtAsNo input').prop('disabled', false);
         GetCheckNoAsNo($($("input[name=chkCheckNoAsNo] ")[i]));
+        $(targetID).find('#txtAsNo input').prop('disabled', false);
         $(targetID).find('#txtAsNo input').val(dbRow.A);
-        $(targetID).find('#dtpGetDate').removeClass('yz-xform-field-disabled')
+        $(targetID).find('#dtpGetDate').removeClass('yz-xform-field-disabled');
     }
 }
 
@@ -788,4 +794,54 @@ function getAPIData(url, APIPostData) {
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
     return APIResultData;
+}
+
+//自動完成初始化
+function initAutocomplete() {
+    var i = agent.findGridFromTableName('', 'FRM022_D1').getBlockCountDom();
+    i = i - 1;
+    var $tr = $('#tableD1').find('tr #lblAsNoTitle:eq(' + i + ')').parent().parent().parent();
+    var $table = $tr.find('div#divAtcAsNoData table');
+    var rowd1num = $tr.parent().find('#gnoD1 span').html();
+    var rownum = rowd1num + delCount;
+    var realId = TOPCO.resetAutoComplete($table, rownum);
+    if (realId != '') $tr.find('div#divAtcAsNoData #' + realId).removeClass('d-none');
+
+    var $tableNewKeepUserData = $tr.find('div#divAtcNewKeepUserData table');
+    var realIdNewKeepUser = TOPCO.resetAutoComplete($tableNewKeepUserData, rownum);
+    if (realIdNewKeepUser != '') $tr.find('div#divAtcNewKeepUserData #' + realIdNewKeepUser).removeClass('d-none');
+}
+
+//檢查是否填寫資料 人員有輸出資料則回傳true,否則false
+function checkD1Data(i) {
+    i = i - 1;//當前最後一筆
+    var checkType = false;
+    var targetID = $($('tr[name=trD1]')[i]);
+    var data = [];
+    var $atcAsNoVal = $('#tableD1').find('tr #divAtcAsNoData:eq(' + i + ') input[id *= _txt_Text]').val();
+    data.push($atcAsNoVal);
+    var $asTypeVal = $(targetID).find('#ddlAsType select').find('option:selected').val();
+    data.push($asTypeVal);
+
+    var $txtAsNoVal = $(targetID).find('#txtAsNo input').val();
+    data.push($txtAsNoVal);
+    var $asDescVal = $(targetID).find('#txtAsDesc input').val();
+    data.push($asDescVal);
+
+    var $leeamtVal = $(targetID).find('#txtLeeamt input').val();
+    data.push($leeamtVal);
+
+    var $getDateVal = $(targetID).find('#dtpGetDate input').val();
+    data.push($getDateVal);
+
+    var $keepUserInfoVal = $(targetID).find('#txtKeepUserInfo input').val();
+    data.push($keepUserInfoVal);
+
+    var $storageVal = $(targetID).find('#txtStorage input').val();
+    data.push($storageVal);
+    //console.log(data);
+    var dataList = data.filter(function (item) { return item !== ''; }) //排除空白
+    //console.log(dataList);
+    if (dataList.length > 0) checkType = true;
+    return checkType;
 }
