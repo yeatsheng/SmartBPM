@@ -141,7 +141,7 @@ function validationD1(data) {
                 if (msg != '') return msg;
             }
             if (frm022_D1[i]['AsType'].length == 0) {//資產類別
-                msg += (validateMsg['ddlAsTypeValue'] + '\n');
+                msg += (validateMsg['D1Error1_1Value'] + (i + 1) + validateMsg['ddlAsTypeValue'] + '\n');
                 $($("div[id=lblAsTypeTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
             }
