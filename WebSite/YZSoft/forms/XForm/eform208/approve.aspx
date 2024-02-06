@@ -263,10 +263,10 @@
                     <div class="mt-4">
                         <%--申請人員進案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblApplicantsNewTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--受理日期--%>
@@ -366,10 +366,10 @@
                     <div class="mt-4">
                         <%--品保主管分案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblQALeaderTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--分案指定人員--%>
@@ -379,7 +379,7 @@
                                 <aspxform:XLabel ID="lblDivisionHandlerTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <div id="divB" runat="server" class="w-15 d-flex align-items-center">
+                                <div id="divB" runat="server" class="w-30 d-flex align-items-center">
                                     <cc1:AutoComplete ID="atcQA" TextField="EMPNAMEC" ValueField="EMPNO"
                                         runat="server" SearchField="EMPNO,EMPNAMEC">
                                         <Columns>
@@ -401,10 +401,10 @@
                     <div class="mt-4">
                         <%--分案指定人員分析區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblDivisionHandlerDetailTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項問題分析--%>
@@ -425,7 +425,7 @@
                                 <aspxform:XLabel ID="lblUnitDirectorTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <div id="divC" runat="server" class="w-15 d-flex align-items-center">
+                                <div id="divC" runat="server" class="w-30 d-flex align-items-center">
                                     <cc1:AutoComplete ID="atcGlobalUser" TextField="EMPNAMEC" ValueField="EMPNO"
                                         runat="server" SearchField="EMPNO,EMPNAMEC,EMPNAMEE">
                                         <Columns>
@@ -447,11 +447,11 @@
                     <div class="mt-4">
                         <%--權責單位主管回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblUnitDirectorReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--反映事項回覆(須含原因分析及矯正預防措施)--%>
@@ -477,11 +477,11 @@
                     <div class="mt-4">
                         <%--申請人員回覆--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblApplicantsReplyTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--客戶回覆--%>
@@ -502,11 +502,11 @@
                     <div class="mt-4 mb-4">
                         <%--結案--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray d-flex justify-content-start">
+                            <div class="col-6 Title bg-gray d-flex justify-content-start">
                                 <span class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblFinishCaseTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center bg-gray">
+                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--異常處理--%>
