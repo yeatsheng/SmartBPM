@@ -3159,6 +3159,7 @@
 
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SELECTEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
+                    txtOurSideItemDescValue: '<%= PageLangs.Get("EForm106_OurSideItemDescValueValue","勾選關企共簽欄位必填") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
                     txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',

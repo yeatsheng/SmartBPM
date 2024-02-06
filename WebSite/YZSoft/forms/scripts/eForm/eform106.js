@@ -57,6 +57,7 @@ $(document).ready(function () {
 
 
     TOPCO.FnAfterRecedeApply = function (data) {
+        debugger;
         //退件給申請人事件
         //寫主旨
         return folioValInsert(data); //這時候觸發已經被蓋過
@@ -70,14 +71,19 @@ function folioValInsert(data) {
 
     //點選退件後執行已經更新主旨
     var snValue = data.result.sn;
-    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=GetFolio&FormInstID=' + snValue;
-    //var resultDataVal = TOPCO.ajax(ajaxUrl);
 
     //使用暫存方式可以
     var folioVal = $("#hfFolio").val();
+    //編碼後再到cs就不會除掉加號
+    var encodedFolioVal = encodeURIComponent(folioVal).replace(/%20/g, '+');
+    var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + encodedFolioVal;
+
 
     //塞資料
-    var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + folioVal;
+    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + folioVal;
+    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + encodeURIComponent(folioVal);
+
+
     var resultDataVal = TOPCO.ajax(ajaxUrl);
    
 
@@ -462,6 +468,12 @@ function validation(data) {
     if (frm106['OurSideItemId'] == '') {
         msg += (validateMsg['chkOurSideItemIdAValue'] + '\n');
         result = false;
+    }
+    if (frm106['OurSideItemId'] == '2') {
+        if (frm106['OurSideItemDesc'] == '') {
+            msg += (validateMsg['txtOurSideItemDescValue'] + '\n');
+            result = false;
+        }
     }
 
 
