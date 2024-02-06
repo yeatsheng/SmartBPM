@@ -577,35 +577,29 @@ function uploadExcel() {
         processData: false,
         contentType: false,
     }).done(function (data) {//上傳成功
-        //console.log(JSON.parse(data));
+        console.log(JSON.parse(data));
         //console.log('upload ok');
         //取得資料後開始進行明細表清理
         //agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();//取代模式
         //累加模式
         var thisMaxTr = $($('tr[name=trD1]')).length;
-        if (checkD1Data(thisMaxTr) == false) delD1Row($($('button[name=btnDel]')[thisMaxTr - 1]))
+        for (var i = 0; i < thisMaxTr; i++) {
+            var dataIndex = thisMaxTr - 1 - i;//當前最後一筆
+            if (checkD1Data(dataIndex) == false) {
+                delD1Row($($('button[name=btnDel]')[dataIndex]))
+            }
+        }
 
         var result = JSON.parse(data);
         var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
         //呼叫API參數
         var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
-        aryAsNoList = aryAsNoList.filter(function (item) { return item !== ''; }) //排除空白
+        //aryAsNoList = aryAsNoList.filter(function (item) { return item !== ''; }) //排除空白
 
-        if (aryAsNoList.length == 0
-            || (result['schema'][excelSheetName]['A'].length == 0)
+        if ((result['schema'][excelSheetName]['A'].length == 0)
             || (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
         ) {//上傳檔案無短缺A欄位或格式錯誤
             alert(validateMsg['fileUploadValue']);
-            var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
-            grid.appendBlock(0);//增加1行明細
-            $('#tableD1').find('td[name="divGno"]').addClass('d-none');
-            $('#tableD1').find('td[name="divDel"]').addClass('d-none');
-            $('#tableD1').find('div[id=txtAsNo] input').prop('disabled', true);
-            $('#tableD1').find('div[id=txtAsNo]').addClass('bg-light');
-            if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
-            $('#txtLeeamt input').on('blur', function () {
-                checkLeeamt(this);
-            })
             return;
         }
         var APIAsNoList = aryAsNoList.join(",");
@@ -627,7 +621,7 @@ function uploadExcel() {
             }
             initBPMDetail(result)
         }
-    }).fail(function () {
+    }).fail(function (xhr, status, error) {
         //$($('#fileUpload')[0]).val('')
         return;
     });
@@ -638,7 +632,11 @@ function initBPMDetail(sourceData) {
     var excelSheetName = Object.keys(sourceData['rawData'])[0];//取第一個sheetName
     var rawData = sourceData['rawData'][excelSheetName];
     var dbData = sourceData['dbData'];
-
+    //rawData = rawData.filter(function (item) { return item.A !== '' && item.A != null; }) //排除全部空白與null
+    var rawDataIndex = $.map(rawData, function (item) { return item.A != null && item.A != ''; }).lastIndexOf(true);//取得最後一筆有資料的位置
+    rawData = rawData.slice(0, rawDataIndex + 1);//最後一筆有資料之後的空白與null都移除
+    if (rawData.length == 0) addD1Row();//如果上傳資料都為null或空白則補預設的一筆
+    //console.log(rawData);
     for (var i = 0; i < rawData.length; i++) {
 
         //依照上傳筆數新增BPM畫面上的明細表與事件
@@ -814,7 +812,6 @@ function initAutocomplete() {
 
 //檢查是否填寫資料 人員有輸出資料則回傳true,否則false
 function checkD1Data(i) {
-    i = i - 1;//當前最後一筆
     var checkType = false;
     var targetID = $($('tr[name=trD1]')[i]);
     var data = [];
@@ -839,6 +836,16 @@ function checkD1Data(i) {
 
     var $storageVal = $(targetID).find('#txtStorage input').val();
     data.push($storageVal);
+
+    var $atcNewKeepUserVal = $('#tableD1').find('tr #divAtcNewKeepUserData:eq(' + i + ') input[id *= _txt_Text]').val();
+    data.push($atcAsNoVal);
+
+    var $newStorageVal = $(targetID).find('#txtNewStorage input').val();
+    data.push($newStorageVal);
+
+    var $contentVal = $(targetID).find('#tx1Content textarea').val();
+    data.push($contentVal);
+
     //console.log(data);
     var dataList = data.filter(function (item) { return item !== ''; }) //排除空白
     //console.log(dataList);

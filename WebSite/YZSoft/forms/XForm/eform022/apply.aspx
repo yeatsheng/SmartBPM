@@ -231,7 +231,7 @@
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 d-flex flex-wrap ContentB">
-                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45">
+                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45 pb-1">
                                                     <%-- <div class=" d-flex align-items-center">--%>
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                     <%--</div>--%>
@@ -336,7 +336,7 @@
                                             <div class="col-2 Title bg-gray ">
                                                 <aspxform:XLabel ID="lblContentTitleD1" runat="server"></aspxform:XLabel>
                                             </div>
-                                            <div class="col-10 ContentB d-flex align-items-center">
+                                            <div class="col-10 ContentB">
                                                 <aspxform:XTextBox ID="tx1Content" runat="server" Rows="2" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
