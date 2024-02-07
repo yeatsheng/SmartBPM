@@ -136,7 +136,7 @@ function validationD1(data) {
             }
         } else {
             if (frm022_D1[i]['AsNo'].length == 0) {//資產編號為必填！
-                msg += (validateMsg['atcAsNoTitleValue'] + '\n');
+                msg += (validateMsg['D1Error1_1Value'] + (i + 1) + validateMsg['atcAsNoTitleValue'] + '\n');
                 $($("div[id=lblAsNoTitle]")[i]).find('span').addClass('font-red');
                 if (msg != '') return msg;
             }
@@ -156,11 +156,11 @@ function validationD1(data) {
             $($("div[id=lblLeeamtTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewKeepUser'].length == 0) {
-            msg += (validateMsg['atcNewKeepUserValue'] + '\n');
+            msg += (validateMsg['D1Error1_1Value'] + (i + 1) + validateMsg['atcNewKeepUserValue'] + '\n');
             $($("div[id=lblNewKeepUserTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && frm022_D1[i]['NewStorage'].length == 0) {
-            msg += (validateMsg['txtNewStorageValue'] + '\n');
+            msg += (validateMsg['D1Error1_1Value'] + (i + 1) + validateMsg['txtNewStorageValue'] + '\n');
             $($("div[id=lblNewStorageTitle]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         }

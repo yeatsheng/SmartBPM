@@ -68,12 +68,12 @@
         lblStorageTitle.Text = PageLangs.Get("eform022_lblStorageTitle", "原存放地點");
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
 
-        lblNewKeepUserTitle.Text = PageLangs.Get("eform022_lblNewKeepUserTitle", "新原管理人");
+        lblNewKeepUserTitle.Text = PageLangs.Get("eform022_lblNewKeepUserTitle", "新管理人");
         hidNewKeepUser.XDataBind = hidNewKeepUser.GetBPMBindingString(d1Table);
         hidNewKeepUserName.XDataBind = hidNewKeepUserName.GetBPMBindingString(d1Table);
         lblNewKeepUserInfo.HiddenExpress = string.Format("javascript('GetNewKeepUserInfo',{0})", hidNewKeepUser.XDataBind);
 
-        lblNewStorageTitle.Text = PageLangs.Get("eform022_lblNewStorageTitle", "新原存放地點");
+        lblNewStorageTitle.Text = PageLangs.Get("eform022_lblNewStorageTitle", "新存放地點");
         lblNewStorage.XDataBind = lblNewStorage.GetBPMBindingString(d1Table);
 
 
@@ -244,9 +244,9 @@
                                                 <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>
                                             </div>
                                         </div>
-                                        <%--新原管理人、新原存放地點--%>
+                                        <%--新管理人、新存放地點--%>
                                         <div class="row TBborder d-none" runat="server" name="divNewKeepUser">
-                                            <%--新原管理人--%>
+                                            <%--新管理人--%>
                                             <div class="col-2 Title bg-gray ">
                                                 <aspxform:XLabel ID="lblNewKeepUserTitle" runat="server"></aspxform:XLabel>
                                             </div>
@@ -255,7 +255,7 @@
                                                 <aspxform:XTextBox ID="hidNewKeepUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidNewKeepUserName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
-                                            <%--新原存放地點--%>
+                                            <%--新存放地點--%>
                                             <div class="col-2 Title bg-gray ">
                                                 <aspxform:XLabel ID="lblNewStorageTitle" runat="server"></aspxform:XLabel>
                                             </div>
