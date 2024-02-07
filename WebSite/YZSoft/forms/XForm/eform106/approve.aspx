@@ -272,6 +272,9 @@
         rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                   //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
         rblSpotDistributionExclusiveItemId.XDataBind = rblSpotDistributionExclusiveItemId.GetBPMBindingString(masterTable);//獨家項目代碼
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
+        rblSpotDistributionPaymentTermId2A.XDataBind = rblSpotDistributionPaymentTermId2A.GetBPMBindingString(masterTable);//現品經銷 付款條件
+        hidSpotDistributionPaymentTerm2A.XDataBind = hidSpotDistributionPaymentTerm2A.GetBPMBindingString(masterTable);
+
         rblIsSpotDistributionOperateCompetProd.XDataBind = rblIsSpotDistributionOperateCompetProd.GetBPMBindingString(masterTable);
         txtSpotDistributionOperateCompetProdDesc.XDataBind = txtSpotDistributionOperateCompetProdDesc.GetBPMBindingString(masterTable);
         chkCommAgencyAuthorizedAreaId.XDataBind = chkCommAgencyAuthorizedAreaId.GetBPMBindingString(masterTable);//傭金代理 授權區域代碼
@@ -340,6 +343,8 @@
         hidSpotDistributionExclusiveItem.HiddenExpress = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         rblIsSpotDistributionOperateCompetProd.HiddenExpress = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
         hidCommAgencyTaxComm.HiddenExpress = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);
+        hidSpotDistributionPaymentTerm2A.HiddenExpress = string.Format("javascript('SpotDistributionPaymentTermId2AValueChange',{0})", rblSpotDistributionPaymentTermId2A.XDataBind);//現品銷 付款條件
+
         hidCommAgencyPaymentTerm2A.HiddenExpress = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
         hidProcurementOrOEMDelivery.HiddenExpress = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);
@@ -2074,7 +2079,7 @@
                                                         <asp:ListItem Value="3" id="rblSpotDistributionPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
                                                         <asp:ListItem Value="4" id="rblSpotDistributionPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="hidSpotDistributionPaymentTermId2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="hidSpotDistributionPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel50" runat="server" Text="後，" CssClass="XLabel50Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_1Days" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txt2A_1DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel51" runat="server" Text="天" CssClass="XLabel51Style position-absolute top-0 start-0"></aspxform:XLabel>

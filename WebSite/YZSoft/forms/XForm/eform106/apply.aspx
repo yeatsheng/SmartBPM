@@ -243,7 +243,7 @@
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
 
         rblSpotDistributionPaymentTermId2A.XDataBind = rblSpotDistributionPaymentTermId2A.GetBPMBindingString(masterTable);//現品經銷 付款條件
-        hidSpotDistributionPaymentTermId2A.XDataBind = hidSpotDistributionPaymentTermId2A.GetBPMBindingString(masterTable);
+        hidSpotDistributionPaymentTerm2A.XDataBind = hidSpotDistributionPaymentTerm2A.GetBPMBindingString(masterTable);
         txtSpotDistributionPaymentTermDays2A_1Days.XDataBind = txtSpotDistributionPaymentTermDays2A_1Days.GetBPMBindingString(masterTable);//現品經銷 付款條件的天數
         txtSpotDistributionPaymentTermDays2A_2Days.XDataBind = txtSpotDistributionPaymentTermDays2A_2Days.GetBPMBindingString(masterTable);
         txtSpotDistributionPaymentTermDays2A_3Days.XDataBind = txtSpotDistributionPaymentTermDays2A_3Days.GetBPMBindingString(masterTable);
@@ -309,7 +309,7 @@
         hidSpotDistributionExclusiveItem.HiddenExpress = string.Format("javascript('SpotDistributionExclusiveItemIdValueChange',{0})", rblSpotDistributionExclusiveItemId.XDataBind);
         rblIsSpotDistributionOperateCompetProd.HiddenExpress = string.Format("javascript('IsSpotDistributionOperateCompetProdValueChange',{0})", rblIsSpotDistributionOperateCompetProd.XDataBind);
         hidCommAgencyTaxComm.HiddenExpress = string.Format("javascript('CommAgencyTaxCommIdValueChange',{0})", rblCommAgencyTaxCommId.XDataBind);
-        hidSpotDistributionPaymentTermId2A.HiddenExpress = string.Format("javascript('SpotDistributionPaymentTermId2AValueChange',{0})", rblSpotDistributionPaymentTermId2A.XDataBind);//現品銷 付款條件
+        hidSpotDistributionPaymentTerm2A.HiddenExpress = string.Format("javascript('SpotDistributionPaymentTermId2AValueChange',{0})", rblSpotDistributionPaymentTermId2A.XDataBind);//現品銷 付款條件
 
         hidCommAgencyPaymentTerm2A.HiddenExpress = string.Format("javascript('CommAgencyPaymentTermId2AValueChange',{0})", rblCommAgencyPaymentTermId2A.XDataBind);
         hidProcurementOrOEMDelivery.Express = string.Format("javascript('ProcurementOrOEMDeliveryDateIdValueChange',{0})", rblProcurementOrOEMDeliveryDateId.XDataBind);//佣金代理，交期
@@ -945,7 +945,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240201004"></script>
+    <script src="../../scripts/eForm/eform106.js?20240206001"></script>
 
     <style>
         .XLabel46Style {
@@ -2228,7 +2228,7 @@
                                                         <asp:ListItem Value="3" id="rblSpotDistributionPaymentTermId2A_3" type="radio" name="SpotDistributionPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
                                                         <asp:ListItem Value="4" id="rblSpotDistributionPaymentTermId2A_4" type="radio" name="SpotDistributionPaymentTermId2AOptions" Text="其他"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="hidSpotDistributionPaymentTermId2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="hidSpotDistributionPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel50" runat="server" Text="後，"  CssClass="XLabel50Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_1Days" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txt2A_1DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel51" runat="server" Text="天" CssClass="XLabel51Style position-absolute top-0 start-0"></aspxform:XLabel>
