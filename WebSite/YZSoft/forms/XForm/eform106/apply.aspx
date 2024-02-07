@@ -19,6 +19,7 @@
         var masterTable = "FRM106";
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
+        
         if (Request["tid"] != null)
         {
             hfDataTid.Value = Request["tid"].ToString();
@@ -71,7 +72,7 @@
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
-        //hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
+        hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
         hidContractTarget.HiddenExpress = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);
 
 
@@ -509,7 +510,12 @@
 
         Bind(srv);
 
+        if (Request["did"] != null)//草稿
+        {
+            hfTempDataDid.Value = Request["did"].ToString();
+            //div_ContractTarget.Style["display"] = "block";
 
+        }
 
 
         var code = CaseNumber;
@@ -945,7 +951,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240206001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240206002"></script>
 
     <style>
         .XLabel46Style {
@@ -1573,7 +1579,7 @@
                     <h2></h2>
                     
 
-                    <div class="row TBborder" id="div_ContractTarget" style="display: none;">
+                    <div class="row TBborder" id="div_ContractTarget" runat="server" style="display: none;">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_ContractTarget", "標的")%>

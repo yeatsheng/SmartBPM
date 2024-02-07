@@ -54,6 +54,7 @@
         var ContractRequirementId = formData.FRM106.ContractRequirementId;
         if (ContractRequirementId != null && ContractRequirementId == "2")
         {
+            ////發單人待辦夾、JS也有特別控制
             //atcContractCode.Visible = false;
             //div_atcContractCode.Style["display"] = "none";
 
@@ -2320,7 +2321,7 @@
                                             <div class="col-9">
                                                 <div class="DownText">   
                                                          
-                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMPaymentTermId2A" runat="server" RepeatDirection="Vertical" Enabled="false">>
+                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMPaymentTermId2A" runat="server" RepeatDirection="Vertical" Enabled="false">
                                                         <asp:ListItem Value="1" id="rblProcurementOrOEMPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
                                                         <asp:ListItem Value="2" id="rblProcurementOrOEMPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
                                                         <asp:ListItem Value="3" id="rblProcurementOrOEMPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>

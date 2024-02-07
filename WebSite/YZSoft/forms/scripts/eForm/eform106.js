@@ -53,8 +53,12 @@ window.onload = function () {
 };
 
 $(document).ready(function () {
+    debugger;
+    var did = $("#hfTempDataDid").val();
+    if (did != "" && did != undefined) {
 
-
+        $("#div_ContractTarget").show();
+    }
 
     TOPCO.FnAfterRecedeApply = function (data) {
         debugger;
@@ -2207,7 +2211,8 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
             $('#rblContractTargetId_6 input').attr('disabled', false);
             $('#txtContractName input').attr('disabled', false);
             document.getElementById("div_16k").style.display = "none";
-
+            //選擇既有合約接續案號將標的顯示
+            $("#div_ContractTarget").show();
 
         }
         if (val == "1" || val == "3") {
@@ -2229,7 +2234,8 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
                 $('#lblContractUseTimes input').val('');
                 document.getElementById("lblContractUseTimes").innerHTML = '';
             }
-
+            //選擇新約、不接續案號隱藏標的
+            $("#div_ContractTarget").hide();
 
         }
         else {
@@ -2777,6 +2783,7 @@ function ContractTypeIdValue(val, e, target) {
         $('#txtContractName input').attr('disabled', false);
         //非保密合約把16 + K隱藏
         document.getElementById("div_16k").style.display = "none";
+        $("#div_ContractTarget").show();
     }
     else if (val == "K") {
 
@@ -4644,6 +4651,7 @@ function sendAjaxRequest(url, callback) {
 }
 
 function fillCosignUsers() {
+    debugger;
     var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
     macCoSignText.disabled = false;
 
