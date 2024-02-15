@@ -136,7 +136,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204017"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204018"></script>
 </head>
 <body>
     <form runat="server">
@@ -231,7 +231,7 @@
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 d-flex flex-wrap ContentB">
-                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45 pb-1">
+                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45 " style="margin-top:1px;margin-bottom:1px">
                                                     <%-- <div class=" d-flex align-items-center">--%>
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                     <%--</div>--%>

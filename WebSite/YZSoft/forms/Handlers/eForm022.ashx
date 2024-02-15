@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 <%@ WebHandler Language = "C#" Class="eForm022" %>
 
 using System;
@@ -122,7 +123,34 @@ public class eForm022 : YZServiceHandler
         dt = _frmSrv.GetAsNo(formData.CoCode, formData.AsNoList);
         return dt;
     }
-    
+
+    /// <summary>
+    /// 是否為離職人員
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    ///  
+    public object GetIsEmployeeQuit(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form022Data>();
+        List<string> nextUserList = new List<string>();
+        nextUserList = formData.FRM022_D1NewKeepUserList.NewKeepUserList.Split(',').ToList();
+        for (int i = 0; i < nextUserList.Count; i++)
+        {
+            string cocode = formData.FRM022_D1NewKeepUserList.CoCode.ToString();
+            string cosignUser = nextUserList[i].ToString();
+            Boolean checkType = _procSrv.IsEmployeeQuit(cocode, cosignUser);
+            if (checkType == true)//true - 離職
+            {
+                nextUserList.Remove(cosignUser);
+            }
+        }
+
+        return nextUserList;
+    }
     #endregion
 
 

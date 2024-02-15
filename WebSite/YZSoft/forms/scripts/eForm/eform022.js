@@ -30,6 +30,7 @@ function applyDoTransaction(data, action) {
 
     //將要寫入的資料補充進去
     if ($('#hidBpStation').val() == '') {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val());
         var AsTypeArray = $.map(data['FormData']['FRM022_D1'], function (item) { return item.AsType; })//取得物件的每個陣列值
 
@@ -39,6 +40,47 @@ function applyDoTransaction(data, action) {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
         if (Array("1").indexOf(frm022['ApplyType']) != -1 && AsTypeArray.indexOf('A') != -1) {
             TOPCO.OrigAlert(validateMsg['D1Error3Value']);
+        } else if (frm022['ApplyType'] == '5') {
+            if (frm022_D1.length > 0) {
+                var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+
+                if (tempCosign.length > 0) {//移除暫存時的新管理人,避免暫存前新管理人與暫存後新管理人不一樣
+                    var oldFRM022_D1 = frm022_D1;//取得當前的新管理人清單
+                    var oldNewKeepUserArray = $.map(oldFRM022_D1, function (item) { return item.NewKeepUser; })//取得物件的每個陣列值
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的新管理人，並取出額外加簽的會簽人員名單
+                        return !oldNewKeepUserArray.includes(item.CosignUser);
+                    });
+                }
+
+
+                var NewKeepUserArray = $.map(frm022_D1, function (item) { return item.NewKeepUser; })//取得物件的每個陣列值
+
+                var resultDistinctArray = Array.from(new Set(NewKeepUserArray));//排除重複的值
+                var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
+                //resultNullArray.push('04936');//離職測試
+                //排除離職人員
+                var dataNewKeepUser = { FRM022_D1NewKeepUserList: { CoCode: YZSoft.LoginUser.CoCode, NewKeepUserList: resultNullArray.toString() } };
+                var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetIsEmployeeQuit', dataNewKeepUser);
+                if (resultDataEmpQuit == null) {
+                    return false;
+                }
+                var pos = 0;//避免額外加簽人員陣列位置<新管理人(i)的陣列位置，導致額外加簽人員順序>新管理人順序
+                for (var i = 0; i < frm022_D1.length; i++) {
+                    if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i]['NewKeepUser']) {
+                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
+                        if (resultDataEmpQuit.indexOf(frm022_D1[i]['NewKeepUser']) != -1 && CosignUserArray.indexOf(frm022_D1[i]['NewKeepUser']) == -1) {//將新管理人(排除空白、離職、重複)及排除額外加簽人員
+                            //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                                CosignUser: frm022_D1[i]['NewKeepUser'],
+                                CosignUserName: frm022_D1[i]['NewKeepUserName']
+                            });
+                            pos++;
+                        }
+
+                    }
+                }
+            }
+
         }
     } else if (Array("1").indexOf(frm022['ApplyType']) != -1 && $('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
@@ -72,7 +114,6 @@ function validation(data) {
     $("div[id=lblContentTitle]").find('span').removeClass('font-red');
     $("div[id=lblAsNoTitle]").find('span').removeClass('font-red');
     $("div[id=lblAsTypeTitle]").find('span').removeClass('font-red');
-    $('#divSelectCoSign .Title').removeClass('font-red');
     $("div[id=gnoD1]").find('span').removeClass('font-red');
     $("div[id=lblNewKeepUserTitle]").find('span').removeClass('font-red');
     $("div[id=lblNewStorageTitle]").find('span').removeClass('font-red');
@@ -174,11 +215,8 @@ function validationD1(data) {
         msg += (validateMsg['D1Error1_1Value'] + (checkIndexAsNo + 1) + validateMsg['D1Error1_2_2Value'] + '\n');
         $($("div[id=gnoD1]")[checkIndexAsNo]).find('span').addClass('font-red');
         if (msg != '') return msg;
-    } else if ($('#hidBpStation').val() == '' && Array("5").indexOf(frm022['ApplyType']) != -1 && cosignusers.length == 0) {
-        msg += (validateMsg['D1Error2Value'] + '\n');
-        $($('#divSelectCoSign .Title')).addClass('font-red');
-        if (msg != '') return msg;
     }
+
     return msg;
 }
 
@@ -359,8 +397,15 @@ function initD1KeepUser(data) {
 function addD1Row() {
     var grid = agent.findGridFromTableName('', 'FRM022_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加1行明細
-    $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
-    $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
+    var $trCount = $($('tr[name=trD1]')).length;
+    if ($trCount > 1) {
+        $('#tableD1').find('td[name="divGno"]').removeClass('d-none');
+        $('#tableD1').find('td[name="divDel"]').removeClass('d-none');
+    } else {
+        $('#tableD1').find('td[name="divGno"]').addClass('d-none');
+        $('#tableD1').find('td[name="divDel"]').addClass('d-none');
+    }
+
     $("div[id=txtAsNo] ").find('input').last().prop('disabled', true);
     $("div[id=txtAsNo] ").last().addClass('bg-light');
     if ($('#ddlApplyType option:selected').val() == '5') $('#tableD1').find('div[name="divNewKeepUser"]').removeClass('d-none');
@@ -565,6 +610,7 @@ function uploadExcel() {
 
     //傳入檔案與參數
     form_data.append("CoCode", YZSoft.LoginUser.CoCode);
+    form_data.append("Proj_Name", Proj_Name);
     form_data.append("fileToUpload", file);
 
     var fileName = file.name;
@@ -577,50 +623,65 @@ function uploadExcel() {
         processData: false,
         contentType: false,
     }).done(function (data) {//上傳成功
-        console.log(JSON.parse(data));
-        //console.log('upload ok');
-        //取得資料後開始進行明細表清理
-        //agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();//取代模式
-        //累加模式
-        var thisMaxTr = $($('tr[name=trD1]')).length;
-        for (var i = 0; i < thisMaxTr; i++) {
-            var dataIndex = thisMaxTr - 1 - i;//當前最後一筆
-            if (checkD1Data(dataIndex) == false) {
-                delD1Row($($('button[name=btnDel]')[dataIndex]))
-            }
-        }
-
+        //console.log(JSON.parse(data)); 
         var result = JSON.parse(data);
-        var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
-        //呼叫API參數
-        var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
-        //aryAsNoList = aryAsNoList.filter(function (item) { return item !== ''; }) //排除空白
 
-        if ((result['schema'][excelSheetName]['A'].length == 0)
-            || (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
-        ) {//上傳檔案無短缺A欄位或格式錯誤
+        if (result['MSG'] == '') {
+            //取得資料後開始進行明細表清理
+            //agent.findGridFromTableName('', 'FRM022_D1').clearBlocks();//取代模式
+            //累加模式
+            var thisMaxTr = $($('tr[name=trD1]')).length;
+            for (var i = 0; i < thisMaxTr; i++) {
+                var dataIndex = thisMaxTr - 1 - i;//當前最後一筆
+                if (checkD1Data(dataIndex) == false) {
+                    delD1Row($($('button[name=btnDel]')[dataIndex]))
+                }
+            }
+
+            var excelSheetName = Object.keys(result['rawData'])[0];//取第一個sheetName
+            //呼叫API參數
+            var aryAsNoList = $.map(result['rawData'][excelSheetName], function (item) { return item.A; })//取得物件的每個陣列值
+            aryAsNoListFilter = aryAsNoList.filter(function (item) { return item != '' && item != null; }) //排除空白
+            //紀錄解析後的excel資訊
+            var msg = Proj_Name + ':' + YZSoft.LoginUser.CoCode + ',' + YZSoft.LoginUser.Account + ',匯入Excel內容-' + JSON.stringify(aryAsNoList) + ',過濾後Excel內容-' + JSON.stringify(aryAsNoListFilter);
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+            if (
+                (result['schema'][excelSheetName]['A'] == undefined)
+                || (result['schema'][excelSheetName]['A'].length == 0)
+                || (result['schema'][excelSheetName]['A'].length > 0 && result['schema'][excelSheetName]['A'].toUpperCase() != '資產編號')
+            ) {//上傳檔案無短缺A欄位或格式錯誤
+                if ($($('tr[name=trD1]')).length == 0) addD1Row();//如果上傳資料都為null或空白則補預設的一筆
+                alert(validateMsg['fileUploadValue']);
+                return;
+            }
+            var APIAsNoList = aryAsNoListFilter.join(",");
+            result['dbData'] = null;
+            if (checkTTDB == 'True') {
+                var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
+                var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
+                var dbData = getAPIData(targetUrl + '/CommonApi/EIP/GetClassABCAssets?', APIPostData);
+                if (dbData != null) {
+                    result['dbData'] = dbData.ResponseData;
+                }
+                initBPMDetail(result);
+            } else {// call service 
+                var APIcocode = YZSoft.LoginUser.CoCode;
+                var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
+                var dbData = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetAsNo', APIPostData);
+                if (dbData != null) {
+                    result['dbData'] = dbData;
+                }
+                initBPMDetail(result)
+            }
+        } else if (result['MSG'] == 'FileNull') {
+            alert(validateMsg['fileNullValue']);
+            //console.log('file null');
+            return;
+        } else {
             alert(validateMsg['fileUploadValue']);
             return;
         }
-        var APIAsNoList = aryAsNoList.join(",");
-        result['dbData'] = null;
-        if (checkTTDB == 'True') {
-            var APIcocode = YZSoft.LoginUser.CoCode.padEnd(3, 'X');
-            var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
-            var dbData = getAPIData(targetUrl + '/CommonApi/EIP/GetClassABCAssets?', APIPostData);
-            if (dbData != null) {
-                result['dbData'] = dbData.ResponseData;
-            }
-            initBPMDetail(result);
-        } else {// call service 
-            var APIcocode = YZSoft.LoginUser.CoCode;
-            var APIPostData = { CoCode: APIcocode, AsNoList: APIAsNoList };
-            var dbData = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetAsNo', APIPostData);
-            if (dbData != null) {
-                result['dbData'] = dbData;
-            }
-            initBPMDetail(result)
-        }
+
     }).fail(function (xhr, status, error) {
         //$($('#fileUpload')[0]).val('')
         return;
@@ -632,10 +693,13 @@ function initBPMDetail(sourceData) {
     var excelSheetName = Object.keys(sourceData['rawData'])[0];//取第一個sheetName
     var rawData = sourceData['rawData'][excelSheetName];
     var dbData = sourceData['dbData'];
-    //rawData = rawData.filter(function (item) { return item.A !== '' && item.A != null; }) //排除全部空白與null
-    var rawDataIndex = $.map(rawData, function (item) { return item.A != null && item.A != ''; }).lastIndexOf(true);//取得最後一筆有資料的位置
-    rawData = rawData.slice(0, rawDataIndex + 1);//最後一筆有資料之後的空白與null都移除
-    if (rawData.length == 0) addD1Row();//如果上傳資料都為null或空白則補預設的一筆
+    rawData = rawData.filter(function (item) { return item.A !== '' && item.A != null; }) //排除全部空白與null
+
+    //var rawDataIndex = $.map(rawData, function (item) { return item.A != null && item.A != ''; }).lastIndexOf(true);//取得最後一筆有資料的位置
+    //rawData = rawData.slice(0, rawDataIndex + 1);//最後一筆有資料之後的空白與null都移除
+
+    var thisMaxTr = $($('tr[name=trD1]')).length;
+    if (thisMaxTr == 0 && rawData.length == 0) addD1Row();//如果上傳資料都為null或空白則補預設的一筆
     //console.log(rawData);
     for (var i = 0; i < rawData.length; i++) {
 

@@ -27,7 +27,7 @@ public class FileUploadHandler : IHttpHandler
     private readonly IMsgService _msgSrv;
     private readonly ILogService _logSrv;
     private readonly ProcessService _procSrv;
-    string Proj_Name = "FRM022";
+    string Proj_Name = "";
     public FileUploadHandler()
     {
         _dbSrv = new DbService();
@@ -42,6 +42,7 @@ public class FileUploadHandler : IHttpHandler
         try
         {
             string cocode = context.Request.Form["CoCode"];
+            Proj_Name = context.Request.Form["Proj_Name"];
             //取得上傳檔案
             HttpPostedFile file = context.Request.Files[0];
 
@@ -68,25 +69,37 @@ public class FileUploadHandler : IHttpHandler
                 int dataRowIndex = 2;
                 //bool ignoreCellException = true;//是否忽略欄位是null
                 DataSet ds = LoadExcel(file.InputStream, fileName, titleRowIndex - 1, dataRowIndex - 1, true);
- 
+
                 // 回傳上傳成功資訊
                 var Result = new
                 {
                     rawData = ds,    //取得上傳原始資料
-                    schema = YZJsonHelper.GetColumnCaptionInfo(ds), //取得上傳前欄位名稱
-                    //dbData = '' //取得資料庫查詢後資料
+                    schema = YZJsonHelper.GetColumnCaptionInfo(ds), //取得上傳前欄位名稱 
+                    MSG = ""
                 };
                 context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(Result));
             }
             else
             {
-                context.Response.Write("No file uploaded.");
+                var Result = new
+                {
+                    rawData = "",
+                    schema = "",
+                    MSG = "FileNull"
+                };
+                context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(Result));
             }
         }
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}\r\n {3}", Proj_Name, "FileUploadHandler", ex.Message, ex.StackTrace));
-            context.Response.Write("Error: " + ex.Message);
+            var Result = new
+            {
+                rawData = "",
+                schema = "",
+                MSG = ex.Message
+            };
+            context.Response.Write(Newtonsoft.Json.JsonConvert.SerializeObject(Result));
         }
     }
 
@@ -127,11 +140,13 @@ public class FileUploadHandler : IHttpHandler
                 for (int r = 0; r <= sheet.LastRowNum; r++)
                 {
                     IRow row = (IRow)sheet.GetRow(r);
+                    //讀取整行如果為null則跳離
                     if (row == null) //存在row為null的情況
-                        break;// continue;
+                        continue; //break;
 
                     DataRow dataRow = null;
                     bool containsValue = false;
+                    //由上至下，由左至右讀取
                     for (int c = 0; c < row.LastCellNum; c++)
                     {
                         ICell cell = (ICell)row.GetCell(c); //存在cell為null的情況
