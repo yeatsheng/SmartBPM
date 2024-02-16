@@ -151,6 +151,27 @@ public class eForm022 : YZServiceHandler
 
         return nextUserList;
     }
+
+    /// <summary>
+    /// 取得A-階層主管、E-權責主管
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object GetStationAE(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form022Data>();
+        var result = new FRM022DestinationUser();
+        List<string> nextUserList = new List<string>();
+
+        result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+        result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//E-權責主管
+        nextUserList.AddRange(result.DestinationUserA.Split(';').ToList());
+        nextUserList.AddRange(result.DestinationUserE.Split(';').ToList());
+
+        return nextUserList;
+    }
+
     #endregion
 
 

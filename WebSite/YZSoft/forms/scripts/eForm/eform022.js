@@ -64,11 +64,19 @@ function applyDoTransaction(data, action) {
                 if (resultDataEmpQuit == null) {
                     return false;
                 }
+                //排除A-階層主管、E-權責主管
+                var resultDataStationA_E = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetStationAE', data['FormData']);
+                if (resultDataStationA_E == null ) {
+                    return false;
+                }
                 var pos = 0;//避免額外加簽人員陣列位置<新管理人(i)的陣列位置，導致額外加簽人員順序>新管理人順序
                 for (var i = 0; i < frm022_D1.length; i++) {
                     if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i]['NewKeepUser']) {
                         var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
-                        if (resultDataEmpQuit.indexOf(frm022_D1[i]['NewKeepUser']) != -1 && CosignUserArray.indexOf(frm022_D1[i]['NewKeepUser']) == -1) {//將新管理人(排除空白、離職、重複)及排除額外加簽人員
+                        if (resultDataEmpQuit.indexOf(frm022_D1[i]['NewKeepUser']) != -1//離職
+                            && CosignUserArray.indexOf(frm022_D1[i]['NewKeepUser']) == -1//取得額外加簽人員
+                            && resultDataStationA_E.indexOf(frm022_D1[i]['NewKeepUser']) == -1) {//排除A-階層主管、E-權責主管
+                            //將新管理人(排除空白、離職、重複)及排除額外加簽人員
                             //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
                             TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
                                 CosignUser: frm022_D1[i]['NewKeepUser'],
