@@ -2294,6 +2294,36 @@ function ContractRequirementIdValueChange(val, e, target) { //需求
 
     if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
         //新約的狀態，次數只會有一次，接續前一案號的選項會另外計算次數
+        if (val == "2") {//既有合約
+            //簽核時、選項是2
+            document.getElementById("div_atcContractCode").style.display = "none";
+
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                /*lblContractUseTimes.textContent = `[${textContent}]`;*/
+                lblContractUseTimes.textContent = `${textContent}`;
+            }
+        }
+        else {//=1、3
+            //// 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+        }
 
     }
 
@@ -2338,7 +2368,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
 
         }
     }
-    else if (bpStation == 'FINISH' || bpStation == 'L') {
+    else if (bpStation == 'FINISH' || bpStation == 'L') {//這兩個關卡寫在approve的js function
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
@@ -2362,6 +2392,37 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
            
         }
     }
+    else if (bpStation != "") {//20240215新增：錯誤APPLY關卡B  需求=2，沒有使用次數，但DB欄位有寫入
+        if (val == "2") {//既有合約
+            //簽核時、選項是2
+            document.getElementById("div_atcContractCode").style.display = "none";
+
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+        }
+        else {//=1、3
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+        }
+    }
     else {
 
     }
@@ -2370,6 +2431,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
     return true;
 }
 function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approve
+    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {//發單 要加上退件
         if (val == "2") {//既有合約
@@ -2381,7 +2443,21 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
             $('#lblContractUseTimes input').attr('disabled', false);
             document.getElementById("lblContractUseTimes").style.display = "block";
 
-            document.getElementById("atcContractCode").style.display = "block";
+            //20240215代辦夾approve不顯示
+            document.getElementById("div_atcContractCode").style.display = "none";
+            document.getElementById("atcContractCode").style.display = "none";
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+
 
             $('#rblContractTypeId_2 input').prop('checked', true);
             $('#rblContractTypeId_2 input').attr('disabled', false);
@@ -2419,7 +2495,6 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
 
-
         }
     }
     else if (bpStation == 'FINISH' || bpStation == 'L') {
@@ -2457,11 +2532,14 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
                 // 在有值的情况下，添加 [] 并重新设置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
-
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("div_title2").style.display = "none";
         }
     }
     else {
-
+        //代辦夾
+        document.getElementById("div_title1").style.display = "none";
+        document.getElementById("div_title2").style.display = "none";
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());

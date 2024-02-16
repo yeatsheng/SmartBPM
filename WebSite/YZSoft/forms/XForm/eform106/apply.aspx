@@ -45,7 +45,7 @@
 
         #region BPM綁定主表資料欄位
         lblCoCodeName.XDataBind = lblCoCodeName.GetBPMBindingString(masterTable);
-        //lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
+        lblContractUseTimes.XDataBind = lblContractUseTimes.GetBPMBindingString(masterTable);//次數
         chkOurSideItemId.XDataBind = chkOurSideItemId.GetBPMBindingString(masterTable);//我方選項（沒點無法發出表單
         hidOurSideItem.XDataBind = hidOurSideItem.GetBPMBindingString(masterTable);
         txtOurSideItemDesc.XDataBind = txtOurSideItemDesc.GetBPMBindingString(masterTable);//企業共簽說明
@@ -68,7 +68,7 @@
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-
+        //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);//20240215新曾
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
         hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
@@ -668,6 +668,8 @@
         txtContractName.Text = ContractName;
         var FolioVal = formData.APP_EFORM_COMMON.Folio;
         hfFolio.Value = FolioVal;
+
+
     }
 
 
@@ -951,7 +953,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240206002"></script>
+    <script src="../../scripts/eForm/eform106.js?20240215001"></script>
 
     <style>
         .XLabel46Style {

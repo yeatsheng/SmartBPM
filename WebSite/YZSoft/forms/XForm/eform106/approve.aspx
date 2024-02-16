@@ -275,7 +275,10 @@
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
         rblSpotDistributionPaymentTermId2A.XDataBind = rblSpotDistributionPaymentTermId2A.GetBPMBindingString(masterTable);//現品經銷 付款條件
         hidSpotDistributionPaymentTerm2A.XDataBind = hidSpotDistributionPaymentTerm2A.GetBPMBindingString(masterTable);
-
+        txtSpotDistributionPaymentTermDays2A_1Days.XDataBind = txtSpotDistributionPaymentTermDays2A_1Days.GetBPMBindingString(masterTable);//現品經銷 付款條件的天數
+        txtSpotDistributionPaymentTermDays2A_2Days.XDataBind = txtSpotDistributionPaymentTermDays2A_2Days.GetBPMBindingString(masterTable);
+        txtSpotDistributionPaymentTermDays2A_3Days.XDataBind = txtSpotDistributionPaymentTermDays2A_3Days.GetBPMBindingString(masterTable);
+        txtSpotDistributionPaymentTermId2A_OtherDesc.XDataBind = txtSpotDistributionPaymentTermId2A_OtherDesc.GetBPMBindingString(masterTable);
         rblIsSpotDistributionOperateCompetProd.XDataBind = rblIsSpotDistributionOperateCompetProd.GetBPMBindingString(masterTable);
         txtSpotDistributionOperateCompetProdDesc.XDataBind = txtSpotDistributionOperateCompetProdDesc.GetBPMBindingString(masterTable);
         chkCommAgencyAuthorizedAreaId.XDataBind = chkCommAgencyAuthorizedAreaId.GetBPMBindingString(masterTable);//傭金代理 授權區域代碼
@@ -824,7 +827,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?202301208004"></script>
+    <script src="../../scripts/eForm/eform106.js?20240215001"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
@@ -849,7 +852,7 @@
         }
 
         .txtOurSideItemStyle { /*關企共簽text*/
-            margin-left: 323px;
+            margin-left: 170px;
             margin-top: -52px;
         }
         .txtStyle { /*標的使用text*/
