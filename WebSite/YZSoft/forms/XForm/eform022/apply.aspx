@@ -26,7 +26,7 @@
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
         System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
-        var FileID = "022V2.xlsx";
+        var FileID = "202402/022V1.xlsx";
         var FileName = "資產匯入範例.xlsx";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = string.Format("{0}/CommonApi/api/SharedFile?FileId={1}&type=bpm&FileName={2}", preSiteURL, FileID, FileName);
