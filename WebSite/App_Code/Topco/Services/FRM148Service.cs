@@ -97,21 +97,37 @@ public class FRM148Service
                 nextUsersList.Add(nextUser);
             }
         }
-        //上面已跑完原本簽核流程和策略長室流程，準備下面的條件判斷
-        //若表單公司 = J10 or J17 且 下一位簽核人為董事長(就是簽核人有包含董事長的意思)
-        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUsersList.Contains(chairman))
-        {
-            // 下一位簽核人改為空 
-            nextUsersList.RemoveAll(x => x == chairman);
-        }
+        ////上面已跑完原本簽核流程和策略長室流程，準備下面的條件判斷
+        ////若表單公司 = J10 or J17 且 下一位簽核人為董事長(就是簽核人有包含董事長的意思)
+        //if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUsersList.Contains(chairman))
+        //{
+        //    // 下一位簽核人改為空 
+        //    nextUsersList.RemoveAll(x => x == chairman);
 
-        //然後將簽核人list做重複過濾
-        nextUsersList = nextUsersList.Distinct().ToList();
-        //再將列表做重新排序，集董一定要在最後一個
-        if (nextUsersList.Contains(groupChairman))
+        //}
+        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10")))
         {
-            nextUsersList.RemoveAll(x => x == groupChairman);
-            nextUsersList.Add(groupChairman);
+            /// 再將列表做重新排序，集董一定要在最後一個
+            if (nextUsersList.Contains(groupChairman))
+            {
+                // 先將集董添加到最後
+                nextUsersList.Remove(groupChairman);
+                nextUsersList.Add(groupChairman);
+                // 移除排序後的第一個集董（即之前的第一個位置）
+                nextUsersList.Remove(groupChairman);
+            }
+
+        }
+        else {
+            //然後將簽核人list做重複過濾
+            nextUsersList = nextUsersList.Distinct().ToList();
+            //再將列表做重新排序，集董一定要在最後一個
+            if (nextUsersList.Contains(groupChairman))
+            {
+                nextUsersList.RemoveAll(x => x == groupChairman);
+                nextUsersList.Add(groupChairman);
+            }
+
         }
 
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料

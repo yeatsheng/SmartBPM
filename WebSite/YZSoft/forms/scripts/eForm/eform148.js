@@ -10,15 +10,21 @@ function applyDoTransaction(data, action) {
 
     
     var resultData = TOPCO.ajax('../../Handlers/eForm148.ashx?method=DoTransaction', data['FormData']);
+    var frm148 = data['FormData']['FRM148'];
     if (resultData == null) {
         return false;
     }
 
-    //var FRM148 = data['FormData']['FRM148'];
     TOPCO.setFormValue('FRM148', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM148', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM148', 'DestinationUserP', resultData.DestinationUserP);
 
+
+    var title = "公函審閱用印";
+    var txtGist = frm148['Gist'];
+
+    var titleFolio = title + "-" + txtGist;
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     //專案簽核API出錯訊息
     if (resultData.DestinationUserP != null && resultData.DestinationUserP.indexOf('API') != -1) {
