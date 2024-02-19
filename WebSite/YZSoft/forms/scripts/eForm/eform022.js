@@ -303,7 +303,6 @@ function atcNewKeepUserValueChange(e, row, text) {//atcAsNoValueChange擴充套�
     } else {
         $($this).parent().parent().find('#hidNewKeepUser input').val('');
         $($this).parent().parent().find('#hidNewKeepUserName input').val('');
-        $($this).parent().parent().find('#txtKeepUserInfo input').val('');
     }
     //UIChange();
 }
