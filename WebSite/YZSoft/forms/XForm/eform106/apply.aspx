@@ -20,7 +20,7 @@
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
         
-        if (Request["tid"] != null)
+        if (Request["tid"] != null)//退件
         {
             hfDataTid.Value = Request["tid"].ToString();
             if (Request["pid"] != null)
@@ -66,7 +66,7 @@
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
-        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueChange',{0})", rblContractRequirementId.XDataBind);//需求
+        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueNewChange',{0})", rblContractRequirementId.XDataBind);//需求
         hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
         //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);//20240215新曾
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
@@ -953,7 +953,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240215001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240215004"></script>
 
     <style>
         .XLabel46Style {

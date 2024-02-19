@@ -1727,7 +1727,7 @@
                                 <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件 ")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtPaymentTerms1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPaymentTerms1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1921,7 +1921,7 @@
                                 <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtPaymentTerms1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPaymentTerms1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2524,7 +2524,7 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel31" runat="server" Enabled="false" Text="付款條件"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-100"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2576,7 +2576,7 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel39" runat="server" Enabled="false" Text="付款條件"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtIndustryUnivCoopPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtIndustryUnivCoopPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="w-100"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2958,7 +2958,7 @@
                                 <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtPaymentTerms5A" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPaymentTerms5A" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -3085,7 +3085,7 @@
                                 <%=PageLangs.Get("EForm106_PaymentTerms", "付款條件")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtPaymentTerms" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPaymentTerms" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
