@@ -930,7 +930,7 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
         var pos = 0;//避免額外加簽人員陣列位置<原管理人(i)的陣列位置，導致額外加簽人員順序>原管理人順序
         var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
         for (var i = 0; i < frm022_D1.length; i++) {
-            if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][EmpNo]) {
+            if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][EmpNo] && data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][removeEmpNo]) {
                 var thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
                 if (resultDataEmpQuit.indexOf(frm022_D1[i][EmpNo]) != -1//加入未離職
                     && thisUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除已經加入的簽核人員重複
