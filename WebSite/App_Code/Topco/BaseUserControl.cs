@@ -7,6 +7,7 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using Org.BouncyCastle.Asn1.Ocsp;
+using System.Windows.Forms;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -42,6 +43,23 @@ public class BaseUserControl : System.Web.UI.UserControl
             }
 
             return splitNames[splitNames.Length - 2];
+        }
+    }
+    /// <summary>
+    /// 套用這個控件的表單編號
+    /// </summary>
+    public string FormId
+    {
+        get
+        {
+            try
+            {
+                return this.Parent.Parent.TemplateSourceDirectory.Substring(this.Parent.Parent.TemplateSourceDirectory.Length - 3);
+            }
+            catch
+            {
+                return string.Empty;
+            }
         }
     }
 

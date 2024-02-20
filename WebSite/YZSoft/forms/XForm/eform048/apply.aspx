@@ -87,15 +87,17 @@
 
         
         tableD2.SetGridAttr(d2Table);
+        hidDoc_seq.XDataBind = hidDoc_seq.GetBPMBindingString(d2Table);
+        hidSupervisor.XDataBind = hidSupervisor.GetBPMBindingString(d2Table);
         lblSuper_name.XDataBind = lblSuper_name.GetBPMBindingString(d2Table);
         hidObj_score.XDataBind = hidObj_score.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
-            {
-                hidIsBatchHandler.Text = "true";
-                uceFormApply.HasSave = true;
-                uceFormApply.HasApprove = false;
-            }
+        {
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
+        }
         
     }
     protected void PageInit(FRM048Service srv, Form048Data formData)
@@ -150,7 +152,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20231019"></script>
+    <script src="../../scripts/eForm/eform048.js?20240122001"></script>
      <script src="../../scripts/numeral.min.js"></script>
 
     <style type="text/css">
@@ -244,7 +246,7 @@
                                                 <td id='<%# "id_collapseA" + Container.ItemIndex %>' class="tg-0pky bg-Lblue Tb-middle" rowspan="2" style="width:5%;"><%#Eval("Doc_seq") %></td>
                                                 <td class="tg-0pky Tb-middle"><%#Eval("Obj_des") %></td>
                                                 <td class="tg-0pky Tb-middle"><%#Eval("KPI_des") %></td>
-                                                <td class="tg-0pky bg-light-gray Tb-middle"><%# Convert.ToDouble(Eval("auto_score")).ToString() %></td>
+                                                <td class="tg-0pky bg-light-gray Tb-middle"><%# Eval("auto_score") != DBNull.Value ? Convert.ToDouble(Eval("auto_score")).ToString() : "-" %></td>
                                                  <td class="tg-0pky bg-LYellow">
                                                       <aspxform:XTextBox ID="txtself_score" Name="score" runat="server"  CssClass="form-control BPMelementA w-100 ContentB" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
                                                  </td>
@@ -350,7 +352,7 @@
                                                 <td id='<%# "id_collapseB" + Container.ItemIndex %>' class="tg-0pky bg-Orange Tb-middle" rowspan="2"><%#Eval("Doc_seq") %></td>
                                                 <td class="tg-0pky Tb-middle"><%#Eval("Obj_des") %></textarea></td>
                                                 <td class="tg-0pky Tb-middle"><%#Eval("KPI_des") %></td>
-                                                <td class="tg-0pky bg-light-gray Tb-middle"><%#Convert.ToDouble(Eval("auto_score")).ToString() %></td>
+                                                <td class="tg-0pky bg-light-gray Tb-middle"><%#Eval("auto_score") != DBNull.Value ? Convert.ToDouble(Eval("auto_score")).ToString() : "-"%></td>
 
                                                  <td class="tg-0pky bg-LYellow">
                                                       <aspxform:XTextBox ID="txtself_score" Name="score" runat="server"  CssClass="form-control BPMelementA w-100 ContentB" Text='<%#string.IsNullOrEmpty(Eval("self_score").ToString())? "":Convert.ToDouble(Eval("self_score")).ToString() %>' onchange="CalSelf_Score()"></aspxform:XTextBox>
@@ -708,7 +710,11 @@
                        <!--項目1-->
                        <tr class="bg-white">
                            <td class="tg-0pky Tb-middle bg-DBlue" style="width:15%;"><aspxform:XLabel ID="lblFaceTitle" runat="server"></aspxform:XLabel></td>
-                           <td class="tg-0pky" style="width:10%;"><aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel></td>
+                           <td class="tg-0pky" style="width:10%;">
+                               <aspxform:XTextBox ID="hidDoc_seq" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                               <aspxform:XTextBox ID="hidSupervisor" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                               <aspxform:XLabel ID="lblSuper_name" runat="server"></aspxform:XLabel>
+                           </td>
                            <td class="tg-0pky"><aspxform:XLabel ID="lblObj_score" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidObj_score" runat="server" HiddenInput="true"></aspxform:XTextBox>
                            </td>
@@ -764,9 +770,9 @@
                      <aspxform:XTextBox ID="txtFaceETitle1_2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="txtFaceETitle1_3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidStation" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidObj_no" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidObj_year" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidObj_ver" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidObj_no" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <!-----共用控件------>
                     <div class="mt-4">
@@ -774,7 +780,7 @@
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApply id="uceFormApply" runat="server" HasSave="True" IsGoToInBoxAfterSave="false"></uc3:uceFormApply>
                     </div>
     </div>
                 </div>
@@ -788,7 +794,7 @@
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                return applySave(data);
+                return tempDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
@@ -804,12 +810,6 @@
                     $('#Custom_Approve_XButton').removeClass('d-none');
                 }
             });
-            TOPCO.FnAfterPost = function (data) {
-                if (data.success === false) return false;
-                if (agent.StepName.split('-')[0] === 'A') {
-                    return AHandle(TOPCO.tempData);
-                }
-            };
             validateMsg = {
                 NoscoreValue: '<%= PageLangs.Get("eform048_validate_NoscoreValue","自評分數為必填！") %>',   
                 FormHeaderValue: '<%=PageLangs.Get("eform048_FormName", "考核自評表") %>',   

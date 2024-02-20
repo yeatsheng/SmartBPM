@@ -173,7 +173,9 @@
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm218_caption_1", "1、選擇津貼/代扣款, 金額只需輸入正數, 代扣會自動轉換為扣項。")%>
                         </p>
-                        
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm218_caption_2", "2、本表單簽核節點：預設為申請人及其上一層主管，最後由計薪人員歸檔。若需其他長官簽核請務必加選會簽人員。")%>
+                        </p>
                             </div>
 
                     <!-- <div class="not007">
