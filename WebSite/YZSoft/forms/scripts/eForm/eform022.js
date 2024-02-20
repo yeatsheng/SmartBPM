@@ -930,34 +930,34 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
         var pos = 0;//避免額外加簽人員陣列位置<原管理人(i)的陣列位置，導致額外加簽人員順序>原管理人順序
         var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
         for (var i = 0; i < frm022_D1.length; i++) {
-            if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][EmpNo] && data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][removeEmpNo]) {
-                var thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
-                if (resultDataEmpQuit.indexOf(frm022_D1[i][EmpNo]) != -1//加入未離職
-                    && thisUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除已經加入的簽核人員重複
-                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除取得額外加簽人員
-                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1) {//排除A-階層主管、E-權責主管
-                    //將原管理人(排除空白、離職、重複)及排除額外加簽人員
-                    //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
-                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
-                        CosignUser: frm022_D1[i][EmpNo],
-                        CosignUserName: frm022_D1[i][EmpName]
-                    });
-                    pos++;
-                }
-                thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
+            var thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
+            if (resultDataEmpQuit.indexOf(frm022_D1[i][EmpNo]) != -1//加入未離職
+                && thisUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除已經加入的簽核人員重複
+                && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除取得額外加簽人員
+                && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1//排除A-階層主管、E-權責主管
+                && data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][EmpNo]) {//排除發單者
+                //將原管理人(排除空白、離職、重複)及排除額外加簽人員
+                //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                    CosignUser: frm022_D1[i][EmpNo],
+                    CosignUserName: frm022_D1[i][EmpName]
+                });
+                pos++;
+            }
+            thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
 
-                if (resultDataEmpQuit.indexOf(frm022_D1[i][removeEmpNo]) != -1 //加入未離職
-                    && thisUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除已經加入的簽核人員重複
-                    && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
-                    && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
-                    //將原管理人(排除空白、離職、重複)及排除額外加簽人員
-                    //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
-                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
-                        CosignUser: frm022_D1[i][removeEmpNo],
-                        CosignUserName: frm022_D1[i][removeEmpName]
-                    });
-                    pos++;
-                }
+            if (resultDataEmpQuit.indexOf(frm022_D1[i][removeEmpNo]) != -1 //加入未離職
+                && thisUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除已經加入的簽核人員重複
+                && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
+                && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1//排除A-階層主管、E-權責主管
+                && data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][removeEmpNo]) { //排除發單者
+                //將原管理人(排除空白、離職、重複)及排除額外加簽人員
+                //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                    CosignUser: frm022_D1[i][removeEmpNo],
+                    CosignUserName: frm022_D1[i][removeEmpName]
+                });
+                pos++;
             }
         }
     }
