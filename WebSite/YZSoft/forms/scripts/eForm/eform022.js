@@ -903,7 +903,16 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
                 return !oldUser1Array.includes(item.CosignUser) && !oldUser2Array.includes(item.CosignUser);
             });
         }
+        //取得暫存時的原管理人員、新管理人員，避免明細表異動導致無法正確判斷手動加入的人有誰
+        if (agent.FormTablesByName['FRM022_D1'].Rows.length > 0) {
+            var tempFRM022_D1 = agent.FormTablesByName['FRM022_D1'].Rows;
+            var tempUser1Array = $.map(tempFRM022_D1, function (item) { return item[EmpNo]; })
+            var tempUser2Array = $.map(tempFRM022_D1, function (item) { return item[removeEmpNo]; })
+            TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的原管理人，並取出額外加簽的會簽人員名單
+                return !tempUser1Array.includes(item.CosignUser) && !tempUser2Array.includes(item.CosignUser);
+            });
 
+        }
         var resultDistinctArray = Array.from(new Set(oldUser1Array.concat(oldUser2Array)));//排除重複的值
         var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
         //resultNullArray.push('04936');//離職測試
@@ -925,8 +934,8 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
                 var thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
                 if (resultDataEmpQuit.indexOf(frm022_D1[i][EmpNo]) != -1//加入未離職
                     && thisUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除已經加入的簽核人員重複
-                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1 && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
-                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1 && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
+                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除取得額外加簽人員
+                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1) {//排除A-階層主管、E-權責主管
                     //將原管理人(排除空白、離職、重複)及排除額外加簽人員
                     //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
                     TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
@@ -939,8 +948,8 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
 
                 if (resultDataEmpQuit.indexOf(frm022_D1[i][removeEmpNo]) != -1 //加入未離職
                     && thisUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除已經加入的簽核人員重複
-                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1 && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
-                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1 && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
+                    && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
+                    && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
                     //將原管理人(排除空白、離職、重複)及排除額外加簽人員
                     //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
                     TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
