@@ -40,55 +40,14 @@ function applyDoTransaction(data, action) {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，提示「需提供報廢前之照片給會計承辦人員向國稅局申請報備！」，按下確定後，仍可送單
         if (Array("1").indexOf(frm022['ApplyType']) != -1 && AsTypeArray.indexOf('A') != -1) {
             TOPCO.OrigAlert(validateMsg['D1Error3Value']);
-        } else if (frm022['ApplyType'] == '5') {
-            if (frm022_D1.length > 0) {
-                var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
-
-                if (tempCosign.length > 0) {//移除暫存時的新管理人,避免暫存前新管理人與暫存後新管理人不一樣
-                    var oldFRM022_D1 = frm022_D1;//取得當前的新管理人清單
-                    var oldNewKeepUserArray = $.map(oldFRM022_D1, function (item) { return item.NewKeepUser; })//取得物件的每個陣列值
-                    TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的新管理人，並取出額外加簽的會簽人員名單
-                        return !oldNewKeepUserArray.includes(item.CosignUser);
-                    });
-                }
-
-
-                var NewKeepUserArray = $.map(frm022_D1, function (item) { return item.NewKeepUser; })//取得物件的每個陣列值
-
-                var resultDistinctArray = Array.from(new Set(NewKeepUserArray));//排除重複的值
-                var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
-                //resultNullArray.push('04936');//離職測試
-                //排除離職人員
-                var dataNewKeepUser = { FRM022_D1NewKeepUserList: { CoCode: YZSoft.LoginUser.CoCode, NewKeepUserList: resultNullArray.toString() } };
-                var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetIsEmployeeQuit', dataNewKeepUser);
-                if (resultDataEmpQuit == null) {
-                    return false;
-                }
-                //排除A-階層主管、E-權責主管
-                var resultDataStationA_E = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetStationAE', data['FormData']);
-                if (resultDataStationA_E == null ) {
-                    return false;
-                }
-                var pos = 0;//避免額外加簽人員陣列位置<新管理人(i)的陣列位置，導致額外加簽人員順序>新管理人順序
-                for (var i = 0; i < frm022_D1.length; i++) {
-                    if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i]['NewKeepUser']) {
-                        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
-                        if (resultDataEmpQuit.indexOf(frm022_D1[i]['NewKeepUser']) != -1//離職
-                            && CosignUserArray.indexOf(frm022_D1[i]['NewKeepUser']) == -1//取得額外加簽人員
-                            && resultDataStationA_E.indexOf(frm022_D1[i]['NewKeepUser']) == -1) {//排除A-階層主管、E-權責主管
-                            //將新管理人(排除空白、離職、重複)及排除額外加簽人員
-                            //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
-                            TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
-                                CosignUser: frm022_D1[i]['NewKeepUser'],
-                                CosignUserName: frm022_D1[i]['NewKeepUserName']
-                            });
-                            pos++;
-                        }
-
-                    }
-                }
+        }
+        //原管理人與新管理人，自動加會簽功能
+        if (frm022['ApplyType'] == '5') {
+            addCosign(data, frm022_D1, 'KeepUser', 'KeepUserName', 'NewKeepUser', 'NewKeepUserName');
+        } else {//如果前次選取 調撥移轉且這次暫存切換為非 調撥移轉，則清除加簽人員
+            if (agent.FormTablesByName['FRM022'].Rows.length > 0 && agent.FormTablesByName['FRM022_D1'].Rows.length > 0) {
+                if (agent.FormTablesByName['FRM022'].Rows[0].ApplyType == '5') RemoveApplyType5Cosign(agent.FormTablesByName['FRM022_D1'].Rows, 'KeepUser', 'NewKeepUser');
             }
-
         }
     } else if (Array("1").indexOf(frm022['ApplyType']) != -1 && $('#hidBpStation').val() == 'C') {
         //若申請類別為“報廢(1)”且資產細目中有資產類別為“A類 – 固定資產(A)”，顯示確認 / 取消視窗「是否有收到報廢前照片，是否已向國稅局申請報備！」；確定，送出表單；取消，回到表單
@@ -232,6 +191,11 @@ function ApplyTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     $("div[name='divNewKeepUser']").addClass('d-none');
     if (val == '5') $("div[name='divNewKeepUser']").removeClass('d-none');
+
+    $('#tableD1').find('tr #divAtcNewKeepUserData input[id *= _txt_Text]').val('');
+    $('#hidNewKeepUser input').val('');
+    $('#hidNewKeepUserName input').val('');
+    $('#txtNewStorage input').val('');
     return true;
 }
 
@@ -922,4 +886,88 @@ function checkD1Data(i) {
     //console.log(dataList);
     if (dataList.length > 0) checkType = true;
     return checkType;
+}
+
+//自動加入會簽人員
+//EmpNo
+//EmpName
+function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) {
+    if (frm022_D1.length > 0) {
+        var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+        var oldFRM022_D1 = frm022_D1;//取得當前的原管理人清單
+        var oldUser1Array = $.map(oldFRM022_D1, function (item) { return item[EmpNo]; })//取得物件的每個陣列值
+        var oldUser2Array = $.map(oldFRM022_D1, function (item) { return item[removeEmpNo]; })//取得物件的每個陣列值
+
+        if (tempCosign.length > 0) {//移除暫存時的原管理人,避免暫存前原管理人與暫存後原管理人不一樣
+            TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的原管理人，並取出額外加簽的會簽人員名單
+                return !oldUser1Array.includes(item.CosignUser) && !oldUser2Array.includes(item.CosignUser);
+            });
+        }
+
+        var resultDistinctArray = Array.from(new Set(oldUser1Array.concat(oldUser2Array)));//排除重複的值
+        var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
+        //resultNullArray.push('04936');//離職測試
+        //排除離職人員
+        var dataUser = { FRM022_D1UserList: { CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() } };
+        var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetIsEmployeeQuit', dataUser);
+        if (resultDataEmpQuit == null) {
+            return false;
+        }
+        //排除A-階層主管、E-權責主管
+        var resultDataStationA_E = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetStationAE', data['FormData']);
+        if (resultDataStationA_E == null) {
+            return false;
+        }
+        var pos = 0;//避免額外加簽人員陣列位置<原管理人(i)的陣列位置，導致額外加簽人員順序>原管理人順序
+        var CosignUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得額外加簽人員
+        for (var i = 0; i < frm022_D1.length; i++) {
+            if (data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'] != frm022_D1[i][EmpNo]) {
+                var thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
+                if (resultDataEmpQuit.indexOf(frm022_D1[i][EmpNo]) != -1//加入未離職
+                    && thisUserArray.indexOf(frm022_D1[i][EmpNo]) == -1   //排除已經加入的簽核人員重複
+                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1 && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
+                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1 && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
+                    //將原管理人(排除空白、離職、重複)及排除額外加簽人員
+                    //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                        CosignUser: frm022_D1[i][EmpNo],
+                        CosignUserName: frm022_D1[i][EmpName]
+                    });
+                    pos++;
+                }
+                thisUserArray = $.map(TOPCO.tempData.FormData.APP_EFORM_COSIGN, function (item) { return item.CosignUser; });//取得tempDataCosign清單
+
+                if (resultDataEmpQuit.indexOf(frm022_D1[i][removeEmpNo]) != -1 //加入未離職
+                    && thisUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除已經加入的簽核人員重複
+                    && CosignUserArray.indexOf(frm022_D1[i][EmpNo]) == -1 && CosignUserArray.indexOf(frm022_D1[i][removeEmpNo]) == -1  //排除取得額外加簽人員
+                    && resultDataStationA_E.indexOf(frm022_D1[i][EmpNo]) == -1 && resultDataStationA_E.indexOf(frm022_D1[i][removeEmpNo]) == -1) {//排除A-階層主管、E-權責主管
+                    //將原管理人(排除空白、離職、重複)及排除額外加簽人員
+                    //TOPCO.tempData.FormData.APP_EFORM_COSIGN.push({
+                    TOPCO.tempData.FormData.APP_EFORM_COSIGN.splice(pos, 0, {
+                        CosignUser: frm022_D1[i][removeEmpNo],
+                        CosignUserName: frm022_D1[i][removeEmpName]
+                    });
+                    pos++;
+                }
+            }
+        }
+    }
+}
+
+//解決暫存後由調撥移轉切換為其他類別，清除調撥移轉自動加簽人員
+function RemoveApplyType5Cosign(frm022_D1, EmpNo, removeEmpNo) {
+    if (frm022_D1.length > 0) {
+
+        var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+        var oldFRM022_D1 = frm022_D1;//取得當前的原管理人清單
+        var oldUser1Array = $.map(oldFRM022_D1, function (item) { return item[EmpNo]; })//取得物件的每個陣列值
+        var oldUser2Array = $.map(oldFRM022_D1, function (item) { return item[removeEmpNo]; })//取得物件的每個陣列值
+
+        if (tempCosign.length > 0) {//移除暫存時的原管理人,避免暫存前原管理人與暫存後原管理人不一樣
+            TOPCO.tempData.FormData.APP_EFORM_COSIGN = tempCosign.filter(function (item) {//排除前次的原管理人，並取出額外加簽的會簽人員名單
+                return !oldUser1Array.includes(item.CosignUser) && !oldUser2Array.includes(item.CosignUser);
+            });
+        }
+
+    }
 }
