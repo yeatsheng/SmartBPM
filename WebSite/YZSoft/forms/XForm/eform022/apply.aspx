@@ -22,15 +22,22 @@
         var masterTable = "FRM022";
         var d1Table = "FRM022_D1";
         var srv = new FRM022Service(_dbSrv);
+
+        var formData = GetFormData<Form022Data>();
+        string CoCode = LoginUser.CoCode;
+        if (formData != null)
+        {
+            if (formData.APP_EFORM_COMMON.Cocode != null) CoCode = formData.APP_EFORM_COMMON.Cocode;
+        }
+
         uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
-        System.Data.DataTable dtApplyType = srv.GetApplyType(LoginUser.CoCode);
+        System.Data.DataTable dtApplyType = srv.GetApplyType(CoCode);
         var FileID = "202402/022V1.xlsx";
         var FileName = "資產匯入範例.xlsx";
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = string.Format("{0}/CommonApi/api/SharedFile?FileId={1}&type=bpm&FileName={2}", preSiteURL, FileID, FileName);
-        //var url = preSiteURL + "/CommonApi/api/SharedFile?FileId={檔案放置路徑}&type=bpm&FileName={資產匯入範例.xlsx }";
         hidPreSiteURL.Value = preSiteURL;
         downloadXLS.HRef = url;
 
@@ -59,7 +66,7 @@
         //明細表
         //綁定明細表
         tableD1.SetGridAttr(d1Table);
-        UcAtcAsNoInfo.CoCode = LoginUser.CoCode;
+        UcAtcAsNoInfo.CoCode = CoCode;
         txtAsNo.XDataBind = txtAsNo.GetBPMBindingString(d1Table);
 
         lblAsNoTitle.Text = PageLangs.Get("eform022_lblAsNoTitle", "資產編號");
@@ -105,7 +112,8 @@
 
         UcAtcNewKeepUserInfo.DataBind();
         BizDCD bizDCD = new BizDCD();
-        hidTTType.Value = bizDCD.GetTT_CocodeScope(LoginUser.CoCode).ToString();
+
+        hidTTType.Value = bizDCD.GetTT_CocodeScope(CoCode).ToString();
 
         if (Request["tid"] != null)
         {
@@ -231,7 +239,7 @@
                                                 <aspxform:XLabel ID="lblAsNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-10 d-flex flex-wrap ContentB">
-                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45 " style="margin-top:1px;margin-bottom:1px">
+                                                <div id="divAtcAsNoData" class="d-flex justify-content-start align-items-center pl-0 mr-2  w-45 " style="margin-top: 1px; margin-bottom: 1px">
                                                     <%-- <div class=" d-flex align-items-center">--%>
                                                     <uc3:UcAtcAsNo runat="server" ID="UcAtcAsNoInfo" />
                                                     <%--</div>--%>
