@@ -699,8 +699,8 @@ public class FRM010Service
         {
             var sql = string.Format(@"
                         select DEPTNO
-                             from dcd003$master where EMPNO ='{0}' and COCODE='{1}' and DEPTNO ='00192'
-                                     ", EMPNO, cocode);
+                             from dcd003$master where EMPNO ='{0}' and COCODE='A' and DEPTNO ='00192'
+                                     ", EMPNO, cocode);//固定帶A公司避免其他公司無法務虛擬工號問題
 
             var dt = ee.ExecuteDataTable(sql);
             if (dt.Rows.Count > 0)
