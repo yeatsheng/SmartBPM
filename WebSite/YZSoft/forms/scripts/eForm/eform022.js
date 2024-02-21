@@ -915,9 +915,9 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
         }
         var resultDistinctArray = Array.from(new Set(oldUser1Array.concat(oldUser2Array)));//排除重複的值
         var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
-        //resultNullArray.push('04936');//離職測試
+         //resultNullArray.push('04936');//離職測試
         //排除離職人員
-        var dataUser = { FRM022_D1UserList: { CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() } };
+        var dataUser ={ CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() } ;
         var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetIsEmployeeQuit', dataUser);
         if (resultDataEmpQuit == null) {
             return false;

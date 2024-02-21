@@ -23,7 +23,6 @@
         var d1Table = "FRM022_D1";
         var srv = new FRM022Service(_dbSrv);
 
-        var formData = GetFormData<Form022Data>();
         string CoCode = LoginUser.CoCode;
        
         uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
@@ -146,7 +145,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <%--<script src="../../scripts/eForm/Base.min.js?20220624001"></script>--%>
     <script src="../../scripts/eForm/Base.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform022.js?20231204025"></script>
+    <script src="../../scripts/eForm/eform022.js?20231204026"></script>
 </head>
 <body>
     <form runat="server">

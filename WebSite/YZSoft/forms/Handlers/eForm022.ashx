@@ -135,12 +135,12 @@ public class eForm022 : YZServiceHandler
     {
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form022Data>();
+        var formData = yzReq.GetFromPostData<FRM022_D1UserList>();
         List<string> nextUserList = new List<string>();
-        nextUserList = formData.FRM022_D1UserList.UserList.Split(',').ToList();
+        nextUserList = formData.UserList.Split(',').ToList();
         for (int i = 0; i < nextUserList.Count; i++)
         {
-            string cocode = formData.FRM022_D1UserList.CoCode.ToString();
+            string cocode = formData.CoCode.ToString();
             string cosignUser = nextUserList[i].ToString();
             Boolean checkType = _procSrv.IsEmployeeQuit(cocode, cosignUser);
             if (checkType == true)//true - 離職
