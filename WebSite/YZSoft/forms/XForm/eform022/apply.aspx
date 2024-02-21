@@ -25,11 +25,7 @@
 
         var formData = GetFormData<Form022Data>();
         string CoCode = LoginUser.CoCode;
-        if (formData != null)
-        {
-            if (formData.APP_EFORM_COMMON.Cocode != null) CoCode = formData.APP_EFORM_COMMON.Cocode;
-        }
-
+       
         uceFormHeader.FormName = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         hidFormName.Value = PageLangs.Get("eform022_FormName", "資產異動簽呈");
         lblApplyTypeTitle.Text = PageLangs.Get("eform022_lblApplyTypeTitle", "申請類別");
@@ -111,9 +107,15 @@
         tx1Content.XDataBind = tx1Content.GetBPMBindingString(d1Table);
 
         UcAtcNewKeepUserInfo.DataBind();
-        BizDCD bizDCD = new BizDCD();
 
-        hidTTType.Value = bizDCD.GetTT_CocodeScope(CoCode).ToString();
+        System.Data.DataTable dt = srv.GetTT_CocodeScope(CoCode);
+        string IsTTType = "";
+        foreach (System.Data.DataRow row in dt.Rows)
+        {
+            IsTTType = row["IsOnTT"].ToString();
+        }
+
+        hidTTType.Value = IsTTType;
 
         if (Request["tid"] != null)
         {

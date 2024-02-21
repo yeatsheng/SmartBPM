@@ -347,5 +347,48 @@ public class FRM022Service
     }
     #endregion
 
+    /// <summary>
+    ///取得指定公司別設定表資料SQL語法，
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetTT_CocodeScope(string cocode)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            //取得指定公司別設定表資料的SQL
+            var sqlParamsByFormCocode = new { cocode = cocode };
+            var sqlByFormCocode = string.Format(@"
+                SELECT CoCode, IsOnTT
+                FROM APP_COCODE_SETTINGS
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND CoCode =@cocode
 
+                                    ");
+            dt = ee.ExecuteDataTable(sqlByFormCocode, sqlParamsByFormCocode);
+            //若撈取出的資料筆數為0，取得一般公司別設定表資料SQL
+            if (dt.Rows.Count == 0)
+                {
+                var sqlParams = new { cocode = cocode };
+                var sql = string.Format(@"
+                    SELECT CoCode, IsOnTT
+                    FROM APP_COCODE_SETTINGS
+                    WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                        OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                        OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                        OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                        AND CoCode = '*'
+
+                                    ");
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+
+            }
+
+        }
+        return dt;
+    }
 }
