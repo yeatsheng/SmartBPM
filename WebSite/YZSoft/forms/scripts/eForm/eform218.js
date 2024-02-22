@@ -12,7 +12,7 @@ function applyDoTransaction(data) {
     for (var i = 0; i < frm218_D1.length; i++) {
         var remitEmpName = frm218_D1[i]['RemitEmpName'];
         var remitEmpNo = frm218_D1[i]['RemitEmpNo'];
-        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo);
+        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo + '&cocode=' + cocodeVal);
         var empName = resultData.EmpName;
 
         if (remitEmpName !== empName) {
