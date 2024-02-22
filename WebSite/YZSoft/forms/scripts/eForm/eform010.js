@@ -258,8 +258,12 @@ function validation(data) {
         }
     }
 
+    
 
-
+    var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
+    var coCode = YZSoft.LoginUser.CoCode;
+    var targresultJS = '';
+    var GetContractCode = $('#hidContractCode input').val();
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
 
@@ -270,18 +274,16 @@ function validation(data) {
             msg += (validateMsg['AddOtherSealDescValue'] + '\n');
             result = false;
         }
+        if (!coCode.includes('Z') && !coCode.includes('T')) {
 
-        if ($('#ucSelectCoSign_macCoSign').val() == '') {
+            if ($('#ucSelectCoSign_macCoSign').val() == '') {
 
-            msg += (validateMsg['SelectCoSignValue'] + '\n');
-            result = false;
+                msg += (validateMsg['SelectCoSignValue'] + '\n');
+                result = false;
+            }
         }
     }
 
-    var atcAttachForm = data.FormData.APP_EFORM_COMMON.AttachForm;
-    var coCode = YZSoft.LoginUser.CoCode;
-    var targresultJS = '';
-    var GetContractCode = $('#hidContractCode input').val();
 
     if (atcAttachForm != "" && atcAttachForm != undefined) {
 
