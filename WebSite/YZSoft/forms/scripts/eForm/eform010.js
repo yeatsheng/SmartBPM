@@ -1242,34 +1242,38 @@ function IsAddOtherSeal(val, e, target) {
         var coCode = YZSoft.LoginUser.CoCode;
 
         if (coCode != "" && coCode != undefined) {
-            var SealID = '';
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
-                async: false,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    SealID = data;
-                    return data.success;
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
+            if (!coCode.includes('Z') && !coCode.includes('T')) {
+                var SealID = '';
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
+                    async: false,
+                    success: function (result) {
+                        var data = JSON.parse(result);
+                        SealID = data;
+                        return data.success;
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                    }
+                });
+
+                var CoSign = $('#ucSelectCoSign_macCoSign').val();
+                var SealIDJS = $('#hidSealID input').val();
+
+
+                if (SealIDJS.includes(SealID)) {
+
                 }
-            });
+                else {
+                    $('#hidSealID input').val(SealID);
+                }
 
-            var CoSign = $('#ucSelectCoSign_macCoSign').val();
-            var SealIDJS = $('#hidSealID input').val();
-            if (SealIDJS.includes(SealID)) {
-               
-            }
-            else {
-                $('#hidSealID input').val(SealID);
-            }
-            
-            if (CoSign.includes(SealID)) {
+                if (CoSign.includes(SealID)) {
 
-            } else {
-                TOPCO.clearCosignUsers("");
-                TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(CoSign) + "");
+                } else {
+                    TOPCO.clearCosignUsers("");
+                    TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(CoSign) + "");
+                }
             }
         }
     }
