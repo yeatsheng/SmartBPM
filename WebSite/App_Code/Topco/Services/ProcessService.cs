@@ -1,6 +1,7 @@
 ﻿using BPM.Client;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Dynamic;
 using System.Linq;
 using System.Web;
@@ -1089,5 +1090,42 @@ public class ProcessService
         }
 
         return returnValue;
+    }
+
+    /// <summary>
+    /// 是否為離職人員
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public bool IsEmployeeQuit(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"
+                    select cocode, empno, quitdate 
+                    from dcd003$master 
+                    where cocode=:cocode and empno=:empno and quitdate is not null
+                ";
+            var sqlParams = new
+            {
+                Cocode = cocode,
+                Empno = empno
+            };
+
+            DataTable dtEmployeeQuit = ee.ExecuteDataTable(sql, sqlParams);
+            //0-在職，>0-離職
+
+            if (dtEmployeeQuit.Rows.Count > 0)
+            {
+                return true;// > 0 -離職
+            }
+            else
+            {
+                return false;//0-在職 
+            }
+
+            //return !string.IsNullOrEmpty(quitType1);
+        }
     }
 }
