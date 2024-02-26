@@ -33,19 +33,19 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.js"></script>
-    <script src="../../scripts/eForm/eformPRG.js"></script>
+    <script src="../../scripts/eForm/Base.min.js"></script>
+    <script src="../../scripts/erp/erpPRG.js?20231031"></script>
 </head>
 <body>
     <form runat="server">
-        <div class="bpm-form d-none" runat="server">
+        <div class="bpm-form d-none" id="divZone">
             <header class="header">
                 <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-<%--                    <br />
+                    <br />
                     <!-- 各表單內容 -->
                     <div id="divResult"></div>
                     <br />
@@ -54,15 +54,15 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>--%>
+                    <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                 </div>
             </section>
             <footer>
             </footer>
             <div>
             </div>
-            <%--<a id="lnkWebGUI" href="" target="_blank">WebGUI</a>--%>
         </div>
+        <uc3:loading ID="Loading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
 
@@ -73,29 +73,31 @@
                     return;
                 }
 
-                //var params = {
-                //    cocode: data.Cocode,
-                //    forminstid: data.FormInstID,
-                //    docType: data.DocType,
-                //};
-                //TOPCO.showLoading(true);
-                //$.ajax({
-                //    type: 'Get',
-                //    url: '../../Handlers/eFormPRG.ashx?DateFormat=text&method=View',
-                //    async: true,
-                //    data: params,
-                //    success: function (data) {
-                //        var $target = $('div#divResult');
-                //        $target.html('');
-                //        $target.html($(TOPCO.convertToHTML(data)));
-                //        TOPCO.showLoading(false);
-                //    },
-                //    error: function (jqXHR, textStatus, errorThrown) {
-                //        console.log(errorThrown);
-                //        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
-                //        TOPCO.showLoading(false);
-                //    }
-                //});
+                var params = {
+                    cocode: data.Cocode,
+                    forminstid: data.FormInstID,
+                    docType: data.DocType,
+                };
+                TOPCO.showLoading(true);
+              
+                $.ajax({
+                    type: 'Get',
+                    url: '../../Handlers/erpPRG.ashx?DateFormat=text&method=View',
+                    async: true,
+                    data: params,
+                    success: function (data) {
+                        var $target = $('div#divResult');
+                        $target.html('');
+                        $target.html($(TOPCO.convertToHTML(data)));
+                        TOPCO.showLoading(false);
+                        $('#divZone').removeClass('d-none');
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.log(errorThrown);
+                        TOPCO.log(TOPCO.LogLevel.Information, errorThrown);
+                        TOPCO.showLoading(false);
+                    }
+                });
             });
         </script>
     </form>

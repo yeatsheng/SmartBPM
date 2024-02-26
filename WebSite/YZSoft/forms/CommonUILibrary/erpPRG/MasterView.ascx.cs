@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Globalization;
 using System.Linq;
 using System.Web;
@@ -7,24 +8,26 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 
-public partial class YZSoft_forms_CommonUILibrary_eformPRG_MasterView : BaseUserControl
+public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserControl
 {
     private readonly ERPService _erpSrv;
+    private readonly ERPPRGService _frmmSrv;
     private readonly IDbService _dbSrv;
 
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string DocType { get; set; }
 
-    public YZSoft_forms_CommonUILibrary_eformPRG_MasterView()
+    public YZSoft_forms_CommonUILibrary_erpPRG_MasterView()
     {
         _erpSrv = new ERPService(LoginUser.Language);
         _dbSrv = new DbService();
+        _frmmSrv = new ERPPRGService();
     }
 
     protected void Page_Load(object sender, EventArgs e)
     {
-
+      
     }
 
     public override void DataBind()
@@ -35,21 +38,7 @@ public partial class YZSoft_forms_CommonUILibrary_eformPRG_MasterView : BaseUser
 
     private void BindMasterData()
     {
-        var masterData = new PRGMasterModel();
-        var sql = " select * from dpu151 where cocode=:cocode and req_serino =:forminstid and doc_type =:docType ";
-        var sqlParams = new
-        {
-            cocode = CoCode,
-            formInstID = FormInstID,
-            docType = DocType,
-        };
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, CoCode))
-        {
-            var result = ee.Query<PRGMasterModel>(sql, sqlParams);
-
-            if (result.Any()) masterData = result.FirstOrDefault();
-        }
+        var masterData = _frmmSrv.GetMasterData(CoCode, DocType, FormInstID);
 
         this.SetCtrlValue(masterData);
 
