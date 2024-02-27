@@ -336,7 +336,7 @@ public class ProcessService
 
         if (result.FirstOrDefault() == initialUserId) result.RemoveAt(0);
 
-        return string.Join(";", result).Replace("FAKESUPERVISOR","");
+        return string.Join(";", result).Replace("FAKESUPERVISOR", "");
     }
     /// <summary>
     /// 單純只抓出正常或客製的簽核流程資料(無客製流程人員增減設定處理)
@@ -731,7 +731,7 @@ public class ProcessService
     /// <param name="empno">工號</param>
     /// <param name="modeType"></param>
     /// <returns></returns>
-    public string GetFoodChainAllUsersInBpChainId(string cocode, string bpChainId,string deptno,string empno, FoodChainModeType modeType = FoodChainModeType.eForm)
+    public string GetFoodChainAllUsersInBpChainId(string cocode, string bpChainId, string deptno, string empno, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
         var foodchnList = GetFoodChain(cocode, userId: empno, deptno: deptno, modeType: modeType);
         var bpchain = GetBPChainFromSQL(cocode, bpChainId, modeType);
@@ -1016,7 +1016,7 @@ public class ProcessService
     /// <returns></returns>
     public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
-        var sql = "select * from APP_BPCHAIN where CoCode = @CoCode and BPChainID = @BPChainID";
+        var sql = "select * from APP_BPCHAIN where CoCode = @CoCode and CHARINDEX(@BPChainID,BPChainID) > 0 order by BPChainID ";
         var sqlParams = new
         {
             CoCode = cocode,
@@ -1028,14 +1028,13 @@ public class ProcessService
 
         using (var ee = _dbSrv.CreateExecutionEngine(connStrEnum))
         {
-            var result = ee.Query<BPChain>(sql, sqlParams).FirstOrDefault();
+            var result = ee.Query<BPChain>(sql, sqlParams);
 
-            if (result == null)
-            {
-                _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
-            }
+            if (!result.Any()) _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
 
-            return result;
+            if (result.Any(x => x.BPChainID == bpChainId)) return result.FirstOrDefault(x => x.BPChainID == bpChainId);
+
+            return result.FirstOrDefault(x => x.BPChainID.StartsWith(bpChainId));
         }
     }
     /// <summary>
