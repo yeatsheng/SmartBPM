@@ -722,6 +722,23 @@ public class ProcessService
 
         return deptnos.FirstOrDefault();
     }
+    /// <summary>
+    /// 取得在簽核層級中，對應的BpChainId簽核人員工號
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="bpChainId"></param>
+    /// <param name="deptno">部門</param>
+    /// <param name="empno">工號</param>
+    /// <param name="modeType"></param>
+    /// <returns></returns>
+    public string GetFoodChainAllUsersInBpChainId(string cocode, string bpChainId,string deptno,string empno, FoodChainModeType modeType = FoodChainModeType.eForm)
+    {
+        var foodchnList = GetFoodChain(cocode, userId: empno, deptno: deptno, modeType: modeType);
+        var bpchain = GetBPChainFromSQL(cocode, bpChainId, modeType);
+        var matchList = foodchnList.Where(x => Convert.ToInt16(x.SURANK) == Convert.ToInt16(bpchain.TargetRankType));
+
+        return string.Join(";", matchList.Select(x => x.SUPERVISOR));
+    }
     #endregion
 
     /// <summary>
