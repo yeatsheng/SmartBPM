@@ -2255,8 +2255,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
                 // 获取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
 
-                // 在有值的情况下，添加 [] 并重新设置文本值
-                lblContractUseTimes.textContent = `[${textContent}]`;
+                // 检查文本内容是否已经被包裹在 []
+                if (!(/^\[.*\]$/.test(textContent))) {
+                    // 在有值的情况下，添加 [] 并重新设置文本值
+                    lblContractUseTimes.textContent = `[${textContent}]`;
+                }
             }
             else {
                 // 如果元素为空，则将其内容设为包含1的数组
