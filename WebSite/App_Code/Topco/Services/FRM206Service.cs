@@ -103,10 +103,20 @@ public class FRM206Service
         if (formData.FRM206.NoticeImportant == "2")
         {
             var ceo = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
-            var ceoRole= _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+            var ceoRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+            var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
 
             if (!ceo.Contains(ceoRole))
+            {
                 ceo.Add(ceoRole);
+            }
+
+            //集董是組織線的執行長 且 執行長簽核角色非集董，調整集董為最後簽核人
+            if (ceo.Contains(groupChairman))
+            {
+                ceo.Remove(groupChairman);
+                ceo.Add(groupChairman);
+            }
 
             stationD = string.Join(";", ceo);
         }
