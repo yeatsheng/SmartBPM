@@ -9,4 +9,5 @@ public class FRM025DestinationUser
     public string OriSupervisor { get; set; }
     public string DestinationUserF { get; set; }
     public string UpperTwoSupervisor { get; set; }
+    public string DestinationUserD { get; set; }
 }
