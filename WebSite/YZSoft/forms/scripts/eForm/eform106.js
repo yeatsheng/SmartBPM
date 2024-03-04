@@ -493,7 +493,7 @@ function validation(data) {
         msg += (validateMsg['chkOurSideItemIdAValue'] + '\n');
         result = false;
     }
-    if (frm106['OurSideItemId'] == '2') {
+    if (frm106['OurSideItemId'].includes('2')) {
         if (frm106['OurSideItemDesc'] == '') {
             msg += (validateMsg['txtOurSideItemDescValue'] + '\n');
             result = false;
