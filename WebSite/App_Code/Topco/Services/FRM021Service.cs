@@ -69,7 +69,7 @@ public class FRM021Service
             bpChainId = "supers-1";
             if (!string.IsNullOrEmpty(formData.FRM021.GroupForm)
                 && overseasGroupForm.Contains(formData.FRM021.GroupForm))
-                appendUserId = chairman;
+                bpChainId = "supers-0";
         }
         else if (!string.IsNullOrEmpty(formData.FRM021.NeedSeal) && formData.FRM021.NeedSeal.Equals("Y")
                 && !string.IsNullOrEmpty(formData.FRM021.GroupForm) && formData.FRM021.GroupForm.Equals("T*"))

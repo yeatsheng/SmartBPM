@@ -60,7 +60,7 @@ public class FRM005Service
         var nextUser = "";
         var nextUsers = "";
         var nextUsersList = new List<string>();
-        var bpChainId = "supers-1";//執行長
+        var bpChainId = "supers-0";//董事長
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -70,7 +70,7 @@ public class FRM005Service
         var bpchainnextuser = "";
 
         //預設簽核至董事長
-        appendUserIdList.Add(chairman);
+        //appendUserIdList.Add(chairman);
 
         //上呈集團董事長勾選需要(Y)：加簽該集團董事長
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
