@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
-<%@ WebHandler Language = "C#" Class="eForm027" %>
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.Remoting.Messaging;<%@ WebHandler Language = "C#" Class="eForm027" %>
 
 using System;
 using System.Web;
@@ -61,6 +62,7 @@ public class eForm027 : YZServiceHandler
             case "L":
                 break;
             case "C":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 break;
             case "E":
                 break;
@@ -105,9 +107,76 @@ public class eForm027 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form027Data>();
         dt = _frmSrv.GetPreFormTypeData(formData.FRM027.CoCode, formData.FRM027.ApplyEmpNo);
         return dt;
-    } 
+    }
+
+    /// <summary>
+    ///取得基本資料SQL語法 
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public object GetTransTypeData(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<FRM027>();
+        if (formData.TransType == "CA")
+        {
+            dt = _frmSrv.GetTransTypeCAData(formData.TransType, formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+        else if (formData.TransType == "W5")
+        {
+            dt = _frmSrv.GetTransTypeW5Data(formData.TransType, formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+
+        }
+        else if (formData.TransType == "FA")
+        {
+            dt = _frmSrv.GetTransTypeFAData(formData.TransType, formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+        else if (formData.TransType == "FC")
+        {
+            dt = _frmSrv.GetTransTypeFCData(formData.TransType, formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+        DataTable dtRtnMemo = new DataTable();
+
+        if (Array.IndexOf(new string[] { "CA", "W5" }, formData.TransType) != -1)
+        {
+            dtRtnMemo = _frmSrv.GetRtnMemoCAW5Data(formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+        else if (Array.IndexOf(new string[] { "FA", "FC" }, formData.TransType) != -1)
+        {
+            dtRtnMemo = _frmSrv.GetRtnMemoFAFCData(formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+
+        var Result = new
+        {
+            BastInfo = dt,
+            MemoData = dtRtnMemo
+        };
+
+        return Result;
+    }
+    /// <summary>
+    /// 取得原因資料SQL語法
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public DataTable GetRtnMemoFCData(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<FRM027>();
+        if (Array.IndexOf(new string[] { "CA", "W5" }, formData.TransType) != -1)
+        {
+            dt = _frmSrv.GetRtnMemoCAW5Data(formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+        else if (Array.IndexOf(new string[] { "FA", "FC" }, formData.TransType) != -1)
+        {
+            dt = _frmSrv.GetRtnMemoFAFCData(formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
+        }
+
+        return dt;
+    }
     #endregion
 
-
-
 }
+

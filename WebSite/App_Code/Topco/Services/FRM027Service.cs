@@ -39,7 +39,17 @@ public class FRM027Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊-E
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationE(Form027Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.FRM027_D1, false);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
     /// <summary>
     /// 取得A-階層主管資料
     /// </summary>
@@ -74,7 +84,7 @@ public class FRM027Service
     {
         List<string> Users = new List<string>();
         Users = GetDeptSecretaryNoData(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
-       
+
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -452,6 +462,68 @@ public class FRM027Service
     }
 
     /// <summary>
+    /// 取得原因資料SQL語法--CA、W5
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetRtnMemoCAW5Data(string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                select rtn_type as RtnType, rtn_memo as RtnMemo from dsa031
+                where cocode =:cocode and doc_type =:docType 
+		                and doc_no =:docNo and doc_nos =:docNos
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+    /// <summary>
+    /// 取得原因資料SQL語法--FA、FCS
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetRtnMemoFAFCData(string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                select rtn_type as RtnType, rtn_memo as RtnMemo from dtx121
+                where cocode =:cocode and doc_type =:docType 
+		                and doc_no =:docNo and doc_nos =:docNos 
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        } 
+
+        return dtResult;
+    }
+    /// <summary>
     /// 自動完成-取得參考客訴處理紀錄表SQL語法
     /// </summary>
     /// <param name="cocode"></param>
@@ -556,7 +628,7 @@ public class FRM027Service
 
         return dtResult;
     }
- 
+
     #endregion
 
 

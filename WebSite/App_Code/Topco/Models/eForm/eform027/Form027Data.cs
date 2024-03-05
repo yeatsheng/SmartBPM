@@ -5,5 +5,6 @@
 public class Form027Data : BaseFormData
 {
     public FRM027 FRM027 { get; set; }
+    public List<APP_EFORM_COSIGN> FRM027_D1 { get; set; }
 
 }

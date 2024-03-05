@@ -4,5 +4,10 @@
     public string CoCode { get; set; }
     public string FormInstID { get; set; } 
     public string ApplyEmpNo { get; set; }
-     
+    public string FlowType { get; set; }
+    public string TransType { get; set; }
+    public string DocType { get; set; }
+    public string DocNo { get; set; }
+    public string DocNos { get; set; }
+
 }
