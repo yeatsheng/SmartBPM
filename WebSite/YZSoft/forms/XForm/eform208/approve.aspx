@@ -228,8 +228,15 @@
     {
         atcQA.DataSource = srv.GetQAData("01669");
         atcQA.DataBind();
-        atcGlobalUser.DataSource = srv.GetGlobalUsersData();
-        atcGlobalUser.DataBind();
+        var formData = GetFormData<Form208Data>();
+        if (formData != null)
+        {
+            if (formData.APP_EFORM_COMMON.Cocode != null)
+            {
+                atcGlobalUser.DataSource = srv.GetGlobalUsersData(formData.APP_EFORM_COMMON.Cocode);
+                atcGlobalUser.DataBind();
+            }
+        }
     }
 </script>
 <!DOCTYPE html>

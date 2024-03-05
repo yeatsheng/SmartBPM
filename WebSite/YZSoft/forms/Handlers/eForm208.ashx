@@ -135,19 +135,6 @@ public class eForm208 : YZServiceHandler
         dt = _frmSrv.GetQAData(formData.FRM208.supervisor);
         return dt;
     }
-    /// <summary>
-    ///取得全集團同仁(不包含集董及工號Z開頭)SQL語法
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetB2BNameInfo(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form208Data>();
-        dt = _frmSrv.GetGlobalUsersData();
-        return dt;
-    }
 
 
     #endregion

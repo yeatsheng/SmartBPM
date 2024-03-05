@@ -147,19 +147,21 @@ public class FRM208Service
     /// </summary>
     /// <param name="supervisor"></param>
     /// <returns></returns>
-    public DataTable GetGlobalUsersData()
+    public DataTable GetGlobalUsersData( string CoCode)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sqlParams = new { };
+            var sqlParams = new {CoCode=CoCode };
             var sql = string.Format(@"
-                                    select distinct e.empno, e.empnamec, e.empnamee
-                                    from dcd003$master e
-                                    inner join dcd001$master c on e.cocode=c.cocode
-                                    where c.cocode not in ('C') and c.eip_active='Y' 
-                                    and e.quitdate is null and e.estatus <> '3' and e.empno <> '00002' and e.empno not like 'Z%'
-                                    order by e.empno
+                                select distinct e.empno, e.empnamec, e.empnamee
+                                from jps.dcd003$master e
+                                inner join jps.dcd001$master c on e.cocode=c.cocode
+                                where c.cocode not in ('C')and c.eip_active='Y'and c.cocode =:CoCode
+                                and e.quitdate is null and e.empno <> '00002'and e.empno not like'Z%'
+                                and instr(e.empno,'$') = 0 and instr(e.empno,'!') = 0 and instr(e.empno,'*') = 0
+                                and instr(e.empno,'#') = 0 and instr(e.empno,'?') = 0 and instr(e.empno,'@') = 0
+                                order by e.empno
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
