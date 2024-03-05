@@ -51,26 +51,31 @@ public class FRM022Service
     /// <returns></returns>
     public string GetAllUsersInStationA(Form022Data formData)
     {
-
+        string coCode = formData.APP_EFORM_COMMON.Cocode;
+        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpChainId = "";
         DataTable dt = new DataTable();
         //取得簽核層級SQL語法
-        dt = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM022.ApplyType);
+        dt = GetBPChainID(coCode, formData.FRM022.ApplyType);
         foreach (DataRow row in dt.Rows)
         {
             bpChainId = row["BPChainID"].ToString();
         }
         //取得簽核人員清單
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo).Split(';').ToList();
 
         string UsersStationE = GetAllUsersInStationE(formData);
 
         //2.取得的所有簽核人員移除含有執行長(CEO)的簽核人員
-        string CEO = GetCEO(formData);
-        Users.Remove(CEO);
+        var ceo = _procSrv.GetFoodChainAllUsersInBpChainId(coCode, "supers-1", applyDeptNo, applyEmpNo).Split(';').ToList();
+        var ceoRole = _procSrv.GetBPRoleUser(coCode, "CEO");
 
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        Users.RemoveAll(x => ceo.Contains(x));
+        if (Users.Contains(ceoRole)) Users.Remove(ceoRole);
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(coCode, applyEmpNo);
+        var groupChairman = _procSrv.GetBPRoleUser(coCode, "GroupChairman"); //集董
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 主表{ DestinationUserE } 不包含集董
         if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && UsersStationE.Equals(groupChairman))
@@ -80,7 +85,7 @@ public class FRM022Service
 
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管不是集董 且((表單公司別 = J10 或 主表{ ApplyEmpPraCoCode } = J10)
         //且 主表{ HasClassA } = N 且 主表{ HasClassC } = N 且 主表{ HasClassB } = Y)
-        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassB == "Y")
+        if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && (coCode == "J10" || formData.FRM022.ApplyEmpPraCoCode == "J10") && formData.FRM022.HasClassB == "Y")
         {
             Users.Remove(groupChairman);
         }
@@ -88,8 +93,8 @@ public class FRM022Service
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
 
+        return nextUsers;
     }
     /// <summary>
     /// E-權責主管
@@ -101,7 +106,12 @@ public class FRM022Service
         var BPRoleID = "CEO"; //1.預設簽核角色CEO
         var bpChainId = "supers-5";//協理
         List<string> Users = new List<string>();
-        var CEO = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID).Split(';').ToList();
+        var ceo = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+        var ceoRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID);
+
+        if (!ceo.Contains(ceoRole))
+            ceo.Add(ceoRole);
+
         //2.若申請類別ApplyType = 5(調撥移轉)，則取得簽核至協理層級的最後一人
         if (formData.FRM022.ApplyType == "5")
         {
@@ -109,12 +119,12 @@ public class FRM022Service
         }
         else
         {
-            Users = CEO;
+            Users = ceo;
         }
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         //所有簽核人員含有集董(GroupChairman) 且 申請人員直屬主管是集董 且 簽核角色(CEO)不是集董
-        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !CEO.Contains(groupChairman))
+        if (Users.Contains(groupChairman) && directLeader.Equals(groupChairman) && !ceo.Contains(groupChairman))
         {
             Users.Remove(groupChairman);
         }
@@ -176,25 +186,6 @@ public class FRM022Service
         return dt;
     }
 
-
-    /// <summary>
-    /// GetCEO
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetCEO(Form022Data formData)
-    {
-        var BPRoleID = "CEO"; //1.預設簽核角色CEO
-        List<string> Users = new List<string>();
-
-        Users = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, BPRoleID).Split(';').ToList();
-
-        var nextUsers = string.Join(";", Users.ToArray());
-
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-
-    }
 
     #region UI Data
 
