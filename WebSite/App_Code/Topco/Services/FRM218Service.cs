@@ -20,7 +20,19 @@ public class FRM218Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
-
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form218Data formData)
+    {
+        var bpChainId = "supers-6";
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
     /// </summary>

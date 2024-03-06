@@ -50,6 +50,7 @@ function applyDoTransaction(data) {
 
     
     var totalValue = $('#lblTotal').text();
+    TOPCO.setFormValue('FRM218', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM218', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM218', 'Total', totalValue);
 
