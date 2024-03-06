@@ -187,7 +187,7 @@ public class FRM031Service
             var sql = string.Format(@"select a.ForwardBpRoleName as bprolename, b.MemberEmpNo as memberempno, a.ForwardBpRoleID as bproleid, a.TitleKey
                                         from TOPCO_BPM.dbo.FRM031_R5 a
                                         inner join TOPCO_SYS.dbo.APP_BPROLE b on b.CoCode = 'A' and b.BPRoleID = a.ForwardBpRoleID
-                                        where ((a.StartDate IS NULL AND a.EndDate IS NULL)
+                                        where a.TitleKey is not null AND ((a.StartDate IS NULL AND a.EndDate IS NULL)
 		                                          OR (a.StartDate IS NULL AND GETDATE() < a.EndDate)
 		                                          OR (a.EndDate IS NULL AND GETDATE() > a.StartDate)
 		                                          OR (a.StartDate IS NOT NULL AND a.EndDate IS NOT NULL AND GETDATE() BETWEEN a.StartDate AND a.EndDate))
