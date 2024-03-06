@@ -36,13 +36,7 @@
         ////2.1.客訴狀況分類區塊////
         //"客訴狀況分類(請3擇1)
         lblFlowTypeTitle.Text = PageLangs.Get("eform027_lblFlowTypeTitle", "客訴狀況分類(請3擇1)");
-        //rblFlowType.XDataBind = rblFlowType.GetBPMBindingString(masterTable);
         hidFlowTypeName.XDataBind = hidFlowTypeName.GetBPMBindingString(masterTable);
-        //rblFlowType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblFlowType_{0}", 1), "一般客訴處理（表單分四階段填寫及簽核）。"), "1"));
-        //rblFlowType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblFlowType_{0}", 2), "客訴受理時並同取具矯正與預防措施之資訊，第一及第二階段併同提報。"), "2"));
-        //rblFlowType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblFlowType_{0}", 3), "本客訴事件已發送【客訴處理記錄表】。"), "3"));
-
-        //hidFlowTypeName.HiddenExpress = string.Format("javascript('FlowTypeValueChange',{0})", rblFlowType.XDataBind);
 
         //參考客訴處理紀錄表
         lblPreFormTypeTitle.Text = PageLangs.Get("eform027_lblPreFormTypeTitle", "參考客訴處理紀錄表：");
@@ -62,10 +56,6 @@
             item.Attributes["Type"] = row["type"].ToString();
             ddlPreFormInstId.Items.Add(item);
         }
-        //ddlPreFormInstId.DataValueField = "value";
-        //ddlPreFormInstId.DataTextField = "name";
-        //ddlPreFormInstId.DataSource = dt;
-        //ddlPreFormInstId.DataBind();
         ddlPreFormInstId.Items.Insert(0, new ListItem(PageLangs.Get("eform027_lblFlowTypeTitle", "請選擇..."), ""));
 
         ////2.2.資料來源區塊////
@@ -179,56 +169,20 @@
         lblComplaintTitle.Text = PageLangs.Get("eform027_lblComplaintTitle", "客訴原因");
         #region 客訴原因區塊
         lblProductQualityTitle.Text = PageLangs.Get("eform027_lblProductQualityTitle", "產品品質");
-        //chkProductQuality.XDataBind = chkProductQuality.GetBPMBindingString(masterTable);
         txtProductQualityDesc.XDataBind = txtProductQualityDesc.GetBPMBindingString(masterTable);
-        //hidProductQualityName.XDataBind = hidProductQualityName.GetBPMBindingString(masterTable);
 
-        //hidProductQualityName.HiddenExpress = string.Format("javascript('ProductQualityValueChange',{0})", chkProductQuality.XDataBind);
-        //chkProductQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkProductQualityValue1", "規格"), "1"));
-        //chkProductQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkProductQualityValue2", "包裝"), "2"));
-        //chkProductQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkProductQualityValue3", "破損/變質"), "3"));
-        //chkProductQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkProductQualityValue5", "運送問題"), "5"));
-        //chkProductQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkProductQualityValue4", "其他"), "4"));
-
-        //lblWorkQualityTitle.Text = PageLangs.Get("eform027_lblWorkQualityTitle", "作業品質");
-        //chkWorkQuality.XDataBind = chkWorkQuality.GetBPMBindingString(masterTable);
+        lblWorkQualityTitle.Text = PageLangs.Get("eform027_lblWorkQualityTitle", "作業品質");
         txtWorkQualityDesc.XDataBind = txtWorkQualityDesc.GetBPMBindingString(masterTable);
-        //hidWorkQualityName.XDataBind = hidWorkQualityName.GetBPMBindingString(masterTable);
 
-        //hidWorkQualityName.HiddenExpress = string.Format("javascript('WorkQualityValueChange',{0})", chkWorkQuality.XDataBind);
-        //chkWorkQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkWorkQualityValue1", "文件"), "1"));
-        //chkWorkQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkWorkQualityValue2", "數量"), "2"));
-        //chkWorkQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkWorkQualityValue3", "配合度"), "3"));
-        //chkWorkQuality.Items.Add(new ListItem(PageLangs.Get("eform027_chkWorkQualityValue4", "其他"), "4"));
 
-        //lblDeliveryIssueTitle.Text = PageLangs.Get("eform027_lblDeliveryIssueTitle", "交期問題");
-        //chkDeliveryIssue.XDataBind = chkDeliveryIssue.GetBPMBindingString(masterTable);
+        lblDeliveryIssueTitle.Text = PageLangs.Get("eform027_lblDeliveryIssueTitle", "交期問題");
         txtDeliveryIssueDesc.XDataBind = txtDeliveryIssueDesc.GetBPMBindingString(masterTable);
-        //hidDeliveryIssueName.XDataBind = hidDeliveryIssueName.GetBPMBindingString(masterTable);
-
-        //hidDeliveryIssueName.HiddenExpress = string.Format("javascript('DeliveryIssueValueChange',{0})", chkDeliveryIssue.XDataBind);
-        //chkDeliveryIssue.Items.Add(new ListItem(PageLangs.Get("eform027_chkDeliveryIssueValue1", "逾期"), "1"));
-        //chkDeliveryIssue.Items.Add(new ListItem(PageLangs.Get("eform027_chkDeliveryIssueValue2", "提早"), "2"));
-        //chkDeliveryIssue.Items.Add(new ListItem(PageLangs.Get("eform027_chkDeliveryIssueValue3", "分批出貨"), "3"));
-        //chkDeliveryIssue.Items.Add(new ListItem(PageLangs.Get("eform027_chkDeliveryIssueValue4", "其他"), "4"));
 
         lblPoorServiceTitle.Text = PageLangs.Get("eform027_lblPoorServiceTitle", "服務不良");
-        //chkPoorService.XDataBind = chkPoorService.GetBPMBindingString(masterTable);
         txtPoorServiceDesc.XDataBind = txtPoorServiceDesc.GetBPMBindingString(masterTable);
-        //hidPoorServiceName.XDataBind = hidPoorServiceName.GetBPMBindingString(masterTable);
-
-        //hidPoorServiceName.HiddenExpress = string.Format("javascript('PoorServiceValueChange',{0})", chkPoorService.XDataBind);
-        //chkPoorService.Items.Add(new ListItem(PageLangs.Get("eform027_chkPoorServiceValue1", "速度"), "1"));
-        //chkPoorService.Items.Add(new ListItem(PageLangs.Get("eform027_chkPoorServiceValue2", "態度"), "2"));
-        //chkPoorService.Items.Add(new ListItem(PageLangs.Get("eform027_chkPoorServiceValue3", "滿意度"), "3"));
-        //chkPoorService.Items.Add(new ListItem(PageLangs.Get("eform027_chkPoorServiceValue4", "其他"), "4"));
 
         //客戶是否有開出矯正措施要求單(CAR)：
         lblIsCarTitle.Text = PageLangs.Get("eform027_lblStage1Title", "客戶是否有開出矯正措施要求單(CAR)：");
-        rblIsCar.XDataBind = rblIsCar.GetBPMBindingString(masterTable);
-        rblIsCar.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblIsCarValue{0}", "1"), "是"), "1"));
-        rblIsCar.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblIsCarValue{0}", "0"), "否"), "0"));
-        rblIsCar.DisableExpress = string.Format("javascript('IsCarValueChange',{0})", rblIsCar.XDataBind);
         lblCarNoTitle.Text = PageLangs.Get("eform027_lblCarNoTitle", "單號：");
         txtCarNo.XDataBind = txtCarNo.GetBPMBindingString(masterTable);
 
@@ -242,22 +196,10 @@
         txtAnomaly.XDataBind = txtAnomaly.GetBPMBindingString(masterTable);//受理情況說明
 
         lblOrderDisposalTitle.Text = PageLangs.Get("eform027_lblOrderDisposalTitle", "訂單處置");
-        //rblOrderDisposal.XDataBind = rblOrderDisposal.GetBPMBindingString(masterTable);//受理情況說明
-        //rblOrderDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblOrderDisposalValue{0}", "1"), "折讓/退發票"), "1"));
-        //rblOrderDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblOrderDisposalValue{0}", "2"), "銷貨退回"), "2"));
-        //rblOrderDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblOrderDisposalValue{0}", "3"), "取消訂單"), "3"));
-        //rblOrderDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblOrderDisposalValue{0}", "4"), "不做任何處置"), "4"));
         hidOrderDisposalName.XDataBind = hidOrderDisposalName.GetBPMBindingString(masterTable);
-        //hidOrderDisposalName.HiddenExpress = string.Format("javascript('OrderDisposalValueChange',{0})", rblOrderDisposal.XDataBind);
 
-        //lblProductDisposalTitle.Text = PageLangs.Get("eform027_lblProductDisposalTitle", "產品處置");
-        //rblProductDisposal.XDataBind = rblProductDisposal.GetBPMBindingString(masterTable);//受理情況說明
-        //rblProductDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblProductDisposalValue{0}", "6"), "退貨"), "6"));
-        //rblProductDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblProductDisposalValue{0}", "7"), "不退貨"), "7"));
-        //rblProductDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblProductDisposalValue{0}", "3"), "修理"), "3"));
-        //rblProductDisposal.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblProductDisposalValue{0}", "5"), "不做任何處置"), "5"));
+        lblProductDisposalTitle.Text = PageLangs.Get("eform027_lblProductDisposalTitle", "產品處置");
         hidProductDisposalName.XDataBind = hidProductDisposalName.GetBPMBindingString(masterTable);
-        //hidProductDisposalName.HiddenExpress = string.Format("javascript('ProductDisposalValueChange',{0})", rblProductDisposal.XDataBind);
 
 
         lblQtyTitle.Text = PageLangs.Get("eform027_lblQtyTitle", "數量");
@@ -344,9 +286,6 @@
                         <%--客訴狀況分類(請3擇1)--%>
                         <div class="row TBborder border-0" runat="server">
                             <aspxform:XLabel ID="lblFlowTypeTitle" runat="server" CssClass="pl-1">客訴狀況分類(請3擇1)</aspxform:XLabel>
-                            <%--                            <aspxform:XRadioButtonList ID="rblFlowType" runat="server" RepeatDirection="Vertical" CssClass="text-break">
-                            </aspxform:XRadioButtonList>
-                            <aspxform:XTextBox ID="hidFlowTypeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
                             <div name="divL" class="col-12 AlignL pl-2 ">
                                 <%--<div name="divL" class="col-12 tr-box">--%>
                                 <div class="form-check m-1 text-left">
@@ -388,24 +327,17 @@
                     </div>
 
                     <%--資料來源區塊--%>
-                    <div class="mt-4">
+                    <div class="mt-4 d-none">
                         <%--資料來源區塊--%>
                         <div class="row TBborder " runat="server">
-                            <%--<div class="col-6 Title bg-gray d-flex justify-content-start">
-                                <aspxform:XLabel ID="XLabel1" runat="server" CssClass="fw-bold">第三階段：結案確認(請上船或說明客戶確認)之回覆及客戶矯正措施要求單-CAR</aspxform:XLabel>
-                            </div>
-                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
-                            </div>
-                        </div-->%>
-                        <%--資料來源--%>
+                            <%--資料來源--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
                                     <aspxform:XLabel ID="lblDataSourceTitle" runat="server">資料來源</aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XLabel ID="lblDataSource" runat="server">ts</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDataSource" runat="server">0</aspxform:XLabel>
                                     <aspxform:XLabel ID="lblDataSourceName" runat="server"></aspxform:XLabel>
-                                    <%--<aspxform:XTextBox ID="hidDataSourceName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                                 </div>
                             </div>
                             <%--來源表單--%>
@@ -415,9 +347,6 @@
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XRadioButtonList ID="rblTransType" runat="server" RepeatDirection="Horizontal">
-                                        <%--  <asp:ListItem Value="CA" id="rblTransType_1" type="radio" name="TransTypeOptions" Text="銷貨退回" Selected="True"></asp:ListItem>
-                                        <asp:ListItem Value="FA" id="rblTransType_2" type="radio" name="TransTypeOptions" Text="銷貨折讓"></asp:ListItem>
-                                        <asp:ListItem Value="W5" id="rblTransType_3" type="radio" name="TransTypeOptions" Text="待驗移退"></asp:ListItem>--%>
                                     </aspxform:XRadioButtonList>
                                     <aspxform:XTextBox ID="hidTransTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
@@ -455,13 +384,6 @@
                     <%--初始區塊--%>
                     <div class="mt-4">
                         <%--初始區塊--%>
-                        <%--     <div class="row TBborder " runat="server">
-                            <div class="col-6 Title bg-gray">
-                                <aspxform:XLabel ID="lblQALeaderTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            </div>
-                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
-                            </div>
-                        </div>--%>
                         <div class="row TBborder " runat="server">
                             <%--受理日期--%>
                             <div class="col-2 Title bg-gray">
@@ -522,7 +444,6 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <aspxform:XTextBox ID="hidProductNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <%--<aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
@@ -584,10 +505,24 @@
                                 <aspxform:XLabel ID="lblProductClassTitle" runat="server">品管分類</aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
+                                <div class="container pl-0">
+                                    <div class="row">
+                                        <div class="col-auto  text-break">
+                                            <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
+                                        </div>
+                                        <div class="col-auto  text-break">
+                                            <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-auto  text-break">
+                                            <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
+                                        </div>
+                                        <div class="col-auto  text-break">
+                                            <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -597,11 +532,6 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblComplaintTitle" runat="server" CssClass="fw-bold">客訴原因</aspxform:XLabel>
                             </div>
-                            <%--  <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="XLabel26" runat="server"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="XTextBox23" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="XTextBox24" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>--%>
                         </div>
                         <div class="row TBborder " runat="server">
                             <%--產品品質--%>
@@ -609,11 +539,6 @@
                                 <aspxform:XLabel ID="lblProductQualityTitle" runat="server">產品品質</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--  <aspxform:XCheckBoxList ID="chkProductQuality" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtProductQualityDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidProductQualityName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
@@ -666,11 +591,6 @@
                                 <aspxform:XLabel ID="lblWorkQualityTitle" runat="server">作業品質</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--    <aspxform:XCheckBoxList ID="chkWorkQuality" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtWorkQualityDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidWorkQualityName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
@@ -715,11 +635,6 @@
                                 <aspxform:XLabel ID="lblDeliveryIssueTitle" runat="server">交期問題</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%-- <aspxform:XCheckBoxList ID="chkDeliveryIssue" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtDeliveryIssueDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidDeliveryIssueName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
@@ -755,8 +670,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-
                             </div>
                         </div>
                         <div class="row TBborder " runat="server">
@@ -765,11 +678,6 @@
                                 <aspxform:XLabel ID="lblPoorServiceTitle" runat="server">服務不良</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--   <aspxform:XCheckBoxList ID="chkPoorService" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtPoorServiceDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidPoorServiceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
@@ -811,7 +719,6 @@
                         <div class="row TBborder " runat="server">
                             <%--矯正措施要求單--%>
                             <div class="col-2 Title bg-gray">
-                                <%--<aspxform:XLabel ID="lblIsCarTitle" runat="server"></aspxform:XLabel>--%>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <div class="container pl-3">
@@ -820,15 +727,30 @@
                                             <aspxform:XLabel ID="lblIsCarTitle" runat="server">客戶是否有開出矯正措施要求單(CAR)：</aspxform:XLabel>
                                         </div>
                                         <div class="col-auto p-0 d-flex align-items-center">
-                                            <aspxform:XRadioButtonList ID="rblIsCar" runat="server" RepeatDirection="Horizontal">
-                                            </aspxform:XRadioButtonList>
+                                            <div name="divL" class="col-12 tr-box AlignL pl-2">
+                                                <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                                    <input class="form-check-input" type="radio" value="1" id="rblIsCar1" name="rblIsCar" onclick="IsCarValueChange(this)">
+                                                    <label class="form-check-label" for="rblIsCar1" id="rblIsCar1Title">
+                                                        <%= PageLangs.Get("eform027_rblIsCarValue1","是") %>
+                                                    </label>
+                                                </div>
+                                                <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                                    <input class="form-check-input" type="radio" value="0" id="rblIsCar0" name="rblIsCar" onclick="IsCarValueChange(this)">
+                                                    <label class="form-check-label" for="rblIsCar0" id="rblIsCar0Title">
+                                                        <%= PageLangs.Get("eform027_rblIsCarValue0","否") %>
+                                                    </label>
+                                                </div>
+
+                                                <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                            </div>
+
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-auto p-0">
                                             <aspxform:XLabel ID="lblCarNoTitle" runat="server">單號</aspxform:XLabel>
                                         </div>
-                                        <div class="col-auto p-0">
+                                        <div class="col-auto p-0 text-break">
                                             <aspxform:XTextBox ID="txtCarNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         </div>
                                     </div>
@@ -852,7 +774,6 @@
                         <div class="row TBborder " runat="server">
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="XLabel38" runat="server"></aspxform:XLabel>
                             </div>--%>
                             <div class="col-12 ContentB d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -864,12 +785,7 @@
                                 <aspxform:XLabel ID="lblOrderDisposalTitle" runat="server">訂單處置</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--  <aspxform:XRadioButtonList ID="rblOrderDisposal" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="hidOrderDisposalName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
-                                    <%--<div name="divL" class="col-12 tr-box">--%>
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblOrderDisposal1" name="rblOrderDisposal" onclick="OrderDisposalValueChange(this)">
                                         <label class="form-check-label" for="rblOrderDisposal1" id="rblOrderDisposal1Title">
@@ -905,12 +821,7 @@
                                 <aspxform:XLabel ID="lblProductDisposalTitle" runat="server">產品處置</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--<aspxform:XRadioButtonList ID="rblProductDisposal" runat="server" RepeatDirection="Horizontal">
-                                </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="hidProductDisposalName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
-
                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
-                                    <%--<div name="divL" class="col-12 tr-box">--%>
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="6" id="rblProductDisposal6" name="rblProductDisposal" onclick="ProductDisposalValueChange(this)">
                                         <label class="form-check-label" for="rblProductDisposal6" id="rblProductDisposal6Title">
@@ -947,9 +858,13 @@
                                 <aspxform:XLabel ID="lblQtyTitle" runat="server">數量</aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divWhUnit">
-                                <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblWhUnitTitle" runat="server">單位：</aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
+                                <div class="col-2 pl-2 text-left">
+                                    <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
+                                </div>
+                                <div class="col-5 pl-2 text-left">
+                                    <aspxform:XLabel ID="lblWhUnitTitle" runat="server">單位：</aspxform:XLabel>
+                                    <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
+                                </div>
                             </div>
                         </div>
                         <div id="divQtyDesc" class="row TBborder d-none" runat="server">
@@ -974,8 +889,6 @@
                                         <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
                                 </div>
-
-                                <%--<aspxform:XLabel ID="lblStage2Title1" runat="server" CssClass="fw-bold">第二階段：提出矯正與預防措施(請上傳供應商提供之具體)處理文件</aspxform:XLabel>--%>
                             </div>
                             <%--  <div class="col-0 ContentB d-flex align-items-center bg-gray">
                             </div>--%>
@@ -1010,8 +923,6 @@
                                         <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
-
-                                <%--<aspxform:XLabel ID="XLabel50" runat="server" CssClass="fw-bold">第三階段：結案確認(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR</aspxform:XLabel>--%>
                             </div>
                             <%-- <div class="col-0 ContentB d-flex align-items-center bg-gray">
                             </div>--%>
@@ -1019,11 +930,9 @@
                         <%--結案確認--%>
                         <div class="row TBborder " runat="server">
                             <%--     <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblCloseCaseTitle" runat="server">結案確認</aspxform:XLabel>
                             </div>--%>
                             <div class="col-12 ContentB d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtCloseCase" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-
                             </div>
                         </div>
 
@@ -1116,16 +1025,18 @@
                     ddlPreFormInstId3Value2: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2","客訴處理記錄表。") %>',
 
                     RtnTypeValue1: '<%= PageLangs.Get("eform027_validate_RtnTypeValue1","貨品退回 - 產品議題(品質、規格、外觀、標籤、檢測等)") %>',
-                    RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","產品議題(品質、規格、外觀、標籤、檢測等)") %>'
+                    RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","產品議題(品質、規格、外觀、標籤、檢測等)") %>',
+
+                    IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>'
 
                 };
                 ////初始化
                 var now = new Date();
                 var nowVal = formatInputDate(now);
                 $('#dtpComplainDate input').val(nowVal);
-                init();
-                batchInit();//2024 test
+                init();//自動完成填值
 
+                batchInit();//2024 test
                 initRadioButton();
                 initCheckBox();
 
@@ -1139,6 +1050,7 @@
                     //第三階段結案確認區塊
                     $('#txtCloseCase textarea').prop('disabled', disableType);
                 }
+                //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
                     $('#divQtyDesc').addClass('d-none');
                     $('#txtQtyDesc').addClass('d-none');
@@ -1151,16 +1063,21 @@
                     } else if ($Qty.length > 0 && $Qty == '0') {
                         $('#divQtyDesc').removeClass('d-none');
                         $('#txtQtyDesc').removeClass('d-none');
+                    } else if ($Qty.length > 0 && $Qty != '0') {
+                        $('#txtQtyDesc input').val('');
                     } else if ($Qty.length > 15) {
                         alert(validateMsg['lblQtyTitleValue2'] + '\n')
                     }
 
                 });
+
                 //待確認是否從這邊處理
                 //TOPCO.FnAfterPost = function (data) {
                 //    //送件提交後事件
 
                 //};
+
+
             });
         </script>
     </form>

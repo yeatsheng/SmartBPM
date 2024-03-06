@@ -519,7 +519,7 @@ public class FRM027Service
 		                and doc_no =:docNo and doc_nos =:docNos 
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
-        } 
+        }
 
         return dtResult;
     }
@@ -629,6 +629,128 @@ public class FRM027Service
         return dtResult;
     }
 
+
+    /// <summary>
+    /// 更新資料SQL語法-CA、W5
+    /// </summary>
+    /// <param name="formInstID"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public bool UpdateCAW5(string formInstID, string cocode, string docType, string docNo, string docNos)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var sqlParamsCount = new
+                {
+                    FormInstID = formInstID,
+                    cocode = cocode,
+                    docType = docType,
+                    docNo = docNo,
+                    docNos = docNos,
+                };
+                var sqlCount = string.Format(@"
+                        select count(*) DataCount from dsa031 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ");
+                int DataCount = (int)ee.ExecuteScalar(sqlCount, sqlParamsCount);
+
+                if (DataCount > 0)
+                {
+                    var sqlParams = new
+                    {
+                        FormInstID = formInstID,
+                        cocode = cocode,
+                        docType = docType,
+                        docNo = docNo,
+                        docNos = docNos,
+                    };
+                    var sql = string.Format(@"
+                        update dsa031 set eforminstid =:FormInstID
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ");
+                    ee.Query<string>(sql, sqlParams);
+                }
+                ee.Commit();
+                return true;
+
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+                return false;
+            }
+
+        }
+
+    }
+
+    /// <summary>
+    /// 更新資料SQL語法-FA、FC
+    /// </summary>
+    /// <param name="formInstID"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public bool UpdateFAFC(string formInstID, string cocode, string docType, string docNo, string docNos)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var sqlParamsCount = new
+                {
+                    FormInstID = formInstID,
+                    cocode = cocode,
+                    docType = docType,
+                    docNo = docNo,
+                    docNos = docNos,
+                };
+                var sqlCount = string.Format(@"
+                        select count(*) DataCount fromdtx121 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ");
+                int DataCount = (int)ee.ExecuteScalar(sqlCount, sqlParamsCount);
+
+                if (DataCount > 0)
+                {
+                    var sqlParams = new
+                    {
+                        FormInstID = formInstID,
+                        cocode = cocode,
+                        docType = docType,
+                        docNo = docNo,
+                        docNos = docNos,
+                    };
+                    var sql = string.Format(@"
+                        update dtx121 set eforminstid =:FormInstID 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
+                                    ");
+                    ee.Query<string>(sql, sqlParams);
+                }
+                ee.Commit();
+                return true;
+
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+                return false;
+            }
+
+        }
+
+    }
     #endregion
 
 

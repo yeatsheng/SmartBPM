@@ -42,13 +42,19 @@ public class eForm027 : YZServiceHandler
             case "":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DeptSecretaryNo = _frmSrv.GetDeptSecretaryNo(formData);
+                result.DeptSecretaryNo = _frmSrv.GetDeptSecretaryNo(formData);//M
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "B":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DeptSecretaryNo = _frmSrv.GetDeptSecretaryNo(formData);//M
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "M":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
@@ -58,13 +64,29 @@ public class eForm027 : YZServiceHandler
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "A":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "L":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "C":
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "E":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "D":
                 result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
@@ -72,17 +94,23 @@ public class eForm027 : YZServiceHandler
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "H":
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "I":
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "F":
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "G":
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "J":
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "K":
                 break;

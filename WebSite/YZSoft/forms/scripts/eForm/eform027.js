@@ -12,7 +12,7 @@
     if (!validation(data)) return false;
 
     //將要寫入的資料補充進去
-    if ($('#hidBpStation').val() == '') {
+    if (Array("", "C", "F").indexOf($('#hidBpStation').val()) != -1) {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + $('#hidFormName').val());
         //TOPCO.setFormValue('FRM027', 'TransType', 'CA'); //2024 test
@@ -39,10 +39,11 @@
         TOPCO.setFormValue('FRM027', 'PoorServiceName', getCheckBoxTexts('chkPoorService', frm027['PoorServiceDesc']));
 
         //取得radioButton 訂單處置
+        TOPCO.setFormValue('FRM027', 'IsCar', getCheckBoxValues('rblIsCar'));
+        //取得radioButton 訂單處置
         TOPCO.setFormValue('FRM027', 'OrderDisposal', getCheckBoxValues('rblOrderDisposal'));
         //取得radioButton 產品處置
         TOPCO.setFormValue('FRM027', 'ProductDisposal', getCheckBoxValues('rblProductDisposal'));
-
 
     }
 
@@ -65,10 +66,15 @@
     return true;
 }
 ////2023.09.01 追加FINISH抄寫功能
-//function FinishHandle(d, topcoData) {
-//    var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=FinishHandle', topcoData['FormData']);
-//    return data.checkType;
-//}
+function UpdataHandle(d, topcoData) {
+
+    if (Array("CA", "W5").indexOf(topcoData['FormData'].TransType) != -1) {
+        var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=UpdateCAW5', topcoData['FormData']);
+    } else if (Array("FA", "FC").indexOf(topcoData['FormData'].TransType) != -1) {
+        var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=UpdateFAFC', topcoData['FormData']);
+    }
+    return data.checkType;
+}
 function validation(data) {
     var msg = '';
     var result = true;
@@ -344,25 +350,6 @@ function validation(data) {
         return result;
     }
 
-
-
-
-
-    //if ($('#hidBpStation').val() == '' && frm119['FlowType'] == '' ) {//使用帳號申請單 檢核 B2B帳號
-    //    result = false;
-    //    alert(validateMsg['ddlPreFormInstId3Value1']);
-    //    return result;
-    //} else if ($('#hidBpStation').val() == '' && frm119['ApplyType'] == '1' && validationD2(data) != '') {//使用帳號申請單 檢核 窗口申請執行之作業範圍(可複選)
-    //    result = false;
-    //    alert(validationD2(data));
-    //    return result;
-    //} else if ($('#hidBpStation').val() == '' && frm119['ApplyType'] == '2' && validationD3(data) != '') {//異動作業
-    //    result = false;
-    //    alert(validationD3(data));
-    //    return result;
-    //}
-
-
     if (msg != '') alert(msg);
 
     return result;
@@ -400,6 +387,7 @@ function FlowTypeValueChange(target) {
 }
 //FlowTypeUI控制
 function FlowTypeUI() {
+    $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
     var val = $('input:radio[name^="rblFlowType"]:checked').val();
     if (val == '1') {
         $("#ddlPreFormInstId select option[value='']").prop('selected', true);
@@ -472,12 +460,17 @@ function FlowTypeUI() {
 
 //參考客訴處理紀錄表-下拉選單
 function PreFormTypeValueChange(val, e, target) {
+    Msg =
+    {
+        ddlPreFormInstId3Value1: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value1","本客訴事件已處理過並已發送過客訴處理記錄表。處理方式請參考") %>',
+        ddlPreFormInstId3Value2: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2","客訴處理記錄表。") %>',
+    };
     if (val != '') {
         var PreFormType = $(target).parent().find('select option:selected').attr('type');
         $(target).parent().find('#hidPreFormType input').val(PreFormType);
         $(target).find('input').val($(target).parent().find('select option:selected').text());
         var formNo = $("#ddlPreFormInstId select option:selected").val();
-        var msg = validateMsg['ddlPreFormInstId3Value1'] + '' + formNo + '' + validateMsg['ddlPreFormInstId3Value2'];
+        var msg = Msg['ddlPreFormInstId3Value1'] + '' + formNo + '' + Msg['ddlPreFormInstId3Value2'];
         $('#txtAnomaly textarea').val(msg);
         $('#txtPrecaution textarea').val(msg);
         $('#txtPrecautionSupplier textarea').val(msg);
@@ -661,10 +654,10 @@ function ProductDisposalValueChange(target, setID) {
 
 
 //radioButton
-function IsCarValueChange(val, e, target) {
-    var IsChecked = $("#rblIsCar_0").prop('checked');
-    $('#txtCarNo input').prop('disabled', !IsChecked);
-    if (!IsChecked) $('#txtCarNo input').val('');
+function IsCarValueChange(target) {
+    var IsChecked = $("#rblIsCar0").prop('checked');
+    $('#txtCarNo input').prop('disabled', IsChecked);
+    if (IsChecked) $('#txtCarNo input').val('');
 }
 
 //數字與小數點判斷
@@ -749,11 +742,14 @@ function batchInit() {
 
 
 
-//initCheckBox
+//初始化CheckBox
 function initCheckBox() {
     var disabledType = false;
     //退件鎖定
-    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {
+        disabledType = false;
+    }
+    else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
         disabledType = true;
     }
     console.log(disabledType)
@@ -810,9 +806,9 @@ function initCheckboxValue(data, name, txtID, disabledType) {
         if (data.indexOf(',') > 0) data = data.split(',');
         for (var i = 0; i < data.length; i++) {
             $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true);//.css('opacity', '1');
-            //if (data[i] == '0') {
-            //    $('#' + txtID + ' input').prop('disabled', false);//不鎖定
-            //}
+            if (data[i] == '4') {//當其他有選取則不鎖定
+                $('#' + txtID + ' input').prop('disabled', disabledType);//不鎖定
+            }
         }
     }
     $("input:checkbox[name^='" + name + "']").prop('disabled', disabledType);//解決退件時候判斷
@@ -824,13 +820,20 @@ function initCheckboxValue(data, name, txtID, disabledType) {
 function initRadioButton() {
     var disabledType = false;
     //退件鎖定
-    if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {
+        disabledType = false;
+    }
+    else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
         disabledType = true;
     }
     console.log(disabledType)
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', disabledType);
 
+        initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].IsCar, 'rblIsCar', disabledType);
+        //解決暫存載入或C關卡、F關卡
+        var IsChecked = $("#rblIsCar0").prop('checked');
+        $('#txtCarNo input').prop('disabled', IsChecked);
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].OrderDisposal, 'rblOrderDisposal', disabledType);
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].ProductDisposal, 'rblProductDisposal', disabledType);
