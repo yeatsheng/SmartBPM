@@ -271,7 +271,7 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            calculateTotal();
+            //calculateTotal();
             return applyDoTransaction(data);
 		}
 		

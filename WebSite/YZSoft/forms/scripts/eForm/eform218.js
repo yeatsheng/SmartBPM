@@ -156,10 +156,10 @@ function delD1RowONCE() {
 
 
 
-function validation(data) {
+function validation(data, validateMsg) {
 
     var bpStation = $("#hfBpStation").val();
-
+    var result = true; // 宣告 result 變數
    
     if (validateMsg === undefined) return true;
 
@@ -205,10 +205,10 @@ function validation(data) {
     }
 
 
+    var frm218 = data['FormData']['FRM218'];
 
     var frm218d1row = '';
     for (var i = 0; i < 1000; i++) {
-
         var frm218D1b = data['FormData']['FRM218_D1'][i];
         if (frm218D1b != undefined) {
             frm218d1row = frm218D1b['RelationRowGuid'];
@@ -216,7 +216,6 @@ function validation(data) {
     }
 
     for (var i = 0; i < frm218d1row; i++) {
-
         var frm218D1 = data['FormData']['FRM218_D1'][i];
 
         if (frm218D1['RemitDeptNo'] == '') {
@@ -240,17 +239,12 @@ function validation(data) {
             msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtAmtValue'] + '\n');
             result = false;
         }
-
-
     }
 
-  
-  
-
-    
     if (msg != '') alert(msg);
 
-    return msg == '';
+    return result; // 回傳 result 變數
+
 }
 
 
