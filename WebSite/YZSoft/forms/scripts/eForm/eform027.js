@@ -9,7 +9,6 @@
         return cos.CosignUser;
     })
 
-    if (!validation(data)) return false;
 
     //將要寫入的資料補充進去
     if (Array("", "C", "F").indexOf($('#hidBpStation').val()) != -1) {
@@ -47,6 +46,7 @@
 
     }
 
+    if (!validation(data)) return false;
 
 
     var resultData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=DoTransaction', data['FormData']);
@@ -459,18 +459,13 @@ function FlowTypeUI() {
 }
 
 //參考客訴處理紀錄表-下拉選單
-function PreFormTypeValueChange(val, e, target) {
-    Msg =
-    {
-        ddlPreFormInstId3Value1: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value1","本客訴事件已處理過並已發送過客訴處理記錄表。處理方式請參考") %>',
-        ddlPreFormInstId3Value2: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2","客訴處理記錄表。") %>',
-    };
+function PreFormTypeValueChange(val, e, target) { 
     if (val != '') {
         var PreFormType = $(target).parent().find('select option:selected').attr('type');
         $(target).parent().find('#hidPreFormType input').val(PreFormType);
         $(target).find('input').val($(target).parent().find('select option:selected').text());
         var formNo = $("#ddlPreFormInstId select option:selected").val();
-        var msg = Msg['ddlPreFormInstId3Value1'] + '' + formNo + '' + Msg['ddlPreFormInstId3Value2'];
+        var msg = $('#lblPreFormInstId3Value1 span').text() + '' + formNo + '' + $('#lblPreFormInstId3Value2 span').text();
         $('#txtAnomaly textarea').val(msg);
         $('#txtPrecaution textarea').val(msg);
         $('#txtPrecautionSupplier textarea').val(msg);
