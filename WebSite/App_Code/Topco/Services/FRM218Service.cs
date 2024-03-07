@@ -20,7 +20,19 @@ public class FRM218Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
-
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form218Data formData)
+    {
+        var bpChainId = "supers-6";
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
     /// </summary>
@@ -148,19 +160,43 @@ WHERE m1.cocode = '{0}' AND m1.status = '1'
         }
     }
 
-    public string GetRemitEmpName(string empno)//撈姓名
+    public string GetRemitEmpName(string empno, string cocode)//撈姓名
     {
         var sql = string.Format(@"
-                        select empnamec
-                        from dcd003$master d003　
-                        where estatus <> '3' and quitdate is null and empno='{0}'
-                       and (quitdate is null or quitdate>= to_char(last_day(add_months(sysdate,-2))+1,'yyyyMMdd'))
-        ", empno);
+    SELECT empnamec
+    FROM dcd003$master d003
+    WHERE estatus <> '3' 
+        AND (quitdate IS NULL OR TO_DATE(quitdate, 'YYYYMMDD') >= ADD_MONTHS(SYSDATE, -2))
+        AND empno = '{0}' 
+        AND cocode = '{1}'
+", empno, cocode);
+
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var result = ee.ExecuteScalar(sql);
-            return result.ToString();
+            //var result = ee.ExecuteScalar(sql);
+            //return result.ToString();
+            try
+            {
+                var result = ee.ExecuteScalar(sql);
+                if (result != null)
+                {
+                    return result.ToString();
+                }
+                else
+                {
+                    // 输出调试信息或记录日志，以便检查为什么结果为 null
+                    Console.WriteLine("Result is null");
+                    return null; // 或者返回适当的默认值
+                }
+            }
+            catch (Exception ex)
+            {
+                // 输出异常信息，以便调试
+                //Console.WriteLine($"Exception: {ex.Message}");
+                return null; // 或者返回适当的默认值
+            }
+
         }
 
     }
