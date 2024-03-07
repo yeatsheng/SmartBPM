@@ -72,11 +72,11 @@
         }
     }
 
-    //action為送件則略過集董簽核
+    //action為送件、瞭解則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
         var destinationuserD = $("#hidDestinationUserD").val();
-        if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
+        if ((action == '送件' || action == '瞭解') && destinationuserD.indexOf(groupChairman) >= 0) {
             destinationuserD = destinationuserD.replace(';' + groupChairman, '');
             TOPCO.setFormValue('FRM010', 'DestinationUserD', destinationuserD);
         }
@@ -228,14 +228,6 @@ function validation(data) {
         result = false;
     }
 
-    if ($('#ddlDocumentTypeId select').val() == 'v2.9') {
-      
-        if ($('#ucSelectCoSign_macCoSign').length > 0 && $('#ucSelectCoSign_macCoSign').val().trim() == '') {
-
-            msg += (validateMsg['SelectCoSignValue'] + '\n');
-            result = false;
-        }
-    }
 
     if ($('#txtDescription textarea').length > 0 && $('#txtDescription textarea').val().trim() == '') {
 
@@ -399,8 +391,8 @@ function validation(data) {
                 result = false;
             }
         }
-
-        if ($('#hidSealID input').val() != '') {
+        
+        if ($('#hidSealID input').val() != '' && !coCode.includes('Z') && !coCode.includes('T')) {
 
             var SealIDjs = '';
             SealIDjs = $('#hidSealID input').val();
@@ -585,6 +577,20 @@ function SealTypeChange(val, e, target) {
             error: function (jqXHR, textStatus, errorThrown) {
             }
         });
+
+        var SealID = '';
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+                SealID = data;
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
         
         GetDocumentTypeID = DocumentTypelist.split("§");
 
@@ -659,30 +665,10 @@ function SealTypeChange(val, e, target) {
 
         var IsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
         var isIsAddOtherSealChecked = IsAddOtherSeal.checked;
-        if (isIsAddOtherSealChecked) {
-            
-        }
-        else {
-            $('#hidSealID input').val('');
-        }
-
+        
+        let str = $('#ucSelectCoSign_macCoSign').val();
         if (val == '7') {
-            
-            var SealID = '';
-            $.ajax({
-                type: 'Get',
-                url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
-                async: false,
-                success: function (result) {
-                    var data = JSON.parse(result);
-                    SealID = data;
-                    return data.success;
-                },
-                error: function (jqXHR, textStatus, errorThrown) {
-                }
-            });
-            let str = $('#ucSelectCoSign_macCoSign').val();
-
+        
             var SealIDJS = $('#hidSealID input').val();
             if (SealIDJS.includes(SealID)) {
 
@@ -692,7 +678,21 @@ function SealTypeChange(val, e, target) {
             }
 
             TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str)+ "");
+            TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str) + "");
+        }
+        else {
+
+            if (!isIsAddOtherSealChecked) {//用印種類"取消選擇"其它(請說明)" 且 有勾選"加蓋其他章" =>不移除執行秘書
+
+                if (str.includes(SealID)) {
+                    var modifiedStr = '';
+                    modifiedStr = extractNumbers(str);
+                    modifiedStr = modifiedStr.replace(new RegExp(SealID + ';?', 'g'), ''); // 移除SealID及其後的分號（如果有）           
+                    TOPCO.clearCosignUsers("");
+                    TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+                    $('#hidSealID input').val('');
+                }
+            }
         }
         
     }
@@ -763,27 +763,36 @@ function DocumentTypeChange(val, e, target) {
         $('#divInvoiceNo').hide();
     }
 
+    var str = $('#ucSelectCoSign_macCoSign').val();
+    var HRID = '';
     debugger
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            HRID = data;
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
     if (val == 'v2.9') {
-
-        var HRID = '';
-        $.ajax({
-            type: 'Get',
-            url: '../../Handlers/eForm010.ashx?method=GetBPRoleHR&cocode=' + coCode,
-            async: false,
-            success: function (result) {
-                var data = JSON.parse(result);
-                HRID = data;
-                return data.success;
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-            }
-        });
-        var str = $('#ucSelectCoSign_macCoSign').val();
+                    
         if (!str.includes(HRID)) {
 
             TOPCO.clearCosignUsers("")
             TOPCO.appendCosignUsers("" + HRID + ';' + extractNumbers(str) + "");
+        }
+    } else {
+      
+        if (str.includes(HRID)) {     
+            var modifiedStr = '';
+            modifiedStr = extractNumbers(str);
+            modifiedStr = modifiedStr.replace(new RegExp(HRID + ';?', 'g'), ''); // 移除HRID及其後的分號（如果有）           
+            TOPCO.clearCosignUsers("");
+            TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");         
         }
     }
 
@@ -1239,29 +1248,28 @@ function IsAddOtherSeal(val, e, target) {
 
     var chkIsAddOtherSeal = document.querySelector('input[name="chkIsAddOtherSeal"]');
     var ischkIsAddOtherSealChecked = chkIsAddOtherSeal.checked;
+    var CoSign = $('#ucSelectCoSign_macCoSign').val();
+    var SealID = '';
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
+        async: false,
+        success: function (result) {
+            var data = JSON.parse(result);
+            SealID = data;
+            return data.success;
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+        }
+    });
     if (ischkIsAddOtherSealChecked) {
         $('#divAddOtherSealDesc').show();
         var coCode = YZSoft.LoginUser.CoCode;
 
         if (coCode != "" && coCode != undefined) {
             if (!coCode.includes('Z') && !coCode.includes('T')) {
-                var SealID = '';
-                $.ajax({
-                    type: 'Get',
-                    url: '../../Handlers/eForm010.ashx?method=GetBPRoleSeal&cocode=' + coCode,
-                    async: false,
-                    success: function (result) {
-                        var data = JSON.parse(result);
-                        SealID = data;
-                        return data.success;
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                    }
-                });
-
-                var CoSign = $('#ucSelectCoSign_macCoSign').val();
+                              
                 var SealIDJS = $('#hidSealID input').val();
-
 
                 if (SealIDJS.includes(SealID)) {
 
@@ -1280,12 +1288,20 @@ function IsAddOtherSeal(val, e, target) {
         }
     }
     else {
-        debugger
-        $('#divAddOtherSealDesc').hide();
+
         var SealTypeIdJS = $('#ddlSealTypeId select').val();
-        if (SealTypeIdJS != '7') {
+        if (SealTypeIdJS != '7') {//用印種類"選擇"其它(請說明)" 且 取消勾選"加蓋其他章" 不移除執行秘書
+            if (CoSign.includes(SealID)) {
+                var modifiedStr = '';
+                modifiedStr = extractNumbers(CoSign);
+                modifiedStr = modifiedStr.replace(new RegExp(SealID + ';?', 'g'), ''); // 移除SealID及其後的分號（如果有）           
+                TOPCO.clearCosignUsers("");
+                TOPCO.appendCosignUsers("" + extractNumbers(modifiedStr) + "");
+            }
             $('#hidSealID input').val('');
         }
+        $('#divAddOtherSealDesc').hide();
+              
     }
     $('#divContractCode').hide();
 }
