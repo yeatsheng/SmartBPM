@@ -101,22 +101,6 @@ function calculateTotal() {
         return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
     }).get();
 
-
-    //var txtAmtValues = $('div[id="txtAmt"]').map(function () {
-    //    // 獲取值
-    //    var value = $(this).find('.yz-xform-field-ele-input').val();
-
-    //    // 檢查是否是有效的整數
-    //    if (/^\d+$/.test(value)) {
-    //        // 轉換為浮點數
-    //        return parseFloat(value);
-    //    } else {
-    //        // 非有效整數，可能需要進行其他處理，這裡暫時設為0
-    //        return 0;
-    //    }
-    //}).get();
-
-
     var totalAmt = txtAmtValues.reduce(function (acc, value) {
         return acc + value;
     }, 0);
@@ -156,100 +140,7 @@ function delD1RowONCE() {
     }
 }
 
-
-
-//function validation(data, validateMsg) {
-
-//    var bpStation = $("#hfBpStation").val();
-//    var result = true; // 宣告 result 變數
-   
-//    if (validateMsg === undefined) return true;
-
-//    var msg = '';
-//    var frm218 = data['FormData']['FRM218'];
-
-//    debugger;
-//    if (frm218['YM'] == '') {
-//        msg += (validateMsg['txtYMValue'] + '\n');
-//        result = false;
-//    }
-//    else {
-//        // 使用正則表達式檢查是否符合 YYYYMM 格式
-//        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
-
-//        if (!regex.test(frm218['YM'])) {
-//            //msg += ('請輸入有效的YYYYMM格式\n');
-//            msg += (validateMsg['txtYMERROR'] + '\n');
-//            result = false;
-//        }
-//        //return true;
-//    }
-//    if (frm218['SalaryKindId'] == '') {
-//        msg += (validateMsg['rblSalaryKindIdValue'] + '\n');
-//        result = false;
-//    }
- 
-//    if (frm218['SalayrName'] == '') {
-//        msg += (validateMsg['txtSalayrNameValue'] + '\n');
-//        result = false;
-//    }
-//    else{
-//        // 使用正則表達式檢查是否包含特殊字元
-//        var regex = /[\\\/:*?"<>|]/;
-
-//        if (regex.test(frm218['SalayrName'])) {
-//            //msg += ('名稱不可包含下列字元: \\ / : * ? " < > |\n');
-//            msg += (validateMsg['SalayrNameERROR'] + '\n');
-
-//            result = false;
-//        }
-//        //return true;
-//    }
-
-
-//    var frm218 = data['FormData']['FRM218'];
-
-//    var frm218d1row = '';
-//    for (var i = 0; i < 1000; i++) {
-//        var frm218D1b = data['FormData']['FRM218_D1'][i];
-//        if (frm218D1b != undefined) {
-//            frm218d1row = frm218D1b['RelationRowGuid'];
-//        }
-//    }
-
-//    for (var i = 0; i < frm218d1row; i++) {
-//        var frm218D1 = data['FormData']['FRM218_D1'][i];
-
-//        if (frm218D1['RemitDeptNo'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptNoValue'] + '\n');
-//            result = false;
-//        }
-
-//        if (frm218D1['RemitDept'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptValue'] + '\n');
-//            result = false;
-//        }
-//        if (frm218D1['RemitEmpNo'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
-//            result = false;
-//        }
-//        if (frm218D1['RemitEmpName'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
-//            result = false;
-//        }
-//        if (frm218D1['Amt'] == '') {
-//            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtAmtValue'] + '\n');
-//            result = false;
-//        }
-//    }
-
-//    if (msg != '') alert(msg);
-
-//    return result; // 回傳 result 變數
-
-//}
-
-function validation(data, validateMsg) {
+function validation(data) {
     var result = true;
     var msg = '';
     var frm218d1row = data['FormData']['FRM218_D1'].length;
@@ -293,6 +184,7 @@ function validation(data, validateMsg) {
 }
 
 function formatErrorMessage(serialNumber, msg) {
+    debugger;
     return '序號:' + serialNumber + ' ' + msg + '\n';
 }
 
