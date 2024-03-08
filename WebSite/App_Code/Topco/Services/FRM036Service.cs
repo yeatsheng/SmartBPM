@@ -935,173 +935,173 @@ public class FRM036Service
     /// <param name="loginUser"></param>
     /// <param name="querydate"></param>
     /// <returns></returns>
-    public DataTable GetProjects(UserInfoModel loginUser,string querydate,string type)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        var result = string.Empty;
-        var cocode = loginUser.CoCode;
-        var dt = new DataTable();
-        dt.Clear();
-        dt.Columns.Add("PROJNO");
-        dt.Columns.Add("DSC");
-        dt.Columns.Add("SETNO");
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "GetZProjects" : "GetProjects";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { CoCode = cocode, EmpNo = loginUser.UserID, QueryDate = querydate };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (!data["ResponseNo"].Equals("0000"))
-                    {
-                        _logSrv.Log(LogLevel.Information, FORM_NO + " " + APIName + "  " + data["ResponseNa"].ToString());
-                    }
-                    else
-                    {
-                        if (data["ResponseData"] != null)
-                        {
-                            var responsedata = data["ResponseData"].ToString();
-                            var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
-                            foreach (var item in resultData)
-                            {
-                                DataRow row = dt.NewRow();
-                                row["PROJNO"] = item.PROJNO;
-                                row["DSC"] = item.DSC;
-                                row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
-                                dt.Rows.Add(row);
-                            }
-                        }
-                    }
+    //public DataTable GetProjects(UserInfoModel loginUser,string querydate,string type)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var cocode = loginUser.CoCode;
+    //    var dt = new DataTable();
+    //    dt.Clear();
+    //    dt.Columns.Add("PROJNO");
+    //    dt.Columns.Add("DSC");
+    //    dt.Columns.Add("SETNO");
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZProjects" : "GetProjects";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { CoCode = cocode, EmpNo = loginUser.UserID, QueryDate = querydate };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (!data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    _logSrv.Log(LogLevel.Information, FORM_NO + " " + APIName + "  " + data["ResponseNa"].ToString());
+    //                }
+    //                else
+    //                {
+    //                    if (data["ResponseData"] != null)
+    //                    {
+    //                        var responsedata = data["ResponseData"].ToString();
+    //                        var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
+    //                        foreach (var item in resultData)
+    //                        {
+    //                            DataRow row = dt.NewRow();
+    //                            row["PROJNO"] = item.PROJNO;
+    //                            row["DSC"] = item.DSC;
+    //                            row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
+    //                            dt.Rows.Add(row);
+    //                        }
+    //                    }
+    //                }
 
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, FORM_NO + type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-        return dt;
-    }
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return dt;
+    //}
     /// <summary>
     /// 取得異動資料工作項目資訊
     /// </summary>
     /// <param name="loginUser"></param>
     /// <returns></returns>
-    public string GetWorkItems(UserInfoModel loginUser)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
-        object postdata = new { CoCode = loginUser.CoCode };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (!postapi)
-            {
-                _logSrv.Log(LogLevel.Information, result);
-                _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            }
-            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-            jsonTextReader.SupportMultipleContent = true;
-            if (jsonTextReader.Read())
-            {
-                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                if (!data["ResponseNo"].Equals("0000"))
-                {
-                    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems  " + data["ResponseNa"].ToString());
-                }
-                else
-                {
-                    if (data["ResponseData"] != null)
-                    {
-                        result = data["ResponseData"].ToString();
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
+    //public string GetWorkItems(UserInfoModel loginUser)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
+    //    object postdata = new { CoCode = loginUser.CoCode };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (!postapi)
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        }
+    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //        jsonTextReader.SupportMultipleContent = true;
+    //        if (jsonTextReader.Read())
+    //        {
+    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //            if (!data["ResponseNo"].Equals("0000"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems  " + data["ResponseNa"].ToString());
+    //            }
+    //            else
+    //            {
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    result = data["ResponseData"].ToString();
+    //                }
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-        return result;
-    }
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return result;
+    //}
     /// <summary>
     /// 取得異動資料工作類別資訊
     /// </summary>
     /// <param name="loginUser"></param>
     /// <param name="workitemno"></param>
     /// <returns></returns>
-    public string GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        workitemno = workitemno == "0" ? "" : workitemno;
-        projno = projno == "0" ? "" : projno;
-        var result = string.Empty;
-        var cocode = loginUser.CoCode;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { };
-        if (cocode.Equals("Z"))
-            postdata = new { CoCode = cocode, projno = projno };
-        else
-            postdata = new { CoCode = cocode, WorkItemNo = workitemno };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (!postapi)
-            {
-                _logSrv.Log(LogLevel.Information, result);
-                _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            }
-            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-            jsonTextReader.SupportMultipleContent = true;
-            if (jsonTextReader.Read())
-            {
-                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                if (!data["ResponseNo"].Equals("0000"))
-                {
-                    _logSrv.Log(LogLevel.Information, FORM_NO + APIName + "  " + data["ResponseNa"].ToString());
-                }
-                else
-                {
-                    if (data["ResponseData"] != null)
-                    {
-                        result = data["ResponseData"].ToString();
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
+    //public string GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    workitemno = workitemno == "0" ? "" : workitemno;
+    //    projno = projno == "0" ? "" : projno;
+    //    var result = string.Empty;
+    //    var cocode = loginUser.CoCode;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { };
+    //    if (cocode.Equals("Z"))
+    //        postdata = new { CoCode = cocode, projno = projno };
+    //    else
+    //        postdata = new { CoCode = cocode, WorkItemNo = workitemno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (!postapi)
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        }
+    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //        jsonTextReader.SupportMultipleContent = true;
+    //        if (jsonTextReader.Read())
+    //        {
+    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //            if (!data["ResponseNo"].Equals("0000"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, FORM_NO + APIName + "  " + data["ResponseNa"].ToString());
+    //            }
+    //            else
+    //            {
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    result = data["ResponseData"].ToString();
+    //                }
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
 
-        stopwatch.Stop();
-        _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-        return result;
-    }
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return result;
+    //}
     /// <summary>
     /// 取得接案人資料
     /// </summary>

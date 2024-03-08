@@ -43,27 +43,27 @@
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
         {
-            var workitem = srv.GetWorkItems(LoginUser);
-            var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
+            //var workitem = srv.GetWorkItems(LoginUser);
+            //var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
             //建越工程日誌第一支呼叫的API，取不到值，做重整動作
             //if (workitem.Contains("基礎連接已關閉"))
             //    Response.AddHeader("Refresh", "0");
             //else
-            divworkitem.InnerHtml = workitem;
-            divworktype.InnerHtml = worktype;
+            //divworkitem.InnerHtml = workitem;
+            //divworktype.InnerHtml = worktype;
         }
 
         //登入者為蘇州公司人員，動態加入蘇州工程日誌選項
         if (LoginUser.CoCode.Equals("Z"))
         {
-            var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
+            //var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
             //蘇州工程日誌第一支呼叫的API，取不到值，做重整動作
             //if (worktype.Contains("基礎連接已關閉"))
             //    Response.AddHeader("Refresh", "0");
             //else
-            divworktype.InnerHtml = worktype;
+            //divworktype.InnerHtml = worktype;
         }
 
         // 多國語處理
@@ -594,6 +594,13 @@
                 var today = formatInputDate(now);
 
                 TOPCO.lockRejectForm();
+
+                if (YZSoft.LoginUser.CoCode === 'H' || YZSoft.LoginUser.CoCode === 'Z') {
+                    if (YZSoft.LoginUser.CoCode === 'H')
+                        GetAllWorkItemData();
+                    GetAllWorkTypeData();
+                }
+
                 var master = agent.FormTablesByName.FRM036.Rows[0];
                 var systemid = master['SystemId'];
                 var systemsubid = master['ReportClass'];
@@ -639,7 +646,7 @@
                                 var projdate = row['OldDocDate'];
                                 var projno = row['ProjectNo'];
                                 var reportno = row['ReportNo'];
-                                GetProjData(projdate, '暫存載入', false, true);
+                                GetProjData(projdate, '暫存載入', true);
                                 GetWorkData(projdate, projno, $("div[id=divdata]").eq(i), reportno, true);
                             }           
                         }       

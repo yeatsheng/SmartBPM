@@ -166,13 +166,13 @@ public class eForm036 : YZServiceHandler
         var dt = _frmSrv.GetWorkData(cocode, empno, docdate, projno, reportno, LoginUser);
         return dt;
     }
-    public object GetProjects(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var QueryDate = yz.GetString("QueryDate");
-        var Type = yz.GetString("Type");
-        return _frmSrv.GetProjects(LoginUser, QueryDate, Type);
-    }
+    //public object GetProjects(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var QueryDate = yz.GetString("QueryDate");
+    //    var Type = yz.GetString("Type");
+    //    return _frmSrv.GetProjects(LoginUser, QueryDate, Type);
+    //}
     //public object GetWorkItems(HttpContext context)
     //{
     //    return _frmSrv.GetWorkItems(LoginUser);

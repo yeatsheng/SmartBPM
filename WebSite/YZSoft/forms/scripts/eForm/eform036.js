@@ -1,4 +1,6 @@
-﻿function applyDoTransaction(data, action) {
+﻿var FORM_NO = 'FRM036';
+
+function applyDoTransaction(data, action) {
     var frm036 = data['FormData']['FRM036'];
     frm036['DocType'] = $('input[id*=atcDocType_txt_Value]').val();
     frm036['DocTypeName'] = $('input[id*=atcDocType_txt_Text]').val();
@@ -1256,30 +1258,46 @@ function GetWorkData(date, projno, target, reportno, temp) {
         }
     });
 }
-function GetProjData(querydate, type, async,temp) {
+function GetProjData(querydate, type , temp) {
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
+    var empno = YZSoft.LoginUser.Account;
+    var postData = { CoCode: cocode, EmpNo: empno, QueryDate: querydate };
+    var apiName = postData.CoCode == 'Z' ? 'GetZProjects' : 'GetProjects';
+    var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
     if ($('#' + querydate).text() === undefined || $('#' + querydate).text() === '') {
         if (temp === undefined || temp === '')
             TOPCO.showLoading();
         $.ajax({
-            type: 'Get',
-            async: async,
-            url: '../../Handlers/eForm036.ashx?method=GetProjects&QueryDate=' + querydate + '&Type=' + type,
+            type: 'Post',
+            url: postUrl,
+            async: false,
+            data: postData,
             success: function (result) {
-                $("<div/>", {
-                    "id": querydate,
-                    "text": result
-                }).appendTo("#divprojdata");
-                TOPCO.showLoading(false);
+                try {
+                    if (result.ResponseNo === '0000') {
+                        if (result.ResponseData !== null) {
+                            $("<div/>", {
+                                "id": querydate,
+                                "text": JSON.stringify(result.ResponseData)
+                            }).appendTo("#divprojdata");
+                        }
+                        else
+                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                    }
+                    else
+                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                } catch (e) {
+                    return false;
+                }
             },
             error: function (jqXHR, textStatus, errorThrown) {
-                TOPCO.showLoading(false);
-                alert(queryFormError);
+
             }
         });
     }
 }
 //取得專案名稱
-function GetProjects(target,querydate, val) {
+function GetProjects(target, querydate, val) {
     $(target).find('select').empty();
     $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
     var data = $('#' + querydate).text();
@@ -1294,6 +1312,37 @@ function GetProjects(target,querydate, val) {
         $(target).find('select').val('0');
     else
         $(target).find('select').val(val);
+}
+function GetAllWorkItemData() {
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
+    var postData = { CoCode: cocode };
+    var apiName = 'GetWorkItems';
+    var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
+
+    $.ajax({
+        type: 'Post',
+        url: postUrl,
+        async: false,
+        data: postData,
+        success: function (result) {
+            try {
+                if (result.ResponseNo === '0000') {
+                    if (result.ResponseData !== null) {
+                        $('#divworkitem').text(JSON.stringify(result.ResponseData));    
+                    }
+                    else
+                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                }
+                else
+                    TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);   
+            } catch (e) {
+                return false;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+
+        }
+    });
 }
 function GetWorkItems(target, val) {
     $(target).find('select').empty();
@@ -1474,6 +1523,39 @@ function GetWorkTypeName(worktypeno, target, setno) {
         }
     });
     return result;
+}
+function GetAllWorkTypeData() {
+    var no = "";
+    var cocode = YZSoft.LoginUser.CoCode != undefined ? YZSoft.LoginUser.CoCode : $('#hidCoCode').val();
+    var postData = cocode == 'Z' ? { CoCode: cocode, projno: no } : { CoCode: cocode, WorkItemNo: no };
+    var apiName = postData.CoCode == 'Z' ? 'GetZWorkTypes' : 'GetWorkTypes';
+    var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
+
+    $.ajax({
+        type: 'Post',
+        url: postUrl,
+        contentType: 'application/json',
+        async: false,
+        data: JSON.stringify(postData),
+        success: function (result) {
+            try {
+                if (result.ResponseNo === '0000') {
+                    if (result.ResponseData !== null) {
+                        $('#divworktype').text(JSON.stringify(result.ResponseData));
+                    }
+                    else
+                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                }
+                else
+                    TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);   
+            } catch (e) {
+                return false;
+            }
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+
+        }
+    });
 }
 //取得異動資料工作類別
 function GetWorkTypes(workitem, target, val, newsetno) {
