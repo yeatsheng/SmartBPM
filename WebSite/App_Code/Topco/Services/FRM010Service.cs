@@ -92,8 +92,8 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
 
-                //文件信質: 法律檔合同、經銷代理合同(v2.1.a)關係企業間背書保證(v2.1.f)訴訟文書(v2.7)
-                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                //文件信質: 法律檔合同、經銷代理合同(v2.1.a)關係企業間背書保證(v2.1.f)訴訟文書(v2.7)、銀行往來合同(v2.1.b)
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7" || formData.FRM010.DocumentTypeId == "v2.1.b")
                 {
                     bpChainId = "supers-0";
                 }
@@ -147,7 +147,7 @@ public class FRM010Service
         else
         {//預設公司
 
-            //文件信質為：合約簽訂(1) 非合約文件 - 董事長核准(2)背書保證合約(5)產品物質保證(15)職業安全類文件(16)簽核至「supers -1(執行長級)」和董事長
+            //文件信質為：合約簽訂(1) 非合約文件 - 董事長核准(2)背書保證合約(5)產品物質保證(15)職業安全類文件(16)簽核至「supers -0(執行長級)」和董事長
             if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
             {
                 bpChainId = "supers-0";
@@ -191,7 +191,7 @@ public class FRM010Service
             }
             if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
             {
-                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7" || formData.FRM010.DocumentTypeId == "v2.1.b")
                 {
                     appendUserId += originalChairman + ";";
                 }
