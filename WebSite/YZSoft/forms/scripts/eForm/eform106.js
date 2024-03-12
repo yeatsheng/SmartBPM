@@ -154,11 +154,11 @@ function applyDoTransaction(data) {
     }
 
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
-
+    debugger;
     //可以加一個是退件在寫入一次欄位內人員
     var tid = $("#hfDataTid").val();
     if (tid != "" && tid != undefined) {
-
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     } else {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
