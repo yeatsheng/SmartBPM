@@ -100,7 +100,7 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     
     var bpStation = $("#hfBpStation").val();
-    
+    debugger;
     /*var ContractCode = frm106['ContractCode'];*/
 
     //// 获取具有ID为"CaseNumber"的元素
@@ -328,6 +328,7 @@ function applyDoTransaction(data) {
     //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
     var ContractRequirementId = frm106['ContractRequirementId'];
     if (ContractRequirementId == "1" || ContractRequirementId == "3") {
+        debugger;
         var space = "";
         TOPCO.setFormValue('FRM106', 'FilerNo', space);
         TOPCO.setFormValue('FRM106', 'FilerName', space);
@@ -2928,6 +2929,16 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             // 移除特定字样的段落元素
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
         }
+        else if (val == "6") {
+            //$("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_5A, #div_16k").hide();
+            //$("#div_4E").show();
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
+            //2b移除附加檔案提示文字
+            var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+            // 移除特定字样的段落元素
+            $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
+        }
         else {
 
         }
@@ -3218,6 +3229,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
         }
         else if (val == "D" || val == "E" || val == "F") {
+            debugger;
             $("#div_all").show();
             $("#div_1A").hide();
             $("#div_1B").hide();
