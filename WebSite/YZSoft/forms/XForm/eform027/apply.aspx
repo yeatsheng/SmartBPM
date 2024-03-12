@@ -29,7 +29,6 @@
             hidIsBatchHandler.Text = "true";
             //uceFormApply.HasSave = true;
             //uceFormApply.HasApprove = false;
-
         }
         #endregion
 
@@ -107,9 +106,6 @@
         atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerName");
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
-        //hidCustomerCode.XDataBind = hidCustomerCode.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
-        //hidCustomerName.XDataBind = hidCustomerName.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
-
         atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode);
         atcCustomer.DataBind();
 
@@ -119,8 +115,6 @@
         lblProductNoTitle.Text = PageLangs.Get("eform027_lblProductNoTitle", "料號");
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
-        //hidProductNo.XDataBind = hidProductNo.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
-        //hidProductName.XDataBind = hidProductName.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
 
         atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode);
         atcProduct.DataBind();
@@ -145,8 +139,6 @@
         lblSupplierTitle.Text = PageLangs.Get("eform027_lblSupplierTitle", "供應商");
         atcSupplier.XDataBindText = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "SupplierName");
         atcSupplier.XDataBindValue = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "Supplier");
-        //hidSupplier.XDataBind = hidSupplier.GetBPMBindingString(masterTable);
-        //hidSupplierName.XDataBind = hidSupplierName.GetBPMBindingString(masterTable);s
 
         atcSupplier.DataSource = srv.GetSupplierData(LoginUser.CoCode);
         atcSupplier.DataBind();
@@ -156,8 +148,8 @@
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
         System.Data.DataTable dtProductClass = srv.GetProductClassData(LoginUser.CoCode);
-        lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");//2024 test
-        lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");//2024 test
+        lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，"); 
+        lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，"); 
         if (dtProductClass.Rows.Count > 0)
         {
             lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
@@ -316,14 +308,14 @@
                         <div class="row TBborder border-0" runat="server">
                             <div class="col-12 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblPreFormTypeTitle" runat="server">參考客訴處理紀錄表</aspxform:XLabel>
-                                <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25">
+                                <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
 
                                 <aspxform:XTextBox ID="hidPreFormType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPreFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <div id="divFlowTypeTitle2" class="row TBborder border-0 d-none" runat="server">
+                        <div id="divFlowTypeTitle2" class="row TBborder border-0 d-none pl-2" runat="server">
                             <aspxform:XLabel ID="lblFlowTypeTitle2" runat="server">敬請主管核示，本客訴事件已依上述客訴處理紀錄表執行處理。</aspxform:XLabel>
                         </div>
                         <aspxform:XLabel ID="lblPreFormInstId3Value1" runat="server" CssClass="d-none">                                              
@@ -950,6 +942,30 @@
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+
+                    <h2 class="SubTitle"><%= PageLangs.Get("eform027_label_SubTitle","注意事項：") %></h2>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText1","1.本表單簽核流程分4階段：") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText2","第一階段：業務填「受理情況說明」→ 主管審核 → 會簽品管中心") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText3","第二階段：業務填「提出矯正與預防措施」→ 主管審核 → 會簽品管中心 → 品管中心主管審核") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText4","第三階段：業務填「結案確認」→ 主管審核 → 會簽品管中心 → 品管中心主管審核") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText5","第四階段：業務歸檔。") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText6","若填寫第一階段「受理情況說明」時，已取具第二階段「提出矯正與預防措施」相關資訊，或是需緊急提報「矯正與預防措施」呈主管核准後執行，可選擇同時填寫第一階段及第二階段。") %></p>
+                    <p></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText7","2.第二階段請詳述我方及供應商的處理作法。系統自動會簽品管中心，知會客訴資訊。第三階段結案確認，系統自動會簽品管中心確認結案。") %></p>
+                    <p></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText8","3.第一～三階段若有相關處理文件，請附檔提供。") %></p>
+                    <p></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText9","4.若一張銷貨退回/銷貨折讓來自多筆銷貨，自動帶出欄位以來源表單的第1筆資料為顯示代表。完整資訊請參閱來源表單。") %></p>
+                    <p></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText10","5.本表單重覆發送之處理：") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText11","(1)產生原因：") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText12","新增［銷貨退回單／銷貨折讓單／待驗移退單］且屬品質不良者，系統會自動發送客訴處理記錄表。下列狀況將導致本表單重覆發送：") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText13","A.同一客訴事件拆成多張［銷貨退回單／銷貨折讓單／待驗移退單］時，則會發送多張本表單。") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText14","B.同一客訴事件，業務於受理客訴、尚無［銷貨退回單／銷貨折讓單／待驗移退單］時，即手動發起本表單。爾後登打［銷貨退回單／銷貨折讓單／待驗移退單］時，系統又自動發送本表單。") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText15","(2)處理方式：") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText16","A.請業務先填寫一張完整的客訴處理記錄表。") %></p>
+                    <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText17","B.其他重覆發送之客訴處理記錄表，得以挑選對應的客訴處理記錄表，以茲說明，供主管檢核。") %></p>
+
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
@@ -968,7 +984,8 @@
                 display: flex;
                 flex-wrap: wrap;
             }
-               .tbAuto {
+
+            .tbAuto {
                 /*height: 38.6px !important;*/
                 padding-left: 0.4rem !important
             }
@@ -992,7 +1009,6 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                TOPCO.lockRejectForm();
                 validateMsg = {
                     rblFlowTypeValue: '<%= PageLangs.Get("eform027_validate_rblFlowTypeValue","請選擇客訴狀況分類！") %>',
                     ddlPreFormInstIdValue: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstIdValue","請選擇客訴處理記錄表！") %>',
@@ -1037,29 +1053,24 @@
                     RtnTypeValue1: '<%= PageLangs.Get("eform027_validate_RtnTypeValue1","貨品退回 - 產品議題(品質、規格、外觀、標籤、檢測等)") %>',
                     RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","產品議題(品質、規格、外觀、標籤、檢測等)") %>',
 
-                    IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>'
+                    IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>',
+                    StartValue: '<%= PageLangs.Get("Start","@@") %>'
 
                 };
                 ////初始化
-                var now = new Date();
-                var nowVal = formatInputDate(now);
+                var nowVal = formatInputDate(new Date());
                 $('#dtpComplainDate input').val(nowVal);
-                init();//自動完成填值
 
-                batchInit();//2024 test
+                batchInit();//初始化批次表單 2024 test
                 initRadioButton();
                 initCheckBox();
+               
+                //initReturnSteps(); //2024 測試指定退件人篩選
 
-                //退件鎖定
-                if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
-                    var disableType = true;
-                    $('#txtAnomaly textarea').prop('disabled', disableType);
-                    //第二階段提出矯正與預防措施區塊
-                    $('#txtPrecaution textarea').prop('disabled', disableType);
-                    $('#txtPrecautionSupplier textarea').prop('disabled', disableType);
-                    //第三階段結案確認區塊
-                    $('#txtCloseCase textarea').prop('disabled', disableType);
-                }
+                //範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
+                var start = ['退回發起人', '开始', 'Start'];//開始節點
+                setReturnSteps(start.concat('C'), ['C']);
+               
                 //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
                     $('#divQtyDesc').addClass('d-none');
@@ -1081,13 +1092,26 @@
 
                 });
 
+                ////退件鎖定 2024 確認是否取消
+                //if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
+                //    var disableType = true;
+                //    $('#txtAnomaly textarea').prop('disabled', disableType);
+                //    //第二階段提出矯正與預防措施區塊
+                //    $('#txtPrecaution textarea').prop('disabled', disableType);
+                //    $('#txtPrecautionSupplier textarea').prop('disabled', disableType);
+                //    //第三階段結案確認區塊
+                //    $('#txtCloseCase textarea').prop('disabled', disableType);
+                //}
+
+             
+
                 //待確認是否從這邊處理
                 //TOPCO.FnAfterPost = function (data) {
                 //    //送件提交後事件
 
                 //};
 
-
+                TOPCO.lockRejectForm();
             });
         </script>
     </form>

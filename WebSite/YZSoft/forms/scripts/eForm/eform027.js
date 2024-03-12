@@ -593,7 +593,6 @@ function WorkQualityValueChange(val, e, target) {
 }
 //交期問題-checkBox
 function DeliveryIssueValueChange(val, e, target) {
-
     var chkText = $('input:checkbox[name^="chkDeliveryIssue"]:checked').map(function () {
         return $(this).siblings().text();
     }).get().toString();
@@ -666,6 +665,15 @@ function checkNumber(val) {
     return IsType;
 }
 
+//格式化千分位與小數
+function GetFormatNumber(val, stre, el) {
+    $(el).find('span').append(formatNum(val));
+    return false;
+}
+function formatNum(number) {
+    return numeral(number).format('0,0.00');
+}
+
 //格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
     var year = date.getFullYear();
@@ -678,16 +686,9 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
-//初始化
-function init() {
-    var frm027 = agent.FormTablesByName['FRM027'].Rows[0];
-    $('#atcCustomer').find('input[id *= _txt_Text]').val(frm027.CustomerName);
-    $('#atcProduct').find('input[id *= _txt_Text]').val(frm027.ProductNo);
-    $('#atcSupplier').find('input[id *= _txt_Text]').val(frm027.SupplierName);
-}
 
 
-//批次程式
+//初始化-批次程式
 function batchInit() {
     if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
@@ -705,7 +706,7 @@ function batchInit() {
             DocNos: DocNos
         };
         var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
-        console.log(dbData);
+        console.log('batchInit:' + dbData);
 
         if (dbData['BastInfo'].length > 0) {
             var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
@@ -732,9 +733,7 @@ function batchInit() {
         }
 
     }
-
 }
-
 
 
 //初始化CheckBox
@@ -747,7 +746,7 @@ function initCheckBox() {
     else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
         disabledType = true;
     }
-    console.log(disabledType)
+    console.log('initCheckBox:' + disabledType);
     //關閉輸入
     $('#txtProductQualityDesc input').prop('disabled', true);
     $('#txtWorkQualityDesc input').prop('disabled', true);
@@ -767,15 +766,15 @@ function initCheckBox() {
 
 }
 
-//取得同種類的value值
+//取得CheckBox的共用value值
 function getCheckBoxValues(name) {
     var checkboxValues = $("input[name=" + name + "]:checked").map(function () {
         return this.value;
     }).get();
     return checkboxValues.join(',');
 }
-//取得同種類的text值
 
+//取得CheckBox的共用text值
 function getCheckBoxTexts(name, val) {
     var checkboxTexts = $("input[name=" + name + "]:checked").map(function () {
         if (this.value == '0') {
@@ -788,14 +787,15 @@ function getCheckBoxTexts(name, val) {
     return checkboxTexts.join(',');
 }
 
-//問題分類的共用textBox控制
+//取得CheckBox的共用textBox控制
 function GetOtherTextBox(targetID, setID) {
     var type = $('#' + targetID).prop('checked');
     $('#' + setID + ' input').prop('disabled', true);
     $('#' + setID + ' input').val('');
     if (type) $('#' + setID + ' input').prop('disabled', false)
 }
-//問題分類的載入資料並初始化Checkbox、textBox控制
+
+//載入資料(暫存、簽核)並初始化Checkbox、textBox控制
 function initCheckboxValue(data, name, txtID, disabledType) {
     if (data != undefined || data == '') {
         if (data.indexOf(',') > 0) data = data.split(',');
@@ -811,7 +811,7 @@ function initCheckboxValue(data, name, txtID, disabledType) {
 
 
 
-//initRadioButton
+//初始化RadioButton
 function initRadioButton() {
     var disabledType = false;
     //退件鎖定
@@ -821,7 +821,7 @@ function initRadioButton() {
     else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
         disabledType = true;
     }
-    console.log(disabledType)
+    console.log('initRadioButton:' + disabledType);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', disabledType);
 
@@ -838,6 +838,7 @@ function initRadioButton() {
     FlowTypeUI();
 }
 
+//取得RadioButton的Value
 function initRadioButtonValue(data, name, disabledType) {
     if (data != undefined || data == '') {
         $("input:radio[name^='" + name + "'][value='" + data + "']").prop('checked', true);//.css('opacity', '1');
@@ -845,38 +846,75 @@ function initRadioButtonValue(data, name, disabledType) {
     $("input:radio[name^='" + name + "']").prop('disabled', disabledType);
 }
 
-function GetFormatNumber(val, stre, el) {
-    $(el).find('span').append(formatNum(val));
-    return false;
-}
-function formatNum(number) {
-    return numeral(number).format('0,0.00');
-}
 
 
+//初始化-條件控制可退回的指定關卡
+function initReturnSteps() {
+    //取得退件人員清單
+    //var PostData = {
+    //    TaskID: agent.FormTablesByName['FRM027'].Rows[0].TaskID
+    //}
+    //var data = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTaskData', PostData);
+    //console.log(data);
+    //取得多語化 Start的名稱後進行搜尋，
+    //var apiUrl = TOPCO.API_URL + '/Lang?ProjName=BPM&PageName=ProcNodeName&Lang=' + YZSoft.LoginUser.Lang + '&OutType=keyByCht';
+    //langData = TOPCO.ajax(apiUrl);
+
+    var FlowType = '';
+    if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
+        if (agent.FormTablesByName['FRM027'].Rows[0].FlowType != null) FlowType = agent.FormTablesByName['FRM027'].Rows[0].FlowType;
+    }
+    console.log('FlowType:' + FlowType);
+
+    var start = ['退回發起人', '开始', 'Start'];//開始節點
+
+    //E-會簽人員：設為C、D-階層主管：設為C
+    if (Array("E", 'D').indexOf($('#hidBpStation').val()) != -1) {
+        setReturnSteps(['C'], ['C']);
+
+        //H - 品管：
+    } else if (Array("H").indexOf($('#hidBpStation').val()) != -1) {
+        //- C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
+        if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
+        //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
+        else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
+
+        //I - 品管階層主管：
+    } else if (Array("I").indexOf($('#hidBpStation').val()) != -1) {
+        //  - C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
+        if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
+        //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
+        else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
+
+        //G - 階層主管：設為F
+    } else if (Array("G").indexOf($('#hidBpStation').val()) != -1) {
+        setReturnSteps(['F'], ['F']);
+
+        //J - 品管：
+    } else if (Array("J").indexOf($('#hidBpStation').val()) != -1) {
+        // - Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
+        if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
+        // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
+        else if (FlowType != '3') { setReturnSteps(start.concat('F'), ['F']); }
+
+        //K - 品管階層主管：
+    } else if (Array("K").indexOf($('#hidBpStation').val()) != -1) {
+        //-	Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
+        if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
+        // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
+        else if (FlowType != '3') { setReturnSteps(start.push('F'), ['F']); }
+
+
+    }
+
+}
 
 //設定條件控制可退回的指定關卡
-//參數:保留的關卡,選取的關卡
+//參數:保留的關卡,預設選取的關卡
 function setReturnSteps(allowedValues, selectedValues) {
-
-    //// 動態維護的陣列
-    //var allowedValues = ['L', 'C', '开始', 'Start', '退回發起人'];
-    //var selectedValues = ['L' ];
 
     console.log('allowedValues:' + allowedValues);
     console.log('selectedValues:' + selectedValues);
-    //方法一
-    //$("#divRecedeBack select option").each(function () {
-    //    // 獲取選項的文字內容
-    //    var optionText = $(this).text();
-
-    //    // 檢查文字內容是否包含在允許的陣列中
-    //    if (!allowedValues.some(value => optionText.includes(value))) {
-    //        // 如果不在允許的陣列中，則移除該選項
-    //        $(this).remove();
-    //    }
-    //});
-    //方法二
 
     $("#divRecedeBack select option").filter(function () {
         var isAllowed = allowedValues.some(value => $(this).text().includes(value));//移除非必要關卡
@@ -888,177 +926,4 @@ function setReturnSteps(allowedValues, selectedValues) {
 
 }
 
-//初始化-條件控制可退回的指定關卡
-function initReturnSteps() {
-    //取得退件人員清單
-    var PostData = {
-        TaskID: agent.FormTablesByName['FRM027'].Rows[0].TaskID
-    }
-    var data = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTaskData', PostData);
-    console.log(data);
-
-    var FlowType = agent.FormTablesByName['FRM027'].Rows[0].FlowType;
-    console.log(FlowType);
-    //取得多語化 Start的名稱後進行搜尋，
-    //var apiUrl = TOPCO.API_URL + '/Lang?ProjName=BPM&PageName=ProcNodeName&Lang=' + YZSoft.LoginUser.Lang + '&OutType=keyByCht';
-    //langData = TOPCO.ajax(apiUrl);
-
-    var start = ['退回發起人', '开始', 'Start'];//開始節點
-
-    //H - 品管：
-    if (Array("H",).indexOf($('#hidBpStation').val()) != -1) {
-        //- C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
-        if (FlowType == '1') { setReturnSteps(start.push('C'), ['C']); }
-        //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
-        else if (FlowType == '2') { setReturnSteps(start.push('C'), start); }
-
-        //I - 品管階層主管：
-    } else if (Array("I",).indexOf($('#hidBpStation').val()) != -1) {
-        //  - C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
-        if (FlowType == '1') { setReturnSteps(start.push('C'), ['C']); }
-        //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
-        else if (FlowType == '2') { setReturnSteps(start.push('C'), start); }
-
-        //J - 品管：
-    } else if (Array("J",).indexOf($('#hidBpStation').val()) != -1) {
-        // - Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
-        if (FlowType == '3') { setReturnSteps(start.push('C'), start); }
-        // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
-        else if (FlowType != '3') { setReturnSteps(start.push('F'), ['F']); }
-
-        //K - 品管階層主管：
-    } else if (Array("K",).indexOf($('#hidBpStation').val()) != -1) {
-        //-	Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
-        if (FlowType == '3') { setReturnSteps(start.push('C'), start); }
-        // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
-        else if (FlowType != '3') { setReturnSteps(start.push('F'), ['F']); }
-
-
-    }
-
-}
-
-
-
-//function initBP() {
-//    if ($('#hidBpStation').val() == 'H') {//請選擇客訴狀況分類！
-//        var selectTexts = $("#divRecedeBack select option").map(function () {
-//            return $(this).text();
-//        }).get();
-//        var selectValues = $("#divRecedeBack select option").map(function () {
-//            return this.value;
-//        }).get();
-//    }
-//}
-
-//function getBP() {
-//    var jsonResult = $("#divRecedeBack select option").map(function () {
-//        var temp = $(this).text().split('-')[0]
-//        temp = temp.split('：')[1];
-//        var t = {
-//            text: temp,
-//            val: this.value,
-//            sourceText: $(this).text()
-//        }
-//        return t;
-//    }).get();
-//    //取得須刪除的BP
-//    var d = ['D', 'C']
-//    var removeID = r.filter(function (item) {
-//        return d.includes(item.text)
-//    })
-//    $('#divRecedeBack select option[value="152579"]').remove()
-
-//}
-
-////2024 test ok 但會有切字缺陷
-//function getBPNewV1(key) {
-//    var d = ['D', 'C'];
-//    var option = $("#divRecedeBack select option");
-//    var aa = option.filter(function () {
-//        var temp = $(this).text().split('-')[0];
-//        temp = temp.split('：')[1];
-//        console.log('temp:' + temp)
-//        console.log('includes:' + d.includes(temp));
-//        return d.includes(temp);
-//    }).remove();
-
-
-//}
-
-
-//function getBPNewV2() {
-//    var d = ['D', 'C'];
-//    var option = $("#divRecedeBack select option");
-//    var aa = option.filter(function () {
-//        //return d.includes($(this).text());
-//        return $(this).text().includes(d);
-//    }).remove();
-//}
-//function getBPNewV3(aryList, selectedVal) {
-//    var d = ['D', 'C'];
-//    for (var i = 0; i < key.length; i++) {
-//        var option = $("#divRecedeBack select option");
-
-//        var $this = $(option[i]);
-//        if ($this.text() == selectedVal) $this.prop('selected', true);
-
-
-//        var aa = option.filter(function () {
-//            var temp = $(this).text().split('-')[0];
-//            temp = temp.split('：')[1];
-//            console.log('temp:' + temp)
-//            console.log('includes:' + d.includes(temp));
-//            return d.includes(temp);
-//        }).remove();
-
-
-
-//        //remove
-//        option.filter(function () {
-//            if (selectedVal.includes($(this).text())) $(this).prop('selected', true);
-//            return key.includes($(this).text());
-//            //return $(this).text().includes(H[i]);
-//        }).remove();
-
-//    }
-
-//}
-
-//function getBPNewV4(aryKey, selectedVal) {
-//    var $select = $("#divRecedeBack select");
-//    var $option = $("#divRecedeBack select option");
-//    var jsonResult = $option.map(function () {
-
-//        var temp = $(this).text();
-//        //處理"開始"
-//        temp = temp.split('(')[1];
-//        temp = temp.split(')')[0];
-
-//        temp = temp.split('-')[0]
-//        temp = temp.split('：')[1];
-
-
-//        var t = {
-//            text: temp,
-//            val: this.value,
-//            sourceText: $(this).text()
-//        }
-//        return t;
-//    }).get();
-
-//    $($select).empty();
-//    for (var i = 0; i < jsonResult.length; i++) {
-//        var $opt = $('<option>').text(jsonResult[i].sourceText).val(jsonResult[i].val);
-//        if (jsonResult[i].text.includes(selectedVal)) $opt.prop('selected', true);
-//        if (aryKey.includes(jsonResult[i].text)) $select.append($opt);
-//    }
-//}
-
-
-
-////退件鎖定
-//if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
-//    disableType = true;
-//}
 

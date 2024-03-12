@@ -208,7 +208,7 @@ public class eForm027 : YZServiceHandler
 
 
     /// <summary>
-    /// GetTaskID
+    /// 取得指定退件人員清單
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
