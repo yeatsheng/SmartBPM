@@ -751,6 +751,107 @@ public class FRM027Service
         }
 
     }
+
+
+    /// <summary>
+    /// 取得BPM表單Url
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetBPMUrl(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CocCode = cocode,
+                FormInstID = formInstID
+            };
+            var sql = string.Format(@"
+               	 select a.CoCode 
+				,'BPM' as FormType
+                ,a.FormInstID as FormInstID
+                ,('/BPM/yzsoft/forms/Read.aspx?tid=' + convert(varchar, c.TaskID)) as Link
+	            from BPMDB.dbo.BPMInstTasks c
+	            inner join TOPCO_BPM.dbo.FRM027 a on c.TaskID = a.TaskID and c.ProcessName = 'eform027' and c.State='Approved'  
+	            inner join TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID
+                where a.FormInstID=@FormInstID and a.CoCode=@CoCode 
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 取得K2表單Url
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetK2Url(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CocCode = cocode,
+                FormInstID = formInstID
+            };
+            var sql = string.Format(@"
+               	select a.CoCode
+                     ,a.FormInstID as FormInstID
+			         ,'K2' as FormType
+                     , (b.ItemClient + '?FormStatus=view&cocode=' + a.CoCode + '&FormInstSN=' + a.FormInstID) as Link
+	            from TOPCO_EFORM.dbo.FRM027 a
+	            left join 
+	            (
+		            select CoCode, eFormInstID,ItemClient from TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+		            where DocID = '027' and CHARINDEX('~', eFormInstID) = 0
+		           and  CoCode=@CocCode
+		            group by CoCode, eFormInstID, ItemClient
+	            ) b on a.CoCode = b.CoCode and a.FormInstID = b.eFormInstID
+	            where CHARINDEX('~', a.FormInstID) = 0 
+		        and b.eFormInstID =@FormInstID
+                and a.CoCode=@CocCode
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    public DataTable GetTaskData(int taskId)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                taskId = taskId 
+            };
+            var sql = string.Format(@"
+               with a as(
+		                        SELECT 
+		                             NodeName 
+		                            ,MAX(StepID) as StepID
+		                        FROM BPMDB.[dbo].BPMInstProcSteps with(nolock) 
+		                        where TaskID=@taskId
+		                        and HumanStep=1
+		                        group by NodeName
+                        )
+                        select s.*
+                        from a left join BPMDB.[dbo].BPMInstProcSteps s with(nolock) on s.StepID=a.StepID
+	                           left join BPMDB.[dbo].BPMSysUsers u with(nolock) on u.Account=s.ExtRecipient
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+
     #endregion
 
 

@@ -204,6 +204,23 @@ public class eForm027 : YZServiceHandler
 
         return dt;
     }
+
+
+
+    /// <summary>
+    /// GetTaskID
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetTaskData(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<FRM027>();
+        dt = _frmSrv.GetTaskData(formData.TaskID);
+        return dt;
+    }
+
     #endregion
 
 }

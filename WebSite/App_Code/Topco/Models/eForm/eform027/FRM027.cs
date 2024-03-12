@@ -10,4 +10,7 @@
     public string DocNo { get; set; }
     public string DocNos { get; set; }
 
+
+    public string PreFormType { get; set;}
+    public string PreFormInstId { get; set; }
 }

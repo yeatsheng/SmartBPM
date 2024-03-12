@@ -23,8 +23,34 @@
         hidFormName.Value = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
 
         var formData = GetFormData<Form027Data>();
+        //3.	批次發起的表單，隱藏“暫存”按鈕
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        {
+            uceFormApply.HasSave = false;
+        }
+        if (formData != null && formData.FRM027.FlowType != null && formData.FRM027.PreFormType != null && formData.FRM027.PreFormInstId != null)
+        {
 
-
+            System.Data.DataTable dt1 = new System.Data.DataTable();
+            if (formData.FRM027.PreFormType == "K2")
+            {
+                dt1 = srv.GetK2Url(formData.FRM027.CoCode, formData.FRM027.PreFormInstId);
+            }
+            else if (formData.FRM027.PreFormType == "BPM")
+            {
+                dt1 = srv.GetBPMUrl(formData.FRM027.CoCode, formData.FRM027.PreFormInstId);
+            }
+            string url = "";
+            string FormInstID = "";
+            foreach (System.Data.DataRow row in dt1.Rows)
+            {
+                url = row["Link"].ToString();
+                FormInstID = row["FormInstID"].ToString();
+            }
+            urlForm.HRef = url;
+            urlForm.InnerText = FormInstID;
+        }
+        
         ////2.1.客訴狀況分類區塊////
         //"客訴狀況分類(請3擇1)
         lblFlowTypeTitle.Text = PageLangs.Get("eform027_lblFlowTypeTitle", "客訴狀況分類(請3擇1)");
@@ -118,11 +144,11 @@
         lblCustomerTitle.Text = PageLangs.Get("eform027_lblCustomerTitle", "客戶名稱");
         lblCustomerName.XDataBind = lblCustomerName.GetBPMBindingString(masterTable);
 
-        atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "abbv_c");
-        atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "cuno");
+        atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerName");
+        atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
-        hidCustomerCode.XDataBind = hidCustomerCode.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
-        hidCustomerName.XDataBind = hidCustomerName.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
+        //hidCustomerCode.XDataBind = hidCustomerCode.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
+        //hidCustomerName.XDataBind = hidCustomerName.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
 
         atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode);
         atcCustomer.DataBind();
@@ -133,9 +159,9 @@
 
         lblProductNoTitle.Text = PageLangs.Get("eform027_lblProductNoTitle", "料號");
         lblProductNo.XDataBind = lblProductNo.GetBPMBindingString(masterTable);
-        atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "itemno");
-        atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "itemno");
-        hidProductNo.XDataBind = hidProductNo.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
+        atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");//測試 2024
+        atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
+        //hidProductNo.XDataBind = hidProductNo.GetBPMBindingString(masterTable);//2024 待確認是否變更欄位名稱
 
         atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode);
         atcProduct.DataBind();
@@ -163,10 +189,10 @@
 
         lblSupplierTitle.Text = PageLangs.Get("eform027_lblSupplierTitle", "供應商");
         lblSupplierName.XDataBind = lblSupplierName.GetBPMBindingString(masterTable);
-        atcSupplier.XDataBindText = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "abbv_c");
-        atcSupplier.XDataBindValue = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "cuno");
-        hidSupplier.XDataBind = hidSupplier.GetBPMBindingString(masterTable);
-        hidSupplierName.XDataBind = hidSupplierName.GetBPMBindingString(masterTable);
+        atcSupplier.XDataBindText = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "SupplierName");
+        atcSupplier.XDataBindValue = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "Supplier");
+        //hidSupplier.XDataBind = hidSupplier.GetBPMBindingString(masterTable);
+        //hidSupplierName.XDataBind = hidSupplierName.GetBPMBindingString(masterTable);
 
         atcSupplier.DataSource = srv.GetSupplierData(LoginUser.CoCode);
         atcSupplier.DataBind();
@@ -488,17 +514,20 @@
                         <div class="row TBborder border-0" runat="server">
                             <div class="col-12 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblPreFormTypeTitle" runat="server">參考客訴處理紀錄表</aspxform:XLabel>
-                                <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25">
+                                <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25 d-none">
                                 </aspxform:XDropDownList>
-
+                                <a runat="server" id="urlForm"></a>
                                 <aspxform:XTextBox ID="hidPreFormType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPreFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <a href="url2" runat="server" id="url"></a>
                             </div>
                         </div>
                         <div id="divFlowTypeTitle2" class="row TBborder border-0 d-none" runat="server">
                             <aspxform:XLabel ID="lblFlowTypeTitle2" runat="server">敬請主管核示，本客訴事件已依上述客訴處理紀錄表執行處理。</aspxform:XLabel>
                         </div>
+                        <aspxform:XLabel ID="lblPreFormInstId3Value1" runat="server" CssClass="d-none">                                              
+                        </aspxform:XLabel>
+                        <aspxform:XLabel ID="lblPreFormInstId3Value2" runat="server" CssClass="d-none">                                          
+                        </aspxform:XLabel>
                     </div>
 
                     <%--資料來源區塊--%>
@@ -596,8 +625,8 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="客戶名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="hidCustomerCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidCustomerName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <%--   <aspxform:XTextBox ID="hidCustomerCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCustomerName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--客戶PO NO--%>
                             <div class="col-2 Title bg-gray">
@@ -621,8 +650,8 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="hidProductNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <%-- <aspxform:XTextBox ID="hidProductNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
@@ -678,8 +707,8 @@
                                     </Columns>
                                 </cc1:AutoComplete>
 
-                                <aspxform:XTextBox ID="hidSupplier" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidSupplierName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <%--   <aspxform:XTextBox ID="hidSupplier" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidSupplierName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--品管分類--%>
                             <div class="col-2 Title bg-gray">
@@ -935,7 +964,7 @@
                                             </div>
                                             <div class="col-auto p-0 text-break">
                                                 <aspxform:XLabel ID="lblCarNo" runat="server"></aspxform:XLabel>
-                                                <aspxform:XTextBox ID="txtCarNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtCarNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                             </div>
                                         </div>
                                     </div>
@@ -1172,6 +1201,11 @@
                 opacity: 1;
             }
 
+            .tbAuto {
+                /*height: 38.6px !important;*/
+                padding-left: 0.4rem !important
+            }
+
             .rtnMemo {
                 white-space: pre-line;
             }
@@ -1233,7 +1267,8 @@
                     RtnTypeValue1: '<%= PageLangs.Get("eform027_validate_RtnTypeValue1","貨品退回 - 產品議題(品質、規格、外觀、標籤、檢測等)") %>',
                     RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","產品議題(品質、規格、外觀、標籤、檢測等)") %>',
 
-                    IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>'
+                    IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>',
+                    StartValue: '<%= PageLangs.Get("Start","@@") %>'
                 };
                 ////初始化
                 init();
@@ -1241,6 +1276,7 @@
 
                 initRadioButton();
                 initCheckBox();
+
 
                 if ($('#hidBpStation').val() == 'F' && agent.FormTablesByName['FRM027'].Rows[0].IsCar == '1') {//請附上客戶矯正措施要求單
                     alert(validateMsg['IsCarValue']);
@@ -1268,6 +1304,10 @@
                     }
 
                 });
+
+                //2024 測試
+                initReturnSteps();
+                //2024 測試
             });
             //檔案刪除控制
             TOPCO.FnAttachmentsReady = function () {
