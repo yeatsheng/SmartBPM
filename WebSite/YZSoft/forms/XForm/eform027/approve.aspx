@@ -1192,7 +1192,7 @@
                     <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText17","B.其他重覆發送之客訴處理記錄表，得以挑選對應的客訴處理記錄表，以茲說明，供主管檢核。") %></p>
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" ></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" IsValidateRecedeBackReason="true"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>

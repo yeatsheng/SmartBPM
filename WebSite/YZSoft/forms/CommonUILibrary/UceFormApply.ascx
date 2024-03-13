@@ -99,6 +99,7 @@
     </button>
 </div>
 <script>
+    TOPCO.isValidateRecedeBackReason = '<%= IsValidateRecedeBackReason %>'.toLowerCase() === true.toString();
     agent.on({
         ready: function () {
             YZSoft.TOPCO.PREFIX = "uceFormApply";
@@ -162,10 +163,14 @@
     RecedeBack = function (btn_ele) {
 
         if (typeof (TOPCO.FnBeforeRecede) === 'function' && TOPCO.FnBeforeRecede() === false) return false;
-
         if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         var $txtComment = $('#uceFormComment_txtComment');
+        if (TOPCO.isValidateRecedeBackReason === true && $txtComment.val().trim().length === 0) {
+            alert('<%= PageLangs.Get("EForm_FormApprove_Msg_4", "退件必須寫意見才可退件!") %>');
+            return false;
+        }
+        
         YZSoft.TOPCO.RecedeComment = $txtComment.val();
         if (YZSoft.TOPCO.RecedeComment == '') YZSoft.TOPCO.RecedeComment = ' ';
 

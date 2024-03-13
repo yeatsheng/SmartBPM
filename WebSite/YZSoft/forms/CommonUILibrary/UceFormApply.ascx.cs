@@ -78,7 +78,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         get { return _isGoToInBoxAfterSave; }
         set { _isGoToInBoxAfterSave = value; }
     }
-
+    /// <summary>
+    /// 是否驗證必填意見
+    /// </summary>
+    public bool IsValidateRecedeBackReason { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         var imgSuffix = string.Empty;
