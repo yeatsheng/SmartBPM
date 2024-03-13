@@ -1,4 +1,9 @@
-﻿function applyDoTransaction(data, action) {
+﻿TOPCO.FnAfterRecedeBackOptions = function () {
+    alert('指定退件人選項載入完畢');
+    debugger;
+}
+
+function applyDoTransaction(data, action) {
 
     var frm027 = data['FormData']['FRM027'];
 

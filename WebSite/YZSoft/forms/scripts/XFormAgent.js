@@ -3345,6 +3345,8 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             });
 
             $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
+
+            if (typeof (TOPCO.FnAfterRecedeBackOptions) === 'function') TOPCO.FnAfterRecedeBackOptions();       
         },
         failure: function (action) {
             TOPCO.log(TOPCO.LogLevel.Warning, action.result.errorMessage);
