@@ -1716,10 +1716,115 @@ function UrlValue(val, e, target) {
 //系統類別為日週報確認異動資料
 function ChangeReportData() {
     TOPCO.showLoading();
+    var frm036 = agent.FormTablesByName.FRM036.Rows[0];
+    var cocode = frm036["CoCode"];
+    var postdata = cocode === 'Z' ? GetChangeZReportData() : GetChangeReportData();
+    var apiName = cocode === 'Z' ? 'ChangeZReportMerge' : 'ChangeReportMerge';
+    var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
+    debugger;
+    console.log(JSON.stringify(postdata));
 
+    /*var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');*/
+
+    //if (resultData !== null) {
+    //    if (resultData.success == true) $('#lblResult span').text(validateMsg['ExecSucceed']);
+    //    else $('#lblResult span').text(validateMsg['ExecFailed']);
+    //}
+    //else 
+    //    $('#lblResult span').text(validateMsg['ExecFailed']);
+    $('#btnChange').attr('disabled', true);
+    $('#btnChange').removeClass('btn-secondary');
+    $('#btnChange').addClass('btn-light');
+    TOPCO.showLoading(false);
+}
+//組好建越異動資料參數
+function GetChangeReportData() {
     var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
     var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
+    var postdata = { changeReportMergeInputs: [] };
+    var changeReportMergeInputs = [];
+    var ChangeReportDate = { ChangeReportDate: { DailyNo: "", ChangedDate: "" } };
+    var ChangeReportProject = { ChangeReportProject: { DailyNo: "", ChangedProjectNo: "", ChangedProjectName: "" } };
+    var reportitems = { DocDate: "", SeriNo: "", Seq: "", ChangedWorkItem: "", ChangedSetNo: "", ChangedWorkType: "", ChangedWorkHour: "" };
+    var ChangeReportContent = { ChangeReportContent: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
+    var ChangeReportSuggest = { ChangeReportSuggest: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
 
+    for (var i = 0; i < d1length; i++) {
+        var ChangeReportItems = [];
+        var d1 = agent.FormTablesByName.FRM036_D1.Rows[i];
+        for (var j = 0; j < d2length; j++) {
+            var d2 = agent.FormTablesByName.FRM036_D2.Rows[j];
+            if (d1["DocSeq"] === d2["ItemDocSeq"]) {
+                var docdate = d1["NewDocDate"] !== undefined && d1["NewDocDate"] !== '' ? d1["NewDocDate"] : d1["OldDocDate"];
+                switch (d2["ChangeColumnType"]) {
+                    case '1':
+                        ChangeReportDate = {
+                            ChangeReportDate:
+                            {
+                                DailyNo: d1["ReportNo"],
+                                ChangedDate: d1["NewDocDate"]
+                            }
+                        };
+                        break;
+                    case '2':
+                        ChangeReportProject = {
+                            ChangeReportProject: {
+                                DailyNo: d1["ReportNo"],
+                                ChangedProjectNo: d2["NewProjectNo"],
+                                ChangedProjectName: d2["ChangeData1"].substring(d2["ChangeData1"].lastIndexOf("-") + 1, d2["ChangeData1"].length)
+                            }
+                        }
+                        break;
+                    case '3':
+                        reportitems = {
+                            DocDate: docdate,
+                            SeriNo: d2["ReportSeriNo"],
+                            Seq: d2["ReportSeq"],
+                            ChangedWorkItem: d2["NewJobType"],
+                            ChangedSetNo: "",
+                            ChangedWorkType: d2["NewWorkType"],
+                            ChangedWorkHour: d2["ChangeData3"]
+                        }
+                        break;
+                    case '6':
+                        ChangeReportContent = {
+                            ChangeReportContent: {
+                                SeriNo: d2["ReportSeriNo"],
+                                CoCode: d1["CoCode"],
+                                FormInstId: d1["FormInstID"],
+                                DocSeq: d2["DocSeq"],
+                                Tablename: "FRM036_D2"
+                            }
+                        }
+                        break;
+                    case '7':
+                        ChangeReportSuggest = {
+                            ChangeReportSuggest: {
+                                SeriNo: d2["ReportSeriNo"],
+                                CoCode: d1["CoCode"],
+                                FormInstId: d1["FormInstID"],
+                                DocSeq: d2["DocSeq"],
+                                Tablename: "FRM036_D2"
+                            }
+                        }
+                        break;
+                }
+            }
+        }
+        ChangeReportItems.push(reportitems);
+        ChangeReportProject.ChangeReportItems = ChangeReportItems;
+        Object.entries(ChangeReportProject).forEach(([key, value]) => { ChangeReportDate[key] = value });
+        Object.entries(ChangeReportContent).forEach(([key, value]) => { ChangeReportDate[key] = value });
+        Object.entries(ChangeReportSuggest).forEach(([key, value]) => { ChangeReportDate[key] = value });
+        changeReportMergeInputs.push(ChangeReportDate);
+    }
+    postdata.changeReportMergeInputs = changeReportMergeInputs;
+    return postdata;
+}
+//組好蘇州異動資料參數
+function GetChangeZReportData() {
+    var d1length = agent.FormTablesByName.FRM036_D1.Rows.length;
+    var d2length = agent.FormTablesByName.FRM036_D2.Rows.length;
     var postdata = { changeZReportMergeInputs: [] };
     var changeZReportMergeInputs = [];
     var ChangeReportDate = { ChangeReportDate: { DailyNo: "", ChangedDate: "" } };
@@ -1750,7 +1855,7 @@ function ChangeReportData() {
                             ChangeReportProject: {
                                 DailyNo: d1["ReportNo"],
                                 ChangedProjectNo: d2["NewProjectNo"],
-                                ChangedProjectName: d2["ChangeData1"].substring(d2["ChangeData1"].lastIndexOf("-") + 1, d2["ChangeData1"].length) 
+                                ChangedProjectName: d2["ChangeData1"].substring(d2["ChangeData1"].lastIndexOf("-") + 1, d2["ChangeData1"].length)
                             }
                         }
                         reportitems = {
@@ -1786,7 +1891,7 @@ function ChangeReportData() {
                         }
                         break;
                 }
-            }            
+            }
         }
         ChangeReportItems.push(reportitems);
         ChangeReportProject.ChangeReportItems = ChangeReportItems;
@@ -1795,22 +1900,8 @@ function ChangeReportData() {
         Object.entries(ChangeReportSuggest).forEach(([key, value]) => { ChangeReportDate[key] = value });
         changeZReportMergeInputs.push(ChangeReportDate);
     }
-   
     postdata.changeZReportMergeInputs = changeZReportMergeInputs;
-    console.log(JSON.stringify(postdata));
-
-    /*var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');*/
-
-    //if (resultData !== null) {
-    //    if (resultData.success == true) $('#lblResult span').text(validateMsg['ExecSucceed']);
-    //    else $('#lblResult span').text(validateMsg['ExecFailed']);
-    //}
-    //else 
-    //    $('#lblResult span').text(validateMsg['ExecFailed']);
-    $('#btnChange').attr('disabled', true);
-    $('#btnChange').removeClass('btn-secondary');
-    $('#btnChange').addClass('btn-light');
-    TOPCO.showLoading(false);
+    return postdata;
 }
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
