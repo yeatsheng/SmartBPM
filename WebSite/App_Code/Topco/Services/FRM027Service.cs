@@ -61,14 +61,6 @@ public class FRM027Service
         var bpChainId = "supers-6";//supers-6 簽到部經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
 
-        //var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        //var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-
-        ////直屬主管非集董但簽核歷程有集董，則移除集董
-        //if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman))
-        //{
-        //    Users.Remove(groupChairman);
-        //}
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -115,13 +107,15 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationI(Form027Data formData)//2024 需確認null情況
+    public string GetAllUsersInStationI(Form027Data formData) 
     {
         BPMService bpmService = new BPMService();
         var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
         string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
+
+        if (QCstaffEmpNo == null || QCstaffDeptNo == null) return string.Empty;
+
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
-        //List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
 
         var nextUsers = string.Join(";", Users.ToArray());
@@ -138,7 +132,6 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationG(Form027Data formData)
     {
-
         var bpChainId = "supers-5";//supers-5 簽到協理等級
         if (formData.APP_EFORM_COMMON.Cocode == "A")
         {
@@ -192,9 +185,14 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationK(Form027Data formData)
     {
+        BPMService bpmService = new BPMService();
+        var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
+        string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
+
+        if (QCstaffEmpNo == null || QCstaffDeptNo == null) return string.Empty;
 
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
 
         var nextUsers = string.Join(";", Users.ToArray());
 
@@ -796,7 +794,7 @@ public class FRM027Service
         {
             var sqlParams = new
             {
-                CocCode = cocode,
+                CoCode = cocode,
                 FormInstID = formInstID
             };
             var sql = string.Format(@"
@@ -809,53 +807,19 @@ public class FRM027Service
 	            (
 		            select CoCode, eFormInstID,ItemClient from TOPCO_EFORM.dbo.APP_EFORM_HISTORY
 		            where DocID = '027' and CHARINDEX('~', eFormInstID) = 0
-		           and  CoCode=@CocCode
+		           and  CoCode=@CoCode
 		            group by CoCode, eFormInstID, ItemClient
 	            ) b on a.CoCode = b.CoCode and a.FormInstID = b.eFormInstID
 	            where CHARINDEX('~', a.FormInstID) = 0 
 		        and b.eFormInstID =@FormInstID
-                and a.CoCode=@CocCode
+                and a.CoCode=@CoCode
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
         return dtResult;
     }
-
-    /// <summary>
-    /// 取得指定退件人員清單
-    /// </summary>
-    /// <param name="taskId"></param>
-    /// <returns></returns>
-    public DataTable GetTaskData(int taskId)
-    {
-        DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sqlParams = new
-            {
-                taskId = taskId 
-            };
-            var sql = string.Format(@"
-               with a as(
-		                        SELECT 
-		                             NodeName 
-		                            ,MAX(StepID) as StepID
-		                        FROM BPMDB.[dbo].BPMInstProcSteps with(nolock) 
-		                        where TaskID=@taskId
-		                        and HumanStep=1
-		                        group by NodeName
-                        )
-                        select s.*
-                        from a left join BPMDB.[dbo].BPMInstProcSteps s with(nolock) on s.StepID=a.StepID
-	                           left join BPMDB.[dbo].BPMSysUsers u with(nolock) on u.Account=s.ExtRecipient
-                                    ");
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
-        }
-
-        return dtResult;
-    }
-
+     
     #endregion
 
 

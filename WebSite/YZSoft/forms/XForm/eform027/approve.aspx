@@ -29,10 +29,9 @@
             uceFormApply.HasSave = false;
         }
 
-        hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員@");
-        hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員@");
-        hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員@");
-
+        hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
+        hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員");
+        hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
 
         //處理URL
         if (formData != null && formData.FRM027.FlowType != null && formData.FRM027.PreFormType != null && formData.FRM027.PreFormInstId != null)
@@ -73,7 +72,7 @@
 
 
         //System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
-        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");
+        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");//2024 test
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
@@ -423,8 +422,7 @@
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
-        }
-
+        } 
 
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
@@ -433,11 +431,7 @@
         //{
         //    uceFormFileUpload.ReadOnly = true;
         //    ucUsereFormHistory.ReadOnly = true;
-        //}
-
-
-
-
+        //} 
 
     }
 
@@ -473,7 +467,7 @@
                     <div class="mt-4 border p-2">
                         <%--客訴狀況分類(請3擇1)--%>
                         <div class="row TBborder border-0" runat="server">
-                            <aspxform:XLabel ID="lblFlowTypeTitle" runat="server" CssClass="pl-1">客訴狀況分類(請3擇1)</aspxform:XLabel>
+                            <aspxform:XLabel ID="lblFlowTypeTitle" runat="server" CssClass="pl-1"></aspxform:XLabel>
                             <div name="divL" class="col-12 AlignL pl-2 ">
                                 <%--<div name="divL" class="col-12 tr-box">--%>
                                 <div class="form-check m-1 text-left">
@@ -502,7 +496,7 @@
                         </div>
                         <div class="row TBborder border-0" runat="server">
                             <div class="col-12 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblPreFormTypeTitle" runat="server">參考客訴處理紀錄表</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPreFormTypeTitle" runat="server"></aspxform:XLabel>
                                 <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25 d-none">
                                 </aspxform:XDropDownList>
                                 <a runat="server" id="urlForm"></a>
@@ -511,7 +505,7 @@
                             </div>
                         </div>
                         <div id="divFlowTypeTitle2" class="row TBborder border-0 d-none pl-2" runat="server">
-                            <aspxform:XLabel ID="lblFlowTypeTitle2" runat="server">敬請主管核示，本客訴事件已依上述客訴處理紀錄表執行處理。</aspxform:XLabel>
+                            <aspxform:XLabel ID="lblFlowTypeTitle2" runat="server"></aspxform:XLabel>
                         </div>
                         <aspxform:XLabel ID="lblPreFormInstId3Value1" runat="server" CssClass="d-none">                                              
                         </aspxform:XLabel>
@@ -526,7 +520,7 @@
                             <%--資料來源--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblDataSourceTitle" runat="server">資料來源</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDataSourceTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XLabel ID="lblDataSource" runat="server" CssClass="d-none"></aspxform:XLabel>
@@ -537,7 +531,7 @@
                             <%--來源表單--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblTransTypeTitle" runat="server">來源表單</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblTransTypeTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XRadioButtonList ID="rblTransType" runat="server" RepeatDirection="Horizontal">
@@ -548,7 +542,7 @@
                             <%--來源單號--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblDocTitle" runat="server">來源單號</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDocTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-2 ContentB d-flex align-items-center text-break">
                                     <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
@@ -566,7 +560,7 @@
                             <%--原因--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblRtnMemoTitle" runat="server">原因</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblRtnMemoTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XLabel ID="lblRtnMemo" runat="server"></aspxform:XLabel>
@@ -581,7 +575,7 @@
                         <div class="row TBborder " runat="server">
                             <%--受理日期--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblComplainDateTitle" runat="server">受理日期</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblComplainDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblComplainDate" runat="server"></aspxform:XLabel>
@@ -590,7 +584,7 @@
                             </div>
                             <%--受理方式--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblComplainWayTitle" runat="server">受理方式</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblComplainWayTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblComplainWayName" runat="server"></aspxform:XLabel>
@@ -603,7 +597,7 @@
                         <div class="row TBborder " runat="server">
                             <%--客戶名稱--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblCustomerTitle" runat="server">客戶名稱</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblCustomerTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcCustomer">
                                 <aspxform:XLabel ID="lblCustomerName" runat="server"></aspxform:XLabel>
@@ -614,12 +608,10 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="客戶名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <%--   <aspxform:XTextBox ID="hidCustomerCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidCustomerName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--客戶PO NO--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblPoNoTitle" runat="server">客戶PO NO</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPoNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblPoNo" runat="server"></aspxform:XLabel>
@@ -629,7 +621,7 @@
                         <div class="row TBborder " runat="server">
                             <%--料號--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblProductNoTitle" runat="server">料號</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcProduct">
                                 <aspxform:XLabel ID="lblProductNo" runat="server"></aspxform:XLabel>
@@ -639,12 +631,10 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <%-- <aspxform:XTextBox ID="hidProductNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblInvoiceTitle" runat="server">發票號碼</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblInvoiceTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblInvoice" runat="server"></aspxform:XLabel>
@@ -654,7 +644,7 @@
                         <div class="row TBborder " runat="server">
                             <%--品名--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblProductNameTitle" runat="server">品名</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
@@ -663,7 +653,7 @@
                         <div class="row TBborder " runat="server">
                             <%--銷售方式--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblSalesTypeTitle" runat="server">銷售方式</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSalesTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblSalesTypeName" runat="server"></aspxform:XLabel>
@@ -674,7 +664,7 @@
                             </div>
                             <%--內部PO NO--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblTscPoNoTitle" runat="server">內部PO NO</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTscPoNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblTscPoNo" runat="server"></aspxform:XLabel>
@@ -684,7 +674,7 @@
                         <div class="row TBborder " runat="server">
                             <%--供應商--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblSupplierTitle" runat="server">供應商</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSupplierTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcSupplier">
                                 <aspxform:XLabel ID="lblSupplierName" runat="server"></aspxform:XLabel>
@@ -695,13 +685,10 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="供應商名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
-
-                                <%--   <aspxform:XTextBox ID="hidSupplier" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidSupplierName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
                             <%--品管分類--%>
                             <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblProductClassTitle" runat="server">品管分類</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductClassTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <div class="container pl-0">
@@ -729,12 +716,12 @@
                         <div class="row TBborder " runat="server">
                             <%--客訴原因--%>
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
-                                <aspxform:XLabel ID="lblComplaintTitle" runat="server" CssClass="fw-bold">客訴原因</aspxform:XLabel>
+                                <aspxform:XLabel ID="lblComplaintTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="row TBborder " runat="server">
                                 <%--產品品質--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblProductQualityTitle" runat="server">產品品質</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblProductQualityTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -786,7 +773,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--作業品質--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblWorkQualityTitle" runat="server">作業品質</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblWorkQualityTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -831,7 +818,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--交期問題--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblDeliveryIssueTitle" runat="server">交期問題</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDeliveryIssueTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -876,7 +863,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--服務不良--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblPoorServiceTitle" runat="server">服務不良</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPoorServiceTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -926,7 +913,7 @@
                                     <div class="container pl-3">
                                         <div class="row">
                                             <div class="col-auto p-0">
-                                                <aspxform:XLabel ID="lblIsCarTitle" runat="server">客戶是否有開出矯正措施要求單(CAR)：</aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblIsCarTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-auto p-0 d-flex align-items-center">
                                                 <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -948,7 +935,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-auto p-0">
-                                                <aspxform:XLabel ID="lblCarNoTitle" runat="server">單號</aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblCarNoTitle" runat="server"></aspxform:XLabel>
                                             </div>
                                             <div class="col-auto p-0 text-break">
                                                 <aspxform:XLabel ID="lblCarNo" runat="server"></aspxform:XLabel>
@@ -964,7 +951,7 @@
                         <div class="mt-4">
                             <div class="row TBborder " runat="server">
                                 <div class="col-6 Title bg-gray d-flex justify-content-start">
-                                    <aspxform:XLabel ID="lblStage1Title" runat="server" CssClass="fw-bold">第一階段：受理情況說明</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblStage1Title" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                                 </div>
                                 <div class="col-6 ContentB d-flex align-items-center bg-gray">
                                 </div>
@@ -981,7 +968,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--訂單處置--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblOrderDisposalTitle" runat="server">訂單處置</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblOrderDisposalTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -1018,7 +1005,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--產品處置--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblProductDisposalTitle" runat="server">產品處置</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblProductDisposalTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <div name="divL" class="col-12 tr-box AlignL pl-2">
@@ -1055,7 +1042,7 @@
                             <div class="row TBborder " runat="server">
                                 <%--數量--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblQtyTitle" runat="server">數量</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
                                     <div class="pl-2 text-left">
@@ -1064,7 +1051,7 @@
                                         <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                     <div class="pl-2 text-left">
-                                        <aspxform:XLabel ID="lblWhUnitTitle" runat="server">單位：</aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblWhUnitTitle" runat="server"></aspxform:XLabel>
                                         <aspxform:XLabel ID="lblWhUnit" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                     </div>
@@ -1073,7 +1060,7 @@
                             <div id="divQtyDesc" class="row TBborder d-none" runat="server">
                                 <%--說明原因--%>
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblQtyDescTitle" runat="server">說明原因</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblQtyDescTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XLabel ID="lblQtyDesc" runat="server"></aspxform:XLabel>
@@ -1100,7 +1087,7 @@
                             <%--公司--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblPrecautionTitle" runat="server">公司</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPrecautionTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <uc3:ucHtmlText ID="uctPrecaution" runat="server" />
@@ -1110,7 +1097,7 @@
                             <%--供應商--%>
                             <div class="row TBborder " runat="server">
                                 <div class="col-2 Title bg-gray">
-                                    <aspxform:XLabel ID="lblPrecautionSupplierTitle" runat="server">供應商</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPrecautionSupplierTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <uc3:ucHtmlText ID="uctPrecautionSupplier" runat="server" />
@@ -1181,7 +1168,7 @@
                     <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText17","B.其他重覆發送之客訴處理記錄表，得以挑選對應的客訴處理記錄表，以茲說明，供主管檢核。") %></p>
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"  IsValidateRecedeBackReason="true"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
@@ -1279,11 +1266,6 @@
                 initRadioButton();
                 initCheckBox();
 
-                //initReturnSteps(); //2024 測試指定退件人篩選
-
-
-
-
                 if ($('#hidBpStation').val() == 'F' && agent.FormTablesByName['FRM027'].Rows[0].IsCar == '1') {//請附上客戶矯正措施要求單
                     alert(validateMsg['IsCarValue']);
                 }
@@ -1293,20 +1275,10 @@
                     checkQtyData();
                 });
 
-
             });
             TOPCO.FnAfterRecedeBackOptions = function () {
-                //alert('指定退件人選項載入完畢');
-                console.log("指定退件人載入完成");
-                ////範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
-                //var start = ['退回發起人', '开始', 'Start'];//開始節點
-                //setReturnSteps(start.concat('C'), ['C']);
-
-                initReturnSteps(); //2024 測試指定退件人篩選
-
-                //debugger;
-            }
-
+                initReturnSteps(); //指定退件人篩選 
+            };
             //檔案刪除控制
             TOPCO.FnAttachmentsReady = function () {
                 TOPCO.showAllAttachDel(false);

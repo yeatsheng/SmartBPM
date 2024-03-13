@@ -204,23 +204,7 @@ public class eForm027 : YZServiceHandler
 
         return dt;
     }
-
-
-
-    /// <summary>
-    /// 取得指定退件人員清單
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetTaskData(HttpContext context)
-    {
-        DataTable dt = new DataTable();
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<FRM027>();
-        dt = _frmSrv.GetTaskData(formData.TaskID);
-        return dt;
-    }
-
+     
     #endregion
 
 }
