@@ -28,6 +28,12 @@
         {
             uceFormApply.HasSave = false;
         }
+
+        hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員@");
+        hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員@");
+        hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員@");
+
+
         //處理URL
         if (formData != null && formData.FRM027.FlowType != null && formData.FRM027.PreFormType != null && formData.FRM027.PreFormInstId != null)
         {
@@ -1138,7 +1144,7 @@
                             </div>
 
                         </div>
-                    </div> 
+                    </div>
 
 
 
@@ -1183,6 +1189,9 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCoSignValue" runat="server">
+                <input type="hidden" id="hidCoSignValue1" runat="server">
+                <input type="hidden" id="hidCoSignValue2" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -1263,7 +1272,6 @@
                     RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","產品議題(品質、規格、外觀、標籤、檢測等)") %>',
 
                     IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>',
-                    StartValue: '<%= PageLangs.Get("Start","@@") %>'
                 };
                 ////初始化
                 init();
@@ -1273,9 +1281,7 @@
 
                 //initReturnSteps(); //2024 測試指定退件人篩選
 
-                //範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
-                var start = ['退回發起人', '开始', 'Start'];//開始節點
-                setReturnSteps(start.concat('C'), ['C']);
+
 
 
                 if ($('#hidBpStation').val() == 'F' && agent.FormTablesByName['FRM027'].Rows[0].IsCar == '1') {//請附上客戶矯正措施要求單
@@ -1289,6 +1295,17 @@
 
 
             });
+            TOPCO.FnAfterRecedeBackOptions = function () {
+                //alert('指定退件人選項載入完畢');
+                console.log("指定退件人載入完成");
+                ////範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
+                //var start = ['退回發起人', '开始', 'Start'];//開始節點
+                //setReturnSteps(start.concat('C'), ['C']);
+
+                initReturnSteps(); //2024 測試指定退件人篩選
+
+                //debugger;
+            }
 
             //檔案刪除控制
             TOPCO.FnAttachmentsReady = function () {

@@ -32,6 +32,11 @@
         }
         #endregion
 
+
+        hidCoSignValue.Value= PageLangs.Get("EForm_CoSign", "會簽人員");
+        hidCoSignValue1.Value= PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員");
+        hidCoSignValue2.Value= PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
+
         ////2.1.客訴狀況分類區塊////
         //"客訴狀況分類(請3擇1)
         lblFlowTypeTitle.Text = PageLangs.Get("eform027_lblFlowTypeTitle", "客訴狀況分類(請3擇1)");
@@ -977,6 +982,9 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCoSignValue" runat="server">
+                <input type="hidden" id="hidCoSignValue1" runat="server">
+                <input type="hidden" id="hidCoSignValue2" runat="server"> 
                 <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </div>
         </div>

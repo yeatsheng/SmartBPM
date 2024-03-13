@@ -1,9 +1,4 @@
-﻿TOPCO.FnAfterRecedeBackOptions = function () {
-    alert('指定退件人選項載入完畢');
-    debugger;
-}
-
-function applyDoTransaction(data, action) {
+﻿function applyDoTransaction(data, action) {
 
     var frm027 = data['FormData']['FRM027'];
 
@@ -394,14 +389,18 @@ function FlowTypeValueChange(target) {
 function FlowTypeUI() {
     $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
     var val = $('input:radio[name^="rblFlowType"]:checked').val();
+    var cosign = $('#hidCoSignValue').val();
+    var cosign1 = $('#hidCoSignValue1').val();
+    var cosign2 = $('#hidCoSignValue2').val();
+
     if (val == '1') {
         $("#ddlPreFormInstId select option[value='']").prop('selected', true);
         $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
         $('#divFlowTypeTitle2').addClass('d-none');
 
         //會簽人員控制
-        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text('第一階段會簽人員');
-        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text('第二階段會簽人員');
+        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text(cosign1);
+        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text(cosign2);
         $('#divCoSign_ucSelectCoSign2').parent().parent().removeClass('d-none');
 
         //-       第一階段受理情況說明區塊
@@ -426,8 +425,8 @@ function FlowTypeUI() {
         $('#divFlowTypeTitle2').addClass('d-none');
 
         //會簽人員控制
-        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text('會簽人員');
-        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text('第二階段會簽人員');
+        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text(cosign);
+        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text(cosign2);
         $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
 
 
@@ -449,8 +448,8 @@ function FlowTypeUI() {
         $('#divFlowTypeTitle2').removeClass('d-none');
 
         //會簽人員控制
-        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text('會簽人員');
-        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text('第二階段會簽人員');
+        $('#divCoSign_ucSelectCoSign').parent().parent().find('div.Title').text(cosign);
+        $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text(cosign2);
         $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
 
         //-       第一階段受理情況說明區塊
@@ -777,12 +776,12 @@ function initCheckBox() {
     //退件鎖定
     if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊館卡解鎖
         disabledType = false;
-    //}
-    //else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
-    //    disabledType = true;
+        //}
+        //else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
+        //    disabledType = true;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
-    }  
+    }
     console.log('initCheckBox:' + disabledType);
     //關閉輸入
     $('#txtProductQualityDesc input').prop('disabled', true);
@@ -854,11 +853,11 @@ function initRadioButton() {
     //退件鎖定
     if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊館卡解鎖
         disabledType = false;
-    //} else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
-    //    disabledType = true;
+        //} else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
+        //    disabledType = true;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
-    }  
+    }
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', disabledType);
