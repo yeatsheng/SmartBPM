@@ -355,6 +355,11 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM106', 'ContractCode', $('#atcContractCode_txt_Text').val());
                 
             }
+            if (bpStation == "B") { 
+                //2024/03/13測試關卡B寫入1 需求是1、3才寫入1
+                TOPCO.setFormValue('FRM106', 'ContractUseTimes', "1");
+            }
+            
         }
 
     }
