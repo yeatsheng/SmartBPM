@@ -27,7 +27,7 @@
         ddlForwardBpRole.Items.Add(new ListItem("", ""));
         foreach (var item in forward)
         {
-            ListItem listitem = new ListItem(item.BPRoleName, item.BPRoleID);
+            ListItem listitem = new ListItem(PageLangs.Get(item.TitleKey, item.BPRoleName), item.BPRoleID);
             listitem.Attributes.Add("memberempno", item.MemberEmpNo);
             ddlForwardBpRole.Items.Add(listitem);
         }
@@ -209,11 +209,6 @@
         lblProgramManagerDetail.HiddenExpress = string.Format("javascript('GetEmpName',{0})", hidProgramManagerDetail.XDataBind);
         txtExpfinishHour.HiddenExpress = string.Format("javascript('IsNaN',{0})", txtExpfinishHour.XDataBind);
 
-
-        foreach (ListItem listItem in ddlForwardBpRole.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm031_Forward_{0}", listItem.Value), listItem.Text);
-        }
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
@@ -237,7 +232,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform031.js?20230725001"></script>
+    <script src="../../scripts/eForm/eform031.js?20240306001"></script>
 </head>
 <body>
     <form runat="server">
