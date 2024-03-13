@@ -953,7 +953,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240312001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240313001"></script>
 
     <style>
         .XLabel46Style {
@@ -3505,7 +3505,7 @@
                     //d1表
                     txtOtherSideCompilationValue: '<%= PageLangs.Get("EForm106_OtherSideCompilationValue","請填寫統編/統一社會信用代碼/身分證") %>',
                     txtOtherSideFullNameValue: '<%= PageLangs.Get("EForm106_OtherSideFullNameValue","請填寫全名") %>',
-
+                    frm106d1rowNULL: '<%= PageLangs.Get("EForm106_frm106d1rowNULL","請新增明細") %>',
                 };
 
                 //debugger;

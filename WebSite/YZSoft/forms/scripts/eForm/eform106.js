@@ -162,7 +162,7 @@ function applyDoTransaction(data) {
     } else {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
-
+    debugger;
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
 
@@ -337,6 +337,7 @@ function applyDoTransaction(data) {
 
         // 判断元素是否存在
         if (lblContractUseTimes) {
+            debugger;
             // 获取元素的文本内容
             const textContent = lblContractUseTimes.textContent;
             // 从文本内容中提取[]中的值
@@ -345,7 +346,7 @@ function applyDoTransaction(data) {
             if (match) {
                 // 获取匹配到的值
                 const valueInsideBrackets = match[1];
-
+                debugger;
                 // 将值设置到指定字段中
                 TOPCO.setFormValue('FRM106', 'ContractUseTimes', valueInsideBrackets);
                 //除存案號
@@ -1449,7 +1450,7 @@ function validation(data) {
 
 
 
-
+    debugger;
     var frm106d1row = '';
     for (var i = 0; i < 1000; i++) {
 
@@ -1457,8 +1458,12 @@ function validation(data) {
         if (frm106D1b != undefined) {
             frm106d1row = frm106D1b['RelationRowGuid'];
         }
+        
     }
-
+    if (frm106d1row == "") {
+        msg += (validateMsg['frm106d1rowNULL'] + '\n');
+        result = false;
+    }
     for (var i = 0; i < frm106d1row; i++) {
         var frm106D1 = data['FormData']['FRM106_D1'][i];
 

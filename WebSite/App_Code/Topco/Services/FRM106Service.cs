@@ -424,7 +424,7 @@ GROUP BY FormInstID
             decimal lastDeletedId = 0; // 初始化為0
 
             var sql = @"
-        DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]       
+        DELETE FROM[TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]      
         WHERE[Code] = @Code AND [CoCode] = @CoCode";
 
             foreach (var detail in formData.FRM106_D1)
