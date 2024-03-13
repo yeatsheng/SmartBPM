@@ -148,8 +148,8 @@
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
         System.Data.DataTable dtProductClass = srv.GetProductClassData(LoginUser.CoCode);
-        lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，"); 
-        lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，"); 
+        lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
+        lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
         if (dtProductClass.Rows.Count > 0)
         {
             lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
@@ -240,6 +240,10 @@
         {
         }
 
+
+        uceFormFileUpload.IsShowUploader = true;
+        uceFormFileUpload.IsShowUploadTime = true;
+        
         if (Request["tid"] != null && Request["pid"] != null)//退件時關閉附加檔案、附加表單功能
         {
             uceFormFileUpload.ReadOnly = true;
@@ -738,8 +742,6 @@
                                                         <%= PageLangs.Get("eform027_rblIsCarValue0","否") %>
                                                     </label>
                                                 </div>
-
-                                                <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </div>
 
                                         </div>
@@ -856,10 +858,10 @@
                                 <aspxform:XLabel ID="lblQtyTitle" runat="server">數量</aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
-                                <div class="col-2 pl-2 text-left">
+                                <div class="pl-2 text-left">
                                     <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                 </div>
-                                <div class="col-5 pl-2 text-left">
+                                <div class="pl-2 text-left">
                                     <aspxform:XLabel ID="lblWhUnitTitle" runat="server">單位：</aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                 </div>
@@ -998,14 +1000,12 @@
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
                 return applyDoTransaction(data);
-
-            }
+            };
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
                 return applyDoTransaction(data);
-
-            }
+            };
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
@@ -1023,6 +1023,7 @@
                     atcSupplierValue: '<%= PageLangs.Get("eform027_validate_atcSupplierValue","供應商為必填！") %>',
                     rblIsCarValue: '<%= PageLangs.Get("eform027_validate_rblIsCarValue","客戶是否有開出矯正措施要求單(CAR)為必填！") %>',
 
+                    lblProductNoValue: '<%= PageLangs.Get("eform027_validate_lblProductNoValue","料號為必填！") %>',
                     lblProductClassValue: '<%= PageLangs.Get("eform027_validate_lblProductClassValue","請選擇正確料號！") %>',
 
                     lblComplaintTitleValue1: '<%= PageLangs.Get("eform027_validate_lblComplaintTitleValue1","請至少點選一個！") %>',
@@ -1055,41 +1056,25 @@
 
                     IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2","請附上客戶矯正措施要求單") %>',
                     StartValue: '<%= PageLangs.Get("Start","@@") %>'
-
                 };
                 ////初始化
                 var nowVal = formatInputDate(new Date());
                 $('#dtpComplainDate input').val(nowVal);
 
+                init();
                 batchInit();//初始化批次表單 2024 test
                 initRadioButton();
                 initCheckBox();
-               
+
                 //initReturnSteps(); //2024 測試指定退件人篩選
 
                 //範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
                 var start = ['退回發起人', '开始', 'Start'];//開始節點
                 setReturnSteps(start.concat('C'), ['C']);
-               
+
                 //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
-                    $('#divQtyDesc').addClass('d-none');
-                    $('#txtQtyDesc').addClass('d-none');
-
-                    var $Qty = $('#txtQty input').val();
-                    if ($Qty == undefined) return;
-
-                    if ($Qty.length > 0 && checkNumber($Qty) == false) {
-                        alert(validateMsg['lblQtyTitleValue1'] + '\n')
-                    } else if ($Qty.length > 0 && $Qty == '0') {
-                        $('#divQtyDesc').removeClass('d-none');
-                        $('#txtQtyDesc').removeClass('d-none');
-                    } else if ($Qty.length > 0 && $Qty != '0') {
-                        $('#txtQtyDesc input').val('');
-                    } else if ($Qty.length > 15) {
-                        alert(validateMsg['lblQtyTitleValue2'] + '\n')
-                    }
-
+                    checkQtyData();
                 });
 
                 ////退件鎖定 2024 確認是否取消
@@ -1103,7 +1088,7 @@
                 //    $('#txtCloseCase textarea').prop('disabled', disableType);
                 //}
 
-             
+
 
                 //待確認是否從這邊處理
                 //TOPCO.FnAfterPost = function (data) {

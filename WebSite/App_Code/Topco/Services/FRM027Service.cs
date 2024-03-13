@@ -115,7 +115,7 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationI(Form027Data formData)
+    public string GetAllUsersInStationI(Form027Data formData)//2024 需確認null情況
     {
         BPMService bpmService = new BPMService();
         var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
@@ -822,6 +822,11 @@ public class FRM027Service
         return dtResult;
     }
 
+    /// <summary>
+    /// 取得指定退件人員清單
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
     public DataTable GetTaskData(int taskId)
     {
         DataTable dtResult = new DataTable();
@@ -850,7 +855,6 @@ public class FRM027Service
 
         return dtResult;
     }
-
 
     #endregion
 

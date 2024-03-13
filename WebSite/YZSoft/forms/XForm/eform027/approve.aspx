@@ -937,7 +937,6 @@
                                                         </label>
                                                     </div>
 
-                                                    <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -1053,12 +1052,12 @@
                                     <aspxform:XLabel ID="lblQtyTitle" runat="server">數量</aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
-                                    <div class="col-2 pl-2 text-left">
+                                    <div class="pl-2 text-left">
                                         <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
-                                    <div class="col-5 pl-2 text-left">
+                                    <div class="pl-2 text-left">
                                         <aspxform:XLabel ID="lblWhUnitTitle" runat="server">單位：</aspxform:XLabel>
                                         <aspxform:XLabel ID="lblWhUnit" runat="server"></aspxform:XLabel>
                                         <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
@@ -1139,23 +1138,7 @@
                             </div>
 
                         </div>
-                    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                    </div> 
 
 
 
@@ -1192,7 +1175,7 @@
                     <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText17","B.其他重覆發送之客訴處理記錄表，得以挑選對應的客訴處理記錄表，以茲說明，供主管檢核。") %></p>
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" ></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
@@ -1283,6 +1266,7 @@
                     StartValue: '<%= PageLangs.Get("Start","@@") %>'
                 };
                 ////初始化
+                init();
                 batchInit();//初始化批次表單 2024 test
                 initRadioButton();
                 initCheckBox();
@@ -1300,21 +1284,7 @@
 
                 //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
-                    $('#divQtyDesc').addClass('d-none');
-                    $('#txtQtyDesc').addClass('d-none');
-
-                    var $Qty = $('#txtQty input').val();
-                    if ($Qty == undefined) return;
-
-                    if ($Qty.length > 0 && checkNumber($Qty) == false) {
-                        alert(validateMsg['lblQtyTitleValue1'] + '\n')
-                    } else if ($Qty.length > 0 && $Qty == '0') {
-                        $('#divQtyDesc').removeClass('d-none');
-                        $('#txtQtyDesc').removeClass('d-none');
-                    } else if ($Qty.length > 15) {
-                        alert(validateMsg['lblQtyTitleValue2'] + '\n')
-                    }
-
+                    checkQtyData();
                 });
 
 

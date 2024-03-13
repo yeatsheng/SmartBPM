@@ -167,13 +167,13 @@ function validation(data) {
 
         //料號為必填！
     } else if ($('#hidBpStation').val() == '' && frm027['ProductNo'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
-        msg += (validateMsg['lblProductClassValue'] + '\n');
+        msg += (validateMsg['lblProductNoValue'] + '\n');
         result = false;
         //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
         $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-        //料號為必填！
+        //請選擇正確料號！
         //} else if ($('#hidBpStation').val() == '' && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
         //    msg += (validateMsg['lblProductClassValue'] + '\n');
         //    result = false;
@@ -687,7 +687,34 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 
+//檢核Qty欄位資料
+function checkQtyData() {
+    $('#divQtyDesc').addClass('d-none');
+    $('#txtQtyDesc').addClass('d-none');
 
+    var $Qty = $('#txtQty input').val();
+    if ($Qty == undefined) return;
+
+    if ($Qty.length > 0 && checkNumber($Qty) == false) {
+        alert(validateMsg['lblQtyTitleValue1'] + '\n')
+    } else if ($Qty.length > 0 && $Qty == '0') {
+        $('#divQtyDesc').removeClass('d-none');
+        $('#txtQtyDesc').removeClass('d-none');
+    } else if ($Qty.length > 15) {
+        alert(validateMsg['lblQtyTitleValue2'] + '\n')
+    } else if ($Qty.length > 0 && $Qty != '0') {
+        $('#txtQtyDesc input').val('');
+    }
+}
+
+function init() {
+    if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
+        if (agent.FormTablesByName['FRM027'].Rows[0].Qty != null && agent.FormTablesByName['FRM027'].Rows[0].Qty == '0') {
+            $('#divQtyDesc').removeClass('d-none');
+            $('#txtQtyDesc').removeClass('d-none');
+        }
+    }
+}
 //初始化-批次程式
 function batchInit() {
     if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
@@ -697,6 +724,9 @@ function batchInit() {
         var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;
         var DocNo = agent.FormTablesByName['FRM027'].Rows[0].DocNo;
         var DocNos = agent.FormTablesByName['FRM027'].Rows[0].DocNos;
+
+        $('input:radio[name^="rblTransType"]').prop('disabled', false);
+        if (TransType == 'FC') $('input:radio[name^="rblTransType"]').prop('disabled', true);
 
         var APIPostData = {
             CoCode: CoCode,
@@ -738,14 +768,16 @@ function batchInit() {
 
 //初始化CheckBox
 function initCheckBox() {
-    var disabledType = false;
+    var disabledType = true;//預設全鎖定
     //退件鎖定
-    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {
+    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊館卡解鎖
         disabledType = false;
-    }
-    else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
-        disabledType = true;
-    }
+    //}
+    //else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
+    //    disabledType = true;
+    } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
+        disabledType = false;
+    }  
     console.log('initCheckBox:' + disabledType);
     //關閉輸入
     $('#txtProductQualityDesc input').prop('disabled', true);
@@ -813,28 +845,33 @@ function initCheckboxValue(data, name, txtID, disabledType) {
 
 //初始化RadioButton
 function initRadioButton() {
-    var disabledType = false;
+    var disabledType = true;//預設全鎖定
     //退件鎖定
-    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {
+    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊館卡解鎖
         disabledType = false;
-    }
-    else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {
-        disabledType = true;
-    }
-    console.log('initRadioButton:' + disabledType);
+    //} else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件、收件夾鎖定
+    //    disabledType = true;
+    } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
+        disabledType = false;
+    }  
+    $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', disabledType);
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].IsCar, 'rblIsCar', disabledType);
-        //解決暫存載入或C關卡、F關卡
-        var IsChecked = $("#rblIsCar0").prop('checked');
-        $('#txtCarNo input').prop('disabled', IsChecked);
+        if (agent.FormTablesByName['FRM027'].Rows[0].IsCar != null) {
+            //解決暫存載入或C關卡、F關卡
+            var IsChecked = $("#rblIsCar0").prop('checked');
+            $('#txtCarNo input').prop('disabled', IsChecked);
+        }
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].OrderDisposal, 'rblOrderDisposal', disabledType);
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].ProductDisposal, 'rblProductDisposal', disabledType);
         //if (agent.FormTablesByName['FRM027'].Rows[0].CaseNo == '' && $('#hidBpStation').val() != 'L') $('#divException').addClass('d-none');
 
     }
+
+
     FlowTypeUI();
 }
 
