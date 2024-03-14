@@ -65,6 +65,12 @@ $(document).ready(function () {
         //退件給申請人事件
         //寫主旨
         return folioValInsert(data); //這時候觸發已經被蓋過
+    }
+    TOPCO.FnAfterRecedeOther = function (data) {//指定退件人事件
+        debugger;
+        //退件給申請人事件
+        //寫主旨
+        return folioValInsert(data);
 
     }
 });
