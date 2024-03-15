@@ -226,17 +226,22 @@
 
             if (!isConfirm) return;
 
+            var urlParams = TOPCO.getUrlParams();
             var postData = {
-                taskid: TOPCO.getUrlParams().tid,
-                dfaftid: TOPCO.getUrlParams().did
+                taskid: urlParams.tid,
+                stepid: urlParams.pid,
+                dfaftid: urlParams.did
             };
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
-            if (data == null || data.success == false) return;
+            if (data == null) return;
+            if (data.success == false) {
+                TOPCO.alert(data.msg);
+                return;
+            }
 
             var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
-            TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
-                TOPCO.showLoading();
+            TOPCO.alert(data.msg, function () {
                 TOPCO.gotoInBox(inboxType);
             });
         });

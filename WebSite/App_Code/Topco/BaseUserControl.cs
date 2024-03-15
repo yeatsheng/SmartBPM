@@ -35,8 +35,12 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             var fullName = this.GetType().Name;
             var splitNames = fullName.Split('_');
+            var matchTypes = new List<string> { "eform", "erp" };
 
-            if (splitNames.Any(x => x.StartsWith("eform"))) return splitNames.FirstOrDefault(x => x.StartsWith("eform"));
+            foreach ( var type in matchTypes)
+            {
+                if (splitNames.Any(x => x.StartsWith(type))) return splitNames.FirstOrDefault(x => x.StartsWith(type));
+            }
 
             return splitNames[splitNames.Length - 2];
         }

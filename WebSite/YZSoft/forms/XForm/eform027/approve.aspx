@@ -1269,6 +1269,7 @@
                     checkQtyData();
                 });
 
+                if (TOPCO.RecedeStep != '') alert(`從${TOPCO.RecedeStep}退件過來的`);
             });
             TOPCO.FnAfterRecedeBackOptions = function () {
                 initReturnSteps(); //指定退件人篩選 

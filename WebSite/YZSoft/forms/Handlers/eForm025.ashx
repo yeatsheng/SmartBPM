@@ -45,22 +45,26 @@ public class eForm025 : YZServiceHandler
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
                 result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor, result.UpperTwoSupervisor);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, out OriSupervisor);
                 result.OriSupervisor = OriSupervisor;//2.	將原取得階層主管工號儲存至主表{ OriSupervisor }
                 result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor, result.UpperTwoSupervisor);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
             case "A":
                 OriSupervisor = formData.FRM025.OriSupervisor;
                 result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor, result.UpperTwoSupervisor);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
             case "C":
                 result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
                 OriSupervisor = formData.FRM025.OriSupervisor;
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData, OriSupervisor, result.UpperTwoSupervisor);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
             case "D":
                 result.UpperTwoSupervisor = _frmSrv.GetUpperTwoSupervisor(formData);//紀錄申請人員向上簽核2個人員的工號
