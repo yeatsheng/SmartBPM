@@ -39,7 +39,8 @@ public class SignHistoryVM
     {
         get
         {
-            return FinishAt.ToString("yyyy-MM-dd HH:mm");
+            if (!FinishAt.HasValue) return string.Empty;
+            return FinishAt.Value.ToString("yyyy-MM-dd HH:mm");
         }
     }
     public bool IsShowAgentExtraSignName
