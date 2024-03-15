@@ -3153,11 +3153,14 @@ YZSoft.TOPCO.Custom_init = function () {
 
         if (isReject) {
             if (YZSoft.TOPCO.Custom_Resend_XButton !== undefined) YZSoft.TOPCO.Custom_Resend_XButton.classList.remove('d-none');
-            if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
         }
         else {
             if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined) YZSoft.TOPCO.Custom_Agree_XButton.classList.remove('d-none');
         }
+
+        if (YZSoft.TOPCO.btnDelete !== undefined
+            && (window.frameElement.containerPanel.ownerCt.ownerCt.menuDelete.disabled === false || window.frameElement.containerPanel.ownerCt.ownerCt.menuAbort.disabled === false))
+            YZSoft.TOPCO.btnDelete.classList.remove('d-none');
 
         if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
