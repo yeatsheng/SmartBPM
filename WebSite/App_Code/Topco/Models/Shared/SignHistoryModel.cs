@@ -31,7 +31,7 @@ public class SignHistoryVM
     public string ExtraSignName { get; set; }
     public string SelAction { get; set; }
     public string ExtraSelAction { get; set; }
-    public DateTime FinishAt { get; set; }
+    public DateTime? FinishAt { get; set; }
     public string IsReject { get; set; }
     public string IsAgent { get; set; }
     public string Comments { get; set; }
@@ -56,4 +56,6 @@ public class SignHistoryVM
             return !string.IsNullOrEmpty(ExtraSignName) && IsAgent != "Y";
         }
     }
+    public string RecedeFromStep { get; set; }
+    public string StepID { get; set; }
 }

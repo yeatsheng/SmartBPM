@@ -50,4 +50,6 @@
         </table>
     </div>
 </div>
-
+<script type="text/javascript">
+    TOPCO.RecedeStep = '<%= RecedeStep %>';
+</script>

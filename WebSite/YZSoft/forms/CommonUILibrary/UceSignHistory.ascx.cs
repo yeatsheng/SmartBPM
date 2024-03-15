@@ -14,6 +14,10 @@ using Topco.Utility.Services.Common;
 public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserControl
 {
     public Dictionary<string, string> ChtLangDic { get; set; }
+    /// <summary>
+    /// 退件關卡
+    /// </summary>
+    public string RecedeStep { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         SetLangs();
@@ -28,7 +32,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            select ow.DisplayName as 'SignName',
 		            case when s.SelAction is null then '處理中' when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then '退件' when s.SelAction = 'sysDirectSend' then '直送' when s.SelAction ='sysDelete' then '刪除' when CHARINDEX('sys',s.SelAction) = 0 then s.SelAction else null end as 'SelAction',
 		            CONVERT(char(16),s.FinishAt,120) as 'FinishAt',s.Comments,s.RisedConsignID,s.BelongConsignID,ROW_NUMBER() OVER(ORDER BY isnull(s.FinishAt,getdate())) as 'rid',s.TaskID,s.NodeName,s.AgentAccount,s.ConsignOwnerAccount,ow.Account as 'SignAccount',s.StepID,s.OwnerAccount,
-		            case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject'
+		            case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject',s.RecedeFromStep
 	            from BPMDB.dbo.BPMInstProcSteps s
 	            left join BPMDB.dbo.BPMSysUsers ow on ow.Account = ISNULL(s.ConsignOwnerAccount,ISNULL(s.AgentAccount,s.OwnerAccount))
 	            where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa'
@@ -39,7 +43,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
             )
             select t.SignName, case when t.AgentAccount is not null and t.ConsignOwnerAccount is null then '(&代理&:&'+ori.DisplayName+'&)' when LEN(ISNULL(t.BelongConsignID,'')) > 0 then '加簽& by &'+ct.SignName else null end as 'ExtraSignName',
 	            case when t.SelAction='送件' and t.rid = (select count(*) as 'total' from t) then '歸檔' when t.SelAction = '送件' and p.IsPass = 'Y' then '跳關' when t.SelAction = '送件' and t.rid > 1 and t.NodeName <> '開始' then '同意' else t.SelAction end as 'SelAction',case when t.RisedConsignID is null then null else '(&加簽&)' end as 'ExtraSelAction',
-	            t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent'
+	            t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent',t.RecedeFromStep,t.StepID
             from t
             inner join BPMDB.dbo.BPMInstTasks tk on tk.TaskID = t.TaskID
             left join t as ct on t.BelongConsignID = ct.RisedConsignID
@@ -54,6 +58,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 var data = ee.Query<SignHistoryVM>(sql, sqlParams);
+
+                var runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && !string.IsNullOrEmpty(x.RecedeFromStep));
+                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).RecedeFromStep;
 
                 foreach (var item in data)
                 {
