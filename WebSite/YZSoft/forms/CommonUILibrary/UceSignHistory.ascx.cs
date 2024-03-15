@@ -60,7 +60,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                 var data = ee.Query<SignHistoryVM>(sql, sqlParams);
 
                 var runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && !string.IsNullOrEmpty(x.RecedeFromStep));
-                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).RecedeFromStep;
+                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;
 
                 foreach (var item in data)
                 {
