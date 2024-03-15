@@ -1724,7 +1724,7 @@ function ChangeReportData() {
     debugger;
     console.log(JSON.stringify(postdata));
 
-    /*var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');*/
+    var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');
 
     //if (resultData !== null) {
     //    if (resultData.success == true) $('#lblResult span').text(validateMsg['ExecSucceed']);
@@ -1785,6 +1785,7 @@ function GetChangeReportData() {
                             ChangedWorkType: d2["NewWorkType"],
                             ChangedWorkHour: d2["ChangeData3"]
                         }
+                        ChangeReportItems.push(reportitems);
                         break;
                     case '6':
                         ChangeReportContent = {
@@ -1811,7 +1812,8 @@ function GetChangeReportData() {
                 }
             }
         }
-        ChangeReportItems.push(reportitems);
+        if (ChangeReportItems.length === 0)
+            ChangeReportItems.push(reportitems);
         ChangeReportProject.ChangeReportItems = ChangeReportItems;
         Object.entries(ChangeReportProject).forEach(([key, value]) => { ChangeReportDate[key] = value });
         Object.entries(ChangeReportContent).forEach(([key, value]) => { ChangeReportDate[key] = value });
@@ -1867,6 +1869,7 @@ function GetChangeZReportData() {
                             ChangedWorkType: d2["NewWorkType"],
                             ChangedWorkHour: d2["ChangeData3"]
                         }
+                        ChangeReportItems.push(reportitems);
                         break;
                     case '6':
                         ChangeReportContent = {
@@ -1893,7 +1896,8 @@ function GetChangeZReportData() {
                 }
             }
         }
-        ChangeReportItems.push(reportitems);
+        if (ChangeReportItems.length === 0)
+            ChangeReportItems.push(reportitems);
         ChangeReportProject.ChangeReportItems = ChangeReportItems;
         Object.entries(ChangeReportProject).forEach(([key, value]) => { ChangeReportDate[key] = value });
         Object.entries(ChangeReportContent).forEach(([key, value]) => { ChangeReportDate[key] = value });
