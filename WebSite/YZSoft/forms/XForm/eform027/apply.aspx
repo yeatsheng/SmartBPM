@@ -54,15 +54,15 @@
         lblPreFormInstId3Value2.Text = PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2", "客訴處理記錄表。");
 
 
-        //System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
-        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");//2024 test
+        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
+        //System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");//2024 test
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
             item.Attributes["Type"] = row["type"].ToString();
             ddlPreFormInstId.Items.Add(item);
         }
-        ddlPreFormInstId.Items.Insert(0, new ListItem(PageLangs.Get("eform027_lblFlowTypeTitle", "請選擇..."), ""));
+        ddlPreFormInstId.Items.Insert(0, new ListItem(PageLangs.Get("eform027_ddlPreFormInstId", "請選擇..."), ""));
 
         ////2.2.資料來源區塊////
         #region 資料來源區塊
@@ -79,15 +79,15 @@
         rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "W5"), "待驗移退"), "W5"));
         hidTransTypeName.XDataBind = hidTransTypeName.GetBPMBindingString(masterTable);
 
-        lblDocTitle.Text = PageLangs.Get("eform027_lblDocTypeTitle", "來源單號");
+        lblDocTitle.Text = PageLangs.Get("eform027_lblDocTitle", "來源單號");
 
-        lblDocNoTitle.Text = PageLangs.Get("eform027_lblTransTypeTitle", "單號：");
+        lblDocNoTitle.Text = PageLangs.Get("eform027_lblDocNoTitle", "單號：");
         lblDocNo.XDataBind = lblDocNo.GetBPMBindingString(masterTable);
 
-        lblDocNosTitle.Text = PageLangs.Get("eform027_lblTransTypeTitle", "序號：");
+        lblDocNosTitle.Text = PageLangs.Get("eform027_lblDocNosTitle", "序號：");
         lblDocNos.XDataBind = lblDocNos.GetBPMBindingString(masterTable);
 
-        lblDocTypeTitle.Text = PageLangs.Get("eform027_lblTransTypeTitle", "單別：");
+        lblDocTypeTitle.Text = PageLangs.Get("eform027_lblDocTypeTitle", "單別：");
         lblDocType.XDataBind = lblDocType.GetBPMBindingString(masterTable);
 
         lblRtnMemoTitle.Text = PageLangs.Get("eform027_lblRtnMemoTitle", "原因");
@@ -113,6 +113,10 @@
 
         atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode);
         atcCustomer.DataBind();
+        foreach (AutoCompleteColumn column in atcCustomer.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform027_atcCustomer_{0}", column.BaseFieldName), column.Title);
+        }
 
         lblPoNoTitle.Text = PageLangs.Get("eform027_lblPoNoTitle", "客戶PO NO");
         txtPoNo.XDataBind = txtPoNo.GetBPMBindingString(masterTable);
@@ -123,6 +127,10 @@
 
         atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode);
         atcProduct.DataBind();
+        foreach (AutoCompleteColumn column in atcProduct.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform027_atcProduct_{0}", column.BaseFieldName), column.Title);
+        }
 
         lblInvoiceTitle.Text = PageLangs.Get("eform027_lblInvoiceTitle", "發票號碼");
         txtInvoice.XDataBind = txtInvoice.GetBPMBindingString(masterTable);
@@ -147,7 +155,10 @@
 
         atcSupplier.DataSource = srv.GetSupplierData(LoginUser.CoCode);
         atcSupplier.DataBind();
-
+        foreach (AutoCompleteColumn column in atcSupplier.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform027_atcSupplier_{0}", column.BaseFieldName), column.Title);
+        }
 
         lblProductClassTitle.Text = PageLangs.Get("eform027_lblProductClassTitle", "品管分類");
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
@@ -221,7 +232,7 @@
 
         //2.6.第三階段結案確認區塊
         txtCloseCase.XDataBind = txtCloseCase.GetBPMBindingString(masterTable);
-         
+
 
         if (Request["tid"] != null)
         {
@@ -408,8 +419,8 @@
                                 <cc1:AutoComplete ID="atcCustomer" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcCustomerValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="100px" Title="客戶代碼" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="客戶名稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="客戶代碼" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="130px" Title="客戶名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <%--   <aspxform:XTextBox ID="hidCustomerCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -437,7 +448,9 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <%--<aspxform:XTextBox ID="hidProductNo" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
+                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox> 
+                                <aspxform:XTextBox ID="hidProductClass" runat="server" HiddenInput="true"></aspxform:XTextBox> 
+                                <aspxform:XTextBox ID="hidProductClassName" runat="server" HiddenInput="true"></aspxform:XTextBox> 
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
@@ -487,7 +500,7 @@
                                 <cc1:AutoComplete ID="atcSupplier" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcSupplierValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="100px" Title="供應商代碼" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="供應商代碼" />
                                         <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="供應商名稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
@@ -501,7 +514,7 @@
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <div class="container pl-0">
                                     <div class="row">
-                                        <div class="col-auto  text-break">
+                                        <div class="col-auto  text-break pr-0">
                                             <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-auto  text-break">
@@ -509,7 +522,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-auto  text-break">
+                                        <div class="col-auto  text-break pr-0">
                                             <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                         <div class="col-auto  text-break">

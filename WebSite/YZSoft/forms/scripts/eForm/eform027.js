@@ -19,10 +19,15 @@
         //TOPCO.setFormValue('FRM027', 'DocNos', '00'); //2024 test
         //TOPCO.setFormValue('FRM027', 'DocType', 'CA'); //2024 test
 
-
         //取得radioButton 客訴狀況分類(請3擇1)
         TOPCO.setFormValue('FRM027', 'FlowType', getCheckBoxValues('rblFlowType'));
 
+        //解決自動完成在送出後會唯讀的情況
+        if (frm027 != null) {
+            frm027['ProductName'] = $('#lblProductName span').text();
+            frm027['ProductClass'] = $('#lblProductClass span').text();
+            frm027['ProductClassName'] = $('#lblProductClassName span').text();
+        }
 
         //取得checkbox 產品品質 選項值，以「,」間隔開
         TOPCO.setFormValue('FRM027', 'ProductQuality', getCheckBoxValues('chkProductQuality'));
@@ -94,11 +99,16 @@ function validation(data) {
     $("div[id=lblSupplierTitle]").find('span').removeClass('font-red');
 
     $("div[id=lblProductQualityTitle]").find('span').removeClass('font-red');
+    $("#chkProductQualityValue4Title").removeClass('font-red');
     $("div[id=lblWorkQualityTitle]").find('span').removeClass('font-red');
+    $("#chkWorkQualityValue4Title").removeClass('font-red');
     $("div[id=lblDeliveryIssueTitle]").find('span').removeClass('font-red');
+    $("#chkDeliveryIssueValue4Title").removeClass('font-red');
     $("div[id=lblPoorServiceTitle]").find('span').removeClass('font-red');
+    $("#chkPoorServiceValue4Title").removeClass('font-red');
 
     $("div[id=lblIsCarTitle]").find('span').removeClass('font-red');
+    $("div[id=lblCarNoTitle]").find('span').removeClass('font-red');
 
     $("div[id=lblStage1Title]").find('span').removeClass('font-red');
     $("div[id=lblOrderDisposalTitle]").find('span').removeClass('font-red');
@@ -161,13 +171,13 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！
-        //} else if ($('#hidBpStation').val() == '' && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
-        //    msg += (validateMsg['lblProductClassValue'] + '\n');
-        //    result = false;
-        //    //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
-        //    $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
-        //    if (msg != '') alert(msg);
-        //    return result;
+        } else if ($('#hidBpStation').val() == '' && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
+            msg += (validateMsg['lblProductClassValue'] + '\n');
+            result = false;
+            //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
+            $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return result;
         //發票號碼為必填！
     } else if ($('#hidBpStation').val() == '' && frm027['Invoice'] == '') {
         msg += (validateMsg['txtInvoiceValue'] + '\n');
@@ -202,10 +212,10 @@ function validation(data) {
         $("div[id=lblProductQualityTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ($('#hidBpStation').val() == '' && Array("4").indexOf(frm027['ProductQuality']) != -1 && frm027['ProductQualityDesc'] == '') { //產品品質//[{欄位名稱}] 請填寫其他原因！
+    } else if ($('#hidBpStation').val() == '' && ['4'].some(value => frm027['ProductQuality'].includes(value)) && frm027['ProductQualityDesc'] == '') { //產品品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblProductQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
-        $("div[id=lblProductQualityTitle]").find('span').addClass('font-red');
+        $("#chkProductQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if ($('#hidBpStation').val() == '' && frm027['WorkQuality'] == '') { //作業品質//[客訴原因] 請至少點選一個！
@@ -214,10 +224,10 @@ function validation(data) {
         $("div[id=lblWorkQualityTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ($('#hidBpStation').val() == '' && Array("4").indexOf(frm027['WorkQuality']) != -1 && frm027['WorkQualityDesc'] == '') { //作業品質//[{欄位名稱}] 請填寫其他原因！
+    } else if ($('#hidBpStation').val() == '' && ['4'].some(value => frm027['WorkQuality'].includes(value)) && frm027['WorkQualityDesc'] == '') { //作業品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblWorkQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
-        $("div[id=lblWorkQualityTitle]").find('span').addClass('font-red');
+        $("#chkWorkQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if ($('#hidBpStation').val() == '' && frm027['DeliveryIssue'] == '') { //交期問題//[客訴原因] 請至少點選一個！
@@ -226,10 +236,10 @@ function validation(data) {
         $("div[id=lblDeliveryIssueTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ($('#hidBpStation').val() == '' && Array("4").indexOf(frm027['DeliveryIssue']) != -1 && frm027['DeliveryIssueDesc'] == '') { //交期問題//[{欄位名稱}] 請填寫其他原因！
+    } else if ($('#hidBpStation').val() == '' && ['4'].some(value => frm027['DeliveryIssue'].includes(value)) && frm027['DeliveryIssueDesc'] == '') { //交期問題//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblDeliveryIssueTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
-        $("div[id=lblDeliveryIssueTitle]").find('span').addClass('font-red');
+        $("#chkDeliveryIssueValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if ($('#hidBpStation').val() == '' && frm027['PoorService'] == '') { //服務不良//[客訴原因] 請至少點選一個！
@@ -238,10 +248,10 @@ function validation(data) {
         $("div[id=lblPoorServiceTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ($('#hidBpStation').val() == '' && Array("4").indexOf(frm027['PoorService']) != -1 && frm027['PoorServiceDesc'] == '') { //服務不良//[{欄位名稱}] 請填寫其他原因！
+    } else if ($('#hidBpStation').val() == '' && ['4'].some(value => frm027['PoorService'].includes(value)) && frm027['PoorServiceDesc'] == '') { //服務不良//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblPoorServiceTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
-        $("div[id=lblPoorServiceTitle]").find('span').addClass('font-red');
+        $("#chkPoorServiceValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //矯正措施要求單為必填！
@@ -256,7 +266,7 @@ function validation(data) {
     else if ($('#hidBpStation').val() == '' && frm027['IsCar'] == '1' && frm027['CarNo'] == '') { //請輸入矯正措施要求單(CAR)單號！
         msg += (validateMsg['lblIsCarTitleValue'] + '\n');
         result = false;
-        $("div[id=lblIsCarTitle]").find('span').addClass('font-red');
+        $("div[id=lblCarNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     }
@@ -308,14 +318,14 @@ function validation(data) {
     //第一階段受理情況說明區塊End
     //2.5.	第二階段提出矯正與預防措施區塊
     //公司為必填！
-    else if ($('#hidBpStation').val() == '' && Array('2', '3').indexOf(frm027['FlowType']) != -1 && frm027['Precaution'] == '') {
+    else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'].includes(value)) && frm027['Precaution'] == '') {
         msg += (validateMsg['txtPrecautionValue'] + '\n');
         result = false;
         $("div[id=lblPrecautionTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //供應商為必填！
-    } else if ($('#hidBpStation').val() == '' && Array('2', '3').indexOf(frm027['FlowType']) != -1 && frm027['PrecautionSupplier'] == '') {
+    } else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'].includes(value)) && frm027['PrecautionSupplier'] == '') {
         msg += (validateMsg['txtPrecautionSupplierValue'] + '\n');
         result = false;
         $("div[id=lblPrecautionSupplierTitle]").find('span').addClass('font-red');
@@ -325,7 +335,7 @@ function validation(data) {
     //2.6.	第三階段結案確認區塊
     //第二階段提出矯正與預防措施區塊End
     //結案確認為必填！
-    else if ($('#hidBpStation').val() == '' && Array('3').indexOf(frm027['FlowType']) != -1 && frm027['CloseCase'] == '') {
+    else if ($('#hidBpStation').val() == '' && ['3'].some(value => frm027['FlowType'].includes(value)) && frm027['CloseCase'] == '') {
         msg += (validateMsg['txtCloseCaseValue'] + '\n');
         result = false;
         $("div[id=lblStage3Title2]").find('span').addClass('font-red');
@@ -393,10 +403,10 @@ function FlowTypeUI() {
         $('#txtCloseCase textarea').prop('disabled', true);
 
         //1.1.5.C – 發起人_一般客訴處理“第二階段提出矯正與預防措施區塊”
-        if (Array("C").indexOf($('#hidBpStation').val()) != -1) {
+        if ($('#hidBpStation').val() == 'C') {
             $('#txtPrecaution textarea').prop('disabled', false);
             $('#txtPrecautionSupplier textarea').prop('disabled', false);
-        } else if (Array("F").indexOf($('#hidBpStation').val()) != -1) {
+        } else if ($('#hidBpStation').val() == 'F') {
             $('#txtCloseCase textarea').prop('disabled', false);
         }
 
@@ -420,7 +430,7 @@ function FlowTypeUI() {
         $('#txtCloseCase textarea').prop('disabled', true);
 
         //1.1.7.	F – 發起人_客訴受理時並同取矯正與預防措施之資訊 	填寫“第三階段結案確認區塊”
-        if (Array("F").indexOf($('#hidBpStation').val()) != -1) {
+        if ($('#hidBpStation').val() == 'F') {
             $('#txtCloseCase textarea').prop('disabled', false);
         }
     } else if (val == '3') {
@@ -494,8 +504,9 @@ function atcProductValueChange(e, row, text) {
     var $this = $('#' + e.target.id).closest('#divAtcProduct');
     if (row != null) {
         $('#hidProductNo input').val(row.ITEMNO);//料號
-        $('#lblProductName span').text(row.ITEMDESC1);//品名
         $('#txtWhUnit input').val(row.WHUNIT);//單位
+
+        $('#lblProductName span').text(row.ITEMDESC1);//品名
         $('#lblProductClass span').text(row.PRODUCTCLASS);//品管分類
         $('#lblProductClassName span').text(row.PRODUCTCLASSNAME);//品管分類名稱
     } else {
@@ -718,7 +729,7 @@ function batchInit() {
 function initCheckBox() {
     var disabledType = true;//預設全鎖定
     //退件鎖定
-    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊關卡解鎖
+    if (['C', 'F'].some(value => $('#hidBpStation').val().includes(value))) {//特殊關卡解鎖
         disabledType = false;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
@@ -791,7 +802,7 @@ function initCheckboxValue(data, name, txtID, disabledType) {
 function initRadioButton() {
     var disabledType = true;//預設全鎖定
     //退件鎖定
-    if (Array("C", "F").indexOf($('#hidBpStation').val()) != -1) {//特殊關卡解鎖
+    if (['C', 'F'].some(value => $('#hidBpStation').val().includes(value))) {//特殊關卡解鎖
         disabledType = false;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
@@ -837,36 +848,36 @@ function initReturnSteps() {
     var start = ['退回發起人', '开始', 'Start'];//開始節點
 
     //E-會簽人員：設為C、D-階層主管：設為C
-    if (Array("E", 'D').indexOf($('#hidBpStation').val()) != -1) {
+    if (['E', 'D'].some(value => $('#hidBpStation').val().includes(value))) {
         setReturnSteps(['C'], ['C']);
 
         //H - 品管：
-    } else if (Array("H").indexOf($('#hidBpStation').val()) != -1) {
+    } else if (['H'].some(value => $('#hidBpStation').val().includes(value))) {
         //- C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
         if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
         //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
         else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
 
         //I - 品管階層主管：
-    } else if (Array("I").indexOf($('#hidBpStation').val()) != -1) {
+    } else if (['I'].some(value => $('#hidBpStation').val().includes(value))) {
         //  - C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
         if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
         //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
         else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
 
         //G - 階層主管：設為F
-    } else if (Array("G").indexOf($('#hidBpStation').val()) != -1) {
+    } else if (['G'].some(value => $('#hidBpStation').val().includes(value))) {
         setReturnSteps(['F'], ['F']);
 
         //J - 品管：
-    } else if (Array("J").indexOf($('#hidBpStation').val()) != -1) {
+    } else if (['J'].some(value => $('#hidBpStation').val().includes(value))) {
         // - Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
         // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         else if (FlowType != '3') { setReturnSteps(start.concat('F'), ['F']); }
 
         //K - 品管階層主管：
-    } else if (Array("K").indexOf($('#hidBpStation').val()) != -1) {
+    } else if (['K'].some(value => $('#hidBpStation').val().includes(value))) {
         //-	Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
         // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
