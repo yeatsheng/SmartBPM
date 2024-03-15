@@ -7,51 +7,49 @@
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
     <div class="col-10 ContentB BrText TBContent">
-        <aspxform:XSignTrace ID="XSignTrace1" runat="server" BorderColor="#dcdcdc" BorderWidth="1" Width="650px" />
+        <table class="SignTraceDefault" style="display: table;">
+            <thead>
+                <tr class="HeaderRow">
+                    <td class="NoColumn" style="display: none;"></td>
+                    <td class="StepNameColumn" style="display: none;"></td>
+                    <td class="SignColumn">
+                        <div><%= PageLangs.Get("sign","簽名") %></div>
+                    </td>
+                    <td class="ActionColumn">
+                        <div><%= PageLangs.Get("action","動作") %></div>
+                    </td>
+                    <td class="DateColumn">
+                        <div><%= PageLangs.Get("historydate","日期") %></div>
+                    </td>
+                    <td class="CommentsColumn">
+                        <div><%= PageLangs.Get("Memo","備註") %></div>
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <asp:Repeater ID="rpSigns" runat="server">
+                    <ItemTemplate>
+                        <tr class="DataRow<%# string.IsNullOrEmpty(Convert.ToString(DataBinder.Eval(Container.DataItem, "FinishAt"))) ? " Running table-warning" : "" %>">
+                            <td class="NoCell" style="display: none;"><%# DataBinder.Eval(Container.DataItem, "rid") %></td>
+                            <td class="StepNameCell" style="display: none;"><%# DataBinder.Eval(Container.DataItem, "NodeName") %></td>
+                            <td class="SignCell">
+                                <%# DataBinder.Eval(Container.DataItem, "SignName") %>
+                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowAgentExtraSignName")) ? string.Format("<span class=\"Owner\">{0}</span>",DataBinder.Eval(Container.DataItem, "ExtraSignName")) : "" %>
+                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowCoSignExtraSignName")) ? string.Format("<div>{0}</div>",DataBinder.Eval(Container.DataItem, "ExtraSignName")) :"" %>                                                               
+                            </td>
+                            <td class="ActionCell <%# Convert.ToString(DataBinder.Eval(Container.DataItem, "IsReject")) == "Y" ? "reject" : "" %>">
+                                <%# DataBinder.Eval(Container.DataItem, "SelAction") %>
+                                <div><%# DataBinder.Eval(Container.DataItem, "ExtraSelAction") %></div>
+                            </td>
+                            <td class="DateCell"><%# DataBinder.Eval(Container.DataItem, "FormatFinishAt") %></td>
+                            <td class="CommentsCell"><%# DataBinder.Eval(Container.DataItem, "Comments") %></td>
+                        </tr>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </tbody>
+        </table>
     </div>
 </div>
-<script>
-    TOPCO.FnsReady.push(function () {
-        var $tableSign = $('table.SignTraceDefault');
-        $tableSign.find('td.NoCell').hide();
-        $tableSign.find('td.StepNameCell').hide();
-        $tableSign.find('td.NoColumn').hide();
-        $tableSign.find('td.StepNameColumn').hide();
-
-        if ($tableSign.find('.DataRow').length === 0) {
-            $('#divSignHistory').hide();
-            return;
-        }
-
-        var $trHistory = $('table.SignTraceDefault tr.DataRow');
-
-        $trHistory.remove();
-        debugger;
-        matchHumanAction = ['送件', '瞭解', '上呈', '退回', 'Return', '撤回', 'AGREE', 'Send Back','Direct Send','直送'];
-        $trHistory.sort(function (a, b) {
-
-            var x = $(a).find('td.DateCell').html();
-            var y = $(b).find('td.DateCell').html();
-
-            if ($(a).find('td.DateCell').html() == '&nbsp;') return 1;
-
-            if ($(b).find('td.DateCell').html() == '&nbsp;') return -1;
-
-            if ($(a).find('td.DateCell').html() == $(b).find('td.DateCell').html()) return 0;
-
-            return $(a).find('td.DateCell').html() > $(b).find('td.DateCell').html() ? 1 : -1;
-        }).each(function (index, dom) {
-            $('table.SignTraceDefault tbody').append(dom);
-
-            var $dom = $(dom)
-            if ($dom.hasClass('Running') === true) {
-                $dom.addClass('table-warning');
-                return;
-            }
-          
-            if (matchHumanAction.filter(function (m) { return $dom.find('td.ActionCell').html().indexOf(m) >= 0 }).length == 0) {
-                $dom.hide()
-            }
-        })
-    });
+<script type="text/javascript">
+    TOPCO.RecedeStep = '<%= RecedeStep %>';
 </script>
