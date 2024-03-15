@@ -149,6 +149,7 @@
         if (Request["pid"] == null)
         {
             uceFormComment.Visible = false;
+            uceFormApply.HasSave = false;
         }
     }
 </script>
