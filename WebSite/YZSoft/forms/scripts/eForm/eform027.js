@@ -171,13 +171,13 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！
-        } else if ($('#hidBpStation').val() == '' && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
-            msg += (validateMsg['lblProductClassValue'] + '\n');
-            result = false;
-            //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
-            $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return result;
+    } else if ($('#hidBpStation').val() == '' && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
+        msg += (validateMsg['lblProductClassValue'] + '\n');
+        result = false;
+        //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
+        $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
         //發票號碼為必填！
     } else if ($('#hidBpStation').val() == '' && frm027['Invoice'] == '') {
         msg += (validateMsg['txtInvoiceValue'] + '\n');
@@ -318,14 +318,14 @@ function validation(data) {
     //第一階段受理情況說明區塊End
     //2.5.	第二階段提出矯正與預防措施區塊
     //公司為必填！
-    else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'].includes(value)) && frm027['Precaution'] == '') {
+    else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'] == value) && frm027['Precaution'] == '') {
         msg += (validateMsg['txtPrecautionValue'] + '\n');
         result = false;
         $("div[id=lblPrecautionTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //供應商為必填！
-    } else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'].includes(value)) && frm027['PrecautionSupplier'] == '') {
+    } else if ($('#hidBpStation').val() == '' && ['2', '3'].some(value => frm027['FlowType'] == value) && frm027['PrecautionSupplier'] == '') {
         msg += (validateMsg['txtPrecautionSupplierValue'] + '\n');
         result = false;
         $("div[id=lblPrecautionSupplierTitle]").find('span').addClass('font-red');
@@ -335,7 +335,7 @@ function validation(data) {
     //2.6.	第三階段結案確認區塊
     //第二階段提出矯正與預防措施區塊End
     //結案確認為必填！
-    else if ($('#hidBpStation').val() == '' && ['3'].some(value => frm027['FlowType'].includes(value)) && frm027['CloseCase'] == '') {
+    else if ($('#hidBpStation').val() == '' && ['3'].some(value => frm027['FlowType'] == value) && frm027['CloseCase'] == '') {
         msg += (validateMsg['txtCloseCaseValue'] + '\n');
         result = false;
         $("div[id=lblStage3Title2]").find('span').addClass('font-red');
@@ -729,7 +729,7 @@ function batchInit() {
 function initCheckBox() {
     var disabledType = true;//預設全鎖定
     //退件鎖定
-    if (['C', 'F'].some(value => $('#hidBpStation').val().includes(value))) {//特殊關卡解鎖
+    if (['C', 'F'].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖
         disabledType = false;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
@@ -801,15 +801,20 @@ function initCheckboxValue(data, name, txtID, disabledType) {
 //初始化RadioButton
 function initRadioButton() {
     var disabledType = true;//預設全鎖定
+    var flowTypeDisabled = true;
     //退件鎖定
-    if (['C', 'F'].some(value => $('#hidBpStation').val().includes(value))) {//特殊關卡解鎖
+    if (['C', 'F'].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖
         disabledType = false;
+        flowTypeDisabled = true;
     } else if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
+        flowTypeDisabled = false;
     }
+    console.log('initRadioButton:' + disabledType);
+    console.log('flowTypeDisabled:' + flowTypeDisabled);
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
-        initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', disabledType);
+        initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', flowTypeDisabled);
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].IsCar, 'rblIsCar', disabledType);
         if (agent.FormTablesByName['FRM027'].Rows[0].IsCar != null) {
@@ -848,36 +853,36 @@ function initReturnSteps() {
     var start = ['退回發起人', '开始', 'Start'];//開始節點
 
     //E-會簽人員：設為C、D-階層主管：設為C
-    if (['E', 'D'].some(value => $('#hidBpStation').val().includes(value))) {
+    if (['E', 'D'].some(value => $('#hidBpStation').val() == value)) {
         setReturnSteps(['C'], ['C']);
 
         //H - 品管：
-    } else if (['H'].some(value => $('#hidBpStation').val().includes(value))) {
+    } else if (['H'].some(value => $('#hidBpStation').val() == value)) {
         //- C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
         if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
         //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
         else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
 
         //I - 品管階層主管：
-    } else if (['I'].some(value => $('#hidBpStation').val().includes(value))) {
+    } else if (['I'].some(value => $('#hidBpStation').val() == value)) {
         //  - C：若“客訴狀況分類”為“一般客訴處理(1)”，設為預設值
         if (FlowType == '1') { setReturnSteps(start.concat('C'), ['C']); }
         //-	Start：若“客訴狀況分類”為“客訴受理時並同取具矯正與預防措施之資訊(2)”，設為預設值
         else if (FlowType == '2') { setReturnSteps(start.concat('C'), start); }
 
         //G - 階層主管：設為F
-    } else if (['G'].some(value => $('#hidBpStation').val().includes(value))) {
+    } else if (['G'].some(value => $('#hidBpStation').val() == value)) {
         setReturnSteps(['F'], ['F']);
 
         //J - 品管：
-    } else if (['J'].some(value => $('#hidBpStation').val().includes(value))) {
+    } else if (['J'].some(value => $('#hidBpStation').val() == value)) {
         // - Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
         // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         else if (FlowType != '3') { setReturnSteps(start.concat('F'), ['F']); }
 
         //K - 品管階層主管：
-    } else if (['K'].some(value => $('#hidBpStation').val().includes(value))) {
+    } else if (['K'].some(value => $('#hidBpStation').val() == value)) {
         //-	Start：若“客訴狀況分類”為“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
         if (FlowType == '3') { setReturnSteps(start.concat('C'), start); }
         // - F：若“客訴狀況分類”非“本客訴事件已發送【客訴處理記錄表】(3)”，設為預設值
