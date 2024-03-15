@@ -1,7 +1,9 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UceSignHistory.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UceSignHistory" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
-
+<script type="text/javascript">
+    TOPCO.RecedeStep = '<%= RecedeStep %>';
+</script>
 <div class="row TBborder" id="divSignHistory">
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
@@ -50,6 +52,3 @@
         </table>
     </div>
 </div>
-<script type="text/javascript">
-    TOPCO.RecedeStep = '<%= RecedeStep %>';
-</script>
