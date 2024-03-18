@@ -75,7 +75,7 @@ public class FRM027Service
     public string GetDeptSecretaryNo(Form027Data formData)
     {
         List<string> Users = new List<string>();
-        Users = GetDeptSecretaryNoData(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        Users = GetDeptSecretaryNoData(formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
 
         var nextUsers = string.Join(";", Users.ToArray());
 
@@ -107,7 +107,7 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationI(Form027Data formData) 
+    public string GetAllUsersInStationI(Form027Data formData)
     {
         BPMService bpmService = new BPMService();
         var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
@@ -211,7 +211,7 @@ public class FRM027Service
     /// <param name="cocode"></param>
     /// <param name="deptno"></param>
     /// <returns></returns>
-    public List<string> GetDeptSecretaryNoData(string cocode, string deptno)
+    public List<string> GetDeptSecretaryNoData(string applyEmpNo, string cocode, string deptno)
     {
         List<string> listResult = new List<string>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -250,6 +250,7 @@ public class FRM027Service
                                     ");
                 listResult = ee.Query<string>(sql, sqlParams).ToList();
             }
+            if (listResult.Count == 0) listResult.Add(applyEmpNo);
 
         }
 
@@ -819,7 +820,7 @@ public class FRM027Service
 
         return dtResult;
     }
-     
+
     #endregion
 
 

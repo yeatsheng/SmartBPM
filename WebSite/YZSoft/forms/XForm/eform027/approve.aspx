@@ -72,7 +72,6 @@
 
 
         System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
-        //System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");//2024 test
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
@@ -266,113 +265,18 @@
         txtCloseCase.XDataBind = txtCloseCase.GetBPMBindingString(masterTable);
         uctCloseCase.XDataBind = uctCloseCase.GetBPMBindingString(masterTable);
 
-        #endregion
+        #endregion 
 
-        #region 2024 控制C、F關卡與其他關卡的讀寫關係
-        if (Array.IndexOf(new string[] { "C", "F" }, GetBPstation()) != -1)
-        {
-            //受理日期
-            lblComplainDate.Visible = false;
-            dtpComplainDate.Visible = true;
-            //受理方式
-            lblComplainWayName.Visible = false;
-            ddlComplainWay.Visible = true;
-            hidComplainWayName.HiddenExpress = string.Format("javascript('ComplainWayValueChange',{0})", ddlComplainWay.XDataBind);
-            //客戶名稱
-            lblCustomerName.Visible = false;
-            atcCustomer.Visible = true;
-            //客戶PO NO
-            lblPoNo.Visible = false;
-            txtPoNo.Visible = true;
-            //料號
-            lblProductNo.Visible = false;
-            atcProduct.Visible = true;
-            //發票號碼
-            lblInvoice.Visible = false;
-            txtInvoice.Visible = true;
-            //銷售方式
-            lblSalesTypeName.Visible = false;
-            ddlSalesType.Visible = true;
-            hidSalesTypeName.HiddenExpress = string.Format("javascript('SalesTypeValueChange',{0})", ddlSalesType.XDataBind);
-            //內部PO NO
-            lblTscPoNo.Visible = false;
-            txtTscPoNo.Visible = true;
-            //供應商
-            lblSupplierName.Visible = false;
-            atcSupplier.Visible = true;
-            //單號：
-            lblCarNo.Visible = false;
-            txtCarNo.Visible = true;
-            //第一階段受理情況說明區塊
-            uctAnomaly.Visible = false;
-            txtAnomaly.Visible = true;
-            lblQty.Visible = false;
-            txtQty.Visible = true;
-            lblWhUnit.Visible = false;
-            txtWhUnit.Visible = true;
-            lblQtyDesc.Visible = false;
-            txtQtyDesc.Visible = true;
-        }
-        else
-        {
-            //受理日期
-            lblComplainDate.Visible = true;
-            dtpComplainDate.Visible = false;
-            //受理方式
-            lblComplainWayName.Visible = true;
-            ddlComplainWay.Visible = false;
-            //客戶名稱
-            lblCustomerName.Visible = true;
-            atcCustomer.Visible = false;
-            //客戶PO NO
-            lblPoNo.Visible = true;
-            txtPoNo.Visible = false;
-            //料號
-            lblProductNo.Visible = true;
-            atcProduct.Visible = false;
-            //發票號碼
-            lblInvoice.Visible = true;
-            txtInvoice.Visible = false;
-            //銷售方式
-            lblSalesTypeName.Visible = true;
-            ddlSalesType.Visible = false;
-            //內部PO NO
-            lblTscPoNo.Visible = true;
-            txtTscPoNo.Visible = false;
-            //供應商
-            lblSupplierName.Visible = true;
-            atcSupplier.Visible = false;
-            //單號：
-            lblCarNo.Visible = true;
-            txtCarNo.Visible = false;
-            //第一階段受理情況說明區塊
-            uctAnomaly.Visible = true;
-            txtAnomaly.Visible = false;
-            lblQty.Visible = true;
-            txtQty.Visible = false;
-            lblWhUnit.Visible = true;
-            txtWhUnit.Visible = false;
-            lblQtyDesc.Visible = true;
-            txtQtyDesc.Visible = false;
-            hidQty.XDataBind = hidQty.GetBPMBindingString(masterTable);
-            lblQty.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidQty.XDataBind);
-        }
-        #endregion
+        hidComplainWayName.HiddenExpress = string.Format("javascript('ComplainWayValueChange',{0})", ddlComplainWay.XDataBind);
+        hidSalesTypeName.HiddenExpress = string.Format("javascript('SalesTypeValueChange',{0})", ddlSalesType.XDataBind);
+        hidQty.XDataBind = hidQty.GetBPMBindingString(masterTable);
+        lblQty.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidQty.XDataBind);
 
         #region 2024 控制會簽人員、附加檔案、第二階段、第三階段
         //簽核頁預設都唯讀
         ucSelectCoSign.ReadOnly = true;//會簽人員-1
         ucSelectCoSign2.ReadOnly = true;//包含F-發起人關閉
         uceFormFileUpload.ReadOnly = true;//附加檔案
-
-        //預設第二階段都是關閉填寫
-        uctPrecaution.Visible = true;
-        uctPrecautionSupplier.Visible = true;
-        txtPrecaution.Visible = false;
-        txtPrecautionSupplier.Visible = false;
-        //預設第三階段都是關閉填寫
-        uctCloseCase.Visible = true;
-        txtCloseCase.Visible = false;
 
         string FlowType = "";
         if (formData != null && formData.FRM027.FlowType != null)
@@ -383,12 +287,7 @@
         if (Array.IndexOf(new string[] { "C" }, GetBPstation()) != -1 && FlowType == "1")
         {
             ucSelectCoSign.ReadOnly = true;//會簽人員-1
-            ucSelectCoSign2.ReadOnly = false;//會簽人員-2
-            //第二階段開放填寫
-            uctPrecaution.Visible = false;
-            uctPrecautionSupplier.Visible = false;
-            txtPrecaution.Visible = true;
-            txtPrecautionSupplier.Visible = true;
+            ucSelectCoSign2.ReadOnly = false;//會簽人員-2 
             //開放附加檔案
             uceFormFileUpload.ReadOnly = false;//附加檔案
         }
@@ -399,17 +298,11 @@
         }
         else if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1 && FlowType == "1")
         {
-            //第三階段開放填寫
-            uctCloseCase.Visible = false;
-            txtCloseCase.Visible = true;
             uceFormFileUpload.ReadOnly = false;//附加檔案
         }
         //1.1.7.	F – 發起人_客訴受理時並同取矯正與預防措施之資訊
         else if (Array.IndexOf(new string[] { "F" }, GetBPstation()) != -1 && FlowType == "2")
         {
-            //第三階段開放填寫
-            uctCloseCase.Visible = false;
-            txtCloseCase.Visible = true;
             uceFormFileUpload.ReadOnly = false;//附加檔案
         }
 
@@ -427,12 +320,7 @@
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
-        //if (Request["tid"] != null && Request["pid"] != null)//退件時關閉附加檔案、附加表單功能
-        //{
-        //    uceFormFileUpload.ReadOnly = true;
-        //    ucUsereFormHistory.ReadOnly = true;
-        //} 
-
+       
     }
 
 </script>
@@ -1077,7 +965,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -1113,7 +1001,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -1130,7 +1018,7 @@
                             </div>
                         </div>
 
-                    </div> 
+                    </div>
 
                     <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false"></uc3:ucSelectCoSign>
                     <uc3:ucSelectCoSign ID="ucSelectCoSign2" runat="server" XDataBindTable="FRM027_D1" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -1256,7 +1144,7 @@
                     IsCarValue: '<%= PageLangs.Get("eform027_validate_IsCarValue", "請附上客戶矯正措施要求單") %>',
                 };
                 ////初始化
-                init();
+                init('approve');
                 batchInit();//初始化批次表單 2024 test
                 initRadioButton();
                 initCheckBox();
@@ -1268,8 +1156,11 @@
                 $('#txtQty input').on('blur', function () {
                     checkQtyData();
                 });
-
-                if (TOPCO.RecedeStep != '') alert(`從${TOPCO.RecedeStep}退件過來的`);
+                //if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//退件
+                //    $('#txtPrecaution textarea').prop('disabled', false);
+                //    $('#txtPrecautionSupplier textarea').prop('disabled', false);
+                //}
+                ////if (TOPCO.RecedeStep != '') alert(`從${TOPCO.RecedeStep}退件過來的`);
             });
             TOPCO.FnAfterRecedeBackOptions = function () {
                 initReturnSteps(); //指定退件人篩選 

@@ -12,6 +12,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -55,7 +56,6 @@
 
 
         System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
-        //System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, "01446");//2024 test
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
@@ -202,7 +202,7 @@
         //2.4.第一階段受理情況說明區塊
         #region 2.4.第一階段受理情況說明區塊
 
-        lblStage1Title.Text = PageLangs.Get("eform027_lblStage1Title", "第一階段：受理情況說明");
+        lblStage1Title.Text = PageLangs.Get("eform027_lblStage1Title", "第一階段：受理情況說明"); 
         txtAnomaly.XDataBind = txtAnomaly.GetBPMBindingString(masterTable);//受理情況說明
 
         lblOrderDisposalTitle.Text = PageLangs.Get("eform027_lblOrderDisposalTitle", "訂單處置");
@@ -225,13 +225,16 @@
         #region 2.5.第二階段提出矯正與預防措施區塊
         lblPrecautionTitle.Text = PageLangs.Get("eform027_lblPrecautionTitle", "公司");
         txtPrecaution.XDataBind = txtPrecaution.GetBPMBindingString(masterTable);
+        uctPrecaution.XDataBind = uctPrecaution.GetBPMBindingString(masterTable);
 
         lblPrecautionSupplierTitle.Text = PageLangs.Get("eform027_lblPrecautionSupplierTitle", "供應商");
         txtPrecautionSupplier.XDataBind = txtPrecautionSupplier.GetBPMBindingString(masterTable);
+        uctPrecautionSupplier.XDataBind = uctPrecautionSupplier.GetBPMBindingString(masterTable);
         #endregion
 
         //2.6.第三階段結案確認區塊
         txtCloseCase.XDataBind = txtCloseCase.GetBPMBindingString(masterTable);
+        uctCloseCase.XDataBind = uctCloseCase.GetBPMBindingString(masterTable);
 
 
         if (Request["tid"] != null)
@@ -780,7 +783,7 @@
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center">
+                            <div class="col-12 ContentB d-flex align-items-center"> 
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -891,7 +894,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -904,6 +907,7 @@
                                 <aspxform:XLabel ID="lblPrecautionTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
+                                <uc3:ucHtmlText ID="uctPrecaution" runat="server" />
                                 <aspxform:XTextBox ID="txtPrecaution" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 readonly"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -913,6 +917,7 @@
                                 <aspxform:XLabel ID="lblPrecautionSupplierTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
+                                <uc3:ucHtmlText ID="uctPrecautionSupplier" runat="server" />
                                 <aspxform:XTextBox ID="txtPrecautionSupplier" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -925,7 +930,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" style="color: red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -937,6 +942,7 @@
                             <%--     <div class="col-2 Title bg-gray">
                             </div>--%>
                             <div class="col-12 ContentB d-flex align-items-center">
+                                <uc3:ucHtmlText ID="uctCloseCase" runat="server" />
                                 <aspxform:XTextBox ID="txtCloseCase" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -1069,7 +1075,7 @@
         var nowVal = formatInputDate(new Date());
         $('#dtpComplainDate input').val(nowVal);
 
-        init();
+        init('apply');
         batchInit();//初始化批次表單 2024 test
         initRadioButton();
         initCheckBox();
@@ -1083,7 +1089,6 @@
             checkQtyData();
         });
 
-        TOPCO.lockRejectForm();
     });
 
         </script>
