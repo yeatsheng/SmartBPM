@@ -320,6 +320,20 @@ public class BaseForm : System.Web.UI.Page
 
             var request = new YZRequest(Context);
             var reqCoCode = request.GetString("cocode", string.Empty);
+            
+            did = request.GetString("did", string.Empty);
+            if (!string.IsNullOrEmpty(did))
+            {
+                var baseFormData = GetFormData<BaseFormData>();
+                if(baseFormData.APP_EFORM_COMMON.Cocode == _tamSrv.LoginUser.CoCode)
+                {
+                    _loginUserVM = _tamSrv.LoginUser;
+                    return;
+                }
+
+                _loginUserVM = _tamSrv.GetUserProfile(ee, baseFormData.APP_EFORM_COMMON.Cocode, _tamSrv.LoginUser.UserID);
+                return;
+            }
 
             if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
             {
