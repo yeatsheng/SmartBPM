@@ -146,19 +146,19 @@ public class FRM036Service
     public string GetAllUsersInStationF(Form036Data formData)
     {
         var leader = string.Empty;
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
+        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
         var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
         var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
         var employeequit = new List<string>();
         newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
-        newsignusers.RemoveAll(x => x == chairman || x == masterChairman || x == ceo || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
+        newsignusers = newsignusers.Except(fooldChainCeos).Except(fooldChanChairmans).ToList(); //組織異動執行長和董事長會有多個
+        newsignusers.RemoveAll(x => x == masterChairman || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
 
         //取得原表單簽核人已離職的人員
         foreach(var item in newsignusers)
@@ -184,12 +184,21 @@ public class FRM036Service
     public string GetOriSupervisor(Form036Data formData)
     {
         var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.SystemId);
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
+        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList();
         var nextUsers = "";
-        List<string> stationASigners = new List<string>();
+        var CeoChairman = new List<string>();
+        var stationASigners = new List<string>();
+
+        foreach (var item in fooldChainCeos.Split(';').ToList())
+            CeoChairman.Add(item);
+        foreach (var item in fooldChanChairmans.Split(';').ToList())
+            CeoChairman.Add(item);
+        CeoChairman.Add(groupChairman);
+        CeoChairman = CeoChairman.Distinct().ToList();
 
         //非原表單簽核流程
         if (new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
@@ -200,7 +209,7 @@ public class FRM036Service
             var applyempnoleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo); //部級主管
 
             //若系統類別 = 3 (日週報系統) 且 最後一位簽核人與申請人部級主管相同 且 申請人部級主管非母公司董事長，則階層主管人員集合加上最後一位簽核人的直屬主管(即向上二階主管簽核)
-            if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Equals(chairman))
+            if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Contains(fooldChanChairmans))
             {
                 var laststationASignersleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", GetDeptNo(formData.APP_EFORM_COMMON.Cocode, laststationASigners), laststationASigners);
                 stationASigners.Add(laststationASignersleader);
@@ -211,15 +220,16 @@ public class FRM036Service
         {
             bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
             //若原表單簽核人員工號(OriSignUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
-            if (new List<string> { ceo, chairman, groupChairman }.Any(x => formData.FRM036.OriSignUsers == x) || formData.FRM036.SystemId.Equals("1"))
+            foreach(var item in CeoChairman)
             {
-                bpChainId = "supers-1";
+                if(orisignusers.Contains(item) || formData.FRM036.SystemId.Equals("1"))
+                    bpChainId = "supers-1";
             }
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             stationASigners = nextUsers.Split(';').ToList(); //階層主管簽核人員資料            
         }
         nextUsers = string.Join(";", stationASigners.ToArray());
-        nextUsers = _procSrv.SortByBP(nextUsers);
+        //nextUsers = _procSrv.SortByBP(nextUsers);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -232,16 +242,22 @@ public class FRM036Service
     {
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); //董事長
+        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); //執行長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         //若原表單簽核人員工號(OriSignUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
-        if (orisignusers.Contains(ceo) && !stationASigners.Contains(ceo))
-            stationASigners.Add(ceo);
+        foreach(var item in fooldChainCeos)
+        {
+            if (orisignusers.Contains(item) && !stationASigners.Contains(item))
+                stationASigners.Add(item);
+        }
         //若原表單簽核人員工號(OriSignUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
-        if (orisignusers.Contains(chairman) && !stationASigners.Contains(chairman))
-            stationASigners.Add(chairman);
+        foreach(var item in fooldChanChairmans)
+        {
+            if (orisignusers.Contains(item) && !stationASigners.Contains(item))
+                stationASigners.Add(item);
+        }
         //若原表單簽核人員工號(OriSignUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
         if (orisignusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
             stationASigners.Add(masterChairman);
@@ -250,6 +266,7 @@ public class FRM036Service
             stationASigners.Add(groupChairman);
 
         var nextUsers = string.Join(";", stationASigners.ToArray());
+        //nextUsers = _procSrv.SortByBP(nextUsers);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -1380,13 +1397,13 @@ public class FRM036Service
             {
                 zroot.changeZReportMergeInputs = changeZReportMergeInputs;
                 postdata = JsonConvert.SerializeObject(zroot);
-                editResult = ChangeZReportMerge(postdata);
+                //editResult = ChangeZReportMerge(postdata);
             }
             else
             {
                 root.changeReportMergeInputs = changeReportMergeInputs;
                 postdata = JsonConvert.SerializeObject(root);
-                editResult = ChangeReportMerge(postdata);
+                //editResult = ChangeReportMerge(postdata);
             }
         }
         if (!string.IsNullOrEmpty(statisticResult))
