@@ -2610,6 +2610,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
                 // 在有值的情况下，添加 [] 并重新设置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
+
         }
         else {//=1、3
             // 获取具有 id 为 "lblContractUseTimes" 的元素
@@ -2622,6 +2623,15 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
 
                 // 在有值的情况下，添加 [] 并重新设置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+            //20240319避免關卡B在第一次開啟就顯示使用次數(使用案號CaseNumber為空判斷)
+            var caseNumberElement = document.getElementById("CaseNumber");
+            if (caseNumberElement) {
+                var caseNumber = caseNumberElement.textContent.trim();
+            }
+
+            if (val == "1" && caseNumber == "") {
+                $("#lblContractUseTimes").hide();
             }
         }
     }
