@@ -3522,12 +3522,16 @@ function ContractTargetIdValueChange(val, e, target) {//標的
 
     if (selectedrblOurSideIdentityIdValue == "4") {//4
         if (val == "E") {
-            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_5A, #div_16k").hide();
             $("#div_4E").show();
-
+            //2b移除附加檔案提示文字
+            var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+            // 移除特定字样的段落元素
+            $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
         }
         else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
-            $("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").show();
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
         }
         else {
 
@@ -3555,7 +3559,13 @@ function ContractTargetIdValueChange(val, e, target) {//標的
     }
 
     if (selectedrblOurSideIdentityIdValue == "6") {//6
-        $("#div_all").show();
+        if (val == "E") {
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
+            $("#div_all").show();
+            //2b移除附加檔案提示文字
+            var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
+            // 移除特定字样的段落元素
+        }
     }
 
 
