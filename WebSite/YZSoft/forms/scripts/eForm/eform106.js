@@ -628,10 +628,10 @@ function validation(data) {
                     msg += (validateMsg['dtpOurResponsibilitiesStartDate1AValue'] + '\n');
                     result = false;
                 }
-                if (frm106['OurResponsibilitiesStartDate1A'] > frm106['OurResponsibilitiesEndDate1A']) {
-                    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                    result = false;
-                }
+                //if (frm106['OurResponsibilitiesStartDate1A'] > frm106['OurResponsibilitiesEndDate1A']) {
+                //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+                //    result = false;
+                //}
             }
 
             if (frm106['QualityBasisId1A'] == '') {
@@ -685,10 +685,10 @@ function validation(data) {
                     msg += (validateMsg['DateRange'] + '\n');
                     result = false;
                 }
-                if (frm106['OurResponsibilitiesStartDate1B'] > frm106['OurResponsibilitiesEndDate1B']) {
-                    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                    result = false;
-                }
+                //if (frm106['OurResponsibilitiesStartDate1B'] > frm106['OurResponsibilitiesEndDate1B']) {
+                //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+                //    result = false;
+                //}
             }
             if (frm106['StartDate1B'] == '' | frm106['EndDate1B'] == '' | frm106['TrialPeriodStartDate'] == '' | frm106['TrialPeriodEndDate'] == '' | frm106['EstimatedAccDate'] == '') {
                 msg += (validateMsg['dtpStartDate1BValue'] + '\n');
@@ -871,10 +871,10 @@ function validation(data) {
                 msg += (validateMsg['dtpStartDate1CValue'] + '\n');
                 result = false;
             }
-            if (frm106['StartDate1C'] > frm106['EndDate1C']) {
-                msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                result = false;
-            }
+            //if (frm106['StartDate1C'] > frm106['EndDate1C']) {
+            //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+            //    result = false;
+            //}
             if (frm106['ExtaxTotalPrice1C'] == '') {
                 msg += (validateMsg['txtExtaxTotalPrice1CValue'] + '\n');
                 result = false;
@@ -1192,10 +1192,10 @@ function validation(data) {
                     msg += (validateMsg['DateRange'] + '\n');
                     result = false;
                 }
-                if (frm106['InternalConsStartDate'] > frm106['InternalConsEndDate']) {
-                    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                    result = false;
-                }
+                //if (frm106['InternalConsStartDate'] > frm106['InternalConsEndDate']) {
+                //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+                //    result = false;
+                //}
             }
             if (frm106['TypeId2C'] == '2' && frm106['NonOrderTypeId'] == '2B') {
                 if (frm106['IndustryUnivCoopProjectName'] == '') {
@@ -1214,10 +1214,10 @@ function validation(data) {
                     msg += (validateMsg['DateRange'] + '\n');
                     result = false;
                 }
-                if (frm106['IndustryUnivCoopStartDate'] > frm106['IndustryUnivCoopEndDate']) {
-                    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                    result = false;
-                }
+                //if (frm106['IndustryUnivCoopStartDate'] > frm106['IndustryUnivCoopEndDate']) {
+                //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+                //    result = false;
+                //}
                 if (frm106['IndustryUnivCoopIPRId'] == '') {
                     msg += (validateMsg['rblIndustryUnivCoopIPRIdValue'] + '\n');
                     result = false;
@@ -1314,10 +1314,10 @@ function validation(data) {
                 msg += (validateMsg['dtpLeaseEndDateValue'] + '\n');
                 result = false;
             }
-            if (frm106['LeaseStartDate'] > frm106['LeaseEndDate']) {
-                msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                result = false;
-            }
+            //if (frm106['LeaseStartDate'] > frm106['LeaseEndDate']) {
+            //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+            //    result = false;
+            //}
 
         }
         //4e
@@ -1335,10 +1335,10 @@ function validation(data) {
                     msg += (validateMsg['DateRange'] + '\n');
                     result = false;
                 }
-                if (frm106['CreditBankStartDate'] > frm106['CreditBankEndDate']) {
-                    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                    result = false;
-                }
+                //if (frm106['CreditBankStartDate'] > frm106['CreditBankEndDate']) {
+                //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+                //    result = false;
+                //}
                 if (frm106['CreditBankGuarId'] == '') {
                     msg += (validateMsg['chkCreditBankGuarIdValue'] + '\n');
                     result = false;
@@ -1442,10 +1442,10 @@ function validation(data) {
                 msg += (validateMsg['dtpConfidentialityDateRange'] + '\n');
                 result = false;
             }
-            if (frm106['ConfidentialityPeriodStartDate'] > frm106['ConfidentialityPeriodEndDate']) {
-                msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
-                result = false;
-            }
+            //if (frm106['ConfidentialityPeriodStartDate'] > frm106['ConfidentialityPeriodEndDate']) {
+            //    msg += (validateMsg['checkdateSE'] + '\n');//日期比大小
+            //    result = false;
+            //}
         }
 
         else {//all
