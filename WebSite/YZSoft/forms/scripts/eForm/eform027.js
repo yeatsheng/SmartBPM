@@ -348,7 +348,7 @@ function validation(data) {
         //2.6.	第三階段結案確認區塊
         //第二階段提出矯正與預防措施區塊End
         //結案確認為必填！ 一般客訴處理、客訴受理時並同取矯正與預防措施之資訊
-    } else if (['F', ''].some(value => $('#hidBpStation').val() == value) && ['1', '2'].some(value => frm027['FlowType'] == value) && frm027['CloseCase'] == '') {
+    } else if (['F'].some(value => $('#hidBpStation').val() == value) && ['1', '2'].some(value => frm027['FlowType'] == value) && frm027['CloseCase'] == '') {
         msg += (validateMsg['txtCloseCaseValue'] + '\n');
         result = false;
         $("#lblStage3Title2").addClass('font-red');
@@ -698,14 +698,7 @@ function init(Type) {
             rejectType = true;
         }
 
-        ////預設第二階段都是關閉填寫
-        $('div[id^="uctPrecaution"]').removeClass('d-none');
-        $('div[id^="uctPrecautionSupplier"]').removeClass('d-none');
-        $('div[id^="txtPrecaution"]').addClass('d-none');
-        $('div[id^="txtPrecautionSupplier"]').addClass('d-none');
-        ////預設第三階段都是關閉填寫
-        $('div[id^="uctCloseCase"]').removeClass('d-none');
-        $('div[id^="txtCloseCase"]').addClass('d-none');
+
         //受理區塊
         var aryLabel = ['lblComplainDate', 'lblComplainWayName', 'lblCustomerName', 'lblPoNo', 'lblProductNo', 'lblInvoice', 'lblSalesTypeName', 'lblTscPoNo', 'lblSupplierName'
             , 'lblCarNo', 'lblQty', 'lblWhUnit', 'lblQtyDesc'];
@@ -736,9 +729,23 @@ function init(Type) {
                 objHide(aryStage2Lable);
                 objShow(aryStage3TextBox);
                 objHide(aryStage3Lable);
+            } else {//起單、暫存
+                objShow(aryStage2TextBox);
+                objHide(aryStage2Lable);
+                objShow(aryStage3TextBox);
+                objHide(aryStage3Lable);
             }
 
         } else if (Type == 'approve') {
+            ////預設第二階段都是關閉填寫
+            $('div[id^="uctPrecaution"]').removeClass('d-none');
+            $('div[id^="uctPrecautionSupplier"]').removeClass('d-none');
+            $('div[id^="txtPrecaution"]').addClass('d-none');
+            $('div[id^="txtPrecautionSupplier"]').addClass('d-none');
+            ////預設第三階段都是關閉填寫
+            $('div[id^="uctCloseCase"]').removeClass('d-none');
+            $('div[id^="txtCloseCase"]').addClass('d-none');
+
             //受理區塊-讀
             idShow(aryLabel);
             idHide(aryTextBox);
@@ -956,7 +963,7 @@ function initCheckboxValue(data, name, txtID, disabledType) {
     if (data != undefined || data == '') {
         if (data.indexOf(',') > 0) data = data.split(',');
         for (var i = 0; i < data.length; i++) {
-            $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true);//.css('opacity', '1');
+            $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true).css('opacity', '1');
             if (data[i] == '4') {//當其他有選取則不鎖定
                 $('#' + txtID + ' input').prop('disabled', disabledType);//不鎖定
             }
@@ -1007,7 +1014,7 @@ function initRadioButton() {
 //取得RadioButton的Value
 function initRadioButtonValue(data, name, disabledType) {
     if (data != undefined || data == '') {
-        $("input:radio[name^='" + name + "'][value='" + data + "']").prop('checked', true);//.css('opacity', '1');
+        $("input:radio[name^='" + name + "'][value='" + data + "']").prop('checked', true).css('opacity', '1');
     }
     $("input:radio[name^='" + name + "']").prop('disabled', disabledType);
 }

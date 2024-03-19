@@ -192,7 +192,7 @@
         txtPoorServiceDesc.XDataBind = txtPoorServiceDesc.GetBPMBindingString(masterTable);
 
         //客戶是否有開出矯正措施要求單(CAR)：
-        lblIsCarTitle.Text = PageLangs.Get("eform027_lblStage1Title", "客戶是否有開出矯正措施要求單(CAR)：");
+        lblIsCarTitle.Text = PageLangs.Get("eform027_lblIsCarTitle", "客戶是否有開出矯正措施要求單(CAR)：");
         lblCarNoTitle.Text = PageLangs.Get("eform027_lblCarNoTitle", "單號：");
         txtCarNo.XDataBind = txtCarNo.GetBPMBindingString(masterTable);
 
@@ -202,7 +202,7 @@
         //2.4.第一階段受理情況說明區塊
         #region 2.4.第一階段受理情況說明區塊
 
-        lblStage1Title.Text = PageLangs.Get("eform027_lblStage1Title", "第一階段：受理情況說明"); 
+        lblStage1Title.Text = PageLangs.Get("eform027_lblStage1Title", "第一階段：受理情況說明");
         txtAnomaly.XDataBind = txtAnomaly.GetBPMBindingString(masterTable);//受理情況說明
 
         lblOrderDisposalTitle.Text = PageLangs.Get("eform027_lblOrderDisposalTitle", "訂單處置");
@@ -273,7 +273,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240112002"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319001"></script>
 </head>
 <body>
     <form runat="server">
@@ -451,9 +451,9 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox> 
-                                <aspxform:XTextBox ID="hidProductClass" runat="server" HiddenInput="true"></aspxform:XTextBox> 
-                                <aspxform:XTextBox ID="hidProductClassName" runat="server" HiddenInput="true"></aspxform:XTextBox> 
+                                <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidProductClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidProductClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
@@ -516,19 +516,19 @@
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <div class="container pl-0">
-                                    <div class="row">
-                                        <div class="col-auto  text-break pr-0">
+                                    <div class="row ml-0">
+                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-auto  text-break">
+                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-auto  text-break pr-0">
+                                    <div class="row ml-0">
+                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-auto  text-break">
+                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -783,7 +783,7 @@
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center"> 
+                            <div class="col-12 ContentB d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -845,13 +845,13 @@
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="3" id="rblProductDisposal3" name="rblProductDisposal" onclick="ProductDisposalValueChange(this)">
                                         <label class="form-check-label" for="rblProductDisposal3" id="rblProductDisposal3Title">
-                                            <%= PageLangs.Get("eform027_rblOrderDisposalValue3", "修理") %>
+                                            <%= PageLangs.Get("eform027_rblProductDisposalValue3", "修理") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="5" id="rblProductDisposal5" name="rblProductDisposal" onclick="ProductDisposalValueChange(this)">
                                         <label class="form-check-label" for="rblProductDisposal5" id="rblProductDisposal5Title">
-                                            <%= PageLangs.Get("eform027_rblOrderDisposalValue5", "不做任何處置") %>
+                                            <%= PageLangs.Get("eform027_rblProductDisposalValue5", "不做任何處置") %>
                                         </label>
                                     </div>
                                     <aspxform:XTextBox ID="hidProductDisposalName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -894,7 +894,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -930,7 +930,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -953,8 +953,8 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign2" runat="server" XDataBindTable="FRM027_D1" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <%-- <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>--%>
+                    <%-- <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>
 
                     <h2 class="SubTitle"><%= PageLangs.Get("eform027_label_SubTitle", "注意事項：") %></h2>
                     <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText1", "1.本表單簽核流程分4階段：") %></p>
@@ -990,7 +990,7 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
-                <input type="hidden" id="hidCoSignValue2" runat="server"> 
+                <input type="hidden" id="hidCoSignValue2" runat="server">
                 <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </div>
         </div>
@@ -1011,85 +1011,80 @@
             }
         </style>
         <script type="text/javascript">
-    TOPCO.FnBeforeDraft = function (data) {
-        //暫存前事件
-        return applyDoTransaction(data);
-    };
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+                return applyDoTransaction(data);
+            };
 
-    TOPCO.FnBeforeSubmit = function (data) {
-        //送件前事件
-        return applyDoTransaction(data);
-    };
+            TOPCO.FnBeforeSubmit = function (data) {
+                //送件前事件
+                return applyDoTransaction(data);
+            };
 
-    TOPCO.FnsReady.push(function () {
-        //表單載入後事件
-        validateMsg = {
-            rblFlowTypeValue: '<%= PageLangs.Get("eform027_validate_rblFlowTypeValue", "請選擇客訴狀況分類！") %>',
-            ddlPreFormInstIdValue: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstIdValue", "請選擇客訴處理記錄表！") %>',
+            TOPCO.FnsReady.push(function () {
+                //表單載入後事件
+                validateMsg = {
+                    rblFlowTypeValue: '<%= PageLangs.Get("eform027_validate_rblFlowTypeValue", "請選擇客訴狀況分類！") %>',
+                    ddlPreFormInstIdValue: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstIdValue", "請選擇客訴處理記錄表！") %>',
 
-            dtpComplainDateValue: '<%= PageLangs.Get("eform027_validate_dtpComplainDateValue", "受理日期為必填！") %>',
-            ddlComplainWayValue: '<%= PageLangs.Get("eform027_validate_ddlComplainWayValue", "受理方式為必填！") %>',
-            atcCustomerTitleValue: '<%= PageLangs.Get("eform027_validate_atcCustomerTitleValue", "客戶名稱為必填！") %>',
-            txtPoNoValue: '<%= PageLangs.Get("eform027_validate_txtPoNoValue", "客戶 PO NO為必填！") %>',
-            txtInvoiceValue: '<%= PageLangs.Get("eform027_validate_txtInvoiceValue", "發票號碼為必填！") %>',
-            ddlSalesTypeValue: '<%= PageLangs.Get("eform027_validate_ddlSalesTypeValue", "銷售方式為必填！") %>',
-            txtTscPoNoValue: '<%= PageLangs.Get("eform027_validate_txtTscPoNoValue", "內部PO NO為必填！") %>',
-            atcSupplierValue: '<%= PageLangs.Get("eform027_validate_atcSupplierValue", "供應商為必填！") %>',
-            rblIsCarValue: '<%= PageLangs.Get("eform027_validate_rblIsCarValue", "客戶是否有開出矯正措施要求單(CAR)為必填！") %>',
+                    dtpComplainDateValue: '<%= PageLangs.Get("eform027_validate_dtpComplainDateValue", "受理日期為必填！") %>',
+                    ddlComplainWayValue: '<%= PageLangs.Get("eform027_validate_ddlComplainWayValue", "受理方式為必填！") %>',
+                    atcCustomerTitleValue: '<%= PageLangs.Get("eform027_validate_atcCustomerTitleValue", "客戶名稱為必填！") %>',
+                    txtPoNoValue: '<%= PageLangs.Get("eform027_validate_txtPoNoValue", "客戶 PO NO為必填！") %>',
+                    txtInvoiceValue: '<%= PageLangs.Get("eform027_validate_txtInvoiceValue", "發票號碼為必填！") %>',
+                    ddlSalesTypeValue: '<%= PageLangs.Get("eform027_validate_ddlSalesTypeValue", "銷售方式為必填！") %>',
+                    txtTscPoNoValue: '<%= PageLangs.Get("eform027_validate_txtTscPoNoValue", "內部PO NO為必填！") %>',
+                    atcSupplierValue: '<%= PageLangs.Get("eform027_validate_atcSupplierValue", "供應商為必填！") %>',
+                    rblIsCarValue: '<%= PageLangs.Get("eform027_validate_rblIsCarValue", "客戶是否有開出矯正措施要求單(CAR)為必填！") %>',
 
-            lblProductNoValue: '<%= PageLangs.Get("eform027_validate_lblProductNoValue", "料號為必填！") %>',
-            lblProductClassValue: '<%= PageLangs.Get("eform027_validate_lblProductClassValue", "請選擇正確料號！") %>',
+                    lblProductNoValue: '<%= PageLangs.Get("eform027_validate_lblProductNoValue", "料號為必填！") %>',
+                    lblProductClassValue: '<%= PageLangs.Get("eform027_validate_lblProductClassValue", "請選擇正確料號！") %>',
 
-            lblComplaintTitleValue1: '<%= PageLangs.Get("eform027_validate_lblComplaintTitleValue1", "請至少點選一個！") %>',
-            lblComplaintTitleValue2: '<%= PageLangs.Get("eform027_validate_lblComplaintTitleValue2", "請填寫其他原因！") %>',
+                    lblComplaintTitleValue1: '<%= PageLangs.Get("eform027_validate_lblComplaintTitleValue1", "請至少點選一個！") %>',
+                    lblComplaintTitleValue2: '<%= PageLangs.Get("eform027_validate_lblComplaintTitleValue2", "請填寫其他原因！") %>',
 
-            lblIsCarTitleValue: '<%= PageLangs.Get("eform027_validate_lblIsCarTitleValue", "請輸入矯正措施要求單(CAR)單號！") %>',
+                    lblIsCarTitleValue: '<%= PageLangs.Get("eform027_validate_lblIsCarTitleValue", "請輸入矯正措施要求單(CAR)單號！") %>',
 
-            txtAnomalyValue: '<%= PageLangs.Get("eform027_validate_txtAnomalyValue", "受理情況說明為必填！") %>',
-            rblOrderDisposalValue: '<%= PageLangs.Get("eform027_validate_rblOrderDisposalValue", "訂單處置為必填！") %>',
-            rblProductDisposalValue: '<%= PageLangs.Get("eform027_validate_rblProductDisposalValue", "產品處置為必填！") %>',
+                    txtAnomalyValue: '<%= PageLangs.Get("eform027_validate_txtAnomalyValue", "受理情況說明為必填！") %>',
+                    rblOrderDisposalValue: '<%= PageLangs.Get("eform027_validate_rblOrderDisposalValue", "訂單處置為必填！") %>',
+                    rblProductDisposalValue: '<%= PageLangs.Get("eform027_validate_rblProductDisposalValue", "產品處置為必填！") %>',
 
-            lblQtyDescTitleValue: '<%= PageLangs.Get("eform027_validate_lblQtyDescTitleValue", "當數量為0時，說明原因必填！") %>',
-
-
-
-            lblQtyTitleValue1: '<%= PageLangs.Get("eform027_validate_lblQtyTitleValue1", "數量需為整數或小數！") %>',
-            lblQtyTitleValue2: '<%= PageLangs.Get("eform027_validate_lblQtyTitleValue2", "整數只支援15位數！") %>',
+                    lblQtyDescTitleValue: '<%= PageLangs.Get("eform027_validate_lblQtyDescTitleValue", "當數量為0時，說明原因必填！") %>',
 
 
-            txtPrecautionValue: '<%= PageLangs.Get("eform027_validate_txtPrecautionValue", "公司為必填！") %>',
-            txtPrecautionSupplierValue: '<%= PageLangs.Get("eform027_validate_txtPrecautionSupplierValue", "供應商為必填！") %>',
 
-            txtCloseCaseValue: '<%= PageLangs.Get("eform027_validate_txtCloseCaseValue", "結案確認為必填！") %>',
+                    lblQtyTitleValue1: '<%= PageLangs.Get("eform027_validate_lblQtyTitleValue1", "數量需為整數或小數！") %>',
+                    lblQtyTitleValue2: '<%= PageLangs.Get("eform027_validate_lblQtyTitleValue2", "整數只支援15位數！") %>',
 
-            ddlPreFormInstId3Value1: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value1", "本客訴事件已處理過並已發送過客訴處理記錄表。處理方式請參考") %>',
-            ddlPreFormInstId3Value2: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2", "客訴處理記錄表。") %>',
 
-            RtnTypeValue1: '<%= PageLangs.Get("eform027_validate_RtnTypeValue1", "貨品退回 - 產品議題(品質、規格、外觀、標籤、檢測等)") %>',
-            RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2", "產品議題(品質、規格、外觀、標籤、檢測等)") %>',
+                    txtPrecautionValue: '<%= PageLangs.Get("eform027_validate_txtPrecautionValue", "公司為必填！") %>',
+                    txtPrecautionSupplierValue: '<%= PageLangs.Get("eform027_validate_txtPrecautionSupplierValue", "供應商為必填！") %>',
 
-            IsCarValue: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2", "請附上客戶矯正措施要求單") %>',
-            StartValue: '<%= PageLangs.Get("Start", "@@") %>'
-        };
-        ////初始化
-        var nowVal = formatInputDate(new Date());
-        $('#dtpComplainDate input').val(nowVal);
+                    txtCloseCaseValue: '<%= PageLangs.Get("eform027_validate_txtCloseCaseValue", "結案確認為必填！") %>',
 
-        init('apply');
-        batchInit();//初始化批次表單 2024 test
-        initRadioButton();
-        initCheckBox();
+                    ddlPreFormInstId3Value1: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value1", "本客訴事件已處理過並已發送過客訴處理記錄表。處理方式請參考") %>',
+                    ddlPreFormInstId3Value2: '<%= PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2", "客訴處理記錄表。") %>',
 
-        //範例:保留關卡有 "開始"、"C"，預設選取"C"關卡
-        var start = ['退回發起人', '开始', 'Start'];//開始節點
-        setReturnSteps(start.concat('C'), ['C']);
+                    RtnTypeValue1: '<%= PageLangs.Get("eform027_validate_RtnTypeValue1", "貨品退回 - 產品議題(品質、規格、外觀、標籤、檢測等)") %>',
+                    RtnTypeValue2: '<%= PageLangs.Get("eform027_validate_RtnTypeValue2", "產品議題(品質、規格、外觀、標籤、檢測等)") %>',
 
-        //檢核Qty欄位
-        $('#txtQty input').on('blur', function () {
-            checkQtyData();
-        });
+                    IsCarValue: '<%= PageLangs.Get("eform027_validate_IsCarValue", "請附上客戶矯正措施要求單") %>'
+                };
+                ////初始化
+                var nowVal = formatInputDate(new Date());
+                $('#dtpComplainDate input').val(nowVal);
 
-    });
+                init('apply');
+                batchInit();//初始化批次表單 2024 test
+                initRadioButton();
+                initCheckBox();
+
+                //檢核Qty欄位
+                $('#txtQty input').on('blur', function () {
+                    checkQtyData();
+                });
+
+            });
 
         </script>
     </form>

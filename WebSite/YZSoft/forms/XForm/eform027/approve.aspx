@@ -214,7 +214,7 @@
         lblPoorServiceTitle.Text = PageLangs.Get("eform027_lblPoorServiceTitle", "服務不良");
         txtPoorServiceDesc.XDataBind = txtPoorServiceDesc.GetBPMBindingString(masterTable);
         //客戶是否有開出矯正措施要求單(CAR)：
-        lblIsCarTitle.Text = PageLangs.Get("eform027_lblStage1Title", "客戶是否有開出矯正措施要求單(CAR)：");
+        lblIsCarTitle.Text = PageLangs.Get("eform027_lblIsCarTitle", "客戶是否有開出矯正措施要求單(CAR)：");
         lblCarNoTitle.Text = PageLangs.Get("eform027_lblCarNoTitle", "單號：");
         lblCarNo.XDataBind = lblCarNo.GetBPMBindingString(masterTable);
         txtCarNo.XDataBind = txtCarNo.GetBPMBindingString(masterTable);
@@ -315,6 +315,7 @@
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
+            uceFormComment.Visible = false;
         }
 
         uceFormFileUpload.IsShowUploader = true;
@@ -338,7 +339,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240112002"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319001"></script>
 </head>
 <body>
     <form runat="server">
@@ -579,20 +580,20 @@
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <div class="container pl-0">
-                                    <div class="row">
-                                        <div class="col-auto text-break">
+                                    <div class="row ml-0">
+                                        <div class="col-auto text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-auto  text-break">
+                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-auto text-break">
+                                    <div class="row ml-0">
+                                        <div class="col-auto text-break p-0">
 
                                             <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
-                                        <div class="col-auto text-break">
+                                        <div class="col-auto text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -912,13 +913,13 @@
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="3" id="rblProductDisposal3" name="rblProductDisposal" onclick="ProductDisposalValueChange(this)" disabled>
                                         <label class="form-check-label" for="rblProductDisposal3" id="rblProductDisposal3Title">
-                                            <%= PageLangs.Get("eform027_rblOrderDisposalValue3", "修理") %>
+                                            <%= PageLangs.Get("eform027_rblProductDisposalValue3", "修理") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="5" id="rblProductDisposal5" name="rblProductDisposal" onclick="ProductDisposalValueChange(this)" disabled>
                                         <label class="form-check-label" for="rblProductDisposal5" id="rblProductDisposal5Title">
-                                            <%= PageLangs.Get("eform027_rblOrderDisposalValue5", "不做任何處置") %>
+                                            <%= PageLangs.Get("eform027_rblProductDisposalValue5", "不做任何處置") %>
                                         </label>
                                     </div>
                                     <aspxform:XTextBox ID="hidProductDisposalName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -965,7 +966,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -1001,7 +1002,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform022_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
                             </div>
@@ -1155,12 +1156,7 @@
                 //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
                     checkQtyData();
-                });
-                //if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//退件
-                //    $('#txtPrecaution textarea').prop('disabled', false);
-                //    $('#txtPrecautionSupplier textarea').prop('disabled', false);
-                //}
-                ////if (TOPCO.RecedeStep != '') alert(`從${TOPCO.RecedeStep}退件過來的`);
+                }); 
             });
             TOPCO.FnAfterRecedeBackOptions = function () {
                 initReturnSteps(); //指定退件人篩選 

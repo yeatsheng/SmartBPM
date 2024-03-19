@@ -764,7 +764,7 @@ public class FRM027Service
         {
             var sqlParams = new
             {
-                CocCode = cocode,
+                CoCode = cocode,
                 FormInstID = formInstID
             };
             var sql = string.Format(@"
@@ -773,7 +773,7 @@ public class FRM027Service
                 ,a.FormInstID as FormInstID
                 ,('/BPM/yzsoft/forms/Read.aspx?tid=' + convert(varchar, c.TaskID)) as Link
 	            from BPMDB.dbo.BPMInstTasks c
-	            inner join TOPCO_BPM.dbo.FRM027 a on c.TaskID = a.TaskID and c.ProcessName = 'eform027' and c.State='Approved'  
+	            inner join TOPCO_BPM.dbo.FRM027 a on c.TaskID = a.TaskID and c.ProcessName = 'eform027' --and c.State='Approved'  
 	            inner join TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID
                 where a.FormInstID=@FormInstID and a.CoCode=@CoCode 
                                     ");
