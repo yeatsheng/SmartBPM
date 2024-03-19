@@ -233,6 +233,35 @@ function applyDoTransaction(data) {
     if (OurSideIdentityId == "1" && ContractTargetId == "B") {
 
     }
+    //2a 參考rblIsSpotDistributionExclusive是Y/N，寫入SpotDistributionExclusiveItemId欄位值為Y1、Y2、Y3
+    var IsSpotDistributionExclusive = frm106['IsSpotDistributionExclusive'];
+    var SpotDistributionExclusiveItemId = frm106['SpotDistributionExclusiveItemId'];
+    if (IsSpotDistributionExclusive == "Y") {
+        if (SpotDistributionExclusiveItemId == "1") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y1");
+        }
+        if (SpotDistributionExclusiveItemId == "2") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y2");
+        }
+        if (SpotDistributionExclusiveItemId == "3") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y3");
+        }
+    }
+
+    var IsCommAgencyExclusive = frm106['IsCommAgencyExclusive'];
+    var CommAgencyExclusiveItemId = frm106['CommAgencyExclusiveItemId'];
+    if (IsCommAgencyExclusive == "Y") {
+        if (CommAgencyExclusiveItemId == "1") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y1");
+        }
+        if (CommAgencyExclusiveItemId == "2") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y2");
+        }
+        if (CommAgencyExclusiveItemId == "3") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y3");
+        }
+    }
+
     //3D
     if (OurSideIdentityId == "3" && ContractTargetId == "D") {
         var LeaseSubjectMatterId = frm106['LeaseSubjectMatterId'];
