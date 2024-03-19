@@ -2094,9 +2094,9 @@
                                                     <aspxform:XLabel ID="XLabel54" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     
                                                     <aspxform:XLabel ID="XLabel59" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermId2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel60" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermId2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                               
                                                 
                                                 </div>
@@ -2233,9 +2233,9 @@
                                                     <aspxform:XLabel ID="XLabel62" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     
                                                     <aspxform:XLabel ID="XLabel24" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel64" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                               
                                                 
                                                 </div>
@@ -2341,10 +2341,10 @@
                                                     <aspxform:XLabel ID="XLabel69" runat="server" Text="天"  CssClass="XLabel54Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     
                                                     <aspxform:XLabel ID="XLabel70" runat="server" Text="後，" CssClass="XLabel59Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DaysStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                                     <aspxform:XLabel ID="XLabel71" runat="server" Text="天"  CssClass="XLabel60Style position-absolute top-0 start-0"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"> CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                              
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMPaymentTermDays2A_3Days" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="txt2A_3DayOtherDescsStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+
                                                 
                                                 </div>
                                             </div>
