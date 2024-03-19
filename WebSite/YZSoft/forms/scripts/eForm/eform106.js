@@ -694,10 +694,11 @@ function validation(data) {
                 msg += (validateMsg['dtpStartDate1BValue'] + '\n');
                 result = false;
             }
-            if (frm106['StartDate1B'] > frm106['EndDate1B'] | frm106['StartDate1B'] > frm106['TrialPeriodStartDate'] | frm106['StartDate1B'] > frm106['TrialPeriodEndDate'] | frm106['StartDate1B'] > frm106['EstimatedAccDate']) {
-                msg += (validateMsg['checkAllDate'] + '\n');
-                result = false;
-            }
+            //移除日期比大小
+            //if (frm106['StartDate1B'] > frm106['EndDate1B'] | frm106['StartDate1B'] > frm106['TrialPeriodStartDate'] | frm106['StartDate1B'] > frm106['TrialPeriodEndDate'] | frm106['StartDate1B'] > frm106['EstimatedAccDate']) {
+            //    msg += (validateMsg['checkAllDate'] + '\n');
+            //    result = false;
+            //}
             if (frm106['CurrentProjectProgress'] == '') {
                 msg += (validateMsg['txtCurrentProjectProgressValue'] + '\n');
                 result = false;
