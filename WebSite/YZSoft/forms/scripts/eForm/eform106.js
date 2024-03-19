@@ -502,7 +502,7 @@ function validation(data) {
         msg += (validateMsg['atcSalesmanEmpNoValue'] + '\n');
         result = false;
     }
-    if (frm106['OurSideItemId'] == '') {
+    if (!frm106['OurSideItemId'].includes('1')) {
         msg += (validateMsg['chkOurSideItemIdAValue'] + '\n');
         result = false;
     }
