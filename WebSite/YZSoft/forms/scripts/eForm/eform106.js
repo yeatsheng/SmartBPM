@@ -2532,6 +2532,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 //    return true;
 //}
 function ContractRequirementIdValue(val, e, target) {//需求載入時
+    debugger;
     var bpStation = $("#hfBpStation").val();
     if (bpStation == '') {//發單 要加上退件
         if (val == "2") {//既有合約
@@ -2541,7 +2542,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("CaseNumber").style.display = "block";
 
             $('#lblContractUseTimes input').attr('disabled', false);
-            document.getElementById("lblContractUseTimes").style.display = "block";
+            //document.getElementById("lblContractUseTimes").style.display = "block";
 
             document.getElementById("atcContractCode").style.display = "block";
 
@@ -4926,6 +4927,9 @@ function atcContractCodeOnChange(e, row, text) {
 
     // 點選完核約案號後隐藏atcContractCode的选项，重新點選立案人會在顯示合約案號選項
     //div_atcContractCode.style.display = "none";
+
+    //單號變動顯示使用次數
+    document.getElementById("lblContractUseTimes").style.display = "block";
 }
 
 function ajaxCallback(response) {

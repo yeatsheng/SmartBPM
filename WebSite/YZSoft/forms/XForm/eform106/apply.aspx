@@ -140,7 +140,11 @@
         rblIsHasCustomerUsePeriod.HiddenExpress = string.Format("javascript('IsHasCustomerUsePeriodValueChange',{0})", rblIsHasCustomerUsePeriod.XDataBind);
         hidOurResponsibilities1A.HiddenExpress = string.Format("javascript('OurResponsibilitiesId1AValueChange',{0})", chkOurResponsibilitiesId1A.XDataBind);
         rblIsSetLimitofOurTotalLiability1A.HiddenExpress = string.Format("javascript('IsSetLimitofOurTotalLiability1AValueChange',{0})", rblIsSetLimitofOurTotalLiability1A.XDataBind);
-
+        if (Request["tid"] != null)//退件
+        {
+            //退件需求選擇3沒有隱藏下面單號欄位，觸發才隱藏
+            hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+        }
 
         //（1 + B）區塊
         txtProjectName.XDataBind = txtProjectName.GetBPMBindingString(masterTable);//工程名稱
@@ -953,7 +957,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240314001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240319001"></script>
 
     <style>
         .XLabel46Style {
