@@ -523,15 +523,16 @@ function validation(data) {
                 result = false;
             }
             else {//再來看是保密還是非保密
+                debugger;
                 if (frm106['ContractTypeId'] == 'NOTK') {
-                    if (frm106['ContractName'] == '') {
-                        msg += (validateMsg['txtContractNameValue'] + '\n');
-                        result = false;
-                    }
-                    if (frm106['ContractTargetId'] == '') {
-                        msg += (validateMsg['txtContractTargetIdValue'] + '\n');
-                        result = false;
-                    }
+                    //if (frm106['ContractName'] == '') {
+                    //    msg += (validateMsg['txtContractNameValue'] + '\n');
+                    //    result = false;
+                    //}
+                    //if (frm106['ContractTargetId'] == '') {
+                    //    msg += (validateMsg['txtContractTargetIdValue'] + '\n');
+                    //    result = false;
+                    //}
                     if (frm106['ContractTargetId'] == 'F') {
                         if (frm106['ContractTarget_OtherDesc'] == '') {
                             msg += (validateMsg['txtContractTarget_OtherDescValue'] + '\n');
@@ -541,7 +542,16 @@ function validation(data) {
                 }
             }
         }
-
+        if (frm106['ContractTypeId'] == 'NOTK') {
+            if (frm106['ContractName'] == '') {
+                msg += (validateMsg['txtContractNameValue'] + '\n');
+                result = false;
+            }
+            if (frm106['ContractTargetId'] == '') {
+                msg += (validateMsg['txtContractTargetIdValue'] + '\n');
+                result = false;
+            }
+        }
         if (frm106['OurSideIdentityId'] == '') {
             msg += (validateMsg['txtOurSideIdentityIdValue'] + '\n');
             result = false;
