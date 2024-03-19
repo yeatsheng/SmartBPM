@@ -278,6 +278,17 @@ public class BPMService
             }
         }
 
+        #region 莫名其妙的BPM，bool的欄位有時候會給true/false，有時候給0/1
+        XmlNode nodeIsCosignByAdd = null;
+        if (doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd").Count > 0) nodeIsCosignByAdd = doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd")[0];
+        if (nodeIsCosignByAdd != null && !string.IsNullOrEmpty(nodeIsCosignByAdd.InnerText))
+        {
+            var IsCosignByAdd = false;
+            bool.TryParse(nodeIsCosignByAdd.InnerText, out IsCosignByAdd);
+            nodeIsCosignByAdd.InnerText = Convert.ToString(IsCosignByAdd).ToLower();
+        } 
+        #endregion
+
         var json = JsonConvert.SerializeXmlNode(doc);
         if (json.Contains("FormData"))
         {
