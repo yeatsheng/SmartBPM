@@ -359,7 +359,7 @@
                                 <div class="DateChange DateElement">
                                     <span class="datepicker-toggle">
                                         <span class="datepicker-toggle-button"></span>
-                                        <input id="dtpReportDate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                        <input id="dtpReportDate" type="date" class="datepicker-input" show-button-bar="false">
                                     </span>
                                 </div>
                                 <aspxform:XDropDownList ID="ddlWeek" runat="server" CssClass="w-50 d-none"></aspxform:XDropDownList>
