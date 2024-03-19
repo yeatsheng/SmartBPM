@@ -19,7 +19,7 @@
         var masterTable = "FRM106";
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
-        
+
         if (Request["tid"] != null)//退件
         {
             hfDataTid.Value = Request["tid"].ToString();
@@ -563,11 +563,6 @@
             {
                 ucSelectCoSign.Visible = true;
 
-                //ucSelectCoSign.ReadOnly = false;
-
-                //hidBpStation.Value = GetBPstation();
-                //var hidDestinationUserA = "";
-                //hidDestinationUserA = formData.FRM106.DestinationUserA;
             }
 
             lblSalesmanEmpName.Visible = false;
@@ -3541,7 +3536,9 @@
                 atcSelectEmpnoOnChange();
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 //1211新增
-                $('input').attr('disabled', false);//解除退件後唯獨的新增附件
+                //$('input').attr('disabled', false);//解除退件後唯獨的新增附件
+                $('#ext-element-207').prop('disabled', false);//解除退件後唯獨的新增附件指定207
+
                 fillCosignUsers();//抓會簽
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
                 getCosignUsers();//取得當前會簽人員資料
