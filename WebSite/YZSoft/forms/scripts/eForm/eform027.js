@@ -14,10 +14,6 @@
     if (Array("", "C", "F").indexOf($('#hidBpStation').val()) != -1) {
         //TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);//依照當前順序簽核
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.APP_EFORM_COMMON.CoAbbv + ' ' + $('#hidFormName').val());
-        //TOPCO.setFormValue('FRM027', 'TransType', 'CA'); //2024 test
-        //TOPCO.setFormValue('FRM027', 'DocNo', '2108000001'); //2024 test
-        //TOPCO.setFormValue('FRM027', 'DocNos', '00'); //2024 test
-        //TOPCO.setFormValue('FRM027', 'DocType', 'CA'); //2024 test
 
         //取得radioButton 客訴狀況分類(請3擇1)
         TOPCO.setFormValue('FRM027', 'FlowType', getCheckBoxValues('rblFlowType'));
@@ -171,7 +167,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductClass'] == '') {//請選擇正確料號！ //2024 test 暫時ByPass
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductClass'] == '') {//請選擇正確料號！ 
         msg += (validateMsg['lblProductClassValue'] + '\n');
         result = false;
         //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
@@ -866,7 +862,6 @@ function batchInit() {
             DocNos: DocNos
         };
         var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
-        console.log('batchInit:' + dbData);
 
         if (dbData['BastInfo'].length > 0) {
             var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
@@ -910,7 +905,6 @@ function initCheckBox() {
     } else if ([''].some(value => $('#hidBpStation').val() == value) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退回開始關卡
         disabledType = false;
     }
-    console.log('initCheckBox:' + disabledType);
     //關閉輸入
     $('#txtProductQualityDesc input').prop('disabled', true);
     $('#txtWorkQualityDesc input').prop('disabled', true);
@@ -989,8 +983,6 @@ function initRadioButton() {
         disabledType = false;
         flowTypeDisabled = true;
     }
-    console.log('initRadioButton:' + disabledType);
-    console.log('flowTypeDisabled:' + flowTypeDisabled);
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', flowTypeDisabled);
@@ -1027,7 +1019,6 @@ function initReturnSteps() {
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         if (agent.FormTablesByName['FRM027'].Rows[0].FlowType != null) FlowType = agent.FormTablesByName['FRM027'].Rows[0].FlowType;
     }
-    console.log('FlowType:' + FlowType);
 
     var start = ['退回發起人', '开始', 'Start'];//開始節點
 
@@ -1074,10 +1065,6 @@ function initReturnSteps() {
 //設定條件控制可退回的指定關卡
 //參數:保留的關卡,預設選取的關卡
 function setReturnSteps(allowedValues, selectedValues) {
-
-    console.log('allowedValues:' + allowedValues);
-    console.log('selectedValues:' + selectedValues);
-
     $("#divRecedeBack select option").filter(function () {
         var isAllowed = allowedValues.some(value => $(this).text().includes(value));//移除非必要關卡
         var isSelected = selectedValues.some(value => $(this).text().includes(value));//選取預設選項
@@ -1086,92 +1073,4 @@ function setReturnSteps(allowedValues, selectedValues) {
         return true;
     });
 
-}
-
-
-        ////受理日期
-            //$('#lblComplainDate').removeClass('d-none');
-            //$('#dtpComplainDate').addClass('d-none');
-            //////受理方式
-            //$('#lblComplainWayName').removeClass('d-none');
-            //$('#ddlComplainWay').addClass('d-none');
-            //////客戶名稱
-            //$('#lblCustomerName').removeClass('d-none');
-            //$('#atcCustomer').addClass('d-none');
-            //////客戶PO NO
-            //$('#lblPoNo').removeClass('d-none');
-            //$('#txtPoNo').addClass('d-none');
-            //////料號
-            //$('#lblProductNo').removeClass('d-none');
-            //$('#atcProduct').addClass('d-none');
-            //////發票號碼
-            //$('#lblInvoice').removeClass('d-none');
-            //$('#txtInvoice').addClass('d-none');
-            //////銷售方式
-            //$('#lblSalesTypeName').removeClass('d-none');
-            //$('#ddlSalesType').addClass('d-none');
-            //////內部PO NO
-            //$('#lblTscPoNo').removeClass('d-none');
-            //$('#txtTscPoNo').addClass('d-none');
-            //////供應商
-            //$('#lblSupplierName').removeClass('d-none');
-            //$('#atcSupplier').addClass('d-none');
-            //////單號：
-            //$('#lblCarNo').removeClass('d-none');
-            //$('#txtCarNo').addClass('d-none');
-            //////數量
-            //$('#lblQty').removeClass('d-none');
-            //$('#txtQty').addClass('d-none');
-            //$('#lblWhUnit').removeClass('d-none');
-            //$('#txtWhUnit').addClass('d-none');
-            //////說明
-            //$('#lblQtyDesc').removeClass('d-none');
-            //$('#txtQtyDesc').addClass('d-none');
-            //////第一階段
-            //$('div[id^="uctAnomaly"]').addClass('d-none');
-            //$('div[id^="txtAnomaly"]').removeClass('d-none');
-
-
-
-
-            ////受理日期
-                //$('#lblComplainDate').addClass('d-none');
-                //$('#dtpComplainDate').removeClass('d-none');
-                //////受理方式
-                //$('#lblComplainWayName').addClass('d-none');
-                //$('#ddlComplainWay').removeClass('d-none');
-                //////客戶名稱
-                //$('#lblCustomerName').addClass('d-none');
-                //$('#atcCustomer').removeClass('d-none');
-                //////客戶PO NO
-                //$('#lblPoNo').addClass('d-none');
-                //$('#txtPoNo').removeClass('d-none');
-                //////料號
-                //$('#lblProductNo').addClass('d-none');
-                //$('#atcProduct').removeClass('d-none');
-                //////發票號碼
-                //$('#lblInvoice').addClass('d-none');
-                //$('#txtInvoice').removeClass('d-none');
-                //////銷售方式
-                //$('#lblSalesTypeName').addClass('d-none');
-                //$('#ddlSalesType').removeClass('d-none');
-                //////內部PO NO
-                //$('#lblTscPoNo').addClass('d-none');
-                //$('#txtTscPoNo').removeClass('d-none');
-                //////供應商
-                //$('#lblSupplierName').addClass('d-none');
-                //$('#atcSupplier').removeClass('d-none');
-                //////單號：
-                //$('#lblCarNo').addClass('d-none');
-                //$('#txtCarNo').removeClass('d-none');
-                //////數量
-                //$('#lblQty').addClass('d-none');
-                //$('#txtQty').removeClass('d-none');
-                //$('#lblWhUnit').addClass('d-none');
-                //$('#txtWhUnit').removeClass('d-none');
-                //////說明
-                //$('#lblQtyDesc').addClass('d-none');
-                //$('#txtQtyDesc').removeClass('d-none');
-                //////第一階段
-                //$('div[id^="uctAnomaly"]').addClass('d-none');
-                //$('div[id^="txtAnomaly"]').removeClass('d-none');
+} 

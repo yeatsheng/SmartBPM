@@ -272,7 +272,7 @@
         hidQty.XDataBind = hidQty.GetBPMBindingString(masterTable);
         lblQty.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidQty.XDataBind);
 
-        #region 2024 控制會簽人員、附加檔案、第二階段、第三階段
+        #region 2024 控制會簽人員、附加檔案 
         //簽核頁預設都唯讀
         ucSelectCoSign.ReadOnly = true;//會簽人員-1
         ucSelectCoSign2.ReadOnly = true;//包含F-發起人關閉
