@@ -878,6 +878,8 @@ agent.on({
                 TOPCO.appendFilesFromHisForm(data);
             }
 
+            if (typeof (data.FormData.APP_EFORM_COMMON.IsCosignByAdd) === 'number') data.FormData.APP_EFORM_COMMON.IsCosignByAdd = data.FormData.APP_EFORM_COMMON.IsCosignByAdd === 1;
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
