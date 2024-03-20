@@ -1715,7 +1715,7 @@ function UrlValue(val, e, target) {
 //系統類別為日週報確認異動資料
 function ChangeReportData() {
     TOPCO.showLoading();
-    setTimeout(function () { ChangeReportStatisticDate(); }, 1000);    
+    setTimeout(function () { ChangeReportStatisticDate(); }, 0);    
     var frm036 = agent.FormTablesByName.FRM036.Rows[0];
     var cocode = frm036["CoCode"];
     var systemid = frm036["SystemId"];
@@ -1745,7 +1745,7 @@ function ChangeReportData() {
                                 setTimeout(function () {
                                     if ($('#hidIsSuccess').val() === 'Y')
                                         success = 'Y';
-                                }, 1500);  
+                                }, 2500);  
                             }
                             else
                                 TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportDate " + myresult["ChangeZReportDateOutput"]["ResponseNa"]);
@@ -1790,7 +1790,7 @@ function ChangeReportData() {
                                 setTimeout(function () {
                                     if ($('#hidIsSuccess').val() === 'Y')
                                         success = 'Y';
-                                }, 1500);  
+                                }, 2500);  
                             }
                             else
                                 TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportDate " + myresult["ChangeReportDateOutput"]["ResponseNa"]);
@@ -1842,7 +1842,7 @@ function ChangeReportData() {
             (success == 'Y') $('#lblResult span').text(validateMsg['ExecSucceed']);
         else
             $('#lblResult span').text(validateMsg['ExecFailed']);
-    }, 1500);   
+    }, 3000);   
 
     $('#btnChange').attr('disabled', true);
     $('#btnChange').removeClass('btn-secondary');
