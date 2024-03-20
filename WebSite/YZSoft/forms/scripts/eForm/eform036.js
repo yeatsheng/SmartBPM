@@ -1711,160 +1711,175 @@ function UrlValue(val, e, target) {
     }
     return true;
 }
-var ChangeReportStatisticDateIsSuccess = '';
+
 //系統類別為日週報確認異動資料
 function ChangeReportData() {
     TOPCO.showLoading();
+    setTimeout(function () { ChangeReportStatisticDate(); }, 1000);    
     var frm036 = agent.FormTablesByName.FRM036.Rows[0];
     var cocode = frm036["CoCode"];
     var systemid = frm036["SystemId"];
     var reportclass = frm036["ReportClass"];
-    var postData = cocode === 'Z' ? GetChangeZReportData() : GetChangeReportData();
+    var postData = $('#hidPostData').val();
     var apiName = cocode === 'Z' ? 'ChangeZReportMerge' : 'ChangeReportMerge';
     var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
     var myresult = "";
     var success = '';
-    console.log(JSON.stringify(postData));
-    console.log(ChangeReportStatisticDateIsSuccess);
-    //if (systemid === '3' && (reportclass === '1' || reportclass === '3' || reportclass === '4')) {
-    //    $.ajax({
-    //        type: 'Post',
-    //        url: postUrl,
-    //        contentType: 'application/json',
-    //        async: false,
-    //        data: JSON.stringify(postData),
-    //        success: function (result) {
-    //            try {
-    //                //蘇州崇越
-    //                if (cocode === 'Z') {
-    //                    myresult = result["changeZReportMergeInputsOutputs"][0];
-    //                    //異動日期
-    //                    if (myresult["ChangeZReportDateOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeZReportDateOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportDate " + myresult["ChangeZReportDateOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動工作項目(含專案編號)
-    //                    if (myresult["ChangeZReportProjectOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeZReportProjectOutput"]["ResponseNo"] === '0000') {
-    //                            if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] !== null) {
-    //                                if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] === '0000') {
-    //                                    success = 'Y';
-    //                                }
-    //                                else {
-    //                                    TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportItem " + myresult["ChangeZReportItemOutputs"][0]["ResponseNa"]);
-    //                                }
-    //                            }
-    //                        }
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportProject " + myresult["ChangeZReportProjectOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動工作內容說明
-    //                    if (myresult["ChangeZReportContentOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeZReportContentOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportContent " + myresult["ChangeZReportContentOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動建議或改善事項說明
-    //                    if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportSuggest " + myresult["ChangeZReportSuggestOutput"]["ResponseNa"]);
-    //                    }
-    //                }
-    //                //建越和其他公司
-    //                else {
-    //                    myresult = result["changeReportMergeInputsOutputs"][0];
-    //                    //異動日期
-    //                    if (myresult["ChangeReportDateOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeReportDateOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportDate " + myresult["ChangeReportDateOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動專案編號
-    //                    if (myresult["ChangeReportProjectOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeReportProjectOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportProject " + myresult["ChangeReportProjectOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動工作項目
-    //                    if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportItem " + myresult["ChangeReportItemOutputs"][0]["ResponseNa"]);
-    //                    }
-    //                    //異動工作內容說明
-    //                    if (myresult["ChangeReportContentOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeReportContentOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportContent " + myresult["ChangeReportContentOutput"]["ResponseNa"]);
-    //                    }
-    //                    //異動建議或改善事項說明
-    //                    if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] !== null) {
-    //                        if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] === '0000')
-    //                            success = 'Y';
-    //                        else
-    //                            TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportSuggest " + myresult["ChangeReportSuggestOutput"]["ResponseNa"]);
-    //                    }
-    //                }
-    //            } catch (e) {
-    //                return false;
-    //            }
-    //        },
-    //        error: function (jqXHR, textStatus, errorThrown) {
 
-    //        }
-    //    });
-    //}
-    
+    if (systemid === '3' && (reportclass === '1' || reportclass === '3' || reportclass === '4')) {
+        $.ajax({
+            type: 'Post',
+            url: postUrl,
+            contentType: 'application/json',
+            async: false,
+            data: postData,
+            success: function (result) {
+                try {
+                    //蘇州崇越
+                    if (cocode === 'Z') {
+                        myresult = result["changeZReportMergeInputsOutputs"][0];
+                        //異動日期
+                        if (myresult["ChangeZReportDateOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeZReportDateOutput"]["ResponseNo"] === '0000')
+                            {
+                                setTimeout(function () {
+                                    if ($('#hidIsSuccess').val() === 'Y')
+                                        success = 'Y';
+                                }, 1500);  
+                            }
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportDate " + myresult["ChangeZReportDateOutput"]["ResponseNa"]);
+                        }
+                        //異動工作項目(含專案編號)
+                        if (myresult["ChangeZReportProjectOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeZReportProjectOutput"]["ResponseNo"] === '0000') {
+                                if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] !== null) {
+                                    if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] === '0000') {
+                                        success = 'Y';
+                                    }
+                                    else {
+                                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportItem " + myresult["ChangeZReportItemOutputs"][0]["ResponseNa"]);
+                                    }
+                                }
+                            }
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportProject " + myresult["ChangeZReportProjectOutput"]["ResponseNa"]);
+                        }
+                        //異動工作內容說明
+                        if (myresult["ChangeZReportContentOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeZReportContentOutput"]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportContent " + myresult["ChangeZReportContentOutput"]["ResponseNa"]);
+                        }
+                        //異動建議或改善事項說明
+                        if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportSuggest " + myresult["ChangeZReportSuggestOutput"]["ResponseNa"]);
+                        }
+                    }
+                    //建越和其他公司
+                    else {
+                        myresult = result["changeReportMergeInputsOutputs"][0];
+                        //異動日期
+                        if (myresult["ChangeReportDateOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeReportDateOutput"]["ResponseNo"] === '0000')
+                            {
+                                setTimeout(function () {
+                                    if ($('#hidIsSuccess').val() === 'Y')
+                                        success = 'Y';
+                                }, 1500);  
+                            }
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportDate " + myresult["ChangeReportDateOutput"]["ResponseNa"]);
+                        }
+                        //異動專案編號
+                        if (myresult["ChangeReportProjectOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeReportProjectOutput"]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportProject " + myresult["ChangeReportProjectOutput"]["ResponseNa"]);
+                        }
+                        //異動工作項目
+                        if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] !== null) {
+                            if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportItem " + myresult["ChangeReportItemOutputs"][0]["ResponseNa"]);
+                        }
+                        //異動工作內容說明
+                        if (myresult["ChangeReportContentOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeReportContentOutput"]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportContent " + myresult["ChangeReportContentOutput"]["ResponseNa"]);
+                        }
+                        //異動建議或改善事項說明
+                        if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] !== null) {
+                            if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] === '0000')
+                                success = 'Y';
+                            else
+                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportSuggest " + myresult["ChangeReportSuggestOutput"]["ResponseNa"]);
+                        }
+                    }
+                } catch (e) {
+                    return false;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+
+            }
+        });
+    }
 
 
     //var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');
 
-    if (success == 'Y') $('#lblResult span').text(validateMsg['ExecSucceed']);
-    else
-        $('#lblResult span').text(validateMsg['ExecFailed']);
+    setTimeout(function () {
+        if
+            (success == 'Y') $('#lblResult span').text(validateMsg['ExecSucceed']);
+        else
+            $('#lblResult span').text(validateMsg['ExecFailed']);
+    }, 1500);   
 
     $('#btnChange').attr('disabled', true);
     $('#btnChange').removeClass('btn-secondary');
     $('#btnChange').addClass('btn-light');
     TOPCO.showLoading(false);
 }
-function ChangeReportStatisticDate(orgdate, changedate) {
+function ChangeReportStatisticDate() {
+    var sourcedataarr = $('#hidSourceDataArr').val().split(',');
+    var changedataarr = $('#hidChangeDataArr').val().split(',');
     var empno = YZSoft.LoginUser.Account;
-    var postData = { EmpNo: empno, OrgDate: orgdate, ChangedDate: changedate };
-    var apiName = 'ChangeReportStatisticDate';
-    var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Post',
-        url: postUrl,
-        async: false,
-        data: postData,
-        success: function (result) {
-            try {
-                if (result.ResponseNo === '0000') {
-                    ChangeReportStatisticDateIsSuccess = 'Y';
+    for (var i = 0; i < sourcedataarr.length; i++) {
+        var postData = { EmpNo: empno, OrgDate: sourcedataarr[i], ChangedDate: changedataarr[i] };
+        var apiName = 'ChangeReportStatisticDate';
+        var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
+        $.ajax({
+            type: 'Post',
+            url: postUrl,
+            async: false,
+            data: postData,
+            success: function (result) {
+                try {
+                    if (result.ResponseNo === '0000') {
+                        $('#hidIsSuccess').val('Y');
+                    }
+                    else {
+                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                        return false;
+                    }
+                } catch (e) {
+                    return false;
                 }
-                else
-                    TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
-            } catch (e) {
-                return false;
-            }
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
 
-        }
-    });
-    return ChangeReportStatisticDateIsSuccess;
-    TOPCO.showLoading(false);
+            }
+        });     
+    }
 }
 //組好建越異動資料參數
 function GetChangeReportData() {
@@ -1877,6 +1892,8 @@ function GetChangeReportData() {
     var reportitems = { DocDate: "", SeriNo: "", Seq: "", ChangedWorkItem: "", ChangedSetNo: "", ChangedWorkType: "", ChangedWorkHour: "" };
     var ChangeReportContent = { ChangeReportContent: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
     var ChangeReportSuggest = { ChangeReportSuggest: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
+    var sourcedata = [];
+    var changedata = [];
 
     TOPCO.showLoading();
     for (var i = 0; i < d1length; i++) {
@@ -1895,7 +1912,8 @@ function GetChangeReportData() {
                                 ChangedDate: d1["NewDocDate"]
                             }
                         };
-                        ChangeReportStatisticDate(d2["SourceData1"], d2["ChangeData1"]);
+                        sourcedata.push(d2["SourceData1"]);
+                        changedata.push(d2["ChangeData1"]);
                         break;
                     case '2':
                         ChangeReportProject = {
@@ -1952,7 +1970,9 @@ function GetChangeReportData() {
         changeReportMergeInputs.push(ChangeReportDate);
     }
     postdata.changeReportMergeInputs = changeReportMergeInputs;
-    return postdata;
+    $('#hidPostData').val(JSON.stringify(postdata));
+    $('#hidSourceDataArr').val(sourcedata);
+    $('#hidChangeDataArr').val(changedata);
     TOPCO.showLoading(false);
 }
 //組好蘇州異動資料參數
@@ -1966,6 +1986,8 @@ function GetChangeZReportData() {
     var reportitems = { DocDate: "", SeriNo: "", Seq: "", ChangedWorkItem: "", ChangedSetNo: "", ChangedWorkType: "", ChangedWorkHour: "" };
     var ChangeReportContent = { ChangeReportContent: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
     var ChangeReportSuggest = { ChangeReportSuggest: { SeriNo: "", CoCode: "", FormInstId: "", DocSeq: "", Tablename: "" } };
+    var sourcedata = [];
+    var changedata = [];
 
     TOPCO.showLoading();
     for (var i = 0; i < d1length; i++) {
@@ -1984,7 +2006,8 @@ function GetChangeZReportData() {
                                 ChangedDate: d1["NewDocDate"]
                             }
                         };
-                        ChangeReportStatisticDate(d2["SourceData1"], d2["ChangeData1"]);
+                        sourcedata.push(d2["SourceData1"]);
+                        changedata.push(d2["ChangeData1"]);
                         break;
                     case '2':
                         ChangeReportProject = {
@@ -2039,7 +2062,9 @@ function GetChangeZReportData() {
         changeZReportMergeInputs.push(ChangeReportDate);
     }
     postdata.changeZReportMergeInputs = changeZReportMergeInputs;
-    return postdata;
+    $('#hidPostData').val(JSON.stringify(postdata));
+    $('#hidSourceDataArr').val(sourcedata);
+    $('#hidChangeDataArr').val(changedata);
     TOPCO.showLoading(false);
 }
 function GetFormatDate(val, stre, el) {

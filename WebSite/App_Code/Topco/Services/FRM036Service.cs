@@ -833,292 +833,7 @@ public class FRM036Service
             return result;
         }
     }
-
-    #region 原本使用取得工作項目、工作類別中文名稱
-    /// <summary>
-    /// 取得工作項目中文名稱
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="empno"></param>
-    /// <param name="workitemno"></param>
-    /// <param name="pwd"></param>
-    /// <returns></returns>
-    //private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
-    //{
-    //    var stopwatch = Stopwatch.StartNew();
-    //    var result = string.Empty;
-    //    var _commonSrv = new CommonService();
-    //    var _configSrv = new ConfigService();
-    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItemName");
-    //    object postdata = new { CoCode = cocode, WorkItemNo = workitemno };
-    //    try
-    //    {
-    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        if (postapi)
-    //        {
-    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-    //            jsonTextReader.SupportMultipleContent = true;
-    //            if (jsonTextReader.Read())
-    //            {
-    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-    //                if (data["ResponseData"] != null)
-    //                {
-    //                    var responsedata = data["ResponseData"].ToString();
-    //                    var resultData = JsonConvert.DeserializeObject<WorkItem[]>(responsedata);
-    //                    foreach(var item in resultData)
-    //                    {
-    //                        result = item.LAYER_DESC1;
-    //                    }
-    //                }
-    //            }
-    //        }
-    //        else
-    //        {
-    //            _logSrv.Log(LogLevel.Information, result);
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        _logSrv.Log(LogLevel.Information, ex);
-    //    }
-
-    //    stopwatch.Stop();
-    //    _logSrv.Log(LogLevel.Information, "GetWorkItemName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-
-    //    return result;
-    //}
-    /// <summary>
-    /// 取得工作類別中文名稱
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="empno"></param>
-    /// <param name="worktypeno"></param>
-    /// <param name="pwd"></param>
-    /// <returns></returns>
-    //private string GetWorkTypeName(string cocode, string empno,string setno, string worktypeno, string pwd)
-    //{
-    //    var stopwatch = Stopwatch.StartNew();
-    //    var result = string.Empty;
-    //    var _commonSrv = new CommonService();
-    //    var _configSrv = new ConfigService();
-    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
-    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-    //    object postdata = new { };
-    //    if (cocode.Equals("Z"))
-    //        postdata = new { CoCode = cocode, SetNo = setno, WorkTypeNo = worktypeno };
-    //    else
-    //        postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
-    //    try
-    //    {
-    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        if (postapi)
-    //        {
-    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-    //            jsonTextReader.SupportMultipleContent = true;
-    //            if (jsonTextReader.Read())
-    //            {
-    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-    //                if (data["ResponseData"] != null)
-    //                {
-    //                    var responsedata = data["ResponseData"].ToString();
-    //                    var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
-    //                    foreach (var item in resultData)
-    //                    {
-    //                        result = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
-    //                    }
-    //                }
-    //            }
-    //        }
-    //        else
-    //        {
-    //            _logSrv.Log(LogLevel.Information, result);
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        _logSrv.Log(LogLevel.Information, ex);
-    //    }
-
-    //    stopwatch.Stop();
-    //    _logSrv.Log(LogLevel.Information, "GetWorkTypeName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-
-    //    return result;
-    //}
-    #endregion
-
-    /// <summary>
-    /// 取得異動資料專案編號資訊
-    /// </summary>
-    /// <param name="loginUser"></param>
-    /// <param name="querydate"></param>
-    /// <returns></returns>
-    //public DataTable GetProjects(UserInfoModel loginUser,string querydate,string type)
-    //{
-    //    var stopwatch = Stopwatch.StartNew();
-    //    var result = string.Empty;
-    //    var cocode = loginUser.CoCode;
-    //    var dt = new DataTable();
-    //    dt.Clear();
-    //    dt.Columns.Add("PROJNO");
-    //    dt.Columns.Add("DSC");
-    //    dt.Columns.Add("SETNO");
-    //    var _commonSrv = new CommonService();
-    //    var _configSrv = new ConfigService();
-    //    var APIName = cocode.Equals("Z") ? "GetZProjects" : "GetProjects";
-    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-    //    object postdata = new { CoCode = cocode, EmpNo = loginUser.UserID, QueryDate = querydate };
-    //    try
-    //    {
-    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        if (postapi)
-    //        {
-    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-    //            jsonTextReader.SupportMultipleContent = true;
-    //            if (jsonTextReader.Read())
-    //            {
-    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-    //                if (!data["ResponseNo"].Equals("0000"))
-    //                {
-    //                    _logSrv.Log(LogLevel.Information, FORM_NO + " " + APIName + "  " + data["ResponseNa"].ToString());
-    //                }
-    //                else
-    //                {
-    //                    if (data["ResponseData"] != null)
-    //                    {
-    //                        var responsedata = data["ResponseData"].ToString();
-    //                        var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
-    //                        foreach (var item in resultData)
-    //                        {
-    //                            DataRow row = dt.NewRow();
-    //                            row["PROJNO"] = item.PROJNO;
-    //                            row["DSC"] = item.DSC;
-    //                            row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
-    //                            dt.Rows.Add(row);
-    //                        }
-    //                    }
-    //                }
-
-    //            }
-    //        }
-    //        else
-    //        {
-    //            _logSrv.Log(LogLevel.Information, result);
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        _logSrv.Log(LogLevel.Information, ex);
-    //    }
-
-    //    stopwatch.Stop();
-    //    _logSrv.Log(LogLevel.Information, FORM_NO + type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-    //    return dt;
-    //}
-    /// <summary>
-    /// 取得異動資料工作項目資訊
-    /// </summary>
-    /// <param name="loginUser"></param>
-    /// <returns></returns>
-    //public string GetWorkItems(UserInfoModel loginUser)
-    //{
-    //    var stopwatch = Stopwatch.StartNew();
-    //    var result = string.Empty;
-    //    var _commonSrv = new CommonService();
-    //    var _configSrv = new ConfigService();
-    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
-    //    object postdata = new { CoCode = loginUser.CoCode };
-    //    try
-    //    {
-    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        if (!postapi)
-    //        {
-    //            _logSrv.Log(LogLevel.Information, result);
-    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        }
-    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-    //        jsonTextReader.SupportMultipleContent = true;
-    //        if (jsonTextReader.Read())
-    //        {
-    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-    //            if (!data["ResponseNo"].Equals("0000"))
-    //            {
-    //                _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems  " + data["ResponseNa"].ToString());
-    //            }
-    //            else
-    //            {
-    //                if (data["ResponseData"] != null)
-    //                {
-    //                    result = data["ResponseData"].ToString();
-    //                }
-    //            }
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        _logSrv.Log(LogLevel.Information, ex);
-    //    }
-
-    //    stopwatch.Stop();
-    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-    //    return result;
-    //}
-    /// <summary>
-    /// 取得異動資料工作類別資訊
-    /// </summary>
-    /// <param name="loginUser"></param>
-    /// <param name="workitemno"></param>
-    /// <returns></returns>
-    //public string GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
-    //{
-    //    var stopwatch = Stopwatch.StartNew();
-    //    workitemno = workitemno == "0" ? "" : workitemno;
-    //    projno = projno == "0" ? "" : projno;
-    //    var result = string.Empty;
-    //    var cocode = loginUser.CoCode;
-    //    var _commonSrv = new CommonService();
-    //    var _configSrv = new ConfigService();
-    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
-    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-    //    object postdata = new { };
-    //    if (cocode.Equals("Z"))
-    //        postdata = new { CoCode = cocode, projno = projno };
-    //    else
-    //        postdata = new { CoCode = cocode, WorkItemNo = workitemno };
-    //    try
-    //    {
-    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        if (!postapi)
-    //        {
-    //            _logSrv.Log(LogLevel.Information, result);
-    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-    //        }
-    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-    //        jsonTextReader.SupportMultipleContent = true;
-    //        if (jsonTextReader.Read())
-    //        {
-    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-    //            if (!data["ResponseNo"].Equals("0000"))
-    //            {
-    //                _logSrv.Log(LogLevel.Information, FORM_NO + APIName + "  " + data["ResponseNa"].ToString());
-    //            }
-    //            else
-    //            {
-    //                if (data["ResponseData"] != null)
-    //                {
-    //                    result = data["ResponseData"].ToString();
-    //                }
-    //            }
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        _logSrv.Log(LogLevel.Information, ex);
-    //    }
-
-    //    stopwatch.Stop();
-    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
-    //    return result;
-    //}
+    
     /// <summary>
     /// 取得接案人資料
     /// </summary>
@@ -1180,244 +895,6 @@ public class FRM036Service
         }
 
         return dataTable;
-    }
-    /// <summary>
-    /// 接案人確認異動資料
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns>
-    public bool ChangeReportData(Form036Data formData , UserInfoModel loginUser)
-    {
-        var result = false;
-        var editResult = "";
-        var statisticResult = "";
-        var forminstid = "";
-        var sourcedata1 = "";
-        var changedata1 = "";
-        var docdate = "";
-        //var changecolumntypestr = "";
-        //var changecolumntype = new List<string>();
-        //var changecolumntypeseq=new List<int>();
-
-        var root = new Root();
-        var zroot = new ZRoot();
-        var changeReportMergeInputs = new List<ChangeReportMergeInput>();
-        var changeZReportMergeInputs = new List<ChangeReportMergeInput>();
-        var postdata = "";
-
-        if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3", "4" }.Any(x => formData.FRM036.ReportClass == x))
-        {
-            foreach (var d1 in formData.FRM036_D1)
-            {
-                var changeReportItems = new List<ChangeReportItem>();
-                var changeReportMergeInput = new ChangeReportMergeInput();
-                var changeZReportMergeInput = new ChangeReportMergeInput();
-                forminstid = d1.FormInstID;
-                //var d2docseq = 0;  //日期DocSeq初始為0
-                //changecolumntype.Clear();
-                //changecolumntypeseq.Clear();
-
-                foreach (var d2 in formData.FRM036_D2)
-                {
-                    var changeReportDate = new ChangeReportDate();
-                    var changeReportProject = new ChangeReportProject();
-                    var changeReportItem = new ChangeReportItem();
-                    var changeReportContent = new ChangeReportContent();
-                    var changeReportSuggest = new ChangeReportSuggest();
-                    if (d1.DocSeq == d2.ItemDocSeq)
-                    {
-                        //changecolumntypestr = d2.ChangeColumnType;
-                        sourcedata1 = d2.SourceData1;
-                        changedata1 = d2.ChangeData1;
-
-                        //changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
-                        //changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
-                        //var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
-                        //if (index != -1)
-                        //    d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
-
-                        //目前這列的DocSeq>日期的DocSeq或日期DocSeq不等於0撈取異動日期，否則就撈取原始日期
-
-                        //EX:
-                        //工作項目 DocSeq 54 <---撈原始日期
-                        //日期 DocSeq 55
-                        //工時 DocSeq 56 <---撈異動日期
-
-                        //docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
-                        docdate = !string.IsNullOrEmpty(d1.NewDocDate) ? d1.NewDocDate : d1.OldDocDate;
-
-                        changeReportDate.DailyNo = "";
-                        changeReportDate.ChangedDate = "";
-                        changeReportProject.DailyNo = "";
-                        changeReportProject.ChangedProjectNo = "";
-                        changeReportProject.ChangedProjectName = "";
-                        changeReportItem.DocDate = "";
-                        changeReportItem.SeriNo = "";
-                        changeReportItem.Seq = "";
-                        changeReportItem.ChangedWorkItem = "";
-                        changeReportItem.ChangedSetNo = "";
-                        changeReportItem.ChangedWorkType = "";
-                        changeReportItem.ChangedWorkHour = "";
-                        changeReportContent.SeriNo = "";
-                        changeReportContent.CoCode = "";
-                        changeReportContent.FormInstId = "";
-                        changeReportContent.DocSeq = "";
-                        changeReportContent.Tablename = "";
-                        changeReportSuggest.SeriNo = "";
-                        changeReportSuggest.CoCode = "";
-                        changeReportSuggest.FormInstId = "";
-                        changeReportSuggest.DocSeq = "";
-                        changeReportSuggest.Tablename = "";
-
-                        if (formData.FRM036.CoCode.Equals("Z"))
-                        {
-                            switch (d2.ChangeColumnType)
-                            {
-                                case "1":
-                                    changeReportDate.DailyNo = d1.ReportNo;
-                                    changeReportDate.ChangedDate = d1.NewDocDate;
-                                    changeZReportMergeInput.ChangeReportDate = changeReportDate;
-                                    statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
-                                    break;
-                                case "2":
-                                    changeReportProject.DailyNo = d1.ReportNo;
-                                    changeReportProject.ChangedProjectNo = d2.NewProjectNo;
-                                    changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
-                                    changeZReportMergeInput.ChangeReportProject = changeReportProject;
-                                    changeReportItem.DocDate = docdate;
-                                    changeReportItem.SeriNo = d2.ReportSeriNo;
-                                    changeReportItem.Seq = d2.ReportSeq;
-                                    changeReportItem.ChangedWorkItem = "";
-                                    changeReportItem.ChangedSetNo = d2.NewSetNo;
-                                    changeReportItem.ChangedWorkType = d2.NewWorkType;
-                                    changeReportItem.ChangedWorkHour = d2.ChangeData3;
-                                    changeReportItems.Add(changeReportItem);
-                                    changeZReportMergeInput.ChangeReportItems = changeReportItems;
-                                    break;
-                                case "6":
-                                    changeReportContent.SeriNo = d2.ReportSeriNo;
-                                    changeReportContent.CoCode = formData.APP_EFORM_COMMON.Cocode;
-                                    changeReportContent.FormInstId = d1.FormInstID;
-                                    changeReportContent.DocSeq = d2.DocSeq.ToString();
-                                    changeReportContent.Tablename = "FRM036_D2";
-                                    changeZReportMergeInput.ChangeReportContent = changeReportContent;
-                                    break;
-                                case "7":
-                                    changeReportSuggest.SeriNo = d2.ReportSeriNo;
-                                    changeReportSuggest.CoCode = formData.APP_EFORM_COMMON.Cocode;
-                                    changeReportSuggest.FormInstId = d1.FormInstID;
-                                    changeReportSuggest.DocSeq = d2.DocSeq.ToString();
-                                    changeReportSuggest.Tablename = "FRM036_D2";
-                                    changeZReportMergeInput.ChangeReportSuggest = changeReportSuggest;
-                                    break;
-                            }
-                            if (changeZReportMergeInput.ChangeReportDate == null)
-                                changeZReportMergeInput.ChangeReportDate = changeReportDate;
-                            if (changeZReportMergeInput.ChangeReportProject == null)
-                                changeZReportMergeInput.ChangeReportProject = changeReportProject;
-                            if (changeZReportMergeInput.ChangeReportItems == null)
-                            {
-                                changeReportItems.Add(changeReportItem);
-                                changeZReportMergeInput.ChangeReportItems = changeReportItems;
-                            }
-                            if (changeZReportMergeInput.ChangeReportContent == null)
-                                changeZReportMergeInput.ChangeReportContent = changeReportContent;
-                            if (changeZReportMergeInput.ChangeReportSuggest == null)
-                                changeZReportMergeInput.ChangeReportSuggest = changeReportSuggest;
-                        }
-                        else
-                        {
-                            switch (d2.ChangeColumnType)
-                            {
-                                case "1":
-                                    changeReportDate.DailyNo = d1.ReportNo;
-                                    changeReportDate.ChangedDate = d1.NewDocDate;
-                                    changeReportMergeInput.ChangeReportDate = changeReportDate;
-                                    statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
-                                    break;
-                                case "2":
-                                    changeReportProject.DailyNo = d1.ReportNo;
-                                    changeReportProject.ChangedProjectNo = d2.NewProjectNo;
-                                    changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
-                                    changeReportMergeInput.ChangeReportProject = changeReportProject;
-                                    break;
-                                case "3":
-                                    changeReportItem.DocDate = docdate;
-                                    changeReportItem.SeriNo = d2.ReportSeriNo;
-                                    changeReportItem.Seq = d2.ReportSeq;
-                                    changeReportItem.ChangedWorkItem = d2.NewJobType;
-                                    changeReportItem.ChangedSetNo = "";
-                                    changeReportItem.ChangedWorkType = d2.NewWorkType;
-                                    changeReportItem.ChangedWorkHour = d2.ChangeData3;
-                                    changeReportItems.Add(changeReportItem);
-                                    changeReportMergeInput.ChangeReportItems = changeReportItems;
-                                    break;
-                                case "6":
-                                    changeReportContent.SeriNo = d2.ReportSeriNo;
-                                    changeReportContent.CoCode = formData.APP_EFORM_COMMON.Cocode;
-                                    changeReportContent.FormInstId = d1.FormInstID;
-                                    changeReportContent.DocSeq = d2.DocSeq.ToString();
-                                    changeReportContent.Tablename = "FRM036_D2";
-                                    changeReportMergeInput.ChangeReportContent = changeReportContent;
-                                    break;
-                                case "7":
-                                    changeReportSuggest.SeriNo = d2.ReportSeriNo;
-                                    changeReportSuggest.CoCode = formData.APP_EFORM_COMMON.Cocode;
-                                    changeReportSuggest.FormInstId = d1.FormInstID;
-                                    changeReportSuggest.DocSeq = d2.DocSeq.ToString();
-                                    changeReportSuggest.Tablename = "FRM036_D2";
-                                    changeReportMergeInput.ChangeReportSuggest = changeReportSuggest;
-                                    break;
-                            }
-                            if (changeReportMergeInput.ChangeReportDate == null)
-                                changeReportMergeInput.ChangeReportDate = changeReportDate;
-                            if (changeReportMergeInput.ChangeReportProject == null)
-                                changeReportMergeInput.ChangeReportProject = changeReportProject;
-                            if (changeReportMergeInput.ChangeReportItems == null)
-                            {
-                                changeReportItems.Add(changeReportItem);
-                                changeReportMergeInput.ChangeReportItems = changeReportItems;
-                            }
-                            if (changeReportMergeInput.ChangeReportContent == null)
-                                changeReportMergeInput.ChangeReportContent = changeReportContent;
-                            if (changeReportMergeInput.ChangeReportSuggest == null)
-                                changeReportMergeInput.ChangeReportSuggest = changeReportSuggest;
-                        }
-                    }
-                }
-
-                if (formData.FRM036.CoCode.Equals("Z"))
-                    changeZReportMergeInputs.Add(changeZReportMergeInput);
-                else
-                    changeReportMergeInputs.Add(changeReportMergeInput);
-            }
-            
-            if (formData.FRM036.CoCode.Equals("Z"))
-            {
-                zroot.changeZReportMergeInputs = changeZReportMergeInputs;
-                postdata = JsonConvert.SerializeObject(zroot);
-                //editResult = ChangeZReportMerge(postdata);
-            }
-            else
-            {
-                root.changeReportMergeInputs = changeReportMergeInputs;
-                postdata = JsonConvert.SerializeObject(root);
-                //editResult = ChangeReportMerge(postdata);
-            }
-        }
-        if (!string.IsNullOrEmpty(statisticResult))
-        {
-            if (statisticResult.Equals("Y") && editResult.Equals("Y"))
-                result = true;
-        }
-        else
-        {
-            if (editResult.Equals("Y"))
-                result = true;
-        }
-
-        return result;
     }
     /// <summary>
     /// 原表單簽核人員僅能檢視自己已簽核過的表單
@@ -1502,467 +979,6 @@ public class FRM036Service
         }
         return result;
     }
-
-    #region 日報、建越工程日誌、蘇州工程日誌異動資料API
-    public string ChangeReportMerge(string postdata = "")
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportMerge");
-
-        try
-        {
-            var postapi = _commonSrv.PostAPI("", "", url, postdata, out result);
-            if (postapi)
-            {
-                var data = JsonConvert.DeserializeObject<RootOutPut>(result);
-                var outputdata = data.changeReportMergeInputsOutputs;
-                foreach(var item in outputdata)
-                {
-                    var ChangeReportDateOutput = item.ChangeReportDateOutput;
-                    var ChangeReportProjectOutput = item.ChangeReportProjectOutput;
-                    var ChangeReportItemOutput = item.ChangeReportItemOutputs;
-                    var ChangeReportContentOutput = item.ChangeReportContentOutput;
-                    var ChangeReportSuggestOutput = item.ChangeReportSuggestOutput;
-                    if (ChangeReportDateOutput.ResponseNo != null)
-                    {
-                        if (ChangeReportDateOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeReportDateOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    if (ChangeReportProjectOutput.ResponseNo != null)
-                    {
-                        if (ChangeReportProjectOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動專案編號出錯原因：" + ChangeReportProjectOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    foreach(var items in ChangeReportItemOutput)
-                    {
-                        if (items.ResponseNo != null)
-                        {
-                            if(items.ResponseNo.Equals("0000"))
-                            {
-                                result = "Y";
-                            }
-                            else
-                            {
-                                result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + items.ResponseNa);
-                                _logSrv.Log(LogLevel.Information, result);
-                            }
-                        }
-                    }
-                    if (ChangeReportContentOutput.ResponseNo != null)
-                    {
-                        if (ChangeReportContentOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeReportContentOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    if (ChangeReportSuggestOutput.ResponseNo != null)
-                    {
-                        if (ChangeReportSuggestOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    public string ChangeZReportMerge(string postdata = "")
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeZReportMerge");
-
-        try
-        {
-            var postapi = _commonSrv.PostAPI("", "", url, postdata, out result);
-            if (postapi)
-            {
-                var data = JsonConvert.DeserializeObject<ZRootOutPut>(result);
-                var outputdata = data.changeZReportMergeInputsOutputs;
-                foreach (var item in outputdata)
-                {
-                    var ChangeZReportDateOutput = item.ChangeZReportDateOutput;
-                    var ChangeZReportProjectOutput = item.ChangeZReportProjectOutput;
-                    var ChangeZReportItemOutput = item.ChangeZReportItemOutputs;
-                    var ChangeZReportContentOutput = item.ChangeZReportContentOutput;
-                    var ChangeZReportSuggestOutput = item.ChangeZReportSuggestOutput;
-                    if (ChangeZReportDateOutput.ResponseNo != null)
-                    {
-                        if (ChangeZReportDateOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeZReportDateOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    if (ChangeZReportProjectOutput.ResponseNo != null)
-                    {
-                        if (ChangeZReportProjectOutput.ResponseNo.Equals("0000"))
-                        {
-                            foreach(var items in ChangeZReportItemOutput)
-                            {
-                                if (items.ResponseNo != null)
-                                {
-                                    if (items.ResponseNo.Equals("0000"))
-                                    {
-                                        result = "Y";
-                                    }
-                                    else
-                                    {
-                                        result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + items.ResponseNa);
-                                        _logSrv.Log(LogLevel.Information, result);
-                                    }
-                                }
-                            }
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + ChangeZReportProjectOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    if (ChangeZReportContentOutput.ResponseNo != null)
-                    {
-                        if (ChangeZReportContentOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeZReportContentOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                    if (ChangeZReportSuggestOutput.ResponseNo != null)
-                    {
-                        if (ChangeZReportSuggestOutput.ResponseNo.Equals("0000"))
-                        {
-                            result = "Y";
-                        }
-                        else
-                        {
-                            result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeZReportSuggestOutput.ResponseNa);
-                            _logSrv.Log(LogLevel.Information, result);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-
-    //異動日期API
-    public string ChangeReportDate(UserInfoModel loginUser,string cocode, string reportno, string changedate)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportDate" : "ChangeReportDate";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { DailyNo = reportno, ChangedDate = changedate };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    private string ChangeReportStatisticDate(string empno, string orgdate, string changedate)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportStatisticDate");
-        object postdata = new { EmpNo = empno, OrgDate = orgdate, ChangedDate = changedate };
-        try
-        {
-            var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動專案編號API
-    private string ChangeReportProject(UserInfoModel loginUser,string cocode, string reportno, string projno)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportProject" : "ChangeReportProject";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動工作項目、工作類別、工時API
-    private string ChangeReportItem(UserInfoModel loginUser,string cocode, string docdate, string serino, string seq, string workitem, string worktype, string workhour,string setno)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { };
-        if (cocode.Equals("Z"))
-            postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedSetNo = setno, ChangedWorkType = worktype, ChangedWorkHour = workhour };
-        else
-            postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動工作內容說明API
-    private string ChangeReportContent(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportContent" : "ChangeReportContent";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename="FRM036_D2" };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    //異動建議或改善事項說明API
-    private string ChangeReportSuggest(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
-    {
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var APIName = cocode.Equals("Z") ? "ChangeZReportSuggest" : "ChangeReportSuggest";
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
-        object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseNo"].Equals("0000"))
-                    {
-                        result = "Y";
-                    }
-                    else
-                    {
-                        result = data["ResponseNa"].ToString();
-                        _logSrv.Log(LogLevel.Information, result);
-                    }
-                }
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-
-        return result;
-    }
-    #endregion
 
     #region 建立日報工作計畫資料
     /// <summary>
@@ -2154,6 +1170,992 @@ public class FRM036Service
     }
     #endregion
 
+    #region 已註解程式
+    #region 原本使用取得工作項目、工作類別中文名稱
+    /// <summary>
+    /// 取得工作項目中文名稱
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="workitemno"></param>
+    /// <param name="pwd"></param>
+    /// <returns></returns>
+    //private string GetWorkItemName(string cocode,string empno , string workitemno, string pwd)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItemName");
+    //    object postdata = new { CoCode = cocode, WorkItemNo = workitemno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    var responsedata = data["ResponseData"].ToString();
+    //                    var resultData = JsonConvert.DeserializeObject<WorkItem[]>(responsedata);
+    //                    foreach(var item in resultData)
+    //                    {
+    //                        result = item.LAYER_DESC1;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, "GetWorkItemName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+
+    //    return result;
+    //}
+    /// <summary>
+    /// 取得工作類別中文名稱
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="worktypeno"></param>
+    /// <param name="pwd"></param>
+    /// <returns></returns>
+    //private string GetWorkTypeName(string cocode, string empno,string setno, string worktypeno, string pwd)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypeName" : "GetWorkTypeName";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { };
+    //    if (cocode.Equals("Z"))
+    //        postdata = new { CoCode = cocode, SetNo = setno, WorkTypeNo = worktypeno };
+    //    else
+    //        postdata = new { CoCode = cocode, WorkTypeNo = worktypeno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(empno, pwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    var responsedata = data["ResponseData"].ToString();
+    //                    var resultData = JsonConvert.DeserializeObject<WorkType[]>(responsedata);
+    //                    foreach (var item in resultData)
+    //                    {
+    //                        result = cocode.Equals("Z") ? item.DSC : item.LAYER_DESC2;
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, "GetWorkTypeName所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+
+    //    return result;
+    //}
+    #endregion
+    #region 取得工作資料API，已改前端
+    /// <summary>
+    /// 取得異動資料專案編號資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <param name="querydate"></param>
+    /// <returns></returns>
+    //public DataTable GetProjects(UserInfoModel loginUser,string querydate,string type)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var cocode = loginUser.CoCode;
+    //    var dt = new DataTable();
+    //    dt.Clear();
+    //    dt.Columns.Add("PROJNO");
+    //    dt.Columns.Add("DSC");
+    //    dt.Columns.Add("SETNO");
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZProjects" : "GetProjects";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { CoCode = cocode, EmpNo = loginUser.UserID, QueryDate = querydate };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (!data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    _logSrv.Log(LogLevel.Information, FORM_NO + " " + APIName + "  " + data["ResponseNa"].ToString());
+    //                }
+    //                else
+    //                {
+    //                    if (data["ResponseData"] != null)
+    //                    {
+    //                        var responsedata = data["ResponseData"].ToString();
+    //                        var resultData = JsonConvert.DeserializeObject<Projects[]>(responsedata);
+    //                        foreach (var item in resultData)
+    //                        {
+    //                            DataRow row = dt.NewRow();
+    //                            row["PROJNO"] = item.PROJNO;
+    //                            row["DSC"] = item.DSC;
+    //                            row["SETNO"] = cocode.Equals("Z") ? item.SETNO : "";
+    //                            dt.Rows.Add(row);
+    //                        }
+    //                    }
+    //                }
+
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + type + "_" + loginUser.UserID + "_" + querydate + " GetProjects所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return dt;
+    //}
+    /// <summary>
+    /// 取得異動資料工作項目資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <returns></returns>
+    //public string GetWorkItems(UserInfoModel loginUser)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetWorkItems");
+    //    object postdata = new { CoCode = loginUser.CoCode };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (!postapi)
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        }
+    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //        jsonTextReader.SupportMultipleContent = true;
+    //        if (jsonTextReader.Read())
+    //        {
+    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //            if (!data["ResponseNo"].Equals("0000"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems  " + data["ResponseNa"].ToString());
+    //            }
+    //            else
+    //            {
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    result = data["ResponseData"].ToString();
+    //                }
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkItems所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return result;
+    //}
+    /// <summary>
+    /// 取得異動資料工作類別資訊
+    /// </summary>
+    /// <param name="loginUser"></param>
+    /// <param name="workitemno"></param>
+    /// <returns></returns>
+    //public string GetWorkTypes(UserInfoModel loginUser,string workitemno,string projno)
+    //{
+    //    var stopwatch = Stopwatch.StartNew();
+    //    workitemno = workitemno == "0" ? "" : workitemno;
+    //    projno = projno == "0" ? "" : projno;
+    //    var result = string.Empty;
+    //    var cocode = loginUser.CoCode;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "GetZWorkTypes" : "GetWorkTypes";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { };
+    //    if (cocode.Equals("Z"))
+    //        postdata = new { CoCode = cocode, projno = projno };
+    //    else
+    //        postdata = new { CoCode = cocode, WorkItemNo = workitemno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (!postapi)
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //            _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        }
+    //        JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //        jsonTextReader.SupportMultipleContent = true;
+    //        if (jsonTextReader.Read())
+    //        {
+    //            var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //            if (!data["ResponseNo"].Equals("0000"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, FORM_NO + APIName + "  " + data["ResponseNa"].ToString());
+    //            }
+    //            else
+    //            {
+    //                if (data["ResponseData"] != null)
+    //                {
+    //                    result = data["ResponseData"].ToString();
+    //                }
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    stopwatch.Stop();
+    //    _logSrv.Log(LogLevel.Information, FORM_NO + "GetWorkTypes所花費時間為：" + stopwatch.ElapsedMilliseconds.ToString() + "毫秒");
+    //    return result;
+    //}
+    #endregion
+    #region 日報、建越工程日誌、蘇州工程日誌異動資料API，原本後端呼叫API的做法改為前端
+    ///// <summary>
+    ///// 接案人確認異動資料
+    ///// </summary>
+    ///// <param name="formData"></param>
+    ///// <param name="loginUser"></param>
+    ///// <returns></returns>
+    //public bool ChangeReportData(Form036Data formData, UserInfoModel loginUser)
+    //{
+    //    var result = false;
+    //    var editResult = "";
+    //    var statisticResult = "";
+    //    var forminstid = "";
+    //    var sourcedata1 = "";
+    //    var changedata1 = "";
+    //    var docdate = "";
+    //    //var changecolumntypestr = "";
+    //    //var changecolumntype = new List<string>();
+    //    //var changecolumntypeseq=new List<int>();
+
+    //    var root = new Root();
+    //    var zroot = new ZRoot();
+    //    var changeReportMergeInputs = new List<ChangeReportMergeInput>();
+    //    var changeZReportMergeInputs = new List<ChangeReportMergeInput>();
+    //    var postdata = "";
+
+    //    if (formData.FRM036.SystemId.Equals("3") && new List<string> { "1", "3", "4" }.Any(x => formData.FRM036.ReportClass == x))
+    //    {
+    //        foreach (var d1 in formData.FRM036_D1)
+    //        {
+    //            var changeReportItems = new List<ChangeReportItem>();
+    //            var changeReportMergeInput = new ChangeReportMergeInput();
+    //            var changeZReportMergeInput = new ChangeReportMergeInput();
+    //            forminstid = d1.FormInstID;
+    //            //var d2docseq = 0;  //日期DocSeq初始為0
+    //            //changecolumntype.Clear();
+    //            //changecolumntypeseq.Clear();
+
+    //            foreach (var d2 in formData.FRM036_D2)
+    //            {
+    //                var changeReportDate = new ChangeReportDate();
+    //                var changeReportProject = new ChangeReportProject();
+    //                var changeReportItem = new ChangeReportItem();
+    //                var changeReportContent = new ChangeReportContent();
+    //                var changeReportSuggest = new ChangeReportSuggest();
+    //                if (d1.DocSeq == d2.ItemDocSeq)
+    //                {
+    //                    //changecolumntypestr = d2.ChangeColumnType;
+    //                    sourcedata1 = d2.SourceData1;
+    //                    changedata1 = d2.ChangeData1;
+
+    //                    //changecolumntype.Add(d2.ChangeColumnType);  //異動欄位類別
+    //                    //changecolumntypeseq.Add(d2.DocSeq);  //異動資料的DocSeq
+    //                    //var index = changecolumntype.FindIndex(a => a == "1");  //取得異動欄位類別1也就是日期的index
+    //                    //if (index != -1)
+    //                    //    d2docseq = changecolumntypeseq[index];  //撈取日期對應index的DocSeq
+
+    //                    //目前這列的DocSeq>日期的DocSeq或日期DocSeq不等於0撈取異動日期，否則就撈取原始日期
+
+    //                    //EX:
+    //                    //工作項目 DocSeq 54 <---撈原始日期
+    //                    //日期 DocSeq 55
+    //                    //工時 DocSeq 56 <---撈異動日期
+
+    //                    //docdate = (d2docseq != 0 && d2.DocSeq > d2docseq) ? d1.NewDocDate : d1.OldDocDate;
+    //                    docdate = !string.IsNullOrEmpty(d1.NewDocDate) ? d1.NewDocDate : d1.OldDocDate;
+
+    //                    changeReportDate.DailyNo = "";
+    //                    changeReportDate.ChangedDate = "";
+    //                    changeReportProject.DailyNo = "";
+    //                    changeReportProject.ChangedProjectNo = "";
+    //                    changeReportProject.ChangedProjectName = "";
+    //                    changeReportItem.DocDate = "";
+    //                    changeReportItem.SeriNo = "";
+    //                    changeReportItem.Seq = "";
+    //                    changeReportItem.ChangedWorkItem = "";
+    //                    changeReportItem.ChangedSetNo = "";
+    //                    changeReportItem.ChangedWorkType = "";
+    //                    changeReportItem.ChangedWorkHour = "";
+    //                    changeReportContent.SeriNo = "";
+    //                    changeReportContent.CoCode = "";
+    //                    changeReportContent.FormInstId = "";
+    //                    changeReportContent.DocSeq = "";
+    //                    changeReportContent.Tablename = "";
+    //                    changeReportSuggest.SeriNo = "";
+    //                    changeReportSuggest.CoCode = "";
+    //                    changeReportSuggest.FormInstId = "";
+    //                    changeReportSuggest.DocSeq = "";
+    //                    changeReportSuggest.Tablename = "";
+
+    //                    if (formData.FRM036.CoCode.Equals("Z"))
+    //                    {
+    //                        switch (d2.ChangeColumnType)
+    //                        {
+    //                            case "1":
+    //                                changeReportDate.DailyNo = d1.ReportNo;
+    //                                changeReportDate.ChangedDate = d1.NewDocDate;
+    //                                changeZReportMergeInput.ChangeReportDate = changeReportDate;
+    //                                statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
+    //                                break;
+    //                            case "2":
+    //                                changeReportProject.DailyNo = d1.ReportNo;
+    //                                changeReportProject.ChangedProjectNo = d2.NewProjectNo;
+    //                                changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
+    //                                changeZReportMergeInput.ChangeReportProject = changeReportProject;
+    //                                changeReportItem.DocDate = docdate;
+    //                                changeReportItem.SeriNo = d2.ReportSeriNo;
+    //                                changeReportItem.Seq = d2.ReportSeq;
+    //                                changeReportItem.ChangedWorkItem = "";
+    //                                changeReportItem.ChangedSetNo = d2.NewSetNo;
+    //                                changeReportItem.ChangedWorkType = d2.NewWorkType;
+    //                                changeReportItem.ChangedWorkHour = d2.ChangeData3;
+    //                                changeReportItems.Add(changeReportItem);
+    //                                changeZReportMergeInput.ChangeReportItems = changeReportItems;
+    //                                break;
+    //                            case "6":
+    //                                changeReportContent.SeriNo = d2.ReportSeriNo;
+    //                                changeReportContent.CoCode = formData.APP_EFORM_COMMON.Cocode;
+    //                                changeReportContent.FormInstId = d1.FormInstID;
+    //                                changeReportContent.DocSeq = d2.DocSeq.ToString();
+    //                                changeReportContent.Tablename = "FRM036_D2";
+    //                                changeZReportMergeInput.ChangeReportContent = changeReportContent;
+    //                                break;
+    //                            case "7":
+    //                                changeReportSuggest.SeriNo = d2.ReportSeriNo;
+    //                                changeReportSuggest.CoCode = formData.APP_EFORM_COMMON.Cocode;
+    //                                changeReportSuggest.FormInstId = d1.FormInstID;
+    //                                changeReportSuggest.DocSeq = d2.DocSeq.ToString();
+    //                                changeReportSuggest.Tablename = "FRM036_D2";
+    //                                changeZReportMergeInput.ChangeReportSuggest = changeReportSuggest;
+    //                                break;
+    //                        }
+    //                        if (changeZReportMergeInput.ChangeReportDate == null)
+    //                            changeZReportMergeInput.ChangeReportDate = changeReportDate;
+    //                        if (changeZReportMergeInput.ChangeReportProject == null)
+    //                            changeZReportMergeInput.ChangeReportProject = changeReportProject;
+    //                        if (changeZReportMergeInput.ChangeReportItems == null)
+    //                        {
+    //                            changeReportItems.Add(changeReportItem);
+    //                            changeZReportMergeInput.ChangeReportItems = changeReportItems;
+    //                        }
+    //                        if (changeZReportMergeInput.ChangeReportContent == null)
+    //                            changeZReportMergeInput.ChangeReportContent = changeReportContent;
+    //                        if (changeZReportMergeInput.ChangeReportSuggest == null)
+    //                            changeZReportMergeInput.ChangeReportSuggest = changeReportSuggest;
+    //                    }
+    //                    else
+    //                    {
+    //                        switch (d2.ChangeColumnType)
+    //                        {
+    //                            case "1":
+    //                                changeReportDate.DailyNo = d1.ReportNo;
+    //                                changeReportDate.ChangedDate = d1.NewDocDate;
+    //                                changeReportMergeInput.ChangeReportDate = changeReportDate;
+    //                                statisticResult = ChangeReportStatisticDate(formData.APP_EFORM_COMMON.ApplyEmpNo, sourcedata1, changedata1);
+    //                                break;
+    //                            case "2":
+    //                                changeReportProject.DailyNo = d1.ReportNo;
+    //                                changeReportProject.ChangedProjectNo = d2.NewProjectNo;
+    //                                changeReportProject.ChangedProjectName = d2.ChangeData1.Substring(d2.ChangeData1.LastIndexOf("-") + 1, d2.ChangeData1.Length - d2.ChangeData1.LastIndexOf("-") - 1);
+    //                                changeReportMergeInput.ChangeReportProject = changeReportProject;
+    //                                break;
+    //                            case "3":
+    //                                changeReportItem.DocDate = docdate;
+    //                                changeReportItem.SeriNo = d2.ReportSeriNo;
+    //                                changeReportItem.Seq = d2.ReportSeq;
+    //                                changeReportItem.ChangedWorkItem = d2.NewJobType;
+    //                                changeReportItem.ChangedSetNo = "";
+    //                                changeReportItem.ChangedWorkType = d2.NewWorkType;
+    //                                changeReportItem.ChangedWorkHour = d2.ChangeData3;
+    //                                changeReportItems.Add(changeReportItem);
+    //                                changeReportMergeInput.ChangeReportItems = changeReportItems;
+    //                                break;
+    //                            case "6":
+    //                                changeReportContent.SeriNo = d2.ReportSeriNo;
+    //                                changeReportContent.CoCode = formData.APP_EFORM_COMMON.Cocode;
+    //                                changeReportContent.FormInstId = d1.FormInstID;
+    //                                changeReportContent.DocSeq = d2.DocSeq.ToString();
+    //                                changeReportContent.Tablename = "FRM036_D2";
+    //                                changeReportMergeInput.ChangeReportContent = changeReportContent;
+    //                                break;
+    //                            case "7":
+    //                                changeReportSuggest.SeriNo = d2.ReportSeriNo;
+    //                                changeReportSuggest.CoCode = formData.APP_EFORM_COMMON.Cocode;
+    //                                changeReportSuggest.FormInstId = d1.FormInstID;
+    //                                changeReportSuggest.DocSeq = d2.DocSeq.ToString();
+    //                                changeReportSuggest.Tablename = "FRM036_D2";
+    //                                changeReportMergeInput.ChangeReportSuggest = changeReportSuggest;
+    //                                break;
+    //                        }
+    //                        if (changeReportMergeInput.ChangeReportDate == null)
+    //                            changeReportMergeInput.ChangeReportDate = changeReportDate;
+    //                        if (changeReportMergeInput.ChangeReportProject == null)
+    //                            changeReportMergeInput.ChangeReportProject = changeReportProject;
+    //                        if (changeReportMergeInput.ChangeReportItems == null)
+    //                        {
+    //                            changeReportItems.Add(changeReportItem);
+    //                            changeReportMergeInput.ChangeReportItems = changeReportItems;
+    //                        }
+    //                        if (changeReportMergeInput.ChangeReportContent == null)
+    //                            changeReportMergeInput.ChangeReportContent = changeReportContent;
+    //                        if (changeReportMergeInput.ChangeReportSuggest == null)
+    //                            changeReportMergeInput.ChangeReportSuggest = changeReportSuggest;
+    //                    }
+    //                }
+    //            }
+
+    //            if (formData.FRM036.CoCode.Equals("Z"))
+    //                changeZReportMergeInputs.Add(changeZReportMergeInput);
+    //            else
+    //                changeReportMergeInputs.Add(changeReportMergeInput);
+    //        }
+
+    //        if (formData.FRM036.CoCode.Equals("Z"))
+    //        {
+    //            zroot.changeZReportMergeInputs = changeZReportMergeInputs;
+    //            postdata = JsonConvert.SerializeObject(zroot);
+    //            //editResult = ChangeZReportMerge(postdata);
+    //        }
+    //        else
+    //        {
+    //            root.changeReportMergeInputs = changeReportMergeInputs;
+    //            postdata = JsonConvert.SerializeObject(root);
+    //            //editResult = ChangeReportMerge(postdata);
+    //        }
+    //    }
+    //    if (!string.IsNullOrEmpty(statisticResult))
+    //    {
+    //        if (statisticResult.Equals("Y") && editResult.Equals("Y"))
+    //            result = true;
+    //    }
+    //    else
+    //    {
+    //        if (editResult.Equals("Y"))
+    //            result = true;
+    //    }
+
+    //    return result;
+    //}
+    //public string ChangeReportMerge(string postdata = "")
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportMerge");
+
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI("", "", url, postdata, out result);
+    //        if (postapi)
+    //        {
+    //            var data = JsonConvert.DeserializeObject<RootOutPut>(result);
+    //            var outputdata = data.changeReportMergeInputsOutputs;
+    //            foreach(var item in outputdata)
+    //            {
+    //                var ChangeReportDateOutput = item.ChangeReportDateOutput;
+    //                var ChangeReportProjectOutput = item.ChangeReportProjectOutput;
+    //                var ChangeReportItemOutput = item.ChangeReportItemOutputs;
+    //                var ChangeReportContentOutput = item.ChangeReportContentOutput;
+    //                var ChangeReportSuggestOutput = item.ChangeReportSuggestOutput;
+    //                if (ChangeReportDateOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeReportDateOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeReportDateOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                if (ChangeReportProjectOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeReportProjectOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動專案編號出錯原因：" + ChangeReportProjectOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                foreach(var items in ChangeReportItemOutput)
+    //                {
+    //                    if (items.ResponseNo != null)
+    //                    {
+    //                        if(items.ResponseNo.Equals("0000"))
+    //                        {
+    //                            result = "Y";
+    //                        }
+    //                        else
+    //                        {
+    //                            result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + items.ResponseNa);
+    //                            _logSrv.Log(LogLevel.Information, result);
+    //                        }
+    //                    }
+    //                }
+    //                if (ChangeReportContentOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeReportContentOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeReportContentOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                if (ChangeReportSuggestOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeReportSuggestOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeReportSuggestOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    //public string ChangeZReportMerge(string postdata = "")
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeZReportMerge");
+
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI("", "", url, postdata, out result);
+    //        if (postapi)
+    //        {
+    //            var data = JsonConvert.DeserializeObject<ZRootOutPut>(result);
+    //            var outputdata = data.changeZReportMergeInputsOutputs;
+    //            foreach (var item in outputdata)
+    //            {
+    //                var ChangeZReportDateOutput = item.ChangeZReportDateOutput;
+    //                var ChangeZReportProjectOutput = item.ChangeZReportProjectOutput;
+    //                var ChangeZReportItemOutput = item.ChangeZReportItemOutputs;
+    //                var ChangeZReportContentOutput = item.ChangeZReportContentOutput;
+    //                var ChangeZReportSuggestOutput = item.ChangeZReportSuggestOutput;
+    //                if (ChangeZReportDateOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeZReportDateOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動日期出錯原因：" + ChangeZReportDateOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                if (ChangeZReportProjectOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeZReportProjectOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        foreach(var items in ChangeZReportItemOutput)
+    //                        {
+    //                            if (items.ResponseNo != null)
+    //                            {
+    //                                if (items.ResponseNo.Equals("0000"))
+    //                                {
+    //                                    result = "Y";
+    //                                }
+    //                                else
+    //                                {
+    //                                    result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + items.ResponseNa);
+    //                                    _logSrv.Log(LogLevel.Information, result);
+    //                                }
+    //                            }
+    //                        }
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動工作項目出錯原因：" + ChangeZReportProjectOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                if (ChangeZReportContentOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeZReportContentOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動工作內容說明出錯原因：" + ChangeZReportContentOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //                if (ChangeZReportSuggestOutput.ResponseNo != null)
+    //                {
+    //                    if (ChangeZReportSuggestOutput.ResponseNo.Equals("0000"))
+    //                    {
+    //                        result = "Y";
+    //                    }
+    //                    else
+    //                    {
+    //                        result = string.Format(FORM_NO + @" 異動建議或改善事項說明出錯原因：" + ChangeZReportSuggestOutput.ResponseNa);
+    //                        _logSrv.Log(LogLevel.Information, result);
+    //                    }
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+
+    ////異動日期API
+    //public string ChangeReportDate(UserInfoModel loginUser,string cocode, string reportno, string changedate)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "ChangeZReportDate" : "ChangeReportDate";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { DailyNo = reportno, ChangedDate = changedate };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    //private string ChangeReportStatisticDate(string empno, string orgdate, string changedate)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "ChangeReportStatisticDate");
+    //    object postdata = new { EmpNo = empno, OrgDate = orgdate, ChangedDate = changedate };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI("", "", url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    ////異動專案編號API
+    //private string ChangeReportProject(UserInfoModel loginUser,string cocode, string reportno, string projno)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "ChangeZReportProject" : "ChangeReportProject";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { DailyNo = reportno, ChangedProjectNo = projno };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    ////異動工作項目、工作類別、工時API
+    //private string ChangeReportItem(UserInfoModel loginUser,string cocode, string docdate, string serino, string seq, string workitem, string worktype, string workhour,string setno)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "ChangeZReportItem" : "ChangeReportItem";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { };
+    //    if (cocode.Equals("Z"))
+    //        postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedSetNo = setno, ChangedWorkType = worktype, ChangedWorkHour = workhour };
+    //    else
+    //        postdata = new { DocDate = docdate, SeriNo = serino, Seq = seq, ChangedWorkItem = workitem, ChangedWorkType = worktype, ChangedWorkHour = workhour };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    ////異動工作內容說明API
+    //private string ChangeReportContent(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "ChangeZReportContent" : "ChangeReportContent";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename="FRM036_D2" };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    ////異動建議或改善事項說明API
+    //private string ChangeReportSuggest(UserInfoModel loginUser, string serino, string cocode, string forminstid, string docseq)
+    //{
+    //    var result = string.Empty;
+    //    var _commonSrv = new CommonService();
+    //    var _configSrv = new ConfigService();
+    //    var APIName = cocode.Equals("Z") ? "ChangeZReportSuggest" : "ChangeReportSuggest";
+    //    var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), APIName);
+    //    object postdata = new { SeriNo = serino, CoCode = cocode, FormInstId = forminstid, DocSeq = docseq, Tablename = "FRM036_D2" };
+    //    try
+    //    {
+    //        var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+    //        if (postapi)
+    //        {
+    //            JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+    //            jsonTextReader.SupportMultipleContent = true;
+    //            if (jsonTextReader.Read())
+    //            {
+    //                var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+    //                if (data["ResponseNo"].Equals("0000"))
+    //                {
+    //                    result = "Y";
+    //                }
+    //                else
+    //                {
+    //                    result = data["ResponseNa"].ToString();
+    //                    _logSrv.Log(LogLevel.Information, result);
+    //                }
+    //            }
+    //        }
+    //        else
+    //        {
+    //            _logSrv.Log(LogLevel.Information, result);
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+
+    //    return result;
+    //}
+    #endregion
+    #endregion
     #endregion
 }
 class WorkItem

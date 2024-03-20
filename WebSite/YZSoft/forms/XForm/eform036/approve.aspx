@@ -392,6 +392,10 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
+                <input type="hidden" id="hidPostData">
+                <input type="hidden" id="hidSourceDataArr">
+                <input type="hidden" id="hidChangeDataArr">
+                <input type="hidden" id="hidIsSuccess">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -407,7 +411,13 @@
             return applyDoTransaction(data, action);
 		}
 
-		TOPCO.FnsReady.push(function () {
+        TOPCO.FnsReady.push(function () {
+            var frm036 = agent.FormTablesByName.FRM036.Rows[0];
+            var cocode = frm036["CoCode"];
+            if (cocode === 'Z')
+                GetChangeZReportData();
+            else
+                GetChangeReportData();
             //var master = agent.FormTablesByName.FRM036.Rows[0];
             //var systemid = master['SystemId'];
             //var systemsubid = master['ReportClass'];

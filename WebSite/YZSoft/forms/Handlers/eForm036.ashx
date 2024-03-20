@@ -166,7 +166,17 @@ public class eForm036 : YZServiceHandler
         var dt = _frmSrv.GetWorkData(cocode, empno, docdate, projno, reportno, LoginUser);
         return dt;
     }
-    //public object GetProjects(HttpContext context)
+    public object CheckIsSignUsers(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var EmpNo = yz.GetString("EmpNo");
+        var formData = GetFormData<Form036Data>();
+        var result = new CheckIsSignUsers();
+        result.D1DocSeq = _frmSrv.CheckIsSignUsers(formData, EmpNo);
+        return result;
+    }
+    #region 已註解程式
+        //public object GetProjects(HttpContext context)
     //{
     //    var yz = new YZRequest(context);
     //    var QueryDate = yz.GetString("QueryDate");
@@ -184,23 +194,15 @@ public class eForm036 : YZServiceHandler
     //    var ProjNo = yz.GetString("ProjNo");
     //    return _frmSrv.GetWorkTypes(LoginUser,WorkItemNo,ProjNo);
     //}
-    public object ChangeReportData(HttpContext context)
-    {
-        var formData = GetFormData<Form036Data>();
-        return new Result
-        {
-            success = _frmSrv.ChangeReportData(formData, LoginUser)
-        };
-    }
-    public object CheckIsSignUsers(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var EmpNo = yz.GetString("EmpNo");
-        var formData = GetFormData<Form036Data>();
-        var result = new CheckIsSignUsers();
-        result.D1DocSeq = _frmSrv.CheckIsSignUsers(formData, EmpNo);
-        return result;
-    }
+    //public object ChangeReportData(HttpContext context)
+    //{
+    //    var formData = GetFormData<Form036Data>();
+    //    return new Result
+    //    {
+    //        success = _frmSrv.ChangeReportData(formData, LoginUser)
+    //    };
+    //}
+    #endregion
 }
 
 public class PostData
