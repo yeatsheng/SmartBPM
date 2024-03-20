@@ -553,6 +553,9 @@
         CaseNumber.InnerText = CaseNumberValue;
         var ContractName = formData.FRM106.ContractName;
         txtContractName.Text = ContractName;
+
+        var FolioVal = formData.APP_EFORM_COMMON.Folio;
+        hfFolio.Value = FolioVal;
     }
 
     /// <summary>
@@ -827,7 +830,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240215001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240319001"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
@@ -3129,6 +3132,7 @@
             <div>
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfTempDataDid" runat="server">
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">

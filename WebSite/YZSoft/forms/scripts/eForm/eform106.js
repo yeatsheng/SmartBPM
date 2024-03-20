@@ -76,7 +76,7 @@ $(document).ready(function () {
 });
 
 function folioValInsert(data) {
-    
+    debugger;
     TOPCO.tempData = data;
 
     //點選退件後執行已經更新主旨
