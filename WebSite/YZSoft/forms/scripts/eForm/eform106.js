@@ -541,7 +541,10 @@ function validation(data) {
             result = false;
         }
     }
-
+    if (frm106['ContractEffectiveDate'] == '') {
+        msg += (validateMsg['txtContractEffectiveDateValue'] + '\n');
+        result = false;
+    }
 
 
     if (frm106['FormInstID'] == "" || frm106['FormInstID'] == undefined) {//無單號是新發單
@@ -1397,6 +1400,12 @@ function validation(data) {
                     result = false;
                 }
             }
+            if (frm106['IsApplyEndGuaranteeAmount'] == '') {
+                msg += (validateMsg['IsApplyEndGuaranteeAmountValue'] + '\n');
+                result = false;
+            }
+  
+
         }
 
         //5A

@@ -3337,6 +3337,7 @@
                     atcSalesmanEmpNoValue: '<%= PageLangs.Get("EForm106_SELECTEmpNoValue","請選擇負責業務") %>',
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtOurSideItemDescValue: '<%= PageLangs.Get("EForm106_OurSideItemDescValueValue","勾選關企共簽欄位必填") %>',
+                    txtContractEffectiveDateValue: '<%= PageLangs.Get("EForm106_ContractEffectiveDateValue","合約生效日必填") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
                     txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
@@ -3483,6 +3484,7 @@
                     txtCreditBankGuar_JointGuarantorValue: '<%= PageLangs.Get("EForm106_CreditBankGuar_JointGuarantorValue","連帶保證人欄位必填") %>',
                     txtNonAccreditedBankDescValue: '<%= PageLangs.Get("EForm106_NonAccreditedBankDescValue","請填寫需求說明") %>',
                     txtInvestmentRelatedDescValue: '<%= PageLangs.Get("EForm106_InvestmentRelatedDescValue","請填寫投資條件及架構") %>',
+                    IsApplyEndGuaranteeAmountValue: '<%= PageLangs.Get("EForm106_IsApplyEndGuaranteeAmountValue","請選擇財務申請保證額度") %>',
                     //5A
                     rblTransPatternId5AValue: '<%= PageLangs.Get("EForm106_TransPatternId5AValue","請選擇交易態樣") %>',
                     chkAccessTypeIdValue: '<%= PageLangs.Get("EForm106_AccessTypeIdValue","請選擇通路類型") %>',
