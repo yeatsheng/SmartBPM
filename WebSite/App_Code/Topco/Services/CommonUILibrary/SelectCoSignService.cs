@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Extends;
 
 /// <summary>
 /// SelectCoSignService 的摘要描述
@@ -19,22 +20,29 @@ public class SelectCoSignService
     public SelectCoSignService(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
-    }    
+    }
 
     public DataTable GetCoSigns(string cocode)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            return ee.ExecuteDataTable(GetCoSignSQL(cocode));
-        }
+        return GetCoSigns(cocode, null).ToDataTable();
     }
 
     public IEnumerable<CoSignEmpModel> GetCoSigns(string cocode, List<string> empnos)
     {
+        var result = new List<CoSignEmpModel>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            return ee.Query<CoSignEmpModel>(GetCoSignSQL(cocode, empnos));
+            var data = ee.Query<CoSignEmpModel>(GetCoSignSQL(cocode, empnos));
+
+            if (empnos == null) return data;
+
+            foreach (var empno in empnos)
+            {
+                result.Add(data.FirstOrDefault(x => x.empno == empno));
+            }
         }
+
+        return result;
     }
 
     private string GetCoSignSQL(string cocode, List<string> filterEmpnos = null)
@@ -67,7 +75,6 @@ public class SelectCoSignService
                 union 
                 select * from base c {2}
             ) t
-            order by empno
         ", baseSql, excludeSQL, includeSQL);
 
         return sql;

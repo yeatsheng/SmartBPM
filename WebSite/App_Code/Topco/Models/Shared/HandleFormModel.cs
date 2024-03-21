@@ -9,7 +9,14 @@ using System.Web;
 public class HandleFormModel
 {
     public int? taskid { get; set; }
+    public int? stepid { get; set; }
     public string dfaftid { get; set; }
     public string BindTable { get; set; }
     public string BindColumn { get; set; }
+}
+
+public class HandlerResultModel
+{
+    public bool success { get; set; }
+    public string msg { get; set; }
 }

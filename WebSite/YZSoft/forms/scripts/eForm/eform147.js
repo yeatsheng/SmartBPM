@@ -767,6 +767,10 @@ function validation(data) {
             frm147d1row = frm147D1b['RelationRowGuid'];
         }
     }
+    if (frm147d1row == "") {
+        msg += (validateMsg['frm106d1rowNULL'] + '\n');
+        result = false;
+    }
     //申請設計的明細ddl ddlRequiredType
     for (var i = 0; i < frm147d1row; i++) {
 

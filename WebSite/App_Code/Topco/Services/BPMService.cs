@@ -278,6 +278,17 @@ public class BPMService
             }
         }
 
+        #region 莫名其妙的BPM，bool的欄位有時候會給true/false，有時候給0/1
+        XmlNode nodeIsCosignByAdd = null;
+        if (doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd").Count > 0) nodeIsCosignByAdd = doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd")[0];
+        if (nodeIsCosignByAdd != null && !string.IsNullOrEmpty(nodeIsCosignByAdd.InnerText))
+        {
+            var IsCosignByAdd = false;
+            bool.TryParse(nodeIsCosignByAdd.InnerText, out IsCosignByAdd);
+            nodeIsCosignByAdd.InnerText = Convert.ToString(IsCosignByAdd).ToLower();
+        } 
+        #endregion
+
         var json = JsonConvert.SerializeXmlNode(doc);
         if (json.Contains("FormData"))
         {
@@ -441,7 +452,7 @@ public class BPMService
                 ee.Execute(@"
                     update BPMDB.dbo.BPMInstTasks  set State = 'Running', FinishAt = null
                     where TaskID = @taskid and State = 'Approved' 
-                ",sqlParams);
+                ", sqlParams);
 
                 ee.Commit();
                 return true;
@@ -507,5 +518,47 @@ public class BPMService
             var data = ee.ExecuteScalar("select ProcessName from BPMDB.dbo.BPMInstTasks where TaskID =@TaskID", new { TaskID = taskId });
             return Convert.ToString(data);
         }
+    }
+    /// <summary>
+    /// 取得流程關卡資訊
+    /// </summary>
+    /// <param name="taskId">流程編號</param>
+    /// <param name="stepId">流程節點編號</param>
+    /// <returns></returns>
+    public BPMInstProcSteps GetProcStep(int taskId, int stepId)
+    {
+        var sql = "select ProcessName,ProcessVersion,NodeName,OwnerAccount,AgentAccount,ConsignOwnerAccount from BPMDB.dbo.BPMInstProcSteps where TaskID=@TaskID and StepID=@StepID";
+        var sqlParams = new
+        {
+            TaskID = taskId,
+            StepId = stepId,
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var result = ee.Query<BPMInstProcSteps>(sql, sqlParams);
+            return result.FirstOrDefault();
+        }
+    }
+    /// <summary>
+    /// 刪除暫存表單
+    /// </summary>
+    /// <param name="dfaftid"></param>
+    /// <returns></returns>
+    public bool DeleteDraft(string dfaftid)
+    {
+        try
+        {
+            using (var conn = _bpmClientSrv.GetConnection())
+            {
+                _bpmClientSrv.DeleteDraft(conn, dfaftid);
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));            
+        }
+        return false;
     }
 }
