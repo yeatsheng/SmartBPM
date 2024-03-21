@@ -25,9 +25,6 @@
         var bpStation = GetBPstation();
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
-        atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
-        atcReceiver.DataBind();
-
         lblReceiveEmpName.XDataBind = lblReceiveEmpName.GetBPMBindingString(masterTable);
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         hidSystemId.XDataBind = hidSystemId.GetBPMBindingString(masterTable);
@@ -83,6 +80,8 @@
                 divCStation.Visible = true;
                 spanReceiver.Visible = true;
                 divCReceiver.Visible = true;
+                atcReceiver.DataSource = srv.GetReceivers(formData.APP_EFORM_COMMON.Cocode);
+                atcReceiver.DataBind();
             }
 
             if (bpStation.Equals("D"))
