@@ -1715,7 +1715,7 @@ function UrlValue(val, e, target) {
 //系統類別為日週報確認異動資料
 function ChangeReportData() {
     TOPCO.showLoading();
-    setTimeout(function () { ChangeReportStatisticDate(); }, 0);    
+    setTimeout(function () { ChangeReportStatisticDate(); }, 1000);    
     var frm036 = agent.FormTablesByName.FRM036.Rows[0];
     var cocode = frm036["CoCode"];
     var systemid = frm036["SystemId"];
@@ -1847,7 +1847,10 @@ function ChangeReportData() {
     $('#btnChange').attr('disabled', true);
     $('#btnChange').removeClass('btn-secondary');
     $('#btnChange').addClass('btn-light');
-    TOPCO.showLoading(false);
+
+    setTimeout(function () {
+        TOPCO.showLoading(false);
+    }, 3500);
 }
 function ChangeReportStatisticDate() {
     var sourcedataarr = $('#hidSourceDataArr').val().split(',');
