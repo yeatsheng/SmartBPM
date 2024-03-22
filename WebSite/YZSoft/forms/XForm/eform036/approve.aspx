@@ -413,10 +413,13 @@
         TOPCO.FnsReady.push(function () {
             var frm036 = agent.FormTablesByName.FRM036.Rows[0];
             var cocode = frm036["CoCode"];
-            if (cocode === 'Z')
-                GetChangeZReportData();
-            else
-                GetChangeReportData();
+            //接案人關卡才執行取字串的部分
+            if ($('#hidBpStation').val() === 'D') {
+                if (cocode === 'Z')
+                    GetChangeZReportData();
+                else
+                    GetChangeReportData();
+            }
             //var master = agent.FormTablesByName.FRM036.Rows[0];
             //var systemid = master['SystemId'];
             //var systemsubid = master['ReportClass'];

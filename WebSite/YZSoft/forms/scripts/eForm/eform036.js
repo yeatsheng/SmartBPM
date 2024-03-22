@@ -1718,6 +1718,7 @@ function ChangeReportData() {
     setTimeout(function () { ChangeReportStatisticDate(); }, 1000);    
     var frm036 = agent.FormTablesByName.FRM036.Rows[0];
     var cocode = frm036["CoCode"];
+    var forminstid = frm036["FormInstID"];
     var systemid = frm036["SystemId"];
     var reportclass = frm036["ReportClass"];
     var postData = $('#hidPostData').val();
@@ -1725,6 +1726,7 @@ function ChangeReportData() {
     var postUrl = location.origin + '/CommonApi/EIP/' + apiName;
     var myresult = "";
     var success = '';
+    var resultmsg = [];
 
     if (systemid === '3' && (reportclass === '1' || reportclass === '3' || reportclass === '4')) {
         $.ajax({
@@ -1743,12 +1745,15 @@ function ChangeReportData() {
                             if (myresult["ChangeZReportDateOutput"]["ResponseNo"] === '0000')
                             {
                                 setTimeout(function () {
-                                    if ($('#hidIsSuccess').val() === 'Y')
+                                    if ($('#hidIsSuccess').val() === 'Y') {
                                         success = 'Y';
+                                        resultmsg.push('ChangeZReportDate');
+                                        resultmsg.push('ChangeReportStatisticDate');
+                                    }
                                 }, 2500);  
                             }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportDate " + myresult["ChangeZReportDateOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeZReportDate " + myresult["ChangeZReportDateOutput"]["ResponseNa"]);
                         }
                         //異動工作項目(含專案編號)
                         if (myresult["ChangeZReportProjectOutput"]["ResponseNo"] !== null) {
@@ -1756,28 +1761,36 @@ function ChangeReportData() {
                                 if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] !== null) {
                                     if (myresult["ChangeZReportItemOutputs"][0]["ResponseNo"] === '0000') {
                                         success = 'Y';
+                                        resultmsg.push('ChangeZReportProject');
+                                        resultmsg.push('ChangeZReportItem');
                                     }
                                     else {
-                                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportItem " + myresult["ChangeZReportItemOutputs"][0]["ResponseNa"]);
+                                        TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeZReportItem " + myresult["ChangeZReportItemOutputs"][0]["ResponseNa"]);
                                     }
                                 }
                             }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportProject " + myresult["ChangeZReportProjectOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeZReportProject " + myresult["ChangeZReportProjectOutput"]["ResponseNa"]);
                         }
                         //異動工作內容說明
                         if (myresult["ChangeZReportContentOutput"]["ResponseNo"] !== null) {
                             if (myresult["ChangeZReportContentOutput"]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeZReportContent');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportContent " + myresult["ChangeZReportContentOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeZReportContent " + myresult["ChangeZReportContentOutput"]["ResponseNa"]);
                         }
                         //異動建議或改善事項說明
                         if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] !== null) {
                             if (myresult["ChangeZReportSuggestOutput"]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeZReportSuggest');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeZReportSuggest " + myresult["ChangeZReportSuggestOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeZReportSuggest " + myresult["ChangeZReportSuggestOutput"]["ResponseNa"]);
                         }
                     }
                     //建越和其他公司
@@ -1788,40 +1801,55 @@ function ChangeReportData() {
                             if (myresult["ChangeReportDateOutput"]["ResponseNo"] === '0000')
                             {
                                 setTimeout(function () {
-                                    if ($('#hidIsSuccess').val() === 'Y')
+                                    if ($('#hidIsSuccess').val() === 'Y') {
                                         success = 'Y';
+                                        resultmsg.push('ChangeReportDate');
+                                        resultmsg.push('ChangeReportStatisticDate');
+                                    }
                                 }, 2500);  
                             }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportDate " + myresult["ChangeReportDateOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeReportDate " + myresult["ChangeReportDateOutput"]["ResponseNa"]);
                         }
                         //異動專案編號
                         if (myresult["ChangeReportProjectOutput"]["ResponseNo"] !== null) {
                             if (myresult["ChangeReportProjectOutput"]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeReportProject');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportProject " + myresult["ChangeReportProjectOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeReportProject " + myresult["ChangeReportProjectOutput"]["ResponseNa"]);
                         }
                         //異動工作項目
                         if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] !== null) {
                             if (myresult["ChangeReportItemOutputs"][0]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeReportItem');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportItem " + myresult["ChangeReportItemOutputs"][0]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeReportItem " + myresult["ChangeReportItemOutputs"][0]["ResponseNa"]);
                         }
                         //異動工作內容說明
                         if (myresult["ChangeReportContentOutput"]["ResponseNo"] !== null) {
                             if (myresult["ChangeReportContentOutput"]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeReportContent');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportContent " + myresult["ChangeReportContentOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeReportContent " + myresult["ChangeReportContentOutput"]["ResponseNa"]);
                         }
                         //異動建議或改善事項說明
                         if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] !== null) {
                             if (myresult["ChangeReportSuggestOutput"]["ResponseNo"] === '0000')
+                            {
                                 success = 'Y';
+                                resultmsg.push('ChangeReportSuggest');
+                            }
                             else
-                                TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " ChangeReportSuggest " + myresult["ChangeReportSuggestOutput"]["ResponseNa"]);
+                                TOPCO.log(TOPCO.LogLevel.Information, forminstid + " ChangeReportSuggest " + myresult["ChangeReportSuggestOutput"]["ResponseNa"]);
                         }
                     }
                 } catch (e) {
@@ -1836,10 +1864,20 @@ function ChangeReportData() {
 
 
     //var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=ChangeReportData');
-
+    var resultstr = '';
+    var logstr = '';
     setTimeout(function () {
         if
-            (success == 'Y') $('#lblResult span').text(validateMsg['ExecSucceed']);
+            (success == 'Y') {
+            if (resultmsg.length > 0) {
+                for (var i = 0; i < resultmsg.length; i++) {
+                    resultstr += forminstid + '  ' + resultmsg[i] + validateMsg['ExecSucceed'] + '<br />';
+                    logstr += forminstid + '  ' + resultmsg[i] + validateMsg['ExecSucceed'] + '\n';
+                }
+            }
+            $('#lblResult span').html(resultstr);
+            TOPCO.log(TOPCO.LogLevel.Information, logstr);
+        }
         else
             $('#lblResult span').text(validateMsg['ExecFailed']);
     }, 3000);   
