@@ -415,8 +415,8 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = "";
-            //表單公司別為崇越(A) 且 申請部門為會計處(00220)、會計一部(00221)、會計二部(00222)、會計三部(00223)、行政總務部(00140)、財務長室(00264)或投資管理處(00164)：「用印種類」顯示其它(請說明)
-            if (cocode == "A" && (DeptNo == "00220" || DeptNo == "00221" || DeptNo == "00222" || DeptNo == "00223" || DeptNo == "00140" || DeptNo == "00264" || DeptNo == "00164"))
+            //表單公司別為崇越(A) 且 申請部門為會計處(00220)、會計一部(00221)、會計二部(00222)、會計三部(00223)、行政總務部(00140)、財務長室(00264)或投資管理處(00164)、總管理處(00267)：「用印種類」顯示其它(請說明)
+            if (cocode == "A" && (DeptNo == "00220" || DeptNo == "00221" || DeptNo == "00222" || DeptNo == "00223" || DeptNo == "00140" || DeptNo == "00264" || DeptNo == "00164" || DeptNo == "00267"))
             {
                 sql = string.Format(@"
                         select SealTypeId,SealType from FRM010_R1 where CoCode ='{0}' and Status ='Y' group by SealTypeOrderNo,SealTypeId,SealType order by SealTypeOrderNo
