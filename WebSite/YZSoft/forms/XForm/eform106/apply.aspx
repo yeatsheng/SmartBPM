@@ -1553,6 +1553,7 @@
                     <h2></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_ContractEffectiveDate", "合約生效日")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractEffectiveDate">
@@ -3038,7 +3039,7 @@
                         
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm106_IsApplyEndGuaranteeAmount", "其他說明事項")%>
+                                <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項")%>
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtOtherDesc4E" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>

@@ -1412,6 +1412,7 @@
                     <h2></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_ContractEffectiveDate", "合約生效日")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractEffectiveDate">
@@ -1421,6 +1422,7 @@
                     <h2></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm106_ContractType", "文件")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractTypeId">
