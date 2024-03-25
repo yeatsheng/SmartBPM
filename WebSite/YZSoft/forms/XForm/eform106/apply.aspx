@@ -1557,7 +1557,7 @@
                             <%=PageLangs.Get("EForm106_ContractEffectiveDate", "合約生效日")%>
                         </div>
                         <div class="col-10 ContentB" id="divContractEffectiveDate">
-                            <aspxform:XTextBox ID="txtContractEffectiveDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtContractEffectiveDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
                     <h2></h2>
