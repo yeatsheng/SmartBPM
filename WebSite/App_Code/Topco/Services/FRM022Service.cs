@@ -242,7 +242,7 @@ public class FRM022Service
     {
         DataTable dt = new DataTable();
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
             {
                 var sqlParamsByFormCocode = new { cocode = cocode };
                 var sqlByFormCocode = string.Format(@"

@@ -668,17 +668,17 @@ function SealTypeChange(val, e, target) {
         
         let str = $('#ucSelectCoSign_macCoSign').val();
         if (val == '7') {
-        
+            
             var SealIDJS = $('#hidSealID input').val();
             if (SealIDJS.includes(SealID)) {
 
             }
             else {
                 $('#hidSealID input').val(SealID);
+                TOPCO.clearCosignUsers("")
+                TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str) + "");
             }
-
-            TOPCO.clearCosignUsers("")
-            TOPCO.appendCosignUsers("" + SealID + ';' + extractNumbers(str) + "");
+      
         }
         else {
 
