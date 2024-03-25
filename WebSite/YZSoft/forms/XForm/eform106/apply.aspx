@@ -3485,7 +3485,7 @@
                     txtCreditBankGuar_JointGuarantorValue: '<%= PageLangs.Get("EForm106_CreditBankGuar_JointGuarantorValue","連帶保證人欄位必填") %>',
                     txtNonAccreditedBankDescValue: '<%= PageLangs.Get("EForm106_NonAccreditedBankDescValue","請填寫需求說明") %>',
                     txtInvestmentRelatedDescValue: '<%= PageLangs.Get("EForm106_InvestmentRelatedDescValue","請填寫投資條件及架構") %>',
-                    IsApplyEndGuaranteeAmountValue: '<%= PageLangs.Get("EForm106_IsApplyEndGuaranteeAmountValue","請選擇財務申請保證額度") %>',
+                    IsApplyEndGuaranteeAmountValue: '<%= PageLangs.Get("EForm106_IsApplyEndGuaranteeAmountValue","請選擇財務申請背書保證額度") %>',
                     //5A
                     rblTransPatternId5AValue: '<%= PageLangs.Get("EForm106_TransPatternId5AValue","請選擇交易態樣") %>',
                     chkAccessTypeIdValue: '<%= PageLangs.Get("EForm106_AccessTypeIdValue","請選擇通路類型") %>',
