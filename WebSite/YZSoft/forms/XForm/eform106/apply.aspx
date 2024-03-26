@@ -3089,7 +3089,7 @@
                                 <%=PageLangs.Get("EForm106_Extraction", "通路抽成")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtChannelExtraction" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtChannelExtraction" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">

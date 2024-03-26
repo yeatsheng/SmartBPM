@@ -77,8 +77,8 @@ public class eForm106 : YZServiceHandler
 
 
             }
-            if (ContractRequirementIdValue != "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-            {//1211改為非[既有合約]、[接續]
+            if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
+            {//20231211改為非[既有合約]、[接續] 
                // _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
@@ -136,8 +136,8 @@ public class eForm106 : YZServiceHandler
 
 
             }
-            if (ContractRequirementIdValue != "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-            {//1211改為非[既有合約]、[接續]
+            if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
+            {//20031211改為非[既有合約]、[接續] 20240326再改回選擇[既有合約]、[接續前一案號]
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
