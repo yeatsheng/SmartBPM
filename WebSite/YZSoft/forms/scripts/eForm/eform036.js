@@ -1894,7 +1894,9 @@ function ChangeReportData() {
 function ChangeReportStatisticDate() {
     var sourcedataarr = $('#hidSourceDataArr').val().split(',');
     var changedataarr = $('#hidChangeDataArr').val().split(',');
-    var empno = YZSoft.LoginUser.Account;
+    var common = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
+    var forminstid = common["FormInstID"];
+    var empno = common["ApplyEmpNo"];
     for (var i = 0; i < sourcedataarr.length; i++) {
         var postData = { EmpNo: empno, OrgDate: sourcedataarr[i], ChangedDate: changedataarr[i] };
         var apiName = 'ChangeReportStatisticDate';
@@ -1910,7 +1912,7 @@ function ChangeReportStatisticDate() {
                         $('#hidIsSuccess').val('Y');
                     }
                     else {
-                        TOPCO.log(TOPCO.LogLevel.Information, FORM_NO + " " + apiName + "  " + result.ResponseNa);
+                        TOPCO.log(TOPCO.LogLevel.Information, forminstid + " " + apiName + "  " + result.ResponseNa);
                         return false;
                     }
                 } catch (e) {
