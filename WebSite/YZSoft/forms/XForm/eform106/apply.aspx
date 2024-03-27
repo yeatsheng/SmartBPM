@@ -952,7 +952,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240325001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240327001"></script>
 
     <style>
         .XLabel46Style {
@@ -3341,6 +3341,7 @@
                     txtContractEffectiveDateValue: '<%= PageLangs.Get("EForm106_ContractEffectiveDateValue","合約生效日必填") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
                     txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
+                    alertMsgValue: '<%= PageLangs.Get("EForm106_alertMsgValue","請上傳原約") %>',
                     txtContractNameValue: '<%= PageLangs.Get("EForm106_ContractNameValue","選擇非保密合約，請填寫名稱") %>',
                     txtContractTargetIdValue: '<%= PageLangs.Get("EForm106_ContractTargetIdValue","選擇非保密合約，標的為必填") %>',
                     txtContractTarget_OtherDescValue: '<%= PageLangs.Get("EForm106_ContractTarget_OtherDescValue","標的其他欄位必填") %>',

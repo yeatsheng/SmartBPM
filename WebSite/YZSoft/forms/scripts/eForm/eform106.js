@@ -573,7 +573,22 @@ function validation(data) {
                     }
                 }
             }
+            
+
         }
+
+        //if (frm106['ContractRequirementId'] == '2') { //alertMsgValue
+        //    debugger;
+        //    msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+        //    result = window.confirm(msgConfirm);
+        //    //result = true;
+
+        //    //// 判斷使用者是否點擊了取消
+        //    //if (!result) {
+        //    //    //console.log("使用者點擊了取消");
+        //    //    return false;
+        //    //}
+        //}
         if (frm106['ContractTypeId'] == 'NOTK') {
             if (frm106['ContractName'] == '') {
                 msg += (validateMsg['txtContractNameValue'] + '\n');
@@ -1537,14 +1552,13 @@ function validation(data) {
             result = false;
         }
     }
-    //if (msg != '' || msgConfirm != '') alert(msg + msgConfirm);
+    
+
+
     if (msg != '' ) {
         alert(msg);
     }
-
-
-    
-
+    //if (msgConfirm != '') alert(msgConfirm);
 
     return msg == '';
     //return false;
@@ -2331,6 +2345,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
                 // 如果元素为空，则将其内容设为包含1的数组
                 lblContractUseTimes.textContent = '[1]';
             }
+
+            var msgConfirm = '';
+            msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+            result = window.confirm(msgConfirm);
 
             //$("#atcContractCode_txt_Value").show();
             //// 获取元素
