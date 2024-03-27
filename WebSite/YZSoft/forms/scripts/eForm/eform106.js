@@ -577,18 +577,18 @@ function validation(data) {
 
         }
 
-        //if (frm106['ContractRequirementId'] == '2') { //alertMsgValue
-        //    debugger;
-        //    msgConfirm += (validateMsg['alertMsgValue'] + '\n');
-        //    result = window.confirm(msgConfirm);
-        //    //result = true;
+        if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') { //alertMsgValue
+            debugger;
+            msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+            result = window.confirm(msgConfirm);
+            //result = true;
 
-        //    //// 判斷使用者是否點擊了取消
-        //    //if (!result) {
-        //    //    //console.log("使用者點擊了取消");
-        //    //    return false;
-        //    //}
-        //}
+            // 判斷使用者是否點擊了取消
+            if (!result) {
+                //console.log("使用者點擊了取消");
+                return false;
+            }
+        }
         if (frm106['ContractTypeId'] == 'NOTK') {
             if (frm106['ContractName'] == '') {
                 msg += (validateMsg['txtContractNameValue'] + '\n');
