@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20240306001"></script>
+    <script src="../../scripts/eForm/eform218.js?20240327001"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -271,16 +271,14 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            calculateTotal();
+            //calculateTotal();
             return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
             calculateTotal();
-		//表單載入後事件
-        if (rows.length === 0 && agent.findGridFromTableName('', 'FRM218_D1') !== undefined) agent.findGridFromTableName('', 'FRM218_D1').clearBlocks();
-
+		
         TOPCO.lockRejectForm();
 
         });
