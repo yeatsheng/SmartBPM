@@ -73,7 +73,7 @@ function approveDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+   // if (!validation(data)) return false;
 
     return true;
 }
