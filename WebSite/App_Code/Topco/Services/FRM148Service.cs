@@ -40,7 +40,7 @@ public class FRM148Service
         var nextUser = "";
         var nextUsers = "";
         var nextUsersList = new List<string>();
-        var bpChainId = "supers-1";//執行長
+        var bpChainId = "supers-0";//執行長
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -53,6 +53,7 @@ public class FRM148Service
         //預設簽核至董事長
         //appendUserIdList.Add(chairman);
 
+        var DocumentTypeIdVal = formData.FRM148.DocumentTypeId;
 
         if (checkVal == "Y")//勾選集團專案要簽核崇越董事長
         {
@@ -129,10 +130,21 @@ public class FRM148Service
             }
 
         }
-
+        
         //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
         nextUsers = string.Join(";", nextUsersList.ToArray());
 
+
+        //20240327加上公司別H、H01
+        if (formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+        {
+            if (DocumentTypeIdVal == "A")
+            { //公函 總經理
+                bpChainId = "supers-3";
+                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            }
+
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
