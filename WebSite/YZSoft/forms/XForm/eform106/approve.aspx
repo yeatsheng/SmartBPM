@@ -830,7 +830,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240319001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240327001"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 

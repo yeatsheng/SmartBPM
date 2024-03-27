@@ -443,7 +443,7 @@ function approveDoTransaction(data,action) {
 
     var bpStation = $("#hfBpStation").val();
     /*var ContractCode = frm106['ContractCode'];*/
-    if (bpStation == "FINISH" || bpStation == "L") {//1212新增，更新合約用印狀態
+    if (bpStation == "FINISH" ) {//1212新增，更新合約用印狀態，20240327移除關卡"L"的條件
 
 
         // 获取具有ID为"CaseNumber"的元素
