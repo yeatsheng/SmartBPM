@@ -76,7 +76,6 @@ public class FRM027Service
     {
         List<string> Users = new List<string>();
         Users = GetDeptSecretaryNoData(formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
-
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -213,7 +212,8 @@ public class FRM027Service
     /// <returns></returns>
     public List<string> GetDeptSecretaryNoData(string applyEmpNo, string cocode, string deptno)
     {
-        List<string> listResult = new List<string>();
+        List<string> listCount = new List<string>();
+        List<string> returnResult = new List<string>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParams = new
@@ -229,14 +229,13 @@ public class FRM027Service
 		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
 	                  AND Type = 'SecretaryCoCode' AND Value = @cocode
                                     ");
-            listResult = ee.Query<string>(sql, sqlParams).ToList();
+            listCount = ee.Query<string>(sql, sqlParams).ToList();
         }
         //若取得資料筆數大於0，則取得部門秘書工號SQL
-        if (listResult.Count > 0)
+        if (listCount.Count > 0)
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                List<SecretaryNoData> listSecretaryNo = new List<SecretaryNoData>();
                 var sqlParamsSecretaryNo = new
                 {
                     cocode = cocode,
@@ -246,16 +245,17 @@ public class FRM027Service
                     select cocode,deptno,empno,empnamec,dutyscript from dcd003$master
                     where cocode=:cocode and quitdate is null 
                             and deptno in (select deptno  from dcd002$master where cocode=:cocode and sbu='1' and status='1' and deptno=:deptno)
-                            and dutyscript like '%秘書%'
-
+                            and dutyscript like '%秘書%' 
                                     ");
-                CommonApilistSecretaryNo = ee.Query<SecretaryNoData>(sqlSecretaryNo, sqlParamsSecretaryNo).ToList<SecretaryNoData>();
+
+                var resultSecretaryNo = ee.Query<SecretaryNoData>(sqlSecretaryNo, sqlParamsSecretaryNo).FirstOrDefault();
+                if (resultSecretaryNo != null) returnResult.Add(resultSecretaryNo.EMPNO.ToString());
             }
-            if (listResult.Count == 0) listResult.Add(applyEmpNo);
+            if (returnResult.Count == 0) returnResult.Add(applyEmpNo);
 
         }
 
-        return listResult;
+        return returnResult;
     }
 
     /// <summary>
