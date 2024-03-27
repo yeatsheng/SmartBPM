@@ -167,7 +167,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductClass'] == '') {//請選擇正確料號！ 
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductClass'] == '' && $('#hidProductClassType').val() == 'Show') {//請選擇正確料號！ 
         msg += (validateMsg['lblProductClassValue'] + '\n');
         result = false;
         //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
@@ -852,7 +852,7 @@ function objShow(ary) {
         $('div[id^="' + ary[i] + '"]').removeClass('d-none');
     }
 }
- 
+
 //初始化-批次程式
 function batchInit() {
     if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;

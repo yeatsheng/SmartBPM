@@ -236,19 +236,20 @@ public class FRM027Service
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                var sqlParams = new
+                List<SecretaryNoData> listSecretaryNo = new List<SecretaryNoData>();
+                var sqlParamsSecretaryNo = new
                 {
                     cocode = cocode,
                     deptno = deptno
                 };
-                var sql = string.Format(@"
+                var sqlSecretaryNo = string.Format(@"
                     select cocode,deptno,empno,empnamec,dutyscript from dcd003$master
                     where cocode=:cocode and quitdate is null 
                             and deptno in (select deptno  from dcd002$master where cocode=:cocode and sbu='1' and status='1' and deptno=:deptno)
                             and dutyscript like '%秘書%'
 
                                     ");
-                listResult = ee.Query<string>(sql, sqlParams).ToList();
+                CommonApilistSecretaryNo = ee.Query<SecretaryNoData>(sqlSecretaryNo, sqlParamsSecretaryNo).ToList<SecretaryNoData>();
             }
             if (listResult.Count == 0) listResult.Add(applyEmpNo);
 
@@ -304,7 +305,7 @@ public class FRM027Service
     public DataTable GetTransTypeCAData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -347,7 +348,7 @@ public class FRM027Service
     public DataTable GetTransTypeW5Data(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -391,7 +392,7 @@ public class FRM027Service
     public DataTable GetTransTypeFAData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -431,7 +432,7 @@ public class FRM027Service
     public DataTable GetTransTypeFCData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -472,7 +473,7 @@ public class FRM027Service
     public DataTable GetRtnMemoCAW5Data(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -503,7 +504,7 @@ public class FRM027Service
     public DataTable GetRtnMemoFAFCData(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
@@ -640,7 +641,7 @@ public class FRM027Service
     /// <returns></returns>
     public bool UpdateCAW5(string formInstID, string cocode, string docType, string docNo, string docNos)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             ee.BeginTransaction();
             try
@@ -701,7 +702,7 @@ public class FRM027Service
     /// <returns></returns>
     public bool UpdateFAFC(string formInstID, string cocode, string docType, string docNo, string docNos)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             ee.BeginTransaction();
             try

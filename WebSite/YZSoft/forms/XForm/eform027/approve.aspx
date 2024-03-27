@@ -190,8 +190,10 @@
         System.Data.DataTable dtProductClass = srv.GetProductClassData(LoginUser.CoCode);
         lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
         lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
+        hidProductClassType.Value = "Hide";
         if (dtProductClass.Rows.Count > 0)
         {
+            hidProductClassType.Value = "Show";
             lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClass.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClassNameSub.Visible = true;//資料筆數大於0，顯示此欄位
@@ -339,7 +341,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319002"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319003"></script>
 </head>
 <body>
     <form runat="server">
@@ -1063,6 +1065,8 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
+                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <input type="hidden" id="hidProductClassType" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
