@@ -69,7 +69,7 @@ public class FRM010Service
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
-                bpChainId = "supers-1";
+                bpChainId = "supers-0";
 
                 //文件信質為: NVOICE、影本發票(7)投資抵減(9)稅務文件(10)簽核至「supers -6(部經理級)」
                 if (formData.FRM010.DocumentTypeId == "7" || formData.FRM010.DocumentTypeId == "9" || formData.FRM010.DocumentTypeId == "10")
@@ -79,7 +79,7 @@ public class FRM010Service
             }
             if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
-                bpChainId = "supers-1";
+                bpChainId = "supers-0";
 
                 //發票章(11)簽核至「supers -6(部經理級)」
                 if (formData.FRM010.SealTypeId == "11")
@@ -92,10 +92,10 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
 
-                //文件信質: 法律檔合同、經銷代理合同(v2.1.a)關係企業間背書保證(v2.1.f)訴訟文書(v2.7)
-                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                //文件信質: 法律檔合同、經銷代理合同(v2.1.a)關係企業間背書保證(v2.1.f)訴訟文書(v2.7)、銀行往來合同(v2.1.b)
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7" || formData.FRM010.DocumentTypeId == "v2.1.b")
                 {
-                    bpChainId = "supers-1";
+                    bpChainId = "supers-0";
                 }
                 //文件性質：業務類合同RMB 100萬（含）以下、非業務類合同RMB 20萬（含）以下(v2.1.d)財務稅務、對外行文(v2.3)人事管理(v2.9)
                 if (formData.FRM010.DocumentTypeId == "v2.1.d" || formData.FRM010.DocumentTypeId == "v2.3" || formData.FRM010.DocumentTypeId == "v2.9")
@@ -107,8 +107,8 @@ public class FRM010Service
                 {
                     bpChainId = "supers-4";
                 }
-                //文件性質：銀行往來合同(v2.1.b)外匯收入確認書(v2.4)
-                if (formData.FRM010.DocumentTypeId == "v2.1.b" || formData.FRM010.DocumentTypeId == "v2.4")
+                //文件性質：外匯收入確認書(v2.4)
+                if (formData.FRM010.DocumentTypeId == "v2.4")
                 {
                     bpChainId = "supers-5";
                 }
@@ -137,7 +137,7 @@ public class FRM010Service
                 //銀行往來合同(Z.14)
                 if (formData.FRM010.DocumentTypeId == "Z.14")
                 {
-                    bpChainId = "supers-1";
+                    bpChainId = "supers-0";
                 }
 
             }
@@ -147,10 +147,10 @@ public class FRM010Service
         else
         {//預設公司
 
-            //文件信質為：合約簽訂(1) 非合約文件 - 董事長核准(2)背書保證合約(5)產品物質保證(15)職業安全類文件(16)簽核至「supers -1(執行長級)」和董事長
+            //文件信質為：合約簽訂(1) 非合約文件 - 董事長核准(2)背書保證合約(5)產品物質保證(15)職業安全類文件(16)簽核至「supers -0(執行長級)」和董事長
             if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
             {
-                bpChainId = "supers-1";
+                bpChainId = "supers-0";
             }
             //文件信質為: NVOICE、影本發票(7)投資抵減(9)稅務文件(10)簽核至「supers -6(部經理級)」
             if (formData.FRM010.DocumentTypeId == "7" || formData.FRM010.DocumentTypeId == "9" || formData.FRM010.DocumentTypeId == "10")
@@ -164,7 +164,7 @@ public class FRM010Service
             }
         }
 
-        //文件信質為以下條件增加該公司董事長
+        //文件信質為以下條件增加該公司董事長:
         if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
@@ -191,7 +191,7 @@ public class FRM010Service
             }
             if (formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03")
             {
-                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7")
+                if (formData.FRM010.DocumentTypeId == "v2.1.a" || formData.FRM010.DocumentTypeId == "v2.1.f" || formData.FRM010.DocumentTypeId == "v2.7" || formData.FRM010.DocumentTypeId == "v2.1.b")
                 {
                     appendUserId += originalChairman + ";";
                 }
@@ -211,7 +211,7 @@ public class FRM010Service
             }
         }
         else
-        {
+        {//預設公司
 
             if (formData.FRM010.DocumentTypeId == "1" || formData.FRM010.DocumentTypeId == "2" || formData.FRM010.DocumentTypeId == "5" || formData.FRM010.DocumentTypeId == "15" || formData.FRM010.DocumentTypeId == "16")
             {
@@ -415,8 +415,8 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = "";
-            //表單公司別為崇越(A) 且 申請部門為會計處(00220)、會計一部(00221)、會計二部(00222)、會計三部(00223)、行政總務部(00140)、財務長室(00264)或投資管理處(00164)：「用印種類」顯示其它(請說明)
-            if (cocode == "A" && (DeptNo == "00220" || DeptNo == "00221" || DeptNo == "00222" || DeptNo == "00223" || DeptNo == "00140" || DeptNo == "00264" || DeptNo == "00164"))
+            //表單公司別為崇越(A) 且 申請部門為會計處(00220)、會計一部(00221)、會計二部(00222)、會計三部(00223)、行政總務部(00140)、財務長室(00264)或投資管理處(00164)、總管理處(00267)：「用印種類」顯示其它(請說明)
+            if (cocode == "A" && (DeptNo == "00220" || DeptNo == "00221" || DeptNo == "00222" || DeptNo == "00223" || DeptNo == "00140" || DeptNo == "00264" || DeptNo == "00164" || DeptNo == "00267"))
             {
                 sql = string.Format(@"
                         select SealTypeId,SealType from FRM010_R1 where CoCode ='{0}' and Status ='Y' group by SealTypeOrderNo,SealTypeId,SealType order by SealTypeOrderNo

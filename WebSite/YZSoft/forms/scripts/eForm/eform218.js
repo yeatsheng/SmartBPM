@@ -8,11 +8,13 @@ function applyDoTransaction(data) {
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
 
+    var result = true; // 請確保在使用 result 前先進行定義
+
     var frm218_D1 = data['FormData']['FRM218_D1'];
     for (var i = 0; i < frm218_D1.length; i++) {
         var remitEmpName = frm218_D1[i]['RemitEmpName'];
         var remitEmpNo = frm218_D1[i]['RemitEmpNo'];
-        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo);
+        var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo + '&cocode=' + cocodeVal);
         var empName = resultData.EmpName;
 
         if (remitEmpName !== empName) {
@@ -50,6 +52,7 @@ function applyDoTransaction(data) {
 
     
     var totalValue = $('#lblTotal').text();
+    TOPCO.setFormValue('FRM218', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM218', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM218', 'Total', totalValue);
 
@@ -70,7 +73,7 @@ function approveDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+   // if (!validation(data)) return false;
 
     return true;
 }
@@ -97,22 +100,6 @@ function calculateTotal() {
         // 將值轉換為浮點數
         return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
     }).get();
-
-
-    //var txtAmtValues = $('div[id="txtAmt"]').map(function () {
-    //    // 獲取值
-    //    var value = $(this).find('.yz-xform-field-ele-input').val();
-
-    //    // 檢查是否是有效的整數
-    //    if (/^\d+$/.test(value)) {
-    //        // 轉換為浮點數
-    //        return parseFloat(value);
-    //    } else {
-    //        // 非有效整數，可能需要進行其他處理，這裡暫時設為0
-    //        return 0;
-    //    }
-    //}).get();
-
 
     var totalAmt = txtAmtValues.reduce(function (acc, value) {
         return acc + value;
@@ -153,105 +140,58 @@ function delD1RowONCE() {
     }
 }
 
-
-
 function validation(data) {
-
-    var bpStation = $("#hfBpStation").val();
-
-   
-    if (validateMsg === undefined) return true;
-
+    var result = true;
     var msg = '';
-    var frm218 = data['FormData']['FRM218'];
-
-    debugger;
-    if (frm218['YM'] == '') {
-        msg += (validateMsg['txtYMValue'] + '\n');
-        result = false;
-    }
-    else {
-        // 使用正則表達式檢查是否符合 YYYYMM 格式
-        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
-
-        if (!regex.test(frm218['YM'])) {
-            //msg += ('請輸入有效的YYYYMM格式\n');
-            msg += (validateMsg['txtYMERROR'] + '\n');
-            result = false;
-        }
-        //return true;
-    }
-    if (frm218['SalaryKindId'] == '') {
-        msg += (validateMsg['rblSalaryKindIdValue'] + '\n');
-        result = false;
-    }
- 
-    if (frm218['SalayrName'] == '') {
-        msg += (validateMsg['txtSalayrNameValue'] + '\n');
-        result = false;
-    }
-    else{
-        // 使用正則表達式檢查是否包含特殊字元
-        var regex = /[\\\/:*?"<>|]/;
-
-        if (regex.test(frm218['SalayrName'])) {
-            //msg += ('名稱不可包含下列字元: \\ / : * ? " < > |\n');
-            msg += (validateMsg['SalayrNameERROR'] + '\n');
-
-            result = false;
-        }
-        //return true;
-    }
-
-
-
-    var frm218d1row = '';
-    for (var i = 0; i < 1000; i++) {
-
-        var frm218D1b = data['FormData']['FRM218_D1'][i];
-        if (frm218D1b != undefined) {
-            frm218d1row = frm218D1b['RelationRowGuid'];
-        }
-    }
+    var frm218d1row = data['FormData']['FRM218_D1'].length;
 
     for (var i = 0; i < frm218d1row; i++) {
-
         var frm218D1 = data['FormData']['FRM218_D1'][i];
+        var serialNumber = parseInt(i + 1);
 
         if (frm218D1['RemitDeptNo'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptNoValue'] + '\n');
+            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitDeptNoValue']);
             result = false;
         }
 
         if (frm218D1['RemitDept'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitDeptValue'] + '\n');
+            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitDeptValue']);
             result = false;
         }
+
         if (frm218D1['RemitEmpNo'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNoValue'] + '\n');
+            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitEmpNoValue']);
             result = false;
         }
+
         if (frm218D1['RemitEmpName'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtRemitEmpNameValue'] + '\n');
+            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitEmpNameValue']);
             result = false;
         }
+
         if (frm218D1['Amt'] == '') {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtAmtValue'] + '\n');
+            msg += formatErrorMessage(serialNumber, validateMsg['txtAmtValue']);
             result = false;
         }
-
-
     }
 
-  
-  
+    if (msg != '') {
+        displayErrorMessages(msg);
+        return false;
+    }
 
-    
-    if (msg != '') alert(msg);
-
-    return msg == '';
+    return result;
 }
 
+function formatErrorMessage(serialNumber, msg) {
+    debugger;
+    return '序號:' + serialNumber + ' ' + msg + '\n';
+}
+
+function displayErrorMessages(msg) {
+    // 在這裡，你可以根據你的需求顯示錯誤訊息，這僅是一個簡單的範例
+    alert(msg);
+}
 
 function tempRemitDept(e, row, val) {
     debugger;
