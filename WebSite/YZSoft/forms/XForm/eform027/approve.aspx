@@ -24,15 +24,18 @@
 
         var formData = GetFormData<Form027Data>();
         //3.	批次發起的表單，隱藏“暫存”按鈕
+        #region 批次發單處理
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
         {
             uceFormApply.HasSave = false;
         }
+        var app_EFORM_common_Table = "APP_EFORM_COMMON";
+        hidIsBatchHandler.XDataBind = uctCloseCase.GetBPMBindingString(app_EFORM_common_Table);
+        #endregion
 
         hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
         hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員");
         hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
-
         //處理URL
         if (formData != null && formData.FRM027.FlowType != null && formData.FRM027.PreFormType != null && formData.FRM027.PreFormInstId != null)
         {
@@ -323,7 +326,7 @@
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
-       
+
     }
 
 </script>
@@ -1160,7 +1163,7 @@
                 //檢核Qty欄位
                 $('#txtQty input').on('blur', function () {
                     checkQtyData();
-                }); 
+                });
             });
             TOPCO.FnAfterRecedeBackOptions = function () {
                 initReturnSteps(); //指定退件人篩選 

@@ -204,7 +204,33 @@ public class eForm027 : YZServiceHandler
 
         return dt;
     }
-     
+
+    /// <summary>
+    /// 更新資料SQL語法 UpdateCAW5
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object UpdateCAW5(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form027Data>();
+        var checkType = false;
+        checkType = _frmSrv.UpdateCAW5(formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode, formData.FRM027.DocType, formData.FRM027.DocNo, formData.FRM027.DocNos);
+        return new { checkType };
+    }
+    /// <summary>
+    /// 更新資料SQL語法 UpdateCAW5
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object UpdateFAFC(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form027Data>();
+        var checkType = false;
+        checkType = _frmSrv.UpdateFAFC(formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.Cocode, formData.FRM027.DocType, formData.FRM027.DocNo, formData.FRM027.DocNos);
+        return new { checkType };
+    }
     #endregion
 
 }

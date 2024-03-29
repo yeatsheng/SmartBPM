@@ -648,7 +648,6 @@ public class FRM027Service
             {
                 var sqlParamsCount = new
                 {
-                    FormInstID = formInstID,
                     cocode = cocode,
                     docType = docType,
                     docNo = docNo,
@@ -658,7 +657,7 @@ public class FRM027Service
                         select count(*) DataCount from dsa031 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
                                     ");
-                int DataCount = (int)ee.ExecuteScalar(sqlCount, sqlParamsCount);
+                int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
                 {
@@ -674,6 +673,7 @@ public class FRM027Service
                         update dsa031 set eforminstid =:FormInstID
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
                                     ");
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());//2024 test
                     ee.Query<string>(sql, sqlParams);
                 }
                 ee.Commit();
@@ -709,17 +709,16 @@ public class FRM027Service
             {
                 var sqlParamsCount = new
                 {
-                    FormInstID = formInstID,
                     cocode = cocode,
                     docType = docType,
                     docNo = docNo,
                     docNos = docNos,
                 };
                 var sqlCount = string.Format(@"
-                        select count(*) DataCount fromdtx121 
+                        select count(*) DataCount from dtx121 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
                                     ");
-                int DataCount = (int)ee.ExecuteScalar(sqlCount, sqlParamsCount);
+                int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
                 {
@@ -735,6 +734,7 @@ public class FRM027Service
                         update dtx121 set eforminstid =:FormInstID 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
                                     ");
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());//2024 test
                     ee.Query<string>(sql, sqlParams);
                 }
                 ee.Commit();

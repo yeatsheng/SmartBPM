@@ -45,6 +45,8 @@
         //取得radioButton 產品處置
         TOPCO.setFormValue('FRM027', 'ProductDisposal', getCheckBoxValues('rblProductDisposal'));
 
+        if (agent.FormTablesByName['FRM027'].Rows[0].TransType == 'FC') frm027['TransType'] = 'FC';//2024 test
+
     }
 
     if (!validation(data)) return false;
@@ -68,11 +70,11 @@
 }
 ////2023.09.01 追加FINISH抄寫功能 2024 test
 function UpdataHandle(d, topcoData) {
-
-    if (Array("CA", "W5").indexOf(topcoData['FormData'].TransType) != -1) {
-        var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=UpdateCAW5', topcoData['FormData']);
-    } else if (Array("FA", "FC").indexOf(topcoData['FormData'].TransType) != -1) {
-        var data = TOPCO.ajax('../../Handlers/eForm119.ashx?method=UpdateFAFC', topcoData['FormData']);
+    var data = false;
+    if (['CA', 'W5'].some(value => topcoData['FormData'].FRM027.TransType == value)) {
+        data = TOPCO.ajax('../../Handlers/eForm027.ashx?method=UpdateCAW5', topcoData['FormData']);
+    } else if (['FA', 'FC'].some(value => topcoData['FormData'].FRM027.TransType == value)) {
+        data = TOPCO.ajax('../../Handlers/eForm027.ashx?method=UpdateFAFC', topcoData['FormData']);
     }
     return data.checkType;
 }
@@ -737,6 +739,8 @@ function init(Type) {
                 objShow(aryStage3TextBox);
                 objHide(aryStage3Lable);
             } else {//起單、暫存
+                idShow(aryTextBox);
+                idHide(aryLabel);
                 objShow(aryStage2TextBox);
                 objHide(aryStage2Lable);
                 objShow(aryStage3TextBox);
@@ -855,51 +859,62 @@ function objShow(ary) {
 
 //初始化-批次程式
 function batchInit() {
-    if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
-    if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
+    if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) {
+        var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
+        var IsBatchHandler = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchHandler
+        if (IsBatchHandler == '' || IsBatchHandler == null) IsBatchHandler = false;
+        console.log('IsBatchHandler:' + IsBatchHandler);
+        if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchHandler) {
+            initRadioButtonValue('1', 'rblFlowType', true);
+            var TransType = agent.FormTablesByName['FRM027'].Rows[0].TransType;
+            var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;
+            var DocNo = agent.FormTablesByName['FRM027'].Rows[0].DocNo;
+            var DocNos = agent.FormTablesByName['FRM027'].Rows[0].DocNos;
+            $('#divDataSource').removeClass('d-none');
+            $('input:radio[name^="rblTransType"]').prop('disabled', true);
+            if (TransType == 'FC') $('input:radio[name^="rblTransType"][value="FA"]').prop('checked', true)
 
-        var TransType = agent.FormTablesByName['FRM027'].Rows[0].TransType;
-        var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;
-        var DocNo = agent.FormTablesByName['FRM027'].Rows[0].DocNo;
-        var DocNos = agent.FormTablesByName['FRM027'].Rows[0].DocNos;
+            var APIPostData = {
+                CoCode: CoCode,
+                DocType: DocType,
+                TransType: TransType,
+                DocNo: DocNo,
+                DocNos: DocNos
+            };
+            var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
 
-        $('input:radio[name^="rblTransType"]').prop('disabled', false);
-        if (TransType == 'FC') $('input:radio[name^="rblTransType"]').prop('disabled', true);
+            if (dbData['BastInfo'].length > 0) {
+                var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
+                var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
+                var PoNo = dbData['BastInfo'][0]['PONO'];
+                var Invoice = dbData['BastInfo'][0]['INVOICE'];
+                var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
 
-        var APIPostData = {
-            CoCode: CoCode,
-            DocType: DocType,
-            TransType: TransType,
-            DocNo: DocNo,
-            DocNos: DocNos
-        };
-        var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
+                $('#atcCustomer').find('input[id*=_txt_Text]').val(CustomerName);
+                $('#atcProduct').find('input[id*=_txt_Text]').val(ProductNo); 
 
-        if (dbData['BastInfo'].length > 0) {
-            var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
-            var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
-            var PoNo = dbData['BastInfo'][0]['PONO'];
-            var Invoice = dbData['BastInfo'][0]['INVOICE'];
-            var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
+                console.log(CustomerName);
+                console.log(ProductNo);
+                //$('#hidCustomerName input').val(CustomerName);//客戶名稱
+                //$('#hidProductNo input').val(ProductNo);//料號
+                $('#txtPoNo input').val(PoNo);//客戶PO NO
+                $('#txtInvoice input').val(Invoice);//發票號碼
+                $('#txtTscPoNo input').val(TscPoNo);//內部PO NO
+            }
+            if (dbData['MemoData'].length > 0) {
+                var msg = '';
+                var RtnType = dbData['MemoData'][0]['RTNTYPE'];
+                var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
+                if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
+                if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
 
-            $('#hidCustomerName input').val(CustomerName);//客戶名稱
-            $('#hidProductNo input').val(ProductNo);//料號
-            $('#txtPoNo input').val(PoNo);//客戶PO NO
-            $('#txtInvoice input').val(Invoice);//發票號碼
-            $('#txtTscPoNo input').val(TscPoNo);//內部PO NO
+                $('#lblRtnMemo span').text(msg).addClass('rtnMemo');//原因
+
+            }
+
         }
-        if (dbData['MemoData'].length > 0) {
-            var msg = '';
-            var RtnType = dbData['MemoData'][0]['RTNTYPE'];
-            var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
-            if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
-            if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
-
-            $('#lblRtnMemo span').text(msg).addClass('rtnMemo');//原因
-
-        }
-
     }
+
 }
 
 
@@ -1000,7 +1015,7 @@ function initRadioButton() {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', flowTypeDisabled);
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].IsCar, 'rblIsCar', disabledType);
-        if (agent.FormTablesByName['FRM027'].Rows[0].IsCar != null) {
+        if (agent.FormTablesByName['FRM027'].Rows[0].IsCar != null && agent.FormTablesByName['FRM027'].Rows[0].IsCar != '') {
             //解決暫存載入或C關卡、F關卡
             var IsChecked = $("#rblIsCar0").prop('checked');
             $('#txtCarNo input').prop('disabled', IsChecked);

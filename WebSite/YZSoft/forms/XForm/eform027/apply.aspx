@@ -22,15 +22,19 @@
         var srv = new FRM027Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
         hidFormName.Value = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
-
+        
         #region 批次發單處理
-        var formData = GetFormData<Form027Data>();
-        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
-        {
-            hidIsBatchHandler.Text = "true";
-            //uceFormApply.HasSave = true;
-            //uceFormApply.HasApprove = false;
-        }
+        //2024 test 待確認
+        //var formData = GetFormData<Form027Data>();
+        //if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        //{
+        //    hidIsBatchHandler.Text = "true";
+        //    //uceFormApply.HasSave = true;
+        //    //uceFormApply.HasApprove = false;
+        //}
+        //2024 test end 待確認
+        var app_EFORM_common_Table = "APP_EFORM_COMMON";
+        hidIsBatchHandler.XDataBind = uctCloseCase.GetBPMBindingString(app_EFORM_common_Table);
         #endregion
 
 
@@ -275,7 +279,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319003"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319002"></script>
 </head>
 <body>
     <form runat="server">
@@ -337,7 +341,7 @@
                     </div>
 
                     <%--資料來源區塊--%>
-                    <div class="mt-4 d-none">
+                    <div id="divDataSource" class="mt-4 d-none">
                         <%--資料來源區塊--%>
                         <div class="row TBborder " runat="server">
                             <%--資料來源--%>
@@ -1088,6 +1092,17 @@
                 });
 
             });
+             
+
+            TOPCO.FnAfterPost = function (data) {
+                if (data.success === false) return;
+                if (agent.StepName.split('-')[0] === '發起人') {
+                    var dResult = UpdataHandle(data, TOPCO.tempData);
+                    dResult = false;//2024 test 測試程式碼
+                    return dResult;
+                }
+            };
+
 
         </script>
     </form>
