@@ -37,7 +37,7 @@ public class BaseUserControl : System.Web.UI.UserControl
             var splitNames = fullName.Split('_');
             var matchTypes = new List<string> { "eform", "erp" };
 
-            foreach ( var type in matchTypes)
+            foreach (var type in matchTypes)
             {
                 if (splitNames.Any(x => x.StartsWith(type))) return splitNames.FirstOrDefault(x => x.StartsWith(type));
             }
@@ -107,9 +107,13 @@ public class BaseUserControl : System.Web.UI.UserControl
         CoCode = request.GetString("cocode", string.Empty);
         ProcessName = _bpmSrv.GetProcessName(tid);
 
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseUserControl:{0} {1}", ControlName, tid));
+
         if (string.IsNullOrEmpty(ProcessName)) ProcessName = request.GetString("pn", string.Empty);
 
         FormSetting = _settingSrv.GetFormSetting(ProcessName);
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseUserControl:{0} {1}", ControlName, tid));
     }
 
     private void SetLoginUser()
