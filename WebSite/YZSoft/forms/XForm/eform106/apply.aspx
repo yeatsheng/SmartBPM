@@ -952,7 +952,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240401002"></script>
+    <script src="../../scripts/eForm/eform106.js?20240401003"></script>
 
     <style>
         .XLabel46Style {
@@ -3136,6 +3136,7 @@
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_ProductsOnTheShelves", "上架通路的產品")%>
                             </div>
                             <div class="col-10 ContentB">
@@ -3494,6 +3495,7 @@
                     rblOurInvoiceObjectIdValue: '<%= PageLangs.Get("EForm106_OurInvoiceObjectIdValue","請選擇我方發票開立對象") %>',
                     rblIsSetLimitofOurTotalLiability5AValue: '<%= PageLangs.Get("EForm106_IsSetLimitofOurTotalLiability5AValue","是否設定我方總賠償責任上限") %>',
                     txtLimitofOurTotalLiabilityDesc5AValue: '<%= PageLangs.Get("EForm106_LimitofOurTotalLiabilityDesc5A","請填寫我方總賠償責任上限") %>',
+                    txtProductsOnTheShelvesValue: '<%= PageLangs.Get("EForm106_ProductsOnTheShelvesValue","請填寫上架通路的產品") %>',
                     //16k保密合約
                     txtExpectedCooperationContentValue: '<%= PageLangs.Get("EForm106_ExpectedCooperationContentValue","請填寫雙方預期合作內容") %>',
                     txtOurInfoValue: '<%= PageLangs.Get("EForm106_OurInfoValue","請填寫我方可能提供的資訊") %>',

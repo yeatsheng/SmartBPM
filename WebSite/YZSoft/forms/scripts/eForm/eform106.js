@@ -1467,6 +1467,10 @@ function validation(data) {
                     result = false;
                 }
             }
+            if (frm106['ProductsOnTheShelves'] == '') {
+                msg += (validateMsg['txtProductsOnTheShelvesValue'] + '\n');
+                result = false;
+            }
             if (attachmentCount < 1) {
                 msg += (validateMsg['AttachFilesValue_5A'] + '\n');
                 result = false;
