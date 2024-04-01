@@ -3710,7 +3710,7 @@ function IsCommAgencyExclusiveValueChange(val, e, target) {
         $('#rblCommAgencyExclusiveItemId_3 input').attr('disabled', true);
     }
     else if (val == "Y") {
-        $('#rblCommAgencyExclusiveItemId_1 input').prop('checked', true);
+        //$('#rblCommAgencyExclusiveItemId_1 input').prop('checked', true);
         $('#rblCommAgencyExclusiveItemId_1 input').attr('disabled', false);
         $('#rblCommAgencyExclusiveItemId_2 input').attr('disabled', false);
         $('#rblCommAgencyExclusiveItemId_3 input').attr('disabled', false);
@@ -3772,7 +3772,7 @@ function IsSpotDistributionExclusiveValueChange(val, e, target) {
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
     }
     else if (val == "Y") {
-        $('#rblSpotDistributionExclusiveItemId_1 input').prop('checked', true);
+        //$('#rblSpotDistributionExclusiveItemId_1 input').prop('checked', true);
         $('#rblSpotDistributionExclusiveItemId_1 input').attr('disabled', false);
         $('#rblSpotDistributionExclusiveItemId_2 input').attr('disabled', false);
         $('#rblSpotDistributionExclusiveItemId_3 input').attr('disabled', false);
