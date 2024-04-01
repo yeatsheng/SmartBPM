@@ -4,7 +4,7 @@
 <script type="text/javascript">
     TOPCO.RecedeStep = '<%= RecedeStep %>';
 </script>
-<div class="row TBborder" id="divSignHistory">
+<div class="row TBborder" id="divSignHistory" runat="server">
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>

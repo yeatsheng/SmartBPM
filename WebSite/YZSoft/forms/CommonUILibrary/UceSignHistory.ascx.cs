@@ -38,7 +38,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa'
             ),
             p as (
-	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.NodeName, t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
+	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
 	            from t
             )
             select t.SignName, case when t.AgentAccount is not null and t.ConsignOwnerAccount is null then '(&代理&:&'+ori.DisplayName+'&)' when LEN(ISNULL(t.BelongConsignID,'')) > 0 then '加簽& by &'+ct.SignName else null end as 'ExtraSignName',
@@ -69,6 +69,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 
                     if (!string.IsNullOrEmpty(item.ExtraSelAction))
                         item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                }
+
+                if (!data.Any())
+                {
+                    divSignHistory.Visible = false;
+                    return;
                 }
 
                 rpSigns.DataSource = data;
