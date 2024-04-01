@@ -23,7 +23,8 @@
         uceFormHeader.FormName = PageLangs.Get("eform148_FormName", "公函審閱用印");
         var bpStation = GetBPstation();
 
-        hfCocode.Value = _tamSrv.LoginUser.CoCode;
+        //hfCocode.Value = _tamSrv.LoginUser.CoCode;
+        hfCocode.Value = LoginUser.CoCode;
         
         //uctApproveType.CoCode = LoginUser.CoCode;
         //uctApproveType.DeptNo = LoginUser.UserDeptNo;
