@@ -50,13 +50,13 @@ public class eForm106 : YZServiceHandler
         //var FormInstIDVal = formData.FRM106.FormInstID;
 
         // 獲取 hfContractCode 欄位的值
-    //var hfContractCode = formData.hfContractCode;
+        //var hfContractCode = formData.hfContractCode;
 
 
         //string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
         //string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
 
-            //&& formData.FRM106.ContractCode == "" //ContractCode表單開啟有值、送出表單為null
+        //&& formData.FRM106.ContractCode == "" //ContractCode表單開啟有值、送出表單為null
         if (bpStation == "B" )//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
             string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
@@ -79,7 +79,7 @@ public class eForm106 : YZServiceHandler
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
             {//20231211改為非[既有合約]、[接續] 
-               // _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
+             // _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
 
@@ -105,7 +105,7 @@ public class eForm106 : YZServiceHandler
 
     public object ContractCodeDoTransaction(HttpContext context)
     {
-        
+
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
@@ -149,7 +149,7 @@ public class eForm106 : YZServiceHandler
         //      _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         //}
         //_frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
-       
+
         return new RespData
         {
             success = true,
@@ -216,16 +216,38 @@ public class eForm106 : YZServiceHandler
 
     public string GetCnt(HttpContext context)
     {
+        //2024402計算合約使用次數,需要加上本次點選此張案號的次數，所以底下+1
         var yz = new YZRequest(context);
         var cacheName = yz.GetString("cacheName", "");
         var ContractCode = yz.GetString("ContractCode");
         var cocode = yz.GetString("cocode");
-        //var cocode = "A";
-        //var dt = _frmSrv.GetCnt(cocode, ContractCode);
-        //HttpContext.Current.Session[cacheName] = dt;
-        var val12 = _frmSrv.GetCnt(cocode,ContractCode);
-        //return _frmSrv.GetCnt(cocode,ContractCode);
-        return val12;
+        var val12 = _frmSrv.GetCnt(cocode, ContractCode);
+
+        /// 尝试将 val12 转换为整数
+        int result;
+        if (int.TryParse(val12, out result))
+        {
+            // 如果成功转换，对其进行加1操作
+            result += 1;
+            // 将结果转换回字符串并返回
+            return result.ToString();
+        }
+        else
+        {
+            // 如果无法成功转换，返回原始的 val12 字符串
+            return val12;
+        }
+
+        //var yz = new YZRequest(context);
+        //var cacheName = yz.GetString("cacheName", "");
+        //var ContractCode = yz.GetString("ContractCode");
+        //var cocode = yz.GetString("cocode");
+        ////var cocode = "A";
+        ////var dt = _frmSrv.GetCnt(cocode, ContractCode);
+        ////HttpContext.Current.Session[cacheName] = dt;
+        //var val12 = _frmSrv.GetCnt(cocode,ContractCode);
+        ////return _frmSrv.GetCnt(cocode,ContractCode);
+        //return val12;
     }
 
     //205

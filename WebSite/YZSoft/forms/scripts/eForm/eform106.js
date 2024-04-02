@@ -2376,7 +2376,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
 
         }
-        if (val == "1" || val == "3") {
+        if (val == "1") {
 
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();
@@ -2395,9 +2395,27 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             $("#div_ContractTarget").hide();
 
         }
-        else {
+        if (val == "3") {
 
+            $("#lblContractUseTimes").hide();
+            $("#CaseNumber").hide();
 
+            if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
+                $('#atcContractCode input').val('');
+                $('#txtContractName input').val('');
+                // 获取具有指定id的元素
+                var element = document.getElementById("CaseNumber");
+                // 清空元素的内容
+                element.innerHTML = "";
+                $('#lblContractUseTimes input').val('');
+                document.getElementById("lblContractUseTimes").innerHTML = '';
+            }
+            //選擇新約、不接續案號隱藏標的
+            $("#div_ContractTarget").hide();
+
+            var msgConfirm = '';
+            msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+            result = window.confirm(msgConfirm);
         }
     }
     else if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
