@@ -143,7 +143,7 @@
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode);
+        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode,"");
         atcCustomer.DataBind();
 
         lblPoNoTitle.Text = PageLangs.Get("eform027_lblPoNoTitle", "客戶PO NO");
@@ -155,7 +155,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode);
+        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode,"");
         atcProduct.DataBind();
 
 
@@ -344,7 +344,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319003"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319004"></script>
 </head>
 <body>
     <form runat="server">

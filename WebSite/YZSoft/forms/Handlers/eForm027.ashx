@@ -175,10 +175,17 @@ public class eForm027 : YZServiceHandler
             dtRtnMemo = _frmSrv.GetRtnMemoFAFCData(formData.CoCode, formData.DocType, formData.DocNo, formData.DocNos);
         }
 
+        var qProductNo = from r in dt.AsEnumerable()
+                select r["PRODUCTNO"].ToString();
+
+        DataTable dtAtcProductNo = new DataTable();
+        dtAtcProductNo = _frmSrv.GetProductNoData(formData.CoCode, qProductNo.First().ToString());
+         
         var Result = new
         {
             BastInfo = dt,
-            MemoData = dtRtnMemo
+            MemoData = dtRtnMemo,
+            ProductInfo = dtAtcProductNo
         };
 
         return Result;

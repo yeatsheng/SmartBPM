@@ -316,7 +316,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
 		                (Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ) as TscPoNo
                 FROM (
                     select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
@@ -359,7 +359,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
 		                (Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ) as TscPoNo
                 FROM (
                     select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
@@ -403,7 +403,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT m.abbv_c, Y.CUST_PONO, '銷貨折讓（單據）無料號' as ItemNo, Y.INVOICE, '' as TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c, Y.CUST_PONO, '銷貨折讓（單據）無料號' as ItemNo, Y.INVOICE, '' as TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B
@@ -443,7 +443,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT m.abbv_c, Y.CUST_PONO, Z.ItemNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c, Y.CUST_PONO, Z.ItemNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B
@@ -523,26 +523,31 @@ public class FRM027Service
 
         return dtResult;
     }
+
     /// <summary>
     /// 自動完成-取得參考客訴處理紀錄表SQL語法
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetCustomerData(string cocode)
+    public DataTable GetCustomerData(string cocode, string CustomerCode)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
-                cocode = cocode
+                cocode = cocode,
+                CustomerCode = CustomerCode
             };
             var sql = string.Format(@"
                 select distinct abbv_c, cuno
                 from dcd101 
-                where cocode=:cocode and cutype in (1,3) and stop_code is null
-
+                where cocode=:cocode and cutype in (1,3) and stop_code is null 
                                     ");
+            if (!string.IsNullOrEmpty(CustomerCode))
+            {
+                sql += " and cuno=@CustomerCode";
+            }
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -554,22 +559,29 @@ public class FRM027Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetProductNoData(string cocode)
+    public DataTable GetProductNoData(string cocode, string itemNo)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sqlParams = new
             {
-                cocode = cocode
+                cocode = cocode,
+                itemno = itemNo
             };
+
             var sql = string.Format(@"
                 select a.itemno, a.itemdesc1, a.whunit, a.product_class as productclass, b.product_name as productclassname
                 from dcd201 a
                 left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
                 where a.cocode =:cocode
-                order by a.itemno asc
                                     ");
+            if (!string.IsNullOrEmpty(itemNo))
+            {
+                sql += " and a.itemno=:itemno";
+            }
+            sql += " order by a.itemno asc";
+
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 

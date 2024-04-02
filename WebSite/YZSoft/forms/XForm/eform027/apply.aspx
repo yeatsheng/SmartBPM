@@ -96,6 +96,7 @@
 
         lblRtnMemoTitle.Text = PageLangs.Get("eform027_lblRtnMemoTitle", "原因");
         lblRtnMemo.XDataBind = lblRtnMemo.GetBPMBindingString(masterTable);
+        hidRtnType.XDataBind = hidRtnType.GetBPMBindingString(masterTable);
         #endregion
 
         //2.3.受理區塊
@@ -115,7 +116,7 @@
         atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerName");
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode);
+        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode,"");
         atcCustomer.DataBind();
         foreach (AutoCompleteColumn column in atcCustomer.Columns)
         {
@@ -129,7 +130,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode);
+        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode,"");
         atcProduct.DataBind();
         foreach (AutoCompleteColumn column in atcProduct.Columns)
         {
@@ -279,7 +280,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319002"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319004"></script>
 </head>
 <body>
     <form runat="server">
@@ -389,6 +390,7 @@
                                     <aspxform:XLabel ID="lblRtnMemoTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
+                                    <aspxform:XTextBox ID="hidRtnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblRtnMemo" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
@@ -1098,7 +1100,6 @@
                 if (data.success === false) return;
                 if (agent.StepName.split('-')[0] === '發起人') {
                     var dResult = UpdataHandle(data, TOPCO.tempData);
-                    dResult = false;//2024 test 測試程式碼
                     return dResult;
                 }
             };

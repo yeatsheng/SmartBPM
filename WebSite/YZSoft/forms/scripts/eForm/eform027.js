@@ -23,6 +23,8 @@
             frm027['ProductName'] = $('#lblProductName span').text();
             frm027['ProductClass'] = $('#lblProductClass span').text();
             frm027['ProductClassName'] = $('#lblProductClassName span').text();
+
+            frm027['RtnMemo'] = $('#lblRtnMemo span').text();
         }
 
         //取得checkbox 產品品質 選項值，以「,」間隔開
@@ -865,13 +867,16 @@ function batchInit() {
         if (IsBatchHandler == '' || IsBatchHandler == null) IsBatchHandler = false;
         console.log('IsBatchHandler:' + IsBatchHandler);
         if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchHandler) {
+
             initRadioButtonValue('1', 'rblFlowType', true);
+            var text = $('input:radio[name^="rblFlowType"]:checked').parent().text().trim();
+            $('#hidFlowTypeName').find('input').val(text);
+
             var TransType = agent.FormTablesByName['FRM027'].Rows[0].TransType;
             var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;
             var DocNo = agent.FormTablesByName['FRM027'].Rows[0].DocNo;
             var DocNos = agent.FormTablesByName['FRM027'].Rows[0].DocNos;
             $('#divDataSource').removeClass('d-none');
-            $('input:radio[name^="rblTransType"]').prop('disabled', true);
             if (TransType == 'FC') $('input:radio[name^="rblTransType"][value="FA"]').prop('checked', true)
 
             var APIPostData = {
@@ -884,27 +889,37 @@ function batchInit() {
             var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
 
             if (dbData['BastInfo'].length > 0) {
+                var CustomerCode = dbData['BastInfo'][0]['CUSTOMERCODE'];
                 var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
                 var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
                 var PoNo = dbData['BastInfo'][0]['PONO'];
                 var Invoice = dbData['BastInfo'][0]['INVOICE'];
                 var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
 
-                $('#atcCustomer').find('input[id*=_txt_Text]').val(CustomerName);
-                $('#atcProduct').find('input[id*=_txt_Text]').val(ProductNo); 
-
-                console.log(CustomerName);
-                console.log(ProductNo);
-                //$('#hidCustomerName input').val(CustomerName);//客戶名稱
-                //$('#hidProductNo input').val(ProductNo);//料號
+                TOPCO.setAutoComplete('atcCustomer', CustomerName, CustomerCode); 
+                TOPCO.setAutoComplete('atcProduct', ProductNo, ProductNo); 
+                 
                 $('#txtPoNo input').val(PoNo);//客戶PO NO
                 $('#txtInvoice input').val(Invoice);//發票號碼
                 $('#txtTscPoNo input').val(TscPoNo);//內部PO NO
             }
+
+            if (dbData['ProductInfo'].length > 0) {
+                var WhUnit = dbData['ProductInfo'][0]['WHUNIT'];
+                var ProductName = dbData['ProductInfo'][0]['ITEMDESC1'];
+                var ProductClass = dbData['ProductInfo'][0]['PRODUCTCLASS'];
+                var ProductClassName = dbData['ProductInfo'][0]['PRODUCTCLASSNAME'];
+                $('#txtWhUnit input').val(WhUnit);//單位
+                $('#lblProductName span').text(ProductName);//品名
+                $('#lblProductClass span').text(ProductClass);//品管分類
+                $('#lblProductClassName span').text(ProductClassName);//品管分類名稱
+            }
+
             if (dbData['MemoData'].length > 0) {
                 var msg = '';
                 var RtnType = dbData['MemoData'][0]['RTNTYPE'];
                 var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
+                $('#hidRtnType input').val(RtnType);
                 if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
                 if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
 
@@ -1010,6 +1025,7 @@ function initRadioButton() {
         disabledType = false;
         flowTypeDisabled = true;
     }
+    $('input:radio[name^="rblTransType"]').prop('disabled', true);
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', flowTypeDisabled);
@@ -1023,7 +1039,6 @@ function initRadioButton() {
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].OrderDisposal, 'rblOrderDisposal', disabledType);
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].ProductDisposal, 'rblProductDisposal', disabledType);
-        //if (agent.FormTablesByName['FRM027'].Rows[0].CaseNo == '' && $('#hidBpStation').val() != 'L') $('#divException').addClass('d-none');
 
     }
 
