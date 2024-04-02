@@ -1970,6 +1970,7 @@ function GetChangeReportData() {
                         break;
                     case '3':
                         reportitems = {
+                            CoCode: d1["CoCode"],
                             DocDate: docdate,
                             SeriNo: d2["ReportSeriNo"],
                             Seq: d2["ReportSeq"],
