@@ -1897,6 +1897,8 @@ function ChangeReportStatisticDate() {
     var common = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0];
     var forminstid = common["FormInstID"];
     var empno = common["ApplyEmpNo"];
+    if ($('#hidSourceDataArr').val() === '')
+        return;
     for (var i = 0; i < sourcedataarr.length; i++) {
         var postData = { EmpNo: empno, OrgDate: sourcedataarr[i], ChangedDate: changedataarr[i] };
         var apiName = 'ChangeReportStatisticDate';
