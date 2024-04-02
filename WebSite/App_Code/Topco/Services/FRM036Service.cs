@@ -771,9 +771,11 @@ public class FRM036Service
                 sql = string.Format(@"select DAILY_NO as REPORT_NO, SOP_DESC_C, (SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master where cocode=:cocode and empno=:empno and  doc_date =:docdate and Status = 'N' and leave_hr is null and serino is null order by DAILY_NO asc");
                 sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             }
+            //建越工程和光宇工程的選項值預設都一樣，再依照公司別撈取對應資料
             else if (systemsubid.Equals("3"))
             {
-                sql = string.Format(@"select tdr_master.DAILY_NO as REPORT_NO,DPJ240.PROJNO as PROJNO , tdr_master.SOP_DESC_C, (tdr_master.SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(tdr_master.DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master inner join DPJ240 on  tdr_master.COCODE = DPJ240.COCODE  and tdr_master.EMPNO = DPJ240.EMPNO and tdr_master.DOC_DATE = DPJ240.DOC_DATE and tdr_master.DAILY_NO = DPJ240.DAILY_NO where tdr_master.cocode=:cocode and tdr_master.empno=:empno and  tdr_master.doc_date =:docdate and tdr_master.Status = 'N' and tdr_master.leave_hr is null and tdr_master.serino is null and DPJ240.STATUS not in ('T', 'D') order by tdr_master.DAILY_NO asc");
+                sql = cocode.Equals("H") ? string.Format(@"select tdr_master.DAILY_NO as REPORT_NO,DPJ240.PROJNO as PROJNO , tdr_master.SOP_DESC_C, (tdr_master.SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(tdr_master.DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master inner join DPJ240 on  tdr_master.COCODE = DPJ240.COCODE  and tdr_master.EMPNO = DPJ240.EMPNO and tdr_master.DOC_DATE = DPJ240.DOC_DATE and tdr_master.DAILY_NO = DPJ240.DAILY_NO where tdr_master.cocode=:cocode and tdr_master.empno=:empno and  tdr_master.doc_date =:docdate and tdr_master.Status = 'N' and tdr_master.leave_hr is null and tdr_master.serino is null and DPJ240.STATUS not in ('T', 'D') order by tdr_master.DAILY_NO asc")
+                    : string.Format(@"select tdr_master.DAILY_NO as REPORT_NO,DPJ23_master.PROJNO as PROJNO , tdr_master.SOP_DESC_C, (tdr_master.SOP_DESC_C || ' ' || TO_CHAR(TO_DATE(tdr_master.DOC_DATE,'yyyyMMdd'),'YYYY/MM/DD')) as ORIDATA from tdr_master inner join DPJ23_master on  tdr_master.COCODE = DPJ23_master.COCODE  and tdr_master.EMPNO = DPJ23_master.EMPNO and tdr_master.DOC_DATE = DPJ23_master.DOC_DATE and tdr_master.DAILY_NO = DPJ23_master.DAILY_NO where tdr_master.cocode=:cocode and tdr_master.empno=:empno and  tdr_master.doc_date =:docdate and tdr_master.Status = 'N' and tdr_master.leave_hr is null and tdr_master.serino is null and DPJ23_master.STATUS not in ('T', 'D') order by tdr_master.DAILY_NO asc");
                 sqlParams = new { docdate = date, cocode = cocode, empno = empno };
             }
             else if (systemsubid.Equals("4"))
@@ -809,6 +811,13 @@ public class FRM036Service
                       inner join DPJ240 on DPJ245.COCODE = DPJ240.COCODE and DPJ245.SERINO = DPJ240.SERINO and DPJ245.DOC_DATE = DPJ240.DOC_DATE 
 		              where DPJ245.COCODE = :cocode and DPJ240.EMPNO = :empno and DPJ245.DOC_DATE = :docdate and DPJ245.PROJNO= :projno and DPJ240.DAILY_NO= :reportno
                       and DPJ240.STATUS not in ('T', 'D') order by DPJ245.SERINO, DPJ245.SEQ asc");
+            }
+            else if (cocode.Equals("J23"))
+            {
+                sql = string.Format(@"select DPJ23_detail.DOC_DATE,DPJ23_detail.PROJNO, DPJ23_detail.SERINO, DPJ23_detail.SEQ, DPJ23_detail.JOB_TYPE, DPJ23_detail.WK_TYPE, DPJ23_detail.WK_HOUR, DPJ23_master.MEMO_JOB, DPJ23_master.MEMO_MATE from DPJ23_detail 
+                      inner join DPJ23_master on DPJ23_detail.COCODE = DPJ23_master.COCODE and DPJ23_detail.SERINO = DPJ23_master.SERINO and DPJ23_detail.DOC_DATE = DPJ23_master.DOC_DATE 
+		              where DPJ23_detail.COCODE = :cocode and DPJ23_master.EMPNO = :empno and DPJ23_detail.DOC_DATE = :docdate and DPJ23_detail.PROJNO= :projno and DPJ23_master.DAILY_NO= :reportno
+                      and DPJ23_master.STATUS not in ('T', 'D') order by DPJ23_detail.SERINO, DPJ23_detail.SEQ asc");
             }
             else
             {

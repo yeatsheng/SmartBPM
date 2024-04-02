@@ -42,29 +42,15 @@
 
         //登入者為建越公司人員，動態加入建越工程日誌選項
         if (LoginUser.CoCode.Equals("H"))
-        {
-            //var workitem = srv.GetWorkItems(LoginUser);
-            //var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("建越工程日誌", "3"));
-            //建越工程日誌第一支呼叫的API，取不到值，做重整動作
-            //if (workitem.Contains("基礎連接已關閉"))
-            //    Response.AddHeader("Refresh", "0");
-            //else
-            //divworkitem.InnerHtml = workitem;
-            //divworktype.InnerHtml = worktype;
-        }
 
-        //登入者為蘇州公司人員，動態加入蘇州工程日誌選項
+        //登入者為蘇州崇越人員，動態加入蘇州工程日誌選項
         if (LoginUser.CoCode.Equals("Z"))
-        {
-            //var worktype = srv.GetWorkTypes(LoginUser, "0", "0");
             rblReportClass.Items.Add(new ListItem("蘇州工程日誌", "4"));
-            //蘇州工程日誌第一支呼叫的API，取不到值，做重整動作
-            //if (worktype.Contains("基礎連接已關閉"))
-            //    Response.AddHeader("Refresh", "0");
-            //else
-            //divworktype.InnerHtml = worktype;
-        }
+
+        //登入者為光宇公司人員，動態加入光宇工程日誌選項
+        if(LoginUser.CoCode.Equals("J23"))
+            rblReportClass.Items.Add(new ListItem("光宇工程日誌", "3"));
 
         // 多國語處理
         InitializeLang();
@@ -209,7 +195,10 @@
         }
         foreach (ListItem listItem in rblReportClass.Items)
         {
-            listItem.Text = PageLangs.Get(string.Format("EForm036_Report_{0}", listItem.Value), listItem.Text);
+            if (listItem.Value.Equals("3"))
+                listItem.Text = PageLangs.Get("EForm036_Report_" + LoginUser.CoCode, PageLangs.Get(string.Format("EForm036_Report_{0}", listItem.Value), listItem.Text));
+            else
+                listItem.Text = PageLangs.Get(string.Format("EForm036_Report_{0}", listItem.Value), listItem.Text);
         }
     }
 </script>
@@ -595,8 +584,8 @@
 
                 TOPCO.lockRejectForm();
 
-                if (YZSoft.LoginUser.CoCode === 'H' || YZSoft.LoginUser.CoCode === 'Z') {
-                    if (YZSoft.LoginUser.CoCode === 'H')
+                if (YZSoft.LoginUser.CoCode === 'H' || YZSoft.LoginUser.CoCode === 'J23' || YZSoft.LoginUser.CoCode === 'Z') {
+                    if (YZSoft.LoginUser.CoCode === 'H' || YZSoft.LoginUser.CoCode === 'J23')
                         GetAllWorkItemData();
                     GetAllWorkTypeData();
                 }
