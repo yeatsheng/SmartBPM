@@ -16,7 +16,7 @@ public class FRM106
 
     
     public string ContractUseTimes { get; set; }
-
+    public string ContractTypeId { get; set; }
     public string ContractRequirementId { get; set; }
 
     public string AfterInsertContractCode { get; set; }

@@ -317,6 +317,17 @@ GROUP BY FormInstID
     public bool INSERT_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         string lastInsertedCode = null; // 在方法的開頭定義
+        string ContractRequirementId = formData.FRM106.ContractRequirementId;
+        string ContractTypeIdVal = formData.FRM106.ContractTypeId;
+
+        var titleVal = "";
+        if (ContractTypeIdVal == "K")//避免需求選擇3(既有合約不接續案號)+文件選擇保密合約時無法寫入"保密"字樣到[CONTRACT_CONTRACT]Title
+        {
+            titleVal = "保密";
+        }
+        else {
+            titleVal = formData.FRM106.ContractName;
+        }
 
         try
         {
@@ -335,7 +346,8 @@ GROUP BY FormInstID
 
             var sqlParams1 = new
             {
-                Title = formData.FRM106.ContractName,
+                //Title = formData.FRM106.ContractName,
+                Title = titleVal, //避免需求選擇3(既有合約不接續案號)+文件選擇保密合約時無法寫入"保密"字樣到[CONTRACT_CONTRACT]Title
                 Object = objectList,
                 CurrentVersion = "1",
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
