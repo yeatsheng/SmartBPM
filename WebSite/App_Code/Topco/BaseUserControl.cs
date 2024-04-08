@@ -150,7 +150,7 @@ public class BaseUserControl : System.Web.UI.UserControl
         var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
         if (PageLangs == null) PageLangs = new Dictionary<string, string>();
