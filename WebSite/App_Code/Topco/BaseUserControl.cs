@@ -28,6 +28,7 @@ public class BaseUserControl : System.Web.UI.UserControl
     /// 流程編號
     /// </summary>
     public int tid { get; set; }
+    public int pid { get; set; }
     public string CoCode { get; set; }
 
     public string ControlName
@@ -105,6 +106,7 @@ public class BaseUserControl : System.Web.UI.UserControl
 
         var request = new YZRequest(Context);
         tid = request.GetInt32("tid", -1);
+        pid = request.GetInt32("pid", -1);
         CoCode = request.GetString("cocode", string.Empty);
         ProcessName = _bpmSrv.GetProcessName(tid);
 
@@ -122,7 +124,7 @@ public class BaseUserControl : System.Web.UI.UserControl
         var cocode = _tamSrv.LoginUser.CoCode;
         var userid = _tamSrv.LoginUser.UserID;
 
-        if (CoCode != cocode) cocode = CoCode;
+        if (!string.IsNullOrEmpty(CoCode) && CoCode != cocode) cocode = CoCode;
 
         var cache = HttpRuntime.Cache;
         var cacheKey = string.Format("{0}-{1}", cocode, userid);
@@ -136,10 +138,6 @@ public class BaseUserControl : System.Web.UI.UserControl
         }
 
         _loginUserVM = cache.Get(cacheKey) as UserInfoModel;
-
-        if (_loginUserVM == null) return;
-
-        if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
     }
 
     private void SetPageLangs()
