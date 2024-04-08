@@ -8,6 +8,7 @@ using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using Org.BouncyCastle.Asn1.Ocsp;
 using System.Windows.Forms;
+using System.Collections;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -118,22 +119,27 @@ public class BaseUserControl : System.Web.UI.UserControl
 
     private void SetLoginUser()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        var cocode = _tamSrv.LoginUser.CoCode;
+        var userid = _tamSrv.LoginUser.UserID;
+
+        if (CoCode != cocode) cocode = CoCode;
+
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("{0}-{1}", cocode, userid);
+
+        if (cache.Get(cacheKey) == null)
         {
-            if (!_tamSrv.IsAuthenticated(ee)) return;
-
-            if (string.IsNullOrEmpty(CoCode) || CoCode == _tamSrv.LoginUser.CoCode)
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                _loginUserVM = _tamSrv.LoginUser;
-                return;
+                cache.Insert(cacheKey, _tamSrv.GetUserProfile(ee, cocode, userid), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
             }
-
-            _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
-
-            if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
-
-            return;
         }
+
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel;
+
+        if (_loginUserVM == null) return;
+
+        if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
     }
 
     private void SetPageLangs()
