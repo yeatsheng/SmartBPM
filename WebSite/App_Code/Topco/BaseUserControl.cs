@@ -7,6 +7,7 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using Org.BouncyCastle.Asn1.Ocsp;
+using System.Windows.Forms;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -34,10 +35,31 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             var fullName = this.GetType().Name;
             var splitNames = fullName.Split('_');
+            var matchTypes = new List<string> { "eform", "erp" };
 
-            if (splitNames.Any(x => x.StartsWith("eform"))) return splitNames.FirstOrDefault(x => x.StartsWith("eform"));
+            foreach (var type in matchTypes)
+            {
+                if (splitNames.Any(x => x.StartsWith(type))) return splitNames.FirstOrDefault(x => x.StartsWith(type));
+            }
 
             return splitNames[splitNames.Length - 2];
+        }
+    }
+    /// <summary>
+    /// 套用這個控件的表單編號
+    /// </summary>
+    public string FormId
+    {
+        get
+        {
+            try
+            {
+                return this.Parent.Parent.TemplateSourceDirectory.Substring(this.Parent.Parent.TemplateSourceDirectory.Length - 3);
+            }
+            catch
+            {
+                return string.Empty;
+            }
         }
     }
 
@@ -85,9 +107,13 @@ public class BaseUserControl : System.Web.UI.UserControl
         CoCode = request.GetString("cocode", string.Empty);
         ProcessName = _bpmSrv.GetProcessName(tid);
 
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseUserControl:{0} {1}", ControlName, tid));
+
         if (string.IsNullOrEmpty(ProcessName)) ProcessName = request.GetString("pn", string.Empty);
 
         FormSetting = _settingSrv.GetFormSetting(ProcessName);
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseUserControl:{0} {1}", ControlName, tid));
     }
 
     private void SetLoginUser()
