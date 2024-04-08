@@ -380,31 +380,39 @@ public class SharedService
             {
                 var taskid = -1;
                 var urlParams = query.Url.Split('?').LastOrDefault().Split('&');
-                var useSQL = " select * from t1 ";
+                var useSQL = " select * from t ";
                 tid = urlParams.FirstOrDefault(x => x.Contains("tid")).Split('=').LastOrDefault();
 
                 if (query.FromFormId == "010")
                 {
                     useSQL = @"
-	                select * from t1 where t1.rid = 1 and t1.formid = '106'
-	                union
-	                select * from t1 where CHARINDEX('106',t1.formid) = 0
+	                select * from t where t.rid = 1 and t.formid = '106'
+                    union
+                    select * from t where t.formid <> '106'
                     ";
                 }
 
                 sql = string.Format(@"
-                with t1 as (
-	                select c.TaskID
-	                ,LEFT(REPLACE(c.FormInstID,c.Cocode+'.',''),3) as 'formid',at.*,DENSE_RANK () OVER(ORDER BY DATEDIFF(n,at.LastUpdate,GETDATE()) ,at.OwnerAccount) as 'rid'
+                set Transaction isolation level read uncommitted;
+                with f as (
+	                select c.TaskID,LEFT(REPLACE(c.FormInstID,c.Cocode+'.',''),3) as 'formid',at.*
 	                from TOPCO_BPM.dbo.APP_EFORM_COMMON c
 	                inner join BPMDB.dbo.YZAppAttachment at on CHARINDEX(at.FileID,c.AttachFiles) > 0
-	                where TaskID = @taskid
+	                where c.TaskID = @taskid
                 ),
-                t2 as ({0})
-                select t2.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+ t2.FileID as 'DownLoadUrl', u.DisplayName +'(' + t2.OwnerAccount + ')' as 'Uploader',
-                    'BPM' as 'From',t2.FileID as 'FileID'
-                from t2
-                inner join BPMDB.dbo.BPMSysUsers u on u.Account = t2.OwnerAccount
+                s as (
+	                select s.StepID,s.NodeName,case when s.ReceiveAt = s.FinishAt then DATEADD(YEAR, -10, s.ReceiveAt) else s.ReceiveAt end as 'ReceiveAt',s.FinishAt,s.HandlerAccount
+	                from BPMDB.dbo.BPMInstProcSteps s
+	                where s.TaskID = @taskid and HumanStep = 1
+                ), 
+                t as (
+	                select f.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+f.FileID as 'DownLoadUrl', u.DisplayName +'(' + u.Account + ')' as 'Uploader','BPM' as 'From',f.FileID as 'FileID',
+		                DENSE_RANK () OVER(ORDER BY s.StepId) as 'rid',f.formid
+	                from f
+	                inner join s on f.OwnerAccount = s.HandlerAccount and f.LastUpdate between s.ReceiveAt and s.FinishAt
+	                inner join BPMDB.dbo.BPMSysUsers u on u.Account = f.OwnerAccount
+                )
+                {0}
             ", useSQL);
 
                 if (int.TryParse(tid, out taskid))
