@@ -29,8 +29,6 @@
         {
             uceFormApply.HasSave = false;
         }
-        var app_EFORM_common_Table = "APP_EFORM_COMMON";
-        hidIsBatchHandler.XDataBind = uctCloseCase.GetBPMBindingString(app_EFORM_common_Table);
         #endregion
 
         hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
@@ -143,7 +141,7 @@
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode,"");
+        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode, "");
         atcCustomer.DataBind();
 
         lblPoNoTitle.Text = PageLangs.Get("eform027_lblPoNoTitle", "客戶PO NO");
@@ -155,7 +153,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode,"");
+        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode, "");
         atcProduct.DataBind();
 
 
@@ -344,7 +342,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319004"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319005"></script>
 </head>
 <body>
     <form runat="server">
@@ -1068,16 +1066,13 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
-                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <input type="hidden" id="hidIsBatchHandler" runat="server">
+                <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <style>
-            .aaa label {
-                opacity: 1;
-            }
-
             .td-flex {
                 display: flex;
                 flex-wrap: wrap;
@@ -1153,7 +1148,7 @@
                 };
                 ////初始化
                 init('approve');
-                batchInit();//初始化批次表單 2024 test
+                batchInit(); 
                 initRadioButton();
                 initCheckBox();
                 if ($('#hidBpStation').val() == 'F' && agent.FormTablesByName['FRM027'].Rows[0].IsCar == '1') {//請附上客戶矯正措施要求單

@@ -372,7 +372,6 @@ public class FRM027Service
                 WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
                         and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
                         and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
@@ -401,9 +400,9 @@ public class FRM027Service
                 docType = docType,
                 docNo = docNo,
                 docNos = docNos,
-            };
+            };  
             var sql = string.Format(@"
-                SELECT Y.cuno as CustomerCode, m.abbv_c, Y.CUST_PONO, '銷貨折讓（單據）無料號' as ItemNo, Y.INVOICE, '' as TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO, '銷貨折讓（單據）無料號' as ProductNo, Y.INVOICE, '' as TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B
@@ -443,7 +442,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT Y.cuno as CustomerCode, m.abbv_c, Y.CUST_PONO, Z.ItemNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO, Z.ItemNo as ProductNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B

@@ -7,7 +7,7 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WebSite", ".", "{B0D50AE5-B
 	ProjectSection(WebsiteProperties) = preProject
 		UseIISExpress = "false"
 		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
-		ProjectReferences = ""
+		ProjectReferences = "{115bfbf1-0df7-4332-a3b7-8d65c0c1190a}|Topco.WebUserControls.dll;"
 		Debug.AspNetCompiler.VirtualPath = "/BPM"
 		Debug.AspNetCompiler.PhysicalPath = "..\WebSite\"
 		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\BPM\"
@@ -26,6 +26,8 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WebSite", ".", "{B0D50AE5-B
 		SlnRelativePath = "..\WebSite\"
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Topco.WebUserControls", "..\..\Topco.WebUserControls\Topco.WebUserControls\Topco.WebUserControls.csproj", "{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +38,10 @@ Global
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Release|Any CPU.ActiveCfg = Debug|Any CPU
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{115BFBF1-0DF7-4332-A3B7-8D65C0C1190A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

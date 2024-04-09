@@ -176,11 +176,14 @@ public class eForm027 : YZServiceHandler
         }
 
         var qProductNo = from r in dt.AsEnumerable()
-                select r["PRODUCTNO"].ToString();
+                         select r["PRODUCTNO"].ToString();
 
         DataTable dtAtcProductNo = new DataTable();
-        dtAtcProductNo = _frmSrv.GetProductNoData(formData.CoCode, qProductNo.First().ToString());
-         
+        if (qProductNo.Count() > 0)
+        {
+            dtAtcProductNo = _frmSrv.GetProductNoData(formData.CoCode, qProductNo.First().ToString());
+        }
+
         var Result = new
         {
             BastInfo = dt,

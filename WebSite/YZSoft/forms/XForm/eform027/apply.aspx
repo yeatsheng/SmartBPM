@@ -22,21 +22,6 @@
         var srv = new FRM027Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
         hidFormName.Value = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
-        
-        #region 批次發單處理
-        //2024 test 待確認
-        //var formData = GetFormData<Form027Data>();
-        //if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
-        //{
-        //    hidIsBatchHandler.Text = "true";
-        //    //uceFormApply.HasSave = true;
-        //    //uceFormApply.HasApprove = false;
-        //}
-        //2024 test end 待確認
-        var app_EFORM_common_Table = "APP_EFORM_COMMON";
-        hidIsBatchHandler.XDataBind = uctCloseCase.GetBPMBindingString(app_EFORM_common_Table);
-        #endregion
-
 
         hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
         hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員");
@@ -116,7 +101,7 @@
         atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerName");
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode,"");
+        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode, "");
         atcCustomer.DataBind();
         foreach (AutoCompleteColumn column in atcCustomer.Columns)
         {
@@ -130,7 +115,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode,"");
+        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode, "");
         atcProduct.DataBind();
         foreach (AutoCompleteColumn column in atcProduct.Columns)
         {
@@ -280,7 +265,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319004"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319005"></script>
 </head>
 <body>
     <form runat="server">
@@ -351,7 +336,7 @@
                                     <aspxform:XLabel ID="lblDataSourceTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XLabel ID="lblDataSource" runat="server">0</aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDataSource" runat="server" CssClass="d-none">0</aspxform:XLabel>
                                     <aspxform:XLabel ID="lblDataSourceName" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
@@ -999,7 +984,8 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
-                <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <input type="hidden" id="hidIsBatchHandler" runat="server">
+                <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">
             </div>
         </div>
@@ -1084,7 +1070,7 @@
                 $('#dtpComplainDate input').val(nowVal);
 
                 init('apply');
-                batchInit();//初始化批次表單 2024 test
+                batchInit(); 
                 initRadioButton();
                 initCheckBox();
 
@@ -1094,7 +1080,7 @@
                 });
 
             });
-             
+
 
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
