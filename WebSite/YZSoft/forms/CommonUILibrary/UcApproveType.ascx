@@ -20,7 +20,6 @@
 </div>
 <script>
     function Disableddl(val) {
-        debugger;
         var disabled = false;
         var $ddlProjNo = $('#ddlProjNo');
 

@@ -38,7 +38,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa'
             ),
             p as (
-	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.NodeName, t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
+	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
 	            from t
             )
             select t.SignName, case when t.AgentAccount is not null and t.ConsignOwnerAccount is null then '(&代理&:&'+ori.DisplayName+'&)' when LEN(ISNULL(t.BelongConsignID,'')) > 0 then '加簽& by &'+ct.SignName else null end as 'ExtraSignName',
@@ -46,7 +46,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent',t.RecedeFromStep,t.StepID
             from t
             inner join BPMDB.dbo.BPMInstTasks tk on tk.TaskID = t.TaskID
-            left join t as ct on t.BelongConsignID = ct.RisedConsignID
+            left join (select distinct t.SignName,t.RisedConsignID from t) as ct on t.BelongConsignID = ct.RisedConsignID
             left join BPMDB.dbo.BPMSysUsers ori on ori.Account = t.OwnerAccount
             left join p on t.StepID = p.StepID
             where LEN(ISNULL(t.SelAction,'')) > 0 and ((tk.State = 'Deleted' and t.FinishAt is not null) or tk.State <> 'Deleted')
@@ -69,6 +69,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 
                     if (!string.IsNullOrEmpty(item.ExtraSelAction))
                         item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                }
+
+                if (!data.Any())
+                {
+                    divSignHistory.Visible = false;
+                    return;
                 }
 
                 rpSigns.DataSource = data;
