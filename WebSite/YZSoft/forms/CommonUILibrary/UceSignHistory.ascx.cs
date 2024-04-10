@@ -46,7 +46,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent',t.RecedeFromStep,t.StepID
             from t
             inner join BPMDB.dbo.BPMInstTasks tk on tk.TaskID = t.TaskID
-            left join t as ct on t.BelongConsignID = ct.RisedConsignID
+            left join (select distinct t.SignName,t.RisedConsignID from t) as ct on t.BelongConsignID = ct.RisedConsignID
             left join BPMDB.dbo.BPMSysUsers ori on ori.Account = t.OwnerAccount
             left join p on t.StepID = p.StepID
             where LEN(ISNULL(t.SelAction,'')) > 0 and ((tk.State = 'Deleted' and t.FinishAt is not null) or tk.State <> 'Deleted')
