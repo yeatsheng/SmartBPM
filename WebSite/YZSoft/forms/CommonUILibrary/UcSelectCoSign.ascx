@@ -2,6 +2,8 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.MultiAutoComplete" TagPrefix="cc1" %>
 <%@ Register TagPrefix="aspxform" Namespace="XFormDesigner.Framework.Web.UI" Assembly="XFormDesigner.Framework" %>
 
+<%if (!ReadOnly)
+    {  %>
 <script type="text/javascript">
 
     this['<%= this.ClientID %>_onChange'] = function (target, row, text) {
@@ -300,6 +302,7 @@
         $('#<%= this.ClientID%>_macCoSign').attr('onselect', '<%= this.ClientID%>_onCoSignTextSelect(this);');
     });
 </script>
+<% } %>
 <div class="row TBborder" id="divSelectCoSign">
     <div class="col-2 Title bg-gray">
         <%= TitleName %>
@@ -347,12 +350,14 @@
         </tr>
     </tbody>
 </table>
+<%if (!ReadOnly)
+    {  %>
 <!-- Modal -->
 <div tabindex="-1" class="modal fade" id="<%= this.ClientID%>_coSignModal" aria-hidden="true" aria-labelledby="coSignModalLabel" data-bs-backdrop="static">
     <div class="modal-dialog modal-dialog-centered" style="min-width: 670px;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="coSignModalLabel"><%=PageLangs.Get("EForm_CoSignList_StaffSelection","員工選擇") %> </h5>
+                <h5 class="modal-title" id="coSignModalLabel"><%=PageLangs.Get("EForm_CoSignList_StaffSelection", "員工選擇") %> </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -391,8 +396,9 @@
                 </table>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" onclick="<%= this.ClientID%>_chkSelect();"><%=PageLangs.Get("EForm_CoSignList_Confirm","確定") %></button>
+                <button class="btn btn-primary" type="button" onclick="<%= this.ClientID%>_chkSelect();"><%=PageLangs.Get("EForm_CoSignList_Confirm", "確定") %></button>
             </div>
         </div>
     </div>
 </div>
+<%} %>
