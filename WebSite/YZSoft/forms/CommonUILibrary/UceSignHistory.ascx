@@ -4,7 +4,7 @@
 <script type="text/javascript">
     TOPCO.RecedeStep = '<%= RecedeStep %>';
 </script>
-<div class="row TBborder" id="divSignHistory">
+<div class="row TBborder" id="divSignHistory" runat="server">
     <div class="col-2 Title bg-gray">
         <%= PageLangs.Get("EForm_SignHistory","簽核歷程") %>
     </div>
@@ -44,7 +44,7 @@
                                 <div><%# DataBinder.Eval(Container.DataItem, "ExtraSelAction") %></div>
                             </td>
                             <td class="DateCell"><%# DataBinder.Eval(Container.DataItem, "FormatFinishAt") %></td>
-                            <td class="CommentsCell"><%# DataBinder.Eval(Container.DataItem, "Comments") %></td>
+                            <td class="CommentsCell"><%# Convert.ToString(DataBinder.Eval(Container.DataItem, "Comments")).Replace("\n", "<br>") %></td>
                         </tr>
                     </ItemTemplate>
                 </asp:Repeater>

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Topco.Utility.Services;
 
 public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserControl
 {
@@ -52,6 +53,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     public int ColSize { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
+
         TitleName = TitleName ?? PageLangs.Get("EForm_CoSign", "會簽人員");
 
         tableCoSign.SetGridAttr(tableName: XDataBindTable, hasHeader: false);
@@ -93,6 +96,8 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
 
         lbSource.Attributes.Add("ondblclick", string.Format("{0}_addCoSign(this)", this.ClientID));
         lbSelected.Attributes.Add("ondblclick", string.Format("{0}_removeCoSign(this)", this.ClientID));
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 }
 

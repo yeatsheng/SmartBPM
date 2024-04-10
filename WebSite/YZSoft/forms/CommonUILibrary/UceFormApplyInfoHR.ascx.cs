@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
@@ -69,8 +70,10 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         BindingControl();
         InitControlData();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
     private void BindingControl()
@@ -123,7 +126,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             lblApplyDate.Text = applyDate.FormatString();
             hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
-            hidApplyDeptNO.Text =  userInfo.UserDeptNo;
+            hidApplyDeptNO.Text = userInfo.UserDeptNo;
             lblApplyDeptName.Text = ApplyDeptName ?? (IsShowPracticeDept ? userInfo.Practice_Deptabbv : userInfo.UserDeptName);
 
             if (!string.IsNullOrEmpty(userInfo.Practice_Coabbv)) lblApplyDeptName.Text = string.Format("{0}({1})", lblApplyDeptName.Text, userInfo.Practice_Coabbv);
@@ -139,7 +142,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             {
 
             }
-            
+
             lblTitle.Text = userInfo.UserDutyScript;
             lblEStatusName.Text = userInfo.EstatusName;
             hidEStatus.Text = userInfo.Estatus;
@@ -153,9 +156,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             }
             catch (Exception)
             {
-                
+
             }
-            
+
             lblWorkYears.Text = userInfo.WorkYears;
             hidCoCode.Text = userInfo.CoCode;
 

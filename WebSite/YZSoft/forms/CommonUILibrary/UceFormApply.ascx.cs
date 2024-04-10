@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Topco.Utility.Services;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
 {
@@ -84,6 +85,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
     public bool IsValidateRecedeBackReason { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         var imgSuffix = string.Empty;
         switch (LoginUser.Language)
         {
@@ -103,6 +105,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         if (HasSave) Custom_PostSaveDraft_XButton.RemoveAttrValue("d-none");
 
         SetBtnPrint();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
     private void SetBtnPrint()
