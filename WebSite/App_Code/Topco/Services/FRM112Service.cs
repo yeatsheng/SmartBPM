@@ -58,7 +58,7 @@ from dcd003$master A,dcd002$master B
             where A.cocode=B.cocode 
 and A.deptno=B.deptno 
 and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19','J21') 
-              and A.quitdate is null and A.estatus in ('1','2')
+              and A.quitdate is null and A.estatus in ('1','2') 
             order by A.cocode,A.deptno,A.empno
 ");
 
