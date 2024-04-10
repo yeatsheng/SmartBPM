@@ -86,6 +86,10 @@ function chooseCosign() {
     }
 
     $lbSelected.find('option').remove();
+    var $options = $lbSource.find('option');
+    $options.show();
+    $options.prop('selected', false);
+
     if (empnos.length == 0) return;
 
     var options = $lbSource.find('option');
@@ -93,6 +97,7 @@ function chooseCosign() {
 
     for (var i = 0; i < matchOptions.length; i++) {
         $lbSelected.append(new Option(matchOptions[i].text, matchOptions[i].value));
+        $(matchOptions[i]).hide();
     }
 }
 
@@ -101,11 +106,15 @@ function filter(obj) {
     var $target = $(obj);
     $lbSource.find('option').hide();
 
-    if ($target.val() == "") {
-        $lbSource.find('option').show();
-        return;
+    var matchOptions = $lbSource.find('option');
+    if ($target.val().trim() != "") {
+        matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 || option.value.indexOf($target.val()) >= 0 });
     }
-    var matchOptions = $lbSource.find('option').filter(function (index, option) { return option.text.indexOf($target.val()) >= 0 });
+    var selectOptions = $('#ucSelectCoSign_lbSelected option');
+    for (var i = 0; i < selectOptions.length; i++) {
+        var $selectOptions = $(selectOptions[i]);
+        matchOptions = matchOptions.filter(function (index, option) { return option.value != $selectOptions.val() });
+    }
 
     $(matchOptions).show();
 }
@@ -115,18 +124,25 @@ function addCoSign(obj) {
     var $lbSelected = $('#ucSelectCoSign_lbSelected');
     var selectedOptions = $lbSource.find('option:selected');
     for (var i = 0; i < selectedOptions.length; i++) {
-        var val = selectedOptions[i].value;
-        var text = selectedOptions[i].text;
+        var $option = $(selectedOptions[i]);
+        var val = $option.val();
+        var text = $option.text();
 
         if ($lbSelected.find('option[value="' + val + '"]').length > 0) continue;
 
         $lbSelected.append(new Option(text, val));
+        $option.hide();
     }
 }
 
 function removeCoSign(obj) {
     var $lbSelected = $('#ucSelectCoSign_lbSelected');
-    $lbSelected.find('option:selected').remove();
+    var options = $lbSelected.find('option:selected');
+    for (var i = 0; i < options.length; i++) {
+        var $option = $(options[i]);
+        $option.remove();
+        $('#ucSelectCoSign_lbSource option[value="' + $option.val() + '"]').show();
+    }
 }
 
 function chkSelect() {
@@ -135,25 +151,39 @@ function chkSelect() {
     var $macCoSign = $('#ucSelectCoSign_macCoSign');
     var selectedOptions = $lbSelected.find('option');
     var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
+    var $lbSource = $('#ucSelectCoSign_lbSource');
     var macCosignValue = '';
 
     if (grid === undefined) return;
 
-    grid.clearBlocks();
-    $macCoSign.val(macCosignValue);
-
+    //將這次新增的人員加入
     for (var i = 0; i < selectedOptions.length; i++) {
-        var option = selectedOptions[i];
-        var data = option.text.split(' ');
-        var empno = data[2];
-        var empname = data[3];
+        var $option = $(selectedOptions[i]);
+        var empno = $option.val();
+        var matchData = coSignDialogData.filter(function (f) { return f.EmpNo == empno; });
+        var empname = '';        
+        if (matchData.length > 0) empname = matchData[0].EmpName;
+
+        if ($macCoSign.val().indexOf(empno) >= 0) continue;
 
         grid.appendBlock(0);
-        grid.Blocks[i].Eles[0].setValue(i + 1);
-        grid.Blocks[i].Eles[1].setValue(empno);
-        grid.Blocks[i].Eles[2].setValue(empname);
+        grid.Blocks[grid.Blocks.length - 1].Eles[0].setValue(i + 1);
+        grid.Blocks[grid.Blocks.length - 1].Eles[1].setValue(empno);
+        grid.Blocks[grid.Blocks.length - 1].Eles[2].setValue(empname);
+    }
 
+    //移除未加入的人員
+    for (var i = 0; i < grid.Blocks.length; i++) {
+        var empno = grid.Blocks[i].Eles[1].getValue();
+        var $option = $lbSource.find('option[value="' + empno + '"]');
 
+        if ($option.length === 0 || $option.is(':visible') === false) continue;
+        grid.deleteBlocks(i, 1);
+    }
+
+    for (var i = 0; i < grid.Blocks.length; i++) {
+        var empno = grid.Blocks[i].Eles[1].getValue();
+        var empname = grid.Blocks[i].Eles[2].getValue();
         macCosignValue += '"' + empname + '"(' + empno + ');';
     }
 
@@ -206,6 +236,12 @@ $(document).ready(function () {
 
     $('#ucSelectCoSign_macCoSign').keyup(function (event) {
 
+        if (typeof (IsCoSignTextSelectAll) !== 'undefined' && IsCoSignTextSelectAll === true) {
+            IsCoSignTextSelectAll = false;
+            TOPCO.clearCosignUsers();
+            return true;
+        }
+
         if (event.keyCode != 8) return true;
 
         var textVal = $(this).val();
@@ -223,7 +259,9 @@ $(document).ready(function () {
             if (!isIllegal) return true;
 
             TOPCO.clearCosignUsers();
-            users.pop();
+            users = users.filter(function (u) {
+                return u !== '';
+            });
 
             var $macCoSign = $('#ucSelectCoSign_macCoSign');
             var grid = agent.findGridFromTableName('', 'APP_EFORM_COSIGN');
@@ -245,4 +283,10 @@ $(document).ready(function () {
 
         return true;
     });
+
+    $('#ucSelectCoSign_macCoSign').attr('onselect', 'onCoSignTextSelect(this);');
 });
+
+function onCoSignTextSelect(obj) {
+    IsCoSignTextSelectAll = ($(event.target).val().length == (event.target.selectionEnd - event.target.selectionStart));
+}

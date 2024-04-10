@@ -38,11 +38,21 @@
                         if (!isConfirm) return;
                     }
                     setValue();
-                    TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
-                    TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
+                var resultData = JSON.parse(result);
+                if (resultData == null) {
+                    doTransactionresult = false;
+                    return;
+                }
+                //更新各節點簽核人員
+                for (let i = 0; i < Object.keys(resultData).length; i++) {
+                    var key = Object.keys(resultData)[i];
+                    var val = resultData[key];
+                    if (val != null) {
+                        TOPCO.setFormValue('FRM031', key, val);
+                    }
+                }
+
                 if (bpStation == "D") {
                     //多位接案人狀況
                     //var disposelist = [];
@@ -56,7 +66,7 @@
                     //TOPCO.setFormValue('FRM031', 'DisposeList', disposelist.join("<br><br>"));
                     TOPCO.setFormValue('FRM031', 'ExpfinishDate', $("div[id=lblExpfinishDateD]").eq(0).find('span').text());
                     if ($("div[id=lblActfinishDateD]").eq(0).find('span').text() != '') {
-                        TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());                       
+                        TOPCO.setFormValue('FRM031', 'ActfinishDate', $("div[id=lblActfinishDateD]").eq(0).find('span').text());
                     }
                     if ($("div[id=lblDeliveryDateD]").eq(0).find('span').text() != '') {
                         TOPCO.setFormValue('FRM031', 'DeliveryDate', $("div[id=lblDeliveryDateD]").eq(0).find('span').text());
@@ -92,7 +102,7 @@
 
     return doTransactionresult;
 }
-function validation(data,action) {
+function validation(data, action) {
     var msg = '';
     var frm031 = data['FormData']['FRM031'];
     frm031['DisposeList'] = $("#txtDisposeList textarea").val();
@@ -157,7 +167,7 @@ function validation(data,action) {
             if (msg != '') alert(msg);
             return false;
         }
-    }   
+    }
     if ($('#hidBpStation').val() == 'C') {
         if (frm031['ForwardEmpNo'] == '' && frm031["ReceiveEmpNo"] == '') {
             msg += (validateMsg['atcReceiverValue'] + '\n');
@@ -225,6 +235,12 @@ function validation(data,action) {
             if (msg != '') alert(msg);
             return false;
         }
+    }
+    if ($('#hidBpStation').val() == 'FINISH' && frm031["ProgramManager"] == YZSoft.LoginUser.Account) {
+        //送出表單即可，無需再次選取相同程式管理人!
+        msg += (validateMsg['atcProgramManagerErrValue'] + '\n');
+        if (msg != '') alert(msg);
+        return false;
     }
 
     if (msg != '') alert(msg);
@@ -361,7 +377,7 @@ function addD1Row() {
         $("div[id=lblDeliveryDateD]").eq(0).find('span').text(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
         $("div[id=hidDeliveryDateD]").eq(0).find('input').val(formatInputDate(new Date($('#dtpDeliveryDate input').val())));
     }
-    
+
     var $uctUpdateList_hidData = $("div[id=uctUpdateList_hidData]").eq(0).find('textarea');
     $uctUpdateList_hidData.val($('#txtUpdateList textarea').val());
     XFormOnChange(document.getElementById('uctUpdateList_hidData'));
@@ -446,7 +462,8 @@ function setCValue(data) {
     }
     else {
         if (receivers.length != 0) {
-            var bprolename = $('#hidMisAdminBpRoleId input').val() == "ERP_MIS" ? "MIS2主管＿應用系統部" : "MIS3主管＿專案系統部";
+            var id = '#ddlForwardBpRole [value=\"' + frm031["MisAdminBpRoleId"] + '\"]';
+            var bprolename = $(id).text();
             TOPCO.setFormValue('FRM031', 'ForwardEmpNo', YZSoft.LoginUser.Account);
             TOPCO.setFormValue('FRM031', 'ForwardBpRoleName', bprolename);
         }

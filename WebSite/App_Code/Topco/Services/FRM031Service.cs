@@ -44,13 +44,19 @@ public class FRM031Service
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //技術長
         var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode,formData.FRM031.SystemId);
-        var deptno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
-        var empno = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo) ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var isMis = GetIsMIS(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var deptno = isMis ? GetDeptNo(formData.APP_EFORM_COMMON.Cocode, misadmin) : formData.APP_EFORM_COMMON.ApplyDeptNO;
+        var empno = isMis ? misadmin : formData.APP_EFORM_COMMON.ApplyEmpNo;
+        
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, empno);
+        //只簽核（申請人的直屬主管為集董）
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -69,10 +75,14 @@ public class FRM031Service
             bpChainId = "supers-5";
         }
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x) && nextUsers.Contains(groupChairman) && nextUsers.Split(';').ToList().Count() > 1)
+
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //只簽核（申請人的直屬主管為集董）
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -174,7 +184,14 @@ public class FRM031Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            var sql = string.Format(@"select BPRoleName,MemberEmpNo, BPRoleID from dbo.APP_BPROLE　where cocode='A' and bproleid in ('ERP_MIS','PRJ_MIS')");
+            var sql = string.Format(@"select a.ForwardBpRoleName as bprolename, b.MemberEmpNo as memberempno, a.ForwardBpRoleID as bproleid, a.TitleKey
+                                        from TOPCO_BPM.dbo.FRM031_R5 a
+                                        inner join TOPCO_SYS.dbo.APP_BPROLE b on b.CoCode = 'A' and b.BPRoleID = a.ForwardBpRoleID
+                                        where a.TitleKey is not null AND ((a.StartDate IS NULL AND a.EndDate IS NULL)
+		                                          OR (a.StartDate IS NULL AND GETDATE() < a.EndDate)
+		                                          OR (a.EndDate IS NULL AND GETDATE() > a.StartDate)
+		                                          OR (a.StartDate IS NOT NULL AND a.EndDate IS NOT NULL AND GETDATE() BETWEEN a.StartDate AND a.EndDate))
+                                        order by a.SortNo");
             var result = new List<APP_BPROLE>().AsEnumerable();
             result = ee.Query<APP_BPROLE>(sql);
             return result;
@@ -395,7 +412,11 @@ public class FRM031Service
         var deptno = receiveempnodata.deptno;
         var empno = receiveempnodata.empno;
         var empnamec = receiveempnodata.empnamec;
-        var plan_date2 = Convert.ToDateTime(formData.FRM031.FinishDate) < DateTime.Now.AddDays(30) ? DateTime.Now.AddDays(30).ToString("yyyyMMdd") : formData.FRM031.FinishDate;
+        var plan_date2 = DateTime.Now.AddDays(30).ToString("yyyyMMdd");
+        if (!string.IsNullOrEmpty(formData.FRM031.FinishDate) && Convert.ToDateTime(formData.FRM031.FinishDate) > DateTime.Now.AddDays(30))
+        {
+            plan_date2 = Convert.ToDateTime(formData.FRM031.FinishDate).ToString("yyyyMMdd");
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             ee.BeginTransaction();

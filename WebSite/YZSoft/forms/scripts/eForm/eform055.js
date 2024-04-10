@@ -73,9 +73,10 @@ function fillD1Table() {
         let deptno = employees[i].querySelectorAll('div[name="deptinfo"]')[0].title;
         let deptname = employees[i].querySelectorAll('div[name="deptinfo"]')[0].innerHTML;
         let empno = employees[i].querySelectorAll('div[name="empinfo"]')[0].title;
-        let empname = employees[i].querySelectorAll('div[name="empinfo"]')[0].innerHTML;
+        let empname = employees[i].querySelectorAll('div[name="empinfo"] a')[0].innerHTML;
         let score = employees[i].querySelectorAll('input[title="inputScore"]')[0].value;
         let remark = employees[i].querySelectorAll('input[title="inputRemark"]')[0].value;
+        let surank = employees[i].querySelectorAll('span[title="hdSurank"]')[0].innerHTML;
 
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[1].setValue(deptno);
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[2].setValue(deptname);
@@ -85,6 +86,7 @@ function fillD1Table() {
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[5].setValue(score);//評分
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[6].setValue(GetGradeByScore(score));//評等
         agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[7].setValue(remark);//調整說明
+        agent.findGridFromTableName('', 'FRM055_D1').Blocks[i].Eles[8].setValue(surank);//主管在該頁籤之層級
 
         countingRemarkedInDeptInfo(deptno);
     }
@@ -125,12 +127,12 @@ function diffDistribu(group) {
     $('#marked_count_d_' + group).html(marked_count_d);
 
     //計算分配人數與實際人數差值
-    let diff_count_total = count_total._value - marked_count_total;
-    let diff_count_s = count_s._value - marked_count_s;
-    let diff_count_a = count_a._value - marked_count_a;
-    let diff_count_b = count_b._value - marked_count_b;
-    let diff_count_c = count_c._value - marked_count_c;
-    let diff_count_d = count_d._value - marked_count_d;
+    let diff_count_total = marked_count_total - count_total._value;
+    let diff_count_s = marked_count_s - count_s._value;
+    let diff_count_a = marked_count_a - count_a._value;
+    let diff_count_b = marked_count_b - count_b._value;
+    let diff_count_c = marked_count_c - count_c._value;
+    let diff_count_d = marked_count_d - count_d._value;
     //計算完後寫入表格
     $('#diff_count_total_' + group).html(diff_count_total);
     $('#diff_count_s_' + group).html(diff_count_s);
@@ -151,23 +153,23 @@ function countingRemarkedInDeptInfo(deptno) {
         let empno = empscores[i].id.replace('score_', '');
         let score = empscores[i].querySelectorAll("input")[0].value;
         let grade = GetGradeByScore(score);
-        if (grade == '優') {
+        if (grade == grade_langs["grade_A_double_plus"]) {
             count_s++;
             count_total++;
         }
-        else if (grade.indexOf('甲') > -1) {
+        else if (grade.indexOf(grade_langs["grade_A"]) > -1) {
             count_a++;
             count_total++
         }
-        else if (grade.indexOf('乙') > -1) {
+        else if (grade.indexOf(grade_langs["grade_B"]) > -1) {
             count_b++;
             count_total++
         }
-        else if (grade.indexOf('丙') > -1) {
+        else if (grade.indexOf(grade_langs["grade_C"]) > -1) {
             count_c++;
             count_total++;
         }
-        else if (grade.indexOf('丁') > -1) {
+        else if (grade.indexOf(grade_langs["grade_D"]) > -1) {
             count_d++;
             count_total++;
         }
@@ -188,31 +190,31 @@ function GetGradeByScore(score) {
     let score_value = numeral(score).value();
     let grade = '';
     if (score_value >= 95) {
-        grade = "優";
+        grade = grade_langs["grade_A_double_plus"];
     }
     else if (score_value >= 90 && score_value < 95) {
-        grade = "甲上";
+        grade = grade_langs["grade_A_plus"];
     }
     else if (score_value >= 85 && score_value < 90) {
-        grade = "甲";
+        grade = grade_langs["grade_A"];
     }
     else if (score_value >= 80 && score_value < 85) {
-        grade = "甲下";
+        grade = grade_langs["grade_A_minus"];
     }
     else if (score_value >= 76 && score_value < 80) {
-        grade = "乙上";
+        grade = grade_langs["grade_B_plus"];
     }
     else if (score_value >= 72 && score_value < 76) {
-        grade = "乙";
+        grade = grade_langs["grade_B"];
     }
     else if (score_value >= 68 && score_value < 72) {
-        grade = "乙下";
+        grade = grade_langs["grade_B_minus"];
     }
     else if (score_value >= 60 && score_value < 68) {
-        grade = "丙";
+        grade = grade_langs["grade_C"];
     }
     else if (score_value < 60) {
-        grade = "丁";
+        grade = grade_langs["grade_D"];
     }
     return grade;
 }
@@ -235,10 +237,10 @@ function CheckScoreAndRemark() {
             }
         }
         if (score >= 85 && remark.length == 0 && !hasOtherRemark) {
-            msg += empno + empname + '分數為甲等以上需填寫調整說明! \r\n';
+            msg += empno + empname + resultMsg["RemarkRequired"] + '\r\n';
         }
         if (score.length == 0) {
-            msg += empno + empname + '分數未填寫! \r\n';
+            msg += empno + empname + resultMsg["ScoreEmpty"] + '\r\n';
         }
     }
     return msg;
@@ -252,9 +254,13 @@ function doTransaction(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
 
-    if (resultData == null) {
-        return false;
+    if (resultData != null) {
+        if (resultData.updateDMB005Result == false) {
+            alert(resultMsg["DMB005Failed"]);
+            return false;
+        }
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM055.LeaderName + ' : ' + Common['FormTitle']);
     return true;
 }
 function validation(data) {
@@ -273,11 +279,18 @@ function validation(data) {
 function doTemporarySave(data) {
     TOPCO.tempData = data;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm055.ashx?method=DoTemporarySave', data['FormData']);
 
-    if (resultData == null) {
-        return false;
+    if (resultData != null) {
+        //暫存更新DMB005成功後須顯示完成字樣
+        if (resultData.updateDMB005Result == true) {
+            alert(resultMsg["DMB005Success"]);
+        }
+        else {
+            alert(resultMsg["DMB005Failed"]);
+        }
     }
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM055.LeaderName + ' : ' + Common['FormTitle']);
     return false;
 }
 function checkDecimal(trigger) {

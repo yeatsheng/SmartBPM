@@ -7,6 +7,7 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using Org.BouncyCastle.Asn1.Ocsp;
+using System.Windows.Forms;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -18,9 +19,13 @@ public class BaseUserControl : System.Web.UI.UserControl
     public readonly IDbService _dbSrv;
     public readonly IConfigService _config;
     public readonly ILogService _logSrv;
+    public readonly SettingService _settingSrv;
+    public readonly BPMService _bpmSrv;
     private Dictionary<string, string> _pageLangs;
     private UserInfoModel _loginUserVM;
-
+    /// <summary>
+    /// 流程編號
+    /// </summary>
     public int tid { get; set; }
     public string CoCode { get; set; }
 
@@ -30,10 +35,31 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             var fullName = this.GetType().Name;
             var splitNames = fullName.Split('_');
+            var matchTypes = new List<string> { "eform", "erp" };
 
-            if (splitNames.Any(x => x.StartsWith("eform"))) return splitNames.FirstOrDefault(x => x.StartsWith("eform"));
+            foreach (var type in matchTypes)
+            {
+                if (splitNames.Any(x => x.StartsWith(type))) return splitNames.FirstOrDefault(x => x.StartsWith(type));
+            }
 
             return splitNames[splitNames.Length - 2];
+        }
+    }
+    /// <summary>
+    /// 套用這個控件的表單編號
+    /// </summary>
+    public string FormId
+    {
+        get
+        {
+            try
+            {
+                return this.Parent.Parent.TemplateSourceDirectory.Substring(this.Parent.Parent.TemplateSourceDirectory.Length - 3);
+            }
+            catch
+            {
+                return string.Empty;
+            }
         }
     }
 
@@ -57,6 +83,14 @@ public class BaseUserControl : System.Web.UI.UserControl
         }
         set { _pageLangs = value; }
     }
+    /// <summary>
+    /// 流程名稱
+    /// </summary>
+    public string ProcessName { get; set; }
+    /// <summary>
+    /// 表單共用設定檔
+    /// </summary>
+    public FormSettingModel FormSetting { get; set; }
 
     public BaseUserControl(HttpContext context = null)
     {
@@ -65,10 +99,21 @@ public class BaseUserControl : System.Web.UI.UserControl
         _commSrv = new CommonService();
         _config = new ConfigService();
         _logSrv = new LogService();
+        _settingSrv = new SettingService(context ?? Context);
+        _bpmSrv = new BPMService(_dbSrv);
 
         var request = new YZRequest(Context);
         tid = request.GetInt32("tid", -1);
         CoCode = request.GetString("cocode", string.Empty);
+        ProcessName = _bpmSrv.GetProcessName(tid);
+
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseUserControl:{0} {1}", ControlName, tid));
+
+        if (string.IsNullOrEmpty(ProcessName)) ProcessName = request.GetString("pn", string.Empty);
+
+        FormSetting = _settingSrv.GetFormSetting(ProcessName);
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseUserControl:{0} {1}", ControlName, tid));
     }
 
     private void SetLoginUser()
@@ -84,6 +129,9 @@ public class BaseUserControl : System.Web.UI.UserControl
             }
 
             _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
+
+            if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
+
             return;
         }
     }

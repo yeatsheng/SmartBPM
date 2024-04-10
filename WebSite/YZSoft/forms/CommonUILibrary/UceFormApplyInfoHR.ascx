@@ -63,14 +63,14 @@
         <aspxform:XTextBox ID="hidGHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <span ID="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></span>
+        <span id="lblGrpWorkYears_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYears", "工作年資")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
         <aspxform:XLabel ID="lblWorkYears" runat="server"></aspxform:XLabel>
-        <span ID="lblYears" runat="server">
+        <span id="lblYears" runat="server">
             <%=PageLangs.Get("EForm_ApplyInfo_Year", "年")%>
         </span>
-        <span ID="lblGrpWorkYearsRemark" runat="server" ForeColor="Maroon">
+        <span id="lblGrpWorkYearsRemark" runat="server" forecolor="Maroon">
             <%=PageLangs.Get("EForm_ApplyInfo_GrpWorkYearsRemark", "(不含留職停薪期間)")%>
         </span>
     </div>
@@ -84,10 +84,10 @@
         <aspxform:XTextBox ID="hidEStatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
     </div>
     <div class="col-2 Title bg-gray">
-        <span ID="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
+        <span id="lblDclass_Title" runat="server"><%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%></span>
     </div>
     <div class="col-4 ContentA AlignC">
-        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>       
+        <aspxform:XLabel ID="lblDclass" runat="server"></aspxform:XLabel>
     </div>
 </div>
 <div class="row TBborder">
@@ -108,10 +108,16 @@
 
 <aspxform:XTextBox ID="hidTaskID" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
- <aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<aspxform:XTextBox ID="hidDclass" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 <script>
     TOPCO.FnsReady.push(function () {
+        var isHintByPracticeCoCode = isHintByPracticeCoCode();
+        TOPCO.LANGS = {
+            HintByPracticeCoCode: '<%= HintByPracticeCoCodeMsg %>'
+        };
+
         var $divPriority = $('#<%= ddlPriority.ClientID %>');
         var $ddlPriority = $divPriority.find('select');
         if ($ddlPriority.is(':disabled') === true) {
@@ -126,6 +132,20 @@
         }
         catch (ex) {
             multipleDeptInfos = undefined;
+        }
+
+        if (isHintByPracticeCoCode === true && YZSoft.LoginUser.Practice_Cocode != "" && YZSoft.LoginUser.CoCode != YZSoft.LoginUser.Practice_Cocode) {
+            TOPCO.alert(TOPCO.LANGS.HintByPracticeCoCode, function () { scrollTo(0, 0); }, 'info');
+        }
+
+        function isHintByPracticeCoCode() {
+            var result = '<%= FormSetting.IsHintByPracticeCoCode %>'.toLowerCase() == true.toString();
+
+            if (result === false) return false;
+
+            if (agent.StepName.indexOf('開始') >= 0) return true;
+
+            return false;
         }
     });
 
@@ -150,11 +170,62 @@
     }
     function setApplyDeptNO(val) {
 
+        if (YZSoft.LoginUser.DeptNo !== undefined && YZSoft.LoginUser.DeptNo != val) {
+            var url = '../../Handlers/Shared.ashx?method=UserInfo&deptno=' + val;
+            $.ajax({
+                type: 'GET',
+                url: url,
+                async: true,
+                success: function (result) {
+                    try {
+                        var data = TOPCO.jsonStringToObj(result);
+                        if (data.success !== undefined && !data.success) {
+                            alert(data.errorMessage);
+                            return;
+                        }
+
+                        YZSoft.LoginUser.UserDeptFullName = data.UserDeptFullName;
+                        YZSoft.LoginUser.UserDeptNameE = data.UserDeptNameE;
+                        YZSoft.LoginUser.UserDutyScript = data.UserDutyScript;
+                        YZSoft.LoginUser.UserDutyScriptE = data.UserDutyScriptE;
+                        YZSoft.LoginUser.UserLevel = parseInt(data.Dclass);
+
+                        switch (data.Estatus) {
+                            case "1":
+                                data.EstatusName = "正職";
+                                break;
+                            case "2":
+                                data.EstatusName = "約聘";
+                                break;
+                            default:
+                                break;
+                        }
+
+                        $('#uceFormApplyInfoHR_lblGHireDate span').html(data.UserGDeptNo);
+                        $('#uceFormApplyInfoHR_lblTitle span').html(data.UserDutyScript);
+                        $('#uceFormApplyInfoHR_lblWorkYears span').html(data.WorkYears);
+                        $('#uceFormApplyInfoHR_lblDclass span').html(data.DclassName);
+                        $('#uceFormApplyInfoHR_lblEStatusName span').html(data.EstatusName);
+                        $('#uceFormApplyInfoHR_hidEStatus input').html(data.Estatus);
+
+                    } catch (e) {
+                        TOPCO.log(TOPCO.LogLevel.Information, (errorMessage + '\n' + err.stack));
+                        return;
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    returnData = null;
+                    return;
+                }
+            });
+        }
+
         var $ddlApplyDeptNO = $('#<%= ddlApplyDeptNO.ClientID %> select');
 
         if ($ddlApplyDeptNO.length === 0) return true;
 
         var text = $ddlApplyDeptNO.find('option:selected').text();
+        text = text.indexOf('/') > 0 ? text.split('/')[1].trimStart() : text;
         val = val === undefined ? $ddlApplyDeptNO.val() : val;
 
         $('#<%= hidApplyDeptName.ClientID %> input').val(text);
@@ -188,7 +259,6 @@
             }
         }
 
-        
         <% if (!string.IsNullOrEmpty(OnClientDeptChange)) %>
         <%{%>
         <%= OnClientDeptChange %>(text, val);

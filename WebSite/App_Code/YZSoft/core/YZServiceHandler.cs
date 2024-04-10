@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using BPM;
 using BPM.Client;
@@ -99,7 +98,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         try
         {
             string method = request.GetString("Method");
+            
+            if (method.Contains(",")) method = HttpUtility.ParseQueryString(context.Request.Url.Query).Get("Method");//當傳遞過來的資料有重複的變數時，以url params為主
 
+            if (method.Contains(",")) method = HttpUtility.ParseQueryString(context.Request.Url.Query).Get("Method");//當傳遞過來的資料有重複的變數時，以url params為主
+          
             if (!YZNameChecker.IsValidMethodName(method))
                 throw new Exception("Invalid method name");
 
@@ -185,7 +188,13 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
                     var expDic = cache.Get(cacheKey) as Dictionary<string, string>;
                     var expType = bpmException.ExceptionType.ToString();
 
-                    if (expDic != null && expDic.ContainsKey(expType)) errorMessage = expDic[expType];
+                    if (expDic != null)
+                    {
+                        var hasKey = expDic.ContainsKey(expType);
+
+                        if (hasKey) errorMessage = expDic[expType];
+                        if (!hasKey) _logSrv.Log(LogLevel.Information, string.Format("BPMException沒有對應的訊息代號設定：{0}", expType));
+                    }
                 }
             }
             catch (Exception ex)
@@ -224,9 +233,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
                 var request = new YZRequest(context);
                 var reqCoCode = request.GetString("cocode", string.Empty);
+
                 if (!string.IsNullOrEmpty(reqCoCode) && reqCoCode != tamSrv.LoginUser.CoCode)
                 {
-                    LoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                    var reqLoginUser = tamSrv.GetUserProfile(ee, reqCoCode, tamSrv.LoginUser.UserID);
+                    if (reqLoginUser != null) LoginUser = reqLoginUser;
                 }
                 var query = new LangQueryModel
                 {
@@ -329,7 +340,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
-        return result.Split('-').FirstOrDefault();
+        result = result.Split('-').FirstOrDefault();
+
+        if(string.IsNullOrEmpty(result)) return string.Empty;
+
+        return result.Trim();
     }
 }
 

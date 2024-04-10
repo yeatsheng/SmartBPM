@@ -10,3 +10,5 @@ Topco.Process/.vs/
 *.pdb
 *.bak
 WebSite/packages/
+.vs/
+Topco.Process/bin/Release/
