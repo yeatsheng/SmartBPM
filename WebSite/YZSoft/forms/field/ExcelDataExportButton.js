@@ -27,7 +27,7 @@ Ext.define('YZSoft.forms.field.ExcelDataExportButton', {
         if (!et.templateExcel)
             me.exportByDefault(et.exportTableId);
         else
-            me.exportByTemplate(et.exportTableId,et.templateExcel);
+            me.exportByTemplate(et.exportTableId, et.templateExcel);
     },
 
     exportByDefault: function (tableid) {
@@ -49,7 +49,11 @@ Ext.define('YZSoft.forms.field.ExcelDataExportButton', {
             }
         }
 
-        YZSoft.src.ux.File.download(YZSoft.$url('YZSoft/excel/Json2Excel.ashx'), { data: Ext.encode(d) });
+        var url = YZSoft.$url('YZSoft/excel/Json2Excel.ashx');
+        var fileName = me.dom.title;
+        if (fileName != '') url += ('?fname=' + fileName);
+
+        YZSoft.src.ux.File.download(url, { data: Ext.encode(d) });
     },
 
     getCellText: function (td, rowidx) {

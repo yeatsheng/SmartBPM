@@ -161,6 +161,8 @@
 
     RecedeBack = function (btn_ele) {
 
+        if (typeof (TOPCO.FnBeforeRecede) === 'function' && TOPCO.FnBeforeRecede() === false) return false;
+
         if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm('<%= PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?") %>')) return false;
 
         var $txtComment = $('#uceFormComment_txtComment');
@@ -219,17 +221,22 @@
 
             if (!isConfirm) return;
 
+            var urlParams = TOPCO.getUrlParams();
             var postData = {
-                taskid: TOPCO.getUrlParams().tid,
-                dfaftid: TOPCO.getUrlParams().did
+                taskid: urlParams.tid,
+                stepid: urlParams.pid,
+                dfaftid: urlParams.did
             };
             var data = TOPCO.ajax('../../Handlers/Shared.ashx?method=DeleteForm', postData);
 
-            if (data == null || data.success == false) return;
+            if (data == null) return;
+            if (data.success == false) {
+                TOPCO.alert(data.msg);
+                return;
+            }
 
             var inboxType = postData.dfaftid !== undefined ? 'TEMP' : undefined;
-            TOPCO.alert('<%= PageLangs.Get("DeleteOK","刪除成功") %>', function () {
-                TOPCO.showLoading();
+            TOPCO.alert(data.msg, function () {
                 TOPCO.gotoInBox(inboxType);
             });
         });

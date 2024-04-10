@@ -246,4 +246,23 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return ee.ExecuteDataTable(sql, sqlParas).Rows.Count > 0;
         }
     }
+    public string GetTaskIdByForminstId(string forminstId)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var sql = @"select TaskID from BPMInstTasks where SerialNum = @SerialNum";
+            var sqlParas = new
+            {
+                SerialNum = forminstId
+            };
+            try
+            {
+                return Convert.ToString(ee.ExecuteScalar(sql, sqlParas));
+            }
+            catch (Exception ex)
+            {
+                return "";
+            }
+        }
+    }
 }

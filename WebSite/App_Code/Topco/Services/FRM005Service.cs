@@ -20,11 +20,13 @@ public class FRM005Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     private const string FORM_ID = "005";
+    private readonly ProjectService _projSrv;
     public FRM005Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
+        _projSrv = new ProjectService();
     }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
@@ -37,48 +39,15 @@ public class FRM005Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-    /// <summary>
-    /// 取得專案簽核的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationP(Form005Data formData, UserInfoModel loginUser)
+    public string GetAllUsersInStationP(Form005Data formData, params string[] removeValues)
     {
-        var nextUser = "";
-        List<string> applylist = new List<string>();
-        List<string> projempnolist = new List<string>();
-        applylist.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
-
-        if (!string.IsNullOrEmpty(formData.FRM005.ProjNo))
+        var nextUser = _projSrv.GetSignUsers(new ProjectQueryModel
         {
-            string projData = GetProjectData(formData, loginUser);
+            CoCode = formData.APP_EFORM_COMMON.Cocode,
+            ProjId = formData.FRM005.ProjNo
+        }, FORM_ID);
 
-            if (projData.Contains("_"))
-            {
-                string projDataEmpnoList = projData.Split('_')[0];
-                string projDataMSG = projData.Split('_')[1];
-                if (!string.IsNullOrEmpty(projDataMSG))
-                {
-                    return "API_" + projDataMSG;
-                }
-                else
-                {
-                    projempnolist = projDataEmpnoList.Split(';').ToList(); //專案簽核人員資料
-                }
-            }
-
-            projempnolist = projData.Split(';').ToList(); //專案簽核人員資料
-
-            List<string> stationASigners = GetAllUsersInStationA(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
-            var projlist = projempnolist.Except(stationASigners); //撈取專案簽核人員不存在階層主管簽核人員，專案簽核人員存在階層主管簽核人員的，這邊不管，反正階層主管那邊會撈到
-            projlist = projlist.Except(applylist);//專案簽核人員排除掉發起人
-            var projempno = string.Join(";", projlist);
-
-            nextUser = projempno;
-        }
-
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
+        return nextUser.RemoveRepeatSigner(removeValues);
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -91,7 +60,7 @@ public class FRM005Service
         var nextUser = "";
         var nextUsers = "";
         var nextUsersList = new List<string>();
-        var bpChainId = "supers-1";//執行長
+        var bpChainId = "supers-0";//董事長
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -101,7 +70,7 @@ public class FRM005Service
         var bpchainnextuser = "";
 
         //預設簽核至董事長
-        appendUserIdList.Add(chairman);
+        //appendUserIdList.Add(chairman);
 
         //上呈集團董事長勾選需要(Y)：加簽該集團董事長
         if (formData.FRM005.IsReportToChairman.Equals("Y"))
