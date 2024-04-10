@@ -26,7 +26,14 @@
         hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
         hidCoSignValue1.Value = PageLangs.Get("eform027_validate_ucSelectCoSign1Value", "第一階段會簽人員");
         hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
-
+        string CoCode = LoginUser.CoCode;
+        string UserID = LoginUser.UserID;
+        var formData = GetFormData<Form027Data>();
+        if (formData != null)
+        {
+            CoCode = formData.APP_EFORM_COMMON.Cocode;
+            UserID = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        }
         ////2.1.客訴狀況分類區塊////
         //"客訴狀況分類(請3擇1)
         lblFlowTypeTitle.Text = PageLangs.Get("eform027_lblFlowTypeTitle", "客訴狀況分類(請3擇1)");
@@ -44,7 +51,7 @@
         lblPreFormInstId3Value2.Text = PageLangs.Get("eform027_validate_ddlPreFormInstId3Value2", "客訴處理記錄表。");
 
 
-        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
+        System.Data.DataTable dt = srv.GetPreFormTypeData(CoCode,UserID);
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
@@ -101,7 +108,7 @@
         atcCustomer.XDataBindText = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerName");
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode, "");
+        atcCustomer.DataSource = srv.GetCustomerData(CoCode, "");
         atcCustomer.DataBind();
         foreach (AutoCompleteColumn column in atcCustomer.Columns)
         {
@@ -115,7 +122,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode, "");
+        atcProduct.DataSource = srv.GetProductNoData(CoCode, "");
         atcProduct.DataBind();
         foreach (AutoCompleteColumn column in atcProduct.Columns)
         {
@@ -143,7 +150,7 @@
         atcSupplier.XDataBindText = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "SupplierName");
         atcSupplier.XDataBindValue = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "Supplier");
 
-        atcSupplier.DataSource = srv.GetSupplierData(LoginUser.CoCode);
+        atcSupplier.DataSource = srv.GetSupplierData(CoCode);
         atcSupplier.DataBind();
         foreach (AutoCompleteColumn column in atcSupplier.Columns)
         {
@@ -153,7 +160,7 @@
         lblProductClassTitle.Text = PageLangs.Get("eform027_lblProductClassTitle", "品管分類");
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
-        System.Data.DataTable dtProductClass = srv.GetProductClassData(LoginUser.CoCode);
+        System.Data.DataTable dtProductClass = srv.GetProductClassData(CoCode);
         lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
         lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
         hidProductClassType.Value = "Hide";
@@ -856,6 +863,7 @@
                         <div class="row TBborder " runat="server">
                             <%--數量--%>
                             <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
@@ -984,7 +992,7 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
-                <input type="hidden" id="hidIsBatchHandler" runat="server">
+                <input type="hidden" id="hidIsBatchApply" runat="server">
                 <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">
             </div>
@@ -1070,7 +1078,7 @@
                 $('#dtpComplainDate input').val(nowVal);
 
                 init('apply');
-                batchInit(); 
+                batchInit('apply');
                 initRadioButton();
                 initCheckBox();
 
@@ -1084,7 +1092,8 @@
 
             TOPCO.FnAfterPost = function (data) {
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === '發起人') {
+                var IsBatchHandler = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchHandler
+                if (IsBatchHandler) {
                     var dResult = UpdataHandle(data, TOPCO.tempData);
                     return dResult;
                 }

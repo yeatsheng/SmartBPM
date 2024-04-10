@@ -22,13 +22,19 @@
         uceFormHeader.FormName = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
         hidFormName.Value = PageLangs.Get("eform027_FormName", "客訴處理紀錄表");
 
+        string CoCode = LoginUser.CoCode;
+        string UserID = LoginUser.UserID;
         var formData = GetFormData<Form027Data>();
         //3.	批次發起的表單，隱藏“暫存”按鈕
         #region 批次發單處理
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
         {
             uceFormApply.HasSave = false;
+            CoCode = formData.APP_EFORM_COMMON.Cocode;
+            UserID = formData.APP_EFORM_COMMON.ApplyEmpNo;
         }
+
+
         #endregion
 
         hidCoSignValue.Value = PageLangs.Get("EForm_CoSign", "會簽人員");
@@ -72,7 +78,7 @@
         lblFlowTypeTitle2.Text = PageLangs.Get("eform027_lblFlowTypeTitle2", "敬請主管核示，本客訴事件已依上述客訴處理紀錄表執行處理。");
 
 
-        System.Data.DataTable dt = srv.GetPreFormTypeData(LoginUser.CoCode, LoginUser.UserID);
+        System.Data.DataTable dt = srv.GetPreFormTypeData(CoCode, UserID);
         foreach (System.Data.DataRow row in dt.Rows)
         {
             ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
@@ -141,7 +147,7 @@
         atcCustomer.XDataBindValue = atcCustomer.GetBPMBindingString(tableName: masterTable, colName: "CustomerCode");
 
 
-        atcCustomer.DataSource = srv.GetCustomerData(LoginUser.CoCode, "");
+        atcCustomer.DataSource = srv.GetCustomerData(CoCode, "");
         atcCustomer.DataBind();
 
         lblPoNoTitle.Text = PageLangs.Get("eform027_lblPoNoTitle", "客戶PO NO");
@@ -153,7 +159,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(LoginUser.CoCode, "");
+        atcProduct.DataSource = srv.GetProductNoData(CoCode, "");
         atcProduct.DataBind();
 
 
@@ -182,13 +188,13 @@
         atcSupplier.XDataBindText = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "SupplierName");
         atcSupplier.XDataBindValue = atcSupplier.GetBPMBindingString(tableName: masterTable, colName: "Supplier");
 
-        atcSupplier.DataSource = srv.GetSupplierData(LoginUser.CoCode);
+        atcSupplier.DataSource = srv.GetSupplierData(CoCode);
         atcSupplier.DataBind();
 
         lblProductClassTitle.Text = PageLangs.Get("eform027_lblProductClassTitle", "品管分類");
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
-        System.Data.DataTable dtProductClass = srv.GetProductClassData(LoginUser.CoCode);
+        System.Data.DataTable dtProductClass = srv.GetProductClassData(CoCode);
         lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
         lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
         hidProductClassType.Value = "Hide";
@@ -1066,7 +1072,7 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
-                <input type="hidden" id="hidIsBatchHandler" runat="server">
+                <input type="hidden" id="hidIsBatchApply" runat="server">
                 <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">
             </div>
@@ -1148,7 +1154,7 @@
                 };
                 ////初始化
                 init('approve');
-                batchInit(); 
+                batchInit('approve');
                 initRadioButton();
                 initCheckBox();
                 if ($('#hidBpStation').val() == 'F' && agent.FormTablesByName['FRM027'].Rows[0].IsCar == '1') {//請附上客戶矯正措施要求單

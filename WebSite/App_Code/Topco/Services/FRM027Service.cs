@@ -402,7 +402,7 @@ public class FRM027Service
                 docNos = docNos,
             };  
             var sql = string.Format(@"
-                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO, '銷貨折讓（單據）無料號' as ProductNo, Y.INVOICE, '' as TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, '銷貨折讓（單據）無料號' as ProductNo, Y.INVOICE, '' as TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B
@@ -442,7 +442,7 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO, Z.ItemNo as ProductNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
 	                from dtx121 A, dtx124 B

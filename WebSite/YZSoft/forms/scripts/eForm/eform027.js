@@ -48,14 +48,14 @@
         TOPCO.setFormValue('FRM027', 'ProductDisposal', getCheckBoxValues('rblProductDisposal'));
 
         //批次來源類別為FC特殊規則，類別為FC但選取FA，紀錄資料庫為FC。
-        if (agent.FormTablesByName['FRM027'].Rows.length > 0 && $('#hidIsBatchHandler').val() == 'true') {
+        if (agent.FormTablesByName['FRM027'].Rows.length > 0 && $('#hidIsBatchApply').val() == 'true') {
             if (agent.FormTablesByName['FRM027'].Rows[0].TransType == 'FC') frm027['TransType'] = 'FC';
         }
     }
 
     if (!validation(data)) return false
     //當料號與來源基本資料查詢相同時('銷貨折讓（單據）無料號')則記錄''
-    if (agent.FormTablesByName['FRM027'].Rows.length > 0 && $('#hidIsBatchHandler').val() == 'true') {
+    if (agent.FormTablesByName['FRM027'].Rows.length > 0 && $('#hidIsBatchApply').val() == 'true' && agent.FormTablesByName['FRM027'].Rows[0].TransType == 'FA') {
         var BatchProductNo = $('#hidBatchProductNo').val();
         if (BatchProductNo.trim().length > 0 && BatchProductNo == frm027['ProductNo']) frm027['ProductNo'] = '';
     }
@@ -170,21 +170,21 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //料號為必填！
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchHandler').val() == 'false' && frm027['ProductNo'] == '') {
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchApply').val() == 'false' && frm027['ProductNo'] == '') {
         msg += (validateMsg['lblProductNoValue'] + '\n');
         result = false;
         $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //料號為必填！(批次)如果料號有變更則使用一般檢查邏輯
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchHandler').val() == 'true' && $('#hidBatchProductNo').val() != frm027['ProductNo'] && frm027['ProductNo'] == '') {
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchApply').val() == 'true' && $('#hidBatchProductNo').val() != frm027['ProductNo'] && frm027['ProductNo'] == '') {
         msg += (validateMsg['lblProductNoValue'] + '\n');
         result = false;
         $("div[id=lblProductNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchHandler').val() == 'false' && frm027['TransType'] != 'FA' && frm027['ProductClass'] == '' && $('#hidProductClassType').val() == 'Show') {//請選擇正確料號！ 
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['TransType'] != 'FA' && frm027['ProductClass'] == '' && $('#hidProductClassType').val() == 'Show') {//請選擇正確料號！ 
         msg += (validateMsg['lblProductClassValue'] + '\n');
         result = false;
         //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
@@ -192,7 +192,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //請選擇正確料號！(FA批次如果沒選取則不檢查，如果料號有變更則使用一般檢查邏輯)
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchHandler').val() == 'true' && frm027['TransType'] == 'FA' && $('#hidBatchProductNo').val() != frm027['ProductNo'] && frm027['ProductClass'] == '' && $('#hidProductClassType').val() == 'Show') {//請選擇正確料號！ 
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && $('#hidIsBatchApply').val() == 'true' && frm027['TransType'] == 'FA' && $('#hidBatchProductNo').val() != frm027['ProductNo'] && frm027['ProductClass'] == '' && $('#hidProductClassType').val() == 'Show') {//請選擇正確料號！ 
         msg += (validateMsg['lblProductClassValue'] + '\n');
         result = false;
         //$("div[id=lblProductClassTitle]").find('span').addClass('font-red');
@@ -881,13 +881,15 @@ function objShow(ary) {
 }
 
 //初始化-批次程式
-function batchInit() {
+function batchInit(type) {
     if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) {
         var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
+        var IsBatchApply = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchApply
         var IsBatchHandler = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchHandler
-        if (IsBatchHandler == '' || IsBatchHandler == null) IsBatchHandler = false;
-        $('#hidIsBatchHandler').val(IsBatchHandler);
-        if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchHandler) {
+        if (IsBatchApply == '' || IsBatchApply == null) IsBatchApply = false;
+        $('#hidIsBatchApply').val(IsBatchApply);
+
+        if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchApply) {//判斷是否為批次
 
             initRadioButtonValue('1', 'rblFlowType', true);
             var text = $('input:radio[name^="rblFlowType"]:checked').parent().text().trim();
@@ -900,54 +902,56 @@ function batchInit() {
             $('#divDataSource').removeClass('d-none');
             if (TransType == 'FC') $('input:radio[name^="rblTransType"][value="FA"]').prop('checked', true)
 
-            var APIPostData = {
-                CoCode: CoCode,
-                DocType: DocType,
-                TransType: TransType,
-                DocNo: DocNo,
-                DocNos: DocNos
-            };
-            var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
+            if (type == 'apply' && IsBatchHandler) {//僅批次發單初始頁時，載入預填資料，發起人關卡簽核過後IsBatchHandler會被改成false
+                var APIPostData = {
+                    CoCode: CoCode,
+                    DocType: DocType,
+                    TransType: TransType,
+                    DocNo: DocNo,
+                    DocNos: DocNos
+                };
+                var dbData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=GetTransTypeData', APIPostData);
 
-            if (dbData['BastInfo'].length > 0) {
-                var CustomerCode = dbData['BastInfo'][0]['CUSTOMERCODE'];
-                var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
-                var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
-                var PoNo = dbData['BastInfo'][0]['PONO'];
-                var Invoice = dbData['BastInfo'][0]['INVOICE'];
-                var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
+                if (dbData['BastInfo'].length > 0) {
+                    var CustomerCode = dbData['BastInfo'][0]['CUSTOMERCODE'];
+                    var CustomerName = dbData['BastInfo'][0]['CUSTOMERNAME'];
+                    var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
+                    var PoNo = dbData['BastInfo'][0]['PONO'];
+                    var Invoice = dbData['BastInfo'][0]['INVOICE'];
+                    var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
 
-                TOPCO.setAutoComplete('atcCustomer', CustomerName, CustomerCode);
-                TOPCO.setAutoComplete('atcProduct', ProductNo, ProductNo);
+                    TOPCO.setAutoComplete('atcCustomer', CustomerName, CustomerCode);
+                    TOPCO.setAutoComplete('atcProduct', ProductNo, ProductNo);
 
 
-                $('#hidBatchProductNo').val(ProductNo);//料號(檢核使用)
-                $('#txtPoNo input').val(PoNo);//客戶PO NO
-                $('#txtInvoice input').val(Invoice);//發票號碼
-                $('#txtTscPoNo input').val(TscPoNo);//內部PO NO
-            }
+                    $('#hidBatchProductNo').val(ProductNo);//料號(檢核使用)
+                    $('#txtPoNo input').val(PoNo);//客戶PO NO
+                    $('#txtInvoice input').val(Invoice);//發票號碼
+                    $('#txtTscPoNo input').val(TscPoNo);//內部PO NO
+                }
 
-            if (dbData['ProductInfo'].length > 0) {
-                var WhUnit = dbData['ProductInfo'][0]['WHUNIT'];
-                var ProductName = dbData['ProductInfo'][0]['ITEMDESC1'];
-                var ProductClass = dbData['ProductInfo'][0]['PRODUCTCLASS'];
-                var ProductClassName = dbData['ProductInfo'][0]['PRODUCTCLASSNAME'];
-                $('#txtWhUnit input').val(WhUnit);//單位
-                $('#lblProductName span').text(ProductName);//品名
-                $('#lblProductClass span').text(ProductClass);//品管分類
-                $('#lblProductClassName span').text(ProductClassName);//品管分類名稱
-            }
+                if (dbData['ProductInfo'].length > 0) {
+                    var WhUnit = dbData['ProductInfo'][0]['WHUNIT'];
+                    var ProductName = dbData['ProductInfo'][0]['ITEMDESC1'];
+                    var ProductClass = dbData['ProductInfo'][0]['PRODUCTCLASS'];
+                    var ProductClassName = dbData['ProductInfo'][0]['PRODUCTCLASSNAME'];
+                    $('#txtWhUnit input').val(WhUnit);//單位
+                    $('#lblProductName span').text(ProductName);//品名
+                    $('#lblProductClass span').text(ProductClass);//品管分類
+                    $('#lblProductClassName span').text(ProductClassName);//品管分類名稱
+                }
 
-            if (dbData['MemoData'].length > 0) {
-                var msg = '';
-                var RtnType = dbData['MemoData'][0]['RTNTYPE'];
-                var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
-                $('#hidRtnType input').val(RtnType);
-                if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
-                if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
+                if (dbData['MemoData'].length > 0) {
+                    var msg = '';
+                    var RtnType = dbData['MemoData'][0]['RTNTYPE'];
+                    var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
+                    $('#hidRtnType input').val(RtnType);
+                    if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
+                    if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
 
-                $('#lblRtnMemo span').text(msg).addClass('rtnMemo');//原因
+                    $('#lblRtnMemo span').text(msg).addClass('rtnMemo');//原因
 
+                }
             }
 
         }
