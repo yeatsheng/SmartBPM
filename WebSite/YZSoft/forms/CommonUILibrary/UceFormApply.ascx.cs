@@ -109,6 +109,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         {
             var js = new StringBuilder();
             js.Append("<script type=\"text/javascript\">");
+            js.Append("TOPCO.FnsReady.push(function () {");
             js.AppendFormat("UceFormApply_validateInputSizeText = '{0}';", PageLangs.Get("validateInputSizeText", "以下資料長度超出限制，請調整輸入內容"));
             js.AppendFormat("UceFormApply_hintInputSizeText = '{0}';", PageLangs.Get("hintInputSizeText", "上限字數"));
             js.AppendFormat("UceFormApply_hintUploadingText = '{0}';", PageLangs.Get("hintUploadingText", "檔案上傳中，請稍後"));
@@ -117,8 +118,9 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
             js.AppendFormat("UceFormApply_ConfirmDeleteForm = '{0}';", PageLangs.Get("Confirm DeleteForm", "確認刪除表單?"));
             js.AppendFormat("UceFormApply_EForm_FormApprove_Msg_3 = '{0}';", PageLangs.Get("EForm_FormApprove_Msg_3", "將略過集董轉至下關，是否繼續？"));
             js.AppendFormat("UceFormApply_isShowChairmanFonfirm = '{0}'.toLowerCase() == true.toLocaleString();", IsShowGroupManConfirm);
+            js.Append("});");
             js.Append("</script>");
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js_init", string.Format(@"<script></script>"));
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js_init", js.ToString());
         }
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js"))
