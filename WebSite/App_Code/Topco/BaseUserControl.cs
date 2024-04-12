@@ -133,11 +133,13 @@ public class BaseUserControl : System.Web.UI.UserControl
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                cache.Insert(cacheKey, _tamSrv.GetUserProfile(ee, cocode, userid), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
+                var cacheData = _tamSrv.GetUserProfile(ee, cocode, userid);
+                if (cacheData != null)
+                    cache.Insert(cacheKey, cacheData, null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
             }
         }
 
-        _loginUserVM = cache.Get(cacheKey) as UserInfoModel;
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
     }
 
     private void SetPageLangs()
