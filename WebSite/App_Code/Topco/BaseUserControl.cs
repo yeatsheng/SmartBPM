@@ -140,6 +140,7 @@ public class BaseUserControl : System.Web.UI.UserControl
         }
 
         _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if(string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
     }
 
     private void SetPageLangs()
