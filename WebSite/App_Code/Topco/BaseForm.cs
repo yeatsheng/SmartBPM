@@ -341,6 +341,7 @@ public class BaseForm : System.Web.UI.Page
         }
 
         _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if (string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
         _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
     }
     /// <summary>
