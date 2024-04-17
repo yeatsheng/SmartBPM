@@ -31,11 +31,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
             with t as (
 	            select ow.DisplayName as 'SignName',
 		            case when s.SelAction is null then '處理中' when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then '退件' when s.SelAction = 'sysDirectSend' then '直送' when s.SelAction ='sysDelete' then '刪除' when CHARINDEX('sys',s.SelAction) = 0 then s.SelAction else null end as 'SelAction',
-		            CONVERT(char(16),s.FinishAt,120) as 'FinishAt',s.Comments,s.RisedConsignID,s.BelongConsignID,ROW_NUMBER() OVER(ORDER BY isnull(s.FinishAt,getdate())) as 'rid',s.TaskID,s.NodeName,s.AgentAccount,s.ConsignOwnerAccount,ow.Account as 'SignAccount',s.StepID,s.OwnerAccount,
+		            CONVERT(char(19),s.FinishAt,120) as 'FinishAt',s.Comments,s.RisedConsignID,s.BelongConsignID,ROW_NUMBER() OVER(ORDER BY isnull(s.FinishAt,getdate())) as 'rid',s.TaskID,s.NodeName,s.AgentAccount,s.ConsignOwnerAccount,ow.Account as 'SignAccount',s.StepID,s.OwnerAccount,
 		            case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject',s.RecedeFromStep
 	            from BPMDB.dbo.BPMInstProcSteps s
 	            left join BPMDB.dbo.BPMSysUsers ow on ow.Account = ISNULL(s.ConsignOwnerAccount,ISNULL(s.AgentAccount,s.OwnerAccount))
 	            where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa'
+                    and (s.SelAction is null or CHARINDEX('sys',s.SelAction) = 0 or CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart;sysDirectSend;sysDelete') > 0)
             ),
             p as (
 	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
