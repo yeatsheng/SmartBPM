@@ -53,6 +53,8 @@ namespace YZSoft.Services.REST.BPM
 
                     foreach (OU ou in ous)
                     {
+                        if (ou.Name.EndsWith("-停用")) continue;
+
                         JObject item = new JObject();
                         item["leaf"] = false;
                         item["glyph"] = ou.IsRootOU ? 0xeb28 : 0xeb26;
@@ -89,6 +91,7 @@ namespace YZSoft.Services.REST.BPM
             foreach (OU ou in ous)
             {
                 if (ou.Name.EndsWith("-停用")) continue;
+                if (ou.Name == "離職人員") continue;
 
                 JObject item = new JObject();
                 item["leaf"] = false;

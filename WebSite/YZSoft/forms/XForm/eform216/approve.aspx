@@ -19,6 +19,7 @@
     {
         var masterTable = "FRM216";
         var d1Table = "FRM216_D1";
+        var d1TableF = "FRM216_D1";
         var d2Table = "FRM216_D2";
         var d3Table = "FRM216_D3";
         var d4Table = "FRM216_D4";
@@ -39,6 +40,19 @@
         //lblReqCompanyID.Text = CoCode;
 
         if (bpStation == "F") { //生管(F-生產管理)
+            //lbl欄位->需求規格與重量20240112
+            lblReqPartNum.Visible = false;
+            lblReqFinProdName.Visible = false;
+            lblReqSpec.Visible = false;
+            lblRegWeightRange.Visible = false;
+            lblReqPriceUnit.Visible = false;
+            lblReqFinQty.Visible = false;
+            lblReqAccRange.Visible = false;
+            lblReqSalesTarget.Visible = false;
+            lblReqSalesSchedule.Visible = false;
+            lblRemark.Visible = false;
+            tableD1.Visible = false;
+
             //lbl欄位->內袋隱藏
             lblSalesType.Visible = false;
             lblInnerBagMat.Visible = false;
@@ -125,6 +139,25 @@
                 txtForeignLabelPos.XDataBind = txtForeignLabelPos.GetBPMBindingString(masterTable);
                 txtForeignPackRemark.XDataBind = txtForeignPackRemark.GetBPMBindingString(masterTable);
 
+                //需求規格與重量
+                tableD1F.SetGridAttr(d1TableF);
+                txtReqPartNum.XDataBind = txtReqPartNum.GetBPMBindingString(d1TableF);
+                txtReqFinProdName.XDataBind = txtReqFinProdName.GetBPMBindingString(d1TableF);
+                txtReqSpec.XDataBind = txtReqSpec.GetBPMBindingString(d1TableF);
+                txtRegWeightRange.XDataBind = txtRegWeightRange.GetBPMBindingString(d1TableF);
+
+                //d1
+                ddlReqPriceUnitID.XDataBind = ddlReqPriceUnitID.GetBPMBindingString(d1TableF);
+                hidReqPriceUnit.XDataBind = hidReqPriceUnit.GetBPMBindingString(d1TableF);
+                ddlReqPriceUnitID.DataSource = srv.GetPriceUnit(ee);
+                ddlReqPriceUnitID.DataBind();
+                hidReqPriceUnit.HiddenExpress = string.Format("javascript('ReqPriceUnitIDValueChange',{0})", ddlReqPriceUnitID.XDataBind);
+
+                txtReqFinQty.XDataBind = txtReqFinQty.GetBPMBindingString(d1TableF);
+                txtReqAccRange.XDataBind = txtReqAccRange.GetBPMBindingString(d1TableF);
+                txtReqSalesTarget.XDataBind = txtReqSalesTarget.GetBPMBindingString(d1TableF);
+                txtReqSalesSchedule.XDataBind = txtReqSalesSchedule.GetBPMBindingString(d1TableF);
+                txtRemark.XDataBind = txtRemark.GetBPMBindingString(d1TableF);
                 //貨運及出貨資料
                 tableD6F.SetGridAttr(d6TableF);
                 txtShipAddress.XDataBind = txtShipAddress.GetBPMBindingString(d6TableF);
@@ -138,6 +171,20 @@
         }
         else
         {
+            //F關卡變更欄位->需求規格與重量
+            txtReqPartNum.Visible = false;
+            txtReqFinProdName.Visible = false;
+            txtReqSpec.Visible = false;
+            txtRegWeightRange.Visible = false;
+            ddlReqPriceUnitID.Visible = false;
+            txtReqFinQty.Visible = false;
+            txtReqAccRange.Visible = false;
+            txtReqSalesTarget.Visible = false;
+            txtReqSalesSchedule.Visible = false;
+            txtRemark.Visible = false;
+            tableD1F.Visible = false;
+            btnAddD1.Visible = false;
+
             //變更欄位->內袋隱藏
             ddlSalesTypeID.Visible = false;
             ddlInnerBagMatID.Visible = false;
@@ -169,13 +216,13 @@
         chkprocessing.Text = PageLangs.Get("EForm216_OEM1", "自製");
 
         //水產加工
-        chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkAquaProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkAquaProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         //調理品加工
-        chkPrepProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkPrepProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkPrepProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
         //調理品代工
-        chkPrepOEMProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依過去製程");
+        chkPrepOEMProdBased.Text = PageLangs.Get("EForm216_ProdBased", "依標準製程");
         chkPrepOEMProdClickDesc.Text = PageLangs.Get("EForm216_ProdClickDesc", "說明：");
 
         #region BPM綁定主表資料欄位
@@ -608,7 +655,23 @@
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblProductSpec" runat="server" HiddenInput="true"></aspxform:XLabel> 
                         </div>
-                    </div> 
+                    </div>
+                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblReqQty" runat="server" HiddenInput="true"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblProdTempZone" runat="server" HiddenInput="true"></aspxform:XLabel>   
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -625,22 +688,7 @@
                             <aspxform:XLabel ID="lblCustPack" runat="server" HiddenInput="true"></aspxform:XLabel>  
                         </div>
                     </div>  
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ReqQty", "需求數量")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblReqQty" runat="server" HiddenInput="true"></aspxform:XLabel>
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm216_ProdTempZone", "產品溫層")%>
-                        </div>
-                        <div class="col-4 ContentA AlignL">
-                            <aspxform:XLabel ID="lblProdTempZone" runat="server" HiddenInput="true"></aspxform:XLabel>   
-                        </div>
-                    </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
@@ -733,6 +781,69 @@
                         </tbody>
                     </table>
 
+
+                        <table class="table table-bordered" id="tableD1F" runat="server">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="tg-0pky table-secondary align-middle" style="padding: 10px"><%= PageLangs.Get("eform216_DocSeq","序號") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqPartNum","需求料號") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqFinProdName","成品名稱(部位)") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqSpec","規格") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_RegWeightRange","重量區間") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqPriceUnitID","計價單位") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqQty","需求數量") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform216_ReqAccRange","允收範圍") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span><%= PageLangs.Get("eform216_ReqSalesTarget","銷售對象") %></th>
+                                <th class="tg-0pky table-warning"><span class="font-red">*</span> <%= PageLangs.Get("eform216_ReqSalesSchedule1","預計銷售日程(填寫預計銷售完畢時間)") %></th>
+                                <th class="tg-0pky table-warning"><%= PageLangs.Get("EForm216_Remark","備註") %></th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="XGridLineNo1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqPartNum" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqFinProdName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqSpec" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtRegWeightRange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color: white; width:10%;">
+                                 <aspxform:XDropDownList ID="ddlReqPriceUnitID" runat="server" DataTextField="DisplayValue" DataValueField="StoredValue"></aspxform:XDropDownList>
+                                 <aspxform:XTextBox ID="hidReqPriceUnit" runat="server" HiddenInput="true"></aspxform:XTextBox>                                
+                                </td>
+
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqFinQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqAccRange" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqSalesTarget" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtReqSalesSchedule" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                <td class="text-start" style="background-color:white">
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                        <div class="col-2 tr-box" id ="divAddedRevisions" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAddD1" type="button" onclick="addD1Row();"><%= PageLangs.Get("eform216_AddedRevisions","新增") %></button>
+                            </div>
                     </div> 
                         
                 </div>
