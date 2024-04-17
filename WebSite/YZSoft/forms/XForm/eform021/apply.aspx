@@ -23,10 +23,7 @@
         lblNeedDateTitle.Text = PageLangs.Get("EForm021_NeedDate", "需用日期");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
 
-        uctApproveType.CoCode = LoginUser.CoCode;
-        uctApproveType.DeptNo = LoginUser.UserDeptNo;
-        uctApproveType.EmpNo = LoginUser.UserID;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             thContent.Visible = false;
             hidIsShowApproveType.Value = "false";

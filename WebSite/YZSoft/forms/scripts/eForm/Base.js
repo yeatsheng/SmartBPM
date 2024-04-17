@@ -12,6 +12,7 @@ TOPCO = {
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnBeforeRecede: undefined,//退件前觸發事件
     FnAfterRecedeApply: undefined,// 退回申請人後事件
     FnAfterRecedeOther: undefined,//退回指定退件人後事件
     tempData: {},//暫存資料
@@ -148,7 +149,12 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-        if (userids.forEach === undefined) userids = userids.split(',');
+
+        if (userids.indexOf(';') >= 0) userids = userids.split(';');
+        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
+
+        if (Array.isArray(userids) === false) return;
+
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
@@ -188,7 +194,6 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
@@ -222,6 +227,9 @@ TOPCO = {
 
             url += '&' + qParams[i];
         }
+
+        if (url.indexOf('tid=') < 0 && agent !== undefined && agent.urlParams.tid !== undefined) url += ('&tid=' + agent.urlParams.tid);
+        if (url.indexOf('pid=') < 0 && agent !== undefined && agent.urlParams.pid !== undefined) url += ('&pid=' + agent.urlParams.pid);
 
         returnData = null;
         $.ajax({
@@ -543,6 +551,9 @@ TOPCO = {
         });
     },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
@@ -583,15 +594,7 @@ TOPCO = {
         TOPCO.showLoading(false);
     },//將剛發出的流程回朔
     gotoWebGUI: function (url) {
-        var link = $('<a>', {
-            href: url,
-            target: '_blank',
-            text: 'Link Text',
-            class: 'd-none'
-        });
-        $('body').append(link);
-        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
-        $(link)[0].click();
+        window.parent.location = url;
     },
     showAllAttachDel: function (isShow, prefixId) {
         var prefixSelector = '';
@@ -619,8 +622,47 @@ TOPCO = {
         $target.hide();
     },//隱藏或顯示指定檔案編號的刪除按鈕
     getBPStation: function () {
-        return agent.StepName.split('-')[0];
+        return agent.StepName.split('-')[0].trim();
     },//取得當前關卡編號
+    IsNullOrEmpty: function (val) {
+        if (val === null || val === undefined) return true;
+
+        if ((val + '').length === 0) return true;
+
+        return false;
+    },//判斷是否為無用屬性或空值
+    doTransaction: function (handlerName, methodName, data, handFunc) {
+
+        var urlParams = TOPCO.getUrlParams();
+        var url = '../../Handlers/' + handlerName + '.ashx?method=' + methodName;
+
+        if (!isNaN(urlParams.tid)) url += '&tid=' + urlParams.tid;
+        if (!isNaN(urlParams.pid)) url += '&pid=' + urlParams.pid;
+
+        TOPCO.tempData = data;
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Post',
+            url: url,
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+                try {
+                    TOPCO.showLoading(false);
+                    var data = JSON.parse(result);
+                    handFunc(data);
+                    return true;
+                } catch (e) {
+                    TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    return false;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+    },//送件前呼叫Handler
     setAutoComplete: function (acId, text, value) {
 
         if (typeof (TOPCO.SetACQue) === 'undefined') TOPCO.SetACQue = [];
@@ -639,7 +681,22 @@ TOPCO = {
             $target.find('#' + data.acId + '_xtxt_Value input').val(data.value);
 
         });
-    }
+    },
+    appendFilesFromHisForm: function (data) {
+        var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
+        var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+
+        for (let index = 0; index < formAttaches.length; index++) {
+            var $a = $(formAttaches[index]);
+            var fileid = $a.data('fileid');
+            var from = $a.data('from');
+
+            if (from != 'BPM') fileid = from + '^' + fileid;
+
+            if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
+        }
+        data.FormData['APP_EFORM_COMMON'].AttachFiles = attachFiles;
+    }//將附加表單的附件夾帶至表單附加檔案
 };
 
 try {
@@ -786,6 +843,10 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -812,6 +873,13 @@ agent.on({
             }
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
+
+            if (typeof (data.FormData.APP_EFORM_COMMON.IsCosignByAdd) === 'number') data.FormData.APP_EFORM_COMMON.IsCosignByAdd = data.FormData.APP_EFORM_COMMON.IsCosignByAdd === 1;
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;

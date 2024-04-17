@@ -74,6 +74,11 @@
         }
 
         PageInit(srv);
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
     protected void PageInit(FRM061Service srv)
