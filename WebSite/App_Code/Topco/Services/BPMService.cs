@@ -1,11 +1,13 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Caching;
 using System.Web.Security;
 using System.Xml;
 using Topco.DAL.Services.DB;
@@ -324,7 +326,7 @@ public class BPMService
                 var propName = prop.Name;
                 var propTypeName = prop.PropertyType.Name;
                 var qSql = string.Format(sql, propName);
-                _logSrv.Log(LogLevel.Information, string.Format("開始抓取資訊 GetJsonFormData:{0} {1}", tid,propName));
+                _logSrv.Log(LogLevel.Information, string.Format("開始抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var data = ee.Query<dynamic>(qSql, sqlParams);
                 _logSrv.Log(LogLevel.Information, string.Format("結束抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
@@ -400,13 +402,21 @@ public class BPMService
 
         try
         {
-            using (var conn = _bpmClientSrv.GetConnection())
-            {
-                var task = new BPMTask();
-                task.Open(conn, taskId);
+            var cache = HttpRuntime.Cache;
+            var cacheKey = string.Format("ProcessName_{0}", taskId);
 
-                return task.ProcessName;
+            if (cache.Get(cacheKey) == null)
+            {
+                using (var conn = _bpmClientSrv.GetConnection())
+                {
+                    var task = new BPMTask();
+                    task.Open(conn, taskId);
+
+                    cache.Insert(cacheKey, task.ProcessName, null, DateTime.Now.AddMinutes(3), Cache.NoSlidingExpiration);
+                }
             }
+
+            return Convert.ToString(cache.Get(cacheKey));
         }
         catch (Exception ex)
         {
