@@ -594,15 +594,7 @@ TOPCO = {
         TOPCO.showLoading(false);
     },//將剛發出的流程回朔
     gotoWebGUI: function (url) {
-        var link = $('<a>', {
-            href: url,
-            target: '_blank',
-            text: 'Link Text',
-            class: 'd-none'
-        });
-        $('body').append(link);
-        setTimeout(function () { TOPCO.gotoInBox(); }, 5000);
-        $(link)[0].click();
+        window.parent.location = url;
     },
     showAllAttachDel: function (isShow, prefixId) {
         var prefixSelector = '';
@@ -630,8 +622,47 @@ TOPCO = {
         $target.hide();
     },//隱藏或顯示指定檔案編號的刪除按鈕
     getBPStation: function () {
-        return agent.StepName.split('-')[0];
+        return agent.StepName.split('-')[0].trim();
     },//取得當前關卡編號
+    IsNullOrEmpty: function (val) {
+        if (val === null || val === undefined) return true;
+
+        if ((val + '').length === 0) return true;
+
+        return false;
+    },//判斷是否為無用屬性或空值
+    doTransaction: function (handlerName, methodName, data, handFunc) {
+
+        var urlParams = TOPCO.getUrlParams();
+        var url = '../../Handlers/' + handlerName + '.ashx?method=' + methodName;
+
+        if (!isNaN(urlParams.tid)) url += '&tid=' + urlParams.tid;
+        if (!isNaN(urlParams.pid)) url += '&pid=' + urlParams.pid;
+
+        TOPCO.tempData = data;
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Post',
+            url: url,
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+                try {
+                    TOPCO.showLoading(false);
+                    var data = JSON.parse(result);
+                    handFunc(data);
+                    return true;
+                } catch (e) {
+                    TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    return false;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+    },//送件前呼叫Handler
     setAutoComplete: function (acId, text, value) {
 
         if (typeof (TOPCO.SetACQue) === 'undefined') TOPCO.SetACQue = [];
@@ -846,6 +877,8 @@ agent.on({
             if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
                 TOPCO.appendFilesFromHisForm(data);
             }
+
+            if (typeof (data.FormData.APP_EFORM_COMMON.IsCosignByAdd) === 'number') data.FormData.APP_EFORM_COMMON.IsCosignByAdd = data.FormData.APP_EFORM_COMMON.IsCosignByAdd === 1;
 
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
