@@ -35,7 +35,7 @@ public class FRM112Service
             var sql = string.Format(@"SELECT A.DEPTNO,B.DEPTABBV,A.EMPNO,A.EMPNAMEC EMPDATA,A.EMPNAMEC,A.EMPNO,B.COCODE EMPVALUES
                                     FROM DCD003$MASTER A, DCD002$MASTER B 
                                     WHERE A.COCODE=B.COCODE AND A.DEPTNO=B.DEPTNO 
-                                    AND A.COCODE IN ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19')
+                                    AND A.COCODE IN ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19','J21')
                                     AND A.QUITDATE IS NULL AND A.ESTATUS IN ('1','2') 
                                     ORDER BY A.COCODE, A.DEPTNO, A.EMPNO
                                      ");
@@ -57,8 +57,8 @@ public class FRM112Service
 from dcd003$master A,dcd002$master B
             where A.cocode=B.cocode 
 and A.deptno=B.deptno 
-and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19') 
-              and A.quitdate is null and A.estatus in ('1','2')
+and A.cocode in ('A','M','H','K','J07','J09','J11','L','J10','P','J16','X','J19','J21') 
+              and A.quitdate is null and A.estatus in ('1','2') 
             order by A.cocode,A.deptno,A.empno
 ");
 
