@@ -56,5 +56,14 @@ public class eForm163 : YZServiceHandler
         }
         return result;
     }
+     public object DoTransactionTemp(HttpContext context)
+     {
+     var yzReq = new YZRequest(context);
+     var formData = yzReq.GetFromPostData<Form163Data>();
+     var result = new FRM163DestinationUser();
+    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+    result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+     return result;
+ }
 }
 
