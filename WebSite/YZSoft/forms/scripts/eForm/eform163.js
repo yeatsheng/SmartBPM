@@ -197,7 +197,23 @@ function ApplyShowUI() {
         lblProductsTitle[i].innerText = validateMsg['ProductsValue'];
         
     }
+    var grid = agent.findGridFromTableName('', 'FRM163_D1');
+    var count = grid.Blocks.length;
+    if (count > 1) {
 
+        let Iditem = $("td[name=D1ItemId");
+        var Idrows = Iditem.length;
+        for (var i = 0; i < Idrows; i++) {
+            Iditem.eq(i).show();
+        }
+        let item = $("td[name=DelD1Item]");
+        var rows = item.length;
+        for (var i = 0; i < rows; i++) {
+            item.eq(i).show();
+        }
+        let additem = $("td[id=AddD1Item]");
+        additem.attr("colspan", 4)
+    }
 }
 function ApproveShowUI() {
     var count = agent.FormTablesByName.FRM163_D1.Rows.length;
