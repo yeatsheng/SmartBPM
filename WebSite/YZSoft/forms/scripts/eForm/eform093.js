@@ -1,10 +1,10 @@
 ﻿function applyDoTransaction(data) {
-    var bpStation = $("#hidBpStation").val();
-    if (!validation(data, bpStation)) return false;
+
+    if (!validation(data)) return false;
 
     TOPCO.tempData = data;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm093.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
@@ -14,113 +14,99 @@
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null) {
-            TOPCO.setFormValue('FRM095', key, val);
+            TOPCO.setFormValue('FRM093', key, val);
         }
     }
 
     return true;
 }
 
-function validation(data, bpStation) {
+function validation(data) {
     var result = true;
     var msg = '';
-    var frm095 = data['FormData']['FRM095'];
+    var frm093 = data['FormData']['FRM093'];
 
     if (bpStation != "") {
         return result;
     }
-    $("div[id=lblApplyTypeTitle]").find('span').removeClass('font-red');
-    $("div[id=lblReportClassTitle]").find('span').removeClass('font-red');
-    $("div[id=lblWriteDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblDeferDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblApplyScriptTitle]").find('span').removeClass('font-red');
+    $("div[id=lblClassTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAbsTitle]").find('span').removeClass('font-red');
+    $("div[id=lblSleaveDateTitle]").find('span').removeClass('font-red');
+    $("div[id=lblEleaveDateTitle]").find('span').removeClass('font-red');
+    $("div[id=lblReasonTitle]").find('span').removeClass('font-red');
 
 
-    if (frm095['ApplyType'] == '' || frm095['ApplyType'].trim().length == 0) {
-        msg += validateMsg['NoApplyTypeValue'] + '\n';
-        $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
+    if (frm093['ClassNo'] == '' || frm093['ClassNo'].trim().length == 0) {
+        msg += validateMsg['NoClassValue'] + '\n';
+        $("div[id=lblClassTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
-        $('#rdoApplyType1').focus();
+        $('#ddlClassNo').focus();
         return false;
     }
-    if (frm095['ReportClass'] == '' || frm095['ReportClass'].trim().length == 0) {
-        msg += validateMsg['NoReportClassValue'] + '\n';
-        $("div[id=lblReportClassTitle]").find('span').addClass('font-red');
+    if (frm093['AbsCode'] == '' || frm093['AbsCode'].trim().length == 0) {
+        msg += validateMsg['NoAbsValue'] + '\n';
+        $("div[id=lblAbsTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
-        $('#rdoReportClass2').focus();
+        $('#ddlAbsCode').focus();
         return false;
     }
-    if (frm095['ApplyType'] == '1' && (frm095['WriteDate'] == '' || frm095['WriteDate'].trim().length == 0)) {
-        msg += validateMsg['NoWriteDateValue'] + '\n';
-        $("div[id=lblWriteDateTitle]").find('span').addClass('font-red');
+    if (frm093['SleaveDate'] == '' || frm093['SleaveDate'].trim().length == 0) {
+        msg += validateMsg['NoSleaveDateValue'] + '\n';
+        $("div[id=lblSleaveDateTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         $('#dtpWriteDate').focus();
         return false;
     }
-    if (frm095['ApplyType'] == '1') {
-        var specificDate = new Date(frm095['WriteDate']);
-        var currentDate = new Date();
-        specificDate.setHours(0, 0, 0, 0);
-        currentDate.setHours(0, 0, 0, 0);
-
-        if (specificDate < currentDate) {
-            msg += validateMsg['EarlyWriteDateValue'] + '\n';
-            $("div[id=lblWriteDateTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            $('#dtpWriteDate').focus();
-            return false;
-        } 
-    }
-    if (frm095['ApplyType'] == '2' && (frm095['DeferDateS'] == '' || frm095['DeferDateE'] == '' || frm095['DeferDateS'].trim().length == 0 || frm095['DeferDateE'].trim().length == 0)) {
-
-        msg += validateMsg['NoDeferDateValue'] + '\n';
-        $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
+    if (frm093['EleaveDate'] == '' || frm093['EleaveDate'].trim().length == 0) {
+        msg += validateMsg['NoEleaveDateValue'] + '\n';
+        $("div[id=lblEleaveDateTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
-        $('#dtpDeferDateS').focus();
+        $('#dtpSleaveDate').focus();
         return false;
     }
-    if (frm095['ApplyType'] == '2') {
-        var specificDateS = new Date(frm095['DeferDateS']);
-        var specificDateE = new Date(frm095['DeferDateE']);
+    if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
+        msg += validateMsg['NoReasonValue'] + '\n';
+        $("div[id=lblReasonTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#dtpEleaveDate').focus();
+        return false;
+    }
+    if (frm093['SleaveDate'] != '' && frm093['EleaveDate'] != '') {
+        var specificDateS = new Date(frm093['SleaveDate']);
+        var specificDateE = new Date(frm093['EleaveDate']);
         var currentDate = new Date();
         specificDateS.setHours(0, 0, 0, 0);
         specificDateE.setHours(0, 0, 0, 0);
         currentDate.setHours(0, 0, 0, 0);
 
-        if (specificDateS < currentDate || specificDateE < currentDate) {//小於系統日
-            msg += validateMsg['EarlyDeferDateValue'] + '\n';
-            $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            $('#dtpDeferDateS').focus();
-            return false;
-        }
+        //if (specificDateS < currentDate || specificDateE < currentDate) {//小於系統日
+        //    msg += validateMsg['EarlyDeferDateValue'] + '\n';
+        //    $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
+        //    if (msg != '') alert(msg);
+        //    $('#dtpSleaveDate').focus();
+        //    return false;
+        //}
         if (specificDateS > specificDateE) {//截止日小於起始日
-            msg += validateMsg['GreaterDeferESDateValue'] + '\n';
-            $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
+            msg += validateMsg['DateLateValue'] + '\n';
+            $("div[id=lblEleaveDateTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
-            $('#dtpDeferDateE').focus();
+            $('#dtpEleaveDate').focus();
             return false;
         }
       
     }
-    if (frm095['ApplyScript'] == '' || frm095['ApplyScript'].trim().length == 0) {
-        msg += validateMsg['NoApplyScriptValue'] + '\n';
-        $("div[id=lblApplyScriptTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        $('#txtApplyScript').focus();
-        return false;
-    }
+   
     
     return result;
 }
 
-function FinishHandle(tempData) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
-        return false;
-    }
-    return true;
-}
+//function FinishHandle(tempData) {
+//    var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=FinishHandle', tempData['FormData']);
+//    if (resultData.DestinationFinish == "") {
+//        return false;
+//    }
+//    return true;
+//}
 
 function ApplyShowUI() {
     $("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
@@ -361,11 +347,11 @@ function ApproveShowUI() {
     $("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
     $("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
 
-    var ApplyType = agent.FormTablesByName.FRM095.Rows[0].ApplyType;
-    var ReportClass = agent.FormTablesByName.FRM095.Rows[0].ReportClass;
-    var WriteDateTemp = agent.FormTablesByName.FRM095.Rows[0].WriteDate;
-    var DeferDateSTemp = agent.FormTablesByName.FRM095.Rows[0].DeferDateS;
-    var DeferDateETemp = agent.FormTablesByName.FRM095.Rows[0].DeferDateE;
+    var ApplyType = agent.FormTablesByName.frm093.Rows[0].ApplyType;
+    var ReportClass = agent.FormTablesByName.frm093.Rows[0].ReportClass;
+    var WriteDateTemp = agent.FormTablesByName.frm093.Rows[0].WriteDate;
+    var DeferDateSTemp = agent.FormTablesByName.frm093.Rows[0].DeferDateS;
+    var DeferDateETemp = agent.FormTablesByName.frm093.Rows[0].DeferDateE;
     var specificDate = new Date(WriteDateTemp);
     var WriteDate = formatInputDate(specificDate);
 

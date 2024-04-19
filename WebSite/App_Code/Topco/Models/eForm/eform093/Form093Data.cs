@@ -1,7 +1,7 @@
 ﻿/// <summary>
-/// Form006Data 的摘要描述
+/// Form093Data 的摘要描述
 /// </summary>
-public class Form095Data : BaseFormData
+public class Form093Data : BaseFormData
 {
-    public FRM095 FRM095 { get; set; }
+    public FRM093 FRM093 { get; set; }
 }

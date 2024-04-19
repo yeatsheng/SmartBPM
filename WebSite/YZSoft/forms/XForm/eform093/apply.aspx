@@ -16,14 +16,42 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM093";
-  
-       uceFormHeader.FormName = PageLangs.Get("eform095_FormName", "日報及週報提前撰寫/日報遞延申請表");
-       lblApplyTypeTitle.Text = PageLangs.Get("eform095_ApplyType", "申請類型");
-       rdoApplyType1.Text = PageLangs.Get("eform095_ApplyType1", "提前");
-       rdoApplyType2.Text = PageLangs.Get("eform095_ApplyType2", "遞延");
-       lblReportClassTitle.Text = PageLangs.Get("eform095_ReportClass", "申請種類");
-       rdoReportClass2.Text = PageLangs.Get("eform095_ReportClass2", "日報");
-       rdoReportClass1.Text = PageLangs.Get("eform095_ReportClass1", "週報");
+
+        uceFormHeader.FormName = PageLangs.Get("eform093_FormName", "教育訓練請假申請單");
+        lblClassTitle.InnerText = PageLangs.Get("eform093_ApplyType", "課程名稱");
+        lblAbsTitle.InnerText = PageLangs.Get("eform093_ApplyType1", "請假假別");
+        lblSleaveDateTitle.InnerText = PageLangs.Get("eform093_ApplyType2", "起始日期時間");
+        lblEleaveDateTitle.InnerText = PageLangs.Get("eform093_ReportClass", "截止日期時間");
+        lblReasonTitle.InnerText = PageLangs.Get("eform093_ReportClass2", "申請事由");
+        lblDeferNote1.InnerText = PageLangs.Get("eform093_Desc", "注意事項：");
+        lblDeferNote2.InnerText = PageLangs.Get("eform093_DeferNote1", "1.除公假之外，請附加請假當日的「請假卡」電子表單。");
+        lblDeferNote3.InnerText = PageLangs.Get("eform093_DeferNote2", "2.此表單僅供「教育訓練課程」請假專用，上班出勤如需請假，請依公司規定填寫EIP「請假卡」。");
+
+        ddlClassNo.XDataBind = ddlClassNo.GetBPMBindingString(masterTable);
+        hidClassName.XDataBind = hidClassName.GetBPMBindingString(masterTable);
+        ddlAbsCode.XDataBind = ddlAbsCode.GetBPMBindingString(masterTable);
+        hidAbsName.XDataBind = hidAbsName.GetBPMBindingString(masterTable);
+        txtReason.XDataBind = txtReason.GetBPMBindingString(masterTable);
+
+        hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
+        hidEleaveDate.XDataBind = hidEleaveDate.GetBPMBindingString(masterTable);
+        hidSleaveDate.HiddenExpress = string.Format("javascript('txtHolidayIsNaN',{0})", hidSleaveDate.XDataBind);
+        hidEleaveDate.HiddenExpress = string.Format("javascript('txtHolidayIsNaN',{0})", hidEleaveDate.XDataBind);
+
+        txtSleaveTimeH.Items.Add(new ListItem("", ""));
+        txtSleaveTimeM.Items.Add(new ListItem("", ""));
+        txtEleaveTimeH.Items.Add(new ListItem("", ""));
+        txtEleaveTimeM.Items.Add(new ListItem("", ""));
+        for (int i = 0; i < 24; i++)
+        {
+            txtSleaveTimeH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+            txtEleaveTimeH.Items.Add(new ListItem(i.ToString("00"), i.ToString()));
+        }
+        for (int i = 0; i < 4; i++)
+        {
+            txtSleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
+            txtEleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
+        }
     }
 
 </script>
@@ -52,11 +80,69 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
+                    <div class="row TBborder mt-4">
+                         <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                             <label  ID="lblClassTitle" runat="server"/>                          
+                         </div>
+                         <div class="col-10 ContentB">
+                             <aspxform:XDropDownList ID="ddlClassNo" runat="server"/>
+                             <aspxform:XTextBox ID="hidClassName" runat="server" HiddenInput="true"/>
+                         </div>
+                     </div>
+                     <div class="row TBborder">
+                          <div class="col-2 Title bg-gray">
+                              <span class="font-red">*</span>
+                              <label  ID="lblAbsTitle" runat="server"/>    
+                          </div>
+                          <div class="col-10 ContentB">
+                              <aspxform:XDropDownList ID="ddlAbsCode" runat="server"/>
+                              <aspxform:XTextBox ID="hidAbsName" runat="server" HiddenInput="true"/>
+                          </div>
+                      </div>
+                     <div class="row TBborder">
+                          <div class="col-2 Title bg-gray">
+                              <span class="font-red">*</span>
+                              <label  ID="lblSleaveDateTitle" runat="server"/>   
+                          </div>
+                          <div class="col-10 ContentB">
+                             <aspxform:XDateTimePicker ID="dtpSleaveDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                <aspxform:XDropDownList ID="txtSleaveTimeH" runat="server" CssClass="w-10"/>
+                                <aspxform:XLabel ID="XLabel1" runat="server">：</aspxform:XLabel>
+                                <aspxform:XDropDownList ID="txtSleaveTimeM" runat="server" CssClass="w-10"/>
+                               <aspxform:XTextBox ID="hidSleaveDate" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                          </div>
+                      </div>
+                     <div class="row TBborder">
+                          <div class="col-2 Title bg-gray">
+                              <span class="font-red">*</span>
+                              <label  ID="lblEleaveDateTitle" runat="server"/>       
+                          </div>
+                          <div class="col-10 ContentB">
+                              <aspxform:XDateTimePicker ID="dtpEleaveDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                <aspxform:XDropDownList ID="txtEleaveTimeH" runat="server" CssClass="w-10"/>
+                                 <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
+                                 <aspxform:XDropDownList ID="txtEleaveTimeM" runat="server" CssClass="w-10"/>
+                               <aspxform:XTextBox ID="hidEleaveDate" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                          </div>
+                      </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <label id="lblReasonTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtReason" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
+                        </div>
+                    </div>
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                     <h2 class="SubTitle" id="lblDeferNote1" runat="server"/>
+                    <p class="ListText font-red" id="lblDeferNote2" runat="server"/>
+                    <p class="ListText font-red" id="lblDeferNote3" runat="server"/>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
@@ -70,16 +156,31 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            //ApplyShowUI();
+            TOPCO.lockRejectForm();
         });
-    </script>
+            validateMsg = {
+                NoClassValue: '<%= PageLangs.Get("eform093_Validate_Class","課程名稱為必填！") %>',
+                NoAbsValue: '<%= PageLangs.Get("eform093_Validate_Time","請假假別為必填！") %>',
+                NoSleaveDateValue: '<%= PageLangs.Get("eform093_Validate_SleaveDate","起始日期時間為必填！") %>',
+                NoEleaveDateValue: '<%= PageLangs.Get("eform093_Validate_EleaveDate","截止日期時間為必填！") %>',
+                NoReasonValue: '<%= PageLangs.Get("eform093_Validate_Reason","申請事由為必填！") %>',
+                DateLateValue: '<%= PageLangs.Get("eform093_validate_DateLateValue","起始日期不可晚於截止日期！") %>',
+                TimeLateValue: '<%= PageLangs.Get("eform093_validate_TimeLateValue","起始截止日期為同一日時，起始時間不可大於等於截止時間！") %>',
+                
+
+            };
+        </script>
     </form>
 </body>
 </html>
