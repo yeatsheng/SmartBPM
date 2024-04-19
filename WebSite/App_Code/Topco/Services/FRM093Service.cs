@@ -56,6 +56,41 @@ public class FRM093Service
         return nextUsers;
     }
 
-  
+    /// <summary>
+    /// 取得請假假別 資料
+    /// </summary>
+    /// <param name=""></param>
+    /// <returns></returns>
+    public DataTable GetAbs()
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+
+
+            var sql = string.Format(@"SELECT * FROM FRM093_R1 WHERE GETDATE() between Convert(datetime, SDate, 111) and Convert(datetime, EDate, 111)");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
+    /// <summary>
+    /// 取得課程名稱 資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetClassNo()
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT ClassName, FORMAT(ClassDateS, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateS , FORMAT(ClassDateE, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateE, id, IsReportToChairman,StartDateTime,EndDateTime FROM TOPCO_BPM.dbo.Conference
+                                    WHERE GETDATE() BETWEEN Convert(nvarchar(10), StartDateTime, 112 ) AND Convert(nvarchar(10), EndDateTime, 112 )");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
+
 
 }

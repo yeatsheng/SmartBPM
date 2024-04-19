@@ -1,5 +1,5 @@
 ﻿function applyDoTransaction(data) {
-
+    
     if (!validation(data)) return false;
 
     TOPCO.tempData = data;
@@ -22,55 +22,57 @@
 }
 
 function validation(data) {
+    debugger;
     var result = true;
     var msg = '';
     var frm093 = data['FormData']['FRM093'];
 
-    if (bpStation != "") {
-        return result;
-    }
-    $("div[id=lblClassTitle]").find('span').removeClass('font-red');
-    $("div[id=lblAbsTitle]").find('span').removeClass('font-red');
-    $("div[id=lblSleaveDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblEleaveDateTitle]").find('span').removeClass('font-red');
-    $("div[id=lblReasonTitle]").find('span').removeClass('font-red');
+    //if (bpStation != "") {
+    //    return result;
+    //}
+    $("label[id=lblClassTitle]").removeClass('font-red');
+    $("label[id=lblAbsTitle]").removeClass('font-red');
+    $("label[id=lblSleaveDateTitle]").removeClass('font-red');
+    $("label[id=lblEleaveDateTitle]").removeClass('font-red');
+    $("label[id=lblReasonTitle]").removeClass('font-red');
 
 
     if (frm093['ClassNo'] == '' || frm093['ClassNo'].trim().length == 0) {
         msg += validateMsg['NoClassValue'] + '\n';
-        $("div[id=lblClassTitle]").find('span').addClass('font-red');
+        $("label[id=lblClassTitle]").addClass('font-red');
         if (msg != '') alert(msg);
-        $('#ddlClassNo').focus();
+        $('#atcClassNo').focus();
         return false;
     }
     if (frm093['AbsCode'] == '' || frm093['AbsCode'].trim().length == 0) {
         msg += validateMsg['NoAbsValue'] + '\n';
-        $("div[id=lblAbsTitle]").find('span').addClass('font-red');
+        $("label[id=lblAbsTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         $('#ddlAbsCode').focus();
         return false;
     }
-    if (frm093['SleaveDate'] == '' || frm093['SleaveDate'].trim().length == 0) {
-        msg += validateMsg['NoSleaveDateValue'] + '\n';
-        $("div[id=lblSleaveDateTitle]").find('span').addClass('font-red');
+    if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
+        msg += validateMsg['NoReasonValue'] + '\n';
+        $("label[id=lblReasonTitle]").addClass('font-red');
         if (msg != '') alert(msg);
-        $('#dtpWriteDate').focus();
+        $('#txtReason').focus();
         return false;
     }
-    if (frm093['EleaveDate'] == '' || frm093['EleaveDate'].trim().length == 0) {
-        msg += validateMsg['NoEleaveDateValue'] + '\n';
-        $("div[id=lblEleaveDateTitle]").find('span').addClass('font-red');
+    if (frm093['SleaveDate'] == '' || frm093['SleaveDate'].trim().length == 0) {
+        msg += validateMsg['NoSleaveDateValue'] + '\n';
+        $("label[id=lblSleaveDateTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         $('#dtpSleaveDate').focus();
         return false;
     }
-    if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
-        msg += validateMsg['NoReasonValue'] + '\n';
-        $("div[id=lblReasonTitle]").find('span').addClass('font-red');
+    if (frm093['EleaveDate'] == '' || frm093['EleaveDate'].trim().length == 0) {
+        msg += validateMsg['NoEleaveDateValue'] + '\n';
+        $("label[id=lblEleaveDateTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         $('#dtpEleaveDate').focus();
         return false;
     }
+    
     if (frm093['SleaveDate'] != '' && frm093['EleaveDate'] != '') {
         var specificDateS = new Date(frm093['SleaveDate']);
         var specificDateE = new Date(frm093['EleaveDate']);
@@ -109,37 +111,58 @@ function validation(data) {
 //}
 
 function ApplyShowUI() {
-    $("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
-    $("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
-    $("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
-    $("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
-
-    var ApplyType = $("div[id=txtApplyType]").find('input').val();
-    var ReportClass = $("div[id=txtReportClass]").find('input').val();
-    if (ApplyType == '1') {
-        $("input[name='rdoApplyType1']").prop('checked', true);
-        if (ReportClass == '1') {
-            $("input[name='rdoReportClass1']").prop('checked', true);
-            $("#WriteDateWeek").show();
-            $("#WriteDateInterval").show();
-            $("#WriteDate").show();
-        }
-        else if (ReportClass == '2') {
-            $("input[name='rdoReportClass2']").prop('checked', true);
-            $("#ReportClass2").show();
-            $("#WriteDate").show();
-        }
-
+    debugger;
+    var now = new Date();
+    var Today = formatInputDate(now);
+    if ($("#dtpSleaveDate input").val() == "") {
+        $("#dtpSleaveDate input").val(Today);
     }
-    else if (ApplyType == '2') {
-        $("input[name='rdoApplyType2']").prop('checked', true);
+    if ($("#dtpEleaveDate input").val() == "") {
+        $("#dtpEleaveDate input").val(Today);
+    }
+    if ($("#txtSleaveTimeH select").val() == "") {
+        $("#txtSleaveTimeH select").val('8');
+    }
+    if ($("#txtSleaveTimeM select").val() == "") {
+        $("#txtSleaveTimeM select").val('0');
+    }
+    if ($("#txtEleaveTimeH select").val() == "") {
+        $("#txtEleaveTimeH select").val('8');
+    }
+    if ($("#txtEleaveTimeM select").val() == "") {
+        $("#txtEleaveTimeM select").val('0');
+    }
+    //$("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
+    //$("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
+    //$("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
+    //$("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
+
+    //var ApplyType = $("div[id=txtApplyType]").find('input').val();
+    //var ReportClass = $("div[id=txtReportClass]").find('input').val();
+    //if (ApplyType == '1') {
+    //    $("input[name='rdoApplyType1']").prop('checked', true);
+    //    if (ReportClass == '1') {
+    //        $("input[name='rdoReportClass1']").prop('checked', true);
+    //        $("#WriteDateWeek").show();
+    //        $("#WriteDateInterval").show();
+    //        $("#WriteDate").show();
+    //    }
+    //    else if (ReportClass == '2') {
+    //        $("input[name='rdoReportClass2']").prop('checked', true);
+    //        $("#ReportClass2").show();
+    //        $("#WriteDate").show();
+    //    }
+
+    //}
+    //else if (ApplyType == '2') {
+    //    $("input[name='rdoApplyType2']").prop('checked', true);
        
-        if (ReportClass == '2') {
-            $("input[name='rdoReportClass2']").prop('checked', true);
-            $("#DeferDate").show();
-            $("#ReportClass2").hide();
-        }
-    }
+    //    if (ReportClass == '2') {
+    //        $("input[name='rdoReportClass2']").prop('checked', true);
+    //        $("#DeferDate").show();
+    //        $("#ReportClass2").hide();
+    //    }
+    //}
    
 }
 function ApplyTypeChange(val, str, el) {
