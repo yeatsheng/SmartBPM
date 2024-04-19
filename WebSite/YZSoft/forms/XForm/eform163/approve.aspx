@@ -20,22 +20,23 @@
         var d1Table = "FRM163_D1";
         var srv = new FRM163Service(_dbSrv);
         var BPstation=GetBPstation();
+        hidBpStation.Value =BPstation;
         uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "商標新案申請單");
         lblTopicTitle.InnerText = PageLangs.Get("eform163_Purpose", "主旨");
         lblContextTitle.InnerText = PageLangs.Get("eform163_illustrate", "說明");
-        lblTopic.XDataBind = lblTopic.GetBPMBindingString(masterTable);
+        uctTopic.XDataBind = uctTopic.GetBPMBindingString(masterTable);
         uctContext.XDataBind = uctContext.GetBPMBindingString(masterTable);
         hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
         hidLegalIPR.XDataBind = hidLegalIPR.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
         lblTM_NationName.XDataBind = lblTM_NationName.GetBPMBindingString(d1Table);
-        lblTM_Name.XDataBind = lblTM_Name.GetBPMBindingString(d1Table);
-        lblTM_Color.XDataBind = lblTM_Color.GetBPMBindingString(d1Table);
+        uctTM_Name.XDataBind = uctTM_Name.GetBPMBindingString(d1Table);
+        uctTM_Color.XDataBind = uctTM_Color.GetBPMBindingString(d1Table);
         uctTM_Products.XDataBind = uctTM_Products.GetBPMBindingString(d1Table);
         hidTM_LogoName.XDataBind = hidTM_LogoName.GetBPMBindingString(d1Table);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM163_D1", colName: "TM_LogoFileID");
         attFileID.Enabled = false;
-         
+
         if (BPstation.Equals("B") || BPstation.Equals("C"))
         {
             uceFormFileUpload.ReadOnly = false;
@@ -77,8 +78,8 @@
                         <div class="col-2 Title bg-gray">                          
                             <label id="lblTopicTitle" runat="server" />
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblTopic" runat="server"></aspxform:XLabel>
+                        <div class="col-10 ContentB">                         
+                             <uc3:ucHtmlText ID="uctTopic" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -127,7 +128,8 @@
 
                                             </div>
                                             <div class="col-10 ContentB">
-                                                 <aspxform:XLabel ID="lblTM_Name" runat="server"></aspxform:XLabel>
+                                               
+                                                <uc3:ucHtmlText ID="uctTM_Name" runat="server" />
                                                 
                                             </div>
                                         </div>
@@ -138,8 +140,8 @@
 
                                             </div>
                                             <div class="col-10 ContentB">
-                                                 <aspxform:XLabel ID="lblTM_Color" runat="server"></aspxform:XLabel>
                                                 
+                                                 <uc3:ucHtmlText ID="uctTM_Color" runat="server" />
                                             </div>
                                         </div>
                                         <div class="row TBborder">
@@ -182,6 +184,7 @@
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
+                    <input type="hidden" id="hidBpStation" runat="server"/>
                 </div>
             </SECTION>
             <FOOTER>
@@ -213,6 +216,14 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
+            TOPCO.FnAttachmentsReady = function () {
+                var bpStation = $("#hidBpStation").val();
+
+                if (bpStation == 'C' || bpStation == 'B') {
+                    TOPCO.showAllAttachDel(false);
+                }
+            };
+
             validateMsg = {
                 NationValue: '<%= PageLangs.Get("eform163_Country","國別") %>',
                 NameValue: '<%= PageLangs.Get("eform163_TradeName","商標名稱") %>',
