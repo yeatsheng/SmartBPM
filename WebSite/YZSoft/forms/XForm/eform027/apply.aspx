@@ -161,15 +161,15 @@
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
         System.Data.DataTable dtProductClass = srv.GetProductClassData(CoCode);
-        lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
-        lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
+        //lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
+        //lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
         hidProductClassType.Value = "Hide";
         if (dtProductClass.Rows.Count > 0)
         {
             hidProductClassType.Value = "Show";
-            lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
+            //lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClass.Visible = true;//資料筆數大於0，顯示此欄位
-            lblProductClassNameSub.Visible = true;//資料筆數大於0，顯示此欄位
+            //lblProductClassNameSub.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClassName.Visible = true;//資料筆數大於0，顯示此欄位
         }
         #endregion
@@ -272,7 +272,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319005"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319006"></script>
 </head>
 <body>
     <form runat="server">
@@ -448,7 +448,7 @@
                                 <cc1:AutoComplete ID="atcProduct" TextField="itemno" ValueField="itemno"
                                     runat="server" SearchField="itemno" OnClientSelectedValueChanged="atcProductValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="320px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -518,16 +518,10 @@
                                 <div class="container pl-0">
                                     <div class="row ml-0">
                                         <div class="col-auto  text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClassSub" runat="server" Visible="false"></aspxform:XLabel>
-                                        </div>
-                                        <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <div class="row ml-0">
-                                        <div class="col-auto  text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClassNameSub" runat="server" Visible="false"></aspxform:XLabel>
-                                        </div>
                                         <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
@@ -1096,6 +1090,8 @@
                 if (IsBatchHandler) {
                     var dResult = UpdataHandle(data, TOPCO.tempData);
                     return dResult;
+                } else {
+                    return true
                 }
             };
 

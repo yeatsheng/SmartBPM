@@ -103,14 +103,11 @@ function validation(data) {
     $("div[id=lblSalesTypeTitle]").find('span').removeClass('font-red');
     $("div[id=lblTscPoNoTitle]").find('span').removeClass('font-red');
     $("div[id=lblSupplierTitle]").find('span').removeClass('font-red');
-
-    $("div[id=lblProductQualityTitle]").find('span').removeClass('font-red');
+    
+    $("div[id=lblComplaintTitle]").find('span').removeClass('font-red');
     $("#chkProductQualityValue4Title").removeClass('font-red');
-    $("div[id=lblWorkQualityTitle]").find('span').removeClass('font-red');
     $("#chkWorkQualityValue4Title").removeClass('font-red');
-    $("div[id=lblDeliveryIssueTitle]").find('span').removeClass('font-red');
     $("#chkDeliveryIssueValue4Title").removeClass('font-red');
-    $("div[id=lblPoorServiceTitle]").find('span').removeClass('font-red');
     $("#chkPoorServiceValue4Title").removeClass('font-red');
 
     $("div[id=lblIsCarTitle]").find('span').removeClass('font-red');
@@ -227,48 +224,30 @@ function validation(data) {
         $("div[id=lblSupplierTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductQuality'] == '') { //產品品質//[客訴原因] 請至少點選一個！
-        msg += ($('#lblProductQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue1'] + '\n');
+    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['ProductQuality'] == '' && frm027['WorkQuality'] == '' && frm027['DeliveryIssue'] == '' && frm027['PoorService'] == '') { //[客訴原因] 請至少點選一個！
+        msg += (validateMsg['lblComplaintTitleValue1'] + '\n');
         result = false;
-        $("div[id=lblProductQualityTitle]").find('span').addClass('font-red');
+        $("div[id=lblComplaintTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
-        return result;
+        return result; 
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['ProductQuality'].includes(value)) && frm027['ProductQualityDesc'] == '') { //產品品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblProductQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkProductQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result;
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['WorkQuality'] == '') { //作業品質//[客訴原因] 請至少點選一個！
-        msg += ($('#lblWorkQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue1'] + '\n');
-        result = false;
-        $("div[id=lblWorkQualityTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+        return result; 
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['WorkQuality'].includes(value)) && frm027['WorkQualityDesc'] == '') { //作業品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblWorkQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkWorkQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result;
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['DeliveryIssue'] == '') { //交期問題//[客訴原因] 請至少點選一個！
-        msg += ($('#lblDeliveryIssueTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue1'] + '\n');
-        result = false;
-        $("div[id=lblDeliveryIssueTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+        return result; 
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['DeliveryIssue'].includes(value)) && frm027['DeliveryIssueDesc'] == '') { //交期問題//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblDeliveryIssueTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkDeliveryIssueValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result;
-    } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && frm027['PoorService'] == '') { //服務不良//[客訴原因] 請至少點選一個！
-        msg += ($('#lblPoorServiceTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue1'] + '\n');
-        result = false;
-        $("div[id=lblPoorServiceTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
+        return result; 
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['PoorService'].includes(value)) && frm027['PoorServiceDesc'] == '') { //服務不良//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblPoorServiceTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
