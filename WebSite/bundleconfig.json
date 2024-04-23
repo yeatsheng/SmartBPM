@@ -22,5 +22,11 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApply.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/ucSelectCoSign.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/ucSelectCoSign.js"
+    ]
   }
 ]
