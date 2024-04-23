@@ -90,12 +90,15 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
             lbSource.DataSource = DialogSource;
             lbSource.DataBind();
 
-            var key = string.Format("{0}_coSignDialogJson", this.ClientID);
+            var key = string.Format("{0}_coSignDialogData", this.ClientID);
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), key, string.Format("<script type=\"text/javascript\">var {0}=JSON.parse('{1}');</script>", key, JsonConvert.SerializeObject(DialogSource)));
         }
 
         lbSource.Attributes.Add("ondblclick", string.Format("{0}_addCoSign(this)", this.ClientID));
         lbSelected.Attributes.Add("ondblclick", string.Format("{0}_removeCoSign(this)", this.ClientID));
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcSelectCoSign_js"))
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcSelectCoSign_js", "../../scripts/eForm/CommonUILibrary/ucSelectCoSign.min.js?20240423001");
 
         _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
