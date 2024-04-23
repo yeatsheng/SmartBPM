@@ -320,6 +320,7 @@ public class BaseForm : System.Web.UI.Page
         var userid = _tamSrv.LoginUser.UserID;
         var request = new YZRequest(Context);
         var reqCoCode = request.GetString("cocode", string.Empty);
+        var lang = _tamSrv.LoginUser.Language;
 
         if (!string.IsNullOrEmpty(reqCoCode)) cocode = reqCoCode;
         if (!string.IsNullOrEmpty(did))
@@ -342,6 +343,7 @@ public class BaseForm : System.Web.UI.Page
 
         _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
         if (string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
         _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
     }
     /// <summary>
