@@ -97,32 +97,6 @@ public class FRM163Service
             return Convert.ToInt16(ee.ExecuteScalar(sql, sqlParams));
         }
     }
-    /// <summary>
-    /// 更新專利系統編號
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public string UpdatePatentNumber(Form163Data formData)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            ee.BeginTransaction();
-            try
-            {
-                var sql = string.Format(@"UPDATE [TOPCO_CONTRACT].[dbo].[IPR_ID] SET CurrentNo = CurrentNo + 1 WHERE CoCode = @cocode AND Category='TM' AND YM= @ym");
-                var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode, ym = DateTime.Now.ToString("yyyy") };
-                ee.Execute(sql, sqlParams);
-                ee.Commit();
-                return "true";
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("更新智財編號資料失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-                return string.Empty;
-            }
-        }
-    }
     public string SetDataStationFinish(Form163Data formData)
     {
         DateTime now = DateTime.Now;
@@ -131,6 +105,11 @@ public class FRM163Service
             try
             {
                 ee.BeginTransaction();
+
+                var sql = string.Format(@"UPDATE [TOPCO_CONTRACT].[dbo].[IPR_ID] SET CurrentNo = CurrentNo + 1 WHERE CoCode = @cocode AND Category='TM' AND YM= @ym");
+                var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode, ym = DateTime.Now.ToString("yyyy") };
+                ee.Execute(sql, sqlParams);
+
                 var IPRTemp1_SqlParams = new { FormInstID = formData.APP_EFORM_COMMON.FormInstID };
                 var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_MAIN] where FormInstID  = @FormInstID"), IPRTemp1_SqlParams));
                 if (data == 0)

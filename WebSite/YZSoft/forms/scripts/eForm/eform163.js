@@ -29,8 +29,18 @@
 function approveDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm163.ashx?method=DoTransaction', data['FormData']);
 
-    if (resultData == null) {
+    if (resultData.DestinationFinish == "") {
         return false;
+    }
+    data['FormData']['FRM163'].IPR_ID = resultData.IPR_ID;
+
+    //將要寫入的資料補充進去
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM163', key, val);
+        }
     }
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM163.Topic);
     return true;
