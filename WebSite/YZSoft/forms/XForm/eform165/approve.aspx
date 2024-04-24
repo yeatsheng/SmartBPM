@@ -62,7 +62,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform165.js?20240117"></script>
+    <script src="../../scripts/eForm/eform165.js?20240424"></script>
 </head>
 <body>
     <form runat="server">
@@ -186,8 +186,6 @@
             ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件  
-          
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

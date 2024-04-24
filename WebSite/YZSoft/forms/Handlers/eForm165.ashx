@@ -49,22 +49,12 @@ public class eForm165 : YZServiceHandler
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                if (formData.APP_EFORM_COMMON.FormInstID.Equals(string.Empty))//退件重送不再寫入
-                {
-                    //智財編號 select
-                    result.IPR_ID=formData.FRM165.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
-                    //智財編號 update +新增智財權平台資料
-                    if (_frmSrv.UpdatePatentNumber(formData).Equals(string.Empty)){
-
-                        result = null;
-                    }
-                }
-
                 break;
             case "C":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 break;
             case "FINISH":
+                result.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
                 result.DestinationFinish = _frmSrv.SetDataStationFinish(formData);
                 break;
             default:
