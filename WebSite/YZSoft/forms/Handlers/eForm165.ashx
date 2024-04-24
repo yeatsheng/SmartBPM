@@ -54,7 +54,7 @@ public class eForm165 : YZServiceHandler
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 break;
             case "FINISH":
-                result.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
+                result.IPR_ID=formData.FRM165.IPR_ID= DateTime.Now.ToString("yyyy") + _frmSrv.GetPatentNumber(formData.APP_EFORM_COMMON.Cocode).ToString().PadLeft(4, '0');
                 result.DestinationFinish = _frmSrv.SetDataStationFinish(formData);
                 break;
             default:
