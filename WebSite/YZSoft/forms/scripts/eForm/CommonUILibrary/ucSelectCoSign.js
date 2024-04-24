@@ -162,7 +162,7 @@ function UcSelectCoSignOnCoSignTextSelect() {
 }
 
 function UcSelectCoSignClearCosignUsers(obj) {
-    var prefix = $(obj).attr('onclick').split('_')[0];
+    var prefix = $(obj).attr('id').split('_')[0];
     var coSignUserGrid = agent.findGridFromTableName('', $('#' + prefix + '_tableCoSign').attr('xdatasource').split(';')[1].split(':')[1]);
     if (coSignUserGrid === undefined) return;
     coSignUserGrid.clearBlocks();
@@ -170,7 +170,7 @@ function UcSelectCoSignClearCosignUsers(obj) {
 }
 
 function UcSelectCoSignOnKeyUpMacCoSign(event) {
-    var prefix = $(event.currentTarget).attr('onclick').split('_')[0];
+    var prefix = $(event.currentTarget).attr('id').split('_')[0];
     if (typeof (IsCoSignTextSelectAll) !== 'undefined' && IsCoSignTextSelectAll === true) {
         IsCoSignTextSelectAll = false;
         window[prefix + '_clearCosignUsers'](event.currentTarget);
@@ -179,7 +179,7 @@ function UcSelectCoSignOnKeyUpMacCoSign(event) {
 
     if (event.keyCode != 8) return true;
 
-    var textVal = $(this).val();
+    var textVal = $(event.currentTarget).val();
     if (textVal.endsWith(';') || textVal == '') {
         var users = textVal.split(';');
         var isIllegal = true;
@@ -220,9 +220,9 @@ function UcSelectCoSignOnKeyUpMacCoSign(event) {
 }
 
 function UcSelectCoSignOnKeyUpTxtFilter(event) {
-    var prefix = $(event.currentTarget).attr('onclick').split('_')[0];
+    var prefix = $(event.currentTarget).attr('id').split('_')[0];
     var $lbSource = $('#' + prefix + '_lbSource');
-    var $target = $(this);
+    var $target = $(event.currentTarget);
     $lbSource.find('option').hide();
 
     var matchOptions = $lbSource.find('option');

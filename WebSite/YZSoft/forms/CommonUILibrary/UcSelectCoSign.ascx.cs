@@ -98,7 +98,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         lbSelected.Attributes.Add("ondblclick", string.Format("{0}_removeCoSign(this)", this.ClientID));
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcSelectCoSign_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcSelectCoSign_js", "../../scripts/eForm/CommonUILibrary/ucSelectCoSign.min.js?20240423001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcSelectCoSign_js", "../../scripts/eForm/CommonUILibrary/ucSelectCoSign.min.js?20240423002");
 
         _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
