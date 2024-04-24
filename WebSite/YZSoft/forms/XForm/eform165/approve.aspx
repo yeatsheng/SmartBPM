@@ -19,6 +19,8 @@
         var masterTable = "FRM165";
         var d1Table = "FRM165_D1";
         var srv = new FRM165Service(_dbSrv);
+        var BPstation=GetBPstation();
+        hidBpStation.Value =BPstation;
         uceFormHeader.FormName = PageLangs.Get("eform165_FormName", "專利新案申請單");
         lblTopicTitle.InnerText=PageLangs.Get("eform165_Topic", "主旨");
         lblContextTitle.InnerText=PageLangs.Get("eform165_Context", "說明");
@@ -36,7 +38,7 @@
         hidPT_ManualName.XDataBind = hidPT_ManualName.GetBPMBindingString(d1Table);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: "FRM165_D1", colName: "PT_ManualFileID");
         attFileID.Enabled = false;
-        if (GetBPstation().Equals("B") || GetBPstation().Equals("C"))
+        if (BPstation.Equals("B") || BPstation.Equals("C"))
         {
             uceFormFileUpload.ReadOnly = false;
         }
@@ -153,13 +155,14 @@
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
+                    <input type="hidden" id="hidBpStation" runat="server"/>
                 </div>
             </SECTION>
             <FOOTER>
@@ -192,6 +195,14 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
         };
+        TOPCO.FnAttachmentsReady = function () {
+            var bpStation = $("#hidBpStation").val();
+
+            if (bpStation == 'C' || bpStation == 'B') {
+                TOPCO.showAllAttachDel(false);
+            }
+        };
+
             validateMsg = {
                 NationValue: '<%= PageLangs.Get("eform165_Nation","國別") %>',
                 NameValue: '<%= PageLangs.Get("eform165_Name","專利名稱") %>',
