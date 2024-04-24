@@ -36,25 +36,17 @@ public class eForm093 : YZServiceHandler
         switch (bpStation)
         {
             case "":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData,LoginUser);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
             case "B":
-                  result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                  break;
+                  result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData,LoginUser);             
+                  break;           
             default:
                 break;
         }
 
         return result;
     }
-    // public object FinishHandle(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form093Data>();
-    //    var result = new FRM093DestinationUser();
-    //    result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
-
-    //    return result;
-    //}    
+   
 }

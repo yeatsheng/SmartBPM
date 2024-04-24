@@ -1,7 +1,8 @@
-﻿function applyDoTransaction(data) {
-    
-    if (!validation(data)) return false;
-
+﻿function applyDoTransaction(data, idx) {
+    if (idx == 1) {
+        TimeUpdate(data);
+        if (!validation(data)) return false;
+    }
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm093.ashx?method=DoTransaction', data['FormData']);
@@ -20,16 +21,12 @@
 
     return true;
 }
-
 function validation(data) {
     debugger;
     var result = true;
     var msg = '';
     var frm093 = data['FormData']['FRM093'];
 
-    //if (bpStation != "") {
-    //    return result;
-    //}
     $("label[id=lblClassTitle]").removeClass('font-red');
     $("label[id=lblAbsTitle]").removeClass('font-red');
     $("label[id=lblSleaveDateTitle]").removeClass('font-red');
@@ -51,13 +48,7 @@ function validation(data) {
         $('#ddlAbsCode').focus();
         return false;
     }
-    if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
-        msg += validateMsg['NoReasonValue'] + '\n';
-        $("label[id=lblReasonTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-        $('#txtReason').focus();
-        return false;
-    }
+   
     if (frm093['SleaveDate'] == '' || frm093['SleaveDate'].trim().length == 0) {
         msg += validateMsg['NoSleaveDateValue'] + '\n';
         $("label[id=lblSleaveDateTitle]").addClass('font-red');
@@ -72,44 +63,63 @@ function validation(data) {
         $('#dtpEleaveDate').focus();
         return false;
     }
-    
+    txtSleaveTimeH = $("#txtSleaveTimeH").find('select option:selected').text();
+    txtSleaveTimeM = $("#txtSleaveTimeM").find('select option:selected').text();
+    if (txtSleaveTimeH == '' || txtSleaveTimeM == '') {
+        msg += validateMsg['NoSleaveDateValue'] + '\n';
+        $("label[id=lblSleaveDateTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#dtpSleaveDate').focus();
+        return false;
+    }
+    txtEleaveTimeH = $("#txtEleaveTimeH").find('select option:selected').text();
+    txtEleaveTimeM = $("#txtEleaveTimeM").find('select option:selected').text();
+    if (txtEleaveTimeH == '' || txtEleaveTimeM == '') {
+        msg += validateMsg['NoEleaveDateValue'] + '\n';
+        $("label[id=lblEleaveDateTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#dtpEleaveDate').focus();
+        return false;
+    }
     if (frm093['SleaveDate'] != '' && frm093['EleaveDate'] != '') {
-        var specificDateS = new Date(frm093['SleaveDate']);
-        var specificDateE = new Date(frm093['EleaveDate']);
-        var currentDate = new Date();
+        var Sleavedate = $("#dtpSleaveDate input").val();
+        var Eleavedate = $("#dtpEleaveDate input").val();
+        var specificDateS = new Date(Sleavedate);
+        var specificDateE = new Date(Eleavedate);
         specificDateS.setHours(0, 0, 0, 0);
         specificDateE.setHours(0, 0, 0, 0);
-        currentDate.setHours(0, 0, 0, 0);
 
-        //if (specificDateS < currentDate || specificDateE < currentDate) {//小於系統日
-        //    msg += validateMsg['EarlyDeferDateValue'] + '\n';
-        //    $("div[id=lblDeferDateTitle]").find('span').addClass('font-red');
-        //    if (msg != '') alert(msg);
-        //    $('#dtpSleaveDate').focus();
-        //    return false;
-        //}
-        if (specificDateS > specificDateE) {//截止日小於起始日
+        if (specificDateS.getTime() > specificDateE.getTime()) {//起始小於截止
             msg += validateMsg['DateLateValue'] + '\n';
-            $("div[id=lblEleaveDateTitle]").find('span').addClass('font-red');
+            $("label[id=lblSleaveDateTitle]").addClass('font-red');
             if (msg != '') alert(msg);
-            $('#dtpEleaveDate').focus();
+            $('#dtpSleaveDate').focus();
             return false;
+        }
+        else if (specificDateS.getTime() == specificDateE.getTime()) {
+            var Sleave = Number(txtSleaveTimeH) * 60 + Number(txtSleaveTimeM);
+            var Eleave = Number(txtEleaveTimeH) * 60 + Number(txtEleaveTimeM);
+            if (Sleave >= Eleave) {
+                msg += validateMsg['TimeLateValue'] + '\n';
+                $("label[id=lblEleaveDateTitle]").addClass('font-red');
+                if (msg != '') alert(msg);
+                $('#dtpEleaveDate').focus();
+                return false;
+            }
+           
         }
       
     }
    
-    
+    if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
+        msg += validateMsg['NoReasonValue'] + '\n';
+        $("label[id=lblReasonTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+        $('#txtReason').focus();
+        return false;
+    }
     return result;
 }
-
-//function FinishHandle(tempData) {
-//    var resultData = TOPCO.ajax('../../Handlers/eForm095.ashx?method=FinishHandle', tempData['FormData']);
-//    if (resultData.DestinationFinish == "") {
-//        return false;
-//    }
-//    return true;
-//}
-
 function ApplyShowUI() {
     debugger;
     var now = new Date();
@@ -132,226 +142,53 @@ function ApplyShowUI() {
     if ($("#txtEleaveTimeM select").val() == "") {
         $("#txtEleaveTimeM select").val('0');
     }
-    //$("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
-    //$("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
-    //$("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
-    //$("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
 
-    //var ApplyType = $("div[id=txtApplyType]").find('input').val();
-    //var ReportClass = $("div[id=txtReportClass]").find('input').val();
-    //if (ApplyType == '1') {
-    //    $("input[name='rdoApplyType1']").prop('checked', true);
-    //    if (ReportClass == '1') {
-    //        $("input[name='rdoReportClass1']").prop('checked', true);
-    //        $("#WriteDateWeek").show();
-    //        $("#WriteDateInterval").show();
-    //        $("#WriteDate").show();
-    //    }
-    //    else if (ReportClass == '2') {
-    //        $("input[name='rdoReportClass2']").prop('checked', true);
-    //        $("#ReportClass2").show();
-    //        $("#WriteDate").show();
-    //    }
+    var SleaveDate = agent.FormTablesByName.FRM093.Rows[0].SleaveDate;
+    if (typeof (SleaveDate) != "undefined") {
+        var SleaveDateTemp = SleaveDate.split(" ");
+        $("#dtpSleaveDate input").val(SleaveDateTemp[0].replaceAll('-','/'));
+        var SleaveTimeTemp = SleaveDateTemp[1].split(":");
+        var countH = $("#txtSleaveTimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txtSleaveTimeH select").get(0).options[i].text == SleaveTimeTemp[0]) {
+                $("#txtSleaveTimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txtSleaveTimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txtSleaveTimeM select").get(0).options[i].text == SleaveTimeTemp[1]) {
+                $("#txtSleaveTimeM select").get(0).options[i].selected = true;
+            }
+        }
 
-    //}
-    //else if (ApplyType == '2') {
-    //    $("input[name='rdoApplyType2']").prop('checked', true);
-       
-    //    if (ReportClass == '2') {
-    //        $("input[name='rdoReportClass2']").prop('checked', true);
-    //        $("#DeferDate").show();
-    //        $("#ReportClass2").hide();
-    //    }
-    //}
+    }
+
+    var EleaveDate = agent.FormTablesByName.FRM093.Rows[0].EleaveDate;
+    if (typeof (EleaveDate) != "undefined") {
+        var EleaveDateTemp = EleaveDate.split(" ");
+        $("#dtpEleaveDate input").val(EleaveDateTemp[0].replaceAll('-', '/'));
+        var EleaveTimeTemp = EleaveDateTemp[1].split(":");
+
+        var countH = $("#txtEleaveTimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txtEleaveTimeH select").get(0).options[i].text == EleaveTimeTemp[0]) {
+                $("#txtEleaveTimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txtEleaveTimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txtEleaveTimeM select").get(0).options[i].text == EleaveTimeTemp[1]) {
+                $("#txtEleaveTimeM select").get(0).options[i].selected = true;
+            }
+        }
+
+    }
+    var IsReportToChairman=$('#hidIsReportToChairman input').val();
+    if (IsReportToChairman == 'true') {
+        $('#lblClassNo').text(validateMsg['IsReportToChairman']);
+        $('#ClassStyle').css('margin', '0 0 1% 0');
+    }
    
-}
-function ApplyTypeChange(val, str, el) {
-
-    $("#ReportClass2").hide();
-    $("#WriteDate").hide();
-    $("#WriteDateWeek").hide();
-    $("#WriteDateInterval").hide();
-    $("#DeferDate").hide();
-    $("#Note").hide();
-    $("input[name='rdoReportClass1']").prop('checked', false);
-    $("input[name='rdoReportClass2']").prop('checked', false);
-    $("div[id=txtReportClass]").find('input').val('');
-    $("div[id=txtReportClassName]").find('input').val('');
-    $("#dtpWriteDate input").val('');
-    $("#dtpDeferDateS input").val('');
-    $("#dtpDeferDateE input").val('');
-    $("div[id=txtWriteDateWeek]").find('input').val('');
-    $("div[id=txtWriteDateInterval]").find('input').val('');
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            if (i == 1) {
-                $("input[name='rdoApplyType2']").prop('checked', false);
-                $("#ReportClass2").show();
-                $("#WriteDate").show();   
-                if ($("#dtpWriteDate input").val() == "") {
-                    var now = new Date();
-                    var Today = formatInputDate(now);
-                    $("#dtpWriteDate input").val(Today);
-                }
-            }
-            if (i == 2) {
-                $("input[name='rdoApplyType1']").prop('checked', false);                              
-            }
-            var ApplyTypeName = $("input[name='rdoApplyType" + i.toString() + "']")[0].nextSibling.outerText;
-            $("div[id=txtApplyType]").find('input').val(i.toString());
-            $("div[id=txtApplyTypeName]").find('input').val(ApplyTypeName);
-            break;
-        }
-    }
-    //預防申請類型全部都取消勾選,將申請種類恢復原狀
-    if (val == "") {      
-        $("div[id=txtApplyType]").find('input').val('');
-        $("div[id=txtApplyTypeName]").find('input').val('');
-        $("#ReportClass2").show();
-    }
-    $("div[id=txtApplyScript]").find('textarea').val('');
-    return val;
-} 
-function ReportClassChange(val, str, el) {
-
-    $("#WriteDate").hide();
-    $("#WriteDateWeek").hide();
-    $("#WriteDateInterval").hide();
-    $("#DeferDate").hide();
-    $("#Note").hide();
-
-    $("#dtpDeferDateS input").val('');
-    $("#dtpDeferDateE input").val('');
-    $("div[id=txtWriteDateWeek]").find('input').val('');
-    $("div[id=txtWriteDateInterval]").find('input').val('');
-    var ApplyType1 = $("input[name='rdoApplyType1']")[0].checked;
-    var ApplyType2 = $("input[name='rdoApplyType2']")[0].checked;
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            //週報
-            if (i == 1) {
-                $("input[name='rdoReportClass2']").prop('checked', false);
-                if (ApplyType1 == true) {//提前
-                    $("#WriteDate").show();
-                    $("#WriteDateWeek").show();
-                    $("#WriteDateInterval").show();
-                    if($("#dtpWriteDate input").val() == "") {
-                        var now = new Date();
-                        var Today = formatInputDate(now);
-                        $("#dtpWriteDate input").val(Today);                        
-                    }
-                    CalWriteDate();
-                }
-               
-            }
-            //日報
-            if (i == 2) {
-                $("input[name='rdoReportClass1']").prop('checked', false);
-                if (ApplyType1 == true) {//提前
-                    $("#WriteDate").show();
-                    if ($("#dtpWriteDate input").val() == "") {
-                        var now = new Date();
-                        var Today = formatInputDate(now);
-                        $("#dtpWriteDate input").val(Today);
-                    }
-
-                }
-                if (ApplyType2 == true) {//遞延
-                    var now = new Date();
-                    var Today = formatInputDate(now);
-                    $("#dtpDeferDateS input").val(Today);
-                    $("#dtpDeferDateE input").val(Today);
-                    $("#DeferDate").show();
-                    $("#Note").show();
-                }            
-            }
-            var ApplyTypeName = $("input[name='rdoReportClass" + i.toString() + "']")[0].nextSibling.outerText;
-
-            $("div[id=txtReportClass]").find('input').val(i.toString());
-            $("div[id=txtReportClassName]").find('input').val(ApplyTypeName);
-            break;
-        }
-    }
-    //預防申請類型全部都取消勾選,將申請種類恢復原狀
-    if (val == "") {
-        $("div[id=txtReportClass]").find('input').val('');
-        $("div[id=txtReportClassName]").find('input').val('');
-    }
-    $("div[id=txtApplyScript]").find('textarea').val('');
-    return val;
-}
-function CalWriteDate() {
-    currentDate = new Date($("#dtpWriteDate input").val());
-    var currentYear = currentDate.getFullYear();
-    firstDayOfYear = new Date(currentYear, 0, 1);
-    firstDayOfWeek = firstDayOfYear.getDay();
-    daysPassed = Math.floor((currentDate - firstDayOfYear) / (24 * 60 * 60 * 1000)) + 1;
-    currentWeek = Math.ceil((daysPassed + firstDayOfWeek) / 7);
-    $("div[id=lblWriteDateWeek]").find('span')[0].innerText = currentWeek.toString();
-    $("div[id=txtWriteDateWeek]").find('input').val(currentWeek.toString());
-
-    var currentDay = currentDate.getDay();
-
-    var daysToSubtract = currentDay === 0 ? 0 : currentDay;
-    var firstSunday = new Date(currentDate);
-    firstSunday.setDate(currentDate.getDate() - daysToSubtract);
-
-    var year = firstSunday.getFullYear();
-    var month = firstSunday.getMonth() + 1;
-    var day = firstSunday.getDate();
-    $("div[id=lblWriteDateInterval]").find('span')[0].innerText = year + "/" + month + "/" + day;
-
-    var daysToAdd = currentDay === 6 ? 0 : 6 - currentDay;
-    var lastSaturday = new Date(currentDate);
-    lastSaturday.setDate(currentDate.getDate() + daysToAdd);
-
-    var year = lastSaturday.getFullYear();
-    var month = lastSaturday.getMonth() + 1;
-    var day = lastSaturday.getDate();
-    $("div[id=lblWriteDateInterval]").find('span')[0].innerText = $("div[id=lblWriteDateInterval]").find('span')[0].innerText + " ~ " + year + "/" + month + "/" + day;
-    $("div[id=txtWriteDateInterval]").find('input').val($("div[id=lblWriteDateInterval]").find('span')[0].innerText);
-}
-function WriteDateChange(val, str, el) {
-
-    if (val == "") {
-        var now = new Date();
-        var Today = formatInputDate(now);
-        $("#dtpWriteDate input").val(Today);
-        currentDate = now;
-    }
-    else {
-        currentDate = new Date(val);
-    }
-    if ($("input[name='rdoReportClass1']")[0].checked == true || $("div[id=txtReportClass]").find('input').val()=='1') {
-        var currentYear = currentDate.getFullYear();
-        firstDayOfYear = new Date(currentYear, 0, 1);
-        firstDayOfWeek = firstDayOfYear.getDay();
-        daysPassed = Math.floor((currentDate - firstDayOfYear) / (24 * 60 * 60 * 1000)) + 1;
-        currentWeek = Math.ceil((daysPassed + firstDayOfWeek) / 7);
-        $("div[id=lblWriteDateWeek]").find('span')[0].innerText = currentWeek.toString();
-        $("div[id=txtWriteDateWeek]").find('input').val(currentWeek.toString());
-
-        var currentDay = currentDate.getDay();
-
-        var daysToSubtract = currentDay === 0 ? 0 : currentDay;
-        var firstSunday = new Date(currentDate);
-        firstSunday.setDate(currentDate.getDate() - daysToSubtract);
-
-        var year = firstSunday.getFullYear();
-        var month = firstSunday.getMonth() + 1;
-        var day = firstSunday.getDate();
-        $("div[id=lblWriteDateInterval]").find('span')[0].innerText = year + "/" + month + "/" + day;
-
-        var daysToAdd = currentDay === 6 ? 0 : 6 - currentDay;
-        var lastSaturday = new Date(currentDate);
-        lastSaturday.setDate(currentDate.getDate() + daysToAdd);
-
-        var year = lastSaturday.getFullYear();
-        var month = lastSaturday.getMonth() + 1;
-        var day = lastSaturday.getDate();
-        $("div[id=lblWriteDateInterval]").find('span')[0].innerText = $("div[id=lblWriteDateInterval]").find('span')[0].innerText + " ~ " + year + "/" + month + "/" + day;
-        $("div[id=txtWriteDateInterval]").find('input').val($("div[id=lblWriteDateInterval]").find('span')[0].innerText);
-    }
 }
 function formatInputDate(date) {
     var year = date.getFullYear();
@@ -360,68 +197,61 @@ function formatInputDate(date) {
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
-function GetFormatDate(val, stre, el) {
-    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
-    return false;
-}
 function ApproveShowUI() {
-    $("input[name='rdoApplyType1']").next().css("vertical-align", "bottom");
-    $("input[name='rdoApplyType2']").next().css("vertical-align", "bottom");
-    $("input[name='rdoReportClass1']").next().css("vertical-align", "bottom");
-    $("input[name='rdoReportClass2']").next().css("vertical-align", "bottom");
 
-    var ApplyType = agent.FormTablesByName.frm093.Rows[0].ApplyType;
-    var ReportClass = agent.FormTablesByName.frm093.Rows[0].ReportClass;
-    var WriteDateTemp = agent.FormTablesByName.frm093.Rows[0].WriteDate;
-    var DeferDateSTemp = agent.FormTablesByName.frm093.Rows[0].DeferDateS;
-    var DeferDateETemp = agent.FormTablesByName.frm093.Rows[0].DeferDateE;
-    var specificDate = new Date(WriteDateTemp);
-    var WriteDate = formatInputDate(specificDate);
-
-    var DeferS = new Date(DeferDateSTemp);
-    var DeferDateS = formatInputDate(DeferS);
-    var DeferE = new Date(DeferDateETemp);
-    var DeferDateE = formatInputDate(DeferE);
-    $("#WriteDate").hide();
-    $("#WriteDateWeek").hide();
-    $("#WriteDateInterval").hide();
-    $("#DeferDate").hide();
-    if (ApplyType == '1') {
-        $("input[name='rdoApplyType1']").prop('checked', true);
-        $("#WriteDate").show();
-
-        if (ReportClass == '1') {
-
-        $("#WriteDateWeek").show();
-        $("#WriteDateInterval").show();
-        }
-
-        $("div[id=lblWriteDate]").find('span')[0].innerText = WriteDate;
+    var SleaveDate = agent.FormTablesByName.FRM093.Rows[0].SleaveDate;
+    if (typeof (SleaveDate) != "undefined") {
+        var SleaveDateTemp = SleaveDate.split(" ");
+        var SleaveTimeTemp = SleaveDateTemp[1].split(":");
+        $("div[id=lblSleaveDate]").find('span')[0].innerText = SleaveDateTemp[0].replaceAll('-', '/') + " " + SleaveTimeTemp[0] + ":" + SleaveTimeTemp[1];
     }
-    else {
-        $("input[name='rdoApplyType2']").prop('checked', true);
 
-        if (ReportClass == '2') {
-            $("#Note").show();
-            $("#DeferDate").show();
-            $("#ReportClass2").hide();
-            $("div[id=lblDeferDate]").find('span')[0].innerText = DeferDateS + " ~ " + DeferDateE;
-        }
-        else {
+    var EleaveDate = agent.FormTablesByName.FRM093.Rows[0].EleaveDate;
+    if (typeof (EleaveDate) != "undefined") {
+        var EleaveDateTemp = EleaveDate.split(" ");
+        var EleaveTimeTemp = EleaveDateTemp[1].split(":");
+        $("div[id=lblEleaveDate]").find('span')[0].innerText = EleaveDateTemp[0].replaceAll('-', '/') + " " + EleaveTimeTemp[0] + ":" + EleaveTimeTemp[1];
 
+    }
+    
+
+}
+function TimeUpdate(data) {
+    debugger;
+    var Sleavetime = "";
+    var Eleavetime = "";
+    var Sleavedate = $("#dtpSleaveDate input").val();
+    var Eleavedate = $("#dtpEleaveDate input").val();
+    txtSleaveTimeH = $("#txtSleaveTimeH").find('select option:selected').text();
+    txtSleaveTimeM = $("#txtSleaveTimeM").find('select option:selected').text();
+    if (txtSleaveTimeH != '' && txtSleaveTimeM != '') {
+        Sleavetime = Sleavedate+" "+txtSleaveTimeH + ":" + txtSleaveTimeM + ":00";
+    }
+    txtEleaveTimeH = $("#txtEleaveTimeH").find('select option:selected').text();
+    txtEleaveTimeM = $("#txtEleaveTimeM").find('select option:selected').text();
+    if (txtEleaveTimeH != '' && txtEleaveTimeM != '') {
+        Eleavetime = Eleavedate+" "+txtEleaveTimeH + ":" + txtEleaveTimeM + ":00";
+    }
+
+    data.FormData.FRM093.SleaveDate = Sleavetime;
+    data.FormData.FRM093.EleaveDate = Eleavetime;
+}
+function AbsChange(val, str, el) {
+    //var selectval = $(el).parent().find('select option:selected').val();
+    var selecttext = $(el).parent().find('select option:selected').text();
+    return selecttext;
+}
+function atcClassNoChange(e, row, text) {
+    debugger;
+    if (row != null) {
+        $('#ClassStyle').css('margin', '0 0 0 0');
+        $('#lblClassNo').text('');
+        $('#hidIsReportToChairman input').val('0');
+        if (row.ISREPORTTOCHAIRMAN == 'True') {
+            $('#lblClassNo').text(validateMsg['IsReportToChairman']);
+            $('#ClassStyle').css('margin', '0 0 1% 0');
+            $('#hidIsReportToChairman input').val('1');
         }
-    }
-    if (ReportClass == '1') {
-        $("input[name='rdoReportClass1']").prop('checked', true);
-    }
-    else {
-        $("input[name='rdoReportClass2']").prop('checked', true);
     }
 
 }
-
-
-
-
-
-
