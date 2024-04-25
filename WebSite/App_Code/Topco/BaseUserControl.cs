@@ -123,6 +123,7 @@ public class BaseUserControl : System.Web.UI.UserControl
     {
         var cocode = _tamSrv.LoginUser.CoCode;
         var userid = _tamSrv.LoginUser.UserID;
+        var lang = _tamSrv.LoginUser.Language;
 
         if (!string.IsNullOrEmpty(CoCode) && CoCode != cocode) cocode = CoCode;
 
@@ -141,6 +142,7 @@ public class BaseUserControl : System.Web.UI.UserControl
 
         _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
         if(string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
     }
 
     private void SetPageLangs()
