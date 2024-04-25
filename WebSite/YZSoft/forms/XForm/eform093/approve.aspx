@@ -32,7 +32,11 @@
         lblDeferNote1.InnerText = PageLangs.Get("eform093_Desc", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform093_DeferNote1", "1.除公假之外，請附加請假當日的「請假卡」電子表單。");
         lblDeferNote3.InnerText = PageLangs.Get("eform093_DeferNote2", "2.此表單僅供「教育訓練課程」請假專用，上班出勤如需請假，請依公司規定填寫EIP「請假卡」。");
-
+        hidAbsCode.XDataBind = hidAbsCode.GetBPMBindingString(masterTable);
+        hidClassNo.XDataBind = hidClassNo.GetBPMBindingString(masterTable);
+        
+        hidIsReportToChairman.XDataBind = hidIsReportToChairman.GetBPMBindingString(masterTable);
+        hidIsReportToChairman.HiddenExpress = string.Format("javascript('IsReportToChairmanTransfer',{0})", hidIsReportToChairman.XDataBind);
         uctClassName.XDataBind = uctClassName.GetBPMBindingString(masterTable);
         uctAbsName.XDataBind = uctAbsName.GetBPMBindingString(masterTable);
         hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
@@ -70,7 +74,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?2023143004"></script>
+    <script src="../../scripts/eForm/eform093.js?20231430044445"></script>
 </head>
 <body>
     <form runat="server">
@@ -132,7 +136,9 @@
                             <uc3:ucHtmlText ID="uctReason" runat="server" />
                         </div>
                     </div>
-
+                     <aspxform:XTextBox ID="hidAbsCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidClassNo" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidIsReportToChairman" runat="server" ></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

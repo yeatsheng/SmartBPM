@@ -3,6 +3,7 @@
         TimeUpdate(data);
         if (!validation(data)) return false;
     }
+    debugger;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm093.ashx?method=DoTransaction', data['FormData']);
@@ -254,4 +255,13 @@ function atcClassNoChange(e, row, text) {
         }
     }
 
+}
+function IsReportToChairmanTransfer(val, str, el) {
+    debugger;
+    var IsReportToChairman = $(el).find('input').val();
+    $(el).find('input').val("0");
+    if (IsReportToChairman == "true") {
+        $(el).find('input').val("1");
+    } 
+    return true;
 }

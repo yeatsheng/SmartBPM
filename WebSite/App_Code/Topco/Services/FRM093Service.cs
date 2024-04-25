@@ -61,7 +61,7 @@ public class FRM093Service
             foodchainuserlist.Add(chairman);
 
         //上呈集團董事長勾選需要(Y)：加簽該集團董事長
-        if (formData.FRM093.IsReportToChairman.Equals("true"))
+        if (formData.FRM093.IsReportToChairman.Equals("1"))
         {
             foodchainuserlist.Add(groupChairman);
         }
