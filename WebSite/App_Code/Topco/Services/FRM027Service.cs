@@ -165,13 +165,13 @@ public class FRM027Service
         var nextUsers = string.Join(";", Users.ToArray());
 
 
-        System.Diagnostics.Stopwatch sw4 = new System.Diagnostics.Stopwatch();
-        sw4.Reset();
-        sw4.Start();
-        var Users1 = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo);
-        sw4.Stop();
-        string time4 = (sw4.Elapsed.TotalMilliseconds / 1000).ToString();
-        _logSrv.Log(LogLevel.Information, "GetFoodChainAllUsers(s)NoToList:" + time4);
+        //System.Diagnostics.Stopwatch sw4 = new System.Diagnostics.Stopwatch();
+        //sw4.Reset();
+        //sw4.Start();
+        //var Users1 = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo);
+        //sw4.Stop();
+        //string time4 = (sw4.Elapsed.TotalMilliseconds / 1000).ToString();
+        //_logSrv.Log(LogLevel.Information, "GetFoodChainAllUsers(s)NoToList:" + time4);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         sw1.Stop();
