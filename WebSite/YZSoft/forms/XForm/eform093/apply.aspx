@@ -34,6 +34,7 @@
         hidAbsName.Express = string.Format("javascript('AbsChange',{0})", ddlAbsCode.XDataBind);
         txtReason.XDataBind = txtReason.GetBPMBindingString(masterTable);
         hidIsReportToChairman.XDataBind = hidIsReportToChairman.GetBPMBindingString(masterTable);
+        hidIsReportToChairman.HiddenExpress = string.Format("javascript('IsReportToChairmanTransfer',{0})", hidIsReportToChairman.XDataBind);
         hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
         hidEleaveDate.XDataBind = hidEleaveDate.GetBPMBindingString(masterTable);
         //-----課程名稱------
@@ -109,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?2302315235423603533334333335243052334523"></script>
+    <script src="../../scripts/eForm/eform093.js?20240426001"></script>
 </head>
 <body>
     <form runat="server">

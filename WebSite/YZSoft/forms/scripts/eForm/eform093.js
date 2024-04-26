@@ -3,7 +3,6 @@
         TimeUpdate(data);
         if (!validation(data)) return false;
     }
-    debugger;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm093.ashx?method=DoTransaction', data['FormData']);
@@ -23,7 +22,6 @@
     return true;
 }
 function validation(data) {
-    debugger;
     var result = true;
     var msg = '';
     var frm093 = data['FormData']['FRM093'];
@@ -64,27 +62,27 @@ function validation(data) {
         $('#dtpEleaveDate').focus();
         return false;
     }
+    var Sleavedate = $("#dtpSleaveDate input").val();
     txtSleaveTimeH = $("#txtSleaveTimeH").find('select option:selected').text();
     txtSleaveTimeM = $("#txtSleaveTimeM").find('select option:selected').text();
-    if (txtSleaveTimeH == '' || txtSleaveTimeM == '') {
+    if (Sleavedate =='' ||txtSleaveTimeH == '' || txtSleaveTimeM == '') {
         msg += validateMsg['NoSleaveDateValue'] + '\n';
         $("label[id=lblSleaveDateTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         $('#dtpSleaveDate').focus();
         return false;
     }
+    var Eleavedate = $("#dtpEleaveDate input").val();
     txtEleaveTimeH = $("#txtEleaveTimeH").find('select option:selected').text();
     txtEleaveTimeM = $("#txtEleaveTimeM").find('select option:selected').text();
-    if (txtEleaveTimeH == '' || txtEleaveTimeM == '') {
+    if (Eleavedate=='' ||txtEleaveTimeH == '' || txtEleaveTimeM == '') {
         msg += validateMsg['NoEleaveDateValue'] + '\n';
         $("label[id=lblEleaveDateTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         $('#dtpEleaveDate').focus();
         return false;
     }
-    if (frm093['SleaveDate'] != '' && frm093['EleaveDate'] != '') {
-        var Sleavedate = $("#dtpSleaveDate input").val();
-        var Eleavedate = $("#dtpEleaveDate input").val();
+     
         var specificDateS = new Date(Sleavedate);
         var specificDateE = new Date(Eleavedate);
         specificDateS.setHours(0, 0, 0, 0);
@@ -110,7 +108,7 @@ function validation(data) {
            
         }
       
-    }
+    
    
     if (frm093['Reason'] == '' || frm093['Reason'].trim().length == 0) {
         msg += validateMsg['NoReasonValue'] + '\n';
@@ -122,7 +120,6 @@ function validation(data) {
     return result;
 }
 function ApplyShowUI() {
-    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
     if ($("#dtpSleaveDate input").val() == "") {
@@ -185,7 +182,7 @@ function ApplyShowUI() {
 
     }
     var IsReportToChairman=$('#hidIsReportToChairman input').val();
-    if (IsReportToChairman == 'true') {
+    if (IsReportToChairman == '1') {
         $('#lblClassNo').text(validateMsg['IsReportToChairman']);
         $('#ClassStyle').css('margin', '0 0 1% 0');
     }
@@ -218,7 +215,6 @@ function ApproveShowUI() {
 
 }
 function TimeUpdate(data) {
-    debugger;
     var Sleavetime = "";
     var Eleavetime = "";
     var Sleavedate = $("#dtpSleaveDate input").val();
@@ -238,12 +234,10 @@ function TimeUpdate(data) {
     data.FormData.FRM093.EleaveDate = Eleavetime;
 }
 function AbsChange(val, str, el) {
-    //var selectval = $(el).parent().find('select option:selected').val();
     var selecttext = $(el).parent().find('select option:selected').text();
     return selecttext;
 }
 function atcClassNoChange(e, row, text) {
-    debugger;
     if (row != null) {
         $('#ClassStyle').css('margin', '0 0 0 0');
         $('#lblClassNo').text('');
@@ -257,7 +251,6 @@ function atcClassNoChange(e, row, text) {
 
 }
 function IsReportToChairmanTransfer(val, str, el) {
-    debugger;
     var IsReportToChairman = $(el).find('input').val();
     $(el).find('input').val("0");
     if (IsReportToChairman == "true") {

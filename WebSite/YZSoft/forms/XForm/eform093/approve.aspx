@@ -42,18 +42,16 @@
         hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
         hidEleaveDate.XDataBind = hidEleaveDate.GetBPMBindingString(masterTable);
         uctReason.XDataBind = uctReason.GetBPMBindingString(masterTable);
-        //hidIsReportToChairman.XDataBind = hidIsReportToChairman.GetBPMBindingString(masterTable);
         if(formData.FRM093.IsReportToChairman.Equals("true"))
         {
             lblClassNo.InnerText = PageLangs.Get("eform093_Validate_ImportantClass", "【重大活動，需簽核至董事長】");
         }
         var bpStation = GetBPstation();
-        //uceFormApply.HasReportTo = true;
+        //顯示上呈按鈕
         if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM093.IsReportToChairman.Equals("true"))
         {
             uceFormApply.HasReportTo = true;
         }
-        //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
             uceFormComment.Visible = false;
@@ -74,7 +72,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?20231430044445"></script>
+    <script src="../../scripts/eForm/eform093.js?20240426001"></script>
 </head>
 <body>
     <form runat="server">
