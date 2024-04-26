@@ -44,30 +44,29 @@ public class FRM093Service
         var nextUser = "";
         var nextUsers = "";
         var nextUsersList = new List<string>();
-        var bpChainId = "supers-0";//董事長
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
+        var bpChainId = "supers-6";//部經理
+        var chairman = "";
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var appendUserId = "";
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
 
-        //撈取原本要簽核的人
-        var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-        List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
-
-        //若最後簽核人非該公司董事長角色，加簽該公司董事長角色
-        if (foodchainuserlist.LastOrDefault() != chairman)
-            foodchainuserlist.Add(chairman);
-
-        //上呈集團董事長勾選需要(Y)：加簽該集團董事長
-        if (formData.FRM093.IsReportToChairman.Equals("1"))
+        //需要簽核至董事長
+        if (formData.FRM093.IsReportToChairman.Equals("1")|| formData.FRM093.IsReportToChairman.Equals("true"))
         {
-            foodchainuserlist.Add(groupChairman);
+            bpChainId = "supers-0";//董事長
+            chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
+           
+        }
+        //撈取原本要簽核的人
+        var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
+        if (chairman!="")
+        {
+            foodchainuserlist.Add(chairman);
         }
 
-
-        //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
+        ////將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
         {
             foodchainuserlist.RemoveAll(x => x == groupChairman);
@@ -98,13 +97,6 @@ public class FRM093Service
             {
                 nextUsersList.Add(nextUser);
             }
-        }
-        //上面已跑完原本簽核流程和策略長室流程，準備下面的條件判斷
-        //若表單公司 = J10 or J17 且 下一位簽核人為董事長(就是簽核人有包含董事長的意思)
-        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J17")) && nextUsersList.Contains(chairman))
-        {
-            // 下一位簽核人改為空 
-            nextUsersList.RemoveAll(x => x == chairman);
         }
 
         //然後將簽核人list做重複過濾
@@ -159,7 +151,7 @@ public class FRM093Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT ClassName, FORMAT(ClassDateS, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateS , FORMAT(ClassDateE, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateE, id, IsReportToChairman,StartDateTime,EndDateTime FROM TOPCO_BPM.dbo.Conference
+            var sql = string.Format(@"SELECT ClassName, FORMAT(ClassDateS, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateS , FORMAT(ClassDateE, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateE, id, IsReportToChairman,StartDateTime,EndDateTime FROM TOPCO.dbo.Conference
                                     WHERE GETDATE() BETWEEN Convert(nvarchar(10), StartDateTime, 112 ) AND Convert(nvarchar(10), EndDateTime, 112 )");
             dt = ee.ExecuteDataTable(sql);
         }
