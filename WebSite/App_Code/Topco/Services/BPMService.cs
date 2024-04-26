@@ -1,11 +1,13 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Caching;
 using System.Web.Security;
 using System.Xml;
 using Topco.DAL.Services.DB;
@@ -286,7 +288,7 @@ public class BPMService
             var IsCosignByAdd = false;
             bool.TryParse(nodeIsCosignByAdd.InnerText, out IsCosignByAdd);
             nodeIsCosignByAdd.InnerText = Convert.ToString(IsCosignByAdd).ToLower();
-        } 
+        }
         #endregion
 
         var json = JsonConvert.SerializeXmlNode(doc);
@@ -310,6 +312,7 @@ public class BPMService
     {
         if (string.IsNullOrEmpty(tid)) return string.Empty;
 
+        _logSrv.Log(LogLevel.Information, string.Format("開始 GetJsonFormData:{0}", tid));
         var json = string.Empty;
         var props = typeof(T).GetProperties();
         var sql = "select * from {0} where TaskID = @TaskID";
@@ -323,7 +326,9 @@ public class BPMService
                 var propName = prop.Name;
                 var propTypeName = prop.PropertyType.Name;
                 var qSql = string.Format(sql, propName);
+                _logSrv.Log(LogLevel.Information, string.Format("開始抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var data = ee.Query<dynamic>(qSql, sqlParams);
+                _logSrv.Log(LogLevel.Information, string.Format("結束抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
 
                 if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
@@ -333,7 +338,7 @@ public class BPMService
         }
 
         json = "{" + json + "}";
-
+        _logSrv.Log(LogLevel.Information, string.Format("結束 GetJsonFormData:{0}", tid));
         return json;
     }
     /// <summary>
@@ -397,13 +402,21 @@ public class BPMService
 
         try
         {
-            using (var conn = _bpmClientSrv.GetConnection())
-            {
-                var task = new BPMTask();
-                task.Open(conn, taskId);
+            var cache = HttpRuntime.Cache;
+            var cacheKey = string.Format("ProcessName_{0}", taskId);
 
-                return task.ProcessName;
+            if (cache.Get(cacheKey) == null)
+            {
+                using (var conn = _bpmClientSrv.GetConnection())
+                {
+                    var task = new BPMTask();
+                    task.Open(conn, taskId);
+
+                    cache.Insert(cacheKey, task.ProcessName, null, DateTime.Now.AddMinutes(3), Cache.NoSlidingExpiration);
+                }
             }
+
+            return Convert.ToString(cache.Get(cacheKey));
         }
         catch (Exception ex)
         {
@@ -557,7 +570,7 @@ public class BPMService
         }
         catch (Exception ex)
         {
-            _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));            
+            _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));
         }
         return false;
     }

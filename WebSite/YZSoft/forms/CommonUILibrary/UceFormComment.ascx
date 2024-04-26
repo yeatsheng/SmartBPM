@@ -6,20 +6,6 @@
         <%= PageLangs.Get("EForm_Comment","意見") %>
     </div>
     <div class="col-10 ContentB BrText">
-        <textarea id="txtComment" class="w-100 d-block" style="height:80px" runat="server"></textarea>
+        <textarea id="txtComment" class="w-100 d-block" style="height: 80px" runat="server"></textarea>
     </div>
 </div>
-
-<script type="text/javascript">
-    $('#<%= txtComment.ClientID %>').on('change', function (e) {
-        var doms = window.parent.document.getElementsByTagName('textarea');
-        if (doms.length > 0) {
-            doms[doms.length - 1].value = $(this).val();
-        }
-    });
-    TOPCO.FnsReady.push(function () {        
-        if (agent.urlParams.tid === undefined) {
-            $('#<%= divComment.ClientID %>').hide();
-        }
-    });
-</script>

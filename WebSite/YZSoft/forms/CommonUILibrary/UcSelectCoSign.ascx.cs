@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Topco.Utility.Services;
 
 public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserControl
 {
@@ -34,6 +35,7 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     public int ColSize { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "SelectCoSign")) // 嵌入js
         {
 
@@ -66,13 +68,14 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
         chkIsCosignByAdd.XDataBind = chkIsCosignByAdd.GetBPMBindingString("APP_EFORM_COMMON");
         chkIsCosignByAdd.Text = PageLangs.Get("EForm_CoSign_Remark_1", "依會簽人員選擇順序進行簽核");
 
-        if(DialogSource != null && DialogSource.Any())
+        if (DialogSource != null && DialogSource.Any())
         {
             lbSource.DataSource = DialogSource;
             lbSource.DataBind();
-            
-            Page.ClientScript.RegisterClientScriptBlock(this.GetType(),"coSignDialogJson",string.Format("<script type=\"text/javascript\">var coSignDialogData=JSON.parse('{0}');</script>", JsonConvert.SerializeObject(DialogSource)));
+
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "coSignDialogJson", string.Format("<script type=\"text/javascript\">var coSignDialogData=JSON.parse('{0}');</script>", JsonConvert.SerializeObject(DialogSource)));
         }
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 }
 

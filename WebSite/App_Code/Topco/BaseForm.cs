@@ -220,6 +220,7 @@ public class BaseForm : System.Web.UI.Page
 
     protected override void OnPreRenderComplete(EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm OnPreRenderComplete:{0}", tid));
         if (!HasPermission)
         {
             ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
@@ -292,8 +293,12 @@ public class BaseForm : System.Web.UI.Page
             }
         };
 
-        _wamSrv.SaveWA(waData);
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SaveWALog:{0}", tid));
+        //_wamSrv.SaveWA(waData);
         _wamSrv.SaveWALog(waData);
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SaveWALog:{0}", tid));
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm OnPreRenderComplete:{0}", tid));
     }
 
     protected override void OnPreInit(EventArgs e)
@@ -309,44 +314,37 @@ public class BaseForm : System.Web.UI.Page
 
     private void SetLoginUser()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SetLoginUser:{0}", tid));
+
+        var cocode = _tamSrv.LoginUser.CoCode;
+        var userid = _tamSrv.LoginUser.UserID;
+        var request = new YZRequest(Context);
+        var reqCoCode = request.GetString("cocode", string.Empty);
+        var lang = _tamSrv.LoginUser.Language;
+
+        if (!string.IsNullOrEmpty(reqCoCode)) cocode = reqCoCode;
+        if (!string.IsNullOrEmpty(did))
         {
-            if (!_tamSrv.IsAuthenticated(ee)) return;
-
-            if (_tamSrv.LoginUser == null)
-            {
-                throw new Exception("查無人事資料");
-            }
-
-            var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
-            
-            did = request.GetString("did", string.Empty);
-            if (!string.IsNullOrEmpty(did))
-            {
-                var baseFormData = GetFormData<BaseFormData>();
-                if(baseFormData.APP_EFORM_COMMON.Cocode == _tamSrv.LoginUser.CoCode)
-                {
-                    _loginUserVM = _tamSrv.LoginUser;
-                    return;
-                }
-
-                _loginUserVM = _tamSrv.GetUserProfile(ee, baseFormData.APP_EFORM_COMMON.Cocode, _tamSrv.LoginUser.UserID);
-                return;
-            }
-
-            if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
-            {
-                _loginUserVM = _tamSrv.LoginUser;
-                return;
-            }
-
-            _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
-
-            if (_loginUserVM.CoCode != reqCoCode) _loginUserVM.CoCode = reqCoCode;
-
-            return;
+            var baseFormData = GetFormData<BaseFormData>();
+            cocode = baseFormData.APP_EFORM_COMMON.Cocode;
         }
+
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("{0}-{1}", cocode, userid);
+        if (cache.Get(cacheKey) == null)
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var cacheData = _tamSrv.GetUserProfile(ee, cocode, userid);
+                if (cacheData != null)
+                    cache.Insert(cacheKey, cacheData, null, DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
+            }
+        }
+
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if (string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
     }
     /// <summary>
     /// 是否顯示表單送件後彈跳訊息
@@ -398,7 +396,7 @@ public class BaseForm : System.Web.UI.Page
     private void SetPageLangs()
     {
         if (LoginUser == null) return;
-
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SetPageLangs:{0}", tid));
         var query = new LangQueryModel
         {
             ProjName = "BPM",
@@ -409,11 +407,12 @@ public class BaseForm : System.Web.UI.Page
         var cache = HttpRuntime.Cache;
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
 
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
         if (PageLangs == null) PageLangs = new Dictionary<string, string>();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetPageLangs:{0}", tid));
     }
     /// <summary>
     /// 取得表單相關資料(Json)
