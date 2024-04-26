@@ -1,5 +1,5 @@
 ﻿function applyDoTransaction(data, action) {
-
+    var startTime = performance.now();
     var frm027 = data['FormData']['FRM027'];
 
     TOPCO.tempData = data;
@@ -59,8 +59,17 @@
         var BatchProductNo = $('#hidBatchProductNo').val();
         if (BatchProductNo.trim().length > 0 && BatchProductNo == frm027['ProductNo']) frm027['ProductNo'] = '';
     }
+    var loadTime = performance.now() - startTime;
+    console.log('網頁載入時間：', loadTime/1000, '毫秒');
+
+    var startTime1 = performance.now();
 
     var resultData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=DoTransaction', data['FormData']);
+    var loadTime = performance.now() - startTime1;
+    console.log('網頁載入時間：', loadTime / 1000, '秒');
+    TOPCO.log(TOPCO.LogLevel.Information, 'eForm027_handler載入時間:'+ loadTime / 1000+ '秒');
+
+    var startTime2 = performance.now();
 
     if (resultData == null) {
         return false;
@@ -73,7 +82,8 @@
             TOPCO.setFormValue('FRM027', key, val);
         }
     }
-
+    var loadTime = performance.now() - startTime2;
+    console.log('網頁載入時間：', loadTime / 1000, '毫秒');
     return true;
 }
 ////2023.09.01 追加FINISH抄寫功能
@@ -1122,3 +1132,28 @@ function setReturnSteps(allowedValues, selectedValues) {
     });
 
 } 
+
+
+
+
+//呼叫API取得資料並變更autoComplete資料來源 2024 test 測試區塊
+function initAtcAsNoSource() {
+    //initAutocomplete();
+    try {
+        //var checkTTDB = $('#hidTTType').val();
+        var Proj_Name = 'FRM027'
+        var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+        var AtcPostData = {
+            CoCode: YZSoft.LoginUser.CoCode,
+            cacheName: atcAsNoCacheName,
+            CurrentPage: "1",
+            PageSize:15,
+            AsNoData: null
+        };
+        TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcProduct', AtcPostData);//更換autoComplete data 
+    } catch (e) {
+        var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+
+}

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Runtime.Remoting.Messaging;<%@ WebHandler Language = "C#" Class="eForm027" %>
 
 using System;
@@ -13,6 +15,7 @@ using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 using System.Data;
+using Newtonsoft.Json.Linq;
 
 public class eForm027 : YZServiceHandler
 {
@@ -242,6 +245,16 @@ public class eForm027 : YZServiceHandler
         return new { checkType };
     }
     #endregion
+     
+    //autoComplete呼叫serivce重新取得來源資料
+    public void initAtcProduct(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcProductResult AtcAsNoResult = yzReq.GetFromPostData<AtcProductResult>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetProductNoDataNew(AtcAsNoResult.CoCode, "",AtcAsNoResult.CurrentPage,AtcAsNoResult.PageSize);
+        HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
+    }
+     
 
 }
-
