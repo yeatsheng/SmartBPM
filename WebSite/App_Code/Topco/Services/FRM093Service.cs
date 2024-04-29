@@ -45,27 +45,31 @@ public class FRM093Service
         var nextUsers = "";
         var nextUsersList = new List<string>();
         var bpChainId = "supers-6";//部經理
-        var chairman = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var bpchainnextuser = "";
-
+        //需要簽核至總經理
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("H") || formData.APP_EFORM_COMMON.Cocode.Equals("H01"))
+        {
+            bpChainId = "supers-3";//總經理
+        }
         //需要簽核至董事長
         if (formData.FRM093.IsReportToChairman.Equals("1")|| formData.FRM093.IsReportToChairman.Equals("true"))
         {
             bpChainId = "supers-0";//董事長
-            chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
-           
         }
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
-        if (chairman!="")
-        {
-            foodchainuserlist.Add(chairman);
-        }
 
+        //需要簽核至董事長時,若最後簽核人非該公司董事長角色，加簽該公司董事長角色
+        if (bpChainId.Equals("supers-0"))
+        {
+            if (foodchainuserlist.LastOrDefault() != chairman)
+                foodchainuserlist.Add(chairman);
+        }
         ////將撈取的人重新排序，這作法為了確保集董在最後一個簽核
         if (foodchainuserlist.Contains(groupChairman))
         {

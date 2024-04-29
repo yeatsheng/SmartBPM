@@ -242,7 +242,7 @@ function atcClassNoChange(e, row, text) {
         $('#ClassStyle').css('margin', '0 0 0 0');
         $('#lblClassNo').text('');
         $('#hidIsReportToChairman input').val('0');
-        if (row.ISREPORTTOCHAIRMAN == 'True') {
+        if (row.ISREPORTTOCHAIRMAN.toString().toLowerCase() == 'true') {
             $('#lblClassNo').text(validateMsg['IsReportToChairman']);
             $('#ClassStyle').css('margin', '0 0 1% 0');
             $('#hidIsReportToChairman input').val('1');

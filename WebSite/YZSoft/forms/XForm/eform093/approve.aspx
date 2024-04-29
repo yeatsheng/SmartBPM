@@ -48,7 +48,7 @@
         }
         var bpStation = GetBPstation();
         //顯示上呈按鈕
-        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM093.IsReportToChairman.Equals("true"))
+        if (FormSetting.IsShowReportTo && bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM093.IsReportToChairman.Equals("true"))
         {
             uceFormApply.HasReportTo = true;
         }
@@ -72,7 +72,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?20240426001"></script>
+    <script src="../../scripts/eForm/eform093.js?20240429001"></script>
 </head>
 <body>
     <form runat="server">
