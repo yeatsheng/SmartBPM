@@ -1,4 +1,5 @@
 ﻿using BPM;
+using BPM.Client;
 using iTextSharp.text.pdf.parser;
 using Newtonsoft.Json;
 using System;
@@ -31,6 +32,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
+    public readonly SettingService _settingSrv;
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -189,6 +191,10 @@ public class BaseForm : System.Web.UI.Page
             _erpFormInstID = value;
         }
     }
+    /// <summary>
+    /// 表單共用設定檔
+    /// </summary>
+    public FormSettingModel FormSetting { get; set; }
 
     public BaseForm()
     {
@@ -201,6 +207,7 @@ public class BaseForm : System.Web.UI.Page
         _wamSrv = new WAMService(Context);
         _bpmSrv = new BPMService(_dbSrv);
         _commonLangs = new Dictionary<string, string>();
+        _settingSrv = new SettingService(Context);
 
         SetPageLangs();
 
@@ -216,6 +223,7 @@ public class BaseForm : System.Web.UI.Page
             erpFormInstID = spiltSn.LastOrDefault();
             erpDocType = spiltSn[1];
         }
+        FormSetting = _settingSrv.GetFormSetting(PageName);
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
