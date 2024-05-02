@@ -12,6 +12,8 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using System.Collections.Generic;
+using System.Threading;
+using BPM.Client;
 /// <summary>
 /// FRM027Service 的摘要描述
 /// </summary>
@@ -640,7 +642,7 @@ public class FRM027Service
     /// <returns></returns>
     public DataTable GetProductNoData(string cocode, string itemNo)
     {
-       
+
         System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
         sw1.Reset();
         sw1.Start();
@@ -680,7 +682,7 @@ public class FRM027Service
     /// <param name="CurrentPage"></param>
     /// <param name="PageSize"></param>
     /// <returns></returns>
-    public DataTable GetProductNoDataNew(string cocode, string itemNo,int CurrentPage, int PageSize)
+    public DataTable GetProductNoDataNew(string cocode, string itemNo, int CurrentPage, int PageSize)
     {
         System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
         sw1.Reset();
@@ -692,7 +694,7 @@ public class FRM027Service
             {
                 cocode = cocode,
                 itemno = itemNo,
-                currentPage= CurrentPage,
+                currentPage = CurrentPage,
                 pageSize = PageSize
             };
 
@@ -702,10 +704,10 @@ public class FRM027Service
                 left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
                 where a.cocode =:cocode
                                     ");
-            if (!string.IsNullOrEmpty(itemNo))
-            {
-                sql += " and a.itemno like '%'||:itemno||'%'";
-            }
+            //if (!string.IsNullOrEmpty(itemNo))
+            //{
+            //    sql += " and a.itemno like '%'||:itemno||'%'";
+            //}
             sql += " order by a.itemno asc";
 
             string pagingSQL = string.Format(@"
@@ -730,14 +732,115 @@ public class FRM027Service
         //return r;
     }
     /// <summary>
-    /// ajax 自動完成-取得料號資料SQL語法使用版本
+    ///分頁版 自動完成取料號測試版-固定寫死欄位
     /// </summary>
     /// <param name="cocode"></param>
     /// <param name="itemNo"></param>
     /// <param name="sCurrentPage"></param>
     /// <param name="sPageSize"></param>
     /// <returns></returns>
-    public DataTable GetProductNoDataNew(string cocode, string itemNo, string sCurrentPage, string sPageSize)
+    /// 
+    public string GetProductNoDataNew0429(string cocode, string itemNo, string sCurrentPage, string sPageSize, string sSearchFields)
+    {
+        int CurrentPage = int.Parse(sCurrentPage);
+        int PageSize = int.Parse(sPageSize);
+
+        System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
+        sw1.Reset();
+        sw1.Start();
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                itemno = itemNo,
+                currentPage = CurrentPage,
+                //pageSize = PageSize
+            };
+
+            //var sql = string.Format(@"
+            //    select a.itemno, a.itemdesc1, a.whunit, a.product_class as productclass, b.product_name as productclassname
+            //    from dcd201 a
+            //    left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
+            //    where a.cocode =:cocode
+            //                        ");
+            var sql = string.Format(@"
+                select '(M300370)'as  itemno,'QTZ PROCESS TUBE LPCVD' as  itemdesc1,'EA' as  whunit,'' as productclass, '' as productclassname
+               from dcd201 a
+                                    ");
+
+            //搜尋欄位
+            //if (!string.IsNullOrEmpty(sSearchFields))
+            //{
+            //    sql += "and (";
+            //    for (int i = 0; i < sSearchFields.Split(',').Length; i++)
+            //    {
+            //        string colName = sSearchFields.Split(',')[i];
+            //        if (i == 0)
+            //        {
+            //            sql += "  @FieldKey like '%'||:itemno||'%'".Replace("@FieldKey", colName);
+            //        }
+            //        else
+            //        {
+            //            sql += " or @FieldKey like '%'||:itemno||'%'".Replace("@FieldKey", colName);
+            //        }
+            //    }
+            //    sql += " )";
+            //}
+
+            //if (!string.IsNullOrEmpty(itemNo))
+            //{
+            //    sql += " and a.itemno like '%'||:itemno||'%'";
+            //}
+            //sql += " order by a.itemno asc";
+
+            //string pagingSQL = string.Format(@"
+            //    select a.*
+            //    from(
+            //           select t.*,rownum as rn
+            //           from(
+            //                @sql
+            //                ) t
+            //            where rownum <=(:currentPage) * :pageSize
+            //    )a
+            //    where rn>= ((:currentPage - 1) * :pageSize) + 1
+            //");
+            string pagingSQL = string.Format(@"
+                select a.*
+                from(
+                       select t.*,rownum as rn
+                       from(
+                            @sql
+                            ) t
+                        where rownum <=(:currentPage) * 15
+                )a
+                where rn>= ((:currentPage - 1) * 15) + 1
+            ");
+            pagingSQL = pagingSQL.Replace("@sql", sql);
+            //Thread.Sleep(31*1000);
+            //dtResult = ee.ExecuteDataTable(pagingSQL, sqlParams);
+            List<AtcProduct> ListResult = ee.Query<AtcProduct>(pagingSQL, sqlParams).ToList<AtcProduct>();
+            sw1.Stop();
+            string time1 = (sw1.Elapsed.TotalMilliseconds / 1000).ToString();
+            _logSrv.Log(LogLevel.Information, "GetProductNoData(s)ajax_page版本:" + time1);
+
+            System.Diagnostics.Stopwatch sw2 = new System.Diagnostics.Stopwatch();
+            sw2.Reset();
+            sw2.Start();
+            string result = Newtonsoft.Json.JsonConvert.SerializeObject(ListResult);
+            sw2.Stop();
+            string time2 = (sw2.Elapsed.TotalMilliseconds / 1000).ToString();
+            _logSrv.Log(LogLevel.Information, "GetProductNoData(s)ajax_page_ToJson版本:" + time2);
+            return result;
+
+        }
+
+        //return r;
+    }
+
+    //分頁版-自動完成取料號測試版
+    public string GetProductNoDataNew0429_2(string cocode, string itemNo, string sCurrentPage, string sPageSize, string sSearchFields)
     {
         int CurrentPage = int.Parse(sCurrentPage);
         int PageSize = int.Parse(sPageSize);
@@ -762,10 +865,31 @@ public class FRM027Service
                 left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
                 where a.cocode =:cocode
                                     ");
-            if (!string.IsNullOrEmpty(itemNo))
+
+            //搜尋欄位-測試如果跟原本AutoComplete(Session)版本一樣功能，可以針對每個欄位進行模糊查詢語法
+            if (!string.IsNullOrEmpty(sSearchFields))
             {
-                sql += " and a.itemno like '%'||:itemno||'%'";
+                sql += "and (";
+                for (int i = 0; i < sSearchFields.Split(',').Length; i++)
+                {
+                    string colName = sSearchFields.Split(',')[i];
+                    if (i == 0)
+                    {
+                        sql += "  @FieldKey like '%'||:itemno||'%'".Replace("@FieldKey", colName);
+                    }
+                    else
+                    {
+                        sql += " or @FieldKey like '%'||:itemno||'%'".Replace("@FieldKey", colName);
+                    }
+                }
+                sql += " )";
             }
+
+            //if (!string.IsNullOrEmpty(itemNo))
+            //{
+            //    sql += " and a.itemno like '%'||:itemno||'%'";
+            //}
+
             sql += " order by a.itemno asc";
 
             string pagingSQL = string.Format(@"
@@ -779,16 +903,154 @@ public class FRM027Service
                 )a
                 where rn>= ((:currentPage - 1) * :pageSize) + 1
             ");
+
             pagingSQL = pagingSQL.Replace("@sql", sql);
-            dtResult = ee.ExecuteDataTable(pagingSQL, sqlParams);
+            //dtResult = ee.ExecuteDataTable(pagingSQL, sqlParams);
+            var ListResult = ee.Query<AtcProduct>(pagingSQL, sqlParams);
             sw1.Stop();
             string time1 = (sw1.Elapsed.TotalMilliseconds / 1000).ToString();
             _logSrv.Log(LogLevel.Information, "GetProductNoData(s)ajax_page版本:" + time1);
-            return dtResult;
+
+            //System.Diagnostics.Stopwatch sw2 = new System.Diagnostics.Stopwatch();//計算轉JSON時間
+            //sw2.Reset();
+            //sw2.Start();
+            string result = Newtonsoft.Json.JsonConvert.SerializeObject(ListResult);
+            //sw2.Stop();
+            //string time2 = (sw2.Elapsed.TotalMilliseconds / 1000).ToString();
+            //_logSrv.Log(LogLevel.Information, "GetProductNoData(s)ajax_page_ToJson版本:" + time2);
+            return result;
+
         }
 
-        //return r;
     }
+
+    /// <summary>
+    /// 自動完成-取得參考客訴處理紀錄表SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public string GetCustomerData0429(string cocode, string CustomerCode, string sCurrentPage, string sPageSize, string sSearchFields)
+    {
+        //DataTable dtResult = new DataTable();
+        int CurrentPage = int.Parse(sCurrentPage);
+        int PageSize = int.Parse(sPageSize);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                CustomerCode = CustomerCode,
+                currentPage = CurrentPage,
+                pageSize = PageSize
+            };
+            var sql = string.Format(@"
+                select distinct abbv_c, cuno
+                from dcd101 
+                where cocode=:cocode and cutype in (1,3) and stop_code is null 
+                                    ");
+            //搜尋欄位
+            if (!string.IsNullOrEmpty(sSearchFields))
+            {
+                sql += "and (";
+                for (int i = 0; i < sSearchFields.Split(',').Length; i++)
+                {
+                    string colName = sSearchFields.Split(',')[i];
+                    if (i == 0)
+                    {
+                        sql += "  @FieldKey like '%'||:CustomerCode||'%'".Replace("@FieldKey", colName);
+                    }
+                    else
+                    {
+                        sql += " or @FieldKey like '%'||:CustomerCode||'%'".Replace("@FieldKey", colName);
+                    }
+                }
+                sql += " )";
+            }
+
+            //if (!string.IsNullOrEmpty(CustomerCode))
+            //{
+            //    sql += " and cuno=:CustomerCode";
+            //}
+            //dtResult = ee.ExecuteDataTable(sql, sqlParams);
+            string pagingSQL = string.Format(@"
+                select a.*
+                from(
+                       select t.*,rownum as rn
+                       from(
+                            @sql
+                            ) t
+                        where rownum <=(:currentPage) * :pageSize
+                )a
+                where rn>= ((:currentPage - 1) * :pageSize) + 1
+            ");
+            pagingSQL = pagingSQL.Replace("@sql", sql);
+            //Thread.Sleep(31*1000);
+            var Result = ee.Query<AtcCustomer>(pagingSQL, sqlParams);
+
+            return Newtonsoft.Json.JsonConvert.SerializeObject(Result); ;
+        }
+
+    }
+    /// <summary>
+    /// 自動完成-取得供應商資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public string GetSupplierData0429(string cocode, string sCurrentPage, string sPageSize, string sSearchFields)
+    {
+        int CurrentPage = int.Parse(sCurrentPage);
+        int PageSize = int.Parse(sPageSize);
+        //DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                currentPage = CurrentPage,
+                pageSize = PageSize
+            };
+            var sql = string.Format(@"
+               select distinct abbv_c, cuno from dcd101 where cocode=:cocode and cutype in (2,3)
+                                    ");
+            //搜尋欄位
+            if (!string.IsNullOrEmpty(sSearchFields))
+            {
+                sql += "and (";
+                for (int i = 0; i < sSearchFields.Split(',').Length; i++)
+                {
+                    string colName = sSearchFields.Split(',')[i];
+                    if (i == 0)
+                    {
+                        sql += "  @FieldKey like '%'||:cocode||'%'".Replace("@FieldKey", colName);
+                    }
+                    else
+                    {
+                        sql += " or @FieldKey like '%'||:cocode||'%'".Replace("@FieldKey", colName);
+                    }
+                }
+                sql += " )";
+            }
+
+            //dtResult = ee.ExecuteDataTable(sql, sqlParams);
+            string pagingSQL = string.Format(@"
+                select a.*
+                from(
+                       select t.*,rownum as rn
+                       from(
+                            @sql
+                            ) t
+                        where rownum <=(:currentPage) * :pageSize
+                )a
+                where rn>= ((:currentPage - 1) * :pageSize) + 1
+            ");
+            pagingSQL = pagingSQL.Replace("@sql", sql);
+            //Thread.Sleep(31*1000);
+            var Result = ee.Query<AtcSupplier>(pagingSQL, sqlParams);
+            return Newtonsoft.Json.JsonConvert.SerializeObject(Result); ;
+        }
+
+    }
+
     /// <summary>
     /// 自動完成-取得供應商資料SQL語法
     /// </summary>
@@ -1037,6 +1299,21 @@ public class FRM027Service
 
     #endregion
 
+    public static string DataTableToJson(DataTable table)
+    {
+        var jsonRows = new List<Dictionary<string, object>>();
 
+        foreach (DataRow row in table.Rows)
+        {
+            var dict = new Dictionary<string, object>();
+            foreach (DataColumn col in table.Columns)
+            {
+                dict[col.ColumnName] = row[col];
+            }
+            jsonRows.Add(dict);
+        }
+
+        return Newtonsoft.Json.JsonConvert.SerializeObject(jsonRows);
+    }
 
 }

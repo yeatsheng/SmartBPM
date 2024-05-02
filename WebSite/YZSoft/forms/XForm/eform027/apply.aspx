@@ -11,8 +11,9 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
-<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %> 
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc2" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoCompletePage" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -118,12 +119,13 @@
         System.Diagnostics.Stopwatch sw2 = new System.Diagnostics.Stopwatch();
         sw2.Reset();
         sw2.Start();
-        atcCustomer.DataSource = srv.GetCustomerData(CoCode, "");
+        //atcCustomer.DataSource = srv.GetCustomerData(CoCode, "");
+        //atcCustomer.DataSource =null;//2024 test
         sw2.Stop();
         string time2 = (sw2.Elapsed.TotalMilliseconds / 1000).ToString();
         hidGetCustomerData.Value = time2;
         atcCustomer.DataBind();
-        foreach (AutoCompleteColumn column in atcCustomer.Columns)
+        foreach (AutoCompletePageColumn column in atcCustomer.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform027_atcCustomer_{0}", column.BaseFieldName), column.Title);
         }
@@ -138,15 +140,23 @@
         sw3.Reset();
         sw3.Start();
         //料號緩慢2024 0426
-        //atcProduct.DataSource = null;//使用ajax取得
-        atcProduct.DataSource = srv.GetProductNoData(CoCode, "");//直接取service
-        //料號緩慢2024 0426 end
+        //atcProduct.UrlValue = "../../Handlers/eForm027.ashx?method=initAtcProduct";
+        //atcProduct.DataSourceUrl = "../../Handlers/AutoCompleteDataSourcePaging.ashx";
 
+        atcProductPage.DataSource = null;//AutoComplete(分頁版)初始化不給值
+        atcProduct.DataSource = srv.GetProductNoData(CoCode, "");//直接取service Autocomplete(Session版)
+
+        //料號緩慢2024 0426 end
 
         sw3.Stop();
         string time3 = (sw3.Elapsed.TotalMilliseconds / 1000).ToString();
         hidGetProductNoData.Value = time3;
         atcProduct.DataBind();
+        foreach (AutoCompletePageColumn column in atcProductPage.Columns)
+        //foreach (AutoCompleteColumn column in atcProduct.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform027_atcProduct_{0}", column.BaseFieldName), column.Title);
+        }
         foreach (AutoCompleteColumn column in atcProduct.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform027_atcProduct_{0}", column.BaseFieldName), column.Title);
@@ -175,12 +185,13 @@
         System.Diagnostics.Stopwatch sw4 = new System.Diagnostics.Stopwatch();
         sw4.Reset();
         sw4.Start();
-        atcSupplier.DataSource = srv.GetSupplierData(CoCode);
+        //atcSupplier.DataSource = srv.GetSupplierData(CoCode);
+        atcSupplier.DataSource = null;//2024 test
         sw4.Stop();
         string time4 = (sw4.Elapsed.TotalMilliseconds / 1000).ToString();
         hidGetSupplierData.Value = time4;
         atcSupplier.DataBind();
-        foreach (AutoCompleteColumn column in atcSupplier.Columns)
+        foreach (AutoCompletePageColumn column in atcSupplier.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform027_atcSupplier_{0}", column.BaseFieldName), column.Title);
         }
@@ -313,19 +324,21 @@
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-                 <div>
-                2024 test
-               hidGetPreFormTypeData
-                <input id="hidGetPreFormTypeData" runat="server">
-                hidGetCustomerData
+            <div>
+                GetCustomerData(客戶名稱)
                 <input id="hidGetCustomerData" runat="server">
-                hidGetProductNoData
+                GetProductNoData(料號)
                 <input id="hidGetProductNoData" runat="server">
-                hidGetSupplierData
+                GetSupplierData(供應商)
                 <input id="hidGetSupplierData" runat="server">
-                hidGetProductClassData 
+            </div>
+            <br />
+            <div>
+               GetPreFormTypeData
+                <input id="hidGetPreFormTypeData" runat="server">
+                GetProductClassData 
                 <input id="hidGetProductClassData" runat="server">
-                hidalltime 
+                All_Time 
                 <input id="hidAllTime" runat="server">
             </div>
             <header class="header">
@@ -470,13 +483,13 @@
                                 <aspxform:XLabel ID="lblCustomerTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcCustomer">
-                                <cc1:AutoComplete ID="atcCustomer" TextField="abbv_c" ValueField="cuno"
+                                <cc1:AutoCompletePage ID="atcCustomer" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcCustomerValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="客戶代碼" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="130px" Title="客戶名稱" />
+                                        <cc1:AutoCompletePageColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="客戶代碼" />
+                                        <cc1:AutoCompletePageColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="130px" Title="客戶名稱" />
                                     </Columns>
-                                </cc1:AutoComplete>
+                                </cc1:AutoCompletePage>
                                 <%--   <aspxform:XTextBox ID="hidCustomerCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidCustomerName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>
@@ -496,15 +509,27 @@
                                 <aspxform:XLabel ID="lblProductNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcProduct">
-                                <cc1:AutoComplete ID="atcProduct" TextField="itemno" ValueField="itemno"
+                                <div>Page</div>
+                                <cc1:AutoCompletePage ID="atcProductPage" TextField="itemno" ValueField="itemno"
                                     runat="server" SearchField="itemno" OnClientSelectedValueChanged="atcProductValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="320px" Title="料號" />
+                                        <cc1:AutoCompletePageColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="320px" Title="料號(分頁版)" />
                                     </Columns>
-                                </cc1:AutoComplete>
+                                </cc1:AutoCompletePage>
+                                <%--      <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidProductClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidProductClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
+                                <div>Session</div>
+                                <cc2:AutoComplete ID="atcProduct" TextField="itemno" ValueField="itemno"
+                                    runat="server" SearchField="itemno" OnClientSelectedValueChanged="atcProductValueChange">
+                                    <Columns>
+                                        <cc2:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="320px" Title="料號(Session)" />
+                                    </Columns>
+                                </cc2:AutoComplete>
                                 <aspxform:XTextBox ID="hidProductName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidProductClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidProductClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
                             </div>
                             <%--發票號碼--%>
                             <div class="col-2 Title bg-gray">
@@ -551,13 +576,13 @@
                                 <aspxform:XLabel ID="lblSupplierTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcSupplier">
-                                <cc1:AutoComplete ID="atcSupplier" TextField="abbv_c" ValueField="cuno"
+                                <cc1:AutoCompletePage ID="atcSupplier" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcSupplierValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="供應商代碼" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="供應商名稱" />
+                                        <cc1:AutoCompletePageColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="供應商代碼" />
+                                        <cc1:AutoCompletePageColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="供應商名稱" />
                                     </Columns>
-                                </cc1:AutoComplete>
+                                </cc1:AutoCompletePage>
                                 <%--   <aspxform:XTextBox ID="hidSupplier" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidSupplierName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                             </div>

@@ -245,16 +245,59 @@ public class eForm027 : YZServiceHandler
         return new { checkType };
     }
     #endregion
-     
-    //autoComplete呼叫serivce重新取得來源資料
+
+    //autoComplete呼叫serivce重新取得來源資料 測試
     public void initAtcProduct(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         AtcProductResult AtcAsNoResult = yzReq.GetFromPostData<AtcProductResult>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetProductNoDataNew(AtcAsNoResult.CoCode, "",AtcAsNoResult.CurrentPage,AtcAsNoResult.PageSize);
+        //dt = _frmSrv.GetProductNoDataNew(AtcAsNoResult.CoCode, "",AtcAsNoResult.CurrentPage,AtcAsNoResult.PageSize);
+        dt = _frmSrv.GetProductNoDataNew(AtcAsNoResult.CoCode, "", int.Parse(AtcAsNoResult.CurrentPage), int.Parse(AtcAsNoResult.PageSize));
         HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
     }
-     
+
+    #region AutoComplete分頁版測試區塊
+    //test new 2024 0429 //供應商AutoComplete
+    public string initAtcProduct0429(HttpContext context)
+    {
+
+        var yzReq = new YZRequest(context);
+        AtcProductResult AtcAsNoResult = yzReq.GetFromPostData<AtcProductResult>();
+        //DataTable dt = new DataTable();
+        System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
+        sw1.Reset();
+        sw1.Start();
+        //string result = _frmSrv.GetProductNoDataNew0429(AtcAsNoResult.CoCode, AtcAsNoResult.q, AtcAsNoResult.CurrentPage, AtcAsNoResult.PageSize, AtcAsNoResult.searchFields);
+        string result = _frmSrv.GetProductNoDataNew0429_2(AtcAsNoResult.CoCode, AtcAsNoResult.q, AtcAsNoResult.CurrentPage, AtcAsNoResult.PageSize, AtcAsNoResult.searchFields);
+        sw1.Stop();
+        string time1 = (sw1.Elapsed.TotalMilliseconds / 1000).ToString();
+        _logSrv.Log(LogLevel.Information, "initAtcProduct0429(s)ajax_page版本:" + time1);
+        return result;
+        //return dt;
+    }
+
+    //test new 2024 0429 //客戶名稱AutoComplete
+    public string initAtcCustomer0429(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcProductResult AtcAsNoResult = yzReq.GetFromPostData<AtcProductResult>();
+        //DataTable dt = new DataTable();
+        string result = _frmSrv.GetCustomerData0429(AtcAsNoResult.CoCode, AtcAsNoResult.q, AtcAsNoResult.CurrentPage, AtcAsNoResult.PageSize, AtcAsNoResult.searchFields);
+        //HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
+        return result;
+    }
+
+    //test new 2024 0429 //供應商AutoComplete
+    public string initAtcSupplier0429(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcProductResult AtcAsNoResult = yzReq.GetFromPostData<AtcProductResult>();
+        //DataTable dt = new DataTable();
+        string result = _frmSrv.GetSupplierData0429(AtcAsNoResult.CoCode, AtcAsNoResult.CurrentPage, AtcAsNoResult.PageSize, AtcAsNoResult.searchFields);
+        //HttpContext.Current.Session[AtcAsNoResult.cacheName] = dt;
+        return result;
+    }
+    #endregion
 
 }

@@ -60,14 +60,14 @@
         if (BatchProductNo.trim().length > 0 && BatchProductNo == frm027['ProductNo']) frm027['ProductNo'] = '';
     }
     var loadTime = performance.now() - startTime;
-    console.log('網頁載入時間：', loadTime/1000, '毫秒');
+    console.log('網頁載入時間：', loadTime / 1000, '毫秒');
 
     var startTime1 = performance.now();
 
     var resultData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=DoTransaction', data['FormData']);
     var loadTime = performance.now() - startTime1;
     console.log('網頁載入時間：', loadTime / 1000, '秒');
-    TOPCO.log(TOPCO.LogLevel.Information, 'eForm027_handler載入時間:'+ loadTime / 1000+ '秒');
+    TOPCO.log(TOPCO.LogLevel.Information, 'eForm027_handler載入時間:' + loadTime / 1000 + '秒');
 
     var startTime2 = performance.now();
 
@@ -113,7 +113,7 @@ function validation(data) {
     $("div[id=lblSalesTypeTitle]").find('span').removeClass('font-red');
     $("div[id=lblTscPoNoTitle]").find('span').removeClass('font-red');
     $("div[id=lblSupplierTitle]").find('span').removeClass('font-red');
-    
+
     $("div[id=lblComplaintTitle]").find('span').removeClass('font-red');
     $("#chkProductQualityValue4Title").removeClass('font-red');
     $("#chkWorkQualityValue4Title").removeClass('font-red');
@@ -239,25 +239,25 @@ function validation(data) {
         result = false;
         $("div[id=lblComplaintTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
-        return result; 
+        return result;
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['ProductQuality'].includes(value)) && frm027['ProductQualityDesc'] == '') { //產品品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblProductQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkProductQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result; 
+        return result;
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['WorkQuality'].includes(value)) && frm027['WorkQualityDesc'] == '') { //作業品質//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblWorkQualityTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkWorkQualityValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result; 
+        return result;
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['DeliveryIssue'].includes(value)) && frm027['DeliveryIssueDesc'] == '') { //交期問題//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblDeliveryIssueTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
         $("#chkDeliveryIssueValue4Title").addClass('font-red');
         if (msg != '') alert(msg);
-        return result; 
+        return result;
     } else if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value) && ['4'].some(value => frm027['PoorService'].includes(value)) && frm027['PoorServiceDesc'] == '') { //服務不良//[{欄位名稱}] 請填寫其他原因！
         msg += ($('#lblPoorServiceTitle span').text() + ' ' + validateMsg['lblComplaintTitleValue2'] + '\n');
         result = false;
@@ -1131,7 +1131,7 @@ function setReturnSteps(allowedValues, selectedValues) {
         return true;
     });
 
-} 
+}
 
 
 
@@ -1147,13 +1147,84 @@ function initAtcAsNoSource() {
             CoCode: YZSoft.LoginUser.CoCode,
             cacheName: atcAsNoCacheName,
             CurrentPage: "1",
-            PageSize:15,
+            PageSize: 15,
             AsNoData: null
         };
         TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcProduct', AtcPostData);//更換autoComplete data 
     } catch (e) {
         var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
         TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+
+}
+
+//提供給autocompletepage.js共用控件的自動完成分頁版function
+//支援表單多組自動完成(分頁版)
+function PageDataSource(source) { 
+    if (source != null && source.InputID == 'atcProductPage') {//料號AutoComplete
+        try {
+            var Proj_Name = 'FRM027'
+            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+            var AtcPostData = {
+                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
+                //cacheName: atcAsNoCacheName,//Session名稱
+                CurrentPage: source.start,//撈取的起始頁
+                PageSize: source.limit,//撈取得頁面Size
+                q: source.q,//Autocomplete共用控件使用者輸入的值
+                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
+            };
+            var startTime = performance.now();
+            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcProduct0429', AtcPostData);//更換autoComplete data
+            var loadTime = performance.now() - startTime;
+            console.log('atcProduct(分頁版)呼叫Service載入時間：', loadTime / 1000, '毫秒');
+            return result;
+        } catch (e) {
+            var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+        }
+    } else if (source != null && source.InputID == 'atcCustomer') {//客戶名稱AutoComplete
+        try {
+            var Proj_Name = 'FRM027'
+            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+            var AtcPostData = {
+                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
+                //cacheName: atcAsNoCacheName,//Session名稱
+                CurrentPage: source.start,//撈取的起始頁
+                PageSize: source.limit,//撈取得頁面Size
+                q: source.q,//Autocomplete共用控件使用者輸入的值
+                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
+            };
+            var startTime = performance.now();
+            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcCustomer0429', AtcPostData);//更換autoComplete data 
+            var loadTime = performance.now() - startTime;
+            console.log('atcCustomer(分頁版)網頁載入時間：', loadTime / 1000, '毫秒');
+            return result;
+        } catch (e) {
+            var msg = Proj_Name + ':' + 'initAtcPostData' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+        }
+
+    } else if (source != null && source.InputID == 'atcSupplier') {//供應商AutoComplete
+        try {
+            var Proj_Name = 'FRM027'
+            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
+            var AtcPostData = {
+                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
+                //cacheName: atcAsNoCacheName,//Session名稱
+                CurrentPage: source.start,//撈取的起始頁
+                PageSize: source.limit,//撈取得頁面Size
+                q: source.q,//Autocomplete共用控件使用者輸入的值
+                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
+            };
+            var startTime = performance.now();
+            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcSupplier0429', AtcPostData);//更換autoComplete data 
+            var loadTime = performance.now() - startTime;
+            console.log('atcSupplier(分頁版)網頁載入時間：', loadTime / 1000, '毫秒');
+            return result;
+        } catch (e) {
+            var msg = Proj_Name + ':' + 'initAtcPostData' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+        }
     }
 
 }
