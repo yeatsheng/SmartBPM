@@ -88,7 +88,7 @@ public class FRM166Service
                             WHERE d.Cocode = @CoCode  and m.FormInstID = @FormInstID
                             ),
                             K2 as (
-                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualFileID,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
+                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, '' as PT_ManualFileID,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
                             from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
                             inner join [TOPCO_EFORM].[dbo].FRM165 m
                             on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
