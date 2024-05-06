@@ -59,4 +59,54 @@ public class SignHistoryVM
     }
     public string RecedeFromStep { get; set; }
     public string StepID { get; set; }
+    public string SelActionTitleKey
+    {
+        get
+        {
+            switch (SelAction)
+            {
+                case "上呈":
+                    return "EForm_Action_REPORTTO";
+                case "瞭解":
+                    return "UcFlowMetro_Understand";
+                case "同意":
+                    return "EForm_Action_AGREE";
+                case "跳關":
+                    return "EForm_Action_BYPASS";
+                case "歸檔":
+                    return "Archive";
+                case "送件":
+                    return "ApplySend";
+                case "刪除":
+                    return "Delete";
+                case "直送":
+                    return "DirectDelivery";
+                case "退件":
+                    return "EForm_Action_REJECT";
+                case "處理中":
+                    return "Running";
+                default:
+                    return string.Empty;
+            }
+        }
+    }
+    public string ExtraSelActionTitleKey
+    {
+        get
+        {
+            if(string.IsNullOrEmpty(ExtraSelAction)) return string.Empty;
+            if(!ExtraSelAction.Contains("加簽")) return string.Empty;
+
+            return ExtraSelAction.Replace("加簽", "uceformapply_btnAppendSigns");
+        }
+    }
+    public string ExtraSignNameTitleKey
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(ExtraSignName)) return string.Empty;
+
+            return ExtraSignName.Replace("加簽", "uceformapply_btnAppendSigns").Replace("代理", "UcFlowMetro_Owner");
+        }
+    }
 }
