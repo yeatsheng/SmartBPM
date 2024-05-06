@@ -1,6 +1,6 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
-
+    debugger;
     FileUpdate(data);
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
@@ -55,7 +55,7 @@ function FinishHandle(tempData) {
 function validation(data) {
     var result = true;
     var msg = '';
-    var frm164 = data['FormData']['frm164'];
+    var frm164 = data['FormData']['FRM164'];
 
     $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
     $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
@@ -102,7 +102,7 @@ function validation(data) {
 function approvevalidation(data) {
     var result = true;
     var msg = '';
-    var frm164 = data['FormData']['frm164'];
+    var frm164 = data['FormData']['FRM164'];
     $("label[id=lblTM_ROTitle]").removeClass('font-red');
     if (frm164['TM_ReplyOption'] == '') {
         msg += validateMsg['NoSelectValue'] + '\n';
@@ -118,7 +118,7 @@ function approvevalidation(data) {
 function validationD1(data) {
     var result = true;
     var msg = '';
-    var frm164_D1 = data['FormData']['frm164_D1'];
+    var frm164_D1 = data['FormData']['FRM164_D1'];
 
     $("label[name=lblTM_ROofficialfeeTitle]").removeClass('font-red');
     $("label[name=lblTM_ROagentfeeTitle]").removeClass('font-red');
@@ -376,8 +376,8 @@ function FileUpdate(data) {
         if (typeof filename == 'undefined') {
             filename = "";
         }
-        data.FormData.frm164.TM_OfficalDocFileID = fileid;
-        data.FormData.frm164.TM_OfficalDocName = filename;
+        data.FormData.FRM164.TM_OfficalDocFileID = fileid;
+        data.FormData.FRM164.TM_OfficalDocName = filename;
 }
 
 function FileUpdateShow(val, str, el) {

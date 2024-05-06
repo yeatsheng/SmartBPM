@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
     public string DB163ApplyEmpno { get; set; }
@@ -42,6 +43,7 @@
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "TM_ApplyEmpno");
 
         txtTM_ApplyCaseNo.XDataBind = txtTM_ApplyCaseNo.GetBPMBindingString(masterTable);
+        hidTM_OfficalDocFileID.XDataBind = hidTM_OfficalDocFileID.GetBPMBindingString(masterTable);
         hidTM_OfficalDocName.XDataBind = hidTM_OfficalDocName.GetBPMBindingString(masterTable);
         txtTM_AdminMemo.XDataBind = txtTM_AdminMemo.GetBPMBindingString(masterTable);
         ddlTM_ROCurrencyID.XDataBind = ddlTM_ROCurrencyID.GetBPMBindingString(masterTable);
@@ -93,7 +95,7 @@
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
-            txtTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
+            lblTM_Products.InnerText = DB163.Rows[0]["TM_ProductName"].ToString();
 
             ucFileDownload.Fileid= DB163.Rows[0]["TM_LogoFileID"].ToString();
             DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
@@ -169,7 +171,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?20240107331"></script>
+     <script src="../../scripts/eForm/eform164.js?202401073423361"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -256,8 +258,10 @@
 
                                     <label id="lblTM_ProductsTitle" runat="server" />
                                 </td>
-                                <td class="col-10 TBborder text-left align-middle">                                  
-                                      <aspxform:XTextBox ID="txtTM_Products" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="6" TextMode="MultiLine" />
+                                <td class="col-10 TBborder text-left align-middle">    
+                                     <label id="lblTM_Products" runat="server" style="word-break: break-all; word-wrap: break-word"/>
+                         
+                                    
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -426,7 +430,7 @@
 
                     </div>
 
-
+                    <aspxform:XTextBox ID="hidTM_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

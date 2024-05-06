@@ -10,6 +10,7 @@
         public string TM_ApplyEmpName { get; set; }
         public string TM_ApplyCaseNo { get; set; }
         public string TM_AdminMemo { get; set; }
+        public string TM_OfficalDocFileID { get; set; }
         public string TM_OfficalDocName { get; set; }
         public string TM_ROCurrencyID { get; set; }
         public string TM_ROCurrency { get; set; }
