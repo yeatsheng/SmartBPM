@@ -63,35 +63,35 @@ function validation(data) {
     $("label[id=lblAdminMemoTitle]").removeClass('font-red');
     $("label[id=lblROCurrencyTitle]").removeClass('font-red');
 
-    if (frm164['PT_ApplyEmpno'] == '' || frm164['PT_ApplyEmpno'].trim().length == 0) {
+    if (frm164['TM_ApplyEmpno'] == '' || frm164['TM_ApplyEmpno'].trim().length == 0) {
         msg += validateMsg['NoApplyEmpnoValue'] + '\n';
         $("label[id=lblApplyEmpnoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;
     }
-    if (frm164['PT_ApplyCaseNo'] == '' || frm164['PT_ApplyCaseNo'].trim().length == 0) {
+    if (frm164['TM_ApplyCaseNo'] == '' || frm164['TM_ApplyCaseNo'].trim().length == 0) {
         msg += validateMsg['NoApplyCaseNoValue'] + '\n';
         $("label[id=lblApplyCaseNoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;
     }
-    if (frm164['PT_OfficalDocName'] == '' || frm164['PT_OfficalDocName'].trim().length == 0) {
+    if (frm164['TM_OfficalDocName'] == '' || frm164['TM_OfficalDocName'].trim().length == 0) {
         msg += validateMsg['NoOfficalDocNameValue'] + '\n';
         $("label[id=lblOfficalDocNameTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;
     }
-    if (frm164['PT_AdminMemo'] == '' || frm164['PT_AdminMemo'].trim().length == 0) {
+    if (frm164['TM_AdminMemo'] == '' || frm164['TM_AdminMemo'].trim().length == 0) {
         msg += validateMsg['NoAdminMemoValue'] + '\n';
         $("label[id=lblAdminMemoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;
     }
-    if (frm164['PT_ROCurrencyID'] == '') {
+    if (frm164['TM_ROCurrencyID'] == '') {
         msg += validateMsg['NoROCurrencyIDValue'] + '\n';
         $("label[id=lblROCurrencyTitle]").addClass('font-red');
         if (msg != '') alert(msg);
@@ -103,10 +103,10 @@ function approvevalidation(data) {
     var result = true;
     var msg = '';
     var frm164 = data['FormData']['frm164'];
-    $("label[id=lblPT_ROTitle]").removeClass('font-red');
-    if (frm164['PT_ReplyOption'] == '') {
+    $("label[id=lblTM_ROTitle]").removeClass('font-red');
+    if (frm164['TM_ReplyOption'] == '') {
         msg += validateMsg['NoSelectValue'] + '\n';
-        $("label[id=lblPT_ROTitle]").addClass('font-red');
+        $("label[id=lblTM_ROTitle]").addClass('font-red');
         if (msg != '') alert(msg);
         result = false;
         return false;
@@ -120,50 +120,50 @@ function validationD1(data) {
     var msg = '';
     var frm164_D1 = data['FormData']['frm164_D1'];
 
-    $("label[name=lblPT_ROofficialfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROagentfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROofficefeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROotherfeeTitle]").removeClass('font-red');
-    $("label[name=lblPT_ROotherTitle]").removeClass('font-red');
+    $("label[name=lblTM_ROofficialfeeTitle]").removeClass('font-red');
+    $("label[name=lblTM_ROagentfeeTitle]").removeClass('font-red');
+    $("label[name=lblTM_ROofficefeeTitle]").removeClass('font-red');
+    $("label[name=lblTM_ROotherfeeTitle]").removeClass('font-red');
+    $("label[name=lblTM_ROotherTitle]").removeClass('font-red');
    
     for (var i = 0; i < frm164_D1.length; i++) {
-        if (frm164_D1[i].PT_ROofficialfee == '' || frm164_D1[i].PT_ROofficialfee.trim().length == 0) {
+        if (frm164_D1[i].TM_ROofficialfee == '' || frm164_D1[i].TM_ROofficialfee.trim().length == 0) {
             result = false;
             msg += validateMsg['NoROofficialfeeValue'] + '\n';
-            $("label[name=lblPT_ROofficialfeeTitle]").eq(i).addClass('font-red');
+            $("label[name=lblTM_ROofficialfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm164_D1[i].PT_ROagentfee == '' || frm164_D1[i].PT_ROagentfee.trim().length == 0) {
+        if (frm164_D1[i].TM_ROagentfee == '' || frm164_D1[i].TM_ROagentfee.trim().length == 0) {
             result = false;
             msg += validateMsg['NoROagentfeeValue'] + '\n';
-            $("label[name=lblPT_ROagentfeeTitle]").eq(i).addClass('font-red');
+            $("label[name=lblTM_ROagentfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm164_D1[i].PT_ROofficefee == '' || frm164_D1[i].PT_ROofficefee.trim().length == 0) {
+        if (frm164_D1[i].TM_ROofficefee == '' || frm164_D1[i].TM_ROofficefee.trim().length == 0) {
             result = false;
             msg += validateMsg['NoROofficefeeValue'] + '\n';
-            $("label[name=lblPT_ROofficefeeTitle]").eq(i).addClass('font-red');
+            $("label[name=lblTM_ROofficefeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
        
-        if (frm164_D1[i].PT_ROotherfee == '' || frm164_D1[i].PT_ROotherfee.trim().length == 0) {
+        if (frm164_D1[i].TM_ROotherfee == '' || frm164_D1[i].TM_ROotherfee.trim().length == 0) {
             result = false;
             msg += validateMsg['NoROotherfeeValue'] + '\n';
-            $("label[name=lblPT_ROotherfeeTitle]").eq(i).addClass('font-red');
+            $("label[name=lblTM_ROotherfeeTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
-        if (frm164_D1[i].PT_ROother == '' || frm164_D1[i].PT_ROother.trim().length == 0) {
+        if (frm164_D1[i].TM_ROother == '' || frm164_D1[i].TM_ROother.trim().length == 0) {
             result = false;
             msg += validateMsg['NoROotherValue'] + '\n';
-            $("label[name=lblPT_ROotherTitle]").eq(i).addClass('font-red');
+            $("label[name=lblTM_ROotherTitle]").eq(i).addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -296,16 +296,16 @@ function Thousands(value) {
 
 function ApproveShowUI() {
    
-    let RONO = $("label[name=lblPT_RONOTitle]");
-    let ROtotalcost = $("label[name=lblPT_ROtotalcostTitle]");
-    let ROofficialfeeValue = $("label[name=lblPT_ROofficialfeeTitle]");
-    let ROagentfeeValue = $("label[name=lblPT_ROagentfeeTitle]");
-    let ROofficefeeValue = $("label[name=lblPT_ROofficefeeTitle]");
-    let ROotherfeeValue = $("label[name=lblPT_ROotherfeeTitle]");
-    let ROotherValue = $("label[name=lblPT_ROotherTitle]");
+    let RONO = $("label[name=lblTM_RONOTitle]");
+    let ROtotalcost = $("label[name=lblTM_ROtotalcostTitle]");
+    let ROofficialfeeValue = $("label[name=lblTM_ROofficialfeeTitle]");
+    let ROagentfeeValue = $("label[name=lblTM_ROagentfeeTitle]");
+    let ROofficefeeValue = $("label[name=lblTM_ROofficefeeTitle]");
+    let ROotherfeeValue = $("label[name=lblTM_ROotherfeeTitle]");
+    let ROotherValue = $("label[name=lblTM_ROotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
-    var PT_ReplyOption = agent.FormTablesByName.frm164.Rows[0].PT_ReplyOption;
+    var PT_ReplyOption = agent.FormTablesByName.frm164.Rows[0].TM_ReplyOption;
 
     RONO[0].innerText = validateMsg['RONO1Value'];
     RONO[1].innerText = validateMsg['RONO2Value'];
@@ -330,11 +330,11 @@ function ApproveShowUI() {
         }
     }
 
-    var PT_ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var PT_ROagentfee = $("div[name=PT_ROagentfee] input");
-    var PT_ROofficefee = $("div[name=PT_ROofficefee] input");
-    var PT_ROotherfee = $("div[name=PT_ROotherfee] input");
-    var PT_ROtotalcostValue = $("div[name=PT_ROtotalcost] input");
+    var TM_ROofficialfee = $("div[name=TM_ROofficialfee] input");
+    var TM_ROagentfee = $("div[name=TM_ROagentfee] input");
+    var TM_ROofficefee = $("div[name=TM_ROofficefee] input");
+    var TM_ROotherfee = $("div[name=TM_ROotherfee] input");
+    var TM_ROtotalcostValue = $("div[name=TM_ROtotalcost] input");
 
     var ROofficialfee = $("div[name=ROofficialfee] input");
     var ROagentfee = $("div[name=ROagentfee] input");
@@ -343,11 +343,11 @@ function ApproveShowUI() {
     var ROtotalcostValue = $("div[name=ROtotalcost] input");
     var rows = ROofficialfee.length;
     for (var i = 0; i < rows; i++) {
-        ROtotalcostValue.eq(i).val(Thousands(PT_ROtotalcostValue.eq(i).val()));
-        ROofficialfee.eq(i).val(Thousands(PT_ROofficialfee.eq(i).val()));
-        ROagentfee.eq(i).val(Thousands(PT_ROagentfee.eq(i).val()));
-        ROofficefee.eq(i).val(Thousands(PT_ROofficefee.eq(i).val()));
-        ROotherfee.eq(i).val(Thousands(PT_ROotherfee.eq(i).val()));
+        ROtotalcostValue.eq(i).val(Thousands(TM_ROtotalcostValue.eq(i).val()));
+        ROofficialfee.eq(i).val(Thousands(TM_ROofficialfee.eq(i).val()));
+        ROagentfee.eq(i).val(Thousands(TM_ROagentfee.eq(i).val()));
+        ROofficefee.eq(i).val(Thousands(TM_ROofficefee.eq(i).val()));
+        ROotherfee.eq(i).val(Thousands(TM_ROotherfee.eq(i).val()));
     }
     var bpStation = $("#hidBpStation").val();
     if (bpStation!='A') {
@@ -358,11 +358,11 @@ function ReplyOptionChange(val, str, el) {
     for (var i = 1; i <= 3; i++) {
         $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', false);
     }
-    $("div[id=hidPT_ReplyOption]").find('input').val('');
+    $("div[id=hidTM_ReplyOption]").find('input').val('');
     for (var i = 1; i <= 3; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
-            $("div[id=hidPT_ReplyOption]").find('input').val(i.toString());
+            $("div[id=hidTM_ReplyOption]").find('input').val(i.toString());
             break;
         }
     }
