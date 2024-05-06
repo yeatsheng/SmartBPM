@@ -214,12 +214,12 @@ function ApplyShowUI() {
 function txtcaltotalcost(val, str, el) {
 
     var MaxValue = 99999999.5;
-    var ROofficialfee = $("div[name=PT_ROofficialfee] input");
-    var ROagentfee = $("div[name=PT_ROagentfee] input");
-    var ROofficefee = $("div[name=PT_ROofficefee] input");
-    var ROotherfee = $("div[name=PT_ROotherfee] input");
+    var ROofficialfee = $("div[name=TM_ROofficialfee] input");
+    var ROagentfee = $("div[name=TM_ROagentfee] input");
+    var ROofficefee = $("div[name=TM_ROofficefee] input");
+    var ROotherfee = $("div[name=TM_ROotherfee] input");
     var Totalcost = $("div[name=ROtotalcost] input");
-    var ROtotalcost = $("div[name=PT_ROtotalcost] input");
+    var ROtotalcost = $("div[name=TM_ROtotalcost] input");
     var rows = ROofficialfee.length;
     for (var i = 0; i < rows; i++) {
         var Total = numeral(0);
