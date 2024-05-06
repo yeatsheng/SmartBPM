@@ -137,45 +137,7 @@ public class FRM036Service
         var nextUsers = string.Join(";", result.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-    }
-    /// <summary>
-    /// 取得原表單簽核人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationF(Form036Data formData)
-    {
-        var leader = string.Empty;
-        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
-        var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
-        var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
-        var employeequit = new List<string>();
-        newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
-        newsignusers = newsignusers.Except(fooldChainCeos).Except(fooldChanChairmans).ToList(); //組織異動執行長和董事長會有多個
-        newsignusers.RemoveAll(x => x == masterChairman || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
-
-        //取得原表單簽核人已離職的人員
-        foreach(var item in newsignusers)
-        {
-            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
-            {
-                employeequit.Add(item);
-            }
-        }
-        //將離職人員移除
-        newsignusers = newsignusers.Except(employeequit).ToList();
-
-        var nextUsers = string.Join(";", newsignusers.ToArray());
-        nextUsers = _procSrv.SortByBP(nextUsers);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-    }
+    }    
     /// <summary>
     /// 取得原本階層主管的簽核資訊
     /// </summary>
@@ -234,6 +196,42 @@ public class FRM036Service
         return nextUsers;
     }
     /// <summary>
+    /// 取得原表單簽核人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationF(Form036Data formData)
+    {
+        var leader = string.Empty;
+        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
+        var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
+        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
+        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+        var newsignusers = orisignusers.Concat(orisupervisor).ToList(); //結合階層主管
+        newsignusers = newsignusers.Distinct().ToList();
+        var employeequit = new List<string>();
+        newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
+        var nextUsers = "";
+
+        //取得原表單簽核人已離職的人員
+        foreach (var item in newsignusers)
+        {
+            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
+            {
+                employeequit.Add(item);
+            }
+        }
+        //將離職人員移除
+        newsignusers = newsignusers.Except(employeequit).ToList();
+        if (!orisignusers[0].Equals(""))
+        {
+            nextUsers = string.Join(";", newsignusers.ToArray());
+            nextUsers = _procSrv.SortByBP(nextUsers);
+        }
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
@@ -242,34 +240,92 @@ public class FRM036Service
     {
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
-        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        //若原表單簽核人員工號(OriSignUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
-        foreach(var item in fooldChainCeos)
+        var nextUsers = "";
+        if (orisignusers[0].Equals(""))
         {
-            if (orisignusers.Contains(item) && !stationASigners.Contains(item))
-                stationASigners.Add(item);
+            nextUsers = string.Join(";", stationASigners.ToArray());
+            nextUsers = _procSrv.SortByBP(nextUsers);
         }
-        //若原表單簽核人員工號(OriSignUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
-        foreach(var item in fooldChanChairmans)
-        {
-            if (orisignusers.Contains(item) && !stationASigners.Contains(item))
-                stationASigners.Add(item);
-        }
-        //若原表單簽核人員工號(OriSignUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
-        if (orisignusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
-            stationASigners.Add(masterChairman);
-        //若原表單簽核人員工號(OriSignUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
-        if (orisignusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
-            stationASigners.Add(groupChairman);
-
-        var nextUsers = string.Join(";", stationASigners.ToArray());
-        //nextUsers = _procSrv.SortByBP(nextUsers);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    #region 原本原表單簽核人和階層主管取法
+    /// <summary>
+    /// 取得原表單簽核人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    //public string GetAllUsersInStationF(Form036Data formData)
+    //{
+    //    var leader = string.Empty;
+    //    var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+    //    var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+    //    var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+    //    var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
+    //    var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
+    //    var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
+    //    var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+    //    var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
+    //    var employeequit = new List<string>();
+    //    newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
+    //    newsignusers = newsignusers.Except(fooldChainCeos).Except(fooldChanChairmans).ToList(); //組織異動執行長和董事長會有多個
+    //    newsignusers.RemoveAll(x => x == masterChairman || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
+
+    //    //取得原表單簽核人已離職的人員
+    //    foreach (var item in newsignusers)
+    //    {
+    //        if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
+    //        {
+    //            employeequit.Add(item);
+    //        }
+    //    }
+    //    //將離職人員移除
+    //    newsignusers = newsignusers.Except(employeequit).ToList();
+
+    //    var nextUsers = string.Join(";", newsignusers.ToArray());
+    //    nextUsers = _procSrv.SortByBP(nextUsers);
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+    //    return nextUsers;
+    //}
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    //public string GetAllUsersInStationA(Form036Data formData)
+    //{
+    //    var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
+    //    var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+    //    var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+    //    var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+    //    var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+    //    //若原表單簽核人員工號(OriSignUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
+    //    foreach(var item in fooldChainCeos)
+    //    {
+    //        if (orisignusers.Contains(item) && !stationASigners.Contains(item))
+    //            stationASigners.Add(item);
+    //    }
+    //    //若原表單簽核人員工號(OriSignUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
+    //    foreach(var item in fooldChanChairmans)
+    //    {
+    //        if (orisignusers.Contains(item) && !stationASigners.Contains(item))
+    //            stationASigners.Add(item);
+    //    }
+    //    //若原表單簽核人員工號(OriSignUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
+    //    if (orisignusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
+    //        stationASigners.Add(masterChairman);
+    //    //若原表單簽核人員工號(OriSignUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
+    //    if (orisignusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
+    //        stationASigners.Add(groupChairman);
+
+    //    var nextUsers = string.Join(";", stationASigners.ToArray());
+    //    //nextUsers = _procSrv.SortByBP(nextUsers);
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+    //    return nextUsers;
+    //}
+    #endregion
     /// <summary>
     /// 取得Mis主管的簽核資訊
     /// </summary>
