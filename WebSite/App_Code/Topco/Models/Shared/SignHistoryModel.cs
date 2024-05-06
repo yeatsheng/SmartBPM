@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Web;
 /// <summary>
 /// SignHistoryModel 的摘要描述
 /// </summary>
@@ -107,6 +108,17 @@ public class SignHistoryVM
             if (string.IsNullOrEmpty(ExtraSignName)) return string.Empty;
 
             return ExtraSignName.Replace("加簽", "uceformapply_btnAppendSigns").Replace("代理", "UcFlowMetro_Owner");
+        }
+    }
+    public string HtmlEncodeComments
+    {
+        get
+        {
+            if(string.IsNullOrEmpty(Comments)) return string.Empty;
+
+            var result = HttpUtility.HtmlEncode(Comments).Replace("\n", "<br>");
+
+            return result;
         }
     }
 }
