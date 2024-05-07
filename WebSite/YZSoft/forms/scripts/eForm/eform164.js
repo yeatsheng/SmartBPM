@@ -295,7 +295,7 @@ function Thousands(value) {
 }
 
 function ApproveShowUI() {
-   
+    debugger;
     let RONO = $("label[name=lblTM_RONOTitle]");
     let ROtotalcost = $("label[name=lblTM_ROtotalcostTitle]");
     let ROofficialfeeValue = $("label[name=lblTM_ROofficialfeeTitle]");
@@ -305,7 +305,7 @@ function ApproveShowUI() {
     let ROotherValue = $("label[name=lblTM_ROotherTitle]");
     let about = $("label[name=about]");
     let dollar = $("label[name=dollar]");
-    var PT_ReplyOption = agent.FormTablesByName.frm164.Rows[0].TM_ReplyOption;
+    var PT_ReplyOption = agent.FormTablesByName.FRM164.Rows[0].TM_ReplyOption;
 
     RONO[0].innerText = validateMsg['RONO1Value'];
     RONO[1].innerText = validateMsg['RONO2Value'];

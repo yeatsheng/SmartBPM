@@ -18,105 +18,105 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    var formData = GetFormData<Form164Data>();
-                var masterTable = "FRM164";
-                var d1Table = "FRM164_D1";
-                var srv = new FRM164Service(_dbSrv);
-                 uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "商標核駁處理單");
-                 lblAttachTitle.InnerText = PageLangs.Get("eform166_NewCaseAppForm", "新案申請單");
-                 lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_Applicant", "申請人");
-                 lblNationNameTitle.InnerText = PageLangs.Get("eform166_Country", "國別");
-                 lblNameTitle.InnerText = PageLangs.Get("eform166_Patentname", "商標名稱");
-                 lblInventorTitle.InnerText = PageLangs.Get("eform166_Inventor", "商標顏色");
-                 lblTM_LogoTitle.InnerText = PageLangs.Get("eform166_Owner", "商標圖形");
-                 lblTM_ProductsTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "使用產品");
+        var formData = GetFormData<Form164Data>();
+        var masterTable = "FRM164";
+        var d1Table = "FRM164_D1";
+        var srv = new FRM164Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "商標核駁處理單");
+        lblAttachTitle.InnerText = PageLangs.Get("eform166_NewCaseAppForm", "新案申請單");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_Applicant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform166_Country", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform166_Patentname", "商標名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform166_Inventor", "商標顏色");
+        lblTM_LogoTitle.InnerText = PageLangs.Get("eform166_Owner", "商標圖形");
+        lblTM_ProductsTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "使用產品");
 
 
-                 lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
-                 lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
-                 lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
-                 lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
-                 lblTM_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
+        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
+        lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
+        lblTM_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
 
-                lblTM_ApplyEmpName.XDataBind = lblTM_ApplyEmpName.GetBPMBindingString(masterTable);
-                lblTM_ApplyCaseNo.XDataBind = lblTM_ApplyCaseNo.GetBPMBindingString(masterTable);
-                uctTM_AdminMemo.XDataBind = uctTM_AdminMemo.GetBPMBindingString(masterTable);
-                lblTM_ROCurrency.XDataBind = lblTM_ROCurrency.GetBPMBindingString(masterTable);
-                rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
-                rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
-                rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
-                hidTM_ReplyOption.XDataBind = hidTM_ReplyOption.GetBPMBindingString(masterTable);
-                hidTM_ApplyEmpno.XDataBind = hidTM_ApplyEmpno.GetBPMBindingString(masterTable);
-                hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
-                hidAttachFRM163CoCode.XDataBind = hidAttachFRM163CoCode.GetBPMBindingString(masterTable);  
-                hidTM_OfficalDocName.XDataBind = hidTM_OfficalDocName.GetBPMBindingString(masterTable);
-                attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
-                attFileID.Enabled = false;
+        lblTM_ApplyEmpName.XDataBind = lblTM_ApplyEmpName.GetBPMBindingString(masterTable);
+        lblTM_ApplyCaseNo.XDataBind = lblTM_ApplyCaseNo.GetBPMBindingString(masterTable);
+      //  uctTM_AdminMemo.XDataBind = uctTM_AdminMemo.GetBPMBindingString(masterTable);
+        lblTM_ROCurrency.XDataBind = lblTM_ROCurrency.GetBPMBindingString(masterTable);
+        rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
+        rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
+        rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
+        hidTM_ReplyOption.XDataBind = hidTM_ReplyOption.GetBPMBindingString(masterTable);
+        hidTM_ApplyEmpno.XDataBind = hidTM_ApplyEmpno.GetBPMBindingString(masterTable);
+        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+        hidAttachFRM163CoCode.XDataBind = hidAttachFRM163CoCode.GetBPMBindingString(masterTable);
+        hidTM_OfficalDocName.XDataBind = hidTM_OfficalDocName.GetBPMBindingString(masterTable);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
+        attFileID.Enabled = false;
 
-                tableD1.SetGridAttr(d1Table);
-                txt2TM_ROtotalcost.XDataBind = txt2TM_ROtotalcost.GetBPMBindingString(d1Table);
-                txt2TM_ROofficialfee.XDataBind = txt2TM_ROofficialfee.GetBPMBindingString(d1Table);
-                txt2TM_ROagentfee.XDataBind = txt2TM_ROagentfee.GetBPMBindingString(d1Table);
-                txt2TM_ROofficefee.XDataBind = txt2TM_ROofficefee.GetBPMBindingString(d1Table);
-                txt2TM_ROotherfee.XDataBind = txt2TM_ROotherfee.GetBPMBindingString(d1Table);
-                hidTM_ROtotalcost.XDataBind = hidTM_ROtotalcost.GetBPMBindingString(d1Table);
-                hidTM_ROofficialfee.XDataBind = hidTM_ROofficialfee.GetBPMBindingString(d1Table);
-                hidTM_ROagentfee.XDataBind = hidTM_ROagentfee.GetBPMBindingString(d1Table);
-                hidTM_ROofficefee.XDataBind = hidTM_ROofficefee.GetBPMBindingString(d1Table);
-                hidTM_ROotherfee.XDataBind = hidTM_ROotherfee.GetBPMBindingString(d1Table);
-                uctTM_ROother.XDataBind = uctTM_ROother.GetBPMBindingString(d1Table);
-                var CoCode = "";
-                var IPR_ID = "";
-                if (formData != null && formData.FRM164.AttachFRM163CoCode != "")
-                {
-                    CoCode = formData.FRM164.AttachFRM163CoCode;
-                    hidAttachFRM163CoCode.Text = CoCode;
-                }
-                if (formData != null && formData.FRM164.IPR_ID != "")
-                {
-                    IPR_ID = formData.FRM164.IPR_ID;
-                    hidIPR_ID.Text = IPR_ID;
-                }
-                var DB163 = srv.GetAttach(CoCode, IPR_ID);
-                if (DB163.Rows.Count > 0)
-                {
-                    var row = DB163.Rows[0];           
-                     lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
-                     lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
+        tableD1.SetGridAttr(d1Table);
+        txt2TM_ROtotalcost.XDataBind = txt2TM_ROtotalcost.GetBPMBindingString(d1Table);
+        txt2TM_ROofficialfee.XDataBind = txt2TM_ROofficialfee.GetBPMBindingString(d1Table);
+        txt2TM_ROagentfee.XDataBind = txt2TM_ROagentfee.GetBPMBindingString(d1Table);
+        txt2TM_ROofficefee.XDataBind = txt2TM_ROofficefee.GetBPMBindingString(d1Table);
+        txt2TM_ROotherfee.XDataBind = txt2TM_ROotherfee.GetBPMBindingString(d1Table);
+        hidTM_ROtotalcost.XDataBind = hidTM_ROtotalcost.GetBPMBindingString(d1Table);
+        hidTM_ROofficialfee.XDataBind = hidTM_ROofficialfee.GetBPMBindingString(d1Table);
+        hidTM_ROagentfee.XDataBind = hidTM_ROagentfee.GetBPMBindingString(d1Table);
+        hidTM_ROofficefee.XDataBind = hidTM_ROofficefee.GetBPMBindingString(d1Table);
+        hidTM_ROotherfee.XDataBind = hidTM_ROotherfee.GetBPMBindingString(d1Table);
+      //  uctTM_ROother.XDataBind = uctTM_ROother.GetBPMBindingString(d1Table);
+        var CoCode = "";
+        var IPR_ID = "";
+        if (formData != null && formData.FRM164.AttachFRM163CoCode != "")
+        {
+            CoCode = formData.FRM164.AttachFRM163CoCode;
+            hidAttachFRM163CoCode.Text = CoCode;
+        }
+        if (formData != null && formData.FRM164.IPR_ID != "")
+        {
+            IPR_ID = formData.FRM164.IPR_ID;
+            hidIPR_ID.Text = IPR_ID;
+        }
+        var DB163 = srv.GetAttach(CoCode, IPR_ID);
+        if (DB163.Rows.Count > 0)
+        {
+            var row = DB163.Rows[0];
+            lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
+            lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
 
-                     lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
-                     lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
-                     lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
-                     txtTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
+            lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
+            lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
+            lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
+            txtTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
 
-                     ucFileDownload.Fileid= DB163.Rows[0]["TM_LogoFileID"].ToString();
-                  //   DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
-                  //   DB163ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
+            ucFileDownload.Fileid = DB163.Rows[0]["TM_LogoFileID"].ToString();
+            //   DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
+            //   DB163ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
 
 
-                }
-                if (GetBPstation().Equals("A"))
-                {
-                    hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
-                    hidReplyOption2.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption2.XDataBind);
-                    hidReplyOption3.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption3.XDataBind);
-                }
-                else
-                {
-                    rdoReplyOption1.Enabled = false;
-                    rdoReplyOption2.Enabled = false;
-                    rdoReplyOption3.Enabled = false;
-                }
-                hidBpStation.Value = GetBPstation();
+        }
+        if (GetBPstation().Equals("A"))
+        {
+            hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
+            hidReplyOption2.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption2.XDataBind);
+            hidReplyOption3.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption3.XDataBind);
+        }
+        else
+        {
+            rdoReplyOption1.Enabled = false;
+            rdoReplyOption2.Enabled = false;
+            rdoReplyOption3.Enabled = false;
+        }
+        hidBpStation.Value = GetBPstation();
 
-                if (hidBpStation.Value.Equals("B") || hidBpStation.Value.Equals("C"))
-                {
-                        uceFormFileUpload.ReadOnly = false;
-                }
-                if (Request["pid"] == null)
-                {
-                    uceFormComment.Visible = false;
-                }
+        if (hidBpStation.Value.Equals("B") || hidBpStation.Value.Equals("C"))
+        {
+            uceFormFileUpload.ReadOnly = false;
+        }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
 
     }
 
@@ -134,7 +134,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform164.js?20240103"></script>
+    <script src="../../scripts/eForm/eform164.js?202401043344"></script>
 </head>
 <body>
     <form runat="server">
@@ -189,34 +189,34 @@
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
-     <td class="table-secondary TBborder text-center align-middle col-2">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
 
-         <label id="lblInventorTitle" runat="server" />
-     </td>
-     <td class="col-10 TBborder text-left align-middle">
-         <aspxform:XLabel ID="lblColor" runat="server"></aspxform:XLabel> 
+                                    <label id="lblInventorTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XLabel ID="lblColor" runat="server"></aspxform:XLabel>
 
-     </td>
- </tr>
- <tr class="bg-white text-center">
-     <td class="table-secondary TBborder text-center align-middle col-2">
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
 
-         <label id="lblTM_LogoTitle" runat="server" />
-     </td>
-     <td class="col-10 TBborder text-left align-middle">
-         <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
-        <%--<aspxform:XLabel ID="lblTM_Logo" runat="server"></aspxform:XLabel> --%>
-     </td>
- </tr>
-                          <tr class="bg-white text-center">
-     <td class="table-secondary TBborder text-center align-middle col-2">
+                                    <label id="lblTM_LogoTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
 
-         <label id="lblTM_ProductsTitle" runat="server" />
-     </td>
-     <td class="col-10 TBborder text-left align-middle">                                  
-           <aspxform:XTextBox ID="txtTM_Products" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="6" TextMode="MultiLine" />
-     </td>
- </tr>
+                                </td>
+                            </tr>
+                            <tr class="bg-white text-center">
+                                <td class="table-secondary TBborder text-center align-middle col-2">
+
+                                    <label id="lblTM_ProductsTitle" runat="server" />
+                                </td>
+                                <td class="col-10 TBborder text-left align-middle">
+                                    <aspxform:XTextBox ID="txtTM_Products" CssClass="w-100" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Rows="6" TextMode="MultiLine" />
+                                </td>
+                            </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
                                     <label id="lblApplyCaseNoTitle" runat="server" />
@@ -240,7 +240,8 @@
                                     <label id="lblAdminMemoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <uc3:ucHtmlText ID="uctTM_AdminMemo" runat="server" />
+                                  <%--  <uc3:ucHtmlText ID="uctTM_AdminMemo" runat="server" />  --%>
+                                   
 
                                 </td>
                             </tr>
@@ -349,7 +350,7 @@
                                                                     <label name="lblTM_ROotherTitle"></label>
                                                                 </td>
                                                                 <td class="col-3 text-left align-middle">
-                                                                    <uc3:ucHtmlText ID="uctTM_ROother" runat="server" />
+                                                                   <%-- <uc3:ucHtmlText ID="uctTM_ROother" runat="server" />--%>
 
                                                                 </td>
                                                             </tr>
@@ -399,15 +400,16 @@
 
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
-                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
-                    </div>
+
+                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
+                 </div>
             </SECTION>
             <FOOTER>
             </FOOTER>
@@ -422,49 +424,36 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApproveShowUI();
+
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件  
-            if (data.success === false) return false;
-            if (agent.StepName.split('-')[0] === 'FINISH') {
-                return FinishHandle(TOPCO.tempData);
-
+			//送件提交後事件              
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-                };
-        TOPCO.FnAttachmentsReady = function () {
-                var bpStation = $("#hidBpStation").val();
-
-                if (bpStation === 'B' || bpStation === 'C') {
-                    TOPCO.showAllAttachDel(false);
-                }
             };
-
             validateMsg = {
                 RONO1Value: '<%= PageLangs.Get("eform166_ReplyOption1","放棄答辯，本申請案結案") %>',
-                RONO2Value: '<%= PageLangs.Get("eform166_ReplyOption2","同意答辯") %>',
-                RONO3Value: '<%= PageLangs.Get("eform166_ReplyOption3","由事務所提供進一步意見") %>',
-                ROtotalcostValue: '<%= PageLangs.Get("eform166_TotalCost","總費用") %>',
-                AboutValue: '<%= PageLangs.Get("eform166_About","約") %>',
-                DollarValue: '<%= PageLangs.Get("eform166_Dollar","元") %>',
+            RONO2Value: '<%= PageLangs.Get("eform166_ReplyOption2","同意答辯") %>',
+            RONO3Value: '<%= PageLangs.Get("eform166_ReplyOption3","由事務所提供進一步意見") %>',
+            ROtotalcostValue: '<%= PageLangs.Get("eform166_TotalCost","總費用") %>',
+            AboutValue: '<%= PageLangs.Get("eform166_About","約") %>',
+            DollarValue: '<%= PageLangs.Get("eform166_Dollar","元") %>',
                 ROofficialfeeValue: '<%= PageLangs.Get("eform166_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
                 ROagentfeeValue: '<%= PageLangs.Get("eform166_Agentfee","代理人費用") %>',
                 ROofficefeeValue: '<%= PageLangs.Get("eform166_Officefee","事務所費用") %>',
                 ROotherfeeValue: '<%= PageLangs.Get("eform166_Otherfee","其他費用") %>',
                 ROotherValue: '<%= PageLangs.Get("eform166_Other","其他說明") %>',
-                    NoSelectValue: '<%= PageLangs.Get("eform166_validate_NoReplyOptionValue","答辯選項未選擇！") %>',
-                };
-
+            NoSelectValue: '<%= PageLangs.Get("eform166_validate_NoReplyOptionValue","答辯選項未選擇！") %>',
+        };
         </script>
     </form>
 </body>
