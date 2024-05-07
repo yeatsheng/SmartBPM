@@ -159,7 +159,7 @@
         atcProduct.XDataBindText = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
         atcProduct.XDataBindValue = atcProduct.GetBPMBindingString(tableName: masterTable, colName: "ProductNo");
 
-        atcProduct.DataSource = srv.GetProductNoData(CoCode, "");
+        atcProduct.DataSource = null;
         atcProduct.DataBind();
 
 
@@ -195,15 +195,11 @@
         lblProductClass.XDataBind = lblProductClass.GetBPMBindingString(masterTable);
         lblProductClassName.XDataBind = lblProductClassName.GetBPMBindingString(masterTable);
         System.Data.DataTable dtProductClass = srv.GetProductClassData(CoCode);
-        //lblProductClassSub.Text = PageLangs.Get("eform027_lblProductClassSub", "品名類別，");
-        //lblProductClassNameSub.Text = PageLangs.Get("eform027_lblProductClassNameSub", "品名名稱，");
         hidProductClassType.Value = "Hide";
         if (dtProductClass.Rows.Count > 0)
         {
             hidProductClassType.Value = "Show";
-            //lblProductClassSub.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClass.Visible = true;//資料筆數大於0，顯示此欄位
-            //lblProductClassNameSub.Visible = true;//資料筆數大於0，顯示此欄位
             lblProductClassName.Visible = true;//資料筆數大於0，顯示此欄位
         }
         #endregion
@@ -348,7 +344,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319006"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319007"></script>
 </head>
 <body>
     <form runat="server">
@@ -525,7 +521,7 @@
                                 <cc1:AutoComplete ID="atcProduct" TextField="itemno" ValueField="itemno"
                                     runat="server" SearchField="itemno" OnClientSelectedValueChanged="atcProductValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="100px" Title="料號" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="itemno" HorizontalAlign="Center" Width="320px" Title="料號" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
@@ -1146,6 +1142,9 @@
                     IsCarValue: '<%= PageLangs.Get("eform027_validate_IsCarValue", "請附上客戶矯正措施要求單") %>',
                 };
                 ////初始化
+                if (['', 'C', 'F'].some(value => $('#hidBpStation').val() == value)) {
+                    initAtcProductSource();
+                }
                 init('approve');
                 batchInit('approve');
                 initRadioButton();

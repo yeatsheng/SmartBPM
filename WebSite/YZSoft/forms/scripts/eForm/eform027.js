@@ -1,5 +1,4 @@
 ﻿function applyDoTransaction(data, action) {
-    var startTime = performance.now();
     var frm027 = data['FormData']['FRM027'];
 
     TOPCO.tempData = data;
@@ -59,17 +58,8 @@
         var BatchProductNo = $('#hidBatchProductNo').val();
         if (BatchProductNo.trim().length > 0 && BatchProductNo == frm027['ProductNo']) frm027['ProductNo'] = '';
     }
-    var loadTime = performance.now() - startTime;
-    console.log('網頁載入時間：', loadTime / 1000, '毫秒');
-
-    var startTime1 = performance.now();
 
     var resultData = TOPCO.ajax('../../Handlers/eForm027.ashx?method=DoTransaction', data['FormData']);
-    var loadTime = performance.now() - startTime1;
-    console.log('網頁載入時間：', loadTime / 1000, '秒');
-    TOPCO.log(TOPCO.LogLevel.Information, 'eForm027_handler載入時間:' + loadTime / 1000 + '秒');
-
-    var startTime2 = performance.now();
 
     if (resultData == null) {
         return false;
@@ -82,8 +72,7 @@
             TOPCO.setFormValue('FRM027', key, val);
         }
     }
-    var loadTime = performance.now() - startTime2;
-    console.log('網頁載入時間：', loadTime / 1000, '毫秒');
+
     return true;
 }
 ////2023.09.01 追加FINISH抄寫功能
@@ -1136,95 +1125,34 @@ function setReturnSteps(allowedValues, selectedValues) {
 
 
 
-//呼叫API取得資料並變更autoComplete資料來源 2024 test 測試區塊
-function initAtcAsNoSource() {
-    //initAutocomplete();
+//呼叫API取得資料並變更autoComplete資料來源  
+function initAtcProductSource() {
     try {
-        //var checkTTDB = $('#hidTTType').val();
         var Proj_Name = 'FRM027'
         var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
         var AtcPostData = {
             CoCode: YZSoft.LoginUser.CoCode,
             cacheName: atcAsNoCacheName,
-            CurrentPage: "1",
-            PageSize: 15,
-            AsNoData: null
         };
-        TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcProduct', AtcPostData);//更換autoComplete data 
+        $.ajax({
+            type: 'POST',
+            url: '../../Handlers/eForm027.ashx?method=initAtcProduct',
+            data: JSON.stringify(AtcPostData),
+            cache: false,
+            async: true,
+        }).done(function (data) {//上傳成功
+            //console.log(JSON.parse(data)); 
+            //var result = JSON.parse(data);
+        }).fail(function (xhr, status, error) {
+            var msg = Proj_Name + ':' + 'initAtcProductSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+            return;
+        });
+
+
     } catch (e) {
-        var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+        var msg = Proj_Name + ':' + 'initAtcProductSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
 
-}
-
-//提供給autocompletepage.js共用控件的自動完成分頁版function
-//支援表單多組自動完成(分頁版)
-function PageDataSource(source) { 
-    if (source != null && source.InputID == 'atcProductPage') {//料號AutoComplete
-        try {
-            var Proj_Name = 'FRM027'
-            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
-            var AtcPostData = {
-                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
-                //cacheName: atcAsNoCacheName,//Session名稱
-                CurrentPage: source.start,//撈取的起始頁
-                PageSize: source.limit,//撈取得頁面Size
-                q: source.q,//Autocomplete共用控件使用者輸入的值
-                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
-            };
-            var startTime = performance.now();
-            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcProduct0429', AtcPostData);//更換autoComplete data
-            var loadTime = performance.now() - startTime;
-            console.log('atcProduct(分頁版)呼叫Service載入時間：', loadTime / 1000, '毫秒');
-            return result;
-        } catch (e) {
-            var msg = Proj_Name + ':' + 'initAtcAsNoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
-            TOPCO.log(TOPCO.LogLevel.Information, msg);
-        }
-    } else if (source != null && source.InputID == 'atcCustomer') {//客戶名稱AutoComplete
-        try {
-            var Proj_Name = 'FRM027'
-            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
-            var AtcPostData = {
-                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
-                //cacheName: atcAsNoCacheName,//Session名稱
-                CurrentPage: source.start,//撈取的起始頁
-                PageSize: source.limit,//撈取得頁面Size
-                q: source.q,//Autocomplete共用控件使用者輸入的值
-                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
-            };
-            var startTime = performance.now();
-            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcCustomer0429', AtcPostData);//更換autoComplete data 
-            var loadTime = performance.now() - startTime;
-            console.log('atcCustomer(分頁版)網頁載入時間：', loadTime / 1000, '毫秒');
-            return result;
-        } catch (e) {
-            var msg = Proj_Name + ':' + 'initAtcPostData' + ':' + e.ErrorMessage + '\r\n' + e.stack;
-            TOPCO.log(TOPCO.LogLevel.Information, msg);
-        }
-
-    } else if (source != null && source.InputID == 'atcSupplier') {//供應商AutoComplete
-        try {
-            var Proj_Name = 'FRM027'
-            var atcAsNoCacheName = atcProduct_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
-            var AtcPostData = {
-                CoCode: YZSoft.LoginUser.CoCode,//SQL查詢參數
-                //cacheName: atcAsNoCacheName,//Session名稱
-                CurrentPage: source.start,//撈取的起始頁
-                PageSize: source.limit,//撈取得頁面Size
-                q: source.q,//Autocomplete共用控件使用者輸入的值
-                searchFields: source.searchFields //模糊搜尋時需搜尋的欄位
-            };
-            var startTime = performance.now();
-            var result = TOPCO.ajax('../../Handlers/eForm027.ashx?method=initAtcSupplier0429', AtcPostData);//更換autoComplete data 
-            var loadTime = performance.now() - startTime;
-            console.log('atcSupplier(分頁版)網頁載入時間：', loadTime / 1000, '毫秒');
-            return result;
-        } catch (e) {
-            var msg = Proj_Name + ':' + 'initAtcPostData' + ':' + e.ErrorMessage + '\r\n' + e.stack;
-            TOPCO.log(TOPCO.LogLevel.Information, msg);
-        }
-    }
-
-}
+} 
