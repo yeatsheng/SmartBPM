@@ -344,7 +344,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319007"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319008"></script>
 </head>
 <body>
     <form runat="server">
@@ -580,17 +580,17 @@
                                 </cc1:AutoComplete>
                             </div>
                             <%--品管分類--%>
-                            <div class="col-2 Title bg-gray">
+                            <div id="divProductTitle" class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblProductClassTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB d-flex align-items-center">
+                            <div id="divProduct" class="col-4 ContentB d-flex align-items-center">
                                 <div class="container pl-0">
-                                    <div class="row ml-0">
+                                    <div id="divProductClass" class="row ml-0">
                                         <div class="col-auto  text-break p-0">
                                             <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
                                     </div>
-                                    <div class="row ml-0">
+                                    <div id="divProductClassName" class="row ml-0">
                                         <div class="col-auto text-break p-0">
                                             <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
                                         </div>
