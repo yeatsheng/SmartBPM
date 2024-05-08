@@ -13,14 +13,12 @@ using Topco.Utility.Services.Common;
 
 public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserControl
 {
-    public Dictionary<string, string> ChtLangDic { get; set; }
     /// <summary>
     /// 退件關卡
     /// </summary>
     public string RecedeStep { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
-        SetLangs();
         SetSigns();
     }
 
@@ -65,11 +63,13 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 
                 foreach (var item in data)
                 {
+                    item.SelAction = PageLangs.Get(item.SelActionTitleKey, item.SelAction);
+
                     if (!string.IsNullOrEmpty(item.ExtraSignName))
-                        item.ExtraSignName = string.Join("", item.ExtraSignName.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                        item.ExtraSignName = string.Join("", item.ExtraSignNameTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
 
                     if (!string.IsNullOrEmpty(item.ExtraSelAction))
-                        item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                        item.ExtraSelAction = string.Join("", item.ExtraSelActionTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
                 }
 
                 if (!data.Any())
@@ -80,33 +80,12 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 
                 rpSigns.DataSource = data;
                 rpSigns.DataBind();
-            }
+            }            
         }
         catch (Exception ex)
         {
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information,
                 ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
         }
-    }
-
-    private void SetLangs()
-    {
-        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
-
-        var cache = HttpRuntime.Cache;
-        var query = new LangQueryModel
-        {
-            ProjName = "BPM",
-            PageName = ControlName,
-            Lang = LoginUser.Language,
-            OutType = OutTypeEnum.keyByCht
-        };
-        var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
-
-        if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
-        ChtLangDic = cache.Get(cacheKey) as Dictionary<string, string>;
-
-        if (ChtLangDic == null) ChtLangDic = new Dictionary<string, string>();
     }
 }
