@@ -538,7 +538,7 @@ function atcProductValueChange(e, row, text) {
 
         $('#lblProductName span').text(row.ITEMDESC1);//品名
         $('#lblProductClass span').text(row.PRODUCTCLASS);//品管分類
-        $('#lblProductClassName span').text(row.PRODUCTCLASSNAME);//品管分類名稱
+        $('#lblProductClassName span').text(row.PRODUCTCLASSNAME);//品管分類名稱 
     } else {
         $('#hidProductNo input').val('');//料號
         $('#lblProductName span').text('');//品名
@@ -546,6 +546,8 @@ function atcProductValueChange(e, row, text) {
         $('#lblProductClass span').text('');//品管分類
         $('#lblProductClassName span').text('');//品管分類名稱
     }
+    //品質類別控制
+    GetProduct();
 }
 function atcSupplierValueChange(e, row, text) {
     var $this = $('#' + e.target.id).closest('#divAtcSupplier');
@@ -677,19 +679,21 @@ function GetFormatDate(val, stre, el) {
 }
 
 //品管類別顯示控制
-function GetProduct(val, stre, el) {
+function GetProduct() {
 
-    $('#divProductTitle').removeClass('d-none');
-
-    var ProductClass = $('#lblProductClass span').text();
-    var ProductClassName = $('#lblProductClassName span').text();
-    if (ProductClass != null || ProductClass != '') {
-        $(el).find('span').append(ProductClass + '</br>' + ProductClassName);
+    if ($('#hidProductClassType').val() == 'Show') {
+        $('#divProductTitle').removeClass('d-none');
+        $('#divProduct').removeClass('d-none');
+        $('#divProductClass').removeClass('d-none');
+        $('#divProductClassName').removeClass('d-none');
+        var ProductClass = $('#lblProductClass span').text();
+        var ProductClassName = $('#lblProductClassName span').text();
+        if (ProductClass == null || ProductClass == '') $('#divProductClass').addClass('d-none');
+        if (ProductClassName == null || ProductClassName == '') $('#divProductClassName').addClass('d-none');
     } else {
-        $(el).find('span').append(ProductClassName);
-
+        $('#divProductTitle').addClass('d-none');
+        $('#divProduct').addClass('d-none');
     }
-    return false;
 }
 
 //檢核Qty欄位資料
@@ -724,19 +728,8 @@ function init(Type) {
             rejectType = true;
         }
 
-        if ($('#hidProductClassType').val() == 'Show') {
-            $('#divProductTitle').removeClass('d-none');
-            $('#divProduct').removeClass('d-none');
-            $('#divProductClass').removeClass('d-none');
-            $('#divProductClassName').removeClass('d-none');
-            var ProductClass = $('#lblProductClass span').text();
-            var ProductClassName = $('#lblProductClassName span').text();
-            if (ProductClass == null || ProductClass == '') $('#divProductClass').addClass('d-none');
-            if (ProductClassName == null || ProductClassName == '') $('#divProductClassName').addClass('d-none');
-        } else {
-            $('#divProductTitle').addClass('d-none');
-            $('#divProduct').addClass('d-none');
-        }
+        //品質類別控制
+        GetProduct();
 
         //受理區塊
         var aryLabel = ['lblComplainDate', 'lblComplainWayName', 'lblCustomerName', 'lblPoNo', 'lblProductNo', 'lblInvoice', 'lblSalesTypeName', 'lblTscPoNo', 'lblSupplierName'
@@ -1041,6 +1034,7 @@ function initCheckboxValue(data, name, txtID, disabledType) {
     }
     $("input:checkbox[name^='" + name + "']").prop('disabled', disabledType);//解決退件時候判斷
 }
+
 
 
 
