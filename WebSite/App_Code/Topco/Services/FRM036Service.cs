@@ -223,10 +223,11 @@ public class FRM036Service
         }
         //將離職人員移除
         newsignusers = newsignusers.Except(employeequit).ToList();
+        //原本原簽核人不為空
         if (!orisignusers[0].Equals(""))
         {
             nextUsers = string.Join(";", newsignusers.ToArray());
-            //nextUsers = _procSrv.SortByBP(nextUsers);
+            nextUsers = _procSrv.SortByBP(nextUsers);
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
@@ -241,10 +242,11 @@ public class FRM036Service
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
         var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
         var nextUsers = "";
+        //原本原簽核人為空
         if (orisignusers[0].Equals(""))
         {
             nextUsers = string.Join(";", stationASigners.ToArray());
-            //nextUsers = _procSrv.SortByBP(nextUsers);
+            nextUsers = _procSrv.SortByBP(nextUsers);
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
