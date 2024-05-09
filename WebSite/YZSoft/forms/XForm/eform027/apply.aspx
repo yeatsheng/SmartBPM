@@ -28,11 +28,17 @@
         hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
         string CoCode = LoginUser.CoCode;
         string UserID = LoginUser.UserID;
+        bool IsBatchHandler = false;
         var formData = GetFormData<Form027Data>();
         if (formData != null)
         {
             CoCode = formData.APP_EFORM_COMMON.Cocode;
             UserID = formData.APP_EFORM_COMMON.ApplyEmpNo;
+            if (formData.APP_EFORM_COMMON.IsBatchHandler == true)
+            {
+                IsBatchHandler = true;
+                uceFormApply.HasApprove = false;//關閉同意
+            }
         }
         ////2.1.客訴狀況分類區塊////
         //"客訴狀況分類(請3擇1)
@@ -248,12 +254,7 @@
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
-        if (Request["tid"] != null && Request["pid"] != null)//退件時關閉附加檔案、附加表單功能
-        {
-            uceFormFileUpload.ReadOnly = true;
-            ucUsereFormHistory.ReadOnly = true;
-        }
-
+    
     }
 
 </script>
@@ -1067,7 +1068,7 @@
                     IsCarValue: '<%= PageLangs.Get("eform027_validate_IsCarValue", "請附上客戶矯正措施要求單") %>'
                 };
                 ////初始化
-                initAtcProductSource(); 
+                initAtcProductSource();
                 var nowVal = formatInputDate(new Date());
                 $('#dtpComplainDate input').val(nowVal);
                 init('apply');

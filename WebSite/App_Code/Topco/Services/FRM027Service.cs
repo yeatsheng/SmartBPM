@@ -289,16 +289,16 @@ public class FRM027Service
                 applyEmpNo = applyEmpNo
             };
             var sql = string.Format(@"
-                    SELECT 'K2' as type, FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '　' + FormInstID + '　' + Folio) AS name 
+                    SELECT 'K2' as type, FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '　' + FormInstID + '　' + Folio) AS name ,SDateTime
                     FROM TOPCO_EFORM.dbo.FRM027
                     WHERE SUser=@applyEmpNo AND CoCode=@cocode AND Action in ('START', 'RESTART', 'AGREE', 'FINISH') 
 		                    AND Status in ('RUNNING', 'FILED')
                     UNION ALL
-                    SELECT 'BPM' as type, a.FormInstID AS value, (CONVERT(varchar(20), b.SDateTime, 120) + '　' + a.FormInstID + '　' + b.Folio) AS name 
+                    SELECT 'BPM' as type, a.FormInstID AS value, (CONVERT(varchar(20), b.SDateTime, 120) + '　' + a.FormInstID + '　' + b.Folio) AS name ,SDateTime
                     FROM TOPCO_BPM.dbo.FRM027 a
-                    INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID
+                    INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID and CHARINDEX(':', b.Folio) = 0
                     WHERE b.SUser=@applyEmpNo AND a.CoCode=@cocode
-                    --ORDER BY SDateTime DESC
+                    ORDER BY SDateTime DESC
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }

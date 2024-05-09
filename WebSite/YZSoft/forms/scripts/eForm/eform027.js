@@ -892,9 +892,7 @@ function batchInit(type) {
 
         if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchApply) {//判斷是否為批次
 
-            initRadioButtonValue('1', 'rblFlowType', true);
-            var text = $('input:radio[name^="rblFlowType"]:checked').parent().text().trim();
-            $('#hidFlowTypeName').find('input').val(text);
+            $('#Custom_Approve_XButton').removeClass('d-none');
 
             var TransType = agent.FormTablesByName['FRM027'].Rows[0].TransType;
             var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;
@@ -1047,6 +1045,9 @@ function initRadioButton() {
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
         flowTypeDisabled = false;
+    } else if ($('#hidIsBatchApply').val() == 'true') {//批次發單解鎖
+        disabledType = false;
+        flowTypeDisabled = false;
     } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖
         disabledType = false;
         flowTypeDisabled = true;
@@ -1054,6 +1055,7 @@ function initRadioButton() {
         disabledType = false;
         flowTypeDisabled = true;
     }
+  
     $('input:radio[name^="rblTransType"]').prop('disabled', true);
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
