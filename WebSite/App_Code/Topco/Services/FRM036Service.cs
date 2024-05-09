@@ -969,40 +969,49 @@ public class FRM036Service
     /// <returns></returns>
     public string CheckIsSignUsers(Form036Data formData, string signempno)
     {
+        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
         var leader = new List<string>(); 
         var d1docseq = new List<int>();
         //電子表單、WEB-ERP、EF才執行
         if(new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
         {
-            //任一項目回傳true，才顯示此筆明細資料，也就是下方原本遇到false加入的DocSeq，再遇到true就移除DocSeq
-            foreach (var d1 in formData.FRM036_D1)
+            //是原本階層主管就不做任何動作
+            if (orisupervisor.Exists(t => t == signempno))
             {
-                var isinerphistory = IsInHistory(formData.FRM036.OriSignUsersD, d1.FormDocNo, signempno);
-                //傳回false代表目前簽核人不是此表單簽核人
-                if (!isinerphistory)
+                d1docseq = new List<int>();
+            }
+            else
+            {
+                //任一項目回傳true，才顯示此筆明細資料，也就是下方原本遇到false加入的DocSeq，再遇到true就移除DocSeq
+                foreach (var d1 in formData.FRM036_D1)
                 {
-                    //那就把此表單對應的D1的DocSeq加到list
-                    d1docseq.Add(d1.DocSeq);
-
-                    //WEB-ERP才需多跑下面這一段
-                    if (formData.FRM036.SystemId.Equals("1"))
+                    var isinerphistory = IsInHistory(formData.FRM036.OriSignUsersD, d1.FormDocNo, signempno);
+                    //傳回false代表目前簽核人不是此表單簽核人
+                    if (!isinerphistory)
                     {
-                        foreach (var d2 in formData.FRM036_D2)
+                        //那就把此表單對應的D1的DocSeq加到list
+                        d1docseq.Add(d1.DocSeq);
+
+                        //WEB-ERP才需多跑下面這一段
+                        if (formData.FRM036.SystemId.Equals("1"))
                         {
-                            if (d1.DocSeq == d2.ItemDocSeq)
+                            foreach (var d2 in formData.FRM036_D2)
                             {
-                                leader = GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo);
-                                //目前簽核人不是成本中心主管，那就把此表單對應的D1的DocSeq加到list
-                                if (!leader.Contains(signempno))
-                                    d1docseq.Add(d1.DocSeq);
-                                //目前簽核人是成本中心主管，把原本加入對應的D1的DocSeq移除
-                                else
-                                    d1docseq.RemoveAll(x => x == d1.DocSeq);
+                                if (d1.DocSeq == d2.ItemDocSeq)
+                                {
+                                    leader = GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo);
+                                    //目前簽核人不是成本中心主管，那就把此表單對應的D1的DocSeq加到list
+                                    if (!leader.Contains(signempno))
+                                        d1docseq.Add(d1.DocSeq);
+                                    //目前簽核人是成本中心主管，把原本加入對應的D1的DocSeq移除
+                                    else
+                                        d1docseq.RemoveAll(x => x == d1.DocSeq);
+                                }
                             }
                         }
                     }
                 }
-            }
+            }          
         }       
         //這些取到的D1的DocSeq傳回JS，做隱藏對應的DocSeq明細用
         var result = string.Join(";", d1docseq.Distinct().ToList().ToArray());
