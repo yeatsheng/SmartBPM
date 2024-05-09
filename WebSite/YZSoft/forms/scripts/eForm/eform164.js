@@ -1,6 +1,6 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
-    debugger;
+
     FileUpdate(data);
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
@@ -295,7 +295,6 @@ function Thousands(value) {
 }
 
 function ApproveShowUI() {
-    debugger;
     let RONO = $("label[name=lblTM_RONOTitle]");
     let ROtotalcost = $("label[name=lblTM_ROtotalcostTitle]");
     let ROofficialfeeValue = $("label[name=lblTM_ROofficialfeeTitle]");
@@ -389,3 +388,6 @@ function FileUpdateShow(val, str, el) {
     }
 }
 
+function TMProducts(text, e, target) {
+    $(target).html(TOPCO.toHtmlText(text));
+}

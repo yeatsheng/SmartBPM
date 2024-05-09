@@ -161,13 +161,13 @@ public class FRM164Service
             try
             {
                 ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM164.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM164.TM_OfficalDocName,Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM164.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, TM_OfficalDocName = formData.FRM164.TM_OfficalDocName,Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
 
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
-                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'官方意見書',@IPR_ID,@PT_OfficalDocName)"), sqlParams);
+                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'TM',N'官方意見書',@IPR_ID,@TM_OfficalDocName)"), sqlParams);
                                               
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
-                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'164',@FormInstID,@IPR_ID)"), sqlParams);
+                                            values (@CoCode,'TM',@ApplyEmpNo,@ApplyEmpName,@Time,0,'164',@FormInstID,@IPR_ID)"), sqlParams);
 
                 ee.Commit();
                 return "true";

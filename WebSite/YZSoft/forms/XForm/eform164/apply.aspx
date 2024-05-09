@@ -11,7 +11,6 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
     public string DB163ApplyEmpno { get; set; }
@@ -19,25 +18,23 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    var formData = GetFormData<Form164Data>();
+        var formData = GetFormData<Form164Data>();
         var masterTable = "FRM164";
         var d1Table = "FRM164_D1";
         var srv = new FRM164Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "商標核駁處理單");
-        lblAttachTitle.InnerText = PageLangs.Get("eform166_NewCaseAppForm", "新案申請單");
-        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_Applicant", "申請人");
-        lblNationNameTitle.InnerText = PageLangs.Get("eform166_Country", "國別");
-        lblNameTitle.InnerText = PageLangs.Get("eform166_Patentname", "商標名稱");
-        lblInventorTitle.InnerText = PageLangs.Get("eform166_Inventor", "商標顏色");
-        lblTM_LogoTitle.InnerText = PageLangs.Get("eform166_Owner", "商標圖形");
-        lblTM_ProductsTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "使用產品");
-
-
-        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
-        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
-        lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
-        lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
-        lblTM_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
+        uceFormHeader.FormName = PageLangs.Get("eform164_FormName", "商標核駁處理單");
+        lblAttachTitle.InnerText = PageLangs.Get("eform164_NewCaseAppForm", "新案申請單");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform164_Applicant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform164_Country", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform164_Trademark", "商標名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform164_TrademarkColor", "商標顏色");
+        lblTM_LogoTitle.InnerText = PageLangs.Get("eform164_Trademark_Graphics", "商標圖形");
+        lblTM_ProductsTitle.InnerText = PageLangs.Get("eform164_UseProduct", "使用產品");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform164_ApplicationNumber", "申請案號");
+        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform164_Official_opinion_letter", "官方意見書");
+        lblAdminMemoTitle.InnerText = PageLangs.Get("eform164_Opinion", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform164_Defense_Option_Currency", "答辯選項幣別");
+        lblTM_ROTitle.InnerText = PageLangs.Get("eform164_DefenseOptions", "答辯選項");
 
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "TM_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "TM_ApplyEmpno");
@@ -52,7 +49,7 @@
         hidAttachFRM163.XDataBind = hidAttachFRM163.GetBPMBindingString(masterTable);
         hidTM_ROCurrency.XDataBind = hidTM_ROCurrency.GetBPMBindingString(masterTable);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
-
+        hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
 
         hidTM_ROtotalcost.XDataBind = hidTM_ROtotalcost.GetBPMBindingString(d1Table);
@@ -66,6 +63,7 @@
 
         var CoCode = "";
         var FormInstID = "";
+        var IPR_ID = "";
         if(formData != null && formData.FRM164.AttachFRM163CoCode!="")
         {
             CoCode = formData.FRM164.AttachFRM163CoCode;
@@ -84,18 +82,27 @@
             FormInstID = Request["FormInstID"].ToString();
             hidAttachFRM163.Text = FormInstID;
         }
+        if(formData != null && formData.FRM164.IPR_ID!="")
+        {
+            IPR_ID = formData.FRM164.IPR_ID;
+        }
+        else if (Request["IPR_ID"] != null)
+        {
+            IPR_ID = Request["IPR_ID"].ToString();
+            hidIPR_ID.Text = IPR_ID;
+        }
         Bind(srv);
         var DB163 = srv.GetAttach(CoCode, FormInstID);
         if (DB163.Rows.Count > 0)
         {
-            var row = DB163.Rows[0];           
+            var row = DB163.Rows[0];
             lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
             lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
 
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
-            lblTM_Products.InnerText = DB163.Rows[0]["TM_ProductName"].ToString();
+            hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
 
             ucFileDownload.Fileid= DB163.Rows[0]["TM_LogoFileID"].ToString();
             DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
@@ -147,8 +154,11 @@
         hid2TM_ROagentfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtTM_ROagentfee.XDataBind);
         hid2TM_ROofficefee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtTM_ROofficefee.XDataBind);
         hid2TM_ROotherfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtTM_ROotherfee.XDataBind);
+
+         lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
+
     }
-     /// <summary>
+    /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM164Service srv)
@@ -171,7 +181,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?202401073423361"></script>
+     <script src="../../scripts/eForm/eform164.js?20240510"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -250,7 +260,6 @@
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
-                                   <%--<aspxform:XLabel ID="lblTM_Logo" runat="server"></aspxform:XLabel> --%>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -259,8 +268,10 @@
                                     <label id="lblTM_ProductsTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">    
-                                     <label id="lblTM_Products" runat="server" style="word-break: break-all; word-wrap: break-word"/>
-                         
+                                    <aspxform:XLabel ID="lblTM_Products" runat="server" CssClass="w-100 text-start ml-1 mt-1 text-break"></aspxform:XLabel>
+                                     <div class="d-none">
+                                            <aspxform:XTextBox ID="hidTM_Products" runat="server" TextMode="MultiLine"></aspxform:XTextBox>
+                                        </div>
                                     
                                 </td>
                             </tr>
@@ -453,6 +464,7 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
+           
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
             return applyDoTransaction(data);
@@ -473,29 +485,29 @@
 
         });
             validateMsg = {
-                RONO1Value: '<%= PageLangs.Get("eform166_ReplyOption1","放棄答辯，本申請案結案") %>',
-                RONO2Value: '<%= PageLangs.Get("eform166_ReplyOption2","同意答辯") %>',
-                RONO3Value: '<%= PageLangs.Get("eform166_ReplyOption3","由事務所提供進一步意見") %>',
-                ROtotalcostValue: '<%= PageLangs.Get("eform166_TotalCost","總費用") %>',
-                AboutValue: '<%= PageLangs.Get("eform166_About","約") %>',
-                DollarValue: '<%= PageLangs.Get("eform166_Dollar","元") %>',
-                ROofficialfeeValue: '<%= PageLangs.Get("eform166_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
-                ROagentfeeValue: '<%= PageLangs.Get("eform166_Agentfee","代理人費用") %>',
-                ROofficefeeValue: '<%= PageLangs.Get("eform166_Officefee","事務所費用") %>',
-                ROotherfeeValue: '<%= PageLangs.Get("eform166_Otherfee","其他費用") %>',
-                ROotherValue: '<%= PageLangs.Get("eform166_Other","其他說明") %>',
-                NoApplyEmpnoValue: '<%= PageLangs.Get("eform166_validate_NoApplyEmpnoValue","申請人為必填！") %>',
-                NoApplyCaseNoValue: '<%= PageLangs.Get("eform166_validate_NoApplyCaseNoValue","申請案號為必填！") %>',
-                NoOfficalDocNameValue: '<%= PageLangs.Get("eform166_validate_NoOfficalDocNameValue","官方意見書為必填！") %>',
-                NoAdminMemoValue: '<%= PageLangs.Get("eform166_validate_NoAdminMemoValue","意見為必填！") %>',
-                NoROCurrencyIDValue: '<%= PageLangs.Get("eform166_validate_NoROCurrencyIDValue","答辯選項幣別為必填！") %>',
-                NoROofficialfeeValue: '<%= PageLangs.Get("eform166_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
-                NoROagentfeeValue: '<%= PageLangs.Get("eform166_validate_NoROagentfeeValue","代理人費用為必填！") %>',
-                NoROofficefeeValue: '<%= PageLangs.Get("eform166_validate_NoROofficefeeValue","事務所費用為必填！") %>',
-                NoROotherfeeValue: '<%= PageLangs.Get("eform166_validate_NoROotherfeeValue","其他費用為必填！") %>',
-                NoROotherValue: '<%= PageLangs.Get("eform166_validate_NoROotherValue","其他說明為必填！") %>',
-                MathValue: '<%= PageLangs.Get("eform166_validate_MathValue","需為數字！") %>',
-                OverFlowValue: '<%= PageLangs.Get("eform166_validate_OverFlowValue","費用不符合！") %>',
+                RONO1Value: '<%= PageLangs.Get("eform164_ReplyOption1","放棄答辯，本申請案結案") %>',
+                RONO2Value: '<%= PageLangs.Get("eform164_ReplyOption2","同意答辯") %>',
+                RONO3Value: '<%= PageLangs.Get("eform164_ReplyOption3","由事務所提供進一步意見") %>',
+                ROtotalcostValue: '<%= PageLangs.Get("eform164_TotalCost","總費用") %>',
+                AboutValue: '<%= PageLangs.Get("eform164_About","約") %>',
+                DollarValue: '<%= PageLangs.Get("eform164_Dollar","元") %>',
+                ROofficialfeeValue: '<%= PageLangs.Get("eform164_Officialfee","依事務所日後所寄帳單及憑證為準，含官方規費") %>',
+                ROagentfeeValue: '<%= PageLangs.Get("eform164_Agentfee","代理人費用") %>',
+                ROofficefeeValue: '<%= PageLangs.Get("eform164_Officefee","事務所費用") %>',
+                ROotherfeeValue: '<%= PageLangs.Get("eform164_Otherfee","其他費用") %>',
+                ROotherValue: '<%= PageLangs.Get("eform164_Other","其他說明") %>',
+                NoApplyEmpnoValue: '<%= PageLangs.Get("eform164_validate_NoApplyEmpnoValue","申請人為必填！") %>',
+                NoApplyCaseNoValue: '<%= PageLangs.Get("eform164_validate_NoApplyCaseNoValue","申請案號為必填！") %>',
+                NoOfficalDocNameValue: '<%= PageLangs.Get("eform164_validate_NoOfficalDocNameValue","官方意見書為必填！") %>',
+                NoAdminMemoValue: '<%= PageLangs.Get("eform164_validate_NoAdminMemoValue","意見為必填！") %>',
+                NoROCurrencyIDValue: '<%= PageLangs.Get("eform164_validate_NoROCurrencyIDValue","答辯選項幣別為必填！") %>',
+                NoROofficialfeeValue: '<%= PageLangs.Get("eform164_validate_NoROofficialfeeValue","含官方規費為必填！") %>',
+                NoROagentfeeValue: '<%= PageLangs.Get("eform164_validate_NoROagentfeeValue","代理人費用為必填！") %>',
+                NoROofficefeeValue: '<%= PageLangs.Get("eform164_validate_NoROofficefeeValue","事務所費用為必填！") %>',
+                NoROotherfeeValue: '<%= PageLangs.Get("eform164_validate_NoROotherfeeValue","其他費用為必填！") %>',
+                NoROotherValue: '<%= PageLangs.Get("eform164_validate_NoROotherValue","其他說明為必填！") %>',
+                MathValue: '<%= PageLangs.Get("eform164_validate_MathValue","需為數字！") %>',
+                OverFlowValue: '<%= PageLangs.Get("eform164_validate_OverFlowValue","費用不符合！") %>',
 
             };
 
