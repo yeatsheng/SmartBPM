@@ -218,8 +218,8 @@
 
         lblPoorServiceTitle.Text = PageLangs.Get("eform027_lblPoorServiceTitle", "服務不良");
         txtPoorServiceDesc.XDataBind = txtPoorServiceDesc.GetBPMBindingString(masterTable);
-        //客戶是否有開出矯正措施要求單(CAR)：
-        lblIsCarTitle.Text = PageLangs.Get("eform027_lblIsCarTitle", "客戶是否有開出矯正措施要求單(CAR)：");
+        //客戶開出矯正措施要求單(CAR)：
+        lblIsCarTitle.Text = PageLangs.Get("eform027_lblIsCarTitle", "客戶開出矯正措施要求單(CAR)：");
         lblCarNoTitle.Text = PageLangs.Get("eform027_lblCarNoTitle", "單號：");
         lblCarNo.XDataBind = lblCarNo.GetBPMBindingString(masterTable);
         txtCarNo.XDataBind = txtCarNo.GetBPMBindingString(masterTable);
