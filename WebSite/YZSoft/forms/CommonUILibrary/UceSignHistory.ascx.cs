@@ -66,10 +66,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                     item.SelAction = PageLangs.Get(item.SelActionTitleKey, item.SelAction);
 
                     if (!string.IsNullOrEmpty(item.ExtraSignName))
-                        item.ExtraSignName = string.Join("", item.ExtraSignNameTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                    {
+                        var extraSignName = string.Join("&", item.ExtraSignNameTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                        if (item.ExtraSignNameTitleKey != extraSignName) item.ExtraSignName = extraSignName;
+                        item.ExtraSignName = string.Join("", item.ExtraSignName.Split('&'));
+                    }
 
                     if (!string.IsNullOrEmpty(item.ExtraSelAction))
-                        item.ExtraSelAction = string.Join("", item.ExtraSelActionTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                    {
+                        var extraSelAction = string.Join("&", item.ExtraSelActionTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                        if (item.ExtraSelActionTitleKey != extraSelAction) item.ExtraSelAction = extraSelAction;
+                        item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&'));
+                    }
                 }
 
                 if (!data.Any())
