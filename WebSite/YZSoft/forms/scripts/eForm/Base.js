@@ -837,7 +837,7 @@ agent.on({
             var filesInfo = TOPCO.getUploadFiles();
             var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
             for (var i = 0; i < notReadyFiles.length; i++) {
-                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                alert(UceFormApply_hintUploadingText + '(' + notReadyFiles[i].filename + ')');
                 TOPCO.showLoading(false);
                 return false;
             }
@@ -867,7 +867,7 @@ agent.on({
             var filesInfo = TOPCO.getUploadFiles();
             var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
             for (var i = 0; i < notReadyFiles.length; i++) {
-                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                alert(UceFormApply_hintUploadingText + '(' + notReadyFiles[i].filename + ')');
                 TOPCO.showLoading(false);
                 return false;
             }
