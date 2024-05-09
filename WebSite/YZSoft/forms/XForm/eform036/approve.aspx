@@ -64,7 +64,7 @@
         hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue',{0})", hidFormUrl.XDataBind);
 
         //在集團董事長的前一個簽核者關卡，顯示上呈按鈕
-        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (FormSetting.IsShowReportTo && bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
