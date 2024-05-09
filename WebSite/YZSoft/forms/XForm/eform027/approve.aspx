@@ -1107,7 +1107,7 @@
                     ddlSalesTypeValue: '<%= PageLangs.Get("eform027_validate_ddlSalesTypeValue", "銷售方式為必填！") %>',
                     txtTscPoNoValue: '<%= PageLangs.Get("eform027_validate_txtTscPoNoValue", "內部PO NO為必填！") %>',
                     atcSupplierValue: '<%= PageLangs.Get("eform027_validate_atcSupplierValue", "供應商為必填！") %>',
-                    rblIsCarValue: '<%= PageLangs.Get("eform027_validate_rblIsCarValue", "客戶是否有開出矯正措施要求單(CAR)為必填！") %>',
+                    rblIsCarValue: '<%= PageLangs.Get("eform027_validate_rblIsCarValue", "客戶開出矯正措施要求單(CAR)為必填！") %>',
 
                     lblProductClassValue: '<%= PageLangs.Get("eform027_validate_lblProductClassValue", "請選擇正確料號！") %>',
 
