@@ -410,6 +410,7 @@ function FlowTypeUI() {
     var cosign = $('#hidCoSignValue').val();
     var cosign1 = $('#hidCoSignValue1').val();
     var cosign2 = $('#hidCoSignValue2').val();
+    $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
 
     if (val == '1') {
         $("#ddlPreFormInstId select option[value='']").prop('selected', true);

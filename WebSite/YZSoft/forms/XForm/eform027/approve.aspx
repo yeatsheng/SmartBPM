@@ -344,7 +344,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319009"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319010"></script>
 </head>
 <body>
     <form runat="server">
@@ -1000,7 +1000,7 @@
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
-                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認)之回覆及客戶矯正措施要求單-CAR)")%></font>
+                                        <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
                             </div>
