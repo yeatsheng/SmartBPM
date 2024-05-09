@@ -226,7 +226,7 @@ public class FRM036Service
         if (!orisignusers[0].Equals(""))
         {
             nextUsers = string.Join(";", newsignusers.ToArray());
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            //nextUsers = _procSrv.SortByBP(nextUsers);
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
@@ -244,7 +244,7 @@ public class FRM036Service
         if (orisignusers[0].Equals(""))
         {
             nextUsers = string.Join(";", stationASigners.ToArray());
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            //nextUsers = _procSrv.SortByBP(nextUsers);
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
