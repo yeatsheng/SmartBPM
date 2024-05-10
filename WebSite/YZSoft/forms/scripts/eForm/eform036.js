@@ -2138,8 +2138,9 @@ function CheckIsSignUsers() {
                     return;
                 }
                 $.each(data, function (k, v) {
+                    //登入者工號為表單原簽核人或代理人
                     if (YZSoft.LoginUser.Account === v.OwnerAccount || YZSoft.LoginUser.Account === v.AgentAccount) {
-                        //將登入者工號帶入036判斷是否隱藏明細的方法
+                        //將原表單簽核人工號帶入036判斷是否隱藏明細的方法
                         var resultData = TOPCO.ajax('../../Handlers/eForm036.ashx?method=CheckIsSignUsers&EmpNo=' + v.OwnerAccount + '');
                         var docseq = "";
                         if (resultData != null) {
