@@ -251,7 +251,7 @@ public class eForm010 : YZServiceHandler
             tResult = EFLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
         }
 
-        bool checkEmpQuit = _processSrv.IsEmployeeQuit(coCode,tResult);
+        bool checkEmpQuit = _processSrv.IsEmployeeQuit("A",tResult);//固定帶A公司避免其他公司無法務虛擬工號問題
 
         if(checkEmpQuit==true){tResult = "";}
 
