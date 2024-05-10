@@ -39,6 +39,8 @@
         TOPCO.setFormValue('FRM027', 'PoorService', getCheckBoxValues('chkPoorService'));
         TOPCO.setFormValue('FRM027', 'PoorServiceName', getCheckBoxTexts('chkPoorService', frm027['PoorServiceDesc']));
 
+        //取得radioButton 來源表單
+        TOPCO.setFormValue('FRM027', 'rblTransType', getCheckBoxValues('rblTransType'));
         //取得radioButton 客戶是否有開出矯正措施要求單(CAR)
         TOPCO.setFormValue('FRM027', 'IsCar', getCheckBoxValues('rblIsCar'));
         //取得radioButton 訂單處置
@@ -411,8 +413,20 @@ function FlowTypeUI() {
     var cosign1 = $('#hidCoSignValue1').val();
     var cosign2 = $('#hidCoSignValue2').val();
     $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
-
+    //第一階段 
+    var aryStage1Lable = ['uctAnomaly'];
+    var aryStage1TextBox = ['txtAnomaly'];
+    //第二階段
+    var aryStage2Lable = ['uctPrecaution', 'uctPrecautionSupplier'];
+    var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier'];
+    //第三階段
+    var aryStage3Lable = ['uctCloseCase'];
+    var aryStage3TextBox = ['txtCloseCase'];
     if (val == '1') {
+        objShow(aryStage2Lable);
+        objHide(aryStage2TextBox);
+        objShow(aryStage3Lable);
+        objHide(aryStage3TextBox);
         $("#ddlPreFormInstId select option[value='']").prop('selected', true);
         $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
         $('#divFlowTypeTitle2').addClass('d-none');
@@ -442,6 +456,10 @@ function FlowTypeUI() {
         }
 
     } else if (val == '2') {
+        objShow(aryStage2TextBox);
+        objHide(aryStage2Lable);
+        objShow(aryStage3Lable);
+        objHide(aryStage3TextBox);
         $("#ddlPreFormInstId select option[value='']").prop('selected', true).addClass('disabled');
         $("#ddlPreFormInstId select").prop('disabled', true);
         $('#divFlowTypeTitle2').addClass('d-none');
@@ -465,6 +483,10 @@ function FlowTypeUI() {
             $('#txtCloseCase textarea').prop('disabled', false);
         }
     } else if (val == '3') {
+        objShow(aryStage2TextBox);
+        objHide(aryStage2Lable);
+        objShow(aryStage3TextBox);
+        objHide(aryStage3Lable);
         $("#ddlPreFormInstId select option[value='']").removeClass('disabled');
         $("#ddlPreFormInstId select").prop('disabled', false);
         $('#divFlowTypeTitle2').removeClass('d-none');
@@ -624,6 +646,11 @@ function PoorServiceValueChange(val, e, target) {
     }
 }
 
+//來源表單-radioButton
+function TransTypeValueChange(target) {
+    var text = $('input:radio[name^="rblTransType"]:checked').parent().text().trim();
+    $('#hidTransTypeName').find('input').val(text);
+}
 //訂單處置-radioButton
 function OrderDisposalValueChange(target) {
     var text = $('input:radio[name^="rblOrderDisposal"]:checked').parent().text().trim();
@@ -963,9 +990,6 @@ function batchInit(type) {
 function initCheckBox() {
     var disabledType = true;//預設全鎖定
     //退件鎖定
-    //if (['C', 'F', ''].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖
-    //    disabledType = false;
-    //} else
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
     } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖
@@ -986,7 +1010,6 @@ function initCheckBox() {
         initCheckboxValue(agent.FormTablesByName['FRM027'].Rows[0].WorkQuality, 'chkWorkQuality', 'txtWorkQualityDesc', disabledType);
         initCheckboxValue(agent.FormTablesByName['FRM027'].Rows[0].DeliveryIssue, 'chkDeliveryIssue', 'txtDeliveryIssueDesc', disabledType);
         initCheckboxValue(agent.FormTablesByName['FRM027'].Rows[0].PoorService, 'chkPoorService', 'txtPoorServiceDesc', disabledType);
-        //if (agent.FormTablesByName['FRM027'].Rows[0].CaseNo == '' && $('#hidBpStation').val() != 'L') $('#divException').addClass('d-none');
     }
 
 }
@@ -1027,8 +1050,12 @@ function initCheckboxValue(data, name, txtID, disabledType) {
         for (var i = 0; i < data.length; i++) {
             $("input:checkbox[name^='" + name + "'][value='" + data[i] + "']").prop('checked', true).css('opacity', '1');
             if (data[i] == '4') {//當其他有選取則不鎖定
-                $('#' + txtID + ' input').prop('disabled', disabledType);//不鎖定
+                $('#' + txtID + ' input').prop('disabled', disabledType);
+                var otherValue = $('#' + name + 'Value4Title').text().trim() + '-' + $('#' + txtID + ' input').val();
+                if (disabledType) $('#' + name + 'Value4Title').text(otherValue);//唯讀模式-填值
             }
+        }
+        if (disabledType) $('#' + txtID).addClass('d-none'); {//唯讀模式
         }
     }
     $("input:checkbox[name^='" + name + "']").prop('disabled', disabledType);//解決退件時候判斷
@@ -1055,8 +1082,9 @@ function initRadioButton() {
         disabledType = false;
         flowTypeDisabled = true;
     }
-  
+
     $('input:radio[name^="rblTransType"]').prop('disabled', true);
+
     $('#txtCarNo input').prop('disabled', true);
     if (agent.FormTablesByName['FRM027'].Rows.length > 0) {
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].FlowType, 'rblFlowType', flowTypeDisabled);
@@ -1067,6 +1095,9 @@ function initRadioButton() {
             var IsChecked = $("#rblIsCar0").prop('checked');
             $('#txtCarNo input').prop('disabled', IsChecked);
         }
+
+        initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].TransType, 'rblTransType', true);
+        $('#hidTransTypeName').find('input').val(agent.FormTablesByName['FRM027'].Rows[0].TransTypeName);
 
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].OrderDisposal, 'rblOrderDisposal', disabledType);
         initRadioButtonValue(agent.FormTablesByName['FRM027'].Rows[0].ProductDisposal, 'rblProductDisposal', disabledType);

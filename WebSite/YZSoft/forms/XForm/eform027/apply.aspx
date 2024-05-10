@@ -28,7 +28,6 @@
         hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "第二階段會簽人員");
         string CoCode = LoginUser.CoCode;
         string UserID = LoginUser.UserID;
-        bool IsBatchHandler = false;
         var formData = GetFormData<Form027Data>();
         if (formData != null)
         {
@@ -36,7 +35,6 @@
             UserID = formData.APP_EFORM_COMMON.ApplyEmpNo;
             if (formData.APP_EFORM_COMMON.IsBatchHandler == true)
             {
-                IsBatchHandler = true;
                 uceFormApply.HasApprove = false;//關閉同意
             }
         }
@@ -75,10 +73,6 @@
         lblDataSource.Value = "0";
 
         lblTransTypeTitle.Text = PageLangs.Get("eform027_lblTransTypeTitle", "來源表單");
-        rblTransType.XDataBind = rblTransType.GetBPMBindingString(masterTable);
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "CA"), "銷貨退回"), "CA"));
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "FA"), "銷貨折讓"), "FA"));
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "W5"), "待驗移退"), "W5"));
         hidTransTypeName.XDataBind = hidTransTypeName.GetBPMBindingString(masterTable);
 
         lblDocTitle.Text = PageLangs.Get("eform027_lblDocTitle", "來源單號");
@@ -254,7 +248,7 @@
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
-    
+
     }
 
 </script>
@@ -271,7 +265,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319010"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319011"></script>
 </head>
 <body>
     <form runat="server">
@@ -343,7 +337,7 @@
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XLabel ID="lblDataSource" runat="server" CssClass="d-none">0</aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDataSourceName" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDataSourceName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 </div>
                             </div>
                             <%--來源表單--%>
@@ -352,9 +346,27 @@
                                     <aspxform:XLabel ID="lblTransTypeTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XRadioButtonList ID="rblTransType" runat="server" RepeatDirection="Horizontal">
-                                    </aspxform:XRadioButtonList>
-                                    <aspxform:XTextBox ID="hidTransTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <div name="divL" class="col-12 tr-box AlignL pl-2">
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="CA" id="rblTransTypeCA" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeCA" id="rblTransTypeCATitle">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValue1CA", "銷貨退回") %>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="FA" id="rblTransTypeFA" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeFA" id="rblTransTypeFATitle">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValueFA", "銷貨折讓") %>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="W5" id="rblTransTypeW5" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeW5" id="rblTransTypeW5Title">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValueW5", "待驗移退") %>
+                                            </label>
+                                        </div>
+                                        <aspxform:XTextBox ID="hidTransTypeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                    </div>
                                 </div>
                             </div>
                             <%--來源單號--%>
@@ -362,17 +374,19 @@
                                 <div class="col-2 Title bg-gray">
                                     <aspxform:XLabel ID="lblDocTitle" runat="server"></aspxform:XLabel>
                                 </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNo" runat="server"></aspxform:XLabel>
-                                </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocNosTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNos" runat="server"></aspxform:XLabel>
-                                </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocTypeTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocType" runat="server"></aspxform:XLabel>
+                                <div class="col-10 ContentB d-flex align-items-center text-break tr-box">
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocNo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocNosTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocNos" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocTypeTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocType" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
                                 </div>
                             </div>
                             <%--原因--%>
@@ -470,7 +484,7 @@
                                 <aspxform:XLabel ID="lblProductNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder " runat="server">
@@ -506,9 +520,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="cuno" HorizontalAlign="Center" Width="130px" Title="供應商代碼" />
                                         <cc1:AutoCompleteColumn BaseFieldName="abbv_c" HorizontalAlign="Center" Width="120px" Title="供應商名稱" />
                                     </Columns>
-                                </cc1:AutoComplete>
-                                <%--   <aspxform:XTextBox ID="hidSupplier" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidSupplierName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
+                                </cc1:AutoComplete> 
                             </div>
                             <%--品管分類--%>
                             <div id="divProductTitle" class="col-2 Title bg-gray">
@@ -518,12 +530,12 @@
                                 <div class="container pl-0">
                                     <div id="divProductClass" class="row ml-0">
                                         <div class="col-auto  text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <div id="divProductClassName" class="row ml-0">
                                         <div class="col-auto text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </div>

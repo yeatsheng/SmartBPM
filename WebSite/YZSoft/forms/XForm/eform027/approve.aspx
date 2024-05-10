@@ -27,11 +27,14 @@
         var formData = GetFormData<Form027Data>();
         //3.	批次發起的表單，隱藏“暫存”按鈕
         #region 批次發單處理
-        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        if (formData != null)
         {
-            uceFormApply.HasSave = false;
             CoCode = formData.APP_EFORM_COMMON.Cocode;
             UserID = formData.APP_EFORM_COMMON.ApplyEmpNo;
+            if (formData.APP_EFORM_COMMON.IsBatchHandler == true)
+            {
+                uceFormApply.HasSave = false;
+            }
         }
 
 
@@ -97,10 +100,6 @@
         lblDataSource.Value = "0";
 
         lblTransTypeTitle.Text = PageLangs.Get("eform027_lblTransTypeTitle", "來源表單");
-        rblTransType.XDataBind = rblTransType.GetBPMBindingString(masterTable);
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "CA"), "銷貨退回"), "CA"));
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "FA"), "銷貨折讓"), "FA"));
-        rblTransType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform027_rblTransTypeValue{0}", "W5"), "待驗移退"), "W5"));
         hidTransTypeName.XDataBind = hidTransTypeName.GetBPMBindingString(masterTable);
 
         lblDocTypeTitle.Text = PageLangs.Get("eform027_lblDocTypeTitle", "來源單號");
@@ -344,7 +343,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319010"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319011"></script>
 </head>
 <body>
     <form runat="server">
@@ -417,7 +416,7 @@
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
                                     <aspxform:XLabel ID="lblDataSource" runat="server" CssClass="d-none"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDataSourceName" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDataSourceName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidDataSource" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
@@ -427,9 +426,27 @@
                                     <aspxform:XLabel ID="lblTransTypeTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XRadioButtonList ID="rblTransType" runat="server" RepeatDirection="Horizontal">
-                                    </aspxform:XRadioButtonList>
-                                    <aspxform:XTextBox ID="hidTransTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <div name="divL" class="col-12 tr-box AlignL pl-2">
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="CA" id="rblTransTypeCA" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeCA" id="rblTransTypeCATitle">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValue1CA", "銷貨退回") %>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="FA" id="rblTransTypeFA" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeFA" id="rblTransTypeFATitle">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValueFA", "銷貨折讓") %>
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                            <input class="form-check-input" type="radio" value="W5" id="rblTransTypeW5" name="rblTransType" onclick="TransTypeValueChange(this)">
+                                            <label class="form-check-label" for="rblTransTypeW5" id="rblTransTypeW5Title">
+                                                <%= PageLangs.Get("eform027_rblTransTypeValueW5", "待驗移退") %>
+                                            </label>
+                                        </div>
+                                        <aspxform:XTextBox ID="hidTransTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
                                 </div>
                             </div>
                             <%--來源單號--%>
@@ -439,15 +456,15 @@
                                 </div>
                                 <div class="col-2 ContentB d-flex align-items-center text-break">
                                     <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNo" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDocNo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 </div>
                                 <div class="col-2 ContentB d-flex align-items-center text-break">
                                     <aspxform:XLabel ID="lblDocNosTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNos" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDocNos" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 </div>
                                 <div class="col-2 ContentB d-flex align-items-center text-break">
                                     <aspxform:XLabel ID="lblDocTypeTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocType" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblDocType" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 </div>
                             </div>
                             <%--原因--%>
@@ -456,7 +473,7 @@
                                     <aspxform:XLabel ID="lblRtnMemoTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XLabel ID="lblRtnMemo" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblRtnMemo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 </div>
                             </div>
                         </div>
@@ -471,7 +488,7 @@
                                 <aspxform:XLabel ID="lblComplainDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblComplainDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblComplainDate" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidComplainDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XDateTimePicker ID="dtpComplainDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
                             </div>
@@ -480,7 +497,7 @@
                                 <aspxform:XLabel ID="lblComplainWayTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblComplainWayName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblComplainWayName" runat="server" CssClass="text-break"></aspxform:XLabel>
 
                                 <aspxform:XDropDownList ID="ddlComplainWay" runat="server" CssClass="w-100">
                                 </aspxform:XDropDownList>
@@ -493,7 +510,7 @@
                                 <aspxform:XLabel ID="lblCustomerTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcCustomer">
-                                <aspxform:XLabel ID="lblCustomerName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblCustomerName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <cc1:AutoComplete ID="atcCustomer" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcCustomerValueChange">
                                     <Columns>
@@ -507,7 +524,7 @@
                                 <aspxform:XLabel ID="lblPoNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center ">
-                                <aspxform:XLabel ID="lblPoNo" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblPoNo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtPoNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -517,7 +534,7 @@
                                 <aspxform:XLabel ID="lblProductNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center text-break" id="divAtcProduct">
-                                <aspxform:XLabel ID="lblProductNo" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductNo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <cc1:AutoComplete ID="atcProduct" TextField="itemno" ValueField="itemno"
                                     runat="server" SearchField="itemno" OnClientSelectedValueChanged="atcProductValueChange">
                                     <Columns>
@@ -530,7 +547,7 @@
                                 <aspxform:XLabel ID="lblInvoiceTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblInvoice" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblInvoice" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtInvoice" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -540,7 +557,7 @@
                                 <aspxform:XLabel ID="lblProductNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProductName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder " runat="server">
@@ -549,7 +566,7 @@
                                 <aspxform:XLabel ID="lblSalesTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblSalesTypeName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSalesTypeName" runat="server" CssClass="text-break"></aspxform:XLabel>
 
                                 <aspxform:XDropDownList ID="ddlSalesType" runat="server" CssClass="w-100">
                                 </aspxform:XDropDownList>
@@ -560,7 +577,7 @@
                                 <aspxform:XLabel ID="lblTscPoNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblTscPoNo" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTscPoNo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtTscPoNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -570,7 +587,7 @@
                                 <aspxform:XLabel ID="lblSupplierTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center" id="divAtcSupplier">
-                                <aspxform:XLabel ID="lblSupplierName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblSupplierName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <cc1:AutoComplete ID="atcSupplier" TextField="abbv_c" ValueField="cuno"
                                     runat="server" SearchField="cuno,abbv_c" OnClientSelectedValueChanged="atcSupplierValueChange">
                                     <Columns>
@@ -587,12 +604,12 @@
                                 <div class="container pl-0">
                                     <div id="divProductClass" class="row ml-0">
                                         <div class="col-auto  text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductClass" runat="server" Visible="false" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <div id="divProductClassName" class="row ml-0">
                                         <div class="col-auto text-break p-0">
-                                            <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblProductClassName" runat="server" Visible="false" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                 </div>
@@ -825,7 +842,7 @@
                                             <aspxform:XLabel ID="lblCarNoTitle" runat="server"></aspxform:XLabel>
                                         </div>
                                         <div class="col-auto p-0 text-break">
-                                            <aspxform:XLabel ID="lblCarNo" runat="server"></aspxform:XLabel>
+                                            <aspxform:XLabel ID="lblCarNo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="txtCarNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         </div>
                                     </div>
@@ -934,12 +951,12 @@
                             <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
                                 <div class="pl-2 text-left">
                                     <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
-                                    <aspxform:XLabel ID="lblQty" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblQty" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                                 <div class="pl-2 text-left">
                                     <aspxform:XLabel ID="lblWhUnitTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblWhUnit" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblWhUnit" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                 </div>
                             </div>
@@ -950,7 +967,7 @@
                                 <aspxform:XLabel ID="lblQtyDescTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblQtyDesc" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblQtyDesc" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtQtyDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none"></aspxform:XTextBox>
                             </div>
                         </div>
