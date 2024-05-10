@@ -382,37 +382,6 @@ function FlowTypeValueChange(target) {
     var val = $('input:radio[name^="rblFlowType"]:checked').val();
     $('#hidFlowTypeName').find('input').val(text);
     $('#ddlPreFormInstId select').prop('disabled', true);
-    if (val == '1') {
-        //–	清空“第一階段受理情況說明區塊”、“第二階段提出矯正與預防措施區塊”及“第三階段結案確認區塊”的“輸入框”內容
-        //第一階段受理情況說明區塊
-        $('#txtAnomaly textarea').val('');
-        //第二階段提出矯正與預防措施區塊
-        $('#txtPrecaution textarea').val('');
-        $('#txtPrecautionSupplier textarea').val('');
-        //第三階段結案確認區塊
-        $('#txtCloseCase textarea').val('');
-    } else if (val == '2') {
-        //–	清空“第一階段受理情況說明區塊”、“第二階段提出矯正與預防措施區塊”及“第三階段結案確認區塊”的“輸入框”內容 
-        //第一階段受理情況說明區塊
-        $('#txtAnomaly textarea').val('');
-        //第二階段提出矯正與預防措施區塊
-        $('#txtPrecaution textarea').val('');
-        $('#txtPrecautionSupplier textarea').val('');
-        //第三階段結案確認區塊
-        $('#txtCloseCase textarea').val('');
-    } else if (val == '3') {
-    }
-    FlowTypeUI();
-
-}
-//FlowTypeUI控制
-function FlowTypeUI() {
-    $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
-    var val = $('input:radio[name^="rblFlowType"]:checked').val();
-    var cosign = $('#hidCoSignValue').val();
-    var cosign1 = $('#hidCoSignValue1').val();
-    var cosign2 = $('#hidCoSignValue2').val();
-    $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
     //第一階段 
     var aryStage1Lable = ['uctAnomaly'];
     var aryStage1TextBox = ['txtAnomaly'];
@@ -427,6 +396,47 @@ function FlowTypeUI() {
         objHide(aryStage2TextBox);
         objShow(aryStage3Lable);
         objHide(aryStage3TextBox);
+        //–	清空“第一階段受理情況說明區塊”、“第二階段提出矯正與預防措施區塊”及“第三階段結案確認區塊”的“輸入框”內容
+        //第一階段受理情況說明區塊
+        $('#txtAnomaly textarea').val('');
+        //第二階段提出矯正與預防措施區塊
+        $('#txtPrecaution textarea').val('');
+        $('#txtPrecautionSupplier textarea').val('');
+        //第三階段結案確認區塊
+        $('#txtCloseCase textarea').val('');
+    } else if (val == '2') {
+        objShow(aryStage2TextBox);
+        objHide(aryStage2Lable);
+        objShow(aryStage3Lable);
+        objHide(aryStage3TextBox);
+        //–	清空“第一階段受理情況說明區塊”、“第二階段提出矯正與預防措施區塊”及“第三階段結案確認區塊”的“輸入框”內容 
+        //第一階段受理情況說明區塊
+        $('#txtAnomaly textarea').val('');
+        //第二階段提出矯正與預防措施區塊
+        $('#txtPrecaution textarea').val('');
+        $('#txtPrecautionSupplier textarea').val('');
+        //第三階段結案確認區塊
+        $('#txtCloseCase textarea').val('');
+    } else if (val == '3') {
+        objShow(aryStage2TextBox);
+        objHide(aryStage2Lable);
+        objShow(aryStage3TextBox);
+        objHide(aryStage3Lable);
+    }
+    FlowTypeUI();
+
+}
+//FlowTypeUI控制
+function FlowTypeUI() {
+    $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
+    var val = $('input:radio[name^="rblFlowType"]:checked').val();
+    var cosign = $('#hidCoSignValue').val();
+    var cosign1 = $('#hidCoSignValue1').val();
+    var cosign2 = $('#hidCoSignValue2').val();
+    $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
+
+    if (val == '1') {
+
         $("#ddlPreFormInstId select option[value='']").prop('selected', true);
         $("#ddlPreFormInstId select").prop('disabled', true);//唯讀
         $('#divFlowTypeTitle2').addClass('d-none');
@@ -456,10 +466,7 @@ function FlowTypeUI() {
         }
 
     } else if (val == '2') {
-        objShow(aryStage2TextBox);
-        objHide(aryStage2Lable);
-        objShow(aryStage3Lable);
-        objHide(aryStage3TextBox);
+
         $("#ddlPreFormInstId select option[value='']").prop('selected', true).addClass('disabled');
         $("#ddlPreFormInstId select").prop('disabled', true);
         $('#divFlowTypeTitle2').addClass('d-none');
@@ -483,10 +490,7 @@ function FlowTypeUI() {
             $('#txtCloseCase textarea').prop('disabled', false);
         }
     } else if (val == '3') {
-        objShow(aryStage2TextBox);
-        objHide(aryStage2Lable);
-        objShow(aryStage3TextBox);
-        objHide(aryStage3Lable);
+
         $("#ddlPreFormInstId select option[value='']").removeClass('disabled');
         $("#ddlPreFormInstId select").prop('disabled', false);
         $('#divFlowTypeTitle2').removeClass('d-none');
