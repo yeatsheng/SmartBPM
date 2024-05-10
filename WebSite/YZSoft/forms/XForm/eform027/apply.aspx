@@ -265,7 +265,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319011"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319012"></script>
 </head>
 <body>
     <form runat="server">
@@ -872,11 +872,11 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
-                                <div class="pl-2 text-left">
+                            <div class="col-10 ContentB d-flex align-items-center tr-box" id="divWhUnit">
+                                <div class="col-auto pl-2 text-left">
                                     <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                 </div>
-                                <div class="pl-2 text-left">
+                                <div class="col-auto pl-2 text-left">
                                     <aspxform:XLabel ID="lblWhUnitTitle" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                 </div>

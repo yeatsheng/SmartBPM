@@ -40,7 +40,7 @@
         TOPCO.setFormValue('FRM027', 'PoorServiceName', getCheckBoxTexts('chkPoorService', frm027['PoorServiceDesc']));
 
         //取得radioButton 來源表單
-        TOPCO.setFormValue('FRM027', 'rblTransType', getCheckBoxValues('rblTransType'));
+        TOPCO.setFormValue('FRM027', 'TransType', getCheckBoxValues('rblTransType'));
         //取得radioButton 客戶是否有開出矯正措施要求單(CAR)
         TOPCO.setFormValue('FRM027', 'IsCar', getCheckBoxValues('rblIsCar'));
         //取得radioButton 訂單處置
@@ -919,7 +919,7 @@ function batchInit(type) {
 
         if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchApply) {//判斷是否為批次
 
-            $('#Custom_Approve_XButton').removeClass('d-none');
+            if (IsBatchHandler) $('#Custom_Approve_XButton').removeClass('d-none');
 
             var TransType = agent.FormTablesByName['FRM027'].Rows[0].TransType;
             var DocType = agent.FormTablesByName['FRM027'].Rows[0].DocType;

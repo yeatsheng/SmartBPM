@@ -342,7 +342,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319011"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319012"></script>
 </head>
 <body>
     <form runat="server">
@@ -453,17 +453,19 @@
                                 <div class="col-2 Title bg-gray">
                                     <aspxform:XLabel ID="lblDocTitle" runat="server"></aspxform:XLabel>
                                 </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNo" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocNosTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocNos" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                </div>
-                                <div class="col-2 ContentB d-flex align-items-center text-break">
-                                    <aspxform:XLabel ID="lblDocTypeTitle" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblDocType" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <div class="col-10 ContentB d-flex align-items-center text-break tr-box">
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocNoTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocNo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocNosTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocNos" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
+                                    <div class="col-auto ContentB text-break">
+                                        <aspxform:XLabel ID="lblDocTypeTitle" runat="server"></aspxform:XLabel>
+                                        <aspxform:XLabel ID="lblDocType" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    </div>
                                 </div>
                             </div>
                             <%--原因--%>
@@ -947,13 +949,13 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblQtyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center" id="divWhUnit">
-                                <div class="pl-2 text-left">
+                            <div class="col-10 ContentB d-flex align-items-center tr-box" id="divWhUnit">
+                                <div class="col-auto pl-2 text-left">
                                     <aspxform:XTextBox ID="txtQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
                                     <aspxform:XLabel ID="lblQty" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
-                                <div class="pl-2 text-left">
+                                <div class="col-auto pl-2 text-left">
                                     <aspxform:XLabel ID="lblWhUnitTitle" runat="server"></aspxform:XLabel>
                                     <aspxform:XLabel ID="lblWhUnit" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="txtWhUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10"></aspxform:XTextBox>
