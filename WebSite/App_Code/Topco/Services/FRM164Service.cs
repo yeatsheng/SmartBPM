@@ -81,7 +81,7 @@ public class FRM164Service
             var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
                             with BPM as (
-                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName,TM_LogoFileID, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
+                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
                             FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                             inner join [TOPCO_BPM].[dbo].FRM163 m on e.TaskID = m.TaskID
                             inner join [TOPCO_BPM].[dbo].FRM163_D1 d on m.TaskID = d.TaskID
@@ -89,7 +89,7 @@ public class FRM164Service
                             WHERE d.Cocode =@CoCode  and m.FormInstID = @FormInstID
                             ),
                             K2 as (
-                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName,'' as TM_LogoFileID, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode
+                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode
                             ='+d.CoCode as FormUrl,d.SeqNo as DocSeq
                             from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
                             inner join [TOPCO_EFORM].[dbo].FRM163 m
@@ -105,6 +105,25 @@ public class FRM164Service
                             order by FormInstID desc,DocSeq
                             ");
             dt = ee.ExecuteDataTable(sql,sqlParams);
+        }
+
+        return dt;
+    }
+    /// <summary>
+    /// 取得 商標圖形資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetLogo(string cocode, string ipr_id)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
+            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
+                                      where CoCode=@CoCode and Category='TM' and IPR_ID=@IPR_ID and FileTypeName=N'商標圖形' 
+                                        order by XDateTime desc");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
         return dt;

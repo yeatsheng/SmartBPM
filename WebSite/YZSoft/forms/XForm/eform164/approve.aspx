@@ -93,9 +93,19 @@
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
             hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
-            ucFileDownload.Fileid = DB163.Rows[0]["TM_LogoFileID"].ToString();
+           // ucFileDownload.Fileid = DB163.Rows[0]["TM_LogoFileID"].ToString();
 
         }
+          var Logo163 = srv.GetLogo(CoCode, IPR_ID);
+         if (Logo163.Rows.Count > 0)
+         {
+             ucFileDownload.Fileid= Logo163.Rows[0]["TM_LogoFileID"].ToString();
+             if(ucFileDownload.Fileid=="")
+                 {
+                 lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
+                 lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
+                 }
+         }
          lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
         if (GetBPstation().Equals("A"))
         {
@@ -207,7 +217,7 @@
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
-
+                                     <aspxform:XHyperLink ID="lblLogo" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -407,7 +417,7 @@
                     <div class="mt-4">
 
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>

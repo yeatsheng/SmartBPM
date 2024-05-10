@@ -98,18 +98,25 @@
             var row = DB163.Rows[0];
             lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
             lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
-
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
             hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
-
-            ucFileDownload.Fileid= DB163.Rows[0]["TM_LogoFileID"].ToString();
             DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB163ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
 
         }
-
+        var Logo163 = srv.GetLogo(CoCode, IPR_ID);
+        if (Logo163.Rows.Count > 0)
+        {
+            ucFileDownload.Fileid= Logo163.Rows[0]["TM_LogoFileID"].ToString();
+            if(ucFileDownload.Fileid=="")
+                {
+                lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
+                lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
+                }
+        }
+      
         var ROCurrency = srv.GetROCurrency();
         ddlTM_ROCurrencyID.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
@@ -155,7 +162,7 @@
         hid2TM_ROofficefee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtTM_ROofficefee.XDataBind);
         hid2TM_ROotherfee.Express = string.Format("javascript('txtcaltotalcost',{0})", txtTM_ROotherfee.XDataBind);
 
-         lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
+        lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
 
     }
     /// <summary>
@@ -260,6 +267,7 @@
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
+                                    <aspxform:XHyperLink ID="lblLogo" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
