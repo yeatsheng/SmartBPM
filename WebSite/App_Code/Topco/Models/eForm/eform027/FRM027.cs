@@ -13,6 +13,7 @@
 
     public string PreFormType { get; set;}
     public string PreFormInstId { get; set; }
+    public string PreFormName { get; set; }
 
     public string CUSTOMERCODE { get; set; }
     public string CUSTOMERNAME { get; set; }

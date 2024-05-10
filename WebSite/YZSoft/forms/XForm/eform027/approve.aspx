@@ -57,14 +57,13 @@
                 dt1 = srv.GetBPMUrl(formData.FRM027.CoCode, formData.FRM027.PreFormInstId);
             }
             string url = "";
-            string FormInstID = "";
+            string PreFormName = formData.FRM027.PreFormName;
             foreach (System.Data.DataRow row in dt1.Rows)
             {
                 url = row["Link"].ToString();
-                FormInstID = row["FormInstID"].ToString();
             }
             urlForm.HRef = url;
-            urlForm.InnerText = FormInstID;
+            urlForm.InnerText = PreFormName;
         }
 
         ////2.1.客訴狀況分類區塊////
@@ -664,7 +663,7 @@
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
                                             <input class="form-check-input" type="checkbox" value="4" id="chkProductQualityValue4" name="chkProductQuality" onclick="GetOtherTextBox('chkProductQualityValue4','txtProductQualityDesc')">
-                                            <label class="form-check-label pr-2" for="chkProductQualityValue4" id="chkProductQualityValue4Title">
+                                            <label class="form-check-label pr-2 text-left align-middle" for="chkProductQualityValue4" id="chkProductQualityValue4Title">
                                                 <%= PageLangs.Get("eform027_chkProductQualityValue4", "其他") %>
                                             </label>
                                             <aspxform:XTextBox ID="txtProductQualityDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" Enabled="false"></aspxform:XTextBox>
@@ -708,7 +707,7 @@
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
                                             <input class="form-check-input" type="checkbox" value="4" id="chkWorkQualityValue4" name="chkWorkQuality" onclick="GetOtherTextBox('chkWorkQualityValue4','txtWorkQualityDesc')">
-                                            <label class="form-check-label pr-2" for="chkWorkQualityValue4" id="chkWorkQualityValue4Title">
+                                            <label class="form-check-label pr-2 text-left align-middle" for="chkWorkQualityValue4" id="chkWorkQualityValue4Title">
                                                 <%= PageLangs.Get("eform027_chkWorkQualityValue4", "其他") %>
                                             </label>
                                             <aspxform:XTextBox ID="txtWorkQualityDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" Enabled="false"></aspxform:XTextBox>
@@ -753,7 +752,7 @@
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
                                             <input class="form-check-input" type="checkbox" value="4" id="chkDeliveryIssueValue4" name="chkDeliveryIssue" onclick="GetOtherTextBox('chkDeliveryIssueValue4','txtDeliveryIssueDesc')">
-                                            <label class="form-check-label pr-2" for="chkDeliveryIssueValue4" id="chkDeliveryIssueValue4Title">
+                                            <label class="form-check-label pr-2 text-left align-middle" for="chkDeliveryIssueValue4" id="chkDeliveryIssueValue4Title">
                                                 <%= PageLangs.Get("eform027_chkDeliveryIssueValue4", "其他") %>
                                             </label>
                                             <aspxform:XTextBox ID="txtDeliveryIssueDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" Enabled="false"></aspxform:XTextBox>
@@ -798,7 +797,7 @@
                                     <div class="form-check form-check-inline">
                                         <div class="d-flex justify-content-center align-items-center divh">
                                             <input class="form-check-input" type="checkbox" value="4" id="chkPoorServiceValue4" name="chkPoorService" onclick="GetOtherTextBox('chkPoorServiceValue4','txtPoorServiceDesc')">
-                                            <label class="form-check-label pr-2" for="chkPoorServiceValue4" id="chkPoorServiceValue4Title">
+                                            <label class="form-check-label pr-2 text-left align-middle" for="chkPoorServiceValue4" id="chkPoorServiceValue4Title">
                                                 <%= PageLangs.Get("eform027_chkPoorServiceValue4", "其他") %>
                                             </label>
                                             <aspxform:XTextBox ID="txtPoorServiceDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-10" Enabled="false"></aspxform:XTextBox>
