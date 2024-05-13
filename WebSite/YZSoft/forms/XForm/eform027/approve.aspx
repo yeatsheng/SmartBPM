@@ -856,6 +856,7 @@
                     <div class="mt-4">
                         <div class="row TBborder " runat="server">
                             <div class="col-6 Title bg-gray d-flex justify-content-start">
+                                <span id="spaStage1Title" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblStage1Title" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                             <div class="col-6 ContentB d-flex align-items-center bg-gray">
@@ -981,6 +982,7 @@
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
+                                <span id="spaStage2Title" class="font-red d-none">*</span>
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
                                         <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
@@ -1017,6 +1019,7 @@
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
+                                <span id="spaStage3Title" class="font-red d-none">*</span>
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
                                         <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>

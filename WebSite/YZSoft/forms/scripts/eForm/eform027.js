@@ -387,10 +387,10 @@ function FlowTypeValueChange(target) {
     var aryStage1TextBox = ['txtAnomaly'];
     //第二階段
     var aryStage2Lable = ['uctPrecaution', 'uctPrecautionSupplier'];
-    var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier'];
+    var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier', 'spaStage2Title'];
     //第三階段
     var aryStage3Lable = ['uctCloseCase'];
-    var aryStage3TextBox = ['txtCloseCase'];
+    var aryStage3TextBox = ['txtCloseCase', 'spaStage3Title'];
     if (val == '1') {
         objShow(aryStage2Lable);
         objHide(aryStage2TextBox);
@@ -770,13 +770,13 @@ function init(Type) {
             , 'txtCarNo', 'txtQty', 'txtWhUnit', 'txtQtyDesc'];
         //第一階段 
         var aryStage1Lable = ['uctAnomaly'];
-        var aryStage1TextBox = ['txtAnomaly'];
+        var aryStage1TextBox = ['txtAnomaly','spaStage1Title'];
         //第二階段
         var aryStage2Lable = ['uctPrecaution', 'uctPrecautionSupplier'];
-        var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier'];
+        var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier','spaStage2Title'];
         //第三階段
         var aryStage3Lable = ['uctCloseCase'];
-        var aryStage3TextBox = ['txtCloseCase'];
+        var aryStage3TextBox = ['txtCloseCase','spaStage3Title'];
         if (Type == 'apply') {
             if (agent.FormTablesByName['FRM027'].Rows[0].FlowType == '1') {
                 objShow(aryStage2Lable);
@@ -793,13 +793,13 @@ function init(Type) {
                 objHide(aryStage2Lable);
                 objShow(aryStage3TextBox);
                 objHide(aryStage3Lable);
-            } else {//起單、暫存
+            } else {//起單、暫存、批次發單
                 idShow(aryTextBox);
                 idHide(aryLabel);
-                objShow(aryStage2TextBox);
-                objHide(aryStage2Lable);
-                objShow(aryStage3TextBox);
-                objHide(aryStage3Lable);
+                objShow(aryStage2Lable);
+                objHide(aryStage2TextBox);
+                objShow(aryStage3Lable);
+                objHide(aryStage3TextBox);
             }
 
         } else if (Type == 'approve') {
@@ -835,19 +835,13 @@ function init(Type) {
                     ////第一階段-寫
                     objShow(aryStage1TextBox);
                     objHide(aryStage1Lable);
-                    ////第二階段-寫
-                    objShow(aryStage2TextBox);
-                    objHide(aryStage2Lable);
-                    ////第三階段-讀
-                    objShow(aryStage3Lable);
-                    objHide(aryStage3TextBox);
                 }
             }
             else if (['F'].some(value => $('#hidBpStation').val() == value) && agent.FormTablesByName['FRM027'].Rows[0].FlowType == '1') {
                 ////第二階段-讀
                 objShow(aryStage2Lable);
                 objHide(aryStage2TextBox);
-                ////第三階段-讀
+                ////第三階段-寫
                 objShow(aryStage3TextBox);
                 objHide(aryStage3Lable);
                 if (rejectType) {
@@ -857,9 +851,6 @@ function init(Type) {
                     ////第二階段-寫
                     objShow(aryStage2TextBox);
                     objHide(aryStage2Lable);
-                    ////第三階段-寫
-                    objShow(aryStage3TextBox);
-                    objHide(aryStage3Lable);
                 }
             }
             //1.1.7.	F – 發起人_客訴受理時並同取矯正與預防措施之資訊
@@ -877,9 +868,6 @@ function init(Type) {
                     ////第二階段-寫
                     objShow(aryStage2TextBox);
                     objHide(aryStage2Lable);
-                    ////第三階段-寫
-                    objShow(aryStage3TextBox);
-                    objHide(aryStage3Lable);
                 }
             }
 
@@ -905,10 +893,16 @@ function objHide(ary) {
     for (var i = 0; i < ary.length; i++) {
         $('div[id^="' + ary[i] + '"]').addClass('d-none');
     }
+    for (var i = 0; i < ary.length; i++) {
+        $('span[id="' + ary[i] + '"]').addClass('d-none');
+    }
 }
 function objShow(ary) {
     for (var i = 0; i < ary.length; i++) {
         $('div[id^="' + ary[i] + '"]').removeClass('d-none');
+    }
+    for (var i = 0; i < ary.length; i++) {
+        $('span[id="' + ary[i] + '"]').removeClass('d-none');
     }
 }
 
