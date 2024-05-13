@@ -119,6 +119,8 @@
 
         lblRtnMemoTitle.Text = PageLangs.Get("eform027_lblRtnMemoTitle", "原因");
         lblRtnMemo.XDataBind = lblRtnMemo.GetBPMBindingString(masterTable);
+        hidRtnType.XDataBind = hidRtnType.GetBPMBindingString(masterTable);
+        lblRtnTypeName.XDataBind = lblRtnTypeName.GetBPMBindingString(masterTable);
         #endregion
 
         //2.3.受理區塊
@@ -342,7 +344,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319014"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319015"></script>
 </head>
 <body>
     <form runat="server">
@@ -390,7 +392,7 @@
                                 <aspxform:XLabel ID="lblPreFormTypeTitle" runat="server"></aspxform:XLabel>
                                 <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25 d-none">
                                 </aspxform:XDropDownList>
-                                <a runat="server" id="urlForm"></a>
+                                <a runat="server" id="urlForm" target="_blank"></a>
                                 <aspxform:XTextBox ID="hidPreFormType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPreFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
@@ -474,7 +476,19 @@
                                     <aspxform:XLabel ID="lblRtnMemoTitle" runat="server"></aspxform:XLabel>
                                 </div>
                                 <div class="col-10 ContentB d-flex align-items-center">
-                                    <aspxform:XLabel ID="lblRtnMemo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidRtnType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <div class="container pl-0">
+                                        <div class="row  ml-0">
+                                            <div class="col-auto  text-break p-0">
+                                                <aspxform:XLabel ID="lblRtnTypeName" runat="server"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                        <div class="row  ml-0">
+                                            <div class="col-auto text-break p-0">
+                                                <aspxform:XLabel ID="lblRtnMemo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -982,7 +996,7 @@
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
-                                <span id="spaStage2Title" class="font-red d-none">*</span>
+                                    <span id="spaStage2Title" class="font-red d-none">*</span>
                                     <span id="lblStage2Title2" class="pt-1 pb-1 fw-bold">
                                         <%=PageLangs.Get("eform027_lblStage2Title2", "第二階段：提出矯正與預防措施")%> <font id="lblStage2Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage2Title1", "(請上傳供應商提供之具體處理文件)")%></font>
                                     </span>
@@ -1019,7 +1033,7 @@
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <div class="align-self-center">
-                                <span id="spaStage3Title" class="font-red d-none">*</span>
+                                    <span id="spaStage3Title" class="font-red d-none">*</span>
                                     <span id="lblStage3Title2" class="pt-1 pb-1 fw-bold">
                                         <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>

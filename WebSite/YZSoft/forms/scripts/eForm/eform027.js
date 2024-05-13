@@ -24,6 +24,7 @@
             frm027['ProductClassName'] = $('#lblProductClassName span').text();
 
             frm027['RtnMemo'] = $('#lblRtnMemo span').text();
+            frm027['RtnTypeName'] = $('#lblRtnTypeName span').text();
         }
 
         //取得checkbox 產品品質 選項值，以「,」間隔開
@@ -972,14 +973,13 @@ function batchInit(type) {
                     var RtnType = dbData['MemoData'][0]['RTNTYPE'];
                     var RtnMemo = dbData['MemoData'][0]['RTNMEMO'];
                     $('#hidRtnType input').val(RtnType);
-                    if (RtnType == '11') msg = validateMsg['RtnTypeValue1'] + '\n' + RtnMemo;
-                    if (RtnType == '02') msg = validateMsg['RtnTypeValue2'] + '\n' + RtnMemo;
+                    if (RtnType == '11') msg = validateMsg['RtnTypeValue1'];
+                    if (RtnType == '02') msg = validateMsg['RtnTypeValue2'];
 
-                    $('#lblRtnMemo span').text(msg).addClass('rtnMemo');//原因
-
+                    $('#lblRtnTypeName span').text(msg).addClass('rtnMemo');//退貨類型名稱
+                    $('#lblRtnMemo span').text(RtnMemo).addClass('rtnMemo');//原因
                 }
-            }
-
+            }  
         }
     }
 
