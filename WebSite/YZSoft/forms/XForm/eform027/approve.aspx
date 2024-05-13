@@ -362,19 +362,19 @@
                             <div name="divL" class="col-12 AlignL pl-2 ">
                                 <%--<div name="divL" class="col-12 tr-box">--%>
                                 <div class="form-check m-1 text-left">
-                                    <input class="form-check-input" type="radio" value="1" id="rblFlowType1" name="rblFlowType" onclick="FlowTypeValueChange(this)">
+                                    <input class="form-check-input" type="radio" value="1" id="rblFlowType1" name="rblFlowType">
                                     <label class="form-check-label" for="rblFlowType1" id="rblFlowType1Title">
                                         <%= PageLangs.Get("eform027_rblFlowTypeValue11", "一般客訴處理（表單分四階段填寫及簽核）。") %>
                                     </label>
                                 </div>
                                 <div class="form-check m-1 text-left">
-                                    <input class="form-check-input" type="radio" value="2" id="rblFlowType2" name="rblFlowType" onclick="FlowTypeValueChange(this)">
+                                    <input class="form-check-input" type="radio" value="2" id="rblFlowType2" name="rblFlowType">
                                     <label class="form-check-label" for="rblFlowType2" id="rblFlowType2Title">
                                         <%= PageLangs.Get("eform027_rblFlowTypeValue12", "客訴受理時並同取具矯正與預防措施之資訊，第一及第二階段併同提報。") %>
                                     </label>
                                 </div>
                                 <div class="form-check m-1 text-left">
-                                    <input class="form-check-input" type="radio" value="3" id="rblFlowType3" name="rblFlowType" onclick="FlowTypeValueChange(this)">
+                                    <input class="form-check-input" type="radio" value="3" id="rblFlowType3" name="rblFlowType">
                                     <label class="form-check-label" for="rblFlowType3" id="rblFlowType3Title">
                                         <%= PageLangs.Get("eform027_rblFlowTypeValue13", "本客訴事件已發送【客訴處理記錄表】。") %>
                                     </label>
