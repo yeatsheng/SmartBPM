@@ -224,6 +224,7 @@ function SystemValueChange(val, e, target) {
     if (val !== '') {
         $('#divStep3').removeClass('d-none');
         $('#divData').removeClass('d-none');
+        $('#tableD1').removeClass('d-none');
     }
     else {
         $('#divStep3').addClass('d-none');
@@ -276,6 +277,8 @@ function SystemValueChange(val, e, target) {
     $('#hidStatus').val('');
     $('#txtGist input').val('');
     $('#txtRemark textarea').val('');
+
+    $('#txtPlatFormName').hide();
 
     return true;
 }
