@@ -389,5 +389,8 @@ function FileUpdateShow(val, str, el) {
 }
 
 function TMProducts(text, e, target) {
-    $(target).html(TOPCO.toHtmlText(text));
+    if (text != "") {
+        text = text.toString();
+        $(target).html(TOPCO.toHtmlText(text));
+    }
 }

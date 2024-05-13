@@ -93,7 +93,6 @@
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
             hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
-           // ucFileDownload.Fileid = DB163.Rows[0]["TM_LogoFileID"].ToString();
 
         }
           var Logo163 = srv.GetLogo(CoCode, IPR_ID);
@@ -102,8 +101,13 @@
              ucFileDownload.Fileid= Logo163.Rows[0]["TM_LogoFileID"].ToString();
              if(ucFileDownload.Fileid=="")
                  {
+                  Logodx2.Style["display"] = "block";
                  lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
                  lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
+                 }
+              else
+                 {
+                  Logodx1.Style["display"] = "block";
                  }
          }
          lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
@@ -146,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform164.js?20240510"></script>
+    <script src="../../scripts/eForm/eform164.js?20240513"></script>
 </head>
 <body>
     <form runat="server">
@@ -216,8 +220,12 @@
                                     <label id="lblTM_LogoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
+                                    <div id="Logodx1"  runat="server" style="display:none" >
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
+                                            </div>
+                                     <div id="Logodx2"  runat="server" style="display:none" >
                                      <aspxform:XHyperLink ID="lblLogo" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                         </div>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
