@@ -265,7 +265,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319013"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319014"></script>
 </head>
 <body>
     <form runat="server">
@@ -915,7 +915,7 @@
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctPrecaution" runat="server" />
-                                <aspxform:XTextBox ID="txtPrecaution" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 readonly"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPrecaution" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <%--供應商--%>
@@ -998,6 +998,7 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
+                <input type="hidden" id="hidIsBatchHandler" runat="server">
                 <input type="hidden" id="hidIsBatchApply" runat="server">
                 <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">

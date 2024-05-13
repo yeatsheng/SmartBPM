@@ -376,7 +376,7 @@ function validation(data) {
     return result;
 }
 
-//2.1.客訴狀況分類區塊 
+//2.1.客訴狀況分類區塊 -控制顯示隱藏和清除資料
 function FlowTypeValueChange(target) {
     var text = $('input:radio[name^="rblFlowType"]:checked').parent().text().trim();
     var val = $('input:radio[name^="rblFlowType"]:checked').val();
@@ -426,7 +426,7 @@ function FlowTypeValueChange(target) {
     FlowTypeUI();
 
 }
-//FlowTypeUI控制
+//FlowTypeUI控制-控制讀寫
 function FlowTypeUI() {
     $('#divCoSign_ucSelectCoSign2').parent().parent().addClass('d-none');
     var val = $('input:radio[name^="rblFlowType"]:checked').val();
@@ -812,10 +812,10 @@ function init(Type) {
             $('div[id^="uctCloseCase"]').removeClass('d-none');
             $('div[id^="txtCloseCase"]').addClass('d-none');
 
-            //受理區塊-讀
+            //預設受理區塊-讀
             idShow(aryLabel);
             idHide(aryTextBox);
-            ////第一階段-讀
+            ////預設第一階段-讀
             objShow(aryStage1Lable);
             objHide(aryStage1TextBox);
             if (rejectType && ['C', 'F'].some(value => $('#hidBpStation').val() == value)) {
@@ -916,10 +916,12 @@ function objShow(ary) {
 function batchInit(type) {
     if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) {
         var CoCode = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].Cocode;
-        var IsBatchApply = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchApply
-        var IsBatchHandler = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchHandler
+        var IsBatchApply = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchApply;
+        var IsBatchHandler = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].IsBatchHandler;
         if (IsBatchApply == '' || IsBatchApply == null) IsBatchApply = false;
+        if (IsBatchHandler == '' || IsBatchHandler == null) IsBatchHandler = false;
         $('#hidIsBatchApply').val(IsBatchApply);
+        $('#hidIsBatchHandler').val(IsBatchHandler);
 
         if (agent.FormTablesByName['FRM027'].Rows.length > 0 && IsBatchApply) {//判斷是否為批次
 
@@ -996,9 +998,9 @@ function initCheckBox() {
     //退件鎖定
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
-    } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖
+    } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖-退件
         disabledType = false;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退回開始關卡
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退回開始關卡與初次在批次發單(發起人)
         disabledType = false;
     }
     //關閉輸入
@@ -1076,10 +1078,10 @@ function initRadioButton() {
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
         flowTypeDisabled = false;
-    } else if ($('#hidIsBatchApply').val() == 'true') {//批次發單解鎖
+    } else if ($('#hidIsBatchHandler').val() == 'true') {//初次在批次發單(發起人)-解鎖
         disabledType = false;
         flowTypeDisabled = false;
-    } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖
+    } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value) && TOPCO.RecedeStep != '') {//特殊關卡解鎖-退件
         disabledType = false;
         flowTypeDisabled = true;
     } else if ([''].some(value => $('#hidBpStation').val() == value) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退回開始關卡

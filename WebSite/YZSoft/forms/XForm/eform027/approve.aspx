@@ -342,7 +342,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319013"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319014"></script>
 </head>
 <body>
     <form runat="server">
@@ -1079,6 +1079,7 @@
                 <input type="hidden" id="hidCoSignValue" runat="server">
                 <input type="hidden" id="hidCoSignValue1" runat="server">
                 <input type="hidden" id="hidCoSignValue2" runat="server">
+                <input type="hidden" id="hidIsBatchHandler" runat="server">
                 <input type="hidden" id="hidIsBatchApply" runat="server">
                 <input type="hidden" id="hidBatchProductNo" runat="server">
                 <input type="hidden" id="hidProductClassType" runat="server">
