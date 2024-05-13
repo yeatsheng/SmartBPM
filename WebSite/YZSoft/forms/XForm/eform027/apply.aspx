@@ -267,7 +267,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319015"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319016"></script>
 </head>
 <body>
     <form runat="server">
@@ -401,12 +401,12 @@
                                     <div class="container pl-0">
                                         <div class="row  ml-0">
                                             <div class="col-auto  text-break p-0">
-                                                <aspxform:XLabel ID="lblRtnTypeName" runat="server"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblRtnTypeName" runat="server" CssClass="text-break d-none"></aspxform:XLabel>
                                             </div>
                                         </div>
                                         <div class="row  ml-0">
                                             <div class="col-auto text-break p-0">
-                                                <aspxform:XLabel ID="lblRtnMemo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                <aspxform:XLabel ID="lblRtnMemo" runat="server" CssClass="text-break d-none"></aspxform:XLabel>
                                             </div>
                                         </div>
                                     </div>

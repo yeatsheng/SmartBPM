@@ -771,13 +771,13 @@ function init(Type) {
             , 'txtCarNo', 'txtQty', 'txtWhUnit', 'txtQtyDesc'];
         //第一階段 
         var aryStage1Lable = ['uctAnomaly'];
-        var aryStage1TextBox = ['txtAnomaly','spaStage1Title'];
+        var aryStage1TextBox = ['txtAnomaly', 'spaStage1Title'];
         //第二階段
         var aryStage2Lable = ['uctPrecaution', 'uctPrecautionSupplier'];
-        var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier','spaStage2Title'];
+        var aryStage2TextBox = ['txtPrecaution', 'txtPrecautionSupplier', 'spaStage2Title'];
         //第三階段
         var aryStage3Lable = ['uctCloseCase'];
-        var aryStage3TextBox = ['txtCloseCase','spaStage3Title'];
+        var aryStage3TextBox = ['txtCloseCase', 'spaStage3Title'];
         if (Type == 'apply') {
             if (agent.FormTablesByName['FRM027'].Rows[0].FlowType == '1') {
                 objShow(aryStage2Lable);
@@ -979,7 +979,10 @@ function batchInit(type) {
                     $('#lblRtnTypeName span').text(msg).addClass('rtnMemo');//退貨類型名稱
                     $('#lblRtnMemo span').text(RtnMemo).addClass('rtnMemo');//原因
                 }
-            }  
+            }
+
+            if ($('#lblRtnTypeName').text() != null && $('#lblRtnTypeName').text().trim() != '') $('#lblRtnTypeName').removeClass('d-none');
+            if ($('#lblRtnMemo').text() != null && $('#lblRtnMemo').text().trim() != '') $('#lblRtnMemo').removeClass('d-none');
         }
     }
 
