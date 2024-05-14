@@ -129,7 +129,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
         }
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js", "../../scripts/eForm/CommonUILibrary/uceFormApply.min.js?2024008001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js", "../../scripts/eForm/CommonUILibrary/uceFormApply.min.js?2024008002");
 
         _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }

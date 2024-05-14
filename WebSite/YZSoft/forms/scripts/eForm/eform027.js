@@ -802,13 +802,6 @@ function init(Type) {
                 objShow(aryStage3Lable);
                 objHide(aryStage3TextBox);
             }
-            //控制簽核歷程、意見
-            $('#uceFormComment_divComment').addClass('d-none');
-            $('#uceSignHistory_divSignHistory').addClass('d-none');
-            if (rejectType) {
-                $('#uceFormComment_divComment').removeClass('d-none');
-                $('#uceSignHistory_divSignHistory').removeClass('d-none');
-            }
         } else if (Type == 'approve') {
             ////預設第二階段都是關閉填寫
             $('div[id^="uctPrecaution"]').removeClass('d-none');
