@@ -426,9 +426,11 @@
         txtOurInfo.XDataBind = txtOurInfo.GetBPMBindingString(masterTable);
         txtOtherPartyInfo.XDataBind = txtOtherPartyInfo.GetBPMBindingString(masterTable);
         rblIsProvidedToThirdParty.XDataBind = rblIsProvidedToThirdParty.GetBPMBindingString(masterTable);
+        txtProvidedToThirdParty.XDataBind = txtProvidedToThirdParty.GetBPMBindingString(masterTable);
         txtConfidentialityPeriodStartDate.XDataBind = txtConfidentialityPeriodStartDate.GetBPMBindingString(masterTable);
         txtConfidentialityPeriodEndDate.XDataBind = txtConfidentialityPeriodEndDate.GetBPMBindingString(masterTable);
         txtOtherDescK.XDataBind = txtOtherDescK.GetBPMBindingString(masterTable);
+        rblIsProvidedToThirdParty.HiddenExpress = string.Format("javascript('IsProvidedToThirdPartyValueChange',{0})", rblIsProvidedToThirdParty.XDataBind);
 
         //（任何不在上開組合的情況）區塊
         txtBackgroundFactDesc.XDataBind = txtBackgroundFactDesc.GetBPMBindingString(masterTable);
@@ -952,7 +954,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240402001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240514001"></script>
 
     <style>
         .XLabel46Style {
@@ -1965,10 +1967,10 @@
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl2_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDaysPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel9" runat="server" Text="‰ ,"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel9" runat="server" Text="百分比 ,"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel7" runat="server" Text="‰"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel7" runat="server" Text="百分比"></aspxform:XLabel>
                             </div>
                         </div>
 
@@ -3067,7 +3069,15 @@
                                 <aspxform:XTextBox ID="txtTransPattern5A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
-                        
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <span class="TableText font-red">*</span>
+                                <%=PageLangs.Get("EForm106_ProductsOnTheShelves", "上架通路的產品")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XTextBox ID="txtProductsOnTheShelves" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        </div>
 
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -3134,15 +3144,7 @@
                             </div>
                         </div>
 
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_ProductsOnTheShelves", "上架通路的產品")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtProductsOnTheShelves" runat="server" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                        </div>
+                        
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm106_OtherDesc", "其他說明事項")%>
@@ -3191,9 +3193,10 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XRadioButtonList ID="rblIsProvidedToThirdParty" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y" id="rblIsProvidedToThirdParty_Y" type="radio" name="IsProvidedToThirdPartyOptions" Text="是"></asp:ListItem>
                                     <asp:ListItem Value="N" id="rblIsProvidedToThirdParty_N" type="radio" name="IsProvidedToThirdPartyOptions" Text="否"></asp:ListItem>
+                                    <asp:ListItem Value="Y" id="rblIsProvidedToThirdParty_Y" type="radio" name="IsProvidedToThirdPartyOptions" Text="是"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
+                                <aspxform:XTextBox ID="txtProvidedToThirdParty" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
 

@@ -5017,6 +5017,20 @@ function IsSetLimitofOurTotalLiability5AValueChange(val, e, target) {
         $('#txtLimitofOurTotalLiabilityDesc5A input').val('');
     }
 }
+function IsProvidedToThirdPartyValueChange(val, e, target) {
+    if (val == "Y") {
+        $('#txtProvidedToThirdParty input').attr('disabled', false);
+        document.getElementById("txtProvidedToThirdParty").style.display = "block";
+
+    }
+    else {
+        $('#txtProvidedToThirdParty input').attr('disabled', true);
+        document.getElementById("txtProvidedToThirdParty").style.display = "none";
+        $('#txtProvidedToThirdParty input').val('');
+
+    }
+}
+
 //格式化日期字串為yyyy-MM-dd
 function formatInputDate(date) {
     var year = date.getFullYear();
