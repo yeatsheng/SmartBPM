@@ -121,6 +121,8 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
             js.AppendFormat("UceFormApply_ConfirmDeleteForm = '{0}';", PageLangs.Get("Confirm DeleteForm", "確認刪除表單?"));
             js.AppendFormat("UceFormApply_EForm_FormApprove_Msg_3 = '{0}';", PageLangs.Get("EForm_FormApprove_Msg_3", "將略過集董轉至下關，是否繼續？"));
             js.AppendFormat("UceFormApply_isShowChairmanFonfirm = '{0}'.toLowerCase() == true.toLocaleString();", IsShowGroupManConfirm);
+            js.AppendFormat("UceFormApply_EForm_FormApprove_Msg_4 = '{0}';", PageLangs.Get("EForm_FormApprove_Msg_4", "退件必須寫意見才可退件!"));
+            js.AppendFormat("UceFormApply_IsValidateRecedeBackReason = '{0}'.toLowerCase() == true.toLocaleString();", IsValidateRecedeBackReason);
             js.Append("});");
             js.Append("</script>");
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js_init", js.ToString());

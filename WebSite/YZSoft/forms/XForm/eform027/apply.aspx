@@ -267,7 +267,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform027.js?20240319016"></script>
+    <script src="../../scripts/eForm/eform027.js?20240319017"></script>
 </head>
 <body>
     <form runat="server">
@@ -974,8 +974,8 @@
                     <uc3:ucSelectCoSign ID="ucSelectCoSign2" runat="server" XDataBindTable="FRM027_D1" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
-                    <%-- <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>--%>
-                    <%-- <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>
+                    <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
 
                     <h2 class="SubTitle"><%= PageLangs.Get("eform027_label_SubTitle", "注意事項：") %></h2>
                     <p class="ListText font-red"><%= PageLangs.Get("eform027_label_ListText1", "1.本表單簽核流程分4階段：") %></p>
