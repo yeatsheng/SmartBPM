@@ -37,14 +37,9 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form027Data formData)
     {
-        System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
-        sw1.Reset();
-        sw1.Start();
+   
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        sw1.Stop();
-        string time1 = (sw1.Elapsed.TotalMilliseconds / 1000).ToString();
-        _logSrv.Log(LogLevel.Information, "GetAllUsersInStationB(s):" + time1);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty; 
         return nextUser;
     }
     /// <summary>
@@ -54,15 +49,9 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationE(Form027Data formData)
     {
-        System.Diagnostics.Stopwatch sw1 = new System.Diagnostics.Stopwatch();
-        sw1.Reset();
-        sw1.Start();
+      
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.FRM027_D1, false);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        sw1.Stop();
-        string time1 = (sw1.Elapsed.TotalMilliseconds / 1000).ToString();
-        _logSrv.Log(LogLevel.Information, "GetAllUsersInStationE(s):" + time1);
-
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty; 
         return nextUser;
     }
     /// <summary>
@@ -72,7 +61,7 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationA(Form027Data formData)
     {
-       
+
         var bpChainId = "supers-6";//supers-6 簽到部經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
 
@@ -122,7 +111,7 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationI(Form027Data formData)
     {
-       
+
         BPMService bpmService = new BPMService();
         var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
         string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
@@ -214,6 +203,26 @@ public class FRM027Service
 
     }
 
+    /// <summary>
+    /// 取得L-品管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string QcStaffNo(Form027Data formData)
+    {
+        var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管 
+
+        if (QCstaffEmpNo == null)
+        {
+            QCstaffEmpNo = _procSrv.GetBPRoleUser("A", "QCstaff"); //若表單公司別簽核角色(QCstaff)為空，則改以崇越(A)取得 
+        }
+
+        var nextUsers = QCstaffEmpNo;
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
 
     #region UI Data
 
@@ -596,7 +605,7 @@ public class FRM027Service
 
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
-    
+
         return dtResult;
     }
 
@@ -846,5 +855,5 @@ public class FRM027Service
     }
 
     #endregion
-     
+
 }

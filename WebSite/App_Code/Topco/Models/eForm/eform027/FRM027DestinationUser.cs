@@ -11,5 +11,6 @@ public class FRM027DestinationUser
     public string DestinationUserG { get; set; }
     public string DestinationUserK { get; set; }
     public string DestinationUserE { get; set; }
-    
+    public string QcStaffNo { get; set; } 
+
 } 
