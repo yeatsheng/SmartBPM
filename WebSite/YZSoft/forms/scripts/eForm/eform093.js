@@ -248,17 +248,16 @@ function atcClassNoChange(e, row, text) {
             $('#hidIsReportToChairman input').val('1');
         }        
 
-        var SdateTimeArray = row.CLASSDATES.split(" ");
-        if (SdateTimeArray.length > 0) {
-            $('#dtpSleaveDate input').val(SdateTimeArray[0].replace(/-/g, "/"));
-            var SleaveTime = DateTrans24H(SdateTimeArray[1], SdateTimeArray[2]).split(":");
+        $('#dtpSleaveDate input').val(row.CLASSDATESTART);
+        var SleaveTime = row.CLASSDATESTARTTIME.split(":");
+        if (SleaveTime.length > 1) {
             $('#txtSleaveTimeH select').val(parseInt(SleaveTime[0]));
             $('#txtSleaveTimeM select').val(parseInt(SleaveTime[1]));
         }
-        var EdateTimeArray = row.CLASSDATEE.split(" ");
-        if (EdateTimeArray.length > 0) {
-            $('#dtpEleaveDate input').val(EdateTimeArray[0].replace(/-/g, "/"));
-            var EleaveTime = DateTrans24H(EdateTimeArray[1], EdateTimeArray[2]).split(":");
+       
+        $('#dtpEleaveDate input').val(row.CLASSDATEEND);
+        var EleaveTime = row.CLASSDATEENDTIME.split(":");
+        if (EleaveTime.length > 1) {
             $('#txtEleaveTimeH select').val(parseInt(EleaveTime[0]));
             $('#txtEleaveTimeM select').val(parseInt(EleaveTime[1]));
         }
@@ -272,15 +271,4 @@ function IsReportToChairmanTransfer(val, str, el) {
         $(el).find('input').val("1");
     } 
     return true;
-}
-function DateTrans24H(dateStr1, dateStr2) {//格式為"下午" "05:00:00" 轉成24小時制
-    var timeArray = dateStr2.split(":");
-    var hours = parseInt(timeArray[0]);
-    var minutes = parseInt(timeArray[1]);
-    if (dateStr1 === "下午") {       
-        if (hours !== 12) {
-            hours += 12;
-        }
-    }
-    return hours.toString() + ":" + minutes.toString();
 }
