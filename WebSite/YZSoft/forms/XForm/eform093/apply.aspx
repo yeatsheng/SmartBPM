@@ -37,6 +37,7 @@
         hidIsReportToChairman.HiddenExpress = string.Format("javascript('IsReportToChairmanTransfer',{0})", hidIsReportToChairman.XDataBind);
         hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
         hidEleaveDate.XDataBind = hidEleaveDate.GetBPMBindingString(masterTable);
+       
         //-----課程名稱------
         atcClassNo.XDataBindText = atcClassNo.GetBPMBindingString(tableName: masterTable, colName: "ClassName");
         atcClassNo.XDataBindValue = atcClassNo.GetBPMBindingString(tableName: masterTable, colName: "ClassNo");
@@ -110,7 +111,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?20240429001"></script>
+    <script src="../../scripts/eForm/eform093.js?20240514001"></script>
 </head>
 <body>
     <form runat="server">
@@ -140,6 +141,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="ClassDateE" Title="課程結束時間" Width="150px" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                 
                             </div>
                             <p class="ListText font-red" id="lblClassNo" runat="server" />
                             <aspxform:XTextBox ID="hidIsReportToChairman" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
