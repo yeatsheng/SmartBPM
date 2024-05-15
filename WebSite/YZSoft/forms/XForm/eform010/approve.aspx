@@ -85,7 +85,7 @@
 
 
         //非崇越(A)公司階層主管D中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
-        if (formData.APP_EFORM_COMMON.Cocode!="A" && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
+        if (FormSetting.IsShowReportTo && formData.APP_EFORM_COMMON.Cocode!="A" && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董

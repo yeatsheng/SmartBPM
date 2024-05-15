@@ -662,7 +662,9 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"
-                        select assignuser as LSID from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                        select assignuser as LSID from odmga106,resak where (odmga106.cocode ='HXX' or odmga106.cocode ='H01') 
+                                                               and odmga106.assignuser = resak.resak001　and (resak.resak898 IS NULL OR resak.resak898 = '' OR resak.resak898 > CONVERT(varchar(12) , getdate(), 112)) 
+                                                               and  odmga106002 ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
