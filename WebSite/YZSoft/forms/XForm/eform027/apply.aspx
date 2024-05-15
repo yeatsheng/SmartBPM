@@ -1044,7 +1044,11 @@
                 //送件前事件
                 return applyDoTransaction(data);
             };
-
+            TOPCO.FnAttachmentsReady = function () {
+                if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件
+                    TOPCO.showAllAttachDel(false);//關閉刪除檔案
+                }
+            }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 validateMsg = {
