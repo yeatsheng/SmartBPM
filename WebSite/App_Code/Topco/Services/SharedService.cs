@@ -29,18 +29,20 @@ public class SharedService
     }
 
     /// <summary>
-    /// 將帶有?,#,!的員工編號處理為正常編號0 (ex. ?0004 --> 00004)
+    /// 將特殊員工編號處理為正常編號0 (ex. ?0004 --> 00004)
     /// </summary>
-    /// <param name="userId">一個帶有?,#,!的員工編號</param>
-    /// <returns>第一碼為0的員工編號</returns>
+    /// <param name="userId">員工編號</param>
+    /// <returns>員工編號</returns>
     public string ToCorrectUserId(string userId)
     {
-        string returnValue = userId;
-        // 特殊處理 遇到 user 員工編號有 ?0000 開頭就替換成 0
-        if (returnValue.Contains("?")) returnValue = returnValue.Replace('?', '0');
-        if (returnValue.Contains("#")) returnValue = returnValue.Replace('#', '0');
-        if (returnValue.Contains("!")) returnValue = returnValue.Replace('!', '0');
-        return returnValue;
+        var result = userId;
+        if (result.Contains("_")) result = result.Replace('_', 'Y');
+        if (result.Contains("^")) result = result.Replace('^', '0');
+        if (result.Contains("$")) result = result.Replace('$', '0');
+        if (result.Contains("?")) result = result.Replace('?', '0');
+        if (result.Contains("#")) result = result.Replace('#', 'J');
+        if (result.Contains("!")) result = result.Replace('!', '2');
+        return result;
     }
     /// <summary>
     /// 取得資料綁定組成字串
