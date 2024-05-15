@@ -116,7 +116,7 @@ public class FRM027Service
 
         if (string.IsNullOrEmpty(QCstaffDeptNo))
         {
-            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffDeptNo));
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), formData.APP_EFORM_COMMON.Cocode));
             return string.Empty;
         }
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
