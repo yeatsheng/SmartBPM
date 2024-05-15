@@ -86,6 +86,11 @@
             txtSleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
             txtEleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
         }
+
+        foreach (AutoCompleteColumn column in atcClassNo.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform093_ClassNo_{0}", column.BaseFieldName), column.Title);
+        }
     }
     /// <summary>
     /// 資料繫結
