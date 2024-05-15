@@ -18,7 +18,7 @@
     {
         var masterTable = "FRM093";
         var srv = new FRM093Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform093_FormName", "教育訓練請假申請單");
+        uceFormHeader.FormName = PageLangs.Get("eform093_FormName", "教育訓練請假申請表");
         lblTitle1.Text = PageLangs.Get("eform093_Title", "請假時間");
         lblClassTitle.InnerText = PageLangs.Get("eform093_ClassName", "課程名稱");
         lblAbsTitle.InnerText = PageLangs.Get("eform093_Abs", "請假假別");
