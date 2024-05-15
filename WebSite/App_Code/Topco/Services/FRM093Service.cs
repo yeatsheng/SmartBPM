@@ -155,8 +155,11 @@ public class FRM093Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT ClassName, FORMAT(ClassDateS, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateS , FORMAT(ClassDateE, 'yyyy-MM-dd tt hh:mm:ss') AS ClassDateE, id, IsReportToChairman,StartDateTime,EndDateTime FROM TOPCO.dbo.Conference
-                                    WHERE GETDATE() BETWEEN Convert(nvarchar(10), StartDateTime, 112 ) AND Convert(nvarchar(10), EndDateTime, 112 )");
+            var sql = string.Format(@"SELECT ClassName, FORMAT(ClassDateS, 'yyyy/MM/dd tt hh:mm:ss') AS ClassDateS, FORMAT(ClassDateE, 'yyyy/MM/dd tt hh:mm:ss') AS ClassDateE, id, IsReportToChairman,StartDateTime,EndDateTime, 
+                                        convert(varchar, ClassDateS, 111) ClassDateStart,convert(varchar, ClassDateE, 111) ClassDateEnd,
+                                        convert(varchar, ClassDateS, 108) ClassDateStartTime,convert(varchar, ClassDateE, 108) ClassDateEndTime
+                                        FROM TOPCO.dbo.Conference
+                                        WHERE GETDATE() BETWEEN Convert(nvarchar(10), StartDateTime, 112 ) AND Convert(nvarchar(10), EndDateTime, 112 )");
             dt = ee.ExecuteDataTable(sql);
         }
 
