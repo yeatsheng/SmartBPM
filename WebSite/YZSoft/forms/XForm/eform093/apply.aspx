@@ -18,7 +18,7 @@
     {
         var masterTable = "FRM093";
         var srv = new FRM093Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform093_FormName", "教育訓練請假申請單");
+        uceFormHeader.FormName = PageLangs.Get("eform093_FormName", "教育訓練請假申請表");
         lblTitle1.Text = PageLangs.Get("eform093_Title", "請假時間");
         lblClassTitle.InnerText = PageLangs.Get("eform093_ClassName", "課程名稱");
         lblAbsTitle.InnerText = PageLangs.Get("eform093_Abs", "請假假別");
@@ -37,6 +37,7 @@
         hidIsReportToChairman.HiddenExpress = string.Format("javascript('IsReportToChairmanTransfer',{0})", hidIsReportToChairman.XDataBind);
         hidSleaveDate.XDataBind = hidSleaveDate.GetBPMBindingString(masterTable);
         hidEleaveDate.XDataBind = hidEleaveDate.GetBPMBindingString(masterTable);
+       
         //-----課程名稱------
         atcClassNo.XDataBindText = atcClassNo.GetBPMBindingString(tableName: masterTable, colName: "ClassName");
         atcClassNo.XDataBindValue = atcClassNo.GetBPMBindingString(tableName: masterTable, colName: "ClassNo");
@@ -85,6 +86,11 @@
             txtSleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
             txtEleaveTimeM.Items.Add(new ListItem((i * 15).ToString("00"), (i * 15).ToString()));
         }
+
+        foreach (AutoCompleteColumn column in atcClassNo.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("eform093_ClassNo_{0}", column.BaseFieldName), column.Title);
+        }
     }
     /// <summary>
     /// 資料繫結
@@ -110,7 +116,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform093.js?20240429001"></script>
+    <script src="../../scripts/eForm/eform093.js?20240514002"></script>
 </head>
 <body>
     <form runat="server">
@@ -140,6 +146,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="ClassDateE" Title="課程結束時間" Width="150px" />
                                     </Columns>
                                 </cc1:AutoComplete>
+                                 
                             </div>
                             <p class="ListText font-red" id="lblClassNo" runat="server" />
                             <aspxform:XTextBox ID="hidIsReportToChairman" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
