@@ -122,24 +122,24 @@ function validation(data) {
 function ApplyShowUI() {
     var now = new Date();
     var Today = formatInputDate(now);
-    if ($("#dtpSleaveDate input").val() == "") {
-        $("#dtpSleaveDate input").val(Today);
-    }
-    if ($("#dtpEleaveDate input").val() == "") {
-        $("#dtpEleaveDate input").val(Today);
-    }
-    if ($("#txtSleaveTimeH select").val() == "") {
-        $("#txtSleaveTimeH select").val('8');
-    }
-    if ($("#txtSleaveTimeM select").val() == "") {
-        $("#txtSleaveTimeM select").val('0');
-    }
-    if ($("#txtEleaveTimeH select").val() == "") {
-        $("#txtEleaveTimeH select").val('8');
-    }
-    if ($("#txtEleaveTimeM select").val() == "") {
-        $("#txtEleaveTimeM select").val('0');
-    }
+    //if ($("#dtpSleaveDate input").val() == "") {
+    //    $("#dtpSleaveDate input").val(Today);
+    //}
+    //if ($("#dtpEleaveDate input").val() == "") {
+    //    $("#dtpEleaveDate input").val(Today);
+    //}
+    //if ($("#txtSleaveTimeH select").val() == "") {
+    //    $("#txtSleaveTimeH select").val('8');
+    //}
+    //if ($("#txtSleaveTimeM select").val() == "") {
+    //    $("#txtSleaveTimeM select").val('0');
+    //}
+    //if ($("#txtEleaveTimeH select").val() == "") {
+    //    $("#txtEleaveTimeH select").val('8');
+    //}
+    //if ($("#txtEleaveTimeM select").val() == "") {
+    //    $("#txtEleaveTimeM select").val('0');
+    //}
 
     var SleaveDate = agent.FormTablesByName.FRM093.Rows[0].SleaveDate;
     if (typeof (SleaveDate) != "undefined") {
@@ -246,6 +246,20 @@ function atcClassNoChange(e, row, text) {
             $('#lblClassNo').text(validateMsg['IsReportToChairman']);
             $('#ClassStyle').css('margin', '0 0 1% 0');
             $('#hidIsReportToChairman input').val('1');
+        }        
+
+        $('#dtpSleaveDate input').val(row.CLASSDATESTART);
+        var SleaveTime = row.CLASSDATESTARTTIME.split(":");
+        if (SleaveTime.length > 1) {
+            $('#txtSleaveTimeH select').val(parseInt(SleaveTime[0]));
+            $('#txtSleaveTimeM select').val(parseInt(SleaveTime[1]));
+        }
+       
+        $('#dtpEleaveDate input').val(row.CLASSDATEEND);
+        var EleaveTime = row.CLASSDATEENDTIME.split(":");
+        if (EleaveTime.length > 1) {
+            $('#txtEleaveTimeH select').val(parseInt(EleaveTime[0]));
+            $('#txtEleaveTimeM select').val(parseInt(EleaveTime[1]));
         }
     }
 
