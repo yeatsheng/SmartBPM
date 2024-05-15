@@ -19,6 +19,5 @@
     public string CUSTOMERNAME { get; set; }
     
     public string ProductNo { get; set; }
-    
-
+    public string QCstaffEmpNo { get; set; }
 }

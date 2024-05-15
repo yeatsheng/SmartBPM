@@ -880,7 +880,7 @@
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center">
+                            <div class="col-12 ContentB d-flex align-items-center m-2 p-1">
                                 <uc3:ucHtmlText ID="uctAnomaly" runat="server" />
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
@@ -1038,15 +1038,13 @@
                                         <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
-                            </div>
-                            <%-- <div class="col-0 ContentB d-flex align-items-center bg-gray">
-                            </div>--%>
+                            </div> 
                         </div>
                         <%--結案確認--%>
                         <div class="row TBborder " runat="server">
                             <%--     <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center">
+                            <div class="col-12 ContentB d-flex align-items-center m-2 p-1">
                                 <uc3:ucHtmlText ID="uctCloseCase" runat="server" />
                                 <aspxform:XTextBox ID="txtCloseCase" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>

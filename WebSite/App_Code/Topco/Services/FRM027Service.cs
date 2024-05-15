@@ -37,9 +37,9 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form027Data formData)
     {
-   
+
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty; 
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
     /// <summary>
@@ -49,9 +49,9 @@ public class FRM027Service
     /// <returns></returns>
     public string GetAllUsersInStationE(Form027Data formData)
     {
-      
+
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.FRM027_D1, false);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty; 
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
     /// <summary>
@@ -109,15 +109,16 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationI(Form027Data formData)
+    public string GetAllUsersInStationI(Form027Data formData, string QCstaffEmpNo)
     {
-
         BPMService bpmService = new BPMService();
-        var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
         string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
 
-        if (QCstaffEmpNo == null || QCstaffDeptNo == null) return string.Empty;
-
+        if (string.IsNullOrEmpty(QCstaffEmpNo) || string.IsNullOrEmpty(QCstaffDeptNo))
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffDeptNo.ToString()));
+            return string.Empty;
+        }
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
         var nextUsers = string.Join(";", Users.ToArray());
@@ -185,22 +186,22 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationK(Form027Data formData)
+    public string GetAllUsersInStationK(Form027Data formData, string QCstaffEmpNo)
     {
         BPMService bpmService = new BPMService();
-        var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管
         string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
 
-        if (QCstaffEmpNo == null || QCstaffDeptNo == null) return string.Empty;
-
+        if (string.IsNullOrEmpty(QCstaffEmpNo) || string.IsNullOrEmpty(QCstaffDeptNo))
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffDeptNo.ToString()));
+            return string.Empty;
+        }
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
-
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-
     }
 
     /// <summary>
@@ -705,7 +706,7 @@ public class FRM027Service
                         update dsa031 set eforminstid =:FormInstID
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
                                     ");
-                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());//2024 test
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
                 ee.Commit();
@@ -766,7 +767,7 @@ public class FRM027Service
                         update dtx121 set eforminstid =:FormInstID 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
                                     ");
-                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());//2024 test
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
                 ee.Commit();

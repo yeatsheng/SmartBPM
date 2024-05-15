@@ -47,85 +47,85 @@ public class eForm027 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DeptSecretaryNo = _frmSrv.GetDeptSecretaryNo(formData);//M
                 result.DestinationUserD = result.DestinationUserA;
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData,result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "B":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DeptSecretaryNo = _frmSrv.GetDeptSecretaryNo(formData);//M
                 result.DestinationUserD = result.DestinationUserA;
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "M":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserD = result.DestinationUserA;
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "A":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "L":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "C":
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "E":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "D":
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "H":
-                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData);
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserI = _frmSrv.GetAllUsersInStationI(formData, result.QcStaffNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 result.DestinationUserK = result.DestinationUserI;
-                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 break;
             case "I":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "F":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "G":
-                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "J":
-                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "K":
                 break;
