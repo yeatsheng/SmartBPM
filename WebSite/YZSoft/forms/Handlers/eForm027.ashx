@@ -125,6 +125,7 @@ public class eForm027 : YZServiceHandler
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "J":
+                result.QcStaffNo = _frmSrv.QcStaffNo(formData);//L、H、J
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData, result.QcStaffNo);
                 break;
             case "K":
