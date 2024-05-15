@@ -874,11 +874,11 @@
                                 <aspxform:XLabel ID="lblStage1Title" runat="server" CssClass="fw-bold"></aspxform:XLabel>
                             </div>
                         </div>
-                        <div class="row TBborder " runat="server">
+                        <div class="row TBborder pt-1 pb-1" runat="server">
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center m-2 p-1">
+                            <div class="col-12 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctAnomaly" runat="server" />
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
@@ -1037,10 +1037,10 @@
                             </div> 
                         </div>
                         <%--結案確認--%>
-                        <div class="row TBborder " runat="server">
+                        <div class="row TBborder pt-1 pb-1" runat="server">
                             <%--     <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center m-2 p-1">
+                            <div class="col-12 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctCloseCase" runat="server" />
                                 <aspxform:XTextBox ID="txtCloseCase" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>

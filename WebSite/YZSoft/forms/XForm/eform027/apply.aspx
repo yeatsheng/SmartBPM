@@ -800,7 +800,7 @@
                             <%--受理情況說明--%>
                             <%-- <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center">
+                            <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
                                 <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -958,7 +958,7 @@
                         <div class="row TBborder " runat="server">
                             <%--     <div class="col-2 Title bg-gray">
                             </div>--%>
-                            <div class="col-12 ContentB d-flex align-items-center">
+                            <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
                                 <uc3:ucHtmlText ID="uctCloseCase" runat="server" />
                                 <aspxform:XTextBox ID="txtCloseCase" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
