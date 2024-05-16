@@ -47,6 +47,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
         lblPU_TYPE.Text = _erpSrv.GetPUType(masterData.PU_TYPE);
         lblCONT_YN.Text = _erpSrv.GetYesOrNo(masterData.CONT_YN);
         lblDELIVERY_TYPE.Text = _erpSrv.GetDeliveryType(masterData.DELIVERY_TYPE);
+        lblPROJ_NAME.Text = _erpSrv.GetProjnoName(masterData.COCODE, masterData.PROJNO);
 
         lblCURRAMT1.Text = masterData.CURRAMT1.HasValue
             ? string.Format("{0} {1}", masterData.CURR, masterData.CURRAMT1.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.CURR)))
