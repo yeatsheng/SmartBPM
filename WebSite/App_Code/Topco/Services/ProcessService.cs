@@ -259,7 +259,7 @@ public class ProcessService
         var initialDeptno = GetDeptno(cocode, initialUserId);
         var users = GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
 
-        return users;
+        return _sharedSrv.ToCorrectUserId(users);
     }
     /// <summary>
     /// 取得該申請人簽核流程資料
@@ -893,7 +893,7 @@ public class ProcessService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             dynamic sqlParams = new ExpandoObject();
-            var sql = "select * from GROUPFOODCHN where quitdate is null and cocode = :cocode";
+            var sql = "select * from GROUPFOODCHN where cocode = :cocode";
             sqlParams.cocode = cocode;
 
             if (!string.IsNullOrEmpty(userId))
