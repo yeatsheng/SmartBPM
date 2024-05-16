@@ -468,6 +468,14 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
+        TOPCO.FnAttachmentsReady = function () {
+            var bpStation = $("#hidBpStation").val();
+
+            if (bpStation == 'C' || bpStation == 'B') {
+                TOPCO.showAllAttachDel(false);
+            }
+        };
+
             validateMsg = {
                 RONO1Value: '<%= PageLangs.Get("eform164_ReplyOption1","放棄答辯，本申請案結案") %>',
                 RONO2Value: '<%= PageLangs.Get("eform164_ReplyOption2","同意答辯") %>',
