@@ -1000,10 +1000,10 @@ function initCheckBox() {
         disabledType = false;
     }
     //關閉輸入
-    $('#txtProductQualityDesc input').prop('disabled', true);
-    $('#txtWorkQualityDesc input').prop('disabled', true);
-    $('#txtDeliveryIssueDesc input').prop('disabled', true);
-    $('#txtPoorServiceDesc input').prop('disabled', true);
+    $('#txtProductQualityDesc input').prop('disabled', true).css('opacity', '1');;
+    $('#txtWorkQualityDesc input').prop('disabled', true).css('opacity', '1');;
+    $('#txtDeliveryIssueDesc input').prop('disabled', true).css('opacity', '1');;
+    $('#txtPoorServiceDesc input').prop('disabled', true).css('opacity', '1');;
 
     //載入問題分類資料
 
