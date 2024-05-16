@@ -103,6 +103,12 @@
     </div>
     <div class="col-4 ContentA AlignL"></div>
 </div>
+<div class="row TBborder">
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("ProjNo", "專案編號") %></div>
+    <div class="col-10 ContentA AlignL">
+    <asp:Label ID="lblPROJ_NAME" runat="server"></asp:Label>
+</div>
+</div>
 <br />
 <div class="row TBborder">
     <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("MaterialInfo", "料件資訊") %></div>
@@ -229,3 +235,25 @@
         </td>
     </tr>
 </table>
+<br />
+<div class="row TBborder">
+    <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("Memo", "備註") %></div>
+</div>
+<div class="row TBborder">
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("Memo", "備註") %></div>
+    <div class="col-10 ContentA AlignL">
+        <asp:Label ID="lblMEMO" runat="server"></asp:Label>
+    </div>
+</div>
+<div class="row TBborder">
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("Memo1", "備註1") %></div>
+    <div class="col-10 ContentA AlignL">
+        <asp:Label ID="lblPAYMT1" runat="server"></asp:Label>
+    </div>
+</div>
+<div class="row TBborder">
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("Memo2", "備註2") %></div>
+    <div class="col-10 ContentA AlignL">
+        <asp:Label ID="lblPAYMT2" runat="server"></asp:Label>
+    </div>
+</div>
