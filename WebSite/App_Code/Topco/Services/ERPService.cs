@@ -99,6 +99,32 @@ public class ERPService
     }
 
     /// <summary>
+    /// 取得專案編號+專案名稱
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="projno">專案編號</param>
+    /// <returns>專案編號+專案名稱</returns>
+    public string GetProjnoName(string cocode, string projno)
+    {
+        var sql = "select projno||' '||projabbv from dcd023 where cocode=:cocode and projno=:projno";
+        var sqlParams = new { cocode = cocode, projno = projno };
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode: cocode))
+            {
+                var data = ee.Query<string>(sql, sqlParams);
+                if (data.Any()) return data.FirstOrDefault();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},projno:{1}", cocode, projno));
+        }
+        return string.Empty;
+    }
+
+    /// <summary>
     /// 取得請購目的中文說明
     /// </summary>
     /// <param name="add_cause">請購目的</param>
