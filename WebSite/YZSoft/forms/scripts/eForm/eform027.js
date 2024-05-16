@@ -944,7 +944,7 @@ function batchInit(type) {
                     var ProductNo = dbData['BastInfo'][0]['PRODUCTNO'];
                     var PoNo = dbData['BastInfo'][0]['PONO'];
                     var Invoice = dbData['BastInfo'][0]['INVOICE'];
-                    var TscPoNo = dbData['BastInfo'][0]['TSCPONO'];
+                    var TscPoNo = dbData['BastInfo'][0]['TSC_PONO'];
 
                     TOPCO.setAutoComplete('atcCustomer', CustomerName, CustomerCode);
                     TOPCO.setAutoComplete('atcProduct', ProductNo, ProductNo);
