@@ -246,4 +246,19 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
             return ee.ExecuteDataTable(sql, sqlParas).Rows.Count > 0;
         }
     }
+    public DataTable GetScoringItems(string year, string helf, string formRole)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select * from FRM057_R2 where obj_year = @obj_year and obj_ver = @obj_ver and form_role = @form_role";
+            var sqlParas = new
+            {
+                obj_year = year,
+                obj_ver = helf,
+                form_role = formRole
+            };
+
+            return ee.ExecuteDataTable(sql, sqlParas);
+        }
+    }
 }
