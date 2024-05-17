@@ -43,16 +43,12 @@ public class FRM165Service
     /// <returns></returns>
     public string GetAllUsersInStationH(Form165Data formData)
     {
-        var bpChainId = "supers-1";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-
+        var bpChainId = "supers-1";     
         if (new string[] { "H", "H01" }.Contains(formData.APP_EFORM_COMMON.Cocode))
-        {
-            nextUsers += ";" + _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        {        
+            bpChainId = "supers-0";
         }
-
-        nextUsers = string.Join(";", nextUsers.Split(';').Distinct());
-
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }

@@ -3,21 +3,28 @@
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
-    if (index == 1) {
-        var resultData = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
 
-        if (resultData == null) {
-            return false;
-        }
-        //將要寫入的資料補充進去
-        for (let i = 0; i < Object.keys(resultData).length; i++) {
-            var key = Object.keys(resultData)[i];
-            var val = resultData[key];
-            if (val != null) {
-                TOPCO.setFormValue('FRM165', key, val);
-            }
+
+    var resultData;
+    if (index == 0) {
+        resultData = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransactionTemp', data['FormData']);
+    }
+    else {
+        resultData = TOPCO.ajax('../../Handlers/eForm165.ashx?method=DoTransaction', data['FormData']);
+    }
+
+    if (resultData == null) {
+        return false;
+    }
+    //將要寫入的資料補充進去
+    for (let i = 0; i < Object.keys(resultData).length; i++) {
+        var key = Object.keys(resultData)[i];
+        var val = resultData[key];
+        if (val != null) {
+            TOPCO.setFormValue('FRM165', key, val);
         }
     }
+   
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ' ' + data.FormData.FRM165.Topic);
     return true;
 
