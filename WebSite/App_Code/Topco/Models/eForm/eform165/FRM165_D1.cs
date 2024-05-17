@@ -11,5 +11,6 @@ public class FRM165_D1
     public string PT_Owner { get; set; }
     public string IPR_ID { get; set; }
     public string PT_ManualName { get; set; }
+    public string PT_ManualFileID { get; set; }
 }
 

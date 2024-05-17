@@ -130,10 +130,10 @@ public class FRM165Service
                 data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FILE] where CoCode=@CoCode and Category='PT' and IPR_ID  = @IPR_ID"), IPRTemp2_SqlParams));
                 if (data == 0)
                 {
-                    var IPRFile_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), PT_ManualName = formData.FRM165_D1[0].PT_ManualName };
+                    var IPRFile_SqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM165.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), PT_ManualName = formData.FRM165_D1[0].PT_ManualName, PT_ManualFileID= formData.FRM165_D1[0].PT_ManualFileID };
 
-                    ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
-                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'專利說明書',@IPR_ID,@PT_ManualName)"), IPRFile_SqlParams);
+                    ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName,PT_ManualFileID) 
+                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'專利說明書',@IPR_ID,@PT_ManualName,@PT_ManualFileID)"), IPRFile_SqlParams);
                 }
 
                 data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select count(*) from [TOPCO_CONTRACT].[dbo].[IPR_FORM] where FormInstID  = @FormInstID"), IPRTemp1_SqlParams));
