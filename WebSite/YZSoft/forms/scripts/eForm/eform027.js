@@ -763,6 +763,7 @@ function init(Type) {
 
         //品質類別控制
         GetProduct();
+        $('#uceFormComment_divComment').addClass('d-none');
 
         //受理區塊
         var aryLabel = ['lblComplainDate', 'lblComplainWayName', 'lblCustomerName', 'lblPoNo', 'lblProductNo', 'lblInvoice', 'lblSalesTypeName', 'lblTscPoNo', 'lblSupplierName'
@@ -802,6 +803,10 @@ function init(Type) {
                 objShow(aryStage3Lable);
                 objHide(aryStage3TextBox);
             }
+            if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && agent.StepName == '開始') {//手動和批次退件特殊處理，避免 TOPCO.RecedeStep再單純"退件"無法判斷
+                $('#uceFormComment_divComment').removeClass('d-none');
+            }
+
         } else if (Type == 'approve') {
             ////預設第二階段都是關閉填寫
             $('div[id^="uctPrecaution"]').removeClass('d-none');
