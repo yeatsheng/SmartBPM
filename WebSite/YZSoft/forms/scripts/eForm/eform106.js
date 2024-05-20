@@ -1081,12 +1081,13 @@ function validation(data) {
                 }
             }
             if (frm106['TransPatternId2A'] == '3' || frm106['TransPatternId2A'] == '4') {
+                debugger;
                 if (frm106['ProcurementOrOEMDeliveryDateId'] == '') {
                     msg += (validateMsg['rblProcurementOrOEMDeliveryDateIdValue'] + '\n');
                     result = false;
                 }
                 if (frm106['ProcurementOrOEMDeliveryDateId'] == '2') {
-                    if (frm106['ProcurementOrOEMDeliveryDateValue'] == '') {
+                    if (frm106['ProcurementOrOEMDeliveryDate'] == '') {
                         msg += (validateMsg['dtpProcurementOrOEMDeliveryDateValue'] + '\n');
                         result = false;
                     }
@@ -1103,6 +1104,7 @@ function validation(data) {
                     result = false;
                 }
                 if (frm106['ProcurementOrOEMPriceItemId'] == '2') {
+                    debugger;
                     if (frm106['ProcurementOrOEMUntaxedAmount'] == '') {
                         msg += (validateMsg['txtProcurementOrOEMUntaxedAmount'] + '\n');
                         result = false;
@@ -1554,6 +1556,12 @@ function validation(data) {
             if (frm106['IsProvidedToThirdParty'] == '') {
                 msg += (validateMsg['rblIsProvidedToThirdPartyValue'] + '\n');
                 result = false;
+            }
+            if (frm106['IsProvidedToThirdParty'] == 'Y') {
+                if (frm106['ProvidedToThirdParty'] == '') {
+                    msg += (validateMsg['txtProvidedToThirdPartyValue'] + '\n');
+                    result = false;
+                }
             }
             if (frm106['ConfidentialityPeriodStartDate'] == '' | frm106['ConfidentialityPeriodEndDate'] == '') {
                 msg += (validateMsg['dtpConfidentialityDateRange'] + '\n');

@@ -954,7 +954,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240514001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240520001"></script>
 
     <style>
         .XLabel46Style {
@@ -3504,6 +3504,7 @@
                     txtOurInfoValue: '<%= PageLangs.Get("EForm106_OurInfoValue","請填寫我方可能提供的資訊") %>',
                     txtOtherPartyInfoValue: '<%= PageLangs.Get("EForm106_OtherPartyInfoValue","請填寫對方可能提供的資訊") %>',
                     rblIsProvidedToThirdPartyValue: '<%= PageLangs.Get("EForm106_IsProvidedToThirdPartyValue","我方需否將收到的資訊提供第三人（例如客戶、供應商等）") %>',
+                    txtProvidedToThirdPartyValue: '<%= PageLangs.Get("EForm106_ProvidedToThirdPartyValue","我方需否將收到的資訊提供第三人（例如客戶、供應商等）選擇是，請填寫後面欄位") %>',
                     dtpConfidentialityDateRange: '<%= PageLangs.Get("EForm106_ConfidentialityDateRangeValue","請填寫保密期") %>',
                     
                     //all
