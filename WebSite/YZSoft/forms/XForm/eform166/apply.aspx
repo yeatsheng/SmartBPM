@@ -42,7 +42,7 @@
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
 
-        txtPT_ApplyCaseNo.XDataBind = txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
+        //txtPT_ApplyCaseNo.XDataBind = txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
         txtPT_AdminMemo.XDataBind = txtPT_AdminMemo.GetBPMBindingString(masterTable);
         ddlPT_ROCurrencyID.XDataBind = ddlPT_ROCurrencyID.GetBPMBindingString(masterTable);
@@ -51,7 +51,7 @@
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
-
+        lblPT_ApplyCaseNo.XDataBind= lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
 
         hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -65,6 +65,7 @@
 
         var CoCode = "";
         var FormInstID = "";
+        var IPR_ID = "";
         if(formData != null && formData.FRM166.AttachFRM165CoCode!="")
         {
             CoCode = formData.FRM166.AttachFRM165CoCode;
@@ -83,23 +84,48 @@
             FormInstID = Request["FormInstID"].ToString();
             hidAttachFRM165.Text = FormInstID;
         }
+        if(formData != null && formData.FRM166.IPR_ID!="")
+        {
+            IPR_ID = formData.FRM166.IPR_ID;
+        }
+        else if (Request["IPR_ID"] != null)
+        {
+            IPR_ID = Request["IPR_ID"].ToString();
+            hidIPR_ID.Text = IPR_ID;
+        }
+
         Bind(srv);
         var DB165 = srv.GetAttach(CoCode, FormInstID);
         if (DB165.Rows.Count > 0)
         {
-            var row = DB165.Rows[0];           
+            var row = DB165.Rows[0];
             lblAttach.NavigateUrl = DB165.Rows[0]["FormUrl"].ToString();
             lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
 
-            lblNationName.Text = DB165.Rows[0]["PT_NationName"].ToString();
+            lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
             lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-
-            ucFileDownload.Fileid= DB165.Rows[0]["PT_ManualFileID"].ToString();
+            lblPT_ApplyCaseNo.Text = DB165.Rows[0]["ApplyCaseNo"].ToString();
+            
             DB165ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB165ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
 
+        }
+         var Patent165 = srv.GetPatent(CoCode, IPR_ID);
+        if (Patent165.Rows.Count > 0)
+        {
+            ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
+            if(ucFileDownload.Fileid=="")
+            {
+                Patentdx2.Style["display"] = "block";
+                lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
+                lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
+            }
+            else
+            {
+                Patentdx1.Style["display"] = "block";
+            }
         }
 
         var ROCurrency = srv.GetROCurrency();
@@ -257,16 +283,23 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">                                  
-                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
+                                     <div id="Patentdx1"  runat="server" style="display:none" >
+                                    <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
+                                        </div>
+                                    <div id="Patentdx2"  runat="server" style="display:none" >
+                                    <aspxform:XHyperLink ID="lblPatent" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                        </div>
+
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
+                                    <%--<span class="font-red">*</span>--%>
                                     <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XTextBox ID="txtPT_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                     <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel> 
+                                    <%--<aspxform:XTextBox ID="txtPT_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

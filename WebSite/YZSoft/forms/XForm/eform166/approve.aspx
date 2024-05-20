@@ -65,32 +65,49 @@
                 hidPT_ROotherfee.XDataBind = hidPT_ROotherfee.GetBPMBindingString(d1Table);
                 uctPT_ROother.XDataBind = uctPT_ROother.GetBPMBindingString(d1Table);
                 var CoCode = "";
+                var FormInstID = "";
                 var IPR_ID = "";
                 if (formData != null && formData.FRM166.AttachFRM165CoCode != "")
                 {
                     CoCode = formData.FRM166.AttachFRM165CoCode;
                     hidAttachFRM165CoCode.Text = CoCode;
                 }
+                if (formData != null && formData.FRM166.AttachFRM165 != "")
+                {
+                    FormInstID = formData.FRM166.AttachFRM165;
+                }
                 if (formData != null && formData.FRM166.IPR_ID != "")
                 {
                     IPR_ID = formData.FRM166.IPR_ID;
                     hidIPR_ID.Text = IPR_ID;
                 }
-                var DB165 = srv.GetAttach(CoCode, IPR_ID);
+                var DB165 = srv.GetAttach(CoCode, FormInstID);
                 if (DB165.Rows.Count > 0)
                 {
                     var row = DB165.Rows[0];
                     lblAttach.NavigateUrl = DB165.Rows[0]["FormUrl"].ToString();
                     lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
 
-                    lblNationName.Text = DB165.Rows[0]["PT_NationName"].ToString();
+                    lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
                     lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
                     lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
                     lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-                    ucFileDownload.Fileid= DB165.Rows[0]["PT_ManualFileID"].ToString();
-
-
                 }
+                  var Patent165 = srv.GetPatent(CoCode, IPR_ID);
+                     if (Patent165.Rows.Count > 0)
+                     {
+                         ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
+                         if(ucFileDownload.Fileid=="")
+                         {
+                             Patentdx2.Style["display"] = "block";
+                             lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
+                             lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
+                         }
+                         else
+                         {
+                             Patentdx1.Style["display"] = "block";
+                         }
+                     }
                 if (GetBPstation().Equals("A"))
                 {
                     hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
@@ -211,7 +228,12 @@
                                     <label id="lblManualNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>                                   
+                                      <div id="Patentdx1"  runat="server" style="display:none" >
+                                        <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
+                                            </div>
+                                        <div id="Patentdx2"  runat="server" style="display:none" >
+                                        <aspxform:XHyperLink ID="lblPatent" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                            </div>                                 
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

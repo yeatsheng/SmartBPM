@@ -52,19 +52,11 @@ public class FRM166Service
     public string GetAllUsersInStationD(Form166Data formData)
     {
         var bpChainId = "supers-6";
-        var chairman = "";
         if (formData.FRM166.AttachFRM165CoCode == "H"|| formData.FRM166.AttachFRM165CoCode == "H01")
         {
-            bpChainId = "supers-1";
-            chairman = _procSrv.GetBPRoleUser(formData.FRM166.AttachFRM165CoCode, "Chairman");
-        }
-        List<string> Usertemp = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM166.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM166.AttachFRM165CoCode, formData.FRM166.PT_ApplyEmpno), formData.FRM166.PT_ApplyEmpno).Split(';').ToList();
-        if (chairman != "")
-        {
-            Usertemp.Add(chairman);
-        }
-        List<string> Users = Usertemp.Distinct().ToList();//去除重複
-        var nextUsers = string.Join(";", Users.ToArray());
+            bpChainId = "supers-0";
+        }      
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM166.AttachFRM165CoCode, bpChainId, GetDeptNo(formData.FRM166.AttachFRM165CoCode, formData.FRM166.PT_ApplyEmpno), formData.FRM166.PT_ApplyEmpno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -80,20 +72,22 @@ public class FRM166Service
         {
             var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
-                            with BPM as (
-                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, PT_ManualFileID,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
+                           with BPM as (
+                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.ApplyCaseNo,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
                             FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                             inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
                             inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
+                            inner join [TOPCO_CONTRACT].[dbo].IPR_MAIN i on m.IPR_ID = i.IPR_ID and i.Category='PT'
                             WHERE d.Cocode = @CoCode  and m.FormInstID = @FormInstID
                             ),
                             K2 as (
-                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, PT_NationName, PT_Name, PT_Inventor, PT_Owner, '' as PT_ManualFileID,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
+                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor,i.PT_Owner,i.ApplyCaseNo,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
                             from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
                             inner join [TOPCO_EFORM].[dbo].FRM165 m
                             on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
                             inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
                             on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
+                            inner join [TOPCO_CONTRACT].[dbo].IPR_MAIN i on d.IPR_ID = i.IPR_ID and i.Category='PT'
                             WHERE eFormAction = N'START'  and d.Cocode = @CoCode  and m.FormInstID = @FormInstID
                             )
                             select * from BPM
@@ -106,6 +100,26 @@ public class FRM166Service
 
         return dt;
     }
+    /// <summary>
+    /// 取得 專利說明書資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetPatent(string cocode, string ipr_id)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
+            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
+                                      where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID and FileTypeName=N'專利說明書' 
+                                        order by XDateTime desc");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dt;
+    }
+
     /// <summary>
     /// 取得申請人 資料
     /// </summary>
