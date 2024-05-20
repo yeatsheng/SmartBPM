@@ -906,8 +906,8 @@
 
         }
         .txtOurResponsibilities1A_OtherDescStyle {
-            margin-left: 289px;
-            margin-bottom: 0px;
+            margin-left: 76px;
+            margin-bottom: -72px;
         }
         .dtpOurResponsibilitiesStartDate1A {
             margin-left: 125px;
@@ -1543,7 +1543,7 @@
                             </div>
                             <div class="col-10 ContentB BrText AlignL">
                                 <aspxform:XTextBox ID="hidOurResponsibilities1A" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1A" runat="server" Enabled="false" RepeatDirection="Horizontal">
+                                <aspxform:XCheckBoxList ID="chkOurResponsibilitiesId1A" runat="server" Enabled="false" RepeatDirection="Vertical">
                                     <asp:ListItem Text="交貨" Value="1" />
                                     <asp:ListItem Text="安裝" Value="2" />
                                     <asp:ListItem Text="保固" Value="3" />
