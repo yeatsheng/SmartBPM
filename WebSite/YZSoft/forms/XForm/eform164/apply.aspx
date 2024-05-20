@@ -39,7 +39,6 @@
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "TM_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "TM_ApplyEmpno");
 
-        txtTM_ApplyCaseNo.XDataBind = txtTM_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidTM_OfficalDocFileID.XDataBind = hidTM_OfficalDocFileID.GetBPMBindingString(masterTable);
         hidTM_OfficalDocName.XDataBind = hidTM_OfficalDocName.GetBPMBindingString(masterTable);
         txtTM_AdminMemo.XDataBind = txtTM_AdminMemo.GetBPMBindingString(masterTable);
@@ -50,6 +49,7 @@
         hidTM_ROCurrency.XDataBind = hidTM_ROCurrency.GetBPMBindingString(masterTable);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
+        lblTM_ApplyCaseNo.XDataBind= lblTM_ApplyCaseNo.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
 
         hidTM_ROtotalcost.XDataBind = hidTM_ROtotalcost.GetBPMBindingString(d1Table);
@@ -101,6 +101,7 @@
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
+            lblTM_ApplyCaseNo.Text = DB163.Rows[0]["ApplyCaseNo"].ToString();
             hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
             DB163ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB163ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
@@ -294,11 +295,10 @@
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <span class="font-red">*</span>
                                     <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XTextBox ID="txtTM_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                     <aspxform:XLabel ID="lblTM_ApplyCaseNo" runat="server"></aspxform:XLabel> 
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

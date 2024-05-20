@@ -52,19 +52,11 @@ public class FRM164Service
     public string GetAllUsersInStationD(Form164Data formData)
     {
         var bpChainId = "supers-6";
-        var chairman = "";
         if (formData.FRM164.AttachFRM163CoCode == "H"|| formData.FRM164.AttachFRM163CoCode == "H01")
         {
-            bpChainId = "supers-1";
-            chairman = _procSrv.GetBPRoleUser(formData.FRM164.AttachFRM163CoCode, "Chairman");
+            bpChainId = "supers-0";
         }
-        List<string> Usertemp = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM164.AttachFRM163CoCode, bpChainId, GetDeptNo(formData.FRM164.AttachFRM163CoCode, formData.FRM164.TM_ApplyEmpno), formData.FRM164.TM_ApplyEmpno).Split(';').ToList();
-        if (chairman != "")
-        {
-            Usertemp.Add(chairman);
-        }
-        List<string> Users = Usertemp.Distinct().ToList();//去除重複
-        var nextUsers = string.Join(";", Users.ToArray());
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM164.AttachFRM163CoCode, bpChainId, GetDeptNo(formData.FRM164.AttachFRM163CoCode, formData.FRM164.TM_ApplyEmpno), formData.FRM164.TM_ApplyEmpno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -81,16 +73,15 @@ public class FRM164Service
             var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
                             with BPM as (
-                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
+                            SELECT d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,i.ApplyCaseNo,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl,d.DocSeq
                             FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
                             inner join [TOPCO_BPM].[dbo].FRM163 m on e.TaskID = m.TaskID
                             inner join [TOPCO_BPM].[dbo].FRM163_D1 d on m.TaskID = d.TaskID
                             inner join [TOPCO_CONTRACT].[dbo].IPR_MAIN i on m.IPR_ID = i.IPR_ID and i.Category='TM'
-                            WHERE d.Cocode =@CoCode  and m.FormInstID = @FormInstID
+                            WHERE d.Cocode = @CoCode  and m.FormInstID = @FormInstID
                             ),
                             K2 as (
-                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode
-                            ='+d.CoCode as FormUrl,d.SeqNo as DocSeq
+                            select d.Cocode,d.FormInstID, d.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,i.ApplyCaseNo,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+d.CoCode as FormUrl,d.SeqNo as DocSeq
                             from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
                             inner join [TOPCO_EFORM].[dbo].FRM163 m
                             on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
