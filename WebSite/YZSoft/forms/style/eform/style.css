@@ -1945,6 +1945,16 @@ input[type=date]::-webkit-clear-button {
 @media print {
     body {
         -webkit-print-color-adjust: exact;
+        margin: 0;
+    }
+
+    .time-box {
+        display: none !important;
+    }
+
+    .bpm-form {
+        margin: 0 auto !important;
+        padding-top: 0.5cm;
     }
 
     #divSignHistory table TR.HeaderRow {
@@ -1981,6 +1991,7 @@ input[type=date]::-webkit-clear-button {
 
     @page {
         size: A4 portrait;
+        margin: 1cm 0;
     }
 }
 
