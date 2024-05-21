@@ -352,12 +352,12 @@
                                         <div class="col-2 Title bg-gray LineR">
                                             <%=PageLangs.Get("eform057_SuName_Title", "主管姓名")%>
                                         </div>
+                                        <div class="col-2 Title bg-gray LineR">
+                                            <%=PageLangs.Get("eform057_Score_Title", "考核評分")%>
+                                        </div>
                                         <div class="col-8 Title bg-gray LineR">
                                             <%=PageLangs.Get("eform057_Comment_Title", "評分說明及調整意見")%><br />
                                             ※<%=PageLangs.Get("eform057_CommentRequire_Title", "評等為甲等以上需填說明")%>
-                                        </div>
-                                        <div class="col-2 Title bg-gray LineR">
-                                            <%=PageLangs.Get("eform057_Score_Title", "考核評分")%>
                                         </div>
                                     </div>
                                 </th>
