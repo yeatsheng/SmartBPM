@@ -61,16 +61,34 @@ public class FRM167Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetMainFile(string cocode,string ipr_id)
+    public DataTable GetAttach(string cocode,string forminstid)
     {
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
+            var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
-                         SELECT ApplyCaseNo, NationName, PT_Name, PT_Owner, PT_Inventor, RegisterNo, PT_MaintainYear, SUser, SUserName
-                        FROM [TOPCO_CONTRACT].[dbo].[IPR_MAIN]
-                        WHERE CoCode=@CoCode AND IPR_ID=@IPR_ID AND Category='PT'");
+                        with BPM as (
+                        SELECT d.Cocode,d.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear,d.DocSeq,RegisterNo,i.ApplyCaseNo FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+                        inner join [TOPCO_BPM].[dbo].FRM165 m on e.TaskID = m.TaskID
+                        inner join [TOPCO_BPM].[dbo].FRM165_D1 d on m.TaskID = d.TaskID
+                        inner join [TOPCO_CONTRACT].[dbo].IPR_MAIN i on m.IPR_ID = i.IPR_ID and i.Category='PT'
+                        WHERE d.Cocode = @CoCode  and m.FormInstID = @FormInstID
+                        ),
+                        K2 as (
+                        select d.Cocode,d.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear,d.SeqNo as DocSeq ,RegisterNo,i.ApplyCaseNo from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
+                        inner join [TOPCO_EFORM].[dbo].FRM165 m
+                        on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
+                        inner join [TOPCO_EFORM].[dbo].FRM165_D1 d
+                        on m.CoCode=d.CoCode and m.FormInstID=d.FormInstID
+                        inner join [TOPCO_CONTRACT].[dbo].IPR_MAIN i on d.IPR_ID = i.IPR_ID and i.Category='PT'
+                        WHERE eFormAction = N'START'  and d.Cocode = @CoCode and m.FormInstID = @FormInstID
+                        )
+                        select * from BPM
+                        union
+                        select * from K2
+                        order by FormInstID desc,DocSeq
+                        ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -82,16 +100,15 @@ public class FRM167Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable DBPlatform(string cocode, string ipr_id)
+    public DataTable GetPatent(string cocode, string ipr_id)
     {
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
-            var sql = string.Format(@"SELECT Top(1) PT_ManualFileID
-                                        FROM [TOPCO_BPM].[dbo].[FRM165_D1]
-                                        WHERE TaskID = (SELECT TaskID  FROM [TOPCO_BPM].[dbo].[FRM165] WHERE IPR_ID=@IPR_ID AND CoCode=@CoCode)
-                                        order by TaskID asc");
+            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
+                                      where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID and FileTypeName=N'專利說明書' 
+                                        order by XDateTime desc ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 

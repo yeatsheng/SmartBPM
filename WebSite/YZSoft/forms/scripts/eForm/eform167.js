@@ -54,11 +54,20 @@ function validation(data) {
     var result = true;
     var msg = '';
     var frm167 = data['FormData']['FRM167'];
-
+    $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
+    $("label[id=lblRegisterNoTitle]").removeClass('font-red');
     $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
     $("label[id=lblOfficalDocNameTitle]").removeClass('font-red');
     $("label[id=lblMemoTitle]").removeClass('font-red');
     $("label[id=lblReplyCurrencyTitle]").removeClass('font-red');
+
+    if (frm167['PT_ApplyCaseNo'] == '' || frm167['PT_ApplyCaseNo'].trim().length == 0) {
+        msg += validateMsg['NoApplyCaseNoValue'] + '\n';
+        $("label[id=lblApplyCaseNoTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+
+        return false;
+    }
 
     if (frm167['PT_ApplyEmpno'] == '' || frm167['PT_ApplyEmpno'].trim().length == 0) {
         msg += validateMsg['NoApplyEmpnoValue'] + '\n';
@@ -67,7 +76,14 @@ function validation(data) {
 
         return false;
     }
-   
+
+    if (frm167['PT_RegisterNo'] == '' || frm167['PT_RegisterNo'].trim().length == 0) {
+        msg += validateMsg['NoRegisterNoValue'] + '\n';
+        $("label[id=lblRegisterNoTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+
+        return false;
+    }
     if (frm167['PT_ReplyCurrencyID'] == '') {
         msg += validateMsg['NoReplyCurrencyIDValue'] + '\n';
         $("label[id=lblReplyCurrencyTitle]").addClass('font-red');
