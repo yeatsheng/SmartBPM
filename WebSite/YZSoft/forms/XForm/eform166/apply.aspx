@@ -51,7 +51,7 @@
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
-        lblPT_ApplyCaseNo.XDataBind= lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
+        txtPT_ApplyCaseNo.XDataBind= txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
 
         hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -106,7 +106,7 @@
             lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-            lblPT_ApplyCaseNo.Text = DB165.Rows[0]["ApplyCaseNo"].ToString();
+            txtPT_ApplyCaseNo.Text = DB165.Rows[0]["ApplyCaseNo"].ToString();
             
             DB165ApplyEmpno = Convert.ToString(row["ApplyEmpNo"]);
             DB165ApplyEmpname = Convert.ToString(row["ApplyEmpName"]);
@@ -294,12 +294,11 @@
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                    <%--<span class="font-red">*</span>--%>
+                                    <span class="font-red">*</span>
                                     <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                     <aspxform:XLabel ID="lblPT_ApplyCaseNo" runat="server"></aspxform:XLabel> 
-                                    <%--<aspxform:XTextBox ID="txtPT_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
+                                    <aspxform:XTextBox ID="txtPT_ApplyCaseNo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
