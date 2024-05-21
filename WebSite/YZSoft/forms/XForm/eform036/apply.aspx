@@ -465,7 +465,7 @@
                                                                 <div class="DateSource DateElement d-none">
                                                                     <span class="datepicker-toggle">
                                                                         <span class="datepicker-toggle-button"></span>
-                                                                        <input id="dtpSource" type="date" class="datepicker-input" show-button-bar="false" onchange="SetNewDate(this)">
+                                                                        <input id="dtpSource" type="date" class="datepicker-input" show-button-bar="false" onchange="SetOldDate(this)">
                                                                     </span>
                                                                 </div>
 

@@ -793,6 +793,10 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                         if (ChangeColumnType[i] === '6' || ChangeColumnType[i] === '7')
                             ToHtmlbr(TOPCO.toHtmlText(SourceData1[i]), '', $('#tableD1').find('tr #lblData:eq(' + i + ')'));
                     }
+                    else if (source == 'CalendarPicker') {
+                        $('#tableD1').find('tr .DateSource:eq(' + i + ')').removeClass('d-none');
+                        $('#tableD1').find('tr #dtpSource:eq(' + i + ')').val(formatInputDate(new Date(SourceData1[i]), 'Y'));
+                    }
                     else if (source === 'AutoComplete') {
                         var $tr = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ')').parent().parent();
                         var $table = $tr.find('div#divAtcSourceData table');
@@ -885,7 +889,7 @@ function addD1Row() {
         if ($("div[id=lblChangeInfo]").eq(i).find('span').text() === $('#ddlFormInstID').find('select option:selected').text()) {
             alert(validateMsg['FormSameValue']);
             if ($('#ddlSystemId select').val() === '3') {
-                if (systemsubid === '1') {
+                if (systemsubid === '1' || systemsubid === '3' || systemsubid === '4') {
                     alert(validateMsg['ReportSameValue']);
                     return;
                 }
@@ -1656,9 +1660,16 @@ function SetDate(target) {
     var val = $(target).val();
     $(target).parent().parent().parent().find('#hidFinishDate input').val(formatInputDate(new Date(val)));
 }
+function SetOldDate(target) {
+    var val = $(target).val();
+    if (val !== '' && val !== undefined)
+        val = formatInputDate(new Date(val));
+    $(target).parent().parent().parent().find('#hidSourceData1 textarea').val(val);
+    var docdate = val.replace(/\//g, '');
+    $(target).parent().parent().parent().parent().parent().parent().parent().find('#hidOldDocDate input').val(docdate); //異動後日期
+}
 function SetNewDate(target) {
     var val = $(target).val();
-    //var now = new Date(); //當前日期
     if (val !== '' && val !== undefined)
         val = formatInputDate(new Date(val));
     $(target).parent().parent().parent().find('#hidChangeData1 textarea').val(val);
