@@ -71,6 +71,10 @@ public class ERPPJPSCService
     {
         return _sharedSrv.ToCorrectUserId(masterData.SIGN_EMPNO);
     }
+    public string GetAllUsersInStationB(DPJ021_CHK masterData)
+    {
+        return _sharedSrv.ToCorrectUserId(masterData.COSIGN);
+    }
     /// <summary>
     /// 更新ERP資料表狀態
     /// </summary>

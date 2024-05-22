@@ -9,4 +9,5 @@ public class ERPPJPSC
     public string DestinationUserA { get; set; }
     public string DestinationUserS { get; set; }
     public string DestinationUserP { get; set; }
+    public string DestinationUserB { get; set; }
 }

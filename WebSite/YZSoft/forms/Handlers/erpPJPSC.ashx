@@ -98,6 +98,7 @@ public class erpPJPSC : YZServiceHandler
             DestinationUserA = _frmSrv.GetAllUsersInStationA(postData.DPJ021_CHK),
             DestinationUserP = _frmSrv.GetAllUsersInStationP(postData.DPJ021_CHK),
             DestinationUserS = _frmSrv.GetAllUsersInStationS(postData.DPJ021_CHK),
+            DestinationUserB = _frmSrv.GetAllUsersInStationB(postData.DPJ021_CHK)
         };
 
         return result;
