@@ -768,7 +768,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
 
                     var source = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('source');
                     var change = $('#tableD1').find('tr #ddlChangeColumnType:eq(' + i + ') select option:selected').attr('change');
-                    var sourcedata3 = SourceData3[i] !== undefined && SourceData3[i] !== '' ? SourceData3[i].toFixed(1) : SourceData3[i];
+                    var sourcedata3 = SourceData3[i] !== undefined && SourceData3[i] !== '' ? parseFloat(SourceData3[i]).toFixed(1) : SourceData3[i];
                     if (source === 'TextBox') {
                         $('#tableD1').find('tr #txtSource:eq(' + i + ')').show();
                         $('#tableD1').find('tr #txtSource:eq(' + i + ') textarea').val(SourceData1[i]);
@@ -1451,7 +1451,7 @@ function SourceValueChange1(val, e, target) {
             if (resultworkhour.has(undefined)) resultworkhour.delete(undefined);
         });
         resultworkhour.forEach(function (value) {
-            $(target).find('select').append($('<option>').val(value).text(value.toFixed(1)));
+            $(target).find('select').append($('<option>').val(value.toFixed(1)).text(value.toFixed(1)));
         });
         return false;
     }
