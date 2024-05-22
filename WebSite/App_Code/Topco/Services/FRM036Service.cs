@@ -437,10 +437,9 @@ public class FRM036Service
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = @cocode and s.eFormInstID in (@eforminstids)
-            and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
-            SELECT DISTINCT s.cocode+'_'+s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
-            FROM s");
+            var sql = string.Format(@"select distinct cocode + '_' + eFormInstID as TaskID, xuser as OwnerAccounts
+                      from APP_EFORM_HISTORY 
+                      where cocode = @cocode and eFormInstID in (@eforminstids)");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
             sqlParams.eforminstids = eFormInstIDs;
