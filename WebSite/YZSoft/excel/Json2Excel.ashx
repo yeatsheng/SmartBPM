@@ -147,10 +147,10 @@ namespace YZSoft.Handler.Excel
                     book.Write(ms);
                     bytes = ms.ToArray();
                 }
-
-                //導出文件名
-                string fileName = "Export";
-                fileName += YZStringHelper.DateToString(DateTime.Now) + ".xls";
+				var fileName = context.Request.QueryString["fname"];
+				if (string.IsNullOrEmpty(fileName)) fileName = "Export_" + YZStringHelper.DateToString(DateTime.Now);    			
+               
+                fileName += ".xls";
 
                 //throw new Exception("Aaa");
 

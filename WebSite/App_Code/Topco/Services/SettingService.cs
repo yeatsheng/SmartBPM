@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
+using System.Web.Caching;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
@@ -25,37 +27,50 @@ public class SettingService
     /// <param name="formid"></param>
     /// <returns></returns>
     public FormSettingModel GetFormSetting(string procName)
-    {        
-        var sql = @"
-             select * 
-             from TOPCO_BPM.dbo.APP_EFORM_SETTINGS
-             where ProcessName = @ProcessName
-             union all
-             select * 
-             from TOPCO_BPM.dbo.APP_EFORM_SETTINGS
-             where ProcessName = '*'
-        ";
-        var sqlParams = new
-        {
-            ProcessName = procName,
-        };
+    {
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("FormSetting_{0}", procName);
 
         try
         {
-            //現階段暫不做快取處理，後續再視運行狀況看是否做調整
+            if (cache.Get(cacheKey) != null)
+            {
+                return cache.Get(cacheKey) as FormSettingModel;
+            }
+
+            var sql = @"
+                 select * 
+                 from TOPCO_BPM.dbo.APP_EFORM_SETTINGS
+                 where ProcessName = @ProcessName
+                 union all
+                 select * 
+                 from TOPCO_BPM.dbo.APP_EFORM_SETTINGS
+                 where ProcessName = '*'
+                ";
+            var sqlParams = new
+            {
+                ProcessName = procName,
+            };
+            
             var data = new List<FormSettingModel>().AsEnumerable();
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
             {
                 data = ee.Query<FormSettingModel>(sql, sqlParams);
             }
 
-            FormSettingModel result = data.FirstOrDefault(x => x.ProcessName == procName);
-
-            if (result != null) return result;
+            var result = data.FirstOrDefault(x => x.ProcessName == procName);
+            if (result != null)
+            {
+                cache.Insert(cacheKey, result, null, DateTime.Now.AddMinutes(3), Cache.NoSlidingExpiration);
+                return result;
+            }
 
             result = data.FirstOrDefault(x => x.ProcessName == "*");
-
-            if (result != null) return result;
+            if (result != null)
+            {
+                cache.Insert(cacheKey, result, null, DateTime.Now.AddMinutes(3), Cache.NoSlidingExpiration);
+                return result;
+            }
         }
         catch (Exception ex)
         {

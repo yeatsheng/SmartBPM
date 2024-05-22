@@ -27,7 +27,7 @@
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
         }
@@ -72,7 +72,7 @@
         }
 
         //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
-        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM005.IsReportToChairman.Equals("N"))
+        if (FormSetting.IsShowReportTo && bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM005.IsReportToChairman.Equals("N"))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -127,7 +127,7 @@
                                 <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
+                                <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true"/>
                             </div>
                         </div>
                         <div class="row TBborder">

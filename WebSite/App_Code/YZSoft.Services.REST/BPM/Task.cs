@@ -108,6 +108,8 @@ namespace YZSoft.Services.REST.BPM
                     }
 
                     steps = steps.Where(x => x.IsConsignStep == false && x.Finished == true).OrderByDescending(x => x.FinishAt).ThenBy(x => x.StepID);
+
+                    steps = steps.Where(x => !x.SelAction.StartsWith("sys") || "sysRecedeBack;sysRecedeRestart;sysDirectSend".Contains(x.SelAction));
                 }
 
                 //將資料轉化為Json集合
@@ -212,7 +214,6 @@ namespace YZSoft.Services.REST.BPM
             {
                 cn.WebOpen();
                 var steps = BPMProcStep.GetRecedableToSteps(cn, stepid).AsEnumerable();
-                
                 if (steps.Any())
                 {
                     steps = BPMTask.GetAllSteps(cn, steps.FirstOrDefault().TaskID).Where(x => x.IsHumanStep && x.Finished);
