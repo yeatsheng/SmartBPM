@@ -829,7 +829,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     GetWorkTypes('', $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i], NewSetNo[i]);
                                     $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
-                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
+                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i].toFixed(1));
                                 }
                             }
                             if (SystemsubId === '3' && ChangeColumnType[i] === '3') {
@@ -837,7 +837,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                 $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                 GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
-                                GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
+                                GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i].toFixed(1));
                             }
                         }
                     }
@@ -910,14 +910,16 @@ function addD1Row() {
         $("div[id=hidReportDesc]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').text());
         if (systemsubid === '2')
             $("div[id=hidOldWeekNo]").eq(length).find('input').val($('#ddlFormInstID').find('select option:selected').attr('weekno'));
-        else if (systemsubid === '3' || systemsubid === '4') {
+        else if (systemsubid === '1' || systemsubid === '3' || systemsubid === '4') {
             var $div = $("div[id=lblChangeInfo]").eq(length).find('span').text();
             var projdate = $div.split(' ')[$div.split(' ').length - 1].replace(/\//g, '');
-            var projno = $('#ddlFormInstID').find('select option:selected').attr('projno');
-            $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
             $("div[id=hidOldDocDate]").eq(length).find('input').val(projdate); //原日報日期
-            GetWorkData(projdate, projno, $("div[id=divdata]").eq(length), $('#ddlFormInstID').find('select option:selected').val());
-            GetProjData(projdate, '選擇', true);
+            if (systemsubid === '3' || systemsubid === '4') {
+                var projno = $('#ddlFormInstID').find('select option:selected').attr('projno');
+                $("div[id=hidProjectNo]").eq(length).find('input').val(projno); //專案編號
+                GetWorkData(projdate, projno, $("div[id=divdata]").eq(length), $('#ddlFormInstID').find('select option:selected').val());
+                GetProjData(projdate, '選擇', true);
+            }
         }
     }
 
@@ -1594,12 +1596,12 @@ function GetWorkTypes(workitem, target, val, newsetno) {
 //取得異動資料工時
 function GetWorkHour(target, val) {
     $(target).find('select').empty();
-    $(target).find('select').append($('<option>').val('0').text(validateMsg['Choose']));
+    $(target).find('select').append($('<option>').val('').text(validateMsg['Choose']));
     for (var i = 0.5; i <= 8.0; i = i + 0.5) {
-        $(target).find('select').append($('<option>').val(i).text(i.toFixed(1)));
+        $(target).find('select').append($('<option>').val(i.toFixed(1)).text(i.toFixed(1)));
     }
     if (val === undefined || val === '')
-        $(target).find('select').val('0');
+        $(target).find('select').val('');
     else
         $(target).find('select').val(val);
 }
@@ -1666,7 +1668,7 @@ function SetOldDate(target) {
         val = formatInputDate(new Date(val));
     $(target).parent().parent().parent().find('#hidSourceData1 textarea').val(val);
     var docdate = val.replace(/\//g, '');
-    $(target).parent().parent().parent().parent().parent().parent().parent().find('#hidOldDocDate input').val(docdate); //異動後日期
+    $(target).parent().parent().parent().parent().parent().parent().parent().find('#hidOldDocDate input').val(docdate); //原始日期
 }
 function SetNewDate(target) {
     var val = $(target).val();

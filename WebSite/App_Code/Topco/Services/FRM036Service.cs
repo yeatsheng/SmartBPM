@@ -146,21 +146,9 @@ public class FRM036Service
     public string GetOriSupervisor(Form036Data formData)
     {
         var bpChainId = GetBPChainID(formData.APP_EFORM_COMMON.Cocode, formData.FRM036.SystemId);
-        var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList();
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//母公司董事長
         var nextUsers = "";
-        var CeoChairman = new List<string>();
-        var stationASigners = new List<string>();
-
-        foreach (var item in fooldChainCeos.Split(';').ToList())
-            CeoChairman.Add(item);
-        foreach (var item in fooldChanChairmans.Split(';').ToList())
-            CeoChairman.Add(item);
-        CeoChairman.Add(groupChairman);
-        CeoChairman = CeoChairman.Distinct().ToList();
+        var stationASigners = new List<string>();        
 
         //非原表單簽核流程
         if (new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
@@ -171,7 +159,7 @@ public class FRM036Service
             var applyempnoleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo); //部級主管
 
             //若系統類別 = 3 (日週報系統) 且 最後一位簽核人與申請人部級主管相同 且 申請人部級主管非母公司董事長，則階層主管人員集合加上最後一位簽核人的直屬主管(即向上二階主管簽核)
-            if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Contains(fooldChanChairmans))
+            if (formData.FRM036.SystemId.Equals("3") && applyempnoleader.Equals(laststationASigners) && !applyempnoleader.Equals(chairman))
             {
                 var laststationASignersleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", GetDeptNo(formData.APP_EFORM_COMMON.Cocode, laststationASigners), laststationASigners);
                 stationASigners.Add(laststationASignersleader);
@@ -180,6 +168,18 @@ public class FRM036Service
         //原表單簽核流程
         else
         {
+            var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList();
+            var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var fooldChainChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董       
+            var CeoChairman = new List<string>();
+            foreach (var item in fooldChainCeos.Split(';').ToList())
+                CeoChairman.Add(item);
+            foreach (var item in fooldChainChairmans.Split(';').ToList())
+                CeoChairman.Add(item);
+            CeoChairman.Add(groupChairman);
+            CeoChairman = CeoChairman.Distinct().ToList();
+
             bpChainId = "supers-3"; //預設簽核層級為總經理(supers-3)
             //若原表單簽核人員工號(OriSignUsers)欄位有執行長、董事長或集團董事長或系統類別 = WEB-ERP，則簽核層級改為執行長(supers-1)
             foreach(var item in CeoChairman)
@@ -239,12 +239,13 @@ public class FRM036Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form036Data formData)
     {
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-        var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+        //var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人       
         var nextUsers = "";
         //原本原簽核人為空
-        if (orisignusers[0].Equals(""))
+        //if (orisignusers[0].Equals(""))
+        if(new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
         {
+            var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
             nextUsers = string.Join(";", stationASigners.ToArray());
             nextUsers = _procSrv.SortByBP(nextUsers);
         }

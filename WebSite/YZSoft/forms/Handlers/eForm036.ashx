@@ -40,11 +40,14 @@ public class eForm036 : YZServiceHandler
         {
             case "":
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
-                result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
-                result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
+                if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
+                {
+                    result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                    result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
+                    result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                }
                 result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "I":
@@ -176,7 +179,7 @@ public class eForm036 : YZServiceHandler
         return result;
     }
     #region 已註解程式
-        //public object GetProjects(HttpContext context)
+    //public object GetProjects(HttpContext context)
     //{
     //    var yz = new YZRequest(context);
     //    var QueryDate = yz.GetString("QueryDate");
