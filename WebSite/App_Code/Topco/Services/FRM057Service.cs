@@ -258,7 +258,13 @@ where a.year = :year and a.helf = :helf and a.empno = :empno and a.suvisor not i
                 form_role = formRole
             };
 
-            return ee.ExecuteDataTable(sql, sqlParas);
+            var dt = ee.ExecuteDataTable(sql, sqlParas);
+            if (dt.Rows.Count == 0)
+            {
+                sql = @"select * from FRM057_R2 where obj_year = '*' and obj_ver = '*' and form_role = @form_role";
+                dt = ee.ExecuteDataTable(sql, sqlParas);
+            }
+            return dt;
         }
     }
 }
