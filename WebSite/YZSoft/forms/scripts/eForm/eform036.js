@@ -829,7 +829,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                     $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                     GetWorkTypes('', $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i], NewSetNo[i]);
                                     $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
-                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i].toFixed(1));
+                                    GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
                                 }
                             }
                             if (SystemsubId === '3' && ChangeColumnType[i] === '3') {
@@ -837,7 +837,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                                 $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')').show();
                                 GetWorkTypes(NewJobType[i], $('#tableD1').find('tr #ddlNewWorkType0:eq(' + i + ')'), NewWorkType[i]);
                                 $('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')').removeClass('d-none');
-                                GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i].toFixed(1));
+                                GetWorkHour($('#tableD1').find('tr #ddlChangeData3:eq(' + i + ')'), ChangeData3[i]);
                             }
                         }
                     }
