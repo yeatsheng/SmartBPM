@@ -986,6 +986,18 @@
             margin-top: 26px;
             width: 55px;
         }
+        .txtProcurementOrOEMDeliveryDateStyle { /*2a 採購代工交貨日text*/
+            margin-left: 234px;
+            margin-top: 36px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txtProcurementOrOEMDeliveryDate_OtherDescStyle { /*2a 採購代工交期text*/
+            margin-left: 100px;
+            margin-top: 60px;
+            padding: 0px;
+            height: 22px;
+        }
         .XLabel50Style { /*2a現品經銷 付款條件 lbl*/
             margin-left: 126px;
             margin-top: 10px;
@@ -1814,10 +1826,10 @@
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDays" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl2_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDaysPerth" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel9" runat="server" Text="百分比 ,"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel9" runat="server" Text="% ,"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel7" runat="server" Text="百分比"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel7" runat="server" Text="%"></aspxform:XLabel>
                             </div>
                         </div>
 
@@ -2303,8 +2315,8 @@
                                                         <asp:ListItem Value="2" id="rblProcurementOrOEMDeliveryDateId_2" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
                                                         <asp:ListItem Value="3" id="rblProcurementOrOEMDeliveryDateId_3" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="其他"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate" runat="server" CssClass="txtProcurementOrOEMDeliveryDateStyle position-absolute top-0 start-0" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" CssClass="txtProcurementOrOEMDeliveryDate_OtherDescStyle position-absolute top-0 start-0" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
 
                                                 </div>
                                             </div>

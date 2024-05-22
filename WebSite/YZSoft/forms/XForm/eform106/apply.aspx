@@ -1114,6 +1114,18 @@
             padding: 0px;
             height: 22px;
         }
+        .txtProcurementOrOEMDeliveryDateStyle { /*2a 採購代工交貨日text*/
+            margin-left: 234px;
+            margin-top: 36px;
+            padding: 0px;
+            height: 22px;
+        }
+        .txtProcurementOrOEMDeliveryDate_OtherDescStyle { /*2a 採購代工交期text*/
+            margin-left: 100px;
+            margin-top: 60px;
+            padding: 0px;
+            height: 22px;
+        }
         .txt2A_1DaysStyle { /*2a現品經銷 付款條件 天數text*/
             margin-left: 157px;
             margin-top: 10px;
@@ -1967,10 +1979,10 @@
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl2_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesDaysPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel9" runat="server" Text="百分比 ,"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel9" runat="server" Text="% ,"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblTitl3_1B" runat="server"></aspxform:XLabel></br>
                             <aspxform:XTextBox ID="txtAgreeLiquidatedDamagesCumUpperLimitPerth" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="XLabel7" runat="server" Text="百分比"></aspxform:XLabel>
+                                <aspxform:XLabel ID="XLabel7" runat="server" Text="%"></aspxform:XLabel>
                             </div>
                         </div>
 
@@ -2450,13 +2462,13 @@
                                             <div class="col-11">
                                                 <div class="DownText">
                                                     <aspxform:XTextBox ID="hidProcurementOrOEMDelivery" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMDeliveryDateId" runat="server" RepeatDirection="Horizontal">
+                                                    <aspxform:XRadioButtonList ID="rblProcurementOrOEMDeliveryDateId" runat="server" RepeatDirection="Vertical">
                                                         <asp:ListItem Value="1" id="rblProcurementOrOEMDeliveryDateId_1" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="長期合約，依各訂單"></asp:ListItem>
                                                         <asp:ListItem Value="2" id="rblProcurementOrOEMDeliveryDateId_2" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="單次交易合約，交貨日"></asp:ListItem>
                                                         <asp:ListItem Value="3" id="rblProcurementOrOEMDeliveryDateId_3" type="radio" name="ProcurementOrOEMDeliveryDateIdOptions" Text="其他"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"/>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate" runat="server" BorderColor="#DCDCDC" CssClass="txtProcurementOrOEMDeliveryDateStyle position-absolute top-0 start-0" BorderWidth="1" style="display: none;"/>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMDeliveryDate_OtherDesc" runat="server" BorderColor="#DCDCDC" CssClass="txtProcurementOrOEMDeliveryDate_OtherDescStyle position-absolute top-0 start-0" BorderWidth="1" style="display: none;"></aspxform:XTextBox>
 
                                                 </div>
                                             </div>
