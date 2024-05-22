@@ -80,7 +80,7 @@ ORDER BY SORTNO
             {
                 string jpsSql = string.Format(@"select cocode, deptno, deptabbv
                             from dcd002$master
-                            where cocode = '{0}' and status = '1' and deptno = c_deptno and (C_DEPTNO <> '00000')
+                            where cocode = '{0}' and status = '1' and deptno = c_deptno and (C_DEPTNO <> '99999')
                             order by g_deptno", coCode, hasSetting ? string.Empty : " and c_deptno<>'00000' ");
 
                 dataTable = ee1.ExecuteDataTable(jpsSql);
