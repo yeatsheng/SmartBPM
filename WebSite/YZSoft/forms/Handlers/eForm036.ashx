@@ -43,10 +43,10 @@ public class eForm036 : YZServiceHandler
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
                     result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                    result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                     result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                     result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 }
-                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
