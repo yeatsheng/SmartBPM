@@ -40,10 +40,10 @@ public class eForm036 : YZServiceHandler
         {
             case "":
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
                     result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
-                    result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                     result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                     result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 }

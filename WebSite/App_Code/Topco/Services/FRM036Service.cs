@@ -32,6 +32,8 @@ public class FRM036Service
     private readonly ILogService _logSrv;
     private const string FORM_ID = "036";
     private const string FORM_NO = "FRM036";
+    private string OriSignUsers = "";
+    private string OriSupervisor = "";
     public FRM036Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -135,6 +137,7 @@ public class FRM036Service
 
         result.RemoveAll(x => x == applyempno);
         var nextUsers = string.Join(";", result.ToArray());
+        OriSignUsers = nextUsers;
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }    
@@ -168,7 +171,7 @@ public class FRM036Service
         //原表單簽核流程
         else
         {
-            var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList();
+            var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList();
             var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             var fooldChainChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董       
@@ -192,6 +195,7 @@ public class FRM036Service
         }
         nextUsers = string.Join(";", stationASigners.ToArray());
         //nextUsers = _procSrv.SortByBP(nextUsers);
+        OriSupervisor = nextUsers;
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -205,8 +209,8 @@ public class FRM036Service
         var leader = string.Empty;
         var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
         var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList(); //原本原簽核人
+        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
         var newsignusers = orisignusers.Concat(orisupervisor).ToList(); //結合階層主管
         newsignusers = newsignusers.Distinct().ToList();
         var employeequit = new List<string>();
@@ -245,7 +249,7 @@ public class FRM036Service
         //if (orisignusers[0].Equals(""))
         if(new List<string> { "3", "5", "6" }.Any(x => formData.FRM036.SystemId == x))
         {
-            var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+            var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
             nextUsers = string.Join(";", stationASigners.ToArray());
             nextUsers = _procSrv.SortByBP(nextUsers);
         }
@@ -972,7 +976,7 @@ public class FRM036Service
     /// <returns></returns>
     public string CheckIsSignUsers(Form036Data formData, string signempno)
     {
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
+        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
         var leader = new List<string>(); 
         var d1docseq = new List<int>();
         //電子表單、WEB-ERP、EF才執行
