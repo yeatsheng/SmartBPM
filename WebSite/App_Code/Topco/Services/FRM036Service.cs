@@ -797,7 +797,7 @@ public class FRM036Service
         }
         else if (type.Equals("3"))
         {
-            dt = GetReportNo(cocode, empno, date.ToString("yyyyMMdd"), systemsubid);
+            dt = GetReportNo(cocode, empno, date.ToString("yyyyMMdd"), systemsubid,"OLD");
         }
         return dt;
     }
@@ -824,7 +824,7 @@ public class FRM036Service
     /// <param name="date"></param>
     /// <param name="systemsubid"></param>
     /// <returns></returns>
-    public DataTable GetReportNo(string cocode, string empno, string date,string systemsubid)
+    public DataTable GetReportNo(string cocode, string empno, string date,string systemsubid,string type)
     {
         var sql = "";
         dynamic sqlParams = new System.Dynamic.ExpandoObject();
@@ -849,8 +849,18 @@ public class FRM036Service
             }
             else
             {
-                sql = string.Format(@"select distinct '' as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where yy=:year and cocode=:cocode order by WEEK_NO desc");
-                sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode };
+                //週報已繳交的週報SQL語法(原資料)
+                if (type.Equals("OLD"))
+                {
+                    sql = string.Format(@"select WEEKLY_NO as REPORT_NO, YY, WEEK_NO, SDATE, EDATE, (YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where Status = 'N' and yy = :year and cocode=:cocode and empno=:empno order by WEEK_NO desc");
+                    sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode, empno = empno };
+                }
+                //週報異動資料欄位的週數下拉選單內容
+                else
+                {
+                    sql = string.Format(@"select distinct YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where yy=:year and cocode=:cocode order by WEEK_NO desc");
+                    sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode };
+                }
             }
             return ee.ExecuteDataTable(sql, sqlParams);
         }

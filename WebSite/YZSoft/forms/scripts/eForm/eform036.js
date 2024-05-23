@@ -595,10 +595,11 @@ function GetFormData(doctype, status, temp) {
                     resultforminstid = v.REPORT_NO;
                     formdata = v.ORIDATA;
                     resultprojno = v.PROJNO;
-                    if (systemsubid === '2')
-                        resultweekno = v.WEEK_NO;
-                    else if (systemsubid === '3' || systemsubid === '4')
+                    if (systemsubid === '2' || systemsubid === '3' || systemsubid === '4') {
                         formdata = '(' + v.REPORT_NO + ') ' + v.ORIDATA;
+                        if (systemsubid === '2')
+                            resultweekno = v.WEEK_NO;
+                    }
                 }
                 if (formdata.indexOf(undefined) === -1)
                     $('#ddlFormInstID select').append($('<option>').val(resultforminstid).text(formdata).attr('cocode', resultcocode).attr('docno', resultforminstid).attr('folio', resultfolio).attr('url', resulturl).attr('weekno', resultweekno).attr('projno', resultprojno));
