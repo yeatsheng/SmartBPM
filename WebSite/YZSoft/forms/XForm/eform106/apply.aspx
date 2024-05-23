@@ -66,8 +66,16 @@
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
-        hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueNewChange',{0})", rblContractRequirementId.XDataBind);//需求
-        hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+        
+        //20240523新增判斷不讓被退件重送表單的發單人執行js
+        if (bpStation.Equals("")){//新發單
+            if (Request["tid"] == null){//非退件
+                hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValueNewChange',{0})", rblContractRequirementId.XDataBind);//需求
+                hidContractRequirement.Express = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+            }
+        }
+
+        
         //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);//20240215新曾
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
@@ -143,7 +151,11 @@
         if (Request["tid"] != null)//退件
         {
             //退件需求選擇3沒有隱藏下面單號欄位，觸發才隱藏
-            hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+            //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
+            
+            //20240523退件重送申請人關卡
+            hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdUSEReturn',{0})", rblContractRequirementId.XDataBind);
+      
         }
 
         //（1 + B）區塊
@@ -549,7 +561,7 @@
             //txtContractUseTimes.Text = ContractUseTimes;
         }
 
-        if (bpStation.Equals(""))
+        if (bpStation.Equals("") && Request["tid"] == null)//新發單並且非退件
         {
 
             var extnoVal = srv.GetExtNo(LoginUser.UserID,LoginUser.CoCode);
@@ -564,6 +576,33 @@
             if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
                 ucSelectCoSign.Visible = true;
+
+                //新增=>被退件申請人開啟重送時顯示單號CaseNumber、隱藏下拉選項
+                var ContractRequirementId = formData.FRM106.ContractRequirementId;
+                var ContractUseTimes = formData.FRM106.ContractUseTimes;
+                if (ContractRequirementId != null && ContractRequirementId == "2")
+                {
+                    //atcContractCode.Visible = false;
+                    rblContractRequirementId.Enabled = false;
+                    atcFilerNo.Enabled = false;
+                    CaseNumber.Visible = true;
+                    lblContractUseTimes.Visible = true;
+
+                }
+                if (ContractRequirementId == "3" || ContractRequirementId == "1")
+                {
+                    atcContractCode.Visible = false;
+                    rblContractRequirementId.Enabled = false;
+                    atcFilerNo.Enabled = false;
+                    //CaseNumber.Visible = false;
+                    lblContractUseTimes.Visible = true;
+                    lblFilerNo.Visible = false;
+                    atcFilerNo.Visible = false;
+
+                    
+
+                }
+
 
             }
 
@@ -609,7 +648,7 @@
                 atcFilerNo.Enabled = false;
                 // CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
-
+                
                 PageInit(srv);
             }
             if (ContractRequirementId == "3" || ContractRequirementId == "1")
@@ -954,7 +993,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240520001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240522001"></script>
 
     <style>
         .XLabel46Style {

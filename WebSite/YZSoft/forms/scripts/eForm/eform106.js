@@ -2381,7 +2381,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
     debugger;
     var bpStation = $("#hfBpStation").val();
     var FormInstID = document.getElementById("uceFormApplyInfoHR_lblFormInstID");
-    //如果可以在js判斷退件狀態，可以在js控制將案號顯示
+    //如果可以在js判斷退件狀態，可以在js控制將案號顯示=>20240523將判斷寫在pagelosd
 
     if (bpStation == '' || bpStation == "A") {
         if (val == "2") {
@@ -2631,7 +2631,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 //            //    lblContractUseTimes.textContent = '[1]';//重送後關卡b沒有顯示次數
 //            //}
 
-            
+
 //            // 判斷元素是否存在且不是關卡 B 且不是空字串
 //            if (lblContractUseTimes && lblContractUseTimes.textContent.trim() === '' && bpStation !== "B") {
 //                lblContractUseTimes.textContent = '[1]';
@@ -2703,9 +2703,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 //    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
 //    return true;
 //}
+
 function ContractRequirementIdValue(val, e, target) {//需求載入時
     debugger;
     var bpStation = $("#hfBpStation").val();
+    var hfDataTid = $("#hfDataTid").val();
     if (bpStation == '') {//發單 要加上退件
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
@@ -2814,6 +2816,68 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+function ContractRequirementIdUSEReturn(val, e, target) {
+    debugger;
+    var bpStation = $("#hfBpStation").val();
+    var hfDataTid = $("#hfDataTid").val();
+    if (bpStation == '' && hfDataTid != '') {//需求-20240523退件重送申請人關卡
+        if (val == "2") {//既有合約
+            document.getElementById("atcFilerNo").style.display = "block";
+            document.getElementById("div_title1").style.display = "block";
+            $('#CaseNumber input').attr('disabled', false);
+            document.getElementById("CaseNumber").style.display = "block";
+
+            $('#lblContractUseTimes input').attr('disabled', false);
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+
+            $('#rblContractTypeId_2 input').prop('checked', true);
+            $('#rblContractTypeId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_1 input').attr('disabled', false);
+            $('#rblContractTargetId_2 input').attr('disabled', false);
+            $('#rblContractTargetId_3 input').attr('disabled', false);
+            $('#rblContractTargetId_4 input').attr('disabled', false);
+            $('#rblContractTargetId_5 input').attr('disabled', false);
+            $('#rblContractTargetId_6 input').attr('disabled', false);
+            $('#txtContractName input').attr('disabled', false);
+            //非保密合約把16 + K隱藏
+            document.getElementById("div_16k").style.display = "none";
+
+
+        }
+        if (val == "1" || val == "3") {//新約 移除需求3 加回來
+            //document.getElementById("div_title1").style.display = "none";
+            //document.getElementById("CaseNumber").style.display = "none";
+            //document.getElementById("lblContractUseTimes").style.display = "none";
+            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+            // 判断元素是否有值
+            if (lblContractUseTimes.textContent.trim() !== '') {
+                // 获取元素的文本内容
+                const textContent = lblContractUseTimes.textContent;
+
+                // 在有值的情况下，添加 [] 并重新设置文本值
+                lblContractUseTimes.textContent = `[${textContent}]`;
+            }
+
+        }
+    }
+    
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
 function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approve
     debugger;
     var bpStation = $("#hfBpStation").val();
