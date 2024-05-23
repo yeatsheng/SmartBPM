@@ -847,8 +847,8 @@ public class FRM036Service
             }
             else
             {
-                sql = string.Format(@"select distinct '' as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where yy=:year order by WEEK_NO desc");
-                sqlParams = new { year = DateTime.Now.ToString("yyyy") };
+                sql = string.Format(@"select distinct '' as REPORT_NO, YY, WEEK_NO, SDATE, EDATE,(YY || N' 年 第' || WEEK_NO || N'週(' || SDATE || N'~' || EDATE || N')') as ORIDATA from tdr_weekly_master where yy=:year and cocode=:cocode order by WEEK_NO desc");
+                sqlParams = new { year = DateTime.Now.ToString("yyyy"), cocode = cocode };
             }
             return ee.ExecuteDataTable(sql, sqlParams);
         }
