@@ -449,7 +449,8 @@ function ChangeControlTypeValueChange(val, type, e, target) {
     if (change === type) {
         $(target).parent().find('#ddlChangeData3').addClass('d-none');
         if (change === 'DropDownList') {
-            GetReportNo(target, weekval);
+            if (systemsubid == '2')
+                GetReportNo(target, weekval);
             if (systemsubid == '3' || systemsubid == '4') {
                 $(target).find('select').empty();
                 if (val == '2') {
