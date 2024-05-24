@@ -1722,7 +1722,7 @@ function ChangeDataValue(val, reportclass, type, e, target) {
 function UrlValue(val, e, target) {
     var formname = $(target).parent().find('#hidChangeInfo input').val();
     if (val !== '') {
-        $(target).parent().find('#lblChangeInfo span').append('<a target=blank href=' + val + '>' + formname + '</a>');
+        $(target).parent().find('#lblChangeInfo span').append('<a target=_blank href=' + val + '>' + formname + '</a>');
     }
     else {
         $(target).parent().find('#lblChangeInfo span').text(formname);

@@ -248,8 +248,13 @@ public class FRM036Service
         //原本原簽核人為空
         //if (orisignusers[0].Equals(""))
 
+        //有原表單簽核人的系統類別
+        if(new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
+        {
+            nextUsers = "";
+        }
         //無原表單簽核人的系統類別
-        if(new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId != x))
+        else
         {
             var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
             nextUsers = string.Join(";", stationASigners.ToArray());
