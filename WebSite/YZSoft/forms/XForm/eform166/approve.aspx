@@ -85,8 +85,9 @@
                 if (DB165.Rows.Count > 0)
                 {
                     var row = DB165.Rows[0];
-                    lblAttach.NavigateUrl = DB165.Rows[0]["FormUrl"].ToString();
-                    lblAttach.Text = DB165.Rows[0]["FormName"].ToString();
+                    lblAttach.HRef = DB165.Rows[0]["FormUrl"].ToString();
+                    lblAttach.InnerText = DB165.Rows[0]["FormName"].ToString();
+
 
                     lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
                     lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
@@ -168,8 +169,8 @@
                                     <label id="lblAttachTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-
-                                    <aspxform:XHyperLink ID="lblAttach" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                     <a id="lblAttach" runat="server" target="_blank"/>
+                                   
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
