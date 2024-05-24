@@ -2496,9 +2496,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //選擇新約、不接續案號隱藏標的
             $("#div_ContractTarget").hide();
 
-            var msgConfirm = '';
-            msgConfirm += (validateMsg['alertMsgValue'] + '\n');
-            result = window.confirm(msgConfirm);
+            //20240402移除需求=3的訊息提示"請上傳原約"
+            //var msgConfirm = '';
+            //msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+            //result = window.confirm(msgConfirm);
         }
     }
     else if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
