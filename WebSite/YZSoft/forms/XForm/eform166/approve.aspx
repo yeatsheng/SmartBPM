@@ -49,6 +49,9 @@
                 hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
                 hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);  
                 hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
+                hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
+                hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
+                hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
                 attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
                 attFileID.Enabled = false;
 
@@ -85,8 +88,8 @@
                 if (DB165.Rows.Count > 0)
                 {
                     var row = DB165.Rows[0];
-                    lblAttach.HRef = DB165.Rows[0]["FormUrl"].ToString();
-                    lblAttach.InnerText = DB165.Rows[0]["FormName"].ToString();
+                    hidFormUrl.Text = DB165.Rows[0]["FormUrl"].ToString();
+                    hidFormName.Text = DB165.Rows[0]["FormName"].ToString();
 
 
                     lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
@@ -148,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240103"></script>
+    <script src="../../scripts/eForm/eform166.js?20240524"></script>
 </head>
 <body>
     <form runat="server">
@@ -411,6 +414,8 @@
                     <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server"/>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>

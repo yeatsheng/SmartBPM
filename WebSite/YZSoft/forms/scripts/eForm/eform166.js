@@ -389,10 +389,8 @@ function FileUpdateShow(val, str, el) {
     }
 }
 function FormUrlShow(val, str, el) {
-    debugger;
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
-    $("#lblAttach").text($("#hidFormName input").val());
-    
+    $("#lblAttach").text($("#hidFormName input").val()); 
 }
 
 
