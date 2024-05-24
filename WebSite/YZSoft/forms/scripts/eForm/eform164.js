@@ -394,3 +394,8 @@ function TMProducts(text, e, target) {
         $(target).html(TOPCO.toHtmlText(text));
     }
 }
+
+function FormUrlShow(val, str, el) {
+    $("#lblAttach").attr("href", $("#hidFormUrl input").val());
+    $("#lblAttach").text($("#hidFormName input").val());
+}

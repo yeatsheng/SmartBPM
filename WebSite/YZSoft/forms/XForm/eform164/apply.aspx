@@ -50,6 +50,8 @@
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         txtTM_ApplyCaseNo.XDataBind= txtTM_ApplyCaseNo.GetBPMBindingString(masterTable);
+        hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
+        hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
         tableD1.SetGridAttr(d1Table);
 
         hidTM_ROtotalcost.XDataBind = hidTM_ROtotalcost.GetBPMBindingString(d1Table);
@@ -60,6 +62,7 @@
         txtTM_ROother.XDataBind = txtTM_ROother.GetBPMBindingString(d1Table);
 
         attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+        hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         var CoCode = "";
         var FormInstID = "";
@@ -96,8 +99,8 @@
         if (DB163.Rows.Count > 0)
         {
             var row = DB163.Rows[0];
-            lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
-            lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
+            hidFormUrl.Text = DB163.Rows[0]["FormUrl"].ToString();
+            hidFormName.Text = DB163.Rows[0]["FormName"].ToString();
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
             lblColor.Text = DB163.Rows[0]["TM_Color"].ToString();
@@ -194,7 +197,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?20240513"></script>
+     <script src="../../scripts/eForm/eform164.js?20240524"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -217,8 +220,7 @@
                                     <label id="lblAttachTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-
-                                    <aspxform:XHyperLink ID="lblAttach" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                      <a id="lblAttach" runat="server" target="_blank"/>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -463,6 +465,8 @@
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>

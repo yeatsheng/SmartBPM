@@ -52,8 +52,11 @@
         hidAttachFRM163CoCode.XDataBind = hidAttachFRM163CoCode.GetBPMBindingString(masterTable);
         hidTM_OfficalDocName.XDataBind = hidTM_OfficalDocName.GetBPMBindingString(masterTable);
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
+        hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
+        hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
         attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
         attFileID.Enabled = false;
+        hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         tableD1.SetGridAttr(d1Table);
         txt2TM_ROtotalcost.XDataBind = txt2TM_ROtotalcost.GetBPMBindingString(d1Table);
@@ -86,8 +89,8 @@
         if (DB163.Rows.Count > 0)
         {
             var row = DB163.Rows[0];
-            lblAttach.NavigateUrl = DB163.Rows[0]["FormUrl"].ToString();
-            lblAttach.Text = DB163.Rows[0]["FormName"].ToString();
+             hidFormUrl.Text = DB163.Rows[0]["FormUrl"].ToString();
+             hidFormName.Text = DB163.Rows[0]["FormName"].ToString();
 
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
@@ -150,7 +153,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform164.js?20240513"></script>
+    <script src="../../scripts/eForm/eform164.js?20240524"></script>
 </head>
 <body>
     <form runat="server">
@@ -171,8 +174,7 @@
                                     <label id="lblAttachTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-
-                                    <aspxform:XHyperLink ID="lblAttach" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                    <a id="A1" runat="server" target="_blank"/>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -418,6 +420,8 @@
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server" />
+                    <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
 
 
