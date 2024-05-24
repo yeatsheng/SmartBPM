@@ -2142,6 +2142,7 @@ function CheckIsSignUsers() {
     var tid = TOPCO.getUrlParams().tid;
     if (tid === undefined) return;
     var postData = { taskid: tid };
+    TOPCO.showLoading();
     //撈取簽核歷程資料
     $.ajax({
         type: 'Post',
@@ -2163,19 +2164,28 @@ function CheckIsSignUsers() {
                         var docseq = "";
                         if (resultData != null) {
                             docseq = resultData.D1DocSeq;
-                            for (var i = 0; i < rows.length; i++) {
-                                if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
-                                    //原表單簽核人關卡就將取回的對應docseq明細隱藏
-                                    if (v.NodeName.indexOf('原表單簽核人員') !== -1) 
+                            //for (var i = 0; i < rows.length; i++) {
+                            //    if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
+                            //        //原表單簽核人關卡就將取回的對應docseq明細隱藏
+                            //        if (v.NodeName.indexOf('原表單簽核人員') !== -1) 
+                            //            $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
+                            //        //其他關卡相同工號就顯示對應docseq明細
+                            //        else
+                            //            $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().removeClass('d-none');
+                            //    }                           
+                            //}
+                            $('#tableD1').removeClass('d-none');
+                            if (v.NodeName.indexOf('原表單簽核人員') !== -1) {
+                                for (var i = 0; i < rows.length; i++) {
+                                    if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
                                         $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
-                                    //其他關卡相同工號就顯示對應docseq明細
-                                    else
-                                        $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().removeClass('d-none');
-                                }                           
+                                    }
+                                }                               
                             }
                         }
                     }
                 });
+                TOPCO.showLoading(false);
 
             } catch (e) {
                 console.log(e);

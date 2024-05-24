@@ -992,7 +992,7 @@ public class FRM036Service
     /// <returns></returns>
     public string CheckIsSignUsers(Form036Data formData, string signempno)
     {
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
+        var orisupervisor = formData.FRM036.OriSupervisor.Split(';').ToList(); //原本階層主管
         var leader = new List<string>(); 
         var d1docseq = new List<int>();
         //電子表單、WEB-ERP、EF才執行

@@ -249,7 +249,7 @@
                     <div class="mt-4">
                         <aspxform:XTextBox ID="hidPlatFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         <aspxform:XTextBox ID="hidReportClass" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <table class="table table-bordered" id="tableD1" runat="server">
+                        <table class="table table-bordered d-none" id="tableD1" runat="server">
                             <thead class="table-secondary">
                                 <tr class="table-warning">
                                     <td class="d-none"></td>
@@ -399,9 +399,6 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-        agent.on({
-            ready: function () { CheckIsSignUsers(); }
-        });
 		TOPCO.FnBeforeDraft = function (data) {
             return applyDoTransaction(data);
 		}
@@ -411,6 +408,7 @@
 		}
 
         TOPCO.FnsReady.push(function () {
+            CheckIsSignUsers();
             var frm036 = agent.FormTablesByName.FRM036.Rows[0];
             var cocode = frm036["CoCode"];
             //接案人關卡才執行取字串的部分
