@@ -62,8 +62,9 @@
             {
                 url = row["Link"].ToString();
             }
-            urlForm.HRef = url;
             urlForm.InnerText = PreFormName;
+            hidFormUrl.Text = url;
+            hidFormUrl.HiddenExpress = string.Format("javascript('UrlValue')");
         }
 
         ////2.1.客訴狀況分類區塊////
@@ -393,6 +394,7 @@
                                 <aspxform:XDropDownList ID="ddlPreFormInstId" runat="server" CssClass="w-25 d-none">
                                 </aspxform:XDropDownList>
                                 <a runat="server" id="urlForm" target="_blank"></a>
+                                <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPreFormType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidPreFormName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
@@ -1034,7 +1036,7 @@
                                         <%=PageLangs.Get("eform027_lblStage3Title2", "第三階段：結案確認")%> <font id="lblStage3Title1" class="font-red"><%=PageLangs.Get("eform027_lblStage3Title1", "(請上傳或說明客戶確認之回覆及客戶矯正措施要求單-CAR)")%></font>
                                     </span>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                         <%--結案確認--%>
                         <div class="row TBborder pt-1 pb-1" runat="server">

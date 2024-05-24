@@ -710,6 +710,15 @@ function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
     return false;
 }
+//URL
+function UrlValue() {
+    var val = $('#hidFormUrl input').val();
+    if (val !== '') {
+        $('#urlForm').attr('href', val);
+    }
+    return true;
+}
+
 
 //品管類別顯示控制
 function GetProduct() {
