@@ -65,7 +65,7 @@ public class eForm106 : YZServiceHandler
             {
                 try
                 {
-                    //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+                    _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
 
                 }
                 catch (Exception ex)
@@ -78,17 +78,18 @@ public class eForm106 : YZServiceHandler
 
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-            {//20231211改為非[既有合約]、[接續] 
-             // _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
+            {//20231211改為非[既有合約]、[接續] //20240523再改成相反邏輯
+                _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
 
         }
 
-        //if (bpStation == "FINISH") 
-        //{ 
-        //      _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
-        //}
+        //20240523開放寫finish
+        if (bpStation == "FINISH")
+        {
+            _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        }
         //_frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         return new RespData
         {

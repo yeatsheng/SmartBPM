@@ -2549,7 +2549,17 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
     }
     else {
+        //// 获取具有 id 为 "lblContractUseTimes" 的元素
+        const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+        debugger;
+        // 判断元素是否有值
+        if (lblContractUseTimes.textContent.trim() !== '') {
+            // 获取元素的文本内容
+            const textContent = lblContractUseTimes.textContent;
 
+            // 在有值的情况下，添加 [] 并重新设置文本值
+            lblContractUseTimes.textContent = `[${textContent}]`;
+        }
     }
 
     
@@ -2840,8 +2850,8 @@ function ContractRequirementIdUSEReturn(val, e, target) {
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
 
-            $('#rblContractTypeId_2 input').prop('checked', true);
-            $('#rblContractTypeId_2 input').attr('disabled', false);
+            //$('#rblContractTypeId_2 input').prop('checked', true);
+            //$('#rblContractTypeId_2 input').attr('disabled', false);
             $('#rblContractTargetId_1 input').attr('disabled', false);
             $('#rblContractTargetId_2 input').attr('disabled', false);
             $('#rblContractTargetId_3 input').attr('disabled', false);
