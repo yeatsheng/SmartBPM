@@ -57,9 +57,11 @@ public class eForm106 : YZServiceHandler
         //string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
 
         //&& formData.FRM106.ContractCode == "" //ContractCode表單開啟有值、送出表單為null
+
+        string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
         if (bpStation == "B" )//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
-            string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
+            //string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
             string ContractCodeValue = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼，因為沒有databind抓不到
             if (ContractRequirementIdValue == "1" || ContractCodeValue == "" || ContractRequirementIdValue == "3")//0126新增需求=3判斷
             {
@@ -78,12 +80,20 @@ public class eForm106 : YZServiceHandler
 
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
-            {//20231211改為非[既有合約]、[接續] //20240523再改成相反邏輯
+            {
+                //20231211改為非[既有合約]、[接續] //20240523再改成相反邏輯
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
 
         }
+        if (bpStation == "" && ContractRequirementIdValue == "2")
+        {
+            //20240524測試需求=3執行insert語法看是否status更新為4，因為選取接續前一案號原先status=5
+            //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+            _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        }
+
 
         //20240523開放寫finish
         if (bpStation == "FINISH")

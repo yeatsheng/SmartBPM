@@ -53,7 +53,7 @@ window.onload = function () {
 };
 
 $(document).ready(function () {
-    debugger;
+
     var did = $("#hfTempDataDid").val();
     if (did != "" && did != undefined) {
 
@@ -460,6 +460,17 @@ function approveDoTransaction(data,action) {
         }
     }
 
+    //法務主管(B)關卡 且 「需求」選擇"既有合約(續約、增補、終止)-接續前一案號" 且 有合約資料：應更新SignetStatus = 
+
+    if (bpStation == "B") {
+        if (caseNumberElement) {
+            // 获取元素的文本内容（即元素的值）
+            var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+            //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
+            var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
+
+        }
+    }
 
     return true;
 }
@@ -2831,6 +2842,20 @@ function ContractRequirementIdUSEReturn(val, e, target) {
     debugger;
     var bpStation = $("#hfBpStation").val();
     var hfDataTid = $("#hfDataTid").val();
+    if (val == "2") {//既有合約
+        // 获取具有 id 为 "lblContractUseTimes" 的元素
+        const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+        // 判断元素是否有值
+        if (lblContractUseTimes.textContent.trim() !== '') {
+            // 获取元素的文本内容
+            const textContent = lblContractUseTimes.textContent;
+
+            // 在有值的情况下，添加 [] 并重新设置文本值
+            lblContractUseTimes.textContent = `[${textContent}]`;
+        }
+    }
+
     if (bpStation == '' && hfDataTid != '') {//需求-20240523退件重送申請人關卡
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
@@ -2839,20 +2864,20 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             document.getElementById("CaseNumber").style.display = "block";
 
             $('#lblContractUseTimes input').attr('disabled', false);
-            // 获取具有 id 为 "lblContractUseTimes" 的元素
-            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-            // 判断元素是否有值
-            if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
-                const textContent = lblContractUseTimes.textContent;
+            //加到上面
+            //// 获取具有 id 为 "lblContractUseTimes" 的元素
+            //const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-                // 在有值的情况下，添加 [] 并重新设置文本值
-                lblContractUseTimes.textContent = `[${textContent}]`;
-            }
+            //// 判断元素是否有值
+            //if (lblContractUseTimes.textContent.trim() !== '') {
+            //    // 获取元素的文本内容
+            //    const textContent = lblContractUseTimes.textContent;
 
-            //$('#rblContractTypeId_2 input').prop('checked', true);
-            //$('#rblContractTypeId_2 input').attr('disabled', false);
+            //    // 在有值的情况下，添加 [] 并重新设置文本值
+            //    lblContractUseTimes.textContent = `[${textContent}]`;
+            //}
+
             $('#rblContractTargetId_1 input').attr('disabled', false);
             $('#rblContractTargetId_2 input').attr('disabled', false);
             $('#rblContractTargetId_3 input').attr('disabled', false);
@@ -2869,6 +2894,8 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             //document.getElementById("div_title1").style.display = "none";
             //document.getElementById("CaseNumber").style.display = "none";
             //document.getElementById("lblContractUseTimes").style.display = "none";
+
+
             // 获取具有 id 为 "lblContractUseTimes" 的元素
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
@@ -2892,7 +2919,8 @@ function ContractRequirementIdUSEReturn(val, e, target) {
 function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approve
     debugger;
     var bpStation = $("#hfBpStation").val();
-    if (bpStation == '') {//這個funcction用在approve，bpStation == ''申請人代辦夾使用
+    if (bpStation == '' || bpStation == 'L' || bpStation == 'FINISH') {//20240524加上關卡L收件夾跟FINISH
+        //這個funcction用在approve，bpStation == ''申請人代辦夾使用  
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
