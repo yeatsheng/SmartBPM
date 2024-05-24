@@ -44,7 +44,7 @@ public class eForm033 : YZServiceHandler
         {
             case "":
                 result.HrDivisionLeader = _frmSrv.GetHrDivisionLeader(formData);
-                result.ProposalNo = _frmSrv.GetProposalNo(formData);
+                //result.ProposalNo = _frmSrv.GetProposalNo(formData);
                 break;
         }
 
@@ -52,21 +52,7 @@ public class eForm033 : YZServiceHandler
     }
 
     #region UI Data
-    /// <summary>
-    /// 更新資料SQL語法 GetProposalNo 測試
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object UpdateProposalNo(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form033Data>();
-        var checkType = false;
-        var TaskId = formData.APP_EFORM_COMMON.TaskID.ToString();
-        var ApplyDate = formData.APP_EFORM_COMMON.ApplyDate.ToString();
-        checkType = _frmSrv.GetProposalNoTest(TaskId, ApplyDate);
-        return new { checkType };
-    }
+    
     #endregion
 
 }

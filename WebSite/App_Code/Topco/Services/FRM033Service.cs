@@ -100,77 +100,7 @@ public class FRM033Service
         }
 
     }
-    /// <summary>
-    /// Handler 作法
-    /// </summary>
-    /// <param name="TaskID"></param>
-    /// <param name="ApplyDate"></param>
-    /// <returns></returns>
-    public bool GetProposalNoTest(string TaskID, string ApplyDate)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            ee.BeginTransaction();
-            try
-            {
-                string ProposalNo = "";
-                DataTable dtResult = new DataTable();
-                var sqlParams = new
-                {
-                };
-                var sql = string.Format(@"
-                    SELECT TOP 1 RIGHT(a.ProposalNo, 3) as No 
-                    FROM FRM033 a
-                    INNER JOIN APP_EFORM_COMMON b on b.TaskID = a.TaskID
-                    WHERE CONVERT(nvarchar(8), b.ApplyDate, 112) = CONVERT(nvarchar(8), GETDATE(), 112) 
-                    ORDER BY b.SDateTime DESC
-                                    ");
-                dtResult = ee.ExecuteDataTable(sql, sqlParams);
-
-                ApplyDate = DateTime.Parse(ApplyDate).ToString("yyyyMMdd");
-                if (dtResult.Rows.Count > 0)
-                {
-                    int No = 0;
-                    foreach (DataRow row in dtResult.Rows)
-                    {
-                        string temp = row["No"].ToString();
-                        if (!string.IsNullOrEmpty(temp)) No = int.Parse(temp);
-                    }
-                    No = No + 1;
-                    ProposalNo = string.Format("{0}{1}", ApplyDate, No.ToString().PadLeft(3, '0'));
-                }
-                else
-                {
-                    int No = 1;
-                    ProposalNo = string.Format("{0}{1}", ApplyDate, No.ToString().PadLeft(3, '0'));
-                }
-
-                var UpdateSqlParams = new
-                {
-                    TaskID = TaskID,
-                    ProposalNo = ProposalNo
-                };
-                var UpdateSql = string.Format(@"
-                        UPDATE FRM033 a
-                        SET ProposalNo=@ProposalNo
-                        WHERE TaskID=@TaskID
-                                    ");
-                ee.Execute(UpdateSql, UpdateSqlParams);
-                ee.Commit();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
-                return false;
-            }
-
-
-        }
-
-    }
-
+ 
     #endregion
 
 }

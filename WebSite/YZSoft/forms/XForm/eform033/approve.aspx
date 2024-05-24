@@ -31,7 +31,6 @@
         lblProposalNo.XDataBind = lblProposalNo.GetBPMBindingString(masterTable);
 
         lblProposalTitle.Text = PageLangs.Get("eform033_lblProposalTitle", "提案內容");
-        lblProposalNo.XDataBind = lblProposalNo.GetBPMBindingString(masterTable);
 
         lblSubjectDescTitle.Text = PageLangs.Get("eform033_lblSubjectDescTitle", "主題描述");
         lblSubjectDesc.XDataBind = lblSubjectDesc.GetBPMBindingString(masterTable);
@@ -96,7 +95,7 @@
                         <div class="text-right align-baseline">
                             <%--提案編號--%>
                             <aspxform:XLabel ID="lblProposalNoTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblProposalNo" runat="server" CssClass="fw-bold align-bottom" Font-Underline="true">1111</aspxform:XLabel>
+                            <aspxform:XLabel ID="lblProposalNo" runat="server" CssClass="fw-bold align-bottom" Font-Underline="true"></aspxform:XLabel>
                         </div>
                         <div class="row TBborder " runat="server">
                         </div>

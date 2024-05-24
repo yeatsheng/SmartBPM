@@ -208,13 +208,6 @@
 
             });
 
-            TOPCO.FnAfterPost = function (data) {
-                ////送件提交後事件 測試
-                if (data.success === false) return;
-                var dResult = UpdataHandle(data, TOPCO.tempData);
-                return dResult;
-            };
-
         </script>
     </form>
 </body>
