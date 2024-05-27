@@ -198,7 +198,7 @@
         txtStartDate1B.XDataBind = txtStartDate1B.GetBPMBindingString(masterTable);
         txtEndDate1B.XDataBind = txtEndDate1B.GetBPMBindingString(masterTable);
         txtTrialPeriodStartDate.XDataBind = txtTrialPeriodStartDate.GetBPMBindingString(masterTable);
-        txtTrialPeriodEndDate.XDataBind = txtTrialPeriodEndDate.GetBPMBindingString(masterTable);
+        //txtTrialPeriodEndDate.XDataBind = txtTrialPeriodEndDate.GetBPMBindingString(masterTable);//20240524移除
         txtEstimatedAccDate.XDataBind = txtEstimatedAccDate.GetBPMBindingString(masterTable);
         txtCurrentProjectProgress.XDataBind = txtCurrentProjectProgress.GetBPMBindingString(masterTable);
         txtExtaxTotalPrice1B.XDataBind = txtExtaxTotalPrice1B.GetBPMBindingString(masterTable);//「未稅」總價(欄位id問題Ex-taxTotalPrice1B)
@@ -247,11 +247,7 @@
         txtOurWorkContentCapacity.XDataBind = txtOurWorkContentCapacity.GetBPMBindingString(masterTable);
         txtOurWorkContentSite.XDataBind = txtOurWorkContentSite.GetBPMBindingString(masterTable);
         txtOurWorkContentCorTreatmentPlant.XDataBind = txtOurWorkContentCorTreatmentPlant.GetBPMBindingString(masterTable);
-
-        //dtpStartDate1C.XDataBind = dtpStartDate1C.GetBPMBindingString(masterTable);//期間
-        //dtpEndDate1C.XDataBind = dtpEndDate1C.GetBPMBindingString(masterTable);//期間
         txtStartDate1C.XDataBind = txtStartDate1C.GetBPMBindingString(masterTable);//期間
-        txtEndDate1C.XDataBind = txtEndDate1C.GetBPMBindingString(masterTable);//期間
         txtPaymentTerms1C.XDataBind = txtPaymentTerms1C.GetBPMBindingString(masterTable);//付款條件
         txtExtaxTotalPrice1C.XDataBind = txtExtaxTotalPrice1C.GetBPMBindingString(masterTable);//總價（未稅）
         rblIsSetLimitofOurTotalLiability1C.XDataBind = rblIsSetLimitofOurTotalLiability1C.GetBPMBindingString(masterTable);//總賠償責任上限
@@ -416,7 +412,6 @@
         txtDeposit.XDataBind = txtDeposit.GetBPMBindingString(masterTable);//押金
         txtOtherFee.XDataBind = txtOtherFee.GetBPMBindingString(masterTable);//物業、管理等其他費用
         txtLeaseStartDate.XDataBind = txtLeaseStartDate.GetBPMBindingString(masterTable);
-        txtLeaseEndDate.XDataBind = txtLeaseEndDate.GetBPMBindingString(masterTable);
         txtOtherDesc3D.XDataBind = txtOtherDesc3D.GetBPMBindingString(masterTable);
         hidLeaseSubjectMatter.HiddenExpress = string.Format("javascript('LeaseSubjectMatterIdValueChange',{0})", rblLeaseSubjectMatterId.XDataBind);
         hidLeasePurpose.HiddenExpress = string.Format("javascript('LeasePurposeIdValueChange',{0})", rblLeasePurposeId.XDataBind);
@@ -464,7 +459,6 @@
         rblIsProvidedToThirdParty.XDataBind = rblIsProvidedToThirdParty.GetBPMBindingString(masterTable);
         txtProvidedToThirdParty.XDataBind = txtProvidedToThirdParty.GetBPMBindingString(masterTable);
         txtConfidentialityPeriodStartDate.XDataBind = txtConfidentialityPeriodStartDate.GetBPMBindingString(masterTable);
-        txtConfidentialityPeriodEndDate.XDataBind = txtConfidentialityPeriodEndDate.GetBPMBindingString(masterTable);
         txtOtherDescK.XDataBind = txtOtherDescK.GetBPMBindingString(masterTable);
         rblIsProvidedToThirdParty.HiddenExpress = string.Format("javascript('IsProvidedToThirdPartyValueChange',{0})", rblIsProvidedToThirdParty.XDataBind);
 
@@ -1696,7 +1690,6 @@
                                 <aspxform:XLabel ID="XLabel4" runat="server" Enabled="false" Text="試車期"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtTrialPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                                 </br><span id="dtpdash1b2" runat="server" Style="display: inline-block">~</span>
-                                <aspxform:XTextBox ID="txtTrialPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
 
                                 <aspxform:XLabel ID="XLabel5" runat="server" Enabled="false" Text="預計驗收通過日"></aspxform:XLabel></br>
                                 <aspxform:XTextBox ID="txtEstimatedAccDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -1906,26 +1899,14 @@
 
                             </div>
                         </div>
-
-                        <%--<div class="row TBborder" >
-                        <div class="col-2 Title bg-gray" >
-                            <%=PageLangs.Get("EForm106_CarClass", "期間")%>
-                        </div>
-                        <div class="col-10 ContenB" >
-                            <aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <aspxform:XDateTimePicker ID="dtpPaymentTerms1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                        </div>
-                            </div>--%>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_Period", "期間")%>
                             </div>
                             <div class="col-10 ContentA AlignL">
-                                <%--<aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />~
-                                <aspxform:XDateTimePicker ID="dtpEndDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />--%>
-                                <aspxform:XTextBox ID="txtStartDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>~
-                                <aspxform:XTextBox ID="txtEndDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+
+                                <aspxform:XTextBox ID="txtStartDate1C" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2771,8 +2752,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
-                                ~
-                                     <aspxform:XTextBox ID="txtLeaseEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
 
@@ -3070,8 +3049,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtConfidentialityPeriodStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
-                                ~
-                                     <aspxform:XTextBox ID="txtConfidentialityPeriodEndDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
                             </div>
                         </div>
 
@@ -3325,7 +3302,7 @@
                     txtDepositValue: '<%= PageLangs.Get("EForm106_DepositValue","押金為必填") %>',
                     txtOtherFeeValue: '<%= PageLangs.Get("EForm106_OtherFeeValue","物業、管理等其他費用為必填") %>',
                     dtpLeaseStartDateValue: '<%= PageLangs.Get("EForm106_LeaseStartDateValue","請選擇租賃起始日") %>',
-                    dtpLeaseEndDateValue: '<%= PageLangs.Get("EForm106_LeaseEndDateValue","請選擇租賃結束日") %>',
+
                     //4E
                     rblTypeId4EValue: '<%= PageLangs.Get("EForm106_TypeId4EValue","請選擇類型") %>',
                     txtCreditBankLineofCreditValue: '<%= PageLangs.Get("EForm106_CreditBankLineofCreditValue","請填寫授信額度") %>',
