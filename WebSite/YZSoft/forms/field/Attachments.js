@@ -350,9 +350,10 @@ Ext.define('YZSoft.forms.field.Attachments', {
                 });
                 me.updateValue();
 
-                var matchCrlId = me.dom.id.split('_')[0] + '_' + agent.urlParams['tid'];
+                var matchCrlId = me.dom.id.split('_')[0];
+                var lsKey = matchCrlId + '_' + agent.urlParams['tid'];
 
-                localStorage.setItem(matchCrlId, JSON.stringify(action.result.files));
+                localStorage.setItem(lsKey, JSON.stringify(action.result.files));
 
                 if (TOPCO.HandlerUploadDelBtn !== undefined && TOPCO.HandlerUploadDelBtn[matchCrlId] !== undefined) TOPCO.HandlerUploadDelBtn[matchCrlId](action.result.files, me.dom);
 
