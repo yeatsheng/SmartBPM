@@ -19,7 +19,7 @@
     {
         var masterTable = "FRM033";
         var srv = new FRM033Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform033_FormName", "永續創新提案表");
+        uceFormHeader.FormName = PageLangs.Get("eform033_FormName", "永續創新提案申請表");
         var formData = GetFormData<Form033Data>();
         string ApplyUserName = "";
         if (formData != null)
