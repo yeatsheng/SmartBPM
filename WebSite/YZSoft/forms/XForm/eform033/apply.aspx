@@ -85,7 +85,7 @@
                         <div class="text-right align-baseline">
                             <%--提案編號--%>
                             <aspxform:XLabel ID="lblProposalNoTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblProposalNo" runat="server" CssClass="fw-bold align-bottom">___________</aspxform:XLabel>
+                            <aspxform:XLabel ID="lblProposalNo" runat="server" CssClass="fw-bold align-bottom"  Font-Underline="true">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;</aspxform:XLabel>
                         </div>
                         <div class="row TBborder " runat="server">
                         </div>
@@ -205,6 +205,13 @@
 
                 var nowVal = formatInputDate(new Date());
                 $('#lblProposalDate span').text(nowVal);
+
+                if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件
+                    if (agent.FormTablesByName['FRM033'].Rows.length > 0) {
+                        var ProposalNo = agent.FormTablesByName['FRM033'].Rows[0].ProposalNo;
+                        $('#lblProposalNo span').text(ProposalNo);
+                    }
+                }
 
             });
 
