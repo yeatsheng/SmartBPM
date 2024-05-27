@@ -2516,10 +2516,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //選擇新約、不接續案號隱藏標的
             $("#div_ContractTarget").hide();
 
-            //20240402移除需求=3的訊息提示"請上傳原約"
-            //var msgConfirm = '';
-            //msgConfirm += (validateMsg['alertMsgValue'] + '\n');
-            //result = window.confirm(msgConfirm);
+            //20240402新增需求=3的提示，20240524移除需求=3的訊息提示"請上傳原約"，20240527加回需求等於3的提示訊息
+            var msgConfirm = '';
+            msgConfirm += (validateMsg['alertMsgValue'] + '\n');
+            result = window.confirm(msgConfirm);
         }
     }
     else if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
