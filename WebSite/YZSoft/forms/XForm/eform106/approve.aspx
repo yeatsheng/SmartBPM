@@ -273,6 +273,8 @@
         rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                   //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
         rblSpotDistributionExclusiveItemId.XDataBind = rblSpotDistributionExclusiveItemId.GetBPMBindingString(masterTable);//獨家項目代碼
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
+        txtSpotDistributionExclusiveItem_Y1Desc.XDataBind = txtSpotDistributionExclusiveItem_Y1Desc.GetBPMBindingString(masterTable);//20240524新增
+
         rblSpotDistributionPaymentTermId2A.XDataBind = rblSpotDistributionPaymentTermId2A.GetBPMBindingString(masterTable);//現品經銷 付款條件
         hidSpotDistributionPaymentTerm2A.XDataBind = hidSpotDistributionPaymentTerm2A.GetBPMBindingString(masterTable);
         txtSpotDistributionPaymentTermDays2A_1Days.XDataBind = txtSpotDistributionPaymentTermDays2A_1Days.GetBPMBindingString(masterTable);//現品經銷 付款條件的天數
@@ -2078,12 +2080,12 @@
 
                                                     <div class="DownText">
                                                         <aspxform:XTextBox ID="hidSpotDistributionExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Horizontal">
-                                                            
+                                                        <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Horizontal">                                                    
                                                             <asp:ListItem Value="2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
-                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
                                                             <asp:ListItem Value="3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
+                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
                                                         </aspxform:XRadioButtonList>
+                                                        <aspxform:XTextBox ID="txtSpotDistributionExclusiveItem_Y1Desc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                                                         <aspxform:XLabel ID="lblUpload1_2A" Style="color: #831E16" runat="server" Enabled="false" Text="(上傳客戶名單)"></aspxform:XLabel>
                                                     </div>
 
@@ -3277,7 +3279,9 @@
                     chkSpotDistributionAuthAreaIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionAuthAreaIdValue","請選擇授權區域") %>',
                     rblIsSpotDistributionExclusiveValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionExclusiveValue","請填寫現品經銷是否獨家") %>',
                     rblSpotDistributionExclusiveItemIdValue: '<%= PageLangs.Get("EForm106_SpotDistributionExclusiveItemIdValue","現品經銷若是獨家請選擇") %>',
-                    rblIsSpotDistributionOperateCompetProdValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionOperateCompetProdValue","請選擇我方可否經營競爭性商品") %>',
+                    alertSpotDistributionExclusiveItem_Y1Desc: '<%= PageLangs.Get("EForm106_alertSpotDistributionExclusiveItem_Y1Desc","現品經銷若是獨家並選擇部分區域請填寫說明欄位") %>',
+
+                rblIsSpotDistributionOperateCompetProdValue: '<%= PageLangs.Get("EForm106_IsSpotDistributionOperateCompetProdValue","請選擇我方可否經營競爭性商品") %>',
                     txtSpotDistributionOperateCompetProdDescValue: '<%= PageLangs.Get("EForm106_OperateCompetProdDescValue","不可，請說明同意受限原因") %>',
 
                     rblIsCommAgencyOperateCompetitiveProdValue: '<%= PageLangs.Get("EForm106_DescValue","請選擇我方可否經營競爭性商品") %>',

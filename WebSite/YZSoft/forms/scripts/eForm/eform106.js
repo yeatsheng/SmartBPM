@@ -1007,6 +1007,12 @@ function validation(data) {
                             result = false;
                         }
                     }
+                    if (frm106['SpotDistributionExclusiveItemId'] == 'Y1') {
+                        if (frm106['SpotDistributionExclusiveItem_Y1Desc'] =='') {
+                            msg += (validateMsg['alertSpotDistributionExclusiveItem_Y1Desc'] + '\n');
+                            result = false;
+                        }
+                    }
                 }
                 if (frm106['IsSpotDistributionOperateCompetProd'] == '') {
                     msg += (validateMsg['rblIsSpotDistributionOperateCompetProdValue'] + '\n');
@@ -4005,7 +4011,7 @@ function IsSpotDistributionOperateCompetProdValueChange(val, e, target) {
     }
 }
 function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
-    if (val == "3") {//約定客戶
+    if (val == "Y3") {//約定客戶
         // 获取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
@@ -4023,7 +4029,16 @@ function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
     }
-    
+    debugger;
+    if (val == "Y1") {
+        $('#txtSpotDistributionExclusiveItem_Y1Desc input').attr('disabled', false);
+        document.getElementById("txtSpotDistributionExclusiveItem_Y1Desc").style.display = "block";
+    }
+    else {
+        $('#txtSpotDistributionExclusiveItem_Y1Desc input').attr('disabled', true);
+        $('#txtSpotDistributionExclusiveItem_Y1Desc input').val('');
+        document.getElementById("txtSpotDistributionExclusiveItem_Y1Desc").style.display = "none";
+    }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html()); // 找後面的label
     return true;
