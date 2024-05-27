@@ -17,5 +17,6 @@ public class FRM036_D2
         public string ChangeData1 { get; set; }
         public string ChangeData3 { get; set; }
         public string NewSetNo { get; set; }
+        public string FormDocNoD { get; set; }
 }
 

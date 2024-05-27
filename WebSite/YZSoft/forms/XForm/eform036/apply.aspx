@@ -113,7 +113,7 @@
         hidNewSetNo.XDataBind = hidNewSetNo.GetBPMBindingString(d2Table);
         hidReportSeriNo.XDataBind = hidReportSeriNo.GetBPMBindingString(d2Table);
         hidReportSeq.XDataBind = hidReportSeq.GetBPMBindingString(d2Table);
-
+        hidFormDocNoD.XDataBind = hidFormDocNoD.GetBPMBindingString(d2Table);
 
 
 
@@ -133,6 +133,7 @@
         ddlChangeData.HiddenExpress = string.Format("javascript('ChangeControlTypeValueChange',{0},\"DropDownList\")", ddlChangeColumnType.XDataBind);
         hidChangeColumnName.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange',{0})", ddlChangeColumnType.XDataBind);
         hidChangeColumnKey.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange1',{0})", ddlChangeColumnType.XDataBind);
+        hidFormDocNoD.HiddenExpress = string.Format("javascript('ChangeColumnTypeValueChange2',{0})", ddlChangeColumnType.XDataBind);
 
 
         ddlOldWorkType.HiddenExpress = string.Format("javascript('SourceValueChange',{0},'')", ddlSourceData.XDataBind);
@@ -480,6 +481,7 @@
                                                                 <aspxform:XTextBox ID="hidOldProjectNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidReportSeriNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                                 <aspxform:XTextBox ID="hidReportSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                                <aspxform:XTextBox ID="hidFormDocNoD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                             </td>
                                                             <td class="bg-red">
                                                                 <aspxform:XTextBox ID="txtChange" runat="server" CssClass="w-100 h-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" onchange="SetChangeData(this)"></aspxform:XTextBox>

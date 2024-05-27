@@ -13,5 +13,7 @@
         public string OriSignUsersD { get; set; }
         public string OriSupervisor { get; set; }
         public string MisAdiminBpRoleId { get; set; }
+        public string CDeptNoLeaders { get; set; }
+        public string CDeptNoLeadersD { get; set; }
 }
 

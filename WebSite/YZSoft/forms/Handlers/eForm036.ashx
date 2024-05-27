@@ -43,6 +43,12 @@ public class eForm036 : YZServiceHandler
                 result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
+                    //WEB_ERP成本中心主管
+                    if (new List<string> { "1" }.Any(x => formData.FRM036.SystemId == x))
+                    {
+                        result.CDeptNoLeadersD = _frmSrv.GetCDeptNoLeadersD(formData);
+                        result.CDeptNoLeaders = _frmSrv.GetCDeptNoLeaders(formData);
+                    }
                     result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
                     result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                     result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);

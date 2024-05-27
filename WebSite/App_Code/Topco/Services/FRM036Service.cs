@@ -34,6 +34,8 @@ public class FRM036Service
     private const string FORM_NO = "FRM036";
     private string OriSignUsers = "";
     private string OriSupervisor = "";
+    private string CDeptNoLeaders = "";
+    private string CDeptNoLeadersD = "";
     public FRM036Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -51,6 +53,11 @@ public class FRM036Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+    /// <summary>
+    /// 取得原本原表單簽核人員的簽核資訊JSON格式
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
     public string GetOriSignUsersD(Form036Data formData)
     {
         var result = new List<string>();
@@ -70,12 +77,18 @@ public class FRM036Service
                 }
                 if (formData.FRM036.SystemId.Equals("1"))
                 {
+                    var cdeptnoleader = JsonConvert.DeserializeObject<CDeptNoLeaders[]>(CDeptNoLeadersD);
                     result = GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo).ToList();
                     foreach (var d2 in formData.FRM036_D2)
                     {
-                        if (d1.DocSeq == d2.ItemDocSeq)
+                        if (d1.FormDocNo == d2.FormDocNoD)
                         {
-                            result = result.Union(GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo)).Distinct().ToList();
+                            foreach (var item in cdeptnoleader)
+                            {
+                                if (d2.OldCDeptNo.Equals(item.CDeptNo) || d2.NewCDeptNo.Equals(item.CDeptNo))
+                                    result.Add(item.CDeptLeader);
+                            }
+                            result = result.Distinct().ToList();
                         }
                     }
                 }
@@ -119,12 +132,18 @@ public class FRM036Service
                 }
                 if (formData.FRM036.SystemId.Equals("1"))
                 {
+                    var cdeptnoleader = JsonConvert.DeserializeObject<CDeptNoLeaders[]>(CDeptNoLeadersD);
                     result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
                     foreach (var d2 in formData.FRM036_D2)
                     {
-                        if (d1.DocSeq == d2.ItemDocSeq)
+                        if (d1.FormDocNo == d2.FormDocNoD)
                         {
-                            result = result.Union(GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo)).Distinct().ToList();
+                            foreach (var item in cdeptnoleader)
+                            {
+                                if (d2.OldCDeptNo.Equals(item.CDeptNo) || d2.NewCDeptNo.Equals(item.CDeptNo))
+                                    result.Add(item.CDeptLeader);
+                            }
+                            result = result.Distinct().ToList();
                         }
                     }
                 }
@@ -198,6 +217,50 @@ public class FRM036Service
         OriSupervisor = nextUsers;
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
+    }
+    public string GetCDeptNoLeaders(Form036Data formData)
+    {
+        return CDeptNoLeaders;
+    }
+    /// <summary>
+    /// 取得WEB-ERP成本中心主管JSNO格式
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetCDeptNoLeadersD(Form036Data formData)
+    {
+        var cdeptnoleaderslistall = new List<CDeptNoLeaders>();
+        var cdeptnoleaderslist = new CDeptNoLeaders();
+        var deptno = new List<string>();
+        var cdeptnoleaders = new List<string>();
+        var leader = "";
+
+        if (formData.FRM036_D1.Any())
+        {
+            foreach (var d1 in formData.FRM036_D1)
+            {
+                if (formData.FRM036.SystemId.Equals("1"))
+                {
+                    foreach (var d2 in formData.FRM036_D2)
+                    {
+                        deptno.Add(d2.OldCDeptNo);
+                        deptno.Add(d2.NewCDeptNo);
+                    }
+                }               
+            }
+        }
+        deptno = deptno.Distinct().ToList();
+        foreach(var item in deptno)
+        {
+            leader = GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, item);
+            cdeptnoleaderslist = new CDeptNoLeaders { CDeptNo = item, CDeptLeader = leader };
+            cdeptnoleaderslistall.Add(cdeptnoleaderslist);
+            cdeptnoleaders.Add(leader);
+        }
+        CDeptNoLeaders = string.Join(";", cdeptnoleaders.ToArray());
+        var json = JsonConvert.SerializeObject(cdeptnoleaderslistall);
+        CDeptNoLeadersD = json;
+        return json;        
     }
     /// <summary>
     /// 取得原表單簽核人員的簽核資訊
@@ -1018,11 +1081,17 @@ public class FRM036Service
                         //WEB-ERP才需多跑下面這一段
                         if (formData.FRM036.SystemId.Equals("1"))
                         {
+                            var cdeptnoleader = !string.IsNullOrEmpty(CDeptNoLeadersD) ? JsonConvert.DeserializeObject<CDeptNoLeaders[]>(CDeptNoLeadersD) : JsonConvert.DeserializeObject<CDeptNoLeaders[]>(formData.FRM036.CDeptNoLeadersD);
                             foreach (var d2 in formData.FRM036_D2)
                             {
-                                if (d1.DocSeq == d2.ItemDocSeq)
+                                if (d1.FormDocNo == d2.FormDocNoD)
                                 {
-                                    leader = GetLeaderByDeptno(formData.APP_EFORM_COMMON.Cocode, d2.OldCDeptNo, d2.NewCDeptNo);
+                                    foreach (var item in cdeptnoleader)
+                                    {
+                                        if (d2.OldCDeptNo.Equals(item.CDeptNo) || d2.NewCDeptNo.Equals(item.CDeptNo))
+                                            leader.Add(item.CDeptLeader);
+                                    }
+                                    leader = leader.Distinct().ToList();
                                     //目前簽核人不是成本中心主管，那就把此表單對應的D1的DocSeq加到list
                                     if (!leader.Contains(signempno))
                                         d1docseq.Add(d1.DocSeq);
@@ -1046,17 +1115,15 @@ public class FRM036Service
     /// <param name="cocode"></param>
     /// <param name="deptno"></param>
     /// <returns></returns>
-    public List<string> GetLeaderByDeptno(string cocode, string olddeptno,string newdeptno)
+    public string GetLeaderByDeptno(string cocode, string deptno)
     {
-        var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"select leader from dcd002$master where cocode=:cocode and deptno in (:olddeptno,:newdeptno)");
-            var sqlParams = new { cocode = cocode, olddeptno = olddeptno, newdeptno = newdeptno };
-            dt = ee.ExecuteDataTable(sql,sqlParams);
+            var sql = string.Format(@"select leader from dcd002$master where cocode=:cocode and deptno=:deptno");
+            var sqlParams = new { cocode = cocode, deptno = deptno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("leader")).Distinct().ToList();
-        return result;
     }
     /// <summary>
     /// 判斷員工是否在表單的簽核歷程上
@@ -2288,6 +2355,11 @@ class OriSignUsers
 {
     public string FormInstID { get; set; }
     public string EmpNo { get; set; }
+}
+class CDeptNoLeaders
+{
+    public string CDeptNo { get; set; }
+    public string CDeptLeader { get; set; }
 }
 
 

@@ -310,6 +310,11 @@ function ChangeColumnTypeValueChange1(val, e, target) {
         $(target).find('input').val($(target).parent().find('select option:selected').attr('key'));
     return true;
 }
+function ChangeColumnTypeValueChange2(val, e, target) {
+    if (val !== '0')
+        $(target).find('input').val($(target).parent().parent().parent().parent().parent().parent().find('#hidFormDocNo input').val());
+    return true;
+}
 function ControlTypeValueChange(val, e, target) {
     $('#txtPlatFormName input').val('');//清空原先輸入資料
     if (val === '0') {
