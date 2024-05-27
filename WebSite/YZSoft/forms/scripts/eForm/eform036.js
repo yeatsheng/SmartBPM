@@ -311,8 +311,13 @@ function ChangeColumnTypeValueChange1(val, e, target) {
     return true;
 }
 function ChangeColumnTypeValueChange2(val, e, target) {
-    if (val !== '0')
+    if (val !== '0' && $('#ddlSystemId select').val() === '1')
         $(target).find('input').val($(target).parent().parent().parent().parent().parent().parent().find('#hidFormDocNo input').val());
+    return true;
+}
+function ChangeColumnTypeValueChange3(val, e, target) {
+    if (val !== '0' && $('#ddlSystemId select').val() === '1')
+        $(target).find('input').val($(target).parent().parent().parent().parent().parent().parent().find('#hidDocType input').val());
     return true;
 }
 function ControlTypeValueChange(val, e, target) {

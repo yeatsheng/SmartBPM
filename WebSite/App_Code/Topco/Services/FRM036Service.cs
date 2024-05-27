@@ -81,7 +81,7 @@ public class FRM036Service
                     result = GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo).ToList();
                     foreach (var d2 in formData.FRM036_D2)
                     {
-                        if (d1.FormDocNo == d2.FormDocNoD)
+                        if (d1.DocType == d2.DocTypeD && d1.FormDocNo == d2.FormDocNoD)
                         {
                             foreach (var item in cdeptnoleader)
                             {
@@ -136,7 +136,7 @@ public class FRM036Service
                     result = result.Union(GetERPHistoryUsers(formData.APP_EFORM_COMMON.Cocode, d1.DocType, d1.FormDocNo)).ToList();
                     foreach (var d2 in formData.FRM036_D2)
                     {
-                        if (d1.FormDocNo == d2.FormDocNoD)
+                        if (d1.DocType == d2.DocTypeD && d1.FormDocNo == d2.FormDocNoD)
                         {
                             foreach (var item in cdeptnoleader)
                             {
@@ -1084,7 +1084,7 @@ public class FRM036Service
                             var cdeptnoleader = !string.IsNullOrEmpty(CDeptNoLeadersD) ? JsonConvert.DeserializeObject<CDeptNoLeaders[]>(CDeptNoLeadersD) : JsonConvert.DeserializeObject<CDeptNoLeaders[]>(formData.FRM036.CDeptNoLeadersD);
                             foreach (var d2 in formData.FRM036_D2)
                             {
-                                if (d1.FormDocNo == d2.FormDocNoD)
+                                if (d1.DocType == d2.DocTypeD && d1.FormDocNo == d2.FormDocNoD)
                                 {
                                     foreach (var item in cdeptnoleader)
                                     {
