@@ -14,14 +14,16 @@ using Topco.Utility.Services;
 using System.Collections.Generic;
 using System.Threading;
 using BPM.Client;
+using System.Data.Common.CommandTrees;
 /// <summary>
 /// FRM027Service 的摘要描述
-/// </summary>
+/// </summary>TPDBConnString
 public class FRM027Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
+    private readonly CommonService _commonSrv;
     private const string FORM_ID = "027";
     private const string FORM_Name = "FRM027";
     public FRM027Service(IDbService dbSrv)
@@ -29,6 +31,7 @@ public class FRM027Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
+        _commonSrv = new CommonService();
     }
     /// <summary>
     /// 取得相關會簽人員的簽核資訊
@@ -328,8 +331,9 @@ public class FRM027Service
     public DataTable GetTransTypeCAData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 transType = transType,
@@ -344,15 +348,15 @@ public class FRM027Service
                 FROM (
                     select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
 			                B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
-                    from dsa031 A, dsa032 B
+                    from {0}.dsa031@{1} A, {0}.dsa032@{1} B
                     where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
                             and A.trans_type = :TransType and A.rtn_type = '11' and A.send_eform = 'Y'
                             and A.cocode =:cocode and A.doc_type =:docType and A.doc_no =:docNo and A.doc_nos =:docNos
-                ) X,DSA021 Y,DSA022 Z, dcd101 M
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
                 WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
                         and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
                         and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -371,8 +375,9 @@ public class FRM027Service
     public DataTable GetTransTypeW5Data(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 transType = transType,
@@ -387,15 +392,15 @@ public class FRM027Service
                 FROM (
                     select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
 			                B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
-                    from dsa031 A, dsa032 B
+                    from {0}.dsa031@{1} A, {0}.dsa032@{1} B
                     where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
                             and A.trans_type =:transType and A.rtn_type = '11' and A.send_eform = 'Y'
                             and A.cocode =:cocode and A.doc_type =:docType and A.doc_no =:docNo and A.doc_nos =:docNos
-                ) X,DSA021 Y,DSA022 Z, dcd101 M
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
                 WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
                         and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
                         and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -414,8 +419,9 @@ public class FRM027Service
     public DataTable GetTransTypeFAData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 transType = transType,
@@ -428,14 +434,14 @@ public class FRM027Service
                 SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, '' as ProductNo, Y.INVOICE, '' as TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
-	                from dtx121 A, dtx124 B
+	                from {0}.dtx121@{1} A, {0}.dtx124@{1} B
 	                where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
 			                and A.trans_type =:transType and A.rtn_type = '02' and A.send_eform = 'Y'
 			                and A.cocode =:cocode and A.doc_type  =:docType and A.doc_no =:docNo and A.doc_nos =:docNos 
-                ) X, DSA021 Y, dcd101 M
+                ) X, {0}.DSA021@{1} Y, {0}.dcd101@{1} M
                 WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
 		                and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -454,8 +460,9 @@ public class FRM027Service
     public DataTable GetTransTypeFCData(string transType, string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 transType = transType,
@@ -468,17 +475,17 @@ public class FRM027Service
                 SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
                 FROM (
 	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
-	                from dtx121 A, dtx124 B
+	                from {0}.dtx121@{1} A, {0}.dtx124@{1} B
 	                where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
 			                and A.trans_type =:transType and A.rtn_type = '02' and A.send_eform = 'Y'
 			                and A.cocode =:cocode and A.doc_type  =:docType and A.doc_no =:docNo and A.doc_nos =:docNos 
-                ) X, DSA021 Y, DSA022 Z, dcd101 M
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
                 WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
 		                and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
 		                and Y.COCODE = M.COCODE and y.cuno = M.cuno
-                                    ");
+                                    ", dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
-        }
+            }
 
         return dtResult;
     }
@@ -495,8 +502,9 @@ public class FRM027Service
     public DataTable GetRtnMemoCAW5Data(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString ))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 cocode = cocode,
@@ -505,10 +513,10 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                select rtn_type as RtnType, rtn_memo as RtnMemo from dsa031
+                select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dsa031@{1}
                 where cocode =:cocode and doc_type =:docType 
 		                and doc_no =:docNo and doc_nos =:docNos
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -526,8 +534,9 @@ public class FRM027Service
     public DataTable GetRtnMemoFAFCData(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString ))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 cocode = cocode,
@@ -536,10 +545,10 @@ public class FRM027Service
                 docNos = docNos,
             };
             var sql = string.Format(@"
-                select rtn_type as RtnType, rtn_memo as RtnMemo from dtx121
+                select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dtx121@{1}
                 where cocode =:cocode and doc_type =:docType 
 		                and doc_no =:docNo and doc_nos =:docNos 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -554,8 +563,9 @@ public class FRM027Service
     public DataTable GetCustomerData(string cocode, string CustomerCode)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 cocode = cocode,
@@ -563,9 +573,9 @@ public class FRM027Service
             };
             var sql = string.Format(@"
                 select distinct abbv_c, cuno
-                from dcd101 
+                from {0}.dcd101@{1} 
                 where cocode=:cocode and cutype in (1,3) and stop_code is null 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             if (!string.IsNullOrEmpty(CustomerCode))
             {
                 sql += " and cuno=@CustomerCode";
@@ -584,8 +594,9 @@ public class FRM027Service
     public DataTable GetProductNoData(string cocode, string itemNo)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 cocode = cocode,
@@ -594,10 +605,10 @@ public class FRM027Service
 
             var sql = string.Format(@"
                 select a.itemno, a.itemdesc1, a.whunit, a.product_class as productclass, b.product_name as productclassname
-                from dcd201 a
+                from {0}.dcd201@{1} a
                 left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
                 where a.cocode =:cocode 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             if (!string.IsNullOrEmpty(itemNo))
             {
                 sql += " and a.itemno=:itemno";
@@ -618,15 +629,16 @@ public class FRM027Service
     public DataTable GetSupplierData(string cocode)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 cocode = cocode
             };
             var sql = string.Format(@"
-               select distinct abbv_c, cuno from dcd101 where cocode=:cocode and cutype in (2,3)
-                                    ");
+               select distinct abbv_c, cuno from {0}.dcd101@{1} where cocode=:cocode and cutype in (2,3)
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -674,11 +686,12 @@ public class FRM027Service
     /// <returns></returns>
     public bool UpdateCAW5(string formInstID, string cocode, string docType, string docNo, string docNos)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             ee.BeginTransaction();
             try
             {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
                 var sqlParamsCount = new
                 {
                     cocode = cocode,
@@ -687,9 +700,9 @@ public class FRM027Service
                     docNos = docNos,
                 };
                 var sqlCount = string.Format(@"
-                        select count(*) DataCount from dsa031 
+                        select count(*) DataCount from {0}.dsa031@{1} 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
                 int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
@@ -703,9 +716,9 @@ public class FRM027Service
                         docNos = docNos,
                     };
                     var sql = string.Format(@"
-                        update dsa031 set eforminstid =:FormInstID
+                        update {0}.dsa031@{1} set eforminstid =:FormInstID
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
                     _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
@@ -735,11 +748,12 @@ public class FRM027Service
     /// <returns></returns>
     public bool UpdateFAFC(string formInstID, string cocode, string docType, string docNo, string docNos)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             ee.BeginTransaction();
             try
             {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
                 var sqlParamsCount = new
                 {
                     cocode = cocode,
@@ -748,9 +762,9 @@ public class FRM027Service
                     docNos = docNos,
                 };
                 var sqlCount = string.Format(@"
-                        select count(*) DataCount from dtx121 
+                        select count(*) DataCount from {0}.dtx121@{1} 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
                 int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
@@ -764,9 +778,9 @@ public class FRM027Service
                         docNos = docNos,
                     };
                     var sql = string.Format(@"
-                        update dtx121 set eforminstid =:FormInstID 
+                        update {0}.dtx121@{1} set eforminstid =:FormInstID 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
-                                    ");
+                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
                     _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
