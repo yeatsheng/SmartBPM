@@ -67,7 +67,8 @@ public class eForm106 : YZServiceHandler
             {
                 try
                 {
-                    _frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+                        //js的applyDoTransactionu案號為空有先執行ContractCodeDoTransaction，底下先隱藏不執行insert
+                    //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
 
                 }
                 catch (Exception ex)
@@ -152,6 +153,7 @@ public class eForm106 : YZServiceHandler
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
+            
 
         }
 
