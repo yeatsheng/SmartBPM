@@ -1880,6 +1880,8 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {//1B-我方責任�
     //    document.getElementById("dtpdash1b").style.display = "none";
     //}
     if (val.includes("5")) {
+        
+        document.getElementById("XLabel72").style.display = "block";
         $('#txtOurResponsibilitiesStartDate1B input').attr('disabled', false);
         $('#txtOurResponsibilitiesEndDate1B input').attr('disabled', false);
         document.getElementById("txtOurResponsibilitiesStartDate1B").style.display = "block";
@@ -1887,6 +1889,7 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {//1B-我方責任�
         document.getElementById("dtpdash1b").style.display = "block";
     }
     else {
+        document.getElementById("XLabel72").style.display = "none";
         $('#txtOurResponsibilitiesStartDate1B input').attr('disabled', true);
         $('#txtOurResponsibilitiesEndDate1B input').attr('disabled', true);
         $('#txtOurResponsibilitiesStartDate1B input').val('');
@@ -3949,7 +3952,7 @@ function IsCommAgencyOperateCompetitiveProd(val, e, target) {
 }
 
 function CommAgencyExclusiveItemIdValueChange(val, e, target) {//佣金代理 獨家 是 val3=約定客戶
-    if (val == "3") {//約定客戶
+    if (val == "Y3") {//約定客戶
         // 获取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
@@ -3968,6 +3971,15 @@ function CommAgencyExclusiveItemIdValueChange(val, e, target) {//佣金代理 �
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「佣金代理」選擇約定客戶：請上傳客戶名單!」")').remove();
     }
 
+    if (val == "Y1") {
+        $('#txtCommAgencyExclusiveItem_Y1Desc input').attr('disabled', false);
+        document.getElementById("txtCommAgencyExclusiveItem_Y1Desc").style.display = "block";
+    }
+    else {
+        $('#txtCommAgencyExclusiveItem_Y1Desc input').attr('disabled', true);
+        $('#txtCommAgencyExclusiveItem_Y1Desc input').val('');
+        document.getElementById("txtCommAgencyExclusiveItem_Y1Desc").style.display = "none";
+    }
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
