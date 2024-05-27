@@ -1,4 +1,5 @@
-﻿var confirmButtonText = '確認';
+﻿var pageLoadsStartTime = new Date();
+var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
 var hintInputSizeText = '上限字數';
@@ -780,6 +781,9 @@ agent.on({
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
+
+        var executionTimeInSeconds = (new Date() - pageLoadsStartTime) / 1000;
+        TOPCO.log(TOPCO.LogLevel.Information, agent.FormTables[2].TableName + ' frontend exec time: ' + executionTimeInSeconds);
 
         function handlerPermission() {
 
