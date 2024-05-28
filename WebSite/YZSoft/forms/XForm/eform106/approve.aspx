@@ -2860,6 +2860,19 @@
                                             </div>
                                         </div>
 
+                                        <div class="row Border-bottom">
+                                            <div class="col-12 ContentA AlignL">
+                                                <div class="DownText">
+                                                    <aspxform:XLabel ID="XLabel73" runat="server" Text="財務申請背書保證額度"></aspxform:XLabel>
+                                                    <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true" class="form-check-input"></aspxform:XTextBox>
+                                                    <aspxform:XRadioButtonList ID="rblIsApplyEndGuaranteeAmount" runat="server" Enabled="false" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblIsApplyEndGuaranteeAmount_Y" type="radio" name="IsApplyEndGuaranteeAmountOptions" Text="已申請"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblIsApplyEndGuaranteeAmount_N" type="radio" name="IsApplyEndGuaranteeAmountOptions" Text="未申請"></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -2893,7 +2906,7 @@
                                     <aspxform:XTextBox ID="txtInvestmentRelatedDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" TextMode="MultiLine" BorderWidth="1" Rows="5" CssClass="w-100"></aspxform:XTextBox>
                                 </div>
                             </div>
-                            <div class="row TBborder">
+                            <%--<div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
                                 <%=PageLangs.Get("EForm106_IsApplyEndGuaranteeAmount", "財務申請背書保證額度")%>
@@ -2904,7 +2917,7 @@
                                     <asp:ListItem Value="N" id="rblIsApplyEndGuaranteeAmount_N" type="radio" name="IsApplyEndGuaranteeAmountOptions" Text="未申請"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                             </div>
-                        </div>
+                        </div>--%>
                         </div>
                         
                         <div class="row TBborder">

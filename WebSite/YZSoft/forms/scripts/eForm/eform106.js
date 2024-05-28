@@ -1466,6 +1466,10 @@ function validation(data) {
                         result = false;
                     }
                 }
+                if (frm106['IsApplyEndGuaranteeAmount'] == '') {
+                    msg += (validateMsg['IsApplyEndGuaranteeAmountValue'] + '\n');
+                    result = false;
+                }
             }
             if (frm106['TypeId4E'] == '2') {
                 if (frm106['NonAccreditedBankDesc'] == '') {
@@ -1479,10 +1483,7 @@ function validation(data) {
                     result = false;
                 }
             }
-            if (frm106['IsApplyEndGuaranteeAmount'] == '') {
-                msg += (validateMsg['IsApplyEndGuaranteeAmountValue'] + '\n');
-                result = false;
-            }
+            
   
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
