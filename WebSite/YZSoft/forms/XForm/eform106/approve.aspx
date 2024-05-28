@@ -285,6 +285,7 @@
         rblIsCommAgencyExclusive.XDataBind = rblIsCommAgencyExclusive.GetBPMBindingString(masterTable);//佣金代理獨家(Y/N)
         rblCommAgencyExclusiveItemId.XDataBind = rblCommAgencyExclusiveItemId.GetBPMBindingString(masterTable);//佣金代理，獨家項目代碼
         hidCommAgencyExclusiveItem.XDataBind = hidCommAgencyExclusiveItem.GetBPMBindingString(masterTable);
+        txtCommAgencyExclusiveItem_Y1Desc.XDataBind = txtCommAgencyExclusiveItem_Y1Desc.GetBPMBindingString(masterTable);
         rblIsCommAgencyOperateCompetitiveProd.XDataBind = rblIsCommAgencyOperateCompetitiveProd.GetBPMBindingString(masterTable);//我方可否經營競爭性商品
         txtCommAgencyOperateCompetitiveProdDesc.XDataBind = txtCommAgencyOperateCompetitiveProdDesc.GetBPMBindingString(masterTable);
         hidCommAgencyTaxComm.XDataBind = hidCommAgencyTaxComm.GetBPMBindingString(masterTable);//「未稅」佣金=客戶
@@ -2079,19 +2080,20 @@
                                             </div>
                                             <div class="col-9">
                                                 <div class="DownText">
-                                                    <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" Enabled="false" RepeatDirection="Vertical">
+                                                    <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" Enabled="false" RepeatDirection="Horizontal">
                                                         <asp:ListItem Value="N" id="rblIsSpotDistributionExclusive_N" type="radio" name="IsSpotDistributionExclusiveOptions" Text="否"></asp:ListItem>
                                                         <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
 
                                                     <div class="DownText">
                                                         <aspxform:XTextBox ID="hidSpotDistributionExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Horizontal">                                                    
-                                                            <asp:ListItem Value="2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
-                                                            <asp:ListItem Value="3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
-                                                            <asp:ListItem Value="1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
+                                                        <aspxform:XRadioButtonList ID="rblSpotDistributionExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Vertical">                                                    
+                                                            <asp:ListItem Value="Y2" id="rblSpotDistributionExclusiveItemId_2" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
+                                                            <asp:ListItem Value="Y1" id="rblSpotDistributionExclusiveItemId_1" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
+                                                            <asp:ListItem Value="Y3" id="rblSpotDistributionExclusiveItemId_3" type="radio" name="SpotDistributionExclusiveItemIdOptions" Text="約定客戶"></asp:ListItem>
+                                                            
                                                         </aspxform:XRadioButtonList>
-                                                        <aspxform:XTextBox ID="txtSpotDistributionExclusiveItem_Y1Desc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtSpotDistributionY1Desc_Style position-absolute top-0 start-0"> Enabled="false"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="txtSpotDistributionExclusiveItem_Y1Desc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtSpotDistributionY1Desc_Style position-absolute top-0 start-0" Enabled="false"> </aspxform:XTextBox>
                                                         <aspxform:XLabel ID="lblUpload1_2A" Style="color: #831E16" runat="server" Enabled="false" Text="(上傳客戶名單)" CssClass="lblUpload1_2A_Style position-absolute top-0 start-0"></aspxform:XLabel>
                                                     </div>
 
@@ -2186,16 +2188,18 @@
                                             </div>
                                             <div class="col-9">
                                                 <div class="DownText">
-                                                    <aspxform:XRadioButtonList ID="rblIsCommAgencyExclusive" runat="server" Enabled="false" RepeatDirection="Vertical">
+                                                    <aspxform:XRadioButtonList ID="rblIsCommAgencyExclusive" runat="server" Enabled="false" RepeatDirection="Horizontal">
                                                         <asp:ListItem Value="N" id="rblIsCommAgencyExclusive_N" type="radio" name="IsCommAgencyExclusiveOptions" Text="否"></asp:ListItem>
                                                         <asp:ListItem Value="Y" id="rblIsCommAgencyExclusive_Y" type="radio" name="IsCommAgencyExclusiveOptions" Text="是"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
                                                     <div class="DownText">
                                                         <aspxform:XTextBox ID="hidCommAgencyExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                        <aspxform:XRadioButtonList ID="rblCommAgencyExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Horizontal">
-                                                            <asp:ListItem Value="2" id="rblCommAgencyExclusiveItemId_2" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
-                                                            <asp:ListItem Value="1" id="rblCommAgencyExclusiveItemId_1" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
-                                                            <asp:ListItem Value="3" id="rblCommAgencyExclusiveItemId_3" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="約定客戶 "></asp:ListItem>
+                                                        <aspxform:XRadioButtonList ID="rblCommAgencyExclusiveItemId" runat="server" Enabled="false" RepeatDirection="Vertical">
+                                                            <asp:ListItem Value="Y2" id="rblCommAgencyExclusiveItemId_2" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="全區域"></asp:ListItem>
+                                                            <asp:ListItem Value="Y1" id="rblCommAgencyExclusiveItemId_1" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="部分區域"></asp:ListItem>
+                                                            <asp:ListItem Value="Y3" id="rblCommAgencyExclusiveItemId_3" type="radio" name="CommAgencyExclusiveItemIdOptions" Text="約定客戶 "></asp:ListItem>
+                                                            
+                                                            
                                                         </aspxform:XRadioButtonList>
                                                         <aspxform:XTextBox ID="txtCommAgencyExclusiveItem_Y1Desc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false" CssClass="txtSpotDistributionY1Desc_Style position-absolute top-0 start-0"></aspxform:XTextBox>
                                                         <aspxform:XLabel ID="lblUpload2_2A" Style="color: #831E16" runat="server" Text="(上傳客戶名單)" CssClass="lblUpload1_2A_Style position-absolute top-0 start-0"></aspxform:XLabel>
