@@ -153,14 +153,14 @@
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
                                 <aspxform:XTextBox ID="hidProposalDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblProposalDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProposalDate" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <%--提案人簽名--%>
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblApplyUserNameTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB d-flex align-items-center">
-                                <aspxform:XLabel ID="lblApplyUserName" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblApplyUserName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
 
