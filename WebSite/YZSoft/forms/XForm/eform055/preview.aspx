@@ -115,8 +115,14 @@
             var cocode = rowv["cocode"];
             var deptno = rowv["deptno"];
             System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), leader);
+            dt.Columns.Add("BPMTaskId");
+
             if (dt.Rows.Count > 0)
-            {
+            {                
+                foreach (System.Data.DataRow dr in dt.Rows)
+                {
+                    dr["BPMTaskId"] = srv.GetTaskIdByForminstId(dr["v_serino"].ToString());
+                }
                 rptEmp.DataSource = dt;
                 rptEmp.DataBind();
             }
@@ -288,7 +294,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform055.js?20231026001"></script>
+    <script src="../../scripts/eForm/eform055.js?20240123001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .hidden {
@@ -400,10 +406,10 @@
                             <ItemTemplate>
                                 <div name="distri_table" id="distri_table_<%#Eval("groupid") %>">
                                     <div class="col-12 ContentA AlignL">
-                                        <span>■<%#Eval("groupname") %>考核評等分配表：</span>
+                                        <span>■<%#Eval("groupname") %><%=PageLangs.Get("eform055_distribute_title", "考核評等分配表")%>：</span>
                                     </div>
                                     <div class="row TBNOborder">
-                                        <span>■<%#Eval("groupname") %><%=PageLangs.Get("eform055_distribute_title", "考核評等分配表")%>：</span>
+                                        <div class="col-2 Title bg-heavy-gray TBborder"><%=PageLangs.Get("eform055_distribute_count", "分配人數")%></div>
                                         <div class="col-10">
                                             <div class="row">
                                                 <div class="col Title bg-light-blue TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
@@ -510,7 +516,8 @@
                                                         <div name="empscore" id="score_<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
-                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>
+                                                                <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>
+                                                                <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../BPM/yzsoft/forms/Read.aspx?tid=<%#Eval("BPMTaskId") %>"><%#Eval("empnamec") %></a></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
                                                                 <div class="col-5">
                                                                     <div class="row">
