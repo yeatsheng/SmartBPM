@@ -174,7 +174,7 @@
                                     <label id="lblAttachTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <a id="A1" runat="server" target="_blank"/>
+                                    <a id="lblAttach" runat="server" target="_blank"/>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">

@@ -1,6 +1,6 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="UcFileDownload.ascx.cs" Inherits="YZSoft_forms_CommonUILibrary_UcFileDownload" %>
 
-<div class="yz-xform-field-cnt yz-xform-attachments-cnt yz-xform-attachments-bahavior-normal" filetypes="*.*" maximumfilesize="15MB" style="width: 100%;" xform_eletype_index="55" xform_xele_index="55">
+<div name="attFileDownloadID" class="yz-xform-field-cnt yz-xform-attachments-cnt yz-xform-attachments-bahavior-normal" filetypes="*.*" maximumfilesize="15MB" style="width: 100%;" xform_eletype_index="55" xform_xele_index="55">
     <div class="yz-xform-field-wrap">
         <input type="text" class="yz-xform-field-attachments-input" style="display: none;"><div class="yz-xform-field-attachments-items">
             <asp:Repeater ID="rptFile" runat="server">

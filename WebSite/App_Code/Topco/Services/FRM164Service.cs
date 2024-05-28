@@ -120,6 +120,26 @@ public class FRM164Service
         return dt;
     }
     /// <summary>
+    /// 取得 官方意見書資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetOpinion(string cocode, string ipr_id)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
+            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
+                                      where CoCode=@CoCode and Category='TM' and IPR_ID=@IPR_ID and FileTypeName=N'官方意見書' 
+                                        order by XDateTime desc");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dt;
+    }
+    
+    /// <summary>
     /// 取得申請人 資料
     /// </summary>
     /// <param name="cocode"></param>

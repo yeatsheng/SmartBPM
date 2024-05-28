@@ -53,6 +53,7 @@ function FinishHandle(tempData) {
     return true;
 }
 function validation(data) {
+    debugger;
     var result = true;
     var msg = '';
     var frm164 = data['FormData']['FRM164'];
@@ -367,8 +368,8 @@ function ReplyOptionChange(val, str, el) {
     }
 }
 function FileUpdate(data) {
-        var fileid = $("#attFileID").find("[uploadid]").attr("fileid");
-        var filename = $("#attFileID").find("[uploadid]").attr("filename");
+    var fileid = $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").attr("fileid");
+    var filename = $("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText;
         if (typeof fileid == 'undefined') {
             fileid = "";
         }
@@ -380,12 +381,25 @@ function FileUpdate(data) {
 }
 
 function FileUpdateShow(val, str, el) {
-    if (val != "") {
-        arr = val.split(';');
-        if (arr.length > 1) {
-            el.children[0].children[1].children[0].remove();
+    debugger;
+    if ($("#attFileID a").length > 0) {
+        var fileName = $("#attFileID a")[0].innerText;
+        var fileId = $("#attFileID div[fileid]").attr('fileid');
+        if (fileName != "") {
+            var filelist = fileName.split("-");
+            $("#hidTM_OfficalDocFileID").val(fileId);
+            $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").attr("fileid", fileId);
+            $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);           
+            $("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText = filelist[0];
+            //$("div[name='attFileDownloadID']").eq(1).children(0).children(1).children(0).attr("fileid", fileId);
+           // $("div[name='attFileDownloadID']").eq(1).children(0).children(1).children(0).children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid="+fileId);
+            //$("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText = filelist[0];
+           // $("#attFileID")[0].children[0].children[1].children[0].remove();
+            $("#attFileID").find("[uploadid]").remove();
+            return fileName;
         }
     }
+    
 }
 
 function TMProducts(text, e, target) {

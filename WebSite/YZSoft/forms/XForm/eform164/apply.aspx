@@ -47,7 +47,7 @@
         hidAttachFRM163CoCode.XDataBind = hidAttachFRM163CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM163.XDataBind = hidAttachFRM163.GetBPMBindingString(masterTable);
         hidTM_ROCurrency.XDataBind = hidTM_ROCurrency.GetBPMBindingString(masterTable);
-        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
+       // attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         txtTM_ApplyCaseNo.XDataBind= txtTM_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
@@ -61,7 +61,8 @@
         txtTM_ROotherfee.XDataBind = txtTM_ROotherfee.GetBPMBindingString(d1Table);
         txtTM_ROother.XDataBind = txtTM_ROother.GetBPMBindingString(d1Table);
 
-        attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(masterTable);
+        hidTM_OfficalDocName.Express = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         var CoCode = "";
@@ -126,6 +127,14 @@
             }
         }
 
+         var Opinion163 = srv.GetOpinion(CoCode, IPR_ID);
+         if (Opinion163.Rows.Count > 0)
+         {
+             ucFileOfficalDownload.Fileid= Opinion163.Rows[0]["TM_LogoFileID"].ToString();
+           //  hidTM_OfficalDocFileID.Text=Opinion163.Rows[0]["TM_LogoFileID"].ToString();
+           // hidTM_OfficalDocName.Text=Opinion163.Rows[0]["FileName"].ToString();
+            
+         }
         var ROCurrency = srv.GetROCurrency();
         ddlTM_ROCurrencyID.Items.Add(new ListItem("", ""));
         for (int i = 0; i < ROCurrency.Rows.Count; i++)
@@ -197,7 +206,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?20240524"></script>
+     <script src="../../scripts/eForm/eform164.js?202405241131122222221222312222221"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -310,6 +319,7 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
+                                    <uc3:ucFileDownload ID="ucFileOfficalDownload" runat="server"></uc3:ucFileDownload>
                                      <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
                                      <aspxform:XTextBox ID="hidTM_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </td>
