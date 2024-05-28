@@ -26,7 +26,7 @@ public class SignHistoryModel
 
 public class SignHistoryVM
 {
-    public string rid { get; set; }
+    public int rid { get; set; }
     public string NodeName { get; set; }
     public string SignName { get; set; }
     public string ExtraSignName { get; set; }
