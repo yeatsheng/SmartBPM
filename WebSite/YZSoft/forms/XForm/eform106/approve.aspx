@@ -2848,7 +2848,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel43" runat="server" Enabled="false" Text="擔保"></aspxform:XLabel>
                                                     <aspxform:XTextBox ID="hidCreditBankGuar" runat="server" Enabled="false" HiddenInput="true" class="form-check-input"></aspxform:XTextBox>
-                                                    <aspxform:XCheckBoxList ID="chkCreditBankGuarId" runat="server" Enabled="false" RepeatDirection="Horizontal">
+                                                    <aspxform:XCheckBoxList ID="chkCreditBankGuarId" runat="server" Enabled="false" RepeatDirection="Vertical">
                                                         <asp:ListItem Text="連帶保證人" Value="1" />
                                                         <asp:ListItem Text="本票" Value="2" />
                                                         <asp:ListItem Text="無" Value="3" />
