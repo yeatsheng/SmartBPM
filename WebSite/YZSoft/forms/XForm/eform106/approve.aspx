@@ -829,7 +829,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240520001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240528002"></script>
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
 
@@ -3191,6 +3191,16 @@
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform106_titleFolioText", "合約撰擬及審閱單 - ")%>',
+                OtherSideFullNameValueText: '<%= PageLangs.Get("eform106_OtherSideFullNameValueText", "保密合約")%>',
+                ConfidentialValueText: '<%= PageLangs.Get("eform106_ConfidentialValueText", "保密")%>',
+                ContractNameNOTKValueText: '<%= PageLangs.Get("eform106_ContractNameNOTKValueText", "非保密合約")%>',
+                    NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
+                    NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
+                errorSalesmanEmpNoOnChangeValue: '<%= PageLangs.Get("eform106_errorSalesmanEmpNoOnChangeValue", "請選擇正確的負責業務")%>',
+
+            };
             //必填欄位
             validateMsg = {
                 AttachFilesValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","測試附件數量") %>',

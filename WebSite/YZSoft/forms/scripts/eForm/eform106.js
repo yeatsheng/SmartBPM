@@ -293,7 +293,7 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-
+    debugger;
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -435,8 +435,6 @@ function applyDoTransaction(data) {
 function approveDoTransaction(data,action) {
     TOPCO.tempData = data;
 
-    //if (!validation(data)) return false;
-
     if (action == '送件') {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
     }
@@ -460,16 +458,232 @@ function approveDoTransaction(data,action) {
         }
     }
 
-    //法務主管(B)關卡 且 「需求」選擇"既有合約(續約、增補、終止)-接續前一案號" 且 有合約資料：應更新SignetStatus = 
+    ////法務主管(B)關卡 且 「需求」選擇"既有合約(續約、增補、終止)-接續前一案號" 且 有合約資料：應更新SignetStatus = 
+    //if (bpStation == "B") {
+    //    if (caseNumberElement) {
+    //        // 获取元素的文本内容（即元素的值）
+    //        var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    //        //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
+    //        var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
 
-    if (bpStation == "B") {
-        if (caseNumberElement) {
-            // 获取元素的文本内容（即元素的值）
-            var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
-            //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
-            var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
+    //    }
+    //}
+
+    //20240528approve寫入欄位值
+
+    debugger;
+    var frm106 = data['FormData']['FRM106'];
+    var frm106D1b;
+
+
+    var OtherSideFullNameValue = '';
+
+    for (var i = 0; i < 1000; i++) {
+        frm106D1b = data['FormData']['FRM106_D1'][i];
+        if (frm106D1b != undefined && frm106D1b['OtherSideFullName'] != undefined) {
+            if (OtherSideFullNameValue !== '') {
+                OtherSideFullNameValue += ', ';
+            }
+
+            OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
+        }
+    }
+
+
+    var OurSideIdentityId = frm106['OurSideIdentityId'];//對方身分
+    var ContractTargetId = frm106['ContractTargetId'];//標的
+    var ContractTypeId = frm106['ContractTypeId'];//保密非保密(NOTK/K)
+    var space = ' ';
+
+
+    //rblTypeId2C非接單後發包=2,NonOrderType function無法儲存
+    var TypeId2C = frm106['TypeId2C'];
+    if (TypeId2C == "2") {
+
+        var NonOrderType = frm106['NonOrderType'];
+        var NonOrderTypeId = frm106['NonOrderTypeId'];
+        if (NonOrderTypeId == "2A") {
+            TOPCO.setFormValue('FRM106', "NonOrderType", "內部顧問");
+        }
+        if (NonOrderTypeId == "2B") {
+
+            TOPCO.setFormValue('FRM106', "NonOrderType", "產學合作");
+        }
+        if (NonOrderTypeId == "2C") {
+
+            TOPCO.setFormValue('FRM106', "NonOrderType", "其他");
+        }
+    }
+
+    //1B
+    if (OurSideIdentityId == "1" && ContractTargetId == "B") {
+
+    }
+    //2a 參考rblIsSpotDistributionExclusive是Y/N，寫入SpotDistributionExclusiveItemId欄位值為Y1、Y2、Y3
+    var IsSpotDistributionExclusive = frm106['IsSpotDistributionExclusive'];
+    var SpotDistributionExclusiveItemId = frm106['SpotDistributionExclusiveItemId'];
+    if (IsSpotDistributionExclusive == "Y") {
+        if (SpotDistributionExclusiveItemId == "1") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y1");
+        }
+        if (SpotDistributionExclusiveItemId == "2") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y2");
+        }
+        if (SpotDistributionExclusiveItemId == "3") {
+            TOPCO.setFormValue('FRM106', "SpotDistributionExclusiveItemId", "Y3");
+        }
+    }
+
+    var IsCommAgencyExclusive = frm106['IsCommAgencyExclusive'];
+    var CommAgencyExclusiveItemId = frm106['CommAgencyExclusiveItemId'];
+    if (IsCommAgencyExclusive == "Y") {
+        if (CommAgencyExclusiveItemId == "1") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y1");
+        }
+        if (CommAgencyExclusiveItemId == "2") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y2");
+        }
+        if (CommAgencyExclusiveItemId == "3") {
+            TOPCO.setFormValue('FRM106', "CommAgencyExclusiveItemId", "Y3");
+        }
+    }
+
+    //3D
+    if (OurSideIdentityId == "3" && ContractTargetId == "D") {
+        var LeaseSubjectMatterId = frm106['LeaseSubjectMatterId'];
+        if (LeaseSubjectMatterId == "1") {
+            TOPCO.setFormValue('FRM106', "LeaseSubjectMatter", "不動產");
+        }
+
+    }
+    //5A
+    if (OurSideIdentityId === "5" && ContractTargetId === "A") {
+        var OurInvoiceObjectId = frm106['OurInvoiceObjectId'];
+        var OurInvoiceObject = '';
+
+        switch (OurInvoiceObjectId) {
+            case "1":
+                OurInvoiceObject = "通路商";
+                break;
+            case "2":
+                OurInvoiceObject = "消費者";
+                break;
+            case "3":
+                OurInvoiceObject = "其他";
+                break;
+            default:
+            // 如果OurInvoiceObjectId不符合上述情況，你可以在這裡處理一個預設值。
+        }
+
+        if (OurInvoiceObject !== '') {
+            TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
+        }
+    }
+    debugger;
+    /*var titleFolio = "合約撰擬及審閱單 - ";*/
+    var titleFolio = valueText["titleFolioText"];
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+
+    if (ContractTypeId == "K") {//保密合約
+        TOPCO.setFormValue('FRM106', 'ContractType', valueText["ConfidentialValueText"]);//保密合約改'保密'
+        TOPCO.setFormValue('FRM106', "ContractName", valueText["ConfidentialValueText"]);//此欄位也儲存"保密"字樣
+        var FolioK = titleFolio + OtherSideFullNameValue + space + valueText["ConfidentialValueText"];
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioK);
+    }
+    else if (ContractTypeId == "NOTK") {//非保密合約
+        TOPCO.setFormValue('FRM106', 'ContractType', valueText["ContractNameNOTKValueText"]);
+        if (OurSideIdentityId == "1" && ContractTargetId == "A") {
+            var Folio1A = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'] + space + frm106['TransPattern1A'] + space + frm106['TransPattern1A_OtherDesc'] + frm106['ProductName1A'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio1A);
+        }
+        else if (OurSideIdentityId == "1" && ContractTargetId == "B") {
+            var Folio1B = titleFolio + OtherSideFullNameValue + " " + frm106['ContractName'] + " " + frm106['ProjectName'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio1B);
+        }
+        else if (OurSideIdentityId == "1" && ContractTargetId == "C") {
+            var Folio1C = titleFolio + OtherSideFullNameValue + " " + frm106['ContractName'] + " " + frm106['OurWorkContent'] + frm106['OurWorkContent_OtherDesc'] + frm106['OurWorkContentDeviceName'] + frm106['OurWorkContentCapacity'] + frm106['OurWorkContentSite'] + frm106['OurWorkContentCorTreatmentPlant'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio1C);
+        }
+        else if (OurSideIdentityId == "2" && ContractTargetId == "A") {
+            var Folio2A = titleFolio + OtherSideFullNameValue + " " + frm106['ContractName'] + " " + frm106['TransPattern2A'] + " " + frm106['TransPattern2A_OtherDesc'] + frm106['ProductName2A'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio2A);
+        }
+        else if (OurSideIdentityId == "2" && ContractTargetId == "B") {
+            var Folio2B = titleFolio + OtherSideFullNameValue + " " + frm106['ContractName'] + " " + frm106['OwnerProjectName'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Folio2B);
+        }
+        else {
+            var FolioAll = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'];
+            TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
+        }
+    }
+    else {
+        var FolioAll = titleFolio + OtherSideFullNameValue + space + frm106['ContractName'];
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', FolioAll);
+    }
+
+    /*var bpStation = $("#hfBpStation").val();*/
+    if (bpStation == '' && tid == "") {//新發單+沒退件過
+        var originalTextElement = document.getElementById('lblContractUseTimes');
+        var value = originalTextElement.textContent;
+        var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
+        var targetNumber = parseFloat(cleanedValue);
+
+        //寫入筆數
+        //退件後重發單不需要再寫一次筆數，此為新發單
+        TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
+
+        //申請人非負責業務送單時將負責業務加入第一位會簽人員
+        debugger;
+        //var applyEmpno = YZSoft.LoginUser.Account;
+        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+            TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+        }
+    }
+    if (bpStation == '' && tid != "") { //退件
+        var originalTextElement = document.getElementById('lblContractUseTimes');
+        var value = originalTextElement.textContent;
+        var cleanedValue = value.replace(/[\[\]"]/g, ''); // 移除方括號和雙引號
+        var targetNumber = parseFloat(cleanedValue);
+    }
+
+    //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
+    var ContractRequirementId = frm106['ContractRequirementId'];
+    if (ContractRequirementId == "1" || ContractRequirementId == "3") {
+        debugger;
+        var space = "";
+        TOPCO.setFormValue('FRM106', 'FilerNo', space);
+        TOPCO.setFormValue('FRM106', 'FilerName', space);
+        debugger;
+        const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+        // 判断元素是否存在
+        if (lblContractUseTimes) {
+            debugger;
+            // 获取元素的文本内容
+            const textContent = lblContractUseTimes.textContent;
+            // 从文本内容中提取[]中的值
+            const match = textContent.match(/\[(\d+)\]/);
+            // 判断是否匹配成功
+            if (match) {
+                // 获取匹配到的值
+                const valueInsideBrackets = match[1];
+                debugger;
+                // 将值设置到指定字段中
+                TOPCO.setFormValue('FRM106', 'ContractUseTimes', valueInsideBrackets);
+                //除存案號
+                if (data.FormData.FRM106.ContractCode == '')
+                    data.FormData.FRM106.ContractCode = $('#atcContractCode_txt_Text').val();
+                TOPCO.setFormValue('FRM106', 'ContractCode', $('#atcContractCode_txt_Text').val());
+
+            }
+            if (bpStation == "B") {
+                //2024/03/13測試關卡B寫入1 需求是1、3才寫入1
+                TOPCO.setFormValue('FRM106', 'ContractUseTimes', "1");
+            }
 
         }
+
     }
 
     return true;
