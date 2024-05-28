@@ -812,7 +812,7 @@ function init(Type) {
                 objHide(aryStage3TextBox);
             }
             $('#uceFormComment_divComment').addClass('d-none');
-            if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && agent.StepName == '開始') {//手動和批次退件特殊處理，避免 TOPCO.RecedeStep再單純"退件"無法判斷
+            if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//手動和批次退件特殊處理，避免 TOPCO.RecedeStep再單純"退件"無法判斷
                 $('#uceFormComment_divComment').removeClass('d-none');
             }
 
