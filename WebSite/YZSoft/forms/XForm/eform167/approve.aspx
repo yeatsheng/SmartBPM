@@ -41,7 +41,7 @@
 
         lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
         lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-
+        lblRegisterNo.XDataBind = lblRegisterNo.GetBPMBindingString(masterTable);
         lblPT_ReplyCurrency.XDataBind = lblPT_ReplyCurrency.GetBPMBindingString(masterTable);
         rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
         rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);

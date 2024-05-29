@@ -162,10 +162,11 @@ public class FRM167Service
             try
             {
                 ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), FormInstID = formData.APP_EFORM_COMMON.FormInstID, IPR_ID = formData.FRM167.IPR_ID };
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), FormInstID = formData.APP_EFORM_COMMON.FormInstID, IPR_ID = formData.FRM167.IPR_ID, PT_RegisterNo=formData.FRM167.PT_RegisterNo, PT_ApplyCaseNo=formData.FRM167.PT_ApplyCaseNo };
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
                                             values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'167',@FormInstID,@IPR_ID)"), sqlParams);
 
+                ee.Execute(string.Format(@"update [TOPCO_CONTRACT].[dbo].[IPR_MAIN] set ApplyCaseNo=@PT_ApplyCaseNo,RegisterNo=@PT_RegisterNo where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID"), sqlParams);
                 ee.Commit();
                 return "true";
             }
