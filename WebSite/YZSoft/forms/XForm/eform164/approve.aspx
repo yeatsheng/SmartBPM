@@ -54,6 +54,7 @@
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
         hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
+        hidTM_OfficalDocFileID.XDataBind = hidTM_OfficalDocFileID.GetBPMBindingString(masterTable);
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         tableD1.SetGridAttr(d1Table);
@@ -418,6 +419,7 @@
 
 
                     </div>
+                     <aspxform:XTextBox ID="hidTM_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidTM_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM163CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
