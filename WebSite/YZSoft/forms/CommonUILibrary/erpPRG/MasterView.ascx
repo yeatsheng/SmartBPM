@@ -106,8 +106,8 @@
 <div class="row TBborder">
     <div class="col-2 Title bg-gray"><%= PageLangs.Get("ProjNo", "專案編號") %></div>
     <div class="col-10 ContentA AlignL">
-    <asp:Label ID="lblPROJ_NAME" runat="server"></asp:Label>
-</div>
+        <asp:Label ID="lblPROJ_NAME" runat="server"></asp:Label>
+    </div>
 </div>
 <br />
 <div class="row TBborder">

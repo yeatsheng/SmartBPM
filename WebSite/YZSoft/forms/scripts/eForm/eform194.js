@@ -98,7 +98,6 @@ function validation(data) {
     //    result = false;
 
     //}
-
     var frm194d1row = '';
     for (var i = 0; i < 1000; i++) {
 
