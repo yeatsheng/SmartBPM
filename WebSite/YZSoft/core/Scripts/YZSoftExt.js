@@ -885,6 +885,13 @@ Ext.define('YZSoft.Enum', {
             case 'native':
                 var errmsg = Ext.String.format(RS.$('All_JSErr_Msg'), this.msg, this.url, this.line);
                 //YZSoft.alert(errmsg);有的時候顯不出來，比如在流程庫界面加一句錯誤的代碼
+
+                //置換JS錯誤訊息提示內容
+                if (typeof (TOPCO) === 'object') {
+                    TOPCO.log(TOPCO.LogLevel.Warning, errmsg);
+                    errmsg = RS.$('All_JSErr_Msg_Cust');
+                }
+
                 alert(errmsg);
                 break;
             default:
@@ -982,7 +989,7 @@ Ext.define('YZSoft.Enum', {
 
 window.onerror = function (message, url, line, column, error) {
     url = YZSoft.errorUrl || url;
-    delete YZSoft.errorUrl;
+    delete YZSoft.errorUrl; 
 
     Ext.log({ level: 'warn' }, Ext.String.format('[Uncatch Error!!!] {0}, url:{1}, line:{2}', message, url, line));
 
