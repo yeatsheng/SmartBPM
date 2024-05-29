@@ -390,7 +390,7 @@ function FileUpdateShow(val, str, el) {
             $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
             $("#attFileID").prev().prev().prev().find('a')[0].innerText = filelist[0];         
             $("#attFileID").find("[uploadid]").remove();
-            return fileName;
+            return filelist[0];
         }
     }
    

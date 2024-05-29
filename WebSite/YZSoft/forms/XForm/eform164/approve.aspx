@@ -22,22 +22,22 @@
         var masterTable = "FRM164";
         var d1Table = "FRM164_D1";
         var srv = new FRM164Service(_dbSrv);
-         uceFormHeader.FormName = PageLangs.Get("eform164_FormName", "商標核駁處理單");
-         lblAttachTitle.InnerText = PageLangs.Get("eform164_NewCaseAppForm", "新案申請單");
-         lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform164_Applicant", "申請人");
-         lblNationNameTitle.InnerText = PageLangs.Get("eform164_Country", "國別");
-         lblNameTitle.InnerText = PageLangs.Get("eform164_Trademark", "商標名稱");
-         lblInventorTitle.InnerText = PageLangs.Get("eform164_TrademarkColor", "商標顏色");
-         lblTM_LogoTitle.InnerText = PageLangs.Get("eform164_Trademark_Graphics", "商標圖形");
-         lblTM_ProductsTitle.InnerText = PageLangs.Get("eform164_UseProduct", "使用產品");
-         lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform164_ApplicationNumber", "申請案號");
-         lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform164_Official_opinion_letter", "官方意見書");
-         lblAdminMemoTitle.InnerText = PageLangs.Get("eform164_Opinion", "意見");
-         lblROCurrencyTitle.InnerText = PageLangs.Get("eform164_Defense_Option_Currency", "答辯選項幣別");
-         lblTM_ROTitle.InnerText = PageLangs.Get("eform164_DefenseOptions", "答辯選項");
-         rdoReplyOption1.Text = PageLangs.Get("eform164_ReplyOption1", "放棄答辯，本申請案結案");
-         rdoReplyOption2.Text = PageLangs.Get("eform164_ReplyOption2", "同意答辯");
-         rdoReplyOption3.Text = PageLangs.Get("eform164_ReplyOption3", "由事務所提供進一步意見");
+        uceFormHeader.FormName = PageLangs.Get("eform164_FormName", "商標核駁處理單");
+        lblAttachTitle.InnerText = PageLangs.Get("eform164_NewCaseAppForm", "新案申請單");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform164_Applicant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform164_Country", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform164_Trademark", "商標名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform164_TrademarkColor", "商標顏色");
+        lblTM_LogoTitle.InnerText = PageLangs.Get("eform164_Trademark_Graphics", "商標圖形");
+        lblTM_ProductsTitle.InnerText = PageLangs.Get("eform164_UseProduct", "使用產品");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform164_ApplicationNumber", "申請案號");
+        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform164_Official_opinion_letter", "官方意見書");
+        lblAdminMemoTitle.InnerText = PageLangs.Get("eform164_Opinion", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform164_Defense_Option_Currency", "答辯選項幣別");
+        lblTM_ROTitle.InnerText = PageLangs.Get("eform164_DefenseOptions", "答辯選項");
+        rdoReplyOption1.Text = PageLangs.Get("eform164_ReplyOption1", "放棄答辯，本申請案結案");
+        rdoReplyOption2.Text = PageLangs.Get("eform164_ReplyOption2", "同意答辯");
+        rdoReplyOption3.Text = PageLangs.Get("eform164_ReplyOption3", "由事務所提供進一步意見");
 
         lblTM_ApplyEmpName.XDataBind = lblTM_ApplyEmpName.GetBPMBindingString(masterTable);
         lblTM_ApplyCaseNo.XDataBind = lblTM_ApplyCaseNo.GetBPMBindingString(masterTable);
@@ -54,8 +54,6 @@
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
         hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
-        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
-        attFileID.Enabled = false;
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         tableD1.SetGridAttr(d1Table);
@@ -85,12 +83,16 @@
         {
             IPR_ID = formData.FRM164.IPR_ID;
         }
+        if (formData != null && formData.FRM164.TM_OfficalDocFileID != "")
+        {
+            ucFileOfficalDownload.Fileid = formData.FRM164.TM_OfficalDocFileID;
+        }
         var DB163 = srv.GetAttach(CoCode, FormInstID);
         if (DB163.Rows.Count > 0)
         {
             var row = DB163.Rows[0];
-             hidFormUrl.Text = DB163.Rows[0]["FormUrl"].ToString();
-             hidFormName.Text = DB163.Rows[0]["FormName"].ToString();
+            hidFormUrl.Text = DB163.Rows[0]["FormUrl"].ToString();
+            hidFormName.Text = DB163.Rows[0]["FormName"].ToString();
 
             lblNationName.Text = DB163.Rows[0]["NationName"].ToString();
             lblName.Text = DB163.Rows[0]["TM_Name"].ToString();
@@ -98,22 +100,22 @@
             hidTM_Products.Text = DB163.Rows[0]["TM_ProductName"].ToString();
 
         }
-          var Logo163 = srv.GetLogo(CoCode, IPR_ID);
-         if (Logo163.Rows.Count > 0)
-         {
-             ucFileDownload.Fileid= Logo163.Rows[0]["TM_LogoFileID"].ToString();
-             if(ucFileDownload.Fileid=="")
-                 {
-                  Logodx2.Style["display"] = "block";
-                 lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
-                 lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
-                 }
-              else
-                 {
-                  Logodx1.Style["display"] = "block";
-                 }
-         }
-         lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
+        var Logo163 = srv.GetLogo(CoCode, IPR_ID);
+        if (Logo163.Rows.Count > 0)
+        {
+            ucFileDownload.Fileid= Logo163.Rows[0]["TM_LogoFileID"].ToString();
+            if(ucFileDownload.Fileid=="")
+            {
+                Logodx2.Style["display"] = "block";
+                lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
+                lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
+            }
+            else
+            {
+                Logodx1.Style["display"] = "block";
+            }
+        }
+        lblTM_Products.Express = string.Format("javascript('TMProducts',{0})", hidTM_Products.XDataBind);
         if (GetBPstation().Equals("A"))
         {
             hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
@@ -255,7 +257,7 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                    <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
+                                    <uc3:ucFileDownload ID="ucFileOfficalDownload" runat="server"></uc3:ucFileDownload>
                                     <aspxform:XTextBox ID="hidTM_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                                 </td>
