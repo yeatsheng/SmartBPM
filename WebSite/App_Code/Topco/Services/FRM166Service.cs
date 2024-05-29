@@ -191,7 +191,7 @@ public class FRM166Service
             try
             {
                 ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM166.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM166.PT_OfficalDocName, PT_OfficalDocFileID=formData.FRM166.PT_OfficalDocFileID, Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM166.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM166.PT_OfficalDocName, PT_OfficalDocFileID=formData.FRM166.PT_OfficalDocFileID, PT_ApplyCaseNo=formData.FRM166.PT_ApplyCaseNo, Time = now.ToString("yyyy-MM-dd HH:mm:ss") };
 
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName,PT_ManualFileID) 
                                             values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'官方意見書',@IPR_ID,@PT_OfficalDocName,@PT_OfficalDocFileID)"), sqlParams);
@@ -199,6 +199,7 @@ public class FRM166Service
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
                                             values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'166',@FormInstID,@IPR_ID)"), sqlParams);
 
+                ee.Execute(string.Format(@"update [TOPCO_CONTRACT].[dbo].[IPR_MAIN] set ApplyCaseNo=@PT_ApplyCaseNo where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID"), sqlParams);
                 ee.Commit();
                 return "true";
             }
