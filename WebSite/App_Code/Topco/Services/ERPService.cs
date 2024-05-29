@@ -25,11 +25,7 @@ public class ERPService
         _logSrv = new LogService();
         _commonSrv = new CommonService();
 
-        PageLangs = _commonSrv.GetLangText(string.Empty, string.Empty, new LangQueryModel
-        {
-            PageName = PageName,
-            Lang = lang,
-        });
+        PageLangs = GetPageLangs(lang);
     }
     /// <summary>
     /// 取得部門資訊
@@ -68,34 +64,38 @@ public class ERPService
     /// <returns></returns>
     public EmpInfoModel GetEmpInfo(string cocode, string empno)
     {
-        if (string.IsNullOrEmpty(cocode) || string.IsNullOrEmpty(empno)) return new EmpInfoModel();
+        var result = GetEmpInfos(cocode, new List<string> { empno });
+
+        return result.FirstOrDefault() ?? new EmpInfoModel();
+    }
+    public IEnumerable<EmpInfoModel> GetEmpInfos(string cocode, List<string> empnos)
+    {
+        if (empnos == null || !empnos.Any()) return new List<EmpInfoModel>();
 
         try
         {
-            var sql = @"
+            var sql = string.Format(@"
                 select a.*,b.deptnamec,b.deptnamee,d.telephone
                 from DCD003 a 
                 left join DCD002 b on a.COCODE = b.COCODE and a.DEPTNO = b.DEPTNO
                 left join DHR008 d on a.cocode = d.cocode and d.location = a.location
-                where a.COCODE=:COCODE and a.EMPNO=:EMPNO
-            ";
+                where a.COCODE=:COCODE and a.EMPNO in ({0})
+            ", string.Join(",", empnos.Select(x => string.Format("'{0}'", x))));
             var sqlParams = new
             {
-                COCODE = cocode,
-                EMPNO = empno
+                COCODE = cocode
             };
 
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode: cocode))
             {
-                var data = ee.Query<EmpInfoModel>(sql,sqlParams);
-                if (data.Any()) return data.FirstOrDefault();
+                return ee.Query<EmpInfoModel>(sql, sqlParams);                
             }
         }
         catch (Exception ex)
         {
-            _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},empno:{1}", cocode, empno));
+            _logSrv.Log(LogLevel.Information, ex, string.Format("cocode:{0},empno:{1}", cocode, string.Join(",", empnos)));
         }
-        return new EmpInfoModel();
+        return new List<EmpInfoModel>();
     }
 
     /// <summary>
@@ -129,54 +129,50 @@ public class ERPService
     /// </summary>
     /// <param name="add_cause">請購目的</param>
     /// <returns>請購目的中文說明</returns>
-    public string GetAddCause(string add_cause, string lang = "")
+    public string GetAddCause(string add_cause)
     {
         if (string.IsNullOrEmpty(add_cause)) return string.Empty;
-
-        var langs = GetPageLangs(lang);
 
         switch (add_cause)
         {
             case "M":
             default:
-                return langs.Get("InventoryCurrent", "庫存-現品");
+                return PageLangs.Get("InventoryCurrent", "庫存-現品");
             case "R":
-                return langs.Get("ActualGoodsProcessing", "現品加工");
+                return PageLangs.Get("ActualGoodsProcessing", "現品加工");
             case "B":
-                return langs.Get("RepairProductProcessing", "修理品加工");
+                return PageLangs.Get("RepairProductProcessing", "修理品加工");
             case "S":
-                return langs.Get("GeneralAffairs", "庶務類");
+                return PageLangs.Get("GeneralAffairs", "庶務類");
             case "C":
-                return langs.Get("ContractAffairs", "合約類");
+                return PageLangs.Get("ContractAffairs", "合約類");
             case "A":
-                return langs.Get("FixedAssets", "固定資產類");
+                return PageLangs.Get("FixedAssets", "固定資產類");
             case "L":
-                return langs.Get("ListedAssets", "列管資產類");
+                return PageLangs.Get("ListedAssets", "列管資產類");
             case "I":
-                return langs.Get("Software", "軟體類");
+                return PageLangs.Get("Software", "軟體類");
             case "F":
-                return langs.Get("RequestSample", "樣品申請");
+                return PageLangs.Get("RequestSample", "樣品申請");
             case "G":
-                return langs.Get("GeneralAffairsMaterials", "庶務材料類");
+                return PageLangs.Get("GeneralAffairsMaterials", "庶務材料類");
             case "W":
-                return langs.Get("WelfareCommittee", "福委會");
+                return PageLangs.Get("WelfareCommittee", "福委會");
             case "4":
-                return langs.Get("OperationalConsumables", "營運耗材");
+                return PageLangs.Get("OperationalConsumables", "營運耗材");
         }
     }
     /// <summary>
     /// 取得請、採購"國內/外請購"中文說明 080805 Aly
     /// </summary>
-    public string GetPUType(string pu_type, string lang = "")
+    public string GetPUType(string pu_type)
     {
-        var langs = GetPageLangs(lang);
-
         switch (pu_type)
         {
             case "0":
-                return langs.Get("DomesticRequisition", "國內請購");
+                return PageLangs.Get("DomesticRequisition", "國內請購");
             case "1":
-                return langs.Get("ForeignRequisition", "國外請購");
+                return PageLangs.Get("ForeignRequisition", "國外請購");
             default:
                 return string.Empty;
         }
@@ -184,16 +180,14 @@ public class ERPService
     /// <summary>
     /// 取得請、採購"是/否"中文說明 080805 Aly
     /// </summary>
-    public string GetYesOrNo(string yn, string lang = "")
+    public string GetYesOrNo(string yn)
     {
-        var langs = GetPageLangs(lang);
-
         switch (yn)
         {
             case "N":
-                return langs.Get("No", "No (否)");
+                return PageLangs.Get("No", "No (否)");
             case "Y":
-                return langs.Get("Yes", "Yes(是)");
+                return PageLangs.Get("Yes", "Yes(是)");
             default:
                 return string.Empty;
         }
@@ -202,16 +196,14 @@ public class ERPService
     /// <summary>
     /// 取得請、採購"交貨方式"中文說明 080805 Aly
     /// </summary>
-    public string GetDeliveryType(string deliveryType, string lang = "")
+    public string GetDeliveryType(string deliveryType)
     {
-        var langs = GetPageLangs(lang);
-
         switch (deliveryType)
         {
             case "0":
-                return langs.Get("DesignatedDeliveryDate", "指定交期");
+                return PageLangs.Get("DesignatedDeliveryDate", "指定交期");
             case "1":
-                return langs.Get("DeliveryInBatches", "分批交貨");
+                return PageLangs.Get("DeliveryInBatches", "分批交貨");
             default:
                 return string.Empty;
         }
@@ -242,7 +234,8 @@ public class ERPService
 
     private Dictionary<string, string> GetPageLangs(string lang)
     {
-        if (string.IsNullOrEmpty(lang)) return PageLangs;
+        if (string.IsNullOrEmpty(lang)) return new Dictionary<string, string>();
+        if (lang == "zh_TW") return new Dictionary<string, string>();
 
         return _commonSrv.GetLangText(string.Empty, string.Empty, new LangQueryModel
         {
