@@ -77,6 +77,19 @@ public class FRM106Service
             return result != null ? result.ToString() : "";
         }
     }
+    //20240529新增負責業務部門為階層主管使用
+    public string GetSalesmanDeptNo(string empno, string cocode)
+    {
+        var sql = string.Format(@"
+                    select d003.deptno from dcd003$master d003 where d003.empno='{0}' and cocode='{1}'
+", empno, cocode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "";
+        }
+    }
 
     //綁定立案人(撈取申請人所有下屬)
     public DataTable GetFiler(string empno, string cocode)
@@ -321,6 +334,7 @@ GROUP BY FormInstID
         string lastInsertedCode = null; // 在方法的開頭定義
         string ContractRequirementId = formData.FRM106.ContractRequirementId;
         string ContractTypeIdVal = formData.FRM106.ContractTypeId;
+        string val11 = formData.FRM106.SalesmanDeptNo;
 
         var titleVal = "";
         if (ContractTypeIdVal == "K")//避免需求選擇3(既有合約不接續案號)+文件選擇保密合約時無法寫入"保密"字樣到[CONTRACT_CONTRACT]Title
@@ -353,8 +367,9 @@ GROUP BY FormInstID
                 Object = objectList,
                 CurrentVersion = "1",
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
-                ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                ApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName,
+                //ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
+                ApplyDeptNo = formData.FRM106.SalesmanDeptNo,
+                ApplyDeptName = formData.FRM106.SalesmanDeptABBV,
                 ApplyUser = formData.FRM106.SalesmanEmpNo,
                 ApplyUserName = formData.FRM106.SalesmanEmpName,
                 LegalTaker = formData.FRM106.LegalEmpNo,

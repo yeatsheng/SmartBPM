@@ -9,6 +9,7 @@ public class FRM106
     public string SalesmanEmpNo { get; set; }
     public string SalesmanEmpName { get; set; }
     public string SalesmanDeptNo { get; set; }
+    public string SalesmanDeptABBV { get; set; }
     
     public string ContractName { get; set; }
     public string LegalEmpNo { get; set; }

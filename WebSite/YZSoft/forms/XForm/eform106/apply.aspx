@@ -39,8 +39,8 @@
         var cocode = LoginUser.CoCode;
         var cocodeName = LoginUser.CoAbbv;
         var formData = GetFormData<Form106Data>();
-        txtSalesmanDeptNo.Visible = false;//20240529新增
-
+        //txtSalesmanDeptNo.Visible = false;//20240529新增
+        //txtSalesmanDeptABBV.Visible = false;//20240529新增
 
         //var val44 = formData.APP_EFORM_COMMON.Folio;
         //hfFolio.Value = val44;
@@ -68,7 +68,7 @@
         rblContractTargetId.XDataBind = rblContractTargetId.GetBPMBindingString(masterTable);//標的
         hidContractTarget.XDataBind = hidContractTarget.GetBPMBindingString(masterTable);
         txtContractTarget_OtherDesc.XDataBind = txtContractTarget_OtherDesc.GetBPMBindingString(masterTable);
-        
+
         //20240523新增判斷不讓被退件重送表單的發單人執行js
         if (bpStation.Equals("")){//新發單
             if (Request["tid"] == null){//非退件
@@ -77,7 +77,7 @@
             }
         }
 
-        
+
         //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);//20240215新曾
         hidOurSideItem.HiddenExpress = string.Format("javascript('OurSideItemIdValueChange',{0})", chkOurSideItemId.XDataBind);
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
@@ -98,7 +98,8 @@
         //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
-        txtSalesmanDeptNo.XDataBind = txtSalesmanDeptNo.GetBPMBindingString(masterTable);//20240529新增
+        hidSalesmanDeptNo.XDataBind = hidSalesmanDeptNo.GetBPMBindingString(masterTable);//20240529新增
+        hidSalesmanDeptABBV.XDataBind = hidSalesmanDeptABBV.GetBPMBindingString(masterTable);
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
         atcLegalEmpNo.XDataBindValue = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpNo");
@@ -155,10 +156,10 @@
         {
             //退件需求選擇3沒有隱藏下面單號欄位，觸發才隱藏
             //hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdValue',{0})", rblContractRequirementId.XDataBind);
-            
+
             //20240523退件重送申請人關卡
             hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdUSEReturn',{0})", rblContractRequirementId.XDataBind);
-      
+
         }
 
         //（1 + B）區塊
@@ -571,6 +572,7 @@
 
             var extnoVal = srv.GetExtNo(LoginUser.UserID,LoginUser.CoCode);
             txtSalesmanExtNo.Text = extnoVal;
+
             //需求區塊
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
@@ -604,7 +606,7 @@
                     lblFilerNo.Visible = false;
                     atcFilerNo.Visible = false;
 
-                    
+
 
                 }
 
@@ -653,7 +655,7 @@
                 atcFilerNo.Enabled = false;
                 // CaseNumber.Visible = true;
                 lblContractUseTimes.Visible = true;
-                
+
                 PageInit(srv);
             }
             if (ContractRequirementId == "3" || ContractRequirementId == "1")
@@ -998,7 +1000,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240529002"></script>
+    <script src="../../scripts/eForm/eform106.js?20240529003"></script>
 
     <style>
         .XLabel46Style {
@@ -1467,7 +1469,8 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="txtSalesmanDeptNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSalesmanDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSalesmanDeptABBV" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             
                         </div>
                     </div>

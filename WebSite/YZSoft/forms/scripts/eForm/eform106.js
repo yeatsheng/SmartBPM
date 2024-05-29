@@ -146,6 +146,11 @@ function applyDoTransaction(data) {
     var hfContractCode = $("#hfContractCode").val();
     if (hfContractCode == "") {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=ContractCodeDoTransaction', data['FormData']);
+        if (bpStation == "") {//只有第一關卡會選擇負責業務，此時寫入即可否則會寫入空值?
+            TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
+            TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
+        }
+        
     }
     
 
@@ -158,6 +163,8 @@ function applyDoTransaction(data) {
 
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
+    
+    
     //可以加一個是退件在寫入一次欄位內人員
     var tid = $("#hfDataTid").val();
     if (tid != "" && tid != undefined) {
@@ -3060,6 +3067,18 @@ function ContractRequirementIdUSEReturn(val, e, target) {
     debugger;
     var bpStation = $("#hfBpStation").val();
     var hfDataTid = $("#hfDataTid").val();
+    //20240529新增
+    const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+
+    // 判断元素是否有值
+    if (lblContractUseTimes.textContent.trim() !== '') {
+        // 获取元素的文本内容
+        const textContent = lblContractUseTimes.textContent;
+
+        // 在有值的情况下，添加 [] 并重新设置文本值
+        lblContractUseTimes.textContent = `[${textContent}]`;
+    }
+
     if (val == "2") {//既有合約
         // 获取具有 id 为 "lblContractUseTimes" 的元素
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
@@ -5401,6 +5420,9 @@ function atcLegalEmpNoOnChange(e, row, text) {
     TOPCO.showLoading();
 }
 
+// 全局变量存储 deptno 的值
+var globalSalesmanDeptnoValue = '';
+var globalSalesmanDEPTABBVValue = '';
 function atcSalesmanEmpNoOnChange(e, row, text) {
     debugger;
     if (typeof row === 'undefined') {
@@ -5411,13 +5433,16 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     var ext_no = row.EXT_NO;
     var empno = row.EMPNO;
     var deptno = row.DEPTNO;
-
+    var deptabbv = row.DEPTABBV;
+    globalSalesmanDeptnoValue = deptno; // 存储 deptno 的值
+    globalSalesmanDEPTABBVValue = deptabbv;
     //$('#txtSalesmanExtNo input').val(ext_no);
 
     $('#txtSalesmanExtNo input').val(ext_no);
     // 隐藏元素并设置值
     $('#txtSalesmanDeptNo input').val(deptno);
     //$('#txtSalesmanDeptNo input').val(deptno).parent().hide();
+
 
     TOPCO.showLoading();
     $.ajax({
