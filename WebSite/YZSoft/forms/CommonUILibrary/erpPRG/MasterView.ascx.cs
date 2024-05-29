@@ -63,11 +63,10 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
             lblDoc_DeptName.Text = LoginUser.Language == "en_US" ? deptInfo.DEPTNAMEE : deptInfo.DEPTNAMEC;
         }
 
+        if (!string.IsNullOrEmpty(masterData.COLOR_MEMO))
+            lblCHECKLIST.Text = string.Format("<a href=\"/WebRoot/Approve/PRG_CHECKLIST_Approve.aspx?doc_type=PRG&FormInstSN={0}&cocode={1}\" target=\"_self\" style=\"text-decoration:underline;color:Blue\">{0}</a>", masterData.DOC_NO, masterData.COCODE);
+
         var userInfos = _erpSrv.GetEmpInfos(masterData.COCODE, new List<string> { masterData.INV_EMPNO, masterData.CHECK_EMPNO, masterData.ADD_EMPNO, masterData.REQ_EMPNO, masterData.SIGN_EMPNO });
-
-        var invUserInfo = userInfos.FirstOrDefault(x=>x.EMPNO ==masterData.INV_EMPNO) ?? new EmpInfoModel();
-        lblINV_EMPNO.Text = LoginUser.Language == "en_US" ? invUserInfo.EMPNAMEE_WITH_EMPNO : invUserInfo.EMPNAMEC_WITH_EMPNO;
-
         var chkUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.CHECK_EMPNO) ?? new EmpInfoModel();
         lblCHECK_EMPNO.Text = LoginUser.Language == "en_US" ? chkUserInfo.EMPNAMEE_WITH_EMPNO : chkUserInfo.EMPNAMEC_WITH_EMPNO;
 
@@ -93,7 +92,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
     private void BindDetailData()
     {
         var sql = @"
-            SELECT a.doc_seq, a.itemno, c.abbv_e,c.abbv_c,a.qty, a.qty1, a.memo1, a.memo2, a.curramt1, a.cust_pono, a.pd_date, a.currprice1,a.exunit
+            SELECT a.doc_seq, a.itemno, c.abbv_e,c.abbv_c,a.qty, a.qty1, a.memo1, a.memo2, a.curramt1, a.cust_pono, a.pd_date, a.currprice1, a.exunit, a.suno_memo
             FROM DPU152 a
             LEFT JOIN DCD101 c ON a.cocode=c.cocode AND a.suno=c.cuno
             WHERE a.cocode =:cocode AND a.req_serino =:forminstid
@@ -119,7 +118,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
 
         if (rowData == null) return;
 
-        rowData.ABBV = LoginUser.Language == "en_US" ? rowData.ABBV_E : rowData.ABBV_C;
+        rowData.ABBV = LoginUser.Language == "en_US" ? rowData.ABBV_E : (string.IsNullOrEmpty(rowData.ABBV_C) ? rowData.SUNO_MEMO : rowData.ABBV_C);
         rowData.CURRAMT1 = rowData.CURRAMT1.ToDecimal().FormatDecimal(_erpSrv.GetDecimalPoint(lblCURR.Text));
         rowData.CURRPRICE1 = rowData.CURRPRICE1.ToDecimal().FormatDecimal(_erpSrv.GetDecimalPoint(lblCURR.Text));
         rowData.PD_DATE = rowData.PD_DATE.FormatDateDisplay();

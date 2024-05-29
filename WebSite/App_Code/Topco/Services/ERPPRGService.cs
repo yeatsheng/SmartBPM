@@ -256,13 +256,14 @@ public class ERPPRGService : TriggerEvent
     /// <returns></returns>
     public bool UpdateDPUSignEmpno(ERPPRG model)
     {
-        var sql = "update DPU151 set sign_empno=:sign_empno where cocode=:cocode and doc_no=:doc_no and doc_type=:doc_type";
+        var sql = "update DPU151 set sign_empno=:sign_empno, color_memo=:color_memo where cocode=:cocode and doc_no=:doc_no and doc_type=:doc_type";
         var sqlParams = new
         {
             cocode = model.Cocode,
             doc_no = model.FormInstID,
             doc_type = model.DocType,
-            sign_empno = model.DestinationUserE
+            sign_empno = model.DestinationUserE,
+            color_memo = model.FormInstID
         };
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, model.Cocode))
