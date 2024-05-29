@@ -3070,7 +3070,7 @@ function ContractRequirementIdUSEReturn(val, e, target) {
     //20240529新增
     const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-    // 判断元素是否有值
+    // 判断元素是否有值加[]
     if (lblContractUseTimes.textContent.trim() !== '') {
         // 获取元素的文本内容
         const textContent = lblContractUseTimes.textContent;
@@ -3079,19 +3079,19 @@ function ContractRequirementIdUSEReturn(val, e, target) {
         lblContractUseTimes.textContent = `[${textContent}]`;
     }
 
-    if (val == "2") {//既有合約
-        // 获取具有 id 为 "lblContractUseTimes" 的元素
-        const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+    //if (val == "2") {//既有合約
+    //    // 获取具有 id 为 "lblContractUseTimes" 的元素
+    //    const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-        // 判断元素是否有值
-        if (lblContractUseTimes.textContent.trim() !== '') {
-            // 获取元素的文本内容
-            const textContent = lblContractUseTimes.textContent;
+    //    // 判断元素是否有值
+    //    if (lblContractUseTimes.textContent.trim() !== '') {
+    //        // 获取元素的文本内容
+    //        const textContent = lblContractUseTimes.textContent;
 
-            // 在有值的情况下，添加 [] 并重新设置文本值
-            lblContractUseTimes.textContent = `[${textContent}]`;
-        }
-    }
+    //        // 在有值的情况下，添加 [] 并重新设置文本值
+    //        lblContractUseTimes.textContent = `[${textContent}]`;
+    //    }
+    //}
 
     if (bpStation == '' && hfDataTid != '') {//需求-20240523退件重送申請人關卡
         if (val == "2") {//既有合約
@@ -3133,17 +3133,17 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             //document.getElementById("lblContractUseTimes").style.display = "none";
 
 
-            // 获取具有 id 为 "lblContractUseTimes" 的元素
-            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
+            //// 获取具有 id 为 "lblContractUseTimes" 的元素
+            //const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-            // 判断元素是否有值
-            if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
-                const textContent = lblContractUseTimes.textContent;
+            //// 判断元素是否有值
+            //if (lblContractUseTimes.textContent.trim() !== '') {
+            //    // 获取元素的文本内容
+            //    const textContent = lblContractUseTimes.textContent;
 
-                // 在有值的情况下，添加 [] 并重新设置文本值
-                lblContractUseTimes.textContent = `[${textContent}]`;
-            }
+            //    // 在有值的情况下，添加 [] 并重新设置文本值
+            //    lblContractUseTimes.textContent = `[${textContent}]`;
+            //}
 
         }
     }
@@ -5564,6 +5564,31 @@ function fillCosignUsers() {
     // 將 JSON 字串設定為 <textarea> 的值
     //textareaElement.value = result.cosignusers;
 
+
+}
+
+function lockReadOnlyEnableFileUpload() {
+    //20240529新增退件唯獨但啟用附加檔案
+    debugger;
+    // 遍歷頁面上的所有按鈕，排除ID包含"_XButton"的按鈕
+    document.querySelectorAll('button:not([id*="XButton"])').forEach(function (button) {
+        // 將每個按鈕的disabled屬性設置為true
+        button.disabled = false;
+    });
+
+    // 遍歷頁面上的所有表單元素
+    document.querySelectorAll('input, textarea, select').forEach(function (element) {
+        // 檢查元素是否不是附加檔案的元素
+        if (!element.closest('#divFormFileUpload')) {//避開附件按鈕
+            // 如果不是，將其disabled屬性設置為true
+            element.disabled = true;
+        }
+    });
+
+    //// 如果需要，你還可以禁用所有按鈕，以防止用戶點擊它們
+    //document.querySelectorAll('button').forEach(function (button) {
+    //    button.disabled = true;
+    //});
 
 }
 

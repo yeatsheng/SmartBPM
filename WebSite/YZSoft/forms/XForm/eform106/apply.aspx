@@ -3629,21 +3629,18 @@
             //    return folioValInsert(data);
 
             //};
-            TOPCO.FnsReady.push(function () {//退件
+            TOPCO.FnsReady.push(function (data) {//退件
                 debugger;
+                lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
                 atcSelectEmpnoOnChange();
-                TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-                //1211新增
-                //$('input').attr('disabled', false);//解除退件後唯獨的新增附件
-                $('#ext-element-207').prop('disabled', false);//解除退件後唯獨的新增附件指定207
-
+                
                 fillCosignUsers();//抓會簽
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
                 getCosignUsers();//取得當前會簽人員資料
-                
-             
+
             });
         </script>
 </body>
