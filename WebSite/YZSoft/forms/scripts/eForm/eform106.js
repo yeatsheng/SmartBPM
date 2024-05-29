@@ -61,13 +61,11 @@ $(document).ready(function () {
     }
 
     TOPCO.FnAfterRecedeApply = function (data) {
-        debugger;
         //退件給申請人事件
         //寫主旨
         return folioValInsert(data); //這時候觸發已經被蓋過
     }
     TOPCO.FnAfterRecedeOther = function (data) {//指定退件人事件
-        debugger;
         //退件給申請人事件
         //寫主旨
         return folioValInsert(data);
@@ -76,7 +74,6 @@ $(document).ready(function () {
 });
 
 function folioValInsert(data) {
-    debugger;
     TOPCO.tempData = data;
 
     //點選退件後執行已經更新主旨
@@ -160,7 +157,7 @@ function applyDoTransaction(data) {
     }
 
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
-    debugger;
+
     //可以加一個是退件在寫入一次欄位內人員
     var tid = $("#hfDataTid").val();
     if (tid != "" && tid != undefined) {
@@ -168,7 +165,7 @@ function applyDoTransaction(data) {
     } else {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
-    debugger;
+
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
 
@@ -297,6 +294,7 @@ function applyDoTransaction(data) {
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', frm106['SalesmanDeptNo']);
 
     if (ContractTypeId == "K") {//保密合約
         TOPCO.setFormValue('FRM106', 'ContractType', valueText["ConfidentialValueText"]);//保密合約改'保密'
@@ -348,7 +346,6 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
 
         //申請人非負責業務送單時將負責業務加入第一位會簽人員
-        debugger;
         //var applyEmpno = YZSoft.LoginUser.Account;
         if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
             TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
@@ -364,11 +361,11 @@ function applyDoTransaction(data) {
     //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
     var ContractRequirementId = frm106['ContractRequirementId'];
     if (ContractRequirementId == "1" || ContractRequirementId == "3") {
-        debugger;
+
         var space = "";
         TOPCO.setFormValue('FRM106', 'FilerNo', space);
         TOPCO.setFormValue('FRM106', 'FilerName', space);
-        debugger;
+
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
         // 判断元素是否存在
@@ -382,7 +379,6 @@ function applyDoTransaction(data) {
             if (match) {
                 // 获取匹配到的值
                 const valueInsideBrackets = match[1];
-                debugger;
                 // 将值设置到指定字段中
                 TOPCO.setFormValue('FRM106', 'ContractUseTimes', valueInsideBrackets);
                 //除存案號
@@ -470,8 +466,6 @@ function approveDoTransaction(data,action) {
     //}
 
     //20240528approve寫入欄位值
-
-    debugger;
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
 
@@ -3493,7 +3487,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
 }
 
 function ContractTypeIdValueChange(val, e, target) {
-    debugger;
     if (val == "NOTK") {
         $('#rblContractTargetId_1 input').attr('disabled', false);
         $('#rblContractTargetId_2 input').attr('disabled', false);
@@ -4478,7 +4471,6 @@ function CommAgencyTaxCommIdValueChange(val, e, target) {
     return true;
 }
 function ProcurementOrOEMDeliveryDateIdValueChange(val, e, target) {
-    debugger;
     if (val == "1") {
         $('#txtProcurementOrOEMDeliveryDate_OtherDesc input').attr('disabled', true);
         document.getElementById("txtProcurementOrOEMDeliveryDate_OtherDesc").style.display = "block";
@@ -5410,6 +5402,7 @@ function atcLegalEmpNoOnChange(e, row, text) {
 }
 
 function atcSalesmanEmpNoOnChange(e, row, text) {
+    debugger;
     if (typeof row === 'undefined') {
         // row 为 undefined 的处理逻辑
         valueText["errorSalesmanEmpNoOnChangeValue"];
@@ -5417,8 +5410,14 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     }
     var ext_no = row.EXT_NO;
     var empno = row.EMPNO;
+    var deptno = row.DEPTNO;
+
+    //$('#txtSalesmanExtNo input').val(ext_no);
 
     $('#txtSalesmanExtNo input').val(ext_no);
+    // 隐藏元素并设置值
+    $('#txtSalesmanDeptNo input').val(deptno);
+    //$('#txtSalesmanDeptNo input').val(deptno).parent().hide();
 
     TOPCO.showLoading();
     $.ajax({
@@ -5462,6 +5461,7 @@ function atcSelectEmpnoOnChange(e, row, text) {
 
 
 function atcContractCodeOnChange(e, row, text) {
+    debugger;
     var ContractCode = row.CONTRACTCODE;
     var ContractName = row.CONTRACTNAME;
     var COCODE = row.COCODE;
@@ -5469,7 +5469,9 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNO = row.SALESMANEMPNO;
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
+    var SalesmanEmpNo = row.SalesmanEmpNo;
 
+    
     if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
     else COCODE = row.COCODE;
 
@@ -5478,7 +5480,8 @@ function atcContractCodeOnChange(e, row, text) {
     /*$('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);*/
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
-
+    $('#txtSalesmanEmpNo input').val(SalesmanEmpNo);
+    
     var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
 
     sendAjaxRequest(url, ajaxCallback);
@@ -5508,7 +5511,7 @@ function sendAjaxRequest(url, callback) {
 }
 
 function fillCosignUsers() {
-    debugger;
+
     var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
     macCoSignText.disabled = false;
 

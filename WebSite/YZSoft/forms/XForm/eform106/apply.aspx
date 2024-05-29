@@ -39,6 +39,8 @@
         var cocode = LoginUser.CoCode;
         var cocodeName = LoginUser.CoAbbv;
         var formData = GetFormData<Form106Data>();
+        txtSalesmanDeptNo.Visible = false;//20240529新增
+
 
         //var val44 = formData.APP_EFORM_COMMON.Folio;
         //hfFolio.Value = val44;
@@ -96,6 +98,7 @@
         //atcSalesmanEmpNo.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
+        txtSalesmanDeptNo.XDataBind = txtSalesmanDeptNo.GetBPMBindingString(masterTable);//20240529新增
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
         atcLegalEmpNo.XDataBindValue = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpNo");
@@ -995,7 +998,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240527004"></script>
+    <script src="../../scripts/eForm/eform106.js?20240529002"></script>
 
     <style>
         .XLabel46Style {
@@ -1464,6 +1467,8 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtSalesmanExtNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtSalesmanDeptNo" runat="server" Style="width: 90px" ReadOnly="true"></aspxform:XTextBox>
+                            
                         </div>
                     </div>
         
@@ -3607,6 +3612,7 @@
             });
 
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 return applyDoTransaction(data);
             }
 
