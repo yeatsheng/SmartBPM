@@ -5570,11 +5570,16 @@ function fillCosignUsers() {
 function lockReadOnlyEnableFileUpload() {
     //20240529新增退件唯獨但啟用附加檔案
     debugger;
-    // 遍歷頁面上的所有按鈕，排除ID包含"_XButton"的按鈕
+    // 遍歷頁面上的所有按鈕，排除ID包含"_XButton"的按鈕(重送、刪除、回收件夾)
     document.querySelectorAll('button:not([id*="XButton"])').forEach(function (button) {
         // 將每個按鈕的disabled屬性設置為true
         button.disabled = false;
     });
+    // d1明細的新增刪除
+    document.querySelectorAll('.btn-secondary').forEach(function (button) {
+        button.disabled = true;
+    });
+
 
     // 遍歷頁面上的所有表單元素
     document.querySelectorAll('input, textarea, select').forEach(function (element) {
