@@ -462,7 +462,8 @@ function setCValue(data) {
     }
     else {
         if (receivers.length != 0) {
-            var bprolename = $('#hidMisAdminBpRoleId input').val() == "ERP_MIS" ? "MIS2主管＿應用系統部" : "MIS3主管＿專案系統部";
+            var id = '#ddlForwardBpRole [value=\"' + frm031["MisAdminBpRoleId"] + '\"]';
+            var bprolename = $(id).text();
             TOPCO.setFormValue('FRM031', 'ForwardEmpNo', YZSoft.LoginUser.Account);
             TOPCO.setFormValue('FRM031', 'ForwardBpRoleName', bprolename);
         }

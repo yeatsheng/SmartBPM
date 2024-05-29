@@ -65,8 +65,6 @@ public class eForm038 : YZServiceHandler
                 ee.BeginTransaction();
                 try
                 {
-                    DeleteDBG(ee, formData);
-                    InsertDBG(ee, formData);
                     UpdateDMB005_StartDate(ee, formData);
                     ee.Commit();
                 }
@@ -91,7 +89,8 @@ public class eForm038 : YZServiceHandler
                 ee.BeginTransaction();
                 try
                 {
-                    UpdateDBG(ee, formData);
+                    DeleteDBG(ee, formData);
+                    InsertDBG(ee, formData);
                     UpdateDMB005_Status(ee, formData);
                     ee.Commit();
                 }
@@ -209,7 +208,7 @@ public class eForm038 : YZServiceHandler
             wt_face2 = formData.FRM038.Wt_face2,
             future = formData.FRM038.Future,
             serino = formData.APP_EFORM_COMMON.FormInstID,
-            status = "N",
+            status = "P",
             xuser = empno,
             xdate = DateTime.Now.ToString("yyyyMMdd"),
             xtime = DateTime.Now.ToString("HH:mm:ss")

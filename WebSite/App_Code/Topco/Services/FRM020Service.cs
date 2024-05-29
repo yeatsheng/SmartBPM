@@ -122,33 +122,29 @@ public class FRM020Service
         {
             var sqlParams = new { CoCode = cocode };
             var sql = string.Format(@"
-                          select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno,
-                                    case  when a.cocode='T' then 'T0000'  when a.cocode='Z' then 'Z0000'  when a.cocode='M' then 'M0000'  when a.cocode='H' then 'H0000'  when a.cocode='K' then 'K0000'  when a.cocode='L' then 'L0000'
-                                          when substr(a.g_deptno,1,2)='00' then 'A0000' when substr(a.g_deptno,1,2)='01' then '01000'  when substr(a.g_deptno,1,2)='02' then '02000' 
-                                          when substr(a.g_deptno,1,2)='03' then '03000' when substr(a.g_deptno,1,2)='04' then '04000' when substr(a.g_deptno,1,2)='05' then '05000' 
-                                          when substr(a.g_deptno,1,2)='06' then '06000' when substr(a.g_deptno,1,2)='07' then '07000' when substr(a.g_deptno,1,2)='08' then '08000' else '' end || ' ' ||
-                                    case  when a.cocode='T' then '上海崇誠' when a.cocode='Z' then '蘇州崇越' when a.cocode='M' then '敏盛' when a.cocode='H' then '建越' when a.cocode='K' then '冠越' 
-                                          when a.cocode='P' then '嘉益能源' when a.cocode='L' then '康寶生醫' when a.cocode='J07' then '安永生技'
-                                          when substr(a.g_deptno,1,2)='00' then '幕僚' when substr(a.g_deptno,1,2)='01' then '第一事業群' when substr(a.g_deptno,1,2)='02' then '第二事業群' 
-                                          when substr(a.g_deptno,1,2)='03' then '第三事業群' when substr(a.g_deptno,1,2)='04' then '環工事業群' when substr(a.g_deptno,1,2)='05' then '第五事業群' 
-                                          when substr(a.g_deptno,1,2)='06' then '第六事業群' when substr(a.g_deptno,1,2)='07' then '第能源事業群' when substr(a.g_deptno,1,2)='08' then '新事業群' 
-                                          else '' end || ' ' || a.deptno || ' ' || a.deptabbv as newFiled ,
-                                    case  when a.cocode='T' then 'T0000'  when a.cocode='Z' then 'Z0000'  when a.cocode='M' then 'M0000'  when a.cocode='H' then 'H0000'  when a.cocode='K' then 'K0000'  when a.cocode='L' then 'L0000'
-                                          when substr(a.g_deptno,1,2)='00' then 'A0000' when substr(a.g_deptno,1,2)='01' then '01000'  when substr(a.g_deptno,1,2)='02' then '02000' 
-                                          when substr(a.g_deptno,1,2)='03' then '03000' when substr(a.g_deptno,1,2)='04' then '04000' when substr(a.g_deptno,1,2)='05' then '05000' 
-                                          when substr(a.g_deptno,1,2)='06' then '06000' when substr(a.g_deptno,1,2)='07' then '07000' when substr(a.g_deptno,1,2)='08' then '08000' else '' end as GroupNo ,
-                                    case  when a.cocode='T' then '上海崇誠' when a.cocode='Z' then '蘇州崇越' when a.cocode='M' then '敏盛' when a.cocode='H' then '建越' 
-                                          when a.cocode='K' then '冠越' when a.cocode='P' then '嘉益能源' when a.cocode='L' then '康寶生醫' when a.cocode='J07' then '安永生技'
-                                          when substr(a.g_deptno,1,2)='00' then '幕僚' when substr(a.g_deptno,1,2)='01' then '第一事業群' when substr(a.g_deptno,1,2)='02' then '第二事業群' 
-                                          when substr(a.g_deptno,1,2)='03' then '第三事業群' when substr(a.g_deptno,1,2)='04' then '環工事業群' when substr(a.g_deptno,1,2)='05' then '第五事業群' 
-                                          when substr(a.g_deptno,1,2)='06' then '第六事業群' when substr(a.g_deptno,1,2)='07' then '第能源事業群' when substr(a.g_deptno,1,2)='08' then '新事業群' else '' end as GroupName
-                            from dcd002$master a,dcd003$master b 
-                            where a.COCODE=b.cocode and a.leader=b.EMPNO and a.cocode=:CoCode
-                            and a.status='1' and a.deptno<>'00000'  
-                            order by a.g_deptno
-
-
-                                ");
+                          select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno, a.g_deptno,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+                                      else nvl(to_char(c.deptno), '') end) || ' ' ||
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+                                      else nvl(to_char(c.deptabbv), '') end) || ' ' || a.deptno || ' ' || a.deptabbv as newFiled,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+                                      else nvl(to_char(c.deptno), '') end) as GroupNo,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+                                      else nvl(to_char(c.deptabbv), '') end) as GroupName
+                         from dcd002$master a
+                         inner join dcd003$master b on a.cocode = b.cocode and a.leader = b.EMPNO
+                         inner join dcd001$master d on a.cocode = d.cocode 
+                         left join 
+                         (
+                            select deptno, deptabbv from dcd002$master
+                            where dept_level  = '1' and status = '1' and cocode = :CoCode
+                         ) c on substr(c.deptno, 1, 2) = substr(a.g_deptno, 1, 2)
+                         where a.cocode = :CoCode and a.status = '1' and a.deptno <> '00000'   
+                         order by a.g_deptno");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 

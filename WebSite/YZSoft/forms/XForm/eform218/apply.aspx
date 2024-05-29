@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20231229002"></script>
+    <script src="../../scripts/eForm/eform218.js?20240327001"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -121,7 +121,8 @@
                                 <%=PageLangs.Get("EForm218_ym", "計薪年月")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtYM" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <%=PageLangs.Get("EForm218_YYYYMM", "(格式YYYYMM)")%>
                                 </div>
 
                             <div class="col-2 Title bg-gray">
@@ -226,7 +227,9 @@
                         <p class="ListText font-red" style="color:#831E16">
                             <%=PageLangs.Get("EForm218_caption_1", "1、選擇津貼/代扣款, 金額只需輸入正數, 代扣會自動轉換為扣項。")%>
                         </p>
-                        
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm218_caption_2", "2、本表單簽核節點：預設為申請人及其上一層主管，最後由計薪人員歸檔。若需其他長官簽核請務必加選會簽人員。")%>
+                        </p>
                             </div>
                     <div class="not007">
                         <p style="text-align: left">                           
@@ -268,16 +271,14 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            calculateTotal();
+            //calculateTotal();
             return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
             calculateTotal();
-		//表單載入後事件
-        if (rows.length === 0 && agent.findGridFromTableName('', 'FRM218_D1') !== undefined) agent.findGridFromTableName('', 'FRM218_D1').clearBlocks();
-
+		
         TOPCO.lockRejectForm();
 
         });
