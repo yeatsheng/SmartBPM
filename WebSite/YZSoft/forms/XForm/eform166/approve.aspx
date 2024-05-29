@@ -52,8 +52,7 @@
                 hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
                 hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
                 hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
-                attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
-                attFileID.Enabled = false;
+                hidPT_OfficalDocFileID.XDataBind = hidPT_OfficalDocFileID.GetBPMBindingString(masterTable);
 
                 tableD1.SetGridAttr(d1Table);
                 txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
@@ -84,6 +83,11 @@
                     IPR_ID = formData.FRM166.IPR_ID;
                     hidIPR_ID.Text = IPR_ID;
                 }
+                 if (formData != null && formData.FRM166.PT_OfficalDocFileID != "")
+                {
+                    ucFileOfficalDownload.Fileid = formData.FRM166.PT_OfficalDocFileID;
+                }
+
                 var DB165 = srv.GetAttach(CoCode, FormInstID);
                 if (DB165.Rows.Count > 0)
                 {
@@ -151,7 +155,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240524"></script>
+    <script src="../../scripts/eForm/eform166.js?20240530"></script>
 </head>
 <body>
     <form runat="server">
@@ -253,7 +257,7 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left">
-                                     <aspxform:XAttachments ID="attFileID" runat="server" Width="100%" ></aspxform:XAttachments>
+                                     <uc3:ucFileDownload ID="ucFileOfficalDownload" runat="server"></uc3:ucFileDownload>
                                      <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                                 </td>
@@ -411,6 +415,7 @@
 
 
                     </div>
+                     <aspxform:XTextBox ID="hidPT_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

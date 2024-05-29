@@ -42,6 +42,7 @@
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
 
+        hidPT_OfficalDocFileID.XDataBind = hidPT_OfficalDocFileID.GetBPMBindingString(masterTable);
         hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
         txtPT_AdminMemo.XDataBind = txtPT_AdminMemo.GetBPMBindingString(masterTable);
         ddlPT_ROCurrencyID.XDataBind = ddlPT_ROCurrencyID.GetBPMBindingString(masterTable);
@@ -49,7 +50,7 @@
         hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
-        attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
+        //attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
         txtPT_ApplyCaseNo.XDataBind= txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
         hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
@@ -62,7 +63,10 @@
         txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
         txtPT_ROother.XDataBind = txtPT_ROother.GetBPMBindingString(d1Table);
 
-        attFileID.HiddenExpress = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+        attFileID.XDataBind = attFileID.GetBPMBindingString(masterTable);
+        hidPT_OfficalDocName.Express = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+        hidPT_OfficalDocFileID.HiddenExpress = string.Format("javascript('FileUpdateShow1',{0})", hidPT_OfficalDocFileID.XDataBind);
+        hidPT_OfficalDocName.HiddenExpress = string.Format("javascript('FileUpdateShow2',{0})", hidPT_OfficalDocName.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
         var CoCode = "";
         var FormInstID = "";
@@ -127,6 +131,11 @@
             {
                 Patentdx1.Style["display"] = "block";
             }
+        }
+        var Opinion165 = srv.GetOpinion(CoCode, IPR_ID);
+        if (Opinion165.Rows.Count > 0)
+        {
+            ucFileOfficalDownload.Fileid= Opinion165.Rows[0]["PT_ManualFileID"].ToString();
         }
 
         var ROCurrency = srv.GetROCurrency();
@@ -197,7 +206,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240524"></script>
+    <script src="../../scripts/eForm/eform166.js?20240530"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -307,6 +316,7 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
+                                    <uc3:ucFileDownload ID="ucFileOfficalDownload" runat="server"></uc3:ucFileDownload>
                                      <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
                                      <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </td>
@@ -458,7 +468,7 @@
 
                     </div>
 
-
+                    <aspxform:XTextBox ID="hidPT_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

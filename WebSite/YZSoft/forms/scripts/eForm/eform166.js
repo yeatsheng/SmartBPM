@@ -368,26 +368,48 @@ function ReplyOptionChange(val, str, el) {
     }
 }
 function FileUpdate(data) {
-        var fileid = $("#attFileID").find("[uploadid]").attr("fileid");
-        var filename = $("#attFileID").find("[uploadid]").attr("filename");
-        if (typeof fileid == 'undefined') {
-            fileid = "";
-        }
-        if (typeof filename == 'undefined') {
-            filename = "";
-        }
-        data.FormData.FRM166.PT_OfficalDocFileID = fileid;
-        data.FormData.FRM166.PT_OfficalDocName = filename;
+    var fileid = $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid");
+    var filename = $("#attFileID").prev().prev().prev().find('a')[0].innerText;
+    if (typeof fileid == 'undefined') {
+        fileid = "";
+    }
+    if (typeof filename == 'undefined') {
+        filename = "";
+    }
+    data.FormData.FRM166.PT_OfficalDocFileID = fileid;
+    data.FormData.FRM166.PT_OfficalDocName = filename;
 }
-
 function FileUpdateShow(val, str, el) {
-    if (val != "") {
-        arr = val.split(';');
-        if (arr.length > 1) {
-            el.children[0].children[1].children[0].remove();
+    if ($("#attFileID a").length > 0) {
+        var fileName = $("#attFileID a")[0].innerText;
+        var fileId = $("#attFileID div[fileid]").attr('fileid');
+        if (fileName != "") {
+            var filelist = fileName.split("-");
+            $("#hidPT_OfficalDocFileID").val(fileId);
+            $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
+            $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
+            $("#attFileID").prev().prev().prev().find('a')[0].innerText = filelist[0];
+            $("#attFileID").find("[uploadid]").remove();
+            return filelist[0];
         }
     }
+
+
 }
+function FileUpdateShow1(val, str, el) {
+    var fileId = val;
+    if (fileId != "") {
+        $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
+        $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
+    }
+}
+function FileUpdateShow2(val, str, el) {
+    if (val != "") {
+        $("#attFileID").prev().prev().prev().find('a')[0].innerText = val;
+    }
+}
+
+
 function FormUrlShow(val, str, el) {
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
     $("#lblAttach").text($("#hidFormName input").val()); 

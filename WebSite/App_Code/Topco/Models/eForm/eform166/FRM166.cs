@@ -10,6 +10,7 @@
     public string PT_ApplyEmpName { get; set; }
     public string PT_ApplyCaseNo { get; set; }
     public string PT_AdminMemo { get; set; }
+    public string PT_OfficalDocFileID { get; set; }
     public string PT_OfficalDocName { get; set; }
     public string PT_ROCurrencyID { get; set; }
     public string PT_ROCurrency { get; set; }

@@ -119,6 +119,25 @@ public class FRM166Service
 
         return dt;
     }
+    /// <summary>
+    /// 取得 官方意見書資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetOpinion(string cocode, string ipr_id)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
+            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
+                                      where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID and FileTypeName=N'官方意見書' 
+                                        order by XDateTime desc");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dt;
+    }
 
     /// <summary>
     /// 取得申請人 資料
@@ -172,10 +191,10 @@ public class FRM166Service
             try
             {
                 ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM166.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM166.PT_OfficalDocName,Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, IPR_ID = formData.FRM166.IPR_ID, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, FormInstID = formData.APP_EFORM_COMMON.FormInstID, PT_OfficalDocName = formData.FRM166.PT_OfficalDocName, PT_OfficalDocFileID=formData.FRM166.PT_OfficalDocFileID, Time= now.ToString("yyyy-MM-dd HH:mm:ss") };
 
-                ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName) 
-                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'官方意見書',@IPR_ID,@PT_OfficalDocName)"), sqlParams);
+                ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FILE] (CoCode, XUser, XUserName, XDateTime, Category, FileTypeName, IPR_ID, FileName,PT_ManualFileID) 
+                                            values (@CoCode,@ApplyEmpNo,@ApplyEmpName,@Time,'PT',N'官方意見書',@IPR_ID,@PT_OfficalDocName,@PT_OfficalDocFileID)"), sqlParams);
                                               
                 ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
                                             values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'166',@FormInstID,@IPR_ID)"), sqlParams);
