@@ -53,7 +53,6 @@ function FinishHandle(tempData) {
     return true;
 }
 function validation(data) {
-    debugger;
     var result = true;
     var msg = '';
     var frm164 = data['FormData']['FRM164'];
@@ -368,8 +367,8 @@ function ReplyOptionChange(val, str, el) {
     }
 }
 function FileUpdate(data) {
-    var fileid = $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").attr("fileid");
-    var filename = $("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText;
+    var fileid = $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid");
+    var filename = $("#attFileID").prev().prev().prev().find('a')[0].innerText;
         if (typeof fileid == 'undefined') {
             fileid = "";
         }
@@ -381,27 +380,34 @@ function FileUpdate(data) {
 }
 
 function FileUpdateShow(val, str, el) {
-    debugger;
     if ($("#attFileID a").length > 0) {
         var fileName = $("#attFileID a")[0].innerText;
         var fileId = $("#attFileID div[fileid]").attr('fileid');
         if (fileName != "") {
             var filelist = fileName.split("-");
             $("#hidTM_OfficalDocFileID").val(fileId);
-            $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").attr("fileid", fileId);
-            $("div[name='attFileDownloadID']").eq(1).find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);           
-            $("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText = filelist[0];
-            //$("div[name='attFileDownloadID']").eq(1).children(0).children(1).children(0).attr("fileid", fileId);
-           // $("div[name='attFileDownloadID']").eq(1).children(0).children(1).children(0).children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid="+fileId);
-            //$("div[name='attFileDownloadID']").eq(1).find('a')[0].innerText = filelist[0];
-           // $("#attFileID")[0].children[0].children[1].children[0].remove();
+            $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
+            $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
+            $("#attFileID").prev().prev().prev().find('a')[0].innerText = filelist[0];         
             $("#attFileID").find("[uploadid]").remove();
             return fileName;
         }
     }
+   
     
 }
-
+function FileUpdateShow1(val, str, el) {
+    var fileId = val;
+    if (fileId != "") {
+        $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
+        $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
+    }
+}
+function FileUpdateShow2(val, str, el) {
+    if (val != "") {
+        $("#attFileID").prev().prev().prev().find('a')[0].innerText = val;
+    }
+}
 function TMProducts(text, e, target) {
     if (text != "") {
         text = text.toString();

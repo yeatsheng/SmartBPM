@@ -47,7 +47,6 @@
         hidAttachFRM163CoCode.XDataBind = hidAttachFRM163CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM163.XDataBind = hidAttachFRM163.GetBPMBindingString(masterTable);
         hidTM_ROCurrency.XDataBind = hidTM_ROCurrency.GetBPMBindingString(masterTable);
-       // attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "TM_OfficalDocFileID");
         hidTM_Products.XDataBind= hidTM_Products.GetBPMBindingString(masterTable);
         txtTM_ApplyCaseNo.XDataBind= txtTM_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
@@ -63,6 +62,8 @@
 
         attFileID.XDataBind = attFileID.GetBPMBindingString(masterTable);
         hidTM_OfficalDocName.Express = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
+        hidTM_OfficalDocFileID.HiddenExpress = string.Format("javascript('FileUpdateShow1',{0})", hidTM_OfficalDocFileID.XDataBind);
+        hidTM_OfficalDocName.HiddenExpress = string.Format("javascript('FileUpdateShow2',{0})", hidTM_OfficalDocName.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
 
         var CoCode = "";
@@ -131,9 +132,6 @@
          if (Opinion163.Rows.Count > 0)
          {
              ucFileOfficalDownload.Fileid= Opinion163.Rows[0]["TM_LogoFileID"].ToString();
-           //  hidTM_OfficalDocFileID.Text=Opinion163.Rows[0]["TM_LogoFileID"].ToString();
-           // hidTM_OfficalDocName.Text=Opinion163.Rows[0]["FileName"].ToString();
-            
          }
         var ROCurrency = srv.GetROCurrency();
         ddlTM_ROCurrencyID.Items.Add(new ListItem("", ""));
@@ -206,7 +204,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?202405241131122222221222312222221"></script>
+     <script src="../../scripts/eForm/eform164.js?20240529"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
