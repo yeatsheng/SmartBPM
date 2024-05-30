@@ -97,7 +97,7 @@ public class FRM036Service
                     result = GeteEasyFlowHistoryUsers(d1.DocType, d1.FormDocNo, formData.APP_EFORM_COMMON.ApplyEmpNo).ToList();                    
                 }
                 nextUsers = string.Join(";", result.ToArray());
-                OriSignUsers orisignuserslist = new OriSignUsers { FormInstID = d1.FormDocNo, EmpNo = nextUsers };
+                OriSignUsers orisignuserslist = new OriSignUsers { DocType = d1.DocType, FormInstID = d1.FormDocNo, EmpNo = nextUsers };
                 orisignuserslistall.Add(orisignuserslist);
             }
         }
@@ -1071,7 +1071,7 @@ public class FRM036Service
                 //任一項目回傳true，才顯示此筆明細資料，也就是下方原本遇到false加入的DocSeq，再遇到true就移除DocSeq
                 foreach (var d1 in formData.FRM036_D1)
                 {
-                    var isinerphistory = IsInHistory(formData.FRM036.OriSignUsersD, d1.FormDocNo, signempno);
+                    var isinerphistory = IsInHistory(formData.FRM036.SystemId, formData.FRM036.OriSignUsersD, d1.FormDocNo, signempno,d1.DocType);
                     //傳回false代表目前簽核人不是此表單簽核人
                     if (!isinerphistory)
                     {
@@ -1132,14 +1132,22 @@ public class FRM036Service
     /// <param name="docNo"></param>
     /// <param name="empno"></param>
     /// <returns></returns>
-    public bool IsInHistory(string orisignusersd, string docNo, string empno)
+    public bool IsInHistory(string systemId,string orisignusersd, string docNo, string empno,string doctype)
     {
         var result = false;
         var orisignusers = JsonConvert.DeserializeObject<OriSignUsers[]>(orisignusersd);
-        foreach(var item in orisignusers)
+        foreach (var item in orisignusers)
         {
-            if (docNo.Equals(item.FormInstID) && item.EmpNo.Contains(empno))
-                result = true;
+            if (new List<string> { "2", "4" }.Any(x => systemId == x))
+            {
+                if (docNo.Equals(item.FormInstID) && item.EmpNo.Contains(empno))
+                    result = true;
+            }
+            else
+            {
+                if (doctype.Equals(item.DocType) && docNo.Equals(item.FormInstID) && item.EmpNo.Contains(empno))
+                    result = true;
+            }
         }
         return result;
     }
@@ -2353,6 +2361,7 @@ class WorkTypes
 
 class OriSignUsers
 {
+    public string DocType { get; set; }
     public string FormInstID { get; set; }
     public string EmpNo { get; set; }
 }
