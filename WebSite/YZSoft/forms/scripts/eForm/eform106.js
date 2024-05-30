@@ -53,11 +53,17 @@ window.onload = function () {
 };
 
 $(document).ready(function () {
-
+    debugger;
+    //草稿
     var did = $("#hfTempDataDid").val();
     if (did != "" && did != undefined) {
 
         $("#div_ContractTarget").show();
+    }
+    //退件執行
+    var tid = $("#hfDataTid").val();
+    if (tid != "" && tid != undefined) {
+        lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
     }
 
     TOPCO.FnAfterRecedeApply = function (data) {
