@@ -27,7 +27,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
 
     protected void Page_Load(object sender, EventArgs e)
     {
-      
+
     }
 
     public override void DataBind()
@@ -47,7 +47,6 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
         lblPU_TYPE.Text = _erpSrv.GetPUType(masterData.PU_TYPE);
         lblCONT_YN.Text = _erpSrv.GetYesOrNo(masterData.CONT_YN);
         lblDELIVERY_TYPE.Text = _erpSrv.GetDeliveryType(masterData.DELIVERY_TYPE);
-        lblPROJ_NAME.Text = _erpSrv.GetProjnoName(masterData.COCODE, masterData.PROJNO);
 
         lblCURRAMT1.Text = masterData.CURRAMT1.HasValue
             ? string.Format("{0} {1}", masterData.CURR, masterData.CURRAMT1.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.CURR)))
@@ -64,25 +63,27 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
             lblDoc_DeptName.Text = LoginUser.Language == "en_US" ? deptInfo.DEPTNAMEE : deptInfo.DEPTNAMEC;
         }
 
-        var invUserInfo = _erpSrv.GetEmpInfo(masterData.COCODE, masterData.INV_EMPNO);
+        var userInfos = _erpSrv.GetEmpInfos(masterData.COCODE, new List<string> { masterData.INV_EMPNO, masterData.CHECK_EMPNO, masterData.ADD_EMPNO, masterData.REQ_EMPNO, masterData.SIGN_EMPNO });
+
+        var invUserInfo = userInfos.FirstOrDefault(x=>x.EMPNO ==masterData.INV_EMPNO) ?? new EmpInfoModel();
         lblINV_EMPNO.Text = LoginUser.Language == "en_US" ? invUserInfo.EMPNAMEE_WITH_EMPNO : invUserInfo.EMPNAMEC_WITH_EMPNO;
 
-        var chkUserInfo = _erpSrv.GetEmpInfo(masterData.COCODE, masterData.CHECK_EMPNO);
+        var chkUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.CHECK_EMPNO) ?? new EmpInfoModel();
         lblCHECK_EMPNO.Text = LoginUser.Language == "en_US" ? chkUserInfo.EMPNAMEE_WITH_EMPNO : chkUserInfo.EMPNAMEC_WITH_EMPNO;
 
-        var addUserInfo = _erpSrv.GetEmpInfo(masterData.COCODE, masterData.ADD_EMPNO);
+        var addUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.ADD_EMPNO) ?? new EmpInfoModel();
         lblADD_EMPNO.Text = LoginUser.Language == "en_US" ? addUserInfo.EMPNAMEE_WITH_EMPNO : addUserInfo.EMPNAMEC_WITH_EMPNO;
         lblADD_DEPTNO.Text = LoginUser.Language == "en_US" ? addUserInfo.DEPTNAMEE_WITH_DEPTNO : addUserInfo.DEPTNAMEC_WITH_DEPTNO;
         lblADD_TEL.Text = addUserInfo.TELEPHONE;
         lblADD_EXT_NO.Text = addUserInfo.EXT_NO;
 
-        var reqUserInfo = _erpSrv.GetEmpInfo(masterData.COCODE, masterData.REQ_EMPNO);
+        var reqUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.REQ_EMPNO) ?? new EmpInfoModel();
         lblREQ_EMPNO.Text = LoginUser.Language == "en_US" ? reqUserInfo.EMPNAMEE_WITH_EMPNO : reqUserInfo.EMPNAMEC_WITH_EMPNO;
         lblREQ_DEPTNO.Text = LoginUser.Language == "en_US" ? reqUserInfo.DEPTNAMEE_WITH_DEPTNO : reqUserInfo.DEPTNAMEC_WITH_DEPTNO;
         lblREQ_TEL.Text = reqUserInfo.TELEPHONE;
         lblREQ_EXT_NO.Text = reqUserInfo.EXT_NO;
 
-        var signUserInfo = _erpSrv.GetEmpInfo(masterData.COCODE, masterData.SIGN_EMPNO);
+        var signUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.SIGN_EMPNO) ?? new EmpInfoModel();
         lblSIGN_EMPNO.Text = LoginUser.Language == "en_US" ? signUserInfo.EMPNAMEE_WITH_EMPNO : signUserInfo.EMPNAMEC_WITH_EMPNO;
         lblSIGN_DEPTNO.Text = LoginUser.Language == "en_US" ? signUserInfo.DEPTNAMEE_WITH_DEPTNO : signUserInfo.DEPTNAMEC_WITH_DEPTNO;
         lblSIGN_TEL.Text = signUserInfo.TELEPHONE;
@@ -92,12 +93,11 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
     private void BindDetailData()
     {
         var sql = @"
-         SELECT a.doc_seq, a.itemno, c.abbv_e,c.abbv_c,a.qty, a.qty1, a.memo1, a.memo2, a.curramt1, a.cust_pono, a.pd_date, a.currprice1,
-            a.exunit, Get_Item_Stock_Qty(a.cocode, a.itemno, a.doc_deptno) as item_stock_qty
-        FROM DPU152 a
-        LEFT JOIN DCD101 c ON a.cocode=c.cocode AND a.suno=c.cuno
-        WHERE a.cocode =:cocode AND a.req_serino =:forminstid
-        ORDER BY a.doc_seq ASC
+            SELECT a.doc_seq, a.itemno, c.abbv_e,c.abbv_c,a.qty, a.qty1, a.memo1, a.memo2, a.curramt1, a.cust_pono, a.pd_date, a.currprice1,a.exunit
+            FROM DPU152 a
+            LEFT JOIN DCD101 c ON a.cocode=c.cocode AND a.suno=c.cuno
+            WHERE a.cocode =:cocode AND a.req_serino =:forminstid
+            ORDER BY a.doc_seq ASC
         ";
 
         var sqlParams = new
