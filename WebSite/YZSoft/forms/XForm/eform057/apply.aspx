@@ -173,11 +173,13 @@
             HtmlInputControl inputItemScore = e.Item.FindControl("inputItemScore") as HtmlInputControl;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var supervisor = rowv["Item_signuser"].ToString();
+            var score = rowv["Item_score"].ToString();
             if (supervisor == _tamSrv.LoginUser.UserID)
             {
                 showItemScore.Visible = false;
                 inputItemScore.Attributes["title"] = "inputItemScore";
                 inputItemScore.Attributes["onkeyup"] = "checkItemScore(this);changeItemScore(this);";
+                inputItemScore.Attributes["value"] = score;
             }
             else
             {
@@ -194,10 +196,12 @@
             HtmlTextArea txtRemark = e.Item.FindControl("txtRemark") as HtmlTextArea;
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var supervisor = rowv["Signuser"].ToString();
+            var comment = rowv["Comment"].ToString();
             if (supervisor == _tamSrv.LoginUser.UserID)
             {
                 showRemark.Visible = false;
                 txtRemark.Attributes["title"] = "txtRemark";
+                txtRemark.Attributes["value"] = comment;
             }
             else
             {
@@ -290,7 +294,7 @@
                                         <ItemTemplate>
                                             <div class="col ContentA LineR AlignC" name="<%#Eval("Item_signuser") %>">
                                                 <span id="showItemScore" runat="server"><%#Eval("Item_score") %></span>
-                                                <input class="form-control AlignC" id="inputItemScore" runat="server" />
+                                                <input class="form-control AlignC" id="inputItemScore" runat="server"/>
                                             </div>
                                         </ItemTemplate>
                                     </asp:Repeater>
@@ -479,7 +483,7 @@
                     </div>
                     <br />
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="False"></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>
