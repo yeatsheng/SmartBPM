@@ -10653,4 +10653,7 @@
   <data name="All_JSErr_Msg_Cust" xml:space="preserve">
     <value>Web ページで例外が発生しました。画面を更新して再試行してください。</value>
   </data>
+  <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
+    <value>例外が発生しました。もう一度お試しください</value>
+  </data>
 </root>

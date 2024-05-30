@@ -10656,4 +10656,7 @@
   <data name="All_JSErr_Msg_Cust" xml:space="preserve">
     <value>網頁發生異常，請重新整理畫面後再試</value>
   </data>
+  <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
+    <value>發生例外狀況，請重新操作</value>
+  </data>
 </root>

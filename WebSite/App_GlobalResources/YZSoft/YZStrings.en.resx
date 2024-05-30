@@ -10652,4 +10652,7 @@
   <data name="All_JSErr_Msg_Cust" xml:space="preserve">
     <value>An exception occurred on the web page. Please refresh the screen and try again.</value>
   </data>
+  <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
+    <value>An exception occurred, please try again</value>
+  </data>
 </root>

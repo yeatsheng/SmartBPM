@@ -887,12 +887,11 @@ Ext.define('YZSoft.Enum', {
                 //YZSoft.alert(errmsg);有的時候顯不出來，比如在流程庫界面加一句錯誤的代碼
 
                 //置換JS錯誤訊息提示內容
-                if (typeof (TOPCO) === 'object') {
-                    TOPCO.log(TOPCO.LogLevel.Warning, errmsg);
-                    errmsg = RS.$('All_JSErr_Msg_Cust');
-                }
+                var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
+                $topco.log($topco.LogLevel.Warning, errmsg);
 
-                alert(errmsg);
+                alert(RS.$('All_JSErr_Msg_Cust'));
+
                 break;
             default:
                 Ext.Msg.show({
@@ -989,7 +988,7 @@ Ext.define('YZSoft.Enum', {
 
 window.onerror = function (message, url, line, column, error) {
     url = YZSoft.errorUrl || url;
-    delete YZSoft.errorUrl; 
+    delete YZSoft.errorUrl;
 
     Ext.log({ level: 'warn' }, Ext.String.format('[Uncatch Error!!!] {0}, url:{1}, line:{2}', message, url, line));
 
@@ -1644,7 +1643,7 @@ Ext.define('YZSoft.Ajax', {
 
                 fail = function (action) {
                     wait.onFailure(me, function () {
-                       
+
                         var matchMethod = ['RecedeBack', 'ReturnToInitiator', 'Post'];//特定對象需要屏蔽的錯誤訊息
                         var iframe = document.getElementsByTagName('iframe')[0];
                         var window = iframe === undefined ? this : iframe.contentWindow;
@@ -1654,8 +1653,11 @@ Ext.define('YZSoft.Ajax', {
                         }
 
                         if (config.failure) config.failure.call(config.scope || config, action);
-                        
-                        YZSoft.alert(action.result.errorMessage);
+
+                        var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
+                        $topco.log($topco.LogLevel.Warning, action.result.errorMessage);
+
+                        YZSoft.alert(RS.$('APPLY_FAIL_CUST_ERRORMESSAGE'));
                     });
                 };
 
