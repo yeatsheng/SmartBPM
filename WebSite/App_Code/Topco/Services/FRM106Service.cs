@@ -321,7 +321,7 @@ GROUP BY FormInstID
         string lastInsertedCode = null; // 在方法的開頭定義
         string ContractRequirementId = formData.FRM106.ContractRequirementId;
         string ContractTypeIdVal = formData.FRM106.ContractTypeId;
-        string val11 = formData.FRM106.SalesmanDeptNo;
+
 
         var titleVal = "";
         if (ContractTypeIdVal == "K")//避免需求選擇3(既有合約不接續案號)+文件選擇保密合約時無法寫入"保密"字樣到[CONTRACT_CONTRACT]Title
@@ -330,6 +330,20 @@ GROUP BY FormInstID
         }
         else {
             titleVal = formData.FRM106.ContractName;
+        }
+
+        var IntoCONTRACTApplyDeptNo = "";
+        var IntoCONTRACTApplyDeptName = "";
+
+        if (ContractRequirementId == "2")
+        {
+            IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo;
+            IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptABBV;
+        }
+        else {
+            IntoCONTRACTApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
+            IntoCONTRACTApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName;
+
         }
 
         try
@@ -355,8 +369,8 @@ GROUP BY FormInstID
                 CurrentVersion = "1",
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
                 //ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                ApplyDeptNo = formData.FRM106.SalesmanDeptNo,
-                ApplyDeptName = formData.FRM106.SalesmanDeptABBV,
+                ApplyDeptNo = IntoCONTRACTApplyDeptNo,
+                ApplyDeptName = IntoCONTRACTApplyDeptName,
                 ApplyUser = formData.FRM106.SalesmanEmpNo,
                 ApplyUserName = formData.FRM106.SalesmanEmpName,
                 LegalTaker = formData.FRM106.LegalEmpNo,
