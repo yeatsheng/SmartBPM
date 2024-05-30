@@ -30,6 +30,7 @@ public class FRM036Service
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
+    public readonly IConfigService _config;
     private const string FORM_ID = "036";
     private const string FORM_NO = "FRM036";
     private string OriSignUsers = "";
@@ -41,6 +42,7 @@ public class FRM036Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _logSrv = new LogService();
+        _config = new ConfigService();
     }
     /// <summary>
     /// 取得會簽人員的簽核資訊
@@ -838,6 +840,7 @@ public class FRM036Service
         }
         else if (type.Equals("4"))
         {
+            var EasyFlowURL = _config.GetSetting("EasyFlowURL");
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
             {
                 forminstidstr = !forminstid.Equals("0") ? " and resdd.resdd002 = @FormInstID " : "";
@@ -845,7 +848,7 @@ public class FRM036Service
                       FROM (
 	                  SELECT DISTINCT replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') as CoCode,
 		              resdd.resdd001 as FormID, resca.resca003 as FormName, resdd.resdd002 as FormInstID,	
-		              resda.resda031 as Folio, '/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+resdd.resdd001+'&SheetNo='+resdd.resdd002+'' as FormUrl,
+		              resda.resda031 as Folio, '{1}/EFNET/src/FRM/'+resdd.resdd001+'/'+resdd.resdd001+'.aspx?Company=EFNETDB&Lang=Lang01&FormType=&FormStatus=Display&CallProg=RESI053&SheetNo='+resdd.resdd002+'&leavedate=&serino=' as FormUrl,
 		              Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as SDateTime, Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as XDateTime,  
 		              resak.resak002 as SUserName, resak.resak001 as SUser
 	                  FROM resdd
@@ -859,7 +862,7 @@ public class FRM036Service
 		              AND resdd.resdd001 = @FormId
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) >= @StartDate
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) <= @EndDate
-		              {0}) A", forminstidstr);
+		              {0}) A", forminstidstr, EasyFlowURL);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
