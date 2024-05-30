@@ -62,8 +62,11 @@ $(document).ready(function () {
     }
     //退件執行
     var tid = $("#hfDataTid").val();
+    var bpStation = $("#hfBpStation").val();
     if (tid != "" && tid != undefined) {
-        lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+        if (bpStation != 'B' && bpStation != 'C' && bpStation != 'D' ) {
+            lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+        }
     }
 
     TOPCO.FnAfterRecedeApply = function (data) {
