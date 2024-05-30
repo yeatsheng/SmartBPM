@@ -5474,6 +5474,7 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
 }
 //立案人
 function atcSelectEmpnoOnChange(e, row, text) {
+    debugger;
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
@@ -5493,7 +5494,7 @@ function atcSelectEmpnoOnChange(e, row, text) {
     div_atcContractCode.style.display = "block";
 }
 
-
+//立案人用在需求=2帶資料後塞入欄位
 function atcContractCodeOnChange(e, row, text) {
     debugger;
     var ContractCode = row.CONTRACTCODE;
@@ -5503,7 +5504,6 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNO = row.SALESMANEMPNO;
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
-    var SalesmanEmpNo = row.SalesmanEmpNo;
 
     
     if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
@@ -5512,10 +5512,10 @@ function atcContractCodeOnChange(e, row, text) {
     document.getElementById("CaseNumber").innerHTML = ContractCode;
     $('#txtContractName input').val(ContractName);
     /*$('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);*/
-    $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
+    //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
-    $('#txtSalesmanEmpNo input').val(SalesmanEmpNo);
-    
+    $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
+    $('#atcSalesman input').val(SALESMANEMPNAME);
     var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
 
     sendAjaxRequest(url, ajaxCallback);
