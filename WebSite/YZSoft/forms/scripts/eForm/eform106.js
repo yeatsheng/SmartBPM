@@ -4062,7 +4062,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
         }
         else if (val == "B" || val == "C" || val == "D" || val == "E" || val == "F") {
             $("#div_all").show();
-            $("#div_5A").hide();
+            $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 報價單/商品提報單!")').remove();
         }
