@@ -332,23 +332,23 @@ GROUP BY FormInstID
             titleVal = formData.FRM106.ContractName;
         }
 
-        var IntoCONTRACTApplyDeptNo = "";
-        var IntoCONTRACTApplyDeptName = "";
+        //var IntoCONTRACTApplyDeptNo = "";
+        //var IntoCONTRACTApplyDeptName = "";
 
-        if (formData.FRM106.SalesmanDeptNo == "")
-        {
-            IntoCONTRACTApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;//申請人部門
-            IntoCONTRACTApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName;        
-        }
-        else
-        {
-            IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo;//負責業務部門
-            IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptABBV;
-        }
+        //if (formData.FRM106.SalesmanDeptNo == "")
+        //{
+        //    IntoCONTRACTApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;//申請人部門
+        //    IntoCONTRACTApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName;        
+        //}
+        //else
+        //{
+        //    IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo;//負責業務部門
+        //    IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptABBV;
+        //}
 
         //簡化
-        //var IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo || formData.APP_EFORM_COMMON.ApplyDeptNO;
-        //var IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptNo ? formData.FRM106.SalesmanDeptABBV : formData.APP_EFORM_COMMON.ApplyDeptName;
+        var IntoCONTRACTApplyDeptNo = string.IsNullOrEmpty(formData.FRM106.SalesmanDeptNo) ? formData.APP_EFORM_COMMON.ApplyDeptNO : formData.FRM106.SalesmanDeptNo;
+        var IntoCONTRACTApplyDeptName = string.IsNullOrEmpty(formData.FRM106.SalesmanDeptABBV) ? formData.APP_EFORM_COMMON.ApplyDeptName : formData.FRM106.SalesmanDeptABBV;
 
 
         try

@@ -172,12 +172,12 @@ function applyDoTransaction(data) {
 
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
-    
-    
+
+    debugger;
     //可以加一個是退件在寫入一次欄位內人員
-    var tid = $("#hfDataTid").val();
+    var tid = $("#hfDataTid").val();//新發時候 tid==''
     if (tid != "" && tid != undefined) {
-        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
+        //TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);//除了新發單寫入會簽人員其餘時間會寫入空
     } else {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
