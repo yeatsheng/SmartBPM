@@ -207,13 +207,13 @@
                         <HeaderTemplate>
                             <div class="row TBborder">
                                 <div class="col-1 Title bg-gray LineR">
-                                    <%=PageLangs.Get("eform057_", "項目")%>
+                                    <%=PageLangs.Get("eform057_Item_Title", "項目")%>
                                 </div>
                                 <div class="col-4 Title bg-gray LineR">
-                                    <%=PageLangs.Get("eform057_", "成果責任")%>
+                                    <%=PageLangs.Get("eform057_Item_Desc", "成果責任")%>
                                 </div>
                                 <div class="col-1 Title bg-gray LineR">
-                                    <%=PageLangs.Get("eform057_", "權重")%>
+                                    <%=PageLangs.Get("eform057_Item_Weight", "權重")%>
                                 </div>
                                 <div class="col-4 bg-gray LineR row TBborder">
                                     <asp:Repeater ID="rptLeaderJobTitle" runat="server">
@@ -226,7 +226,7 @@
                                     </asp:Repeater>
                                 </div>
                                 <div class="col-2 Title bg-gray LineR">
-                                    <%=PageLangs.Get("eform057_", "實績")%>
+                                    <%=PageLangs.Get("eform057_Item_Score", "實績")%>
                                 </div>
                             </div>
                         </HeaderTemplate>
@@ -265,7 +265,7 @@
                         <FooterTemplate>
                             <div name="itemScoring_Total>" class="row TBborder">
                                 <div class="col-5 Title LineR AlignC">
-                                    <%=PageLangs.Get("eform057_", "總計")%>
+                                    <%=PageLangs.Get("eform057_Total", "總計")%>
                                 </div>
                                 <div class="col-1 ContentA LineR AlignC">100%</div>
                                 <div class="col-4 row TBNOborder">
