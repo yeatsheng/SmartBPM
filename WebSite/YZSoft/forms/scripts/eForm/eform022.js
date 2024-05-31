@@ -225,8 +225,8 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         }
         $($this).parent().parent().find('#txtLeeamt input').prop('disabled', true);
         var getdate = '';
-        if (row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
-        if (row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
+        if (row.GETDATE != null && row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
+        if (row.GETDATE != null && row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);
         $($this).parent().parent().find('#dtpGetDate input').prop('disabled', true);
         $($this).parent().parent().find('#dtpGetDate').addClass('yz-xform-field-disabled')
