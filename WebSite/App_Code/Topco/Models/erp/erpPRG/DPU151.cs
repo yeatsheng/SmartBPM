@@ -69,6 +69,7 @@ public class DPU151
     public string NO_PO_CAUSE { get; set; }
     public string COSIGNUSER { get; set; }
     public string TAXCODE { get; set; }
+    public string PROJ_NAME { get; set; }
 }
 
 
