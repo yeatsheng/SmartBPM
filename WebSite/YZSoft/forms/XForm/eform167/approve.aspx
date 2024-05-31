@@ -41,7 +41,7 @@
 
         lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
         lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-        lblRegisterNo.XDataBind = lblRegisterNo.GetBPMBindingString(masterTable);
+        lblPT_RegisterNo.XDataBind = lblPT_RegisterNo.GetBPMBindingString(masterTable);
         lblPT_ReplyCurrency.XDataBind = lblPT_ReplyCurrency.GetBPMBindingString(masterTable);
         rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
         rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
@@ -92,7 +92,7 @@
             lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
             lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
             lblPT_ApplyCaseNo.Text = DB165.Rows[0]["ApplyCaseNo"].ToString();
-            lblRegisterNo.Text = DB165.Rows[0]["RegisterNo"].ToString();
+            lblPT_RegisterNo.Text = DB165.Rows[0]["RegisterNo"].ToString();
             lblMaintenYear.Text = DB165.Rows[0]["PT_MaintainYear"].ToString();
 
         }
@@ -257,7 +257,7 @@
                                     <label id="lblRegisterNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <aspxform:XLabel ID="lblRegisterNo" runat="server"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblPT_RegisterNo" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
                            

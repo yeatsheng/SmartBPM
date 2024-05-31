@@ -316,7 +316,6 @@
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
                                      <aspxform:XTextBox ID="txtPT_RegisterNo" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                    <%--<aspxform:XLabel ID="lblPT_RegisterNo" runat="server"></aspxform:XLabel>--%>
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
