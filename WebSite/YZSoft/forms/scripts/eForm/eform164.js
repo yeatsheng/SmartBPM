@@ -1,7 +1,6 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
 
-    FileUpdate(data);
     if (!validation(data)) return false;
     if (!validationD1(data)) return false;
     TOPCO.tempData = data;
@@ -366,47 +365,18 @@ function ReplyOptionChange(val, str, el) {
         }
     }
 }
-function FileUpdate(data) {
-    var fileid = $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid");
-    var filename = $("#attFileID").prev().prev().prev().find('a')[0].innerText;
-        if (typeof fileid == 'undefined') {
-            fileid = "";
-        }
-        if (typeof filename == 'undefined') {
-            filename = "";
-        }
-        data.FormData.FRM164.TM_OfficalDocFileID = fileid;
-        data.FormData.FRM164.TM_OfficalDocName = filename;
-}
-
-function FileUpdateShow(val, str, el) {
-    if ($("#attFileID a").length > 0) {
-        var fileName = $("#attFileID a")[0].innerText;
-        var fileId = $("#attFileID div[fileid]").attr('fileid');
-        if (fileName != "") {
-            var filelist = fileName.split("-");
-            $("#hidTM_OfficalDocFileID").val(fileId);
-            $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
-            $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
-            $("#attFileID").prev().prev().prev().find('a')[0].innerText = filelist[0];         
-            $("#attFileID").find("[uploadid]").remove();
-            return filelist[0];
-        }
+function FileUpdateShowId(val, str, el) {
+    if (val != "") {
+        $('#FileMain').show();
+        $('#FileMain').attr('fileid', val);
+        $('#FileLink').attr('href', "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + val);
     }
    
-    
+    return val;
 }
-function FileUpdateShow1(val, str, el) {
-    var fileId = val;
-    if (fileId != "") {
-        $("#attFileID").prev().prev().prev().find("[uploadid]").attr("fileid", fileId);
-        $("#attFileID").prev().prev().prev().find("[uploadid]").children(0).eq(0).attr("href", "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + fileId);
-    }
-}
-function FileUpdateShow2(val, str, el) {
-    if (val != "") {
-        $("#attFileID").prev().prev().prev().find('a')[0].innerText = val;
-    }
+function FileUpdateShowName(val, str, el) {
+    $('#FileLink')[0].innerText = val;
+    return val;
 }
 function TMProducts(text, e, target) {
     if (text != "") {
@@ -418,4 +388,35 @@ function TMProducts(text, e, target) {
 function FormUrlShow(val, str, el) {
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
     $("#lblAttach").text($("#hidFormName input").val());
+}
+function updateFileDisplay() {
+    var form_data = new FormData();
+    var Newfile = $('#fileUpload')[0].files[0];
+    if (Newfile == undefined) {
+        return;
+    }
+    form_data.append("file", Newfile);
+    var fileName = Newfile.name;
+    $.ajax({
+        type: 'POST',
+        url: "../../../../YZSoft.Services.REST/Attachment/Upload.ashx",
+        data: form_data,
+        cache: false,
+        processData: false,
+        contentType: false,
+    }).done(function (data) {//上傳成功
+        var DataTemp = data.replace(/\r\n|\s/g, '');
+        var Dataprocess = DataTemp.substring(0, DataTemp.indexOf("LastUpdate") - 2) + "}}";
+        var jsonData = JSON.parse(Dataprocess);
+        //$('#fileID').eq(0).val(jsonData.fileid);
+        $('#hidTM_OfficalDocFileID input').val(jsonData.fileid);
+        $('#hidTM_OfficalDocName input').val(fileName);
+        $('#FileMain').attr('fileid', jsonData.fileid);
+        $('#FileLink').attr('href', "../../../../YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid=" + jsonData.fileid);
+        $('#FileLink')[0].innerText = fileName;
+        $('#FileMain').show();
+       
+    }).fail(function () {
+        return;
+    });
 }
