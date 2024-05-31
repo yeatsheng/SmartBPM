@@ -52,9 +52,13 @@
 
 
         dtpAcceptDate.XDataBind = dtpAcceptDate.GetBPMBindingString(masterTable);
+        //atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
         atcFromName.XDataBindText = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromName");
+        atcFromName.XDataBindValue = atcFromName.GetBPMBindingString(tableName: masterTable, colName: "FromNameID");
+
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform112_deptno", "部門簡稱") });
         atcFromName.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform112_deptabbv", "部門中文")});
+
         #endregion
 
         #region BPM綁定明細表資料欄位
@@ -138,6 +142,8 @@
                             </cc1:AutoComplete>
                             </div>
                         </div>
+
+
                     </div>
                     
                     <div class="row TBborder" >
