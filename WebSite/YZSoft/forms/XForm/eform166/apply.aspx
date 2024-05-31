@@ -38,6 +38,7 @@
         lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
         lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
         lblPT_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
+        lblAddFile.InnerText = PageLangs.Get("eform166_AddFile", "新增附件");
 
         atcApplyEmpno.XDataBindText = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpName");
         atcApplyEmpno.XDataBindValue = atcApplyEmpno.GetBPMBindingString(tableName: masterTable, colName: "PT_ApplyEmpno");
@@ -50,7 +51,7 @@
         hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
         hidAttachFRM165.XDataBind = hidAttachFRM165.GetBPMBindingString(masterTable);
         hidPT_ROCurrency.XDataBind = hidPT_ROCurrency.GetBPMBindingString(masterTable);
-        //attFileID.XDataBind = attFileID.GetBPMBindingString(tableName: masterTable, colName: "PT_OfficalDocFileID");
+
         txtPT_ApplyCaseNo.XDataBind= txtPT_ApplyCaseNo.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
         hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
@@ -63,10 +64,8 @@
         txtPT_ROotherfee.XDataBind = txtPT_ROotherfee.GetBPMBindingString(d1Table);
         txtPT_ROother.XDataBind = txtPT_ROother.GetBPMBindingString(d1Table);
 
-        attFileID.XDataBind = attFileID.GetBPMBindingString(masterTable);
-        hidPT_OfficalDocName.Express = string.Format("javascript('FileUpdateShow',{0})", attFileID.XDataBind);
-        hidPT_OfficalDocFileID.HiddenExpress = string.Format("javascript('FileUpdateShow1',{0})", hidPT_OfficalDocFileID.XDataBind);
-        hidPT_OfficalDocName.HiddenExpress = string.Format("javascript('FileUpdateShow2',{0})", hidPT_OfficalDocName.XDataBind);
+        hidPT_OfficalDocFileID.HiddenExpress = string.Format("javascript('FileUpdateShowId',{0})", hidPT_OfficalDocFileID.XDataBind);
+        hidPT_OfficalDocName.HiddenExpress = string.Format("javascript('FileUpdateShowName',{0})", hidPT_OfficalDocName.XDataBind);
         hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
         var CoCode = "";
         var FormInstID = "";
@@ -135,7 +134,9 @@
         var Opinion165 = srv.GetOpinion(CoCode, IPR_ID);
         if (Opinion165.Rows.Count > 0)
         {
-            ucFileOfficalDownload.Fileid= Opinion165.Rows[0]["PT_ManualFileID"].ToString();
+           hidPT_OfficalDocFileID.Text = Opinion165.Rows[0]["PT_ManualFileID"].ToString();
+           hidPT_OfficalDocName.Text= Opinion165.Rows[0]["FileName"].ToString();
+
         }
 
         var ROCurrency = srv.GetROCurrency();
@@ -206,7 +207,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240530"></script>
+    <script src="../../scripts/eForm/eform166.js?20240531"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -316,9 +317,22 @@
                                     <label id="lblOfficalDocNameTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
-                                    <uc3:ucFileDownload ID="ucFileOfficalDownload" runat="server"></uc3:ucFileDownload>
-                                     <aspxform:XAttachments ID="attFileID" runat="server" Width="100%"></aspxform:XAttachments>
-                                     <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                  <div class="yz-xform-field-cnt yz-xform-attachments-cnt yz-xform-attachments-bahavior-normal" filetypes="*.*" maximumfilesize="15MB" style="width: 100%;" xform_eletype_index="55" xform_xele_index="55">
+                                            <div class="yz-xform-field-wrap">
+                                                <input type="text" class="yz-xform-field-attachments-input" style="display: none;"><div class="yz-xform-field-attachments-items">                                            
+                                                            <div id="FileMain" class="yz-xform-field-attachments-item yz-xform-field-attachments-item-newadded yz-xform-field-attachments-item-lastitem" style="background-position: 14117px 0px;display: none;">
+                                                                <a id="FileLink" class="link" style="background-image: url(../../../../YZSoft/attachment/ext/txt.png)">
+                                                                    <span class="flag"></span></a>
+                                                            </div>               
+                                                </div>
+                                            </div>
+                                        </div>                                
+                                   
+		                                    <input type="text" class="yz-xform-field-attachments-input" style="display:none;"><div class="yz-xform-field-attachments-items" id="ext-element-41" style="margin-left:5px;">
+			                                    <div class="yz-xform-field-attachments-opt-cnt yz-xform-field-notprint" id="ext-element-42"><div class="yz-xform-field-attachments-opt-action yz-xform-field-attachments-opt-add yz-xform-field-attachments-opt-add-attached"><div class="yz-xform-field-attachments-opt-action-text"><label id="lblAddFile" runat="server" /></div><div role="presentation" style="z-index: 99;position: absolute;top: 0;left: 0;width: 100%;height: 100%;background-color:transparent;overflow:hidden;cursor:pointer;" id="ext-element-43"><input type="file" multiple="" class="yz-input-html5-fileupload" id="fileUpload" onchange="updateFileDisplay()"></div></div></div>
+		                                    </div>
+
+                                     
                                 </td>
                             </tr>
                             <tr class="bg-white text-center">
@@ -467,7 +481,7 @@
 
 
                     </div>
-
+                    <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
