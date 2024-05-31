@@ -31,6 +31,7 @@ public class FRM036Service
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
     public readonly IConfigService _config;
+    private readonly SharedService _shareSrv;
     private const string FORM_ID = "036";
     private const string FORM_NO = "FRM036";
     private string OriSignUsers = "";
@@ -43,6 +44,10 @@ public class FRM036Service
         _procSrv = new ProcessService();
         _logSrv = new LogService();
         _config = new ConfigService();
+    }
+    public string EasyFlowId(UserInfoModel loginUser)
+    {
+        return new SharedService().GetEasyFlowSuperHashId(loginUser.UserID);
     }
     /// <summary>
     /// 取得會簽人員的簽核資訊
@@ -848,7 +853,7 @@ public class FRM036Service
                       FROM (
 	                  SELECT DISTINCT replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') as CoCode,
 		              resdd.resdd001 as FormID, resca.resca003 as FormName, resdd.resdd002 as FormInstID,	
-		              resda.resda031 as Folio, '{1}/EFNET/src/FRM/'+resdd.resdd001+'/'+resdd.resdd001+'.aspx?Company=EFNETDB&Lang=Lang01&FormType=&FormStatus=Display&CallProg=RESI053&SheetNo='+resdd.resdd002+'&leavedate=&serino=' as FormUrl,
+		              resda.resda031 as Folio, '{1}/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+resdd.resdd001+'&SheetNo='+resdd.resdd002+'' as FormUrl,
 		              Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as SDateTime, Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) as XDateTime,  
 		              resak.resak002 as SUserName, resak.resak001 as SUser
 	                  FROM resdd

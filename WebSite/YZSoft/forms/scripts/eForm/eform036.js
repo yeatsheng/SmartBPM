@@ -1731,8 +1731,14 @@ function ChangeDataValue(val, reportclass, type, e, target) {
 
 function UrlValue(val, e, target) {
     var formname = $(target).parent().find('#hidChangeInfo input').val();
+    var systemid = $('#hidSystemId input').val();
+    var userid = YZSoft.LoginUser.Account;
+    var easyflowid = $(target).parent().find('#hidEasyFlowId input').val();
     if (val !== '') {
-        $(target).parent().find('#lblChangeInfo span').append('<a target=_blank href=' + val + '>' + formname + '</a>');
+        if (systemid === '4')
+            $(target).parent().find('#lblChangeInfo span').append('<a target=_blank href=' + val + '&UserId=' + userid + '&Key=' + easyflowid + '' + '>' + formname + '</a>');
+        else
+            $(target).parent().find('#lblChangeInfo span').append('<a target=_blank href=' + val + '>' + formname + '</a>');
     }
     else {
         $(target).parent().find('#lblChangeInfo span').text(formname);

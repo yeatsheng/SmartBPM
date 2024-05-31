@@ -25,6 +25,8 @@
         var bpStation = GetBPstation();
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
+        hidEasyFlowId.Text = srv.EasyFlowId(LoginUser);
+
         lblReceiveEmpName.XDataBind = lblReceiveEmpName.GetBPMBindingString(masterTable);
         lblSystemName.XDataBind = lblSystemName.GetBPMBindingString(masterTable);
         hidSystemId.XDataBind = hidSystemId.GetBPMBindingString(masterTable);
@@ -275,6 +277,7 @@
                                             <div class="col-12 pt-2 pb-2">
                                                 <a><aspxform:XLabel ID="lblChangeInfo" runat="server"></aspxform:XLabel></a>
                                                 <aspxform:XTextBox ID="hidChangeInfo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="hidEasyFlowId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                 <aspxform:XLabel ID="lblPlatFormName" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
