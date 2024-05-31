@@ -735,7 +735,11 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#txtAsDesc input').val(dbRow.ASDESC);
         $(targetID).find('#txtAsDesc input').prop('disabled', true);
 
-        $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT);
+        if (dbRow.ASNO.indexOf('A') == 0) {
+            $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT2);
+        } else {
+            $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT);
+        }
         $(targetID).find('#txtLeeamt input').prop('disabled', true);
         var getdate = '';
         if (dbRow.GETDATE != null && dbRow.GETDATE.length == 8) getdate = formatDate(dbRow.GETDATE);
