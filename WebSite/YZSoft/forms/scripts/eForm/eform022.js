@@ -230,11 +230,13 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);
         $($this).parent().parent().find('#dtpGetDate input').prop('disabled', true);
         $($this).parent().parent().find('#dtpGetDate').addClass('yz-xform-field-disabled')
-
+        if (row.KEEPUSER == null || row.KEEPUSER == '*') row.KEEPUSER = '';
+        if (row.KEEPUSERNAME == null || row.KEEPUSERNAME == '*') row.KEEPUSERNAME = '';
         $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);
         $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').prop('disabled', true);
+        if (row.STORAGE == null ) row.STORAGE = '';
 
         $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);
         $($this).parent().parent().find('#txtStorage input').prop('disabled', true);
@@ -747,11 +749,13 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#dtpGetDate input').val(getdate);
         $(targetID).find('#dtpGetDate input').prop('disabled', true);
         $(targetID).find('#dtpGetDate').addClass('yz-xform-field-disabled')
-
+        if (row.KEEPUSER == null || row.KEEPUSER == '*') row.KEEPUSER = '';
+        if (row.KEEPUSERNAME == null || row.KEEPUSERNAME == '*') row.KEEPUSERNAME = '';
         $(targetID).find('#txtKeepUser input').val(dbRow.KEEPUSER);
         $(targetID).find('#txtKeepUserName input').val(dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').val(dbRow.KEEPUSER + ' ' + dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').prop('disabled', true);
+        if (row.STORAGE == null) row.STORAGE = '';
 
         $(targetID).find('#txtStorage input').val(dbRow.STORAGE);
         $(targetID).find('#txtStorage input').prop('disabled', true);
