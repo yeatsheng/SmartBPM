@@ -332,19 +332,19 @@ GROUP BY FormInstID
             titleVal = formData.FRM106.ContractName;
         }
 
-        var IntoCONTRACTApplyDeptNo = "";
-        var IntoCONTRACTApplyDeptName = "";
+        //var IntoCONTRACTApplyDeptNo = "";
+        //var IntoCONTRACTApplyDeptName = "";
 
-        if (ContractRequirementId == "2")
-        {
-            IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo;
-            IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptABBV;
-        }
-        else {
-            IntoCONTRACTApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-            IntoCONTRACTApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName;
+        //if (ContractRequirementId == "2")
+        //{
+        //    IntoCONTRACTApplyDeptNo = formData.FRM106.SalesmanDeptNo;//負責業務部門
+        //    IntoCONTRACTApplyDeptName = formData.FRM106.SalesmanDeptABBV;
+        //}
+        //else {
+        //    IntoCONTRACTApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;//申請人
+        //    IntoCONTRACTApplyDeptName = formData.APP_EFORM_COMMON.ApplyDeptName;
 
-        }
+        //}
 
         try
         {
@@ -369,8 +369,8 @@ GROUP BY FormInstID
                 CurrentVersion = "1",
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
                 //ApplyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO,
-                ApplyDeptNo = IntoCONTRACTApplyDeptNo,
-                ApplyDeptName = IntoCONTRACTApplyDeptName,
+                ApplyDeptNo = formData.FRM106.SalesmanDeptNo,
+                ApplyDeptName = formData.FRM106.SalesmanDeptABBV,
                 ApplyUser = formData.FRM106.SalesmanEmpNo,
                 ApplyUserName = formData.FRM106.SalesmanEmpName,
                 LegalTaker = formData.FRM106.LegalEmpNo,
