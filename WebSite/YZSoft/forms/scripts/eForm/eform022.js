@@ -230,8 +230,8 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);
         $($this).parent().parent().find('#dtpGetDate input').prop('disabled', true);
         $($this).parent().parent().find('#dtpGetDate').addClass('yz-xform-field-disabled')
-        if (row.KEEPUSER == null || row.KEEPUSER == '*') row.KEEPUSER = '';
-        if (row.KEEPUSERNAME == null || row.KEEPUSERNAME == '*') row.KEEPUSERNAME = '';
+        if (row.KEEPUSER == null) row.KEEPUSER = '';
+        if (row.KEEPUSERNAME == null) row.KEEPUSERNAME = '';
         $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);
         $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
@@ -749,13 +749,13 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#dtpGetDate input').val(getdate);
         $(targetID).find('#dtpGetDate input').prop('disabled', true);
         $(targetID).find('#dtpGetDate').addClass('yz-xform-field-disabled')
-        if (row.KEEPUSER == null || row.KEEPUSER == '*') row.KEEPUSER = '';
-        if (row.KEEPUSERNAME == null || row.KEEPUSERNAME == '*') row.KEEPUSERNAME = '';
+        if (dbRow.KEEPUSER == null) dbRow.KEEPUSER = '';
+        if (dbRow.KEEPUSERNAME == null) dbRow.KEEPUSERNAME = '';
         $(targetID).find('#txtKeepUser input').val(dbRow.KEEPUSER);
         $(targetID).find('#txtKeepUserName input').val(dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').val(dbRow.KEEPUSER + ' ' + dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').prop('disabled', true);
-        if (row.STORAGE == null) row.STORAGE = '';
+        if (dbRow.STORAGE == null) dbRow.STORAGE = '';
 
         $(targetID).find('#txtStorage input').val(dbRow.STORAGE);
         $(targetID).find('#txtStorage input').prop('disabled', true);
@@ -926,7 +926,7 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
 
         }
         var resultDistinctArray = Array.from(new Set(oldUser1Array.concat(oldUser2Array)));//排除重複的值
-        var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
+        var resultNullArray = resultDistinctArray.filter(function (item) { return item !== '' && item !== '*'; }) //排除空白
         //resultNullArray.push('04936');//離職測試
         //排除離職人員
         var dataUser = { CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() };
