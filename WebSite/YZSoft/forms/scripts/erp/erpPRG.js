@@ -26,7 +26,12 @@ function RecedeTXN(isToApply) {
     };
     var data = TOPCO.ajax(url, postData);
 
-    return data.success === true;
+    try {
+        return data['success'] === true;
+    } catch (e) {
+        TOPCO.log(TOPCO.LogLevel.Warning, '表單退件同步更新ERP狀況失敗:' + JSON.stringify(e) + JSON.stringify(postData));
+        return false;
+    }
 }
 
 function FinishHandle(taskid) {
@@ -35,5 +40,10 @@ function FinishHandle(taskid) {
     var formData = agent.FormTablesByName.ERPPRG.Rows[0];
     var data = TOPCO.ajax(url, formData);
 
-    return data.success === true;
+    try {
+        return data['success'] === true;
+    } catch (e) {
+        TOPCO.log(TOPCO.LogLevel.Warning, '表單歸檔同步更新ERP狀況失敗:' + JSON.stringify(e) + JSON.stringify(formData));
+        return false;
+    }
 }
