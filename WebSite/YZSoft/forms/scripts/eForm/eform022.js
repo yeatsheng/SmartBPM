@@ -218,19 +218,25 @@ function atcAsNoValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡�
         $($this).parent().parent().find('#txtAsDesc input').val(row.ASDESC);
         $($this).parent().parent().find('#txtAsDesc input').prop('disabled', true);
 
-        $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT);
+        if (row.ASNO.indexOf('A') == 0) {
+            $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT2);
+        } else {
+            $($this).parent().parent().find('#txtLeeamt input').val(row.LEEAMT);
+        }
         $($this).parent().parent().find('#txtLeeamt input').prop('disabled', true);
         var getdate = '';
-        if (row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
-        if (row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
+        if (row.GETDATE != null && row.GETDATE.length == 8) getdate = formatDate(row.GETDATE);
+        if (row.GETDATE != null && row.GETDATE.length >= 9) getdate = formatDate(row.GETDATE.substring(0, 9).trim());
         $($this).parent().parent().find('#dtpGetDate input').val(getdate);
         $($this).parent().parent().find('#dtpGetDate input').prop('disabled', true);
         $($this).parent().parent().find('#dtpGetDate').addClass('yz-xform-field-disabled')
-
+        if (row.KEEPUSER == null) row.KEEPUSER = '';
+        if (row.KEEPUSERNAME == null) row.KEEPUSERNAME = '';
         $($this).parent().parent().find('#txtKeepUser input').val(row.KEEPUSER);
         $($this).parent().parent().find('#txtKeepUserName input').val(row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').val(row.KEEPUSER + ' ' + row.KEEPUSERNAME);
         $($this).parent().parent().find('#txtKeepUserInfo input').prop('disabled', true);
+        if (row.STORAGE == null ) row.STORAGE = '';
 
         $($this).parent().parent().find('#txtStorage input').val(row.STORAGE);
         $($this).parent().parent().find('#txtStorage input').prop('disabled', true);
@@ -731,7 +737,11 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#txtAsDesc input').val(dbRow.ASDESC);
         $(targetID).find('#txtAsDesc input').prop('disabled', true);
 
-        $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT);
+        if (dbRow.ASNO.indexOf('A') == 0) {
+            $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT2);
+        } else {
+            $(targetID).find('#txtLeeamt input').val(dbRow.LEEAMT);
+        }
         $(targetID).find('#txtLeeamt input').prop('disabled', true);
         var getdate = '';
         if (dbRow.GETDATE != null && dbRow.GETDATE.length == 8) getdate = formatDate(dbRow.GETDATE);
@@ -739,11 +749,13 @@ function setValueDetail(dbType, dbRow, i) {
         $(targetID).find('#dtpGetDate input').val(getdate);
         $(targetID).find('#dtpGetDate input').prop('disabled', true);
         $(targetID).find('#dtpGetDate').addClass('yz-xform-field-disabled')
-
+        if (dbRow.KEEPUSER == null) dbRow.KEEPUSER = '';
+        if (dbRow.KEEPUSERNAME == null) dbRow.KEEPUSERNAME = '';
         $(targetID).find('#txtKeepUser input').val(dbRow.KEEPUSER);
         $(targetID).find('#txtKeepUserName input').val(dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').val(dbRow.KEEPUSER + ' ' + dbRow.KEEPUSERNAME);
         $(targetID).find('#txtKeepUserInfo input').prop('disabled', true);
+        if (dbRow.STORAGE == null) dbRow.STORAGE = '';
 
         $(targetID).find('#txtStorage input').val(dbRow.STORAGE);
         $(targetID).find('#txtStorage input').prop('disabled', true);
@@ -914,10 +926,10 @@ function addCosign(data, frm022_D1, EmpNo, EmpName, removeEmpNo, removeEmpName) 
 
         }
         var resultDistinctArray = Array.from(new Set(oldUser1Array.concat(oldUser2Array)));//排除重複的值
-        var resultNullArray = resultDistinctArray.filter(function (item) { return item !== ''; }) //排除空白
-         //resultNullArray.push('04936');//離職測試
+        var resultNullArray = resultDistinctArray.filter(function (item) { return item !== '' && item !== '*'; }) //排除空白
+        //resultNullArray.push('04936');//離職測試
         //排除離職人員
-        var dataUser ={ CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() } ;
+        var dataUser = { CoCode: YZSoft.LoginUser.CoCode, UserList: resultNullArray.toString() };
         var resultDataEmpQuit = TOPCO.ajax('../../Handlers/eForm022.ashx?method=GetIsEmployeeQuit', dataUser);
         if (resultDataEmpQuit == null) {
             return false;
