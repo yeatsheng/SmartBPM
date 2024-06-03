@@ -377,6 +377,9 @@ public class BPMService
             case "en_US":
                 lcid = 1033;
                 break;
+            case "ja_JP":
+                lcid = 1041;
+                break;
         }
         YZAuthHelper.SetLangPersistent(lcid);
     }
