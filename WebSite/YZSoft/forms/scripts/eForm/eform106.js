@@ -159,7 +159,9 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
             TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
         }
-        
+        //要新增一段需求=2，儲存自動帶出的值(SalesmanDeptNo、SalesmanDeptABBV)
+
+
     }
     
 
@@ -5504,8 +5506,8 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNO = row.SALESMANEMPNO;
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
+    var CONTRACTTYPEID = row.CONTRACTTYPEID;
 
-    
     if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
     else COCODE = row.COCODE;
 
@@ -5515,7 +5517,27 @@ function atcContractCodeOnChange(e, row, text) {
     //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
+/*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
     $('#atcSalesman input').val(SALESMANEMPNAME);
+    
+    $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
+
+    if (ContractName == "保密") {
+        $('#rblContractTypeId_1 input').prop('checked', true);
+        // 取得所有的RadioButton元素
+        var radioButtons = document.querySelectorAll('input[type="radio"][name="rblContractTypeId"]');
+
+        //// 遍歷每個RadioButton元素
+        //radioButtons.forEach(function (radioButton) {
+        //    // 確認是否為目標RadioButton，若是則禁用
+        //    if (radioButton.value === "K" || radioButton.value === "NOTK") {
+        //        radioButton.disabled = true;
+        //    }
+        //});
+
+    }
+;
+
     var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
 
     sendAjaxRequest(url, ajaxCallback);
