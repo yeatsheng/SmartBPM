@@ -72,7 +72,7 @@
 
         hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (FormSetting.IsShowReportTo && GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
