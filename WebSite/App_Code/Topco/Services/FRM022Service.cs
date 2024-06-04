@@ -247,12 +247,11 @@ public class FRM022Service
                 var sqlParamsByFormCocode = new { cocode = cocode };
                 var sqlByFormCocode = string.Format(@"
                             select a.cocode, a.astype, a.asno, a.asdesc, a.getdate, 
-		                            a.leeamt, a.keepuser, b.empnamec keepusername, a.storage  
+		                            a.leeamt, (a.accamt - a.sumdep) as leeamt2, a.keepuser, b.empnamec keepusername, a.storage  
                             from dfx011 a
                             left join dcd003 b on a.cocode = b.cocode and a.keepuser = b.empno 
                             where a.asstatus = '0' and a.astype in ('A', 'B', 'C') and a.cocode =:cocode
                             order by a.storage, a.glsort, a.asno
-
                                     ");
                 dt = ee.ExecuteDataTable(sqlByFormCocode, sqlParamsByFormCocode);
             }
@@ -316,7 +315,7 @@ public class FRM022Service
                     };
                     var sql = string.Format(@"
                             select a.cocode, a.astype, a.asno, a.asdesc, a.getdate, 
-		                            a.leeamt, a.keepuser, b.empnamec keepusername, a.storage  
+		                            a.leeamt, (a.accamt - a.sumdep) as leeamt2, a.keepuser, b.empnamec keepusername, a.storage  
                             from dfx011 a
                             left join dcd003 b on a.cocode = b.cocode and a.keepuser = b.empno 
                             where a.asstatus = '0' and a.astype in ('A', 'B', 'C') and a.cocode =:cocode

@@ -55,7 +55,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/erp/erpPRG.js?20231031"></script>
+    <script src="../../scripts/erp/erpPRG.js?20240603"></script>
 </head>
 <body>
     <form runat="server">
@@ -110,7 +110,7 @@
 
             //送件提交後事件              
             TOPCO.FnAfterPost = function (data) {
-                if (data.success === false) return;
+                if (data['success'] === false) return;
 
                 switch (TOPCO.getBPStation()) {
                     case 'E':
@@ -121,13 +121,13 @@
             };
             //退件給申請人事件
             TOPCO.FnAfterRecedeApply = function (data) {
-                if (data.success === false) return;
+                if (data['success'] === false) return;
 
                 return RecedeTXN(true);
             };
             //退件給非申請人事件
             TOPCO.FnAfterRecedeOther = function (data) {
-                if (data.success === false) return;
+                if (data['success'] === false) return;
 
                 return RecedeTXN(false);
             };
