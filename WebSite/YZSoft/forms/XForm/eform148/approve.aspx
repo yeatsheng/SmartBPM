@@ -71,9 +71,9 @@
             if (LoginUser.UserID.Equals(groupChairman) && (!formData.APP_EFORM_COMMON.Cocode.Equals("D") || !allowDept) && !allowCocode)
             {
                 uceFormApply.HasUnderstand = true;
-                uceFormApply.HasApprove = false;
+                uceFormApply.HasApprove = true;
             }
-            if (bpStation.Equals("D") )
+            if (bpStation.Equals("D"))
             {
                 uceFormApply.HasUnderstand = true;
 
