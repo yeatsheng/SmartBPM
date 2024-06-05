@@ -249,17 +249,26 @@ public class ProcessService
     /// <summary>
     /// 依照成本中心取得簽核流程資料(WebERP)
     /// </summary>
-    /// <param name="formid"></param>
+    /// <param name="formid">ex:RPG</param>
+    /// <param name="bpChainId"></param>
     /// <param name="cocode">公司別</param>
     /// <param name="cDeptno">成本中心</param>
+    /// <param name="applyEmpno">表單申請人工號</param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string bpChainId, string cocode, string cDeptno)
+    public string GetFoodChainAllUsersByCDept(string formid, string bpChainId, string cocode, string cDeptno, string applyEmpno = "")
     {
         var initialUserId = GetLeader(cocode, cDeptno);
         var initialDeptno = GetDeptno(cocode, initialUserId);
         var users = GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
 
-        return users;
+        //當成本中心主管自己簽核，然後簽核人員只有自己時，往上再加簽一層
+        if (!string.IsNullOrEmpty(applyEmpno) && users == applyEmpno)
+        {
+            var appendUser = GetLeaderFromEmployee(cocode, applyEmpno);
+            users = string.Join(";", new List<string> { users, appendUser });
+        }
+
+        return _sharedSrv.ToCorrectUserId(users);
     }
     /// <summary>
     /// 取得該申請人簽核流程資料
@@ -893,7 +902,7 @@ public class ProcessService
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             dynamic sqlParams = new ExpandoObject();
-            var sql = "select * from GROUPFOODCHN where quitdate is null and cocode = :cocode";
+            var sql = "select * from GROUPFOODCHN where cocode = :cocode";
             sqlParams.cocode = cocode;
 
             if (!string.IsNullOrEmpty(userId))
