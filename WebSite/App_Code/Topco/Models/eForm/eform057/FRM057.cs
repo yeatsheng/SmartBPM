@@ -10,3 +10,10 @@ public class FRM057
     public string DestinationUserA { get; set; }
     public string XUserA { get; set; }
 }
+public class GROUPFOODCHN
+{
+    public string suvisor { get; set; }
+    public string suname { get; set; }
+    public string dutyscript { get; set; }
+    public int xlevel { get; set; }
+}
