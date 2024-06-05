@@ -113,7 +113,8 @@ order by d003.empno
     public string GetAllUsersInStationA(Form106Data formData)
     {
 
-        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        //var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, true);//按照輸入順序簽核
         List<string> Users = new List<string>();
         if (!string.IsNullOrEmpty(Cosign))
         {
