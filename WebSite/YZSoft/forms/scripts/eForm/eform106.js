@@ -5582,8 +5582,10 @@ function atcContractCodeOnChange(e, row, text) {
     //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
-/*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
-    $('#atcSalesman input').val(SALESMANEMPNAME);
+    /*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
+
+
+    /*$('#atcSalesman input').val(SALESMANEMPNAME);*/
     
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
