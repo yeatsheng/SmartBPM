@@ -35,6 +35,8 @@ public class SharedService
     /// <returns>員工編號</returns>
     public string ToCorrectUserId(string userId)
     {
+        if (string.IsNullOrEmpty(userId)) return string.Empty;
+
         var result = userId;
         if (result.Contains("_")) result = result.Replace('_', 'Y');
         if (result.Contains("^")) result = result.Replace('^', '0');

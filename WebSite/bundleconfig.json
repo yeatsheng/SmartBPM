@@ -6,6 +6,12 @@
     ]
   },
   {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/SelectCoSign.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/SelectCoSign.js"
+    ]
+  },
+  {
     "outputFileName": "YZSoft/forms/style/eform/style.min.css",
     "inputFiles": [
       "YZSoft/forms/style/eform/style.css"
@@ -24,9 +30,15 @@
     ]
   },
   {
-    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/ucSelectCoSign.min.js",
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.min.js",
     "inputFiles": [
-      "YZSoft/forms/scripts/eForm/CommonUILibrary/ucSelectCoSign.js"
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.js"
     ]
   }
 ]
