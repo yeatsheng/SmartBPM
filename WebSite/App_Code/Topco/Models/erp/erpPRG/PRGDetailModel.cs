@@ -18,6 +18,7 @@ public class PRGDetailModel
     public string EXUNIT { get; set; }
     public string ITEM_STOCK_QTY { get; set; }
     public string ABBV { get; set; }
+    public string SUNO_MEMO { get; set; }
     public string TrClass
     {
         get
