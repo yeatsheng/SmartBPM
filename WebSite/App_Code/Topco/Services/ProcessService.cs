@@ -249,11 +249,13 @@ public class ProcessService
     /// <summary>
     /// 依照成本中心取得簽核流程資料(WebERP)
     /// </summary>
-    /// <param name="formid"></param>
+    /// <param name="formid">ex:RPG</param>
+    /// <param name="bpChainId"></param>
     /// <param name="cocode">公司別</param>
     /// <param name="cDeptno">成本中心</param>
+    /// <param name="applyEmpno">表單申請人工號</param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string bpChainId, string cocode, string cDeptno, string applyEmpno = "")
+    public string GetFoodChainAllUsersByCDept(string formid, string bpChainId, string cocode, string cDeptno, string applyEmpno = "")
     {
         var initialUserId = GetLeader(cocode, cDeptno);
         var initialDeptno = GetDeptno(cocode, initialUserId);

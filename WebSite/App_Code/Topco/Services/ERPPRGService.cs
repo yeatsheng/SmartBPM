@@ -140,7 +140,7 @@ public class ERPPRGService : TriggerEvent
     public string GetAllUsersInStationA(DPU151 master)
     {
         var bpChainId = GetBPChainID(master);
-        return _procSrv.GetFoodChainAllUsers(formid: FORM_ID, bpChainId: bpChainId, cocode: master.COCODE, cDeptno: master.DOC_DEPTNO, applyEmpno: master.ADD_EMPNO);
+        return _procSrv.GetFoodChainAllUsersByCDept(formid: FORM_ID, bpChainId: bpChainId, cocode: master.COCODE, cDeptno: master.DOC_DEPTNO, applyEmpno: master.ADD_EMPNO);
     }
     /// <summary>
     /// 取得資產管理中心
