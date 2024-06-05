@@ -63,8 +63,7 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
             lblDoc_DeptName.Text = LoginUser.Language == "en_US" ? deptInfo.DEPTNAMEE : deptInfo.DEPTNAMEC;
         }
 
-        if (!string.IsNullOrEmpty(masterData.COLOR_MEMO))
-            lblCHECKLIST.Text = string.Format("<a href=\"/WebRoot/Approve/PRG_CHECKLIST_Approve.aspx?doc_type=PRG&FormInstSN={0}&cocode={1}\" target=\"_self\" style=\"text-decoration:underline;color:Blue\">{0}</a>", masterData.DOC_NO, masterData.COCODE);
+        lblCHECKLIST.Text = string.Format("<a href=\"/WebRoot/Approve/PRG_CHECKLIST_Approve.aspx?doc_type=PRG&FormInstSN={0}&cocode={1}\" target=\"_self\" style=\"text-decoration:underline;color:Blue\">{0}</a>", masterData.DOC_NO, masterData.COCODE);
 
         var userInfos = _erpSrv.GetEmpInfos(masterData.COCODE, new List<string> { masterData.INV_EMPNO, masterData.CHECK_EMPNO, masterData.ADD_EMPNO, masterData.REQ_EMPNO, masterData.SIGN_EMPNO });
         var chkUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.CHECK_EMPNO) ?? new EmpInfoModel();
