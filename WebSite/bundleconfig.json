@@ -28,5 +28,17 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApply.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.js"
+    ]
   }
 ]
