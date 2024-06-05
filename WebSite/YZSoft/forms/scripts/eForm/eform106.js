@@ -5576,6 +5576,8 @@ function atcContractCodeOnChange(e, row, text) {
 
     if (ContractName == "保密") {
         $('#rblContractTypeId_1 input').prop('checked', true);
+        $('#txtContractName input').val('');//20240605是保密合約ContractName不顯示保密字樣所以清掉
+
         // 取得所有的RadioButton元素
         var radioButtons = document.querySelectorAll('input[type="radio"][name="rblContractTypeId"]');
 
