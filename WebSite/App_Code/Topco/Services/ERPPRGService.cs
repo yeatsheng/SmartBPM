@@ -140,7 +140,7 @@ public class ERPPRGService : TriggerEvent
     public string GetAllUsersInStationA(DPU151 master)
     {
         var bpChainId = GetBPChainID(master);
-        return _procSrv.GetFoodChainAllUsers(FORM_ID, bpChainId, master.COCODE, master.DOC_DEPTNO);
+        return _procSrv.GetFoodChainAllUsersByCDept(formid: FORM_ID, bpChainId: bpChainId, cocode: master.COCODE, cDeptno: master.DOC_DEPTNO, applyEmpno: master.ADD_EMPNO);
     }
     /// <summary>
     /// 取得資產管理中心
@@ -285,7 +285,7 @@ public class ERPPRGService : TriggerEvent
         if (master.AMT1 <= 30000) return "WebERP4";
         if (master.AMT1 <= 50000) return "WebERP3";
 
-        if ( (master.COCODE == "M" || master.COCODE=="I") && master.AMT1 > 50000) return "WebERP3";
+        if ((master.COCODE == "M" || master.COCODE == "I") && master.AMT1 > 50000) return "WebERP3";
 
         return "WebERP1";
     }
