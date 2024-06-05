@@ -130,16 +130,20 @@ function folioValInsert(data) {
 }
 
 function applyDoTransaction(data, idx) {
-    if (idx == 1) {//送件才新增
-        atcSalesmanValue(data);
-        //atcAccompanyValue
+    var bpStation = $("#hfBpStation").val();
+    if (bpStation == "") {
+        if (idx == 1) {//送件才新增
+            atcSalesmanValue(data);
+            //atcAccompanyValue
+        }
     }
+    
     
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
     
-    var bpStation = $("#hfBpStation").val();
+    
     debugger;
     /*var ContractCode = frm106['ContractCode'];*/
 

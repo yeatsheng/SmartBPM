@@ -3635,10 +3635,13 @@
                 //表單pageload載入後事件
                 debugger;
                 var tid = $("#hfDataTid").val();
-                if (tid != "" && tid != undefined) {//退件申請人執行
-                    //在這裡執行會在pageload之後
-                    lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                var bpStation = $("#hfBpStation").val();
+                if (tid != "" && tid != undefined) {
+                    if (bpStation != 'B' && bpStation != 'C' && bpStation != 'D') {
+                        lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                    }
                 }
+                
                 
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
