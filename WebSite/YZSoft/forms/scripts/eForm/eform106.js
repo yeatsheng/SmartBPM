@@ -5679,7 +5679,7 @@ function lockReadOnlyEnableFileUpload() {
     // 遍歷頁面上的所有表單元素
     document.querySelectorAll('input, textarea, select').forEach(function (element) {
         // 檢查元素是否不是附加檔案的元素
-        if (!element.closest('#divFormFileUpload') && element.id !== 'txtContractName') {//避開附件按鈕 加上非保密合約後面text單獨禁用
+        if (!element.closest('#divFormFileUpload') && !element.closest('#divCoSign') && element.id !== 'txtContractName') {//避開附件按鈕 加上非保密合約後面text單獨禁用
             // 如果不是，將其disabled屬性設置為true
             element.disabled = true;
         }
