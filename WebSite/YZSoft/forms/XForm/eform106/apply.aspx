@@ -550,9 +550,10 @@
         //XTextBox1.Text = cocodeName;
         lblCoCodeName.Text = cocodeName;
 
-        //原先啟單不顯示會簽，其他關卡不顯示會簽
-        ucSelectCoSign.Visible = false; //關卡A-會簽
-        ucSelectCoSign.ReadOnly = false;
+        //改到JS
+        ////原先啟單不顯示會簽，其他關卡不顯示會簽
+        //ucSelectCoSign.Visible = false; //關卡A-會簽
+        //ucSelectCoSign.ReadOnly = false;
 
 
         if (bpStation.Equals("B"))
@@ -576,13 +577,13 @@
             //需求區塊
             atcContractCode.Visible = true;
             rblContractRequirementId.Enabled = true;
-            ucSelectCoSign.Visible = false;
+            //ucSelectCoSign.Visible = false;
             //ucSelectCoSign.ReadOnly = false;
 
 
             if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
-                ucSelectCoSign.Visible = true;
+                //ucSelectCoSign.Visible = true;
 
                 //新增=>被退件申請人開啟重送時顯示單號CaseNumber、隱藏下拉選項
                 var ContractRequirementId = formData.FRM106.ContractRequirementId;
@@ -622,11 +623,11 @@
         else
         {
             //簽核中
-            if (Request["tid"] != null)
-            {
-                ucSelectCoSign.Visible = true;
-                ucSelectCoSign.ReadOnly = true;
-            }
+            //if (Request["tid"] != null)
+            //{
+            //    ucSelectCoSign.Visible = true;
+            //    ucSelectCoSign.ReadOnly = true;
+            //}
             //if (tid == "") { 
             //ucSelectCoSign.Visible = false;
             //    ucSelectCoSign.ReadOnly = false;
@@ -1000,7 +1001,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240603001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240605001"></script>
 
     <style>
         .XLabel46Style {
@@ -3401,7 +3402,7 @@
                     NeedText: '<%= PageLangs.Get("eform205_MoreAccounts_YES", "需要")%>',
                     NotNeedText: '<%= PageLangs.Get("eform205_MoreAccounts_NO", "不需要")%>',
                     errorSalesmanEmpNoOnChangeValue: '<%= PageLangs.Get("eform106_errorSalesmanEmpNoOnChangeValue", "請選擇正確的負責業務")%>',
-                    
+
                 };
                 //必填欄位
                 validateMsg = {
@@ -3615,13 +3616,14 @@
             });
 
             TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
                 debugger;
-                return applyDoTransaction(data);
+                return applyDoTransaction(data,0);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-
-                return applyDoTransaction(data);
+                //送件前事件
+                return applyDoTransaction(data,1);
             }
             //TOPCO.FnAfterRecedeApply = function (data) {
             //    //退件給申請人事件
@@ -3630,13 +3632,14 @@
 
             //};
             TOPCO.FnsReady.push(function (data) {//退件
+                //表單載入後事件
                 debugger;
                 //lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
                 atcSelectEmpnoOnChange();
-                
+
                 fillCosignUsers();//抓會簽
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
                 getCosignUsers();//取得當前會簽人員資料

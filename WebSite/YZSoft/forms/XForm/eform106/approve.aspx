@@ -42,8 +42,8 @@
         CaseNumber.HRef = url;
         Legal_div.Visible = false;
 
-        //1211調整，因為代辦夾、歸檔夾需要看得到會簽人員，所以改為關卡L與FINISH隱藏(目前只有關卡L與FINISH用APPROVE)
-        if (bpStation == "L" || bpStation == "FINISH") {
+        //1211調整，因為代辦夾、歸檔夾需要看得到會簽人員，所以改為關卡L與FINISH隱藏(目前只有關卡A會簽、L與FINISH用APPROVE)
+        if (bpStation == "L" || bpStation == "A" || bpStation == "FINISH") {
             //會簽隱藏
             ucSelectCoSign.Visible = false;
         }

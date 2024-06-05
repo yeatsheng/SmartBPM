@@ -112,10 +112,17 @@ order by d003.empno
     /// <returns></returns>
     public string GetAllUsersInStationA(Form106Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        List<string> Users = new List<string>();
+        if (!string.IsNullOrEmpty(Cosign))
+        {
+            Users = Cosign.Split(';').ToList();
+
+        }
+
+        var nextUser = string.Join(";", Users.ToArray());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-
         return nextUser;
     }
 
@@ -143,21 +150,6 @@ order by d003.empno
         }
     }
 
-    /// <summary>
-    /// 取得所有會簽人員資料
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationD(Form106Data formData)
-    {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
-
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-
-        return nextUser;
-    }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -619,7 +611,33 @@ GROUP BY FormInstID
             return result.ToString();
         }
     }
+    public string GetDefaultCosignUsers(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var dfCosignUsers = "";
+            var sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in (@cocode)";
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            IEnumerable<CosignUser> cosignUsers = ee.Query<CosignUser>(sql, sqlParams);
+            //若特定公司沒有就去抓基本設定
+            if (cosignUsers.Count() == 0)
+            {
+                sql = @"select distinct EmpNo, EmpName from FRM205_R2 where Cocode in ('*')";
+                cosignUsers = ee.Query<CosignUser>(sql);
+            }
 
+            List<string> lstUsers = new List<string>();
+            foreach (var cosignUser in cosignUsers)
+            {
+                lstUsers.Add(cosignUser.EmpNo);
+            }
+            dfCosignUsers = string.Join(",", lstUsers);
+            return dfCosignUsers;
+        }
+    }
 
 
     //public string sqlGetFolio(string FormInstIDVal)

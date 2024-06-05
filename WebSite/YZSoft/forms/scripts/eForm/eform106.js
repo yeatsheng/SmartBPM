@@ -69,6 +69,21 @@ $(document).ready(function () {
         }
     }
 
+    $('#divSelectCoSign').hide();
+    $('#ucSelectCoSign').hide();
+
+    //退件在申請人關卡
+    if (tid != "" && tid != undefined) {
+        if (bpStation == "") {
+            //打開會簽欄位
+            $('#divSelectCoSign').show();
+            $('#ucSelectCoSign').show();
+            //$('#ucSelectCoSign').prop('readonly', false);
+        }
+    }
+
+
+
     TOPCO.FnAfterRecedeApply = function (data) {
         //退件給申請人事件
         //寫主旨
@@ -106,7 +121,12 @@ function folioValInsert(data) {
     return true;
 }
 
-function applyDoTransaction(data) {
+function applyDoTransaction(data, idx) {
+    if (idx == 1) {//送件才新增
+        atcSalesmanValue(data);
+        //atcAccompanyValue
+    }
+    
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -159,6 +179,7 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
             TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
         }
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
         //要新增一段需求=2，儲存自動帶出的值(SalesmanDeptNo、SalesmanDeptABBV)
 
 
@@ -3166,8 +3187,9 @@ function ContractRequirementIdUSEReturn(val, e, target) {
 
 function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approve
     debugger;
+    //或是可以將lblContractUseTimes[]直接加在最下面
     var bpStation = $("#hfBpStation").val();
-    if (bpStation == '' || bpStation == 'L' || bpStation == 'FINISH') {//20240524加上關卡L收件夾跟FINISH
+    if (bpStation == '' || bpStation == 'L' || bpStation == 'A' || bpStation == 'FINISH') {//20240524加上關卡L收件夾跟FINISH 少了會簽關卡A也是使用APPROVE
         //這個funcction用在approve，bpStation == ''申請人代辦夾使用  
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
@@ -5430,6 +5452,30 @@ function atcLegalEmpNoOnChange(e, row, text) {
 
     TOPCO.showLoading();
 }
+//20240605新增
+function atcSalesmanValue(data) { //atcSalesman
+    debugger;
+    var cosign = data.FormData.APP_EFORM_COSIGN;
+    var frm106 = data['FormData']['FRM106'];
+    for (var i = 0; i < cosign.length; i++) {
+        if (cosign[i].CosignUser == frm106['SalesmanEmpNo'].toString()) {
+            return;
+        }
+    }
+    if (frm106['SalesmanEmpNo'] != '') {
+        //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) { 
+            let newData = {
+                CosignUser: frm106['SalesmanEmpNo'],
+                CosignUserName: frm106['SalesmanEmpName'],
+                RelationRowGuid: '',
+                RowPrimaryKeys: ''
+            };
+            data.FormData.APP_EFORM_COSIGN.push(newData);
+        }
+        
+    }
+}
 
 // 全局变量存储 deptno 的值
 var globalSalesmanDeptnoValue = '';
@@ -5445,6 +5491,7 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     var empno = row.EMPNO;
     var deptno = row.DEPTNO;
     var deptabbv = row.DEPTABBV;
+    var empnamec = row.EMPNAMEC;
     globalSalesmanDeptnoValue = deptno; // 存储 deptno 的值
     globalSalesmanDEPTABBVValue = deptabbv;
     //$('#txtSalesmanExtNo input').val(ext_no);
@@ -5453,6 +5500,11 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     // 隐藏元素并设置值
     $('#txtSalesmanDeptNo input').val(deptno);
     //$('#txtSalesmanDeptNo input').val(deptno).parent().hide();
+
+    ////20240604選擇負責業務寫入會簽欄位/先隱藏參考169(atcAccompanyValue)
+    //var cosignVal = '"' + empnamec + '"(' + empno + ')' + ';';
+    //$('#ucSelectCoSign_macCoSign').val(cosignVal);
+    //TOPCO.setFormValue('APP_EFORM_COSIGN', 'CosignUser', empno);
 
 
     TOPCO.showLoading();
@@ -5567,6 +5619,7 @@ function sendAjaxRequest(url, callback) {
 }
 
 function fillCosignUsers() {
+
 
     var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
     macCoSignText.disabled = false;
