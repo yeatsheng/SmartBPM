@@ -3634,7 +3634,8 @@
             TOPCO.FnsReady.push(function (data) {//退件
                 //表單載入後事件
                 debugger;
-                //lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                //在這裡執行會在pageload之後
+                lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
