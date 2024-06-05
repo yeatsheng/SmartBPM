@@ -5679,15 +5679,21 @@ function lockReadOnlyEnableFileUpload() {
     // 遍歷頁面上的所有表單元素
     document.querySelectorAll('input, textarea, select').forEach(function (element) {
         // 檢查元素是否不是附加檔案的元素
-        if (!element.closest('#divFormFileUpload') && !element.closest('#divCoSign') && element.id !== 'txtContractName') {//避開附件按鈕 加上非保密合約後面text單獨禁用
+        if (!element.closest('#divFormFileUpload') && element.id !== 'txtContractName') {//避開附件按鈕 加上非保密合約後面text單獨禁用
             // 如果不是，將其disabled屬性設置為true
             element.disabled = true;
         }
     });
+
     // 遍历页面上的所有单选按钮，并将其disabled属性设置为true
     document.querySelectorAll('input[type="radio"]').forEach(function (radio) {
         radio.disabled = true;
     });
+    // 特殊處理textarea元素ucSelectCoSign_macCoSign，將其disabled屬性設置為false
+    var coSignTextarea = document.getElementById('ucSelectCoSign_macCoSign');
+    if (coSignTextarea) {
+        coSignTextarea.disabled = false;
+    }
     //// 如果需要，你還可以禁用所有按鈕，以防止用戶點擊它們
     //document.querySelectorAll('button').forEach(function (button) {
     //    button.disabled = true;

@@ -1001,7 +1001,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240605001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240605002"></script>
 
     <style>
         .XLabel46Style {
@@ -3632,10 +3632,14 @@
 
             //};
             TOPCO.FnsReady.push(function (data) {//退件
-                //表單載入後事件
+                //表單pageload載入後事件
                 debugger;
-                //在這裡執行會在pageload之後
-                lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                var tid = $("#hfDataTid").val();
+                if (tid != "" && tid != undefined) {//退件申請人執行
+                    //在這裡執行會在pageload之後
+                    lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+                }
+                
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
