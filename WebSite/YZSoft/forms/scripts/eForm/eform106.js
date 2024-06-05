@@ -68,9 +68,17 @@ $(document).ready(function () {
             lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
         }
     }
+    //新發單不顯示其他時間要顯示
+    if (bpStation == "" && tid == "") {
+        $('#divSelectCoSign').hide();
+        $('#ucSelectCoSign').hide();
+    }
+    else {
+        $('#divSelectCoSign').show();
+        $('#ucSelectCoSign').show();
+    }
 
-    $('#divSelectCoSign').hide();
-    $('#ucSelectCoSign').hide();
+    
 
     //退件在申請人關卡
     if (tid != "" && tid != undefined) {
