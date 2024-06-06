@@ -5586,11 +5586,19 @@ function atcContractCodeOnChange(e, row, text) {
     /*$('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);*/
     //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
+
+
+    
+
+    //$('#atcSalesman input').val(SALESMANEMPNAME);//塞到atc，但這樣的寫法會讓SalesmanEmpNo儲存中文值
+    $('#atcSalesman_txt_Text').val(SALESMANEMPNAME);
+
+
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
     /*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
 
 
-    /*$('#atcSalesman input').val(SALESMANEMPNAME);*/
+    
     
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
