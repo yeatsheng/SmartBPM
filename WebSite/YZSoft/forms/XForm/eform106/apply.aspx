@@ -484,7 +484,7 @@
 
         XLabel16.Text= PageLangs.Get("EForm106_Exclusive", "獨家");
         XLabel17.Text= PageLangs.Get("EForm106_IsCAOCP", "我方可否經營競爭性商品");
-        XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=");
+        XLabel19.Text= PageLangs.Get("EForm106_CommAgencyTaxComm", "「未稅」佣金=客戶");
         XLabel23.Text= PageLangs.Get("EForm106_OrderAmount", "訂單金額 X");
         XLabel22.Text= PageLangs.Get("EForm106_PaymentTerms", "付款條件");
         XLabel21.Text= PageLangs.Get("EForm106_CommAgencyEffect", "如對方隱匿客戶訂單，效果");
