@@ -1008,8 +1008,8 @@
             height: 22px;
         }
         .txtSpotDistributionY1Desc_Style { 
-            margin-left: 250px;
-            margin-top: 44px;
+            margin-left: 305px;
+            margin-top: 42px;
             padding: 0px;
             height: 22px;
         }
