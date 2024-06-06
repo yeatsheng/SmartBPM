@@ -162,8 +162,8 @@ public class FRM061Service
     public void UpdateHRM_Extend(string pass, string cert_date, string empno)
     {
         string url;
-        //url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
-        url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
+        url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
+        //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
         string result = CallWebService(url);
     }
     public string ReportToPreSigner(Form061Data formData)
