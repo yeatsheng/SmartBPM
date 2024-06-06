@@ -266,7 +266,8 @@
         chkSpotDistributionAuthAreaId.XDataBind = chkSpotDistributionAuthAreaId.GetBPMBindingString(masterTable);//授權區域
         hidSpotDistributionAuthArea.XDataBind = hidSpotDistributionAuthArea.GetBPMBindingString(masterTable);
         txtSpotDistributionAuthArea_OtherDesc.XDataBind = txtSpotDistributionAuthArea_OtherDesc.GetBPMBindingString(masterTable);
-        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                   //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
+        rblIsSpotDistributionExclusive.XDataBind = rblIsSpotDistributionExclusive.GetBPMBindingString(masterTable);//現品經銷獨家(Y/N)                                                                                                                   
+        //hidIsSpotDistributionExclusive.XDataBind = hidIsSpotDistributionExclusive.GetBPMBindingString(masterTable);
         rblSpotDistributionExclusiveItemId.XDataBind = rblSpotDistributionExclusiveItemId.GetBPMBindingString(masterTable);//獨家項目代碼
         hidSpotDistributionExclusiveItem.XDataBind = hidSpotDistributionExclusiveItem.GetBPMBindingString(masterTable);//獨家項目名稱
         txtSpotDistributionExclusiveItem_Y1Desc.XDataBind = txtSpotDistributionExclusiveItem_Y1Desc.GetBPMBindingString(masterTable);//20240524新增
@@ -1013,7 +1014,7 @@
             height: 22px;
         }
         .lblUpload1_2A_Style { 
-            margin-left: 250px;
+            margin-left: 314px;
             margin-top: 66px;
             padding: 0px;
             height: 22px;
@@ -2082,7 +2083,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" Enabled="false" RepeatDirection="Horizontal">
                                                         <asp:ListItem Value="N" id="rblIsSpotDistributionExclusive_N" type="radio" name="IsSpotDistributionExclusiveOptions" Text="否"></asp:ListItem>
-                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是"></asp:ListItem>
+                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是 獨家範圍"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
 
                                                     <div class="DownText">

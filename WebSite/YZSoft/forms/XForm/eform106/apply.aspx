@@ -1191,7 +1191,7 @@
             height: 22px;
         }
         .lblUpload1_2A_Style { 
-            margin-left: 250px;
+            margin-left: 314px;
             margin-top: 66px;
             padding: 0px;
             height: 22px;
@@ -2282,7 +2282,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XRadioButtonList ID="rblIsSpotDistributionExclusive" runat="server" RepeatDirection="Horizontal">
                                                         <asp:ListItem Value="N" id="rblIsSpotDistributionExclusive_N" type="radio" name="IsSpotDistributionExclusiveOptions" Text="否"></asp:ListItem>
-                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是"></asp:ListItem>
+                                                        <asp:ListItem Value="Y" id="rblIsSpotDistributionExclusive_Y" type="radio" name="IsSpotDistributionExclusiveOptions" Text="是 獨家範圍"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
 
                                                     <div class="DownText">
