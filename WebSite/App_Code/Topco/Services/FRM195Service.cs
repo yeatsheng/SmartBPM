@@ -123,6 +123,7 @@ public class FRM195Service
     public DataTable GetAssignEmpNo()
     {
         DataTable dt = new DataTable();
+        DataTable dtTemp = new DataTable();
         DataTable dt195R2 = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -132,39 +133,85 @@ public class FRM195Service
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var SQLTEMP = "";
+            var SQLTemp_1 = "";
+            var SQLTemp_2 = "";
             var SQL = "";
             DataRow[] dt195R2_1 = dt195R2.Select("EmpNo is null");
             DataRow[] dt195R2_2 = dt195R2.Select("EmpNo is not null");
-            if(dt195R2_1.Length>0)
+            if (dt195R2_1.Length > 0)
             {
-                foreach(DataRow row in dt195R2_1)
+                bool bFirst = false;
+                foreach (DataRow row in dt195R2_1)
                 {
-                    SQLTEMP += "('" + row["CoCode"]+"','"+ row["DeptNo"] +"')";
-
+                    if (bFirst)
+                    {
+                        SQLTemp_1 += ",";
+                    }
+                    SQLTemp_1 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "')";
+                    bFirst = true;
                 }
-                SQL += string.Format(@" select distinct a.cocode,a.empno, a.empnamec
-                                        from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-                                        where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-                                        and (a.cocode, a.deptno) IN ({0}) ", SQLTEMP);
             }
             if (dt195R2_2.Length > 0)
-            {
-                if(SQL!="")
-                {
-                    SQL += " union ";
-                }              
+            {              
+                bool bFirst = false;
                 foreach (DataRow row in dt195R2_2)
                 {
-                    SQLTEMP += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
-
+                    if (bFirst)
+                    {
+                        SQLTemp_2 += ",";
+                    }
+                    SQLTemp_2 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
+                    bFirst = true;
                 }
-                SQL += string.Format(@" select distinct a.cocode,a.empno, a.empnamec
-                                        from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-                                        where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-                                        and (a.cocode, a.deptno,a.empno) IN ({0});", SQLTEMP);
             }
-            dt = ee.ExecuteDataTable(SQL);
+            SQL = string.Format(@"select distinct a.cocode,a.empno, a.empnamec
+                                    from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
+                                    where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
+                                    and ((a.cocode, a.deptno) IN ({0}) or (a.cocode, a.deptno,a.empno) IN ({1})) ORDER BY empno", SQLTemp_1, SQLTemp_2);
+            dtTemp = ee.ExecuteDataTable(SQL);
+            dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
+
+            //if(dt195R2_1.Length>0)
+            //{
+            //    bool bFirst = false;
+            //    foreach (DataRow row in dt195R2_1)
+            //    {
+            //        if(bFirst)
+            //        {
+            //            SQLTEMP += ",";
+            //        }
+            //        SQLTEMP += "('" + row["CoCode"]+"','"+ row["DeptNo"] +"')";
+            //        bFirst=true;
+            //    }
+            //    SQL += string.Format(@" select distinct a.cocode,a.empno, a.empnamec
+            //                            from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
+            //                            where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
+            //                            and (a.cocode, a.deptno) IN ({0}) ", SQLTEMP);
+            //}
+            //SQLTEMP = "";
+            //if (dt195R2_2.Length > 0)
+            //{
+            //    if (SQL != "")
+            //    {
+            //        SQL += " union ";
+            //    }
+            //    bool bFirst = false;
+            //    foreach (DataRow row in dt195R2_2)
+            //    {
+            //        if (bFirst)
+            //        {
+            //            SQLTEMP += ",";
+            //        }
+            //        SQLTEMP += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
+            //        bFirst = true;
+            //    }
+            //    SQL += string.Format(@"select distinct a.cocode,a.empno, a.empnamec
+            //                            from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
+            //                            where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
+            //                            and (a.cocode, a.deptno,a.empno) IN ({0}) ", SQLTEMP);
+            //}
+            //SQL += " ORDER BY empno";
+            //dt = ee.ExecuteDataTable(SQL);
         }
 
         return dt;

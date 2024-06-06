@@ -21,12 +21,12 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
-
+    debugger;
     var bpStation = $("#hidBpStation").val();
-    if (!validationApprove(data, bpStation)) return false;
+   // if (!validationApprove(data, bpStation)) return false;
 
     TOPCO.tempData = data;
-
+    return false;
     var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
@@ -196,191 +196,128 @@ function ProductAttributeChange(val, str, el) {
     //$("#hidProductAttributeName input").val($("#ddlProductAttribute").find('select option:selected').text());
     return $("#ddlProductAttribute").find('select option:selected').text();
 }
-function ApplyShowUI() {
-
-    var grid = agent.findGridFromTableName('', 'FRM195_D1');//取得BPM明細物件
-    if (grid.getBlockCountDom() <= 1) {
-        grid.appendBlock(1);//增加2行明細
-    }
-    let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
-    let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
-    let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
-    let ReplyagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
-    let ReplyofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
-    let ReplyotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
-    let ReplyotherValue = $("label[name=lblPT_ReplyotherTitle]");
-    let about = $("label[name=about]");
-    let dollar = $("label[name=dollar]");
-    
-    ReplyNO[0].innerText = validateMsg['ReplyNO1Value'];
-    ReplyNO[1].innerText = validateMsg['ReplyNO2Value'];
-    
-    for (var i = 0; i < Replytotalcost.length; i++) {
-        Replytotalcost[i].innerText = validateMsg['ReplytotalcostValue'];
-        ReplyofficialfeeValue[i].innerText = validateMsg['ReplyofficialfeeValue'];
-        ReplyagentfeeValue[i].innerText = validateMsg['ReplyagentfeeValue'];
-        ReplyofficefeeValue[i].innerText = validateMsg['ReplyofficefeeValue'];
-        ReplyotherfeeValue[i].innerText = validateMsg['ReplyotherfeeValue'];
-        ReplyotherValue[i].innerText = validateMsg['ReplyotherValue'];
-    }
-    
-    for (var i = 0; i < about.length; i++) {
-        about[i].innerText = validateMsg['AboutValue'];
-        dollar[i].innerText = validateMsg['DollarValue'];
-    }
-    $("#uceFormFileUpload_attAttachFiles span").show();
-}
-function txtcaltotalcost(val, str, el) {
-  
-    var MaxValue = 99999999.5;
-    var Replyofficialfee = $("div[name=PT_Replyofficialfee] input");
-    var Replyagentfee = $("div[name=PT_Replyagentfee] input");
-    var Replyofficefee = $("div[name=PT_Replyofficefee] input");
-    var Replyotherfee = $("div[name=PT_Replyotherfee] input");
-    var Totalcost = $("div[name=Replytotalcost] input");
-    var Replytotalcost = $("div[name=PT_Replytotalcost] input");
-    var rows = Replyofficialfee.length;
-    for (var i = 0; i < rows; i++) {
-        var Total = numeral(0);
-        var ReplyofficialfeeValue = Number(Replyofficialfee.eq(i).val());
-        if (isNaN(ReplyofficialfeeValue) != true) {
-            Total.add(ReplyofficialfeeValue);
-            if (ReplyofficialfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                Replyofficialfee.eq(i).val('');
-                alert(validateMsg['ReplyofficialfeeValue'] + validateMsg['OverFlowValue'] + '\n');
-                return false;
-            }      
-           
-        }
-        else {
-            Replyofficialfee.eq(i).val('');
-            alert(validateMsg['ReplyofficialfeeValue'] +validateMsg['MathValue'] + '\n');
-        }
-        var ReplyagentfeeValue = Number(Replyagentfee.eq(i).val());
-        if (isNaN(ReplyagentfeeValue) != true) {
-            Total.add(ReplyagentfeeValue);
-            if (ReplyagentfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                Replyagentfee.eq(i).val('');
-                alert(validateMsg['ReplyagentfeeValue'] + validateMsg['OverFlowValue'] + '\n');
-                return false;
-            }            
-            
-        }
-        else {
-            Replyagentfee.eq(i).val('');
-            alert(validateMsg['ReplyagentfeeValue'] + validateMsg['MathValue'] + '\n');
-        }
-        var ReplyofficefeeValue = Number(Replyofficefee.eq(i).val());
-        if (isNaN(ReplyofficefeeValue) != true) {
-            Total.add(ReplyofficefeeValue);
-            if (ReplyofficefeeValue >= MaxValue || Total.value() >= MaxValue) {
-                Replyofficefee.eq(i).val('');
-                alert(validateMsg['ReplyofficefeeValue'] + validateMsg['OverFlowValue'] + '\n');
-                return false;
-            }                     
-        }
-        else {
-            Replyofficefee.eq(i).val('');
-            alert(validateMsg['ReplyofficefeeValue'] + validateMsg['MathValue'] + '\n');
-        }
-        var ReplyotherfeeValue = Number(Replyotherfee.eq(i).val());
-        if (isNaN(ReplyotherfeeValue) != true) {
-            Total.add(ReplyotherfeeValue);
-            if (ReplyotherfeeValue >= MaxValue || Total.value() >= MaxValue) {
-                Replyotherfee.eq(i).val('');
-                alert(validateMsg['ReplyotherfeeValue'] + validateMsg['OverFlowValue'] + '\n');
-                return false;
-            }         
-        }
-        else {
-            Replyotherfee.eq(i).val('');
-            alert(validateMsg['ReplyotherfeeValue'] + validateMsg['MathValue'] + '\n');
-        }
-
-        
-        Replytotalcost.eq(i).val(Total.value());
-        Totalcost.eq(i).val(Thousands(Total.value()));
-
-    }
-   
-    return val;
-}
-function Thousands(value) { 
-        value += "";
-        var arr = value.split(".");
-        var re = /(\d{1,3})(?=(\d{3})+$)/g;
-        return arr[0].replace(re, "$1,") + (arr.length == 2 ? "." + arr[1] : ""); 
-}
 
 function ApproveShowUI() {
-
-    let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
-    let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
-    let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
-    let ReplyagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
-    let ReplyofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
-    let ReplyotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
-    let ReplyotherValue = $("label[name=lblPT_ReplyotherTitle]");
-    let about = $("label[name=about]");
-    let dollar = $("label[name=dollar]");
-    var PT_ReplyOption = agent.FormTablesByName.FRM195.Rows[0].PT_ReplyOption;
-
-    ReplyNO[0].innerText = validateMsg['ReplyNO1Value'];
-    ReplyNO[1].innerText = validateMsg['ReplyNO2Value'];
-
-
-    for (var i = 0; i < Replytotalcost.length; i++) {
-        Replytotalcost[i].innerText = validateMsg['ReplytotalcostValue'];
-        ReplyofficialfeeValue[i].innerText = validateMsg['ReplyofficialfeeValue'];
-        ReplyagentfeeValue[i].innerText = validateMsg['ReplyagentfeeValue'];
-        ReplyofficefeeValue[i].innerText = validateMsg['ReplyofficefeeValue'];
-        ReplyotherfeeValue[i].innerText = validateMsg['ReplyotherfeeValue'];
-        ReplyotherValue[i].innerText = validateMsg['ReplyotherValue'];
-    }
-
-    for (var i = 0; i < about.length; i++) {
-        about[i].innerText = validateMsg['AboutValue'];
-        dollar[i].innerText = validateMsg['DollarValue'];
-    }
-    for (var i = 1; i <= 2; i++) {
-        if (PT_ReplyOption == i.toString()) {
-            $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
-        }
-    }
-    var PT_Replyofficialfee = $("div[name=PT_Replyofficialfee] input");
-    var PT_Replyagentfee = $("div[name=PT_Replyagentfee] input");
-    var PT_Replyofficefee = $("div[name=PT_Replyofficefee] input");
-    var PT_Replyotherfee = $("div[name=PT_Replyotherfee] input");
-    var PT_ReplytotalcostValue = $("div[name=PT_Replytotalcost] input");
-
-    var Replyofficialfee = $("div[name=Replyofficialfee] input");
-    var Replyagentfee = $("div[name=Replyagentfee] input");
-    var Replyofficefee = $("div[name=Replyofficefee] input");
-    var Replyotherfee = $("div[name=Replyotherfee] input");
-    var ReplytotalcostValue = $("div[name=Replytotalcost] input");
-    var rows = Replyofficialfee.length;
-    for (var i = 0; i < rows; i++) {
-        ReplytotalcostValue.eq(i).val(Thousands(PT_ReplytotalcostValue.eq(i).val()));
-        Replyofficialfee.eq(i).val(Thousands(PT_Replyofficialfee.eq(i).val()));
-        Replyagentfee.eq(i).val(Thousands(PT_Replyagentfee.eq(i).val()));
-        Replyofficefee.eq(i).val(Thousands(PT_Replyofficefee.eq(i).val()));
-        Replyotherfee.eq(i).val(Thousands(PT_Replyotherfee.eq(i).val()));
-    }
+    debugger;
     var bpStation = $("#hidBpStation").val();
-    if (bpStation != 'A') {
-        $("#PT_ROStar").hide();
+
+
+    var StationC = "C";
+    var StationD = "D";
+    var StationE = "E";
+    var StationG = "G";
+    if (bpStation == "0") {//歸檔
+        bpStation = "Z";
     }
-}
-function ReplyOptionChange(val, str, el) {
-    for (var i = 1; i <= 2; i++) {
-        $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', false);
+    if (bpStation >= StationC) {
+        if (bpStation == StationC) {
+            $("#lblAssignEmpName").hide();
+        }
+        else {
+            $("#atcAssignEmpNo").hide();
+            $("span[id=caseCstar]").hide();
+        }       
+    } else {
+        $("div[id=CaseC]").hide();
     }
-    $("div[id=hidPT_ReplyOption]").find('input').val('');
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
-            $("div[id=hidPT_ReplyOption]").find('input').val(i.toString());
-            break;
+   
+    if (bpStation >= StationD) {
+        if (bpStation == StationD) {
+            $("div[id=uctEvalExp_lblData]").hide();
+        }
+        else {
+            $("#txtEvalExp").hide();
+            $("span[id=caseDstar]").hide();
         }
     }
+    else {
+        $("div[id=CaseD]").hide();
+    }
+
+    if (bpStation >= StationE) {
+        if (bpStation == StationE) {
+            $("div[id=uctDataSubmitExp_lblData]").hide();
+        }
+        else {
+            $("#txtDataSubmitExp").hide();
+            $("span[id=caseEstar]").hide();
+        }
+    }
+    else {
+        $("div[id=CaseE]").hide();
+    }
+
+    if (bpStation >= StationG) {
+        if (bpStation == StationG) {
+           // $("div[id=uctEvalResultExp_lblData]").hide();
+        }
+        else {
+            $("#txtEvalResultExp").hide();
+            $("span[id=caseGstar]").hide();
+        }
+    }
+    else {
+        $("div[id=CaseG]").hide();
+    }
+    //let ReplyNO = $("label[name=lblPT_ReplyNOTitle]");
+    //let Replytotalcost = $("label[name=lblPT_ReplytotalcostTitle]");
+    //let ReplyofficialfeeValue = $("label[name=lblPT_ReplyofficialfeeTitle]");
+    //let ReplyagentfeeValue = $("label[name=lblPT_ReplyagentfeeTitle]");
+    //let ReplyofficefeeValue = $("label[name=lblPT_ReplyofficefeeTitle]");
+    //let ReplyotherfeeValue = $("label[name=lblPT_ReplyotherfeeTitle]");
+    //let ReplyotherValue = $("label[name=lblPT_ReplyotherTitle]");
+    //let about = $("label[name=about]");
+    //let dollar = $("label[name=dollar]");
+    //var PT_ReplyOption = agent.FormTablesByName.FRM195.Rows[0].PT_ReplyOption;
+
+    //ReplyNO[0].innerText = validateMsg['ReplyNO1Value'];
+    //ReplyNO[1].innerText = validateMsg['ReplyNO2Value'];
+
+
+    //for (var i = 0; i < Replytotalcost.length; i++) {
+    //    Replytotalcost[i].innerText = validateMsg['ReplytotalcostValue'];
+    //    ReplyofficialfeeValue[i].innerText = validateMsg['ReplyofficialfeeValue'];
+    //    ReplyagentfeeValue[i].innerText = validateMsg['ReplyagentfeeValue'];
+    //    ReplyofficefeeValue[i].innerText = validateMsg['ReplyofficefeeValue'];
+    //    ReplyotherfeeValue[i].innerText = validateMsg['ReplyotherfeeValue'];
+    //    ReplyotherValue[i].innerText = validateMsg['ReplyotherValue'];
+    //}
+
+    //for (var i = 0; i < about.length; i++) {
+    //    about[i].innerText = validateMsg['AboutValue'];
+    //    dollar[i].innerText = validateMsg['DollarValue'];
+    //}
+    //for (var i = 1; i <= 2; i++) {
+    //    if (PT_ReplyOption == i.toString()) {
+    //        $("input[name='rdoReplyOption" + i.toString() + "']").prop('checked', true);
+    //    }
+    //}
+    //var PT_Replyofficialfee = $("div[name=PT_Replyofficialfee] input");
+    //var PT_Replyagentfee = $("div[name=PT_Replyagentfee] input");
+    //var PT_Replyofficefee = $("div[name=PT_Replyofficefee] input");
+    //var PT_Replyotherfee = $("div[name=PT_Replyotherfee] input");
+    //var PT_ReplytotalcostValue = $("div[name=PT_Replytotalcost] input");
+
+    //var Replyofficialfee = $("div[name=Replyofficialfee] input");
+    //var Replyagentfee = $("div[name=Replyagentfee] input");
+    //var Replyofficefee = $("div[name=Replyofficefee] input");
+    //var Replyotherfee = $("div[name=Replyotherfee] input");
+    //var ReplytotalcostValue = $("div[name=Replytotalcost] input");
+    //var rows = Replyofficialfee.length;
+    //for (var i = 0; i < rows; i++) {
+    //    ReplytotalcostValue.eq(i).val(Thousands(PT_ReplytotalcostValue.eq(i).val()));
+    //    Replyofficialfee.eq(i).val(Thousands(PT_Replyofficialfee.eq(i).val()));
+    //    Replyagentfee.eq(i).val(Thousands(PT_Replyagentfee.eq(i).val()));
+    //    Replyofficefee.eq(i).val(Thousands(PT_Replyofficefee.eq(i).val()));
+    //    Replyotherfee.eq(i).val(Thousands(PT_Replyotherfee.eq(i).val()));
+    //}
+    //var bpStation = $("#hidBpStation").val();
+    //if (bpStation != 'A') {
+    //    $("#PT_ROStar").hide();
+    //}
+}
+function EvalResultExpValueChange(val, str, el) {
+    debugger;
+    // $("#hidEvalCateName input").val($("#ddlEvalCate").find('select option:selected').text());
+    return $("#uctEvalExp_hidData textarea").find('select option:selected').text();
 }

@@ -37,14 +37,28 @@
         hidProductAttribute.XDataBind = hidProductAttribute.GetBPMBindingString(masterTable);
         lblProductAttributeName.XDataBind = lblProductAttributeName.GetBPMBindingString(masterTable);
 
-        atcAssignEmpNo.XDataBindText = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpName");
-        atcAssignEmpNo.XDataBindValue = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpNo");
-        txtEvalExp.XDataBind = txtEvalExp.GetBPMBindingString(masterTable);
+        if (BPstation.Equals("C"))
+        {
+            atcAssignEmpNo.XDataBindText = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpName");
+            atcAssignEmpNo.XDataBindValue = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpNo");
+        }
+        else
+        {
+            lblAssignEmpName.XDataBind = lblAssignEmpName.GetBPMBindingString(masterTable);
+            hidAssignEmpNo.XDataBind = hidAssignEmpNo.GetBPMBindingString(masterTable);
+        }
         uctEvalExp.XDataBind = uctEvalExp.GetBPMBindingString(masterTable);
+        txtEvalExp.XDataBind = txtEvalExp.GetBPMBindingString(masterTable);
+        
+         uctDataSubmitExp.XDataBind = uctDataSubmitExp.GetBPMBindingString(masterTable);
         txtDataSubmitExp.XDataBind = txtDataSubmitExp.GetBPMBindingString(masterTable);
-        uctDataSubmitExp.XDataBind = uctDataSubmitExp.GetBPMBindingString(masterTable);
-        txtEvalResultExp.XDataBind = txtEvalResultExp.GetBPMBindingString(masterTable);
-        uctEvalResultExp.XDataBind = uctEvalResultExp.GetBPMBindingString(masterTable);
+        
+         uctEvalResultExp.XDataBind = uctEvalResultExp.GetBPMBindingString(masterTable);
+         txtEval2ResultExp.XDataBind = txtEval2ResultExp.GetBPMBindingString(masterTable);
+
+    txtEval2ResultExp.Express = string.Format("javascript('EvalResultExpValueChange',{0})", txtEval2ResultExp.XDataBind);
+       
+
         if (GetBPstation().Equals("B"))//會簽+瞭解
         {
             uceFormApply.HasUnderstand = true;
@@ -57,6 +71,7 @@
         {
             uceFormComment.Visible = false;
         }
+        hidBpStation.Value = BPstation;
         Bind(srv);//資料綁定autoComplete
     }
     /// <summary>
@@ -82,7 +97,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform195.js?20231233032323323305"></script>
+    <script src="../../scripts/eForm/eform195.js?20231233032322333434233433333333433305"></script>
 </head>
 <body>
     <form runat="server">
@@ -131,48 +146,60 @@
 
                     <div id="CaseC" class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span id="caseCstar" class="font-red">*</span>
                             <aspxform:XLabel ID="lblAssignEmpNoTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <cc1:AutoComplete ID="atcAssignEmpNo" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                             <aspxform:XLabel ID="lblAssignEmpName" runat="server"></aspxform:XLabel>
+                             <div class="col-4 BPMelementA">
+                                 
+                            <cc1:AutoComplete ID="atcAssignEmpNo" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec" >
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="empno" Title="工號" Width="100px" />
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
                                 </Columns>
                             </cc1:AutoComplete>
+                                 
+                                  </div>
+                           
                         </div>
                     </div>
                     <div id="CaseD" class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span id="caseDstar" class="font-red">*</span>
                             <aspxform:XLabel ID="lblEvalExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtEvalExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
                              <uc3:ucHtmlText ID="uctEvalExp" runat="server" /> 
+                                 <aspxform:XTextBox ID="txtEvalExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+                           
+                           
+
                         </div>
                     </div>
                     <div id="CaseE" class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span id="caseEstar" class="font-red">*</span>
                             <aspxform:XLabel ID="lblDataSubmitExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtDataSubmitExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
-                            <uc3:ucHtmlText ID="uctDataSubmitExp" runat="server" /> 
+                            <aspxform:XTextBox ID="txtDataSubmitExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
+                            <uc3:ucHtmlText ID="uctDataSubmitExp" runat="server"  /> 
                         </div>
                     </div>
                     <div id="CaseG" class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span id="caseGstar" class="font-red">*</span>
                             <aspxform:XLabel ID="lblEvalResultExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtEvalResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEval2ResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
                             <uc3:ucHtmlText ID="uctEvalResultExp" runat="server" /> 
                         </div>
                     </div>
+
+                    <input type="hidden" id="hidBpStation" runat="server">
+                    <aspxform:XTextBox ID="hidAssignEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -198,10 +225,12 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -211,8 +240,15 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
-    </script>
+        };
+            validateMsg = {
+                NoAssignEmpNoValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","分案指定人員為必填！") %>',
+                NoEvalExpValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","評估說明為必填！") %>',
+                NoDataSubmitExpValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","資料提交及說明為必填！") %>',
+                NoEvalResultExpValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","評鑑結果及說明為必填！") %>',
+
+           };
+        </script>
     </form>
 </body>
 </html>
