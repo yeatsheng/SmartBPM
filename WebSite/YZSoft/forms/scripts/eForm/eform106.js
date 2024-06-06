@@ -218,6 +218,10 @@ function applyDoTransaction(data, idx) {
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
     }
 
+    //原先會簽人員邏輯只在負責業務與申請人不同時啟用，底下新增欄位：若有值就寫入
+    if (resultData.cosignusers != "") {
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
+    }
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
 
