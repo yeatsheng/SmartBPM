@@ -54,9 +54,7 @@
         txtDataSubmitExp.XDataBind = txtDataSubmitExp.GetBPMBindingString(masterTable);
         
          uctEvalResultExp.XDataBind = uctEvalResultExp.GetBPMBindingString(masterTable);
-         txtEval2ResultExp.XDataBind = txtEval2ResultExp.GetBPMBindingString(masterTable);
-
-    txtEval2ResultExp.Express = string.Format("javascript('EvalResultExpValueChange',{0})", txtEval2ResultExp.XDataBind);
+         txtEvalResultExp.XDataBind = txtEvalResultExp.GetBPMBindingString(masterTable);
        
 
         if (GetBPstation().Equals("B"))//會簽+瞭解
@@ -71,7 +69,14 @@
         {
             uceFormComment.Visible = false;
         }
-        hidBpStation.Value = BPstation;
+        if (Request["tid"] != null && Request["pid"] != null)
+        {
+            hidBpStation.Value = BPstation;
+        }
+        else
+        {
+            hidBpStation.Value = "0";
+        }
         Bind(srv);//資料綁定autoComplete
     }
     /// <summary>
@@ -97,7 +102,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform195.js?20231233032322333434233433333333433305"></script>
+    <script src="../../scripts/eForm/eform195.js?202312330323223334342333432443333333333433305"></script>
 </head>
 <body>
     <form runat="server">
@@ -193,7 +198,7 @@
                             <aspxform:XLabel ID="lblEvalResultExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtEval2ResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtEvalResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
                             <uc3:ucHtmlText ID="uctEvalResultExp" runat="server" /> 
                         </div>
                     </div>
@@ -241,6 +246,14 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
         };
+        TOPCO.FnAttachmentsReady = function () {
+            var bpStation = $("#hidBpStation").val();
+
+            if (bpStation == 'D' || bpStation == 'E' || bpStation == 'G') {
+                TOPCO.showAllAttachDel(false);
+            }
+        };
+
             validateMsg = {
                 NoAssignEmpNoValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","分案指定人員為必填！") %>',
                 NoEvalExpValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","評估說明為必填！") %>',

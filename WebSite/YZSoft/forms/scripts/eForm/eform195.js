@@ -23,10 +23,19 @@ function applyDoTransaction(data) {
 function approveDoTransaction(data) {
     debugger;
     var bpStation = $("#hidBpStation").val();
-   // if (!validationApprove(data, bpStation)) return false;
-
+  
+    if (bpStation == "D" && data['FormData']['FRM195'].EvalExp == '') {
+        data['FormData']['FRM195'].EvalExp = $("#txtEvalExp textarea").val();
+    }
+    if (bpStation == "E" && data['FormData']['FRM195'].DataSubmitExp=='') {
+        data['FormData']['FRM195'].DataSubmitExp=$("#txtDataSubmitExp textarea").val();
+    }
+    if (bpStation == "G" && data['FormData']['FRM195'].EvalResultExp == '') {
+        data['FormData']['FRM195'].EvalResultExp = $("#txtEvalResultExp textarea").val();
+    }
+    if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
-    return false;
+
     var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
@@ -97,103 +106,58 @@ function validationApprove(data, bpStation) {
 
     var result = true;
     var msg = '';
-    var d1other = "0";
-    var d1length = agent.FormTablesByName.FRM169_D1.Rows.length;
+    var frm195 = data['FormData']['FRM195'];
+    $("div[id=lblAssignEmpNoTitle]").removeClass('font-red');
+    $("div[id=lblEvalExpTitle]").removeClass('font-red');
+    $("div[id=lblDataSubmitExpTitle]").removeClass('font-red');
+    $("div[id=lblEvalResultExpTitle]").removeClass('font-red');
 
-    var frm169 = data['FormData']['FRM169'];
-    if (bpStation == "B") {
-        if (agent.FormTablesByName.FRM169.Rows[0].CoCode == "A") {
-            for (var i = 0; i < d1length; i++) {
-                if (agent.FormTablesByName.FRM169_D1.Rows[i].ClauseName == "其他") {
-                    d1other = "1";
-                    break;
-                }
-            }
-            $("label[id=lblSHAdminTitle]").removeClass('font-red');
-            if (d1other == "1" && (frm169['SHAdmin'] == '' || frm169['SHAdmin'].trim().length == 0)) {
-                result = false;
-                msg += validateMsg['NoSHAdminValue'] + '\n';
-                $("label[id=lblSHAdminTitle]").addClass('font-red');
-                if (msg != '') alert(msg);
-                return false;
-            }
+    if (bpStation == "C") {
+        if (frm195['AssignEmpNo'] == '' || frm195['AssignEmpNo'].trim().length == 0) {
+            msg += validateMsg['NoAssignEmpNoValue'] + '\n';
+            $("div[id=lblAssignEmpNoTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
         }
     }
-    if (bpStation == "C") {
-        $("label[id=lblFaultReasonTitle]").removeClass('font-red');
-        $("label[id=lblCorrectiveTitle]").removeClass('font-red');
-        $("label[id=lblPreventTitle]").removeClass('font-red');
-        $("label[id=lblDueDateTitle]").removeClass('font-red');
+    if (bpStation == "D") {
+        if (frm195['EvalExp'] == '' || frm195['EvalExp'].trim().length == 0) {
+            msg += validateMsg['NoEvalExpValue'] + '\n';
+            $("div[id=lblEvalExpTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
 
-
-        if (frm169['FaultReason'] == '' || frm169['FaultReason'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoFaultReasonValue'] + '\n';
-            $("label[id=lblFaultReasonTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm169['Corrective'] == '' || frm169['Corrective'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoCorrectiveValue'] + '\n';
-            $("label[id=lblCorrectiveTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm169['Prevent'] == '' || frm169['Prevent'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoPreventValue'] + '\n';
-            $("label[id=lblPreventTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm169['DueDate'] == '' || frm169['DueDate'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoDueDateValue'] + '\n';
-            $("label[id=lblDueDateTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
             return false;
         }
     }
     if (bpStation == "E") {
-        $("label[id=lblImproveMemoTitle]").removeClass('font-red');
-        $("label[id=lblTrackConfirmTitle]").removeClass('font-red');
-        $("label[id=lblCloseCaseTitle]").removeClass('font-red');
+        if (frm195['DataSubmitExp'] == '' || frm195['DataSubmitExp'].trim().length == 0) {
+            msg += validateMsg['NoDataSubmitExpValue'] + '\n';
+            $("div[id=lblDataSubmitExpTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
 
-        if (frm169['ImproveMemo'] == '' || frm169['ImproveMemo'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoImproveMemoValue'] + '\n';
-            $("label[id=lblImproveMemoTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
             return false;
         }
-        if (frm169['TrackConfirm'] == '' || frm169['TrackConfirmName'] == '' || frm169['TrackConfirm'].trim().length == 0 || frm169['TrackConfirmName'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoTrackConfirmValue'] + '\n';
-            $("label[id=lblTrackConfirmTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm169['CloseCase'] == '' || frm169['CloseCase'].trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoCloseCaseValue'] + '\n';
-            $("label[id=lblCloseCaseTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-
     }
+    if (bpStation == "G") {
+        if (frm195['EvalResultExp'] == '' || frm195['EvalResultExp'].trim().length == 0) {
+            msg += validateMsg['NoEvalResultExpValue'] + '\n';
+            $("div[id=lblEvalResultExpTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
+        }
+    }
+
     return result;
 }
 
 function EvalCateChange(val, str, el) {
     debugger;
-   // $("#hidEvalCateName input").val($("#ddlEvalCate").find('select option:selected').text());
     return $("#ddlEvalCate").find('select option:selected').text();
 }
 function ProductAttributeChange(val, str, el) {
     debugger;
-    //$("#hidProductAttributeName input").val($("#ddlProductAttribute").find('select option:selected').text());
     return $("#ddlProductAttribute").find('select option:selected').text();
 }
 
@@ -249,7 +213,7 @@ function ApproveShowUI() {
 
     if (bpStation >= StationG) {
         if (bpStation == StationG) {
-           // $("div[id=uctEvalResultExp_lblData]").hide();
+            $("div[id=uctEvalResultExp_lblData]").hide();
         }
         else {
             $("#txtEvalResultExp").hide();
@@ -316,8 +280,4 @@ function ApproveShowUI() {
     //    $("#PT_ROStar").hide();
     //}
 }
-function EvalResultExpValueChange(val, str, el) {
-    debugger;
-    // $("#hidEvalCateName input").val($("#ddlEvalCate").find('select option:selected').text());
-    return $("#uctEvalExp_hidData textarea").find('select option:selected').text();
-}
+
