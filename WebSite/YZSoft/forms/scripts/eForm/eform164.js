@@ -57,7 +57,6 @@ function validation(data) {
     var frm164 = data['FormData']['FRM164'];
 
     $("label[id=lblApplyEmpnoTitle]").removeClass('font-red');
-    $("label[id=lblApplyCaseNoTitle]").removeClass('font-red');
     $("label[id=lblOfficalDocNameTitle]").removeClass('font-red');
     $("label[id=lblAdminMemoTitle]").removeClass('font-red');
     $("label[id=lblROCurrencyTitle]").removeClass('font-red');
@@ -65,13 +64,6 @@ function validation(data) {
     if (frm164['TM_ApplyEmpno'] == '' || frm164['TM_ApplyEmpno'].trim().length == 0) {
         msg += validateMsg['NoApplyEmpnoValue'] + '\n';
         $("label[id=lblApplyEmpnoTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-    if (frm164['TM_ApplyCaseNo'] == '' || frm164['TM_ApplyCaseNo'].trim().length == 0) {
-        msg += validateMsg['NoApplyCaseNoValue'] + '\n';
-        $("label[id=lblApplyCaseNoTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;

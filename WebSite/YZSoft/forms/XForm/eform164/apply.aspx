@@ -204,7 +204,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?20240531"></script>
+     <script src="../../scripts/eForm/eform164.js?20240606"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -304,7 +304,6 @@
                             </tr>
                             <tr class="bg-white text-center">
                                 <td class="table-secondary TBborder text-center align-middle col-2">
-                                     <span class="font-red">*</span>
                                     <label id="lblApplyCaseNoTitle" runat="server" />
                                 </td>
                                 <td class="col-10 TBborder text-left align-middle">
