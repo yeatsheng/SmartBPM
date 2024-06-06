@@ -63,11 +63,12 @@ $(document).ready(function () {
     //退件執行
     var tid = $("#hfDataTid").val();
     var bpStation = $("#hfBpStation").val();
-    if (tid != "" && tid != undefined) {
-        if (bpStation != 'B' && bpStation != 'C' && bpStation != 'D' ) {
-            lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
-        }
-    }
+    //20240606關閉，分別放在apply跟approve中TOPCO.FnsReady.push
+    //if (tid != "" && tid != undefined) {
+    //    if (bpStation != 'B' && bpStation != 'C' && bpStation != 'D' ) {
+    //        lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
+    //    }
+    //}
     //新發單不顯示其他時間要顯示
     if (bpStation == "" && tid == "") {
         $('#divSelectCoSign').hide();
@@ -5699,6 +5700,11 @@ function lockReadOnlyEnableFileUpload() {
     var coSignTextarea = document.getElementById('ucSelectCoSign_macCoSign');
     if (coSignTextarea) {
         coSignTextarea.disabled = false;
+    }
+    //意見欄位打開
+    var uceFormComment = document.getElementById('uceFormComment_txtComment');
+    if (uceFormComment) {
+        uceFormComment.disabled = false;
     }
     //// 如果需要，你還可以禁用所有按鈕，以防止用戶點擊它們
     //document.querySelectorAll('button').forEach(function (button) {
