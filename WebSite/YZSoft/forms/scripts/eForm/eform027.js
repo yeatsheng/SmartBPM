@@ -770,8 +770,7 @@ function init(Type) {
             rejectType = true;
         }
 
-        //品質類別控制
-        GetProduct();
+        
 
         //受理區塊
         var aryLabel = ['lblComplainDate', 'lblComplainWayName', 'lblCustomerName', 'lblPoNo', 'lblProductNo', 'lblInvoice', 'lblSalesTypeName', 'lblTscPoNo', 'lblSupplierName'
@@ -998,7 +997,8 @@ function batchInit(type) {
             if ($('#lblRtnMemo').text() != null && $('#lblRtnMemo').text().trim() != '') $('#lblRtnMemo').removeClass('d-none');
         }
     }
-
+    //品質類別控制
+    GetProduct();
 }
 
 
