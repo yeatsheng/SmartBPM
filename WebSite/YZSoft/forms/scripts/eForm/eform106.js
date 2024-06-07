@@ -131,6 +131,7 @@ function folioValInsert(data) {
 }
 
 function applyDoTransaction(data, idx) {
+    var tid = $("#hfDataTid").val();
     var bpStation = $("#hfBpStation").val();
     if (bpStation == "") {
         if (idx == 1) {//送件才新增
@@ -181,6 +182,7 @@ function applyDoTransaction(data, idx) {
 
 
 
+    
 
     //insert
     //使用暫存方式可以，避免退件後還有合約單號重複insert更新到新的contractcode，12/13新增
