@@ -179,16 +179,16 @@ function applyDoTransaction(data, idx) {
     //    }
     //}
 
-    
-    
+
 
 
     //insert
     //使用暫存方式可以，避免退件後還有合約單號重複insert更新到新的contractcode，12/13新增
+    //是退件且再申請關卡 不可以執行下一段，漏洞如果再會簽人員就退件hfContractCode一樣是空，重送時負責業務部門會被寫入空6/7新增
     var hfContractCode = $("#hfContractCode").val();
-    if (hfContractCode == "") {
+    if (hfContractCode == "" ) {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=ContractCodeDoTransaction', data['FormData']);
-        if (bpStation == "") {//只有第一關卡會選擇負責業務，此時寫入即可否則會寫入空值?
+        if (bpStation == "" && tid == "") {//只有第一關卡會選擇負責業務，此時寫入即可否則會寫入空值?
             TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
             TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
         }
