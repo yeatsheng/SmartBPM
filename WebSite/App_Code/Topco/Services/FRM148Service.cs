@@ -59,10 +59,15 @@ public class FRM148Service
         {
             appendUserId = _procSrv.GetBPRoleUser("A", "Chairman");
         }
-        if (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "J17" || formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+        else 
         {
-            bpChainId = "supers-0"; //J10、J17、H預設董事長
+            //如果有勾選集團專案就執行集團專案流程：預設+崇越董事長(00003)，未勾選在按照底下判斷
+            if (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "J17" || formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+            {
+                bpChainId = "supers-0"; //J10、J17、H預設董事長
+            }
         }
+        
 
 
 
@@ -141,15 +146,20 @@ public class FRM148Service
 
 
         //20240327加上公司別H、H01
-        if (formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+        if (checkVal != "Y")//勾選集團專案要簽核崇越董事長
         {
-            if (DocumentTypeIdVal == "A")
-            { //公函 總經理
-                bpChainId = "supers-3";
-                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-            }
+            //非集團專案才變更簽核層級
+            if (formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+            {
+                if (DocumentTypeIdVal == "A")
+                { //公函 總經理
+                    bpChainId = "supers-3";
+                    nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                }
 
+            }
         }
+        
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
