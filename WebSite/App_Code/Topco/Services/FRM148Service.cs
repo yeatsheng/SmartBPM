@@ -40,7 +40,7 @@ public class FRM148Service
         var nextUser = "";
         var nextUsers = "";
         var nextUsersList = new List<string>();
-        var bpChainId = "supers-0";//執行長
+        var bpChainId = "supers-1";//執行長級
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//公司董事長
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -59,7 +59,12 @@ public class FRM148Service
         {
             appendUserId = _procSrv.GetBPRoleUser("A", "Chairman");
         }
-            
+        if (formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "J17" || formData.APP_EFORM_COMMON.Cocode.Contains("H"))
+        {
+            bpChainId = "supers-0"; //J10、J17、H預設董事長
+        }
+
+
 
         //撈取原本要簽核的人
         var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
