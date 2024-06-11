@@ -102,7 +102,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform195.js?202312330323223334342333432443333333333433305"></script>
+    <script src="../../scripts/eForm/eform195.js?2023105"></script>
 </head>
 <body>
     <form runat="server">
@@ -188,8 +188,9 @@
                             <aspxform:XLabel ID="lblDataSubmitExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
+                             <uc3:ucHtmlText ID="uctDataSubmitExp" runat="server"  /> 
                             <aspxform:XTextBox ID="txtDataSubmitExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
-                            <uc3:ucHtmlText ID="uctDataSubmitExp" runat="server"  /> 
+                           
                         </div>
                     </div>
                     <div id="CaseG" class="row TBborder">
@@ -198,8 +199,9 @@
                             <aspxform:XLabel ID="lblEvalResultExpTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtEvalResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
                             <uc3:ucHtmlText ID="uctEvalResultExp" runat="server" /> 
+                            <aspxform:XTextBox ID="txtEvalResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6" ></aspxform:XTextBox>
+                          
                         </div>
                     </div>
 
@@ -238,7 +240,11 @@
             ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件 
+            if (data.success === false) return false;
+            if (agent.StepName.split('-')[0] === 'FINISH') {
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

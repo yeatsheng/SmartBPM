@@ -76,12 +76,46 @@ public class FRM195Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    /// <summary>
-    /// 取得 資料
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetEvalCate(string cocode)
+
+    public string SetDataStationFinish(Form195Data formData)
+    {
+        DateTime now = DateTime.Now;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            //try
+            //{
+            //    ee.BeginTransaction();
+
+            //    var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",
+            //                            formData.APP_EFORM_COMMON.FormInstID)));
+            //    if (data == 0)
+            //    {
+            //        ee.Execute(string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
+            //                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','Y')",
+            //                                   WriteDate,
+            //                                   DateIntervalE,
+            //                                   formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM095.WriteDateWeek,
+            //                                   DateIntervalS.ToString("yyyyMMdd"), DateIntervalE.ToString("yyyyMMdd"),
+            //                                   formData.APP_EFORM_COMMON.FormInstID));
+            //    }
+            //    ee.Commit();
+            //    return "true";
+            //}
+            //catch (Exception ex)
+            //{
+            //    ee.Rollback();
+            //    _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+            //    return string.Empty;
+            //}
+        }
+        return "true";
+    }
+        /// <summary>
+        /// 取得 資料
+        /// </summary>
+        /// <param name="cocode"></param>
+        /// <returns></returns>
+        public DataTable GetEvalCate(string cocode)
     {
         DataTable dt = new DataTable();
         DateTime now = DateTime.Now;
@@ -96,25 +130,6 @@ public class FRM195Service
         return dt;
     }
 
-    /// <summary>
-    /// 取得 資料
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    public DataTable GetPatent(string cocode, string ipr_id)
-    {
-        DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sqlParams = new { CoCode = cocode, IPR_ID = ipr_id };
-            var sql = string.Format(@"select top 1 * from [TOPCO_CONTRACT].[dbo].[IPR_FILE] 
-                                      where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID and FileTypeName=N'專利說明書' 
-                                        order by XDateTime desc ");
-            dt = ee.ExecuteDataTable(sql, sqlParams);
-        }
-
-        return dt;
-    }
     /// <summary>
     /// 取得分案指定人員 資料
     /// </summary>
@@ -217,23 +232,4 @@ public class FRM195Service
         return dt;
     }
 
-    /// <summary>
-    /// 取得幣別 資料
-    /// </summary>
-    /// <param name=""></param>
-    /// <returns></returns>
-    public DataTable GetROCurrency()
-    {
-        DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-
-
-            var sql = string.Format(@"SELECT SID, CurrencyName
-                                    FROM [TOPCO_CONTRACT].[dbo].[IPR_CURRENCY]");
-            dt = ee.ExecuteDataTable(sql);
-        }
-
-        return dt;
-    }
 }

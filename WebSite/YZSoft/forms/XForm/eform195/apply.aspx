@@ -40,8 +40,6 @@
             ddlEvalCate.Items.Add(new ListItem(EvalCate.Rows[i]["EvalCateName"].ToString(), EvalCate.Rows[i]["EvalCate"].ToString()));
         }
 
-
-
         ddlProductAttribute.Items.Add(new ListItem("", ""));
         ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_Declaration"), "自有商品"), "1"));
         ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_Declaration"), "外購商品"), "2"));

@@ -1,5 +1,4 @@
-﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
-function applyDoTransaction(data) {
+﻿function applyDoTransaction(data) {
     if (!validation(data)) return false;
     TOPCO.tempData = data;
 
@@ -24,15 +23,15 @@ function approveDoTransaction(data) {
     debugger;
     var bpStation = $("#hidBpStation").val();
   
-    if (bpStation == "D" && data['FormData']['FRM195'].EvalExp == '') {
-        data['FormData']['FRM195'].EvalExp = $("#txtEvalExp textarea").val();
-    }
-    if (bpStation == "E" && data['FormData']['FRM195'].DataSubmitExp=='') {
-        data['FormData']['FRM195'].DataSubmitExp=$("#txtDataSubmitExp textarea").val();
-    }
-    if (bpStation == "G" && data['FormData']['FRM195'].EvalResultExp == '') {
-        data['FormData']['FRM195'].EvalResultExp = $("#txtEvalResultExp textarea").val();
-    }
+    //if (bpStation == "D" && data['FormData']['FRM195'].EvalExp == '') {
+    //    data['FormData']['FRM195'].EvalExp = $("#txtEvalExp textarea").val();
+    //}
+    //if (bpStation == "E" && data['FormData']['FRM195'].DataSubmitExp=='') {
+    //    data['FormData']['FRM195'].DataSubmitExp=$("#txtDataSubmitExp textarea").val();
+    //}
+    //if (bpStation == "G" && data['FormData']['FRM195'].EvalResultExp == '') {
+    //    data['FormData']['FRM195'].EvalResultExp = $("#txtEvalResultExp textarea").val();
+    //}
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
 

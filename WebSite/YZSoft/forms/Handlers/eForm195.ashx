@@ -59,7 +59,7 @@ public class eForm195 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form195Data>();
         var result = new FRM195DestinationUser();
-      //  result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
+        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
         return result;
     }
