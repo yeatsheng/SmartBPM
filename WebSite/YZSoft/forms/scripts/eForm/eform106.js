@@ -140,7 +140,7 @@ function applyDoTransaction(data, idx) {
         }
     }
     
-    var testContrcodeSales = $("#hidSalesmanEmpno").val();
+
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -5486,6 +5486,9 @@ function atcLegalEmpNoOnChange(e, row, text) {
 //20240605新增
 function atcSalesmanValue(data) { //atcSalesman
     debugger;
+    var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
+    var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
+
     var cosign = data.FormData.APP_EFORM_COSIGN;
     var frm106 = data['FormData']['FRM106'];
     for (var i = 0; i < cosign.length; i++) {
@@ -5506,6 +5509,33 @@ function atcSalesmanValue(data) { //atcSalesman
         }
         
     }
+
+    //需求等於2重撈
+    var radios = document.getElementsByName('rblContractRequirementId');
+    var selectedRadio = null;
+    for (var i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+            selectedRadio = radios[i];
+            break;
+        }
+    }
+
+    if (selectedRadio.value == "2") {
+        if (tempSalesmanEmpNo != '') {
+            //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+            if (YZSoft.LoginUser.Account != tempSalesmanEmpNo) {
+                let newData = {
+                    CosignUser: tempSalesmanEmpNo,
+                    CosignUserName: tempSalesmanEmpName,
+                    RelationRowGuid: '',
+                    RowPrimaryKeys: ''
+                };
+                data.FormData.APP_EFORM_COSIGN.push(newData);
+            }
+
+        }
+    }
+
 }
 
 // 全局变量存储 deptno 的值

@@ -100,9 +100,9 @@
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         hidSalesmanDeptNo.XDataBind = hidSalesmanDeptNo.GetBPMBindingString(masterTable);//20240529新增
         hidSalesmanDeptABBV.XDataBind = hidSalesmanDeptABBV.GetBPMBindingString(masterTable);
-        //選擇既有合約案號暫存負責業務
-        hidSalesmanEmpno.XDataBind = hidSalesmanEmpno.GetBPMBindingString(masterTable);
-        hidSalesmanEmpName.XDataBind = hidSalesmanEmpName.GetBPMBindingString(masterTable);
+        ////選擇既有合約案號暫存負責業務
+        //hidSalesmanEmpno.XDataBind = hidSalesmanEmpno.GetBPMBindingString(masterTable);
+        //hidSalesmanEmpName.XDataBind = hidSalesmanEmpName.GetBPMBindingString(masterTable);
 
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
