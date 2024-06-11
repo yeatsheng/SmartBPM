@@ -140,7 +140,7 @@ function applyDoTransaction(data, idx) {
         }
     }
     
-    
+    var testContrcodeSales = $("#hidSalesmanEmpno").val();
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -5591,6 +5591,9 @@ function choContractCodeToChangeSalseman() {
 //立案人用在需求=2帶資料後塞入欄位
 function atcContractCodeOnChange(e, row, text) {
     debugger;
+    //暫存在欄位
+    $('#hidSalesmanEmpno input').val(row.SALESMANEMPNO);
+    $('#hidSalesmanEmpName input').val(row.SALESMANEMPNAME);
     var ContractCode = row.CONTRACTCODE;
     var ContractName = row.CONTRACTNAME;
     var COCODE = row.COCODE;

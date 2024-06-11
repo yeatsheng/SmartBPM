@@ -100,6 +100,10 @@
         txtSalesmanExtNo.XDataBind = txtSalesmanExtNo.GetBPMBindingString(masterTable);
         hidSalesmanDeptNo.XDataBind = hidSalesmanDeptNo.GetBPMBindingString(masterTable);//20240529新增
         hidSalesmanDeptABBV.XDataBind = hidSalesmanDeptABBV.GetBPMBindingString(masterTable);
+        //選擇既有合約案號暫存負責業務
+        hidSalesmanEmpno.XDataBind = hidSalesmanEmpno.GetBPMBindingString(masterTable);
+        hidSalesmanEmpName.XDataBind = hidSalesmanEmpName.GetBPMBindingString(masterTable);
+
         //法務承辦 法務主管(B)關卡顯示
         atcLegalEmpNo.XDataBindText = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpName");
         atcLegalEmpNo.XDataBindValue = atcLegalEmpNo.GetBPMBindingString(tableName: masterTable, colName: "LegalEmpNo");
@@ -1515,7 +1519,8 @@
                                             <cc1:AutoCompleteColumn BaseFieldName="ContractName" Title="案件名稱" Width="100px" />
                                         </Columns>
                                     </cc1:AutoComplete>
-                             
+                             <aspxform:XTextBox ID="hidSalesmanEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidSalesmanEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                             </div>
                                             <div class="col-3">
                                                 <div class="DownText">
