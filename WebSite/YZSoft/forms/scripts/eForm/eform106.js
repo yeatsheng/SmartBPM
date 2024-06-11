@@ -5642,6 +5642,15 @@ function atcContractCodeOnChange(e, row, text) {
         $('#rblContractTypeId_1 input').prop('checked', true);
         $('#txtContractName input').val('');//20240605是保密合約ContractName不顯示保密字樣所以清掉
 
+        //開啟需顯示區域
+        document.getElementById("div_16k").style.display = "block";
+        //標的radio不可使用
+        $('#rblContractTargetId_1 input').attr('disabled', true);
+        $('#rblContractTargetId_2 input').attr('disabled', true);
+        $('#rblContractTargetId_3 input').attr('disabled', true);
+        $('#rblContractTargetId_4 input').attr('disabled', true);
+        $('#rblContractTargetId_5 input').attr('disabled', true);
+        $('#rblContractTargetId_6 input').attr('disabled', true);
         // 取得所有的RadioButton元素
         var radioButtons = document.querySelectorAll('input[type="radio"][name="rblContractTypeId"]');
 
