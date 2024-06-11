@@ -2191,7 +2191,7 @@
                                                 <div class="DownText">
                                                     <aspxform:XRadioButtonList ID="rblIsCommAgencyExclusive" runat="server" Enabled="false" RepeatDirection="Horizontal">
                                                         <asp:ListItem Value="N" id="rblIsCommAgencyExclusive_N" type="radio" name="IsCommAgencyExclusiveOptions" Text="否"></asp:ListItem>
-                                                        <asp:ListItem Value="Y" id="rblIsCommAgencyExclusive_Y" type="radio" name="IsCommAgencyExclusiveOptions" Text="是"></asp:ListItem>
+                                                        <asp:ListItem Value="Y" id="rblIsCommAgencyExclusive_Y" type="radio" name="IsCommAgencyExclusiveOptions" Text="是 獨家範圍"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
                                                     <div class="DownText">
                                                         <aspxform:XTextBox ID="hidCommAgencyExclusiveItem" runat="server" HiddenInput="true"></aspxform:XTextBox>

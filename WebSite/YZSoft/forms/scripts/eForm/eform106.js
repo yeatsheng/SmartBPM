@@ -193,14 +193,22 @@ function applyDoTransaction(data, idx) {
         if (bpStation == "" && tid == "") {//只有第一關卡會選擇負責業務，此時寫入即可否則會寫入空值?
             TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
             TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
+            //20240607新增，需求選擇2另外儲存底下欄位
+            if (globalSALESMANEMPNOValue != "") {
+                TOPCO.setFormValue('FRM106', 'SalesmanEmpNo', globalSALESMANEMPNOValue);
+                TOPCO.setFormValue('FRM106', 'SalesmanEmpName', globalSALESMANEMPNAMEValue);
+
+
+            }
+
         }
         TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
         //要新增一段需求=2，儲存自動帶出的值(SalesmanDeptNo、SalesmanDeptABBV)
 
+        //加條件，globalSalesmanDeptnoValue為空代表負責業務沒有點選，需求選項=2會自動帶入負責業務
 
     }
     
-
 
 
     var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
@@ -5500,6 +5508,9 @@ function atcSalesmanValue(data) { //atcSalesman
 // 全局变量存储 deptno 的值
 var globalSalesmanDeptnoValue = '';
 var globalSalesmanDEPTABBVValue = '';
+
+var globalSALESMANEMPNOValue = '';
+var globalSALESMANEMPNAMEValue = '';
 function atcSalesmanEmpNoOnChange(e, row, text) {
     debugger;
     if (typeof row === 'undefined') {
@@ -5514,6 +5525,9 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     var empnamec = row.EMPNAMEC;
     globalSalesmanDeptnoValue = deptno; // 存储 deptno 的值
     globalSalesmanDEPTABBVValue = deptabbv;
+    globalSALESMANEMPNOValue = empno;
+    globalSALESMANEMPNAMEValue = empnamec;
+
     //$('#txtSalesmanExtNo input').val(ext_no);
 
     $('#txtSalesmanExtNo input').val(ext_no);
@@ -5568,6 +5582,12 @@ function atcSelectEmpnoOnChange(e, row, text) {
     div_atcContractCode.style.display = "block";
 }
 
+//需求選擇2帶出合約資訊要更新負責業務資料
+function choContractCodeToChangeSalseman() {
+    //裡面需要業務 部門
+
+
+}
 //立案人用在需求=2帶資料後塞入欄位
 function atcContractCodeOnChange(e, row, text) {
     debugger;
@@ -5579,6 +5599,12 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
     var CONTRACTTYPEID = row.CONTRACTTYPEID;
+
+    //0607新增撈取
+    var APPLYDEPTNAME = row.APPLYDEPTNAME;//"人力發展部"
+    var APPLYDEPTNO = row.APPLYDEPTNO;//"00232"
+    var APPLYUSER = row.APPLYUSER; //"04251"
+    var APPLYUSERNAME = row.APPLYUSERNAME;// "李正崑"
 
     if (COCODE == undefined) COCODE = YZSoft.LoginUser.CoCode;
     else COCODE = row.COCODE;
@@ -5603,6 +5629,14 @@ function atcContractCodeOnChange(e, row, text) {
     
     
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
+
+    //choContractCodeToChangeSalseman();
+    globalSALESMANEMPNOValue = row.SALESMANEMPNO;
+    globalSALESMANEMPNAMEValue = row.SALESMANEMPNAME;
+    globalSalesmanDeptnoValue = row.APPLYDEPTNO;
+    globalSalesmanDEPTABBVValue = row.APPLYDEPTNAME;
+
+
 
     if (ContractName == "保密") {
         $('#rblContractTypeId_1 input').prop('checked', true);
@@ -5631,6 +5665,7 @@ function atcContractCodeOnChange(e, row, text) {
 
     //單號變動顯示使用次數
     document.getElementById("lblContractUseTimes").style.display = "block";
+
 }
 
 function ajaxCallback(response) {
