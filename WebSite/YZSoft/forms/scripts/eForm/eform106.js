@@ -3243,7 +3243,8 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
             }
 
 
-            $('#rblContractTypeId_2 input').prop('checked', true);
+            //$('#rblContractTypeId_2 input').prop('checked', true);//需求等於2不需要控制文件點選1
+            //但需要判斷文件等於保密合約k印藏標的區塊
             $('#rblContractTypeId_2 input').attr('disabled', false);
             $('#rblContractTargetId_1 input').attr('disabled', false);
             $('#rblContractTargetId_2 input').attr('disabled', false);
@@ -3608,6 +3609,7 @@ function ContractTypeIdValueChange(val, e, target) {
         document.getElementById("div_5A").style.display = "none";
         document.getElementById("div_all").style.display = "none";
         document.getElementById("div_16k").style.display = "block";
+        
     }
     else {
         $('#rblContractTargetId_1 input').attr('disabled', true);
@@ -3692,6 +3694,7 @@ function ContractTypeIdValue(val, e, target) {
         document.getElementById("div_5A").style.display = "none";
         document.getElementById("div_all").style.display = "none";
         document.getElementById("div_16k").style.display = "block";
+        document.getElementById("div_ContractTarget").style.display = "none";//保密把標的也關起來
     }
     else {
         $('#txtContractName input').attr('disabled', true);
@@ -5618,9 +5621,6 @@ function atcContractCodeOnChange(e, row, text) {
     //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
-
-    
-
     //$('#atcSalesman input').val(SALESMANEMPNAME);//塞到atc，但這樣的寫法會讓SalesmanEmpNo儲存中文值
     $('#atcSalesman_txt_Text').val(SALESMANEMPNAME);
 
@@ -5628,8 +5628,6 @@ function atcContractCodeOnChange(e, row, text) {
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
     /*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
 
-
-    
     
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
