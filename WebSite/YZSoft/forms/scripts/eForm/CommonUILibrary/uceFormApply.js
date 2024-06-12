@@ -15,7 +15,7 @@
     },
     afterSave: function (actioName, result) {
 
-        if (TOPCO.isSimulationMode() === true || UceFormApply_isGoToInBoxAfterSave === false) return true;
+        if (TOPCO.isSimulationMode() === true || window['UceFormApply_isGoToInBoxAfterSave'] === false) return true;
 
         var inboxType = actioName == 'SaveDraft' ? 'TEMP' : undefined;
         if (result.success === true && (TOPCO.isDoneToInBox === undefined || TOPCO.isDoneToInBox === true)) {
@@ -56,7 +56,7 @@ RecedeBack = function (btn_ele) {
 
     if (typeof (TOPCO.FnBeforeRecede) === 'function' && TOPCO.FnBeforeRecede() === false) return false;
 
-    if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm(UceFormApply_EForm_FormApprove_Msg_1)) return false;
+    if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm(window['UceFormApply_EForm_FormApprove_Msg_1'])) return false;
 
     var $txtComment = $('#uceFormComment_txtComment');
     if (UceFormApply_IsValidateRecedeBackReason === true && $txtComment.val().trim().length === 0) {
@@ -115,7 +115,7 @@ function btnAppendSignsClick(obj) {
 }
 
 function doDeleteForm() {
-    TOPCO.confirm(UceFormApply_ConfirmDeleteForm, function (isConfirm) {
+    TOPCO.confirm(window['UceFormApply_ConfirmDeleteForm'], function (isConfirm) {
 
         if (!isConfirm) return;
 
@@ -202,12 +202,12 @@ function setReminds(obj) {
 }
 
 function beforeApprove(obj) {
-    if (UceFormApply_isShowChairmanFonfirm === false) return Approve(obj);
+    if (window['UceFormApply_isShowChairmanFonfirm'] === false) return Approve(obj);
 
     if ($('#Custom_ReportTo_XButton').length === 0 || $('#Custom_ReportTo_XButton').hasClass('d-none') === true) return Approve(obj);
 
     TOPCO.Approve = obj;
-    TOPCO.confirm(UceFormApply_EForm_FormApprove_Msg_3, function (isConfirm) {
+    TOPCO.confirm(window['UceFormApply_EForm_FormApprove_Msg_3'], function (isConfirm) {
         if (isConfirm == false) return false;
         return Approve(TOPCO.Approve);
     }, 'warning');
