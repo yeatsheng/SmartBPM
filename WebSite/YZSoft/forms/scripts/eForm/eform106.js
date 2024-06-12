@@ -397,10 +397,32 @@ function toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName) {
     debugger;
     var caseNumberElement = document.getElementById('CaseNumber');
     var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    var secretTitle = "";
+
+    //取得文件的radiobutton所選值
+    var radioButtons = document.querySelectorAll('input[name="rblContractTypeId"]');
+    var selectedValue;
+    for (var i = 0; i < radioButtons.length; i++) {
+        if (radioButtons[i].checked) {
+            selectedValue = radioButtons[i].value;
+            break;
+        }
+    }
+    if (selectedValue !== undefined) {
+        if (selectedValue == "K") {
+            secretTitle = "保密";
+        }
+
+    } else {
+        secretTitle = Title;
+    }
+
+    
+
     if (caseNumberElement) {
         //20240612test
         //var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction&caseNumberElement=' + caseNumberValue);
-        var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=UPDATEtoCONTRACTCONTRACT&caseNumberElement=' + caseNumberValue + '&Title=' + Title + '&CoCode=' + CoCode + '&LegalTaker=' + LegalTaker + '&LegalTakerName=' + LegalTakerName);
+        var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=UPDATEtoCONTRACTCONTRACT&caseNumberElement=' + caseNumberValue + '&Title=' + secretTitle + '&CoCode=' + CoCode + '&LegalTaker=' + LegalTaker + '&LegalTakerName=' + LegalTakerName);
 
     }
     
