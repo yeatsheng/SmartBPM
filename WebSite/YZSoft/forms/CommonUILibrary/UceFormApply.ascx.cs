@@ -113,18 +113,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApply : BaseUserControl
             js.AppendFormat("UceFormApply_validateInputSizeText = '{0}';", PageLangs.Get("validateInputSizeText", "以下資料長度超出限制，請調整輸入內容"));
             js.AppendFormat("UceFormApply_hintInputSizeText = '{0}';", PageLangs.Get("hintInputSizeText", "上限字數"));
             js.AppendFormat("UceFormApply_hintUploadingText = '{0}';", PageLangs.Get("hintUploadingText", "檔案上傳中，請稍後"));
-            js.AppendFormat("UceFormApply_isGoToInBoxAfterSave = '{0}'.toLowerCase() == true.toLocaleString();", IsGoToInBoxAfterSave);
+            js.AppendFormat("UceFormApply_isGoToInBoxAfterSave = '{0}'.toLowerCase() == true.toString();", IsGoToInBoxAfterSave);
             js.AppendFormat("UceFormApply_EForm_FormApprove_Msg_1 = '{0}';", PageLangs.Get("EForm_FormApprove_Msg_1", "注意:您確定要退件嗎?"));
             js.AppendFormat("UceFormApply_ConfirmDeleteForm = '{0}';", PageLangs.Get("Confirm DeleteForm", "確認刪除表單?"));
             js.AppendFormat("UceFormApply_EForm_FormApprove_Msg_3 = '{0}';", PageLangs.Get("EForm_FormApprove_Msg_3", "將略過集董轉至下關，是否繼續？"));
-            js.AppendFormat("UceFormApply_isShowChairmanFonfirm = '{0}'.toLowerCase() == true.toLocaleString();", IsShowGroupManConfirm);
+            js.AppendFormat("UceFormApply_isShowChairmanFonfirm = '{0}'.toLowerCase() == true.toString();", IsShowGroupManConfirm);
             js.Append("});");
             js.Append("</script>");
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js_init", js.ToString());
         }
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js", "../../scripts/eForm/CommonUILibrary/uceFormApply.min.js?2024008001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApply_js", "../../scripts/eForm/CommonUILibrary/uceFormApply.min.js?20240612001");
 
         _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
