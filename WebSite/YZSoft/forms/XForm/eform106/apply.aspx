@@ -3221,6 +3221,7 @@
                     var CoCode = data.FormData.APP_EFORM_COMMON.Cocode;
                     var LegalTaker = data.FormData.FRM106.LegalEmpNo;
                     var LegalTakerName = data.FormData.FRM106.LegalEmpName;
+                    //需求選擇既有合約2，下面欄位有一處不相等就無法更新狀態
                     toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName);
                 }
                 
@@ -3234,7 +3235,38 @@
             //    return folioValInsert(data);
 
             //};
-            TOPCO.FnsReady.push(function (data) {//退件
+
+            TOPCO.FnsReady.push(function (data) {//表單pageload載入後事件
+                ////CodeReview調整js (document).ready移到這
+                //草稿
+                var did = $("#hfTempDataDid").val();
+                if (did != "" && did != undefined) {
+
+                    $("#div_ContractTarget").show();
+                }
+                //退件執行
+                var tid = $("#hfDataTid").val();
+                var bpStation = $("#hfBpStation").val();
+
+                //新發單不顯示其他時間要顯示
+                if (bpStation == "" && tid == "") {
+                    $('#divSelectCoSign').hide();
+                    $('#ucSelectCoSign').hide();
+                }
+                else {
+                    $('#divSelectCoSign').show();
+                    $('#ucSelectCoSign').show();
+                }
+                //退件在申請人關卡
+                if (tid != "" && tid != undefined) {
+                    if (bpStation == "") {
+                        //打開會簽欄位
+                        $('#divSelectCoSign').show();
+                        $('#ucSelectCoSign').show();
+                        //$('#ucSelectCoSign').prop('readonly', false);
+                    }
+                }
+
                 //表單pageload載入後事件
                 debugger;
                 var tid = $("#hfDataTid").val();

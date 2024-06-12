@@ -310,6 +310,7 @@ GROUP BY FormInstID
 
     public bool UPDATE_CONTRACTCONTRACT123(string caseNumberElement, string Title, string CoCode, string LegalTaker, string LegalTakerName)
     {
+        //需求選擇既有合約2，下面欄位有一處不相等就無法更新狀態
         try
         {
 

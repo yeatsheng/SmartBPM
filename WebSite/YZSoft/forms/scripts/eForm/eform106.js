@@ -14,44 +14,7 @@ window.onload = function () {
 
 $(document).ready(function () {
     debugger;
-    //草稿
-    var did = $("#hfTempDataDid").val();
-    if (did != "" && did != undefined) {
-
-        $("#div_ContractTarget").show();
-    }
-    //退件執行
-    var tid = $("#hfDataTid").val();
-    var bpStation = $("#hfBpStation").val();
-    //20240606關閉，分別放在apply跟approve中TOPCO.FnsReady.push
-    //if (tid != "" && tid != undefined) {
-    //    if (bpStation != 'B' && bpStation != 'C' && bpStation != 'D' ) {
-    //        lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
-    //    }
-    //}
-    //新發單不顯示其他時間要顯示
-    if (bpStation == "" && tid == "") {
-        $('#divSelectCoSign').hide();
-        $('#ucSelectCoSign').hide();
-    }
-    else {
-        $('#divSelectCoSign').show();
-        $('#ucSelectCoSign').show();
-    }
-
-    
-
-    //退件在申請人關卡
-    if (tid != "" && tid != undefined) {
-        if (bpStation == "") {
-            //打開會簽欄位
-            $('#divSelectCoSign').show();
-            $('#ucSelectCoSign').show();
-            //$('#ucSelectCoSign').prop('readonly', false);
-        }
-    }
-
-
+   
     //CodeReview調整
     TOPCO.FnAfterRecedeApply = function (data) {
         try {
