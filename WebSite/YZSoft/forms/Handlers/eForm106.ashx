@@ -34,6 +34,7 @@ public class eForm106 : YZServiceHandler
         _frmSrv = new FRM106Service(_dbSrv);
         _processSrv = new ProcessService();
     }
+
     public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM106DestinationUser裡控制
     {
         //var yzReq = new YZRequest(context);
@@ -46,12 +47,12 @@ public class eForm106 : YZServiceHandler
 
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form106Data>();
+
         //var hiredate = formData.FRM205.HireDate;
         //var FormInstIDVal = formData.FRM106.FormInstID;
 
         // 獲取 hfContractCode 欄位的值
         //var hfContractCode = formData.hfContractCode;
-
 
         //string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
         //string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
@@ -67,7 +68,7 @@ public class eForm106 : YZServiceHandler
             {
                 try
                 {
-                        //js的applyDoTransactionu案號為空有先執行ContractCodeDoTransaction，底下先隱藏不執行insert
+                    //js的applyDoTransactionu案號為空有先執行ContractCodeDoTransaction，底下先隱藏不執行insert
                     //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
 
                 }
@@ -76,8 +77,6 @@ public class eForm106 : YZServiceHandler
                     // 记录异常信息
                     Console.WriteLine("Error in DoTransaction: " + ex.Message);
                 }
-
-
 
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
@@ -88,7 +87,7 @@ public class eForm106 : YZServiceHandler
             }
 
         }
-        if (bpStation == "" && ContractRequirementIdValue == "2")
+        if (bpStation == "B" && ContractRequirementIdValue == "2")
         {
             //20240524測試需求=3執行insert語法看是否status更新為4，因為選取接續前一案號原先status=5
             //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
@@ -111,9 +110,27 @@ public class eForm106 : YZServiceHandler
         };
 
         //return result;
+
     }
 
+    public object UPDATEtoCONTRACTCONTRACT(HttpContext context)
+    {
 
+        var result = new FRM106DestinationUser(); //關卡相關
+        var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
+        result.BpStation = bpStation;
+
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form106Data>();
+        var caseNumberElement = yzReq.GetString("caseNumberElement");
+            var Title = yzReq.GetString("Title");
+            var CoCode = yzReq.GetString("CoCode");
+            var LegalTaker = yzReq.GetString("LegalTaker");
+            var LegalTakerName = yzReq.GetString("LegalTakerName");
+//Title, CoCode, LegalTaker, LegalTakerName
+        _frmSrv.UPDATE_CONTRACTCONTRACT123(caseNumberElement,Title, CoCode, LegalTaker, LegalTakerName);
+        return true;
+    }
 
     public object ContractCodeDoTransaction(HttpContext context)
     {
@@ -153,7 +170,7 @@ public class eForm106 : YZServiceHandler
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
-            
+
 
         }
 

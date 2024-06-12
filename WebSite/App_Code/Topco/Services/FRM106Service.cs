@@ -308,6 +308,41 @@ GROUP BY FormInstID
         }
     }
 
+    public bool UPDATE_CONTRACTCONTRACT123(string caseNumberElement, string Title, string CoCode, string LegalTaker, string LegalTakerName)
+    {
+        try
+        {
+
+            var sql = @"
+            UPDATE [TOPCO_CONTRACT].[dbo].[CONTRACT_CONTRACT]
+            SET [SignetStatus] = @SignetStatus, [LegalTaker] = @LegalTaker, [LegalTakerName] = @LegalTakerName
+            WHERE [Code] = @Code AND [CoCode] = @CoCode
+        ";
+
+            var sqlParams = new
+            {
+                Title = Title,
+                //Code = formData.FRM106.ContractCode,
+                Code = caseNumberElement,
+                CoCode = CoCode,
+                SignetStatus = "4",
+                LegalTaker = LegalTaker,
+                LegalTakerName = LegalTakerName,
+
+            };
+
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                return ee.Execute(sql, sqlParams) > 0;
+            }
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex);
+        }
+        return false;
+    }
+
     public bool UPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {
         try
@@ -341,7 +376,6 @@ GROUP BY FormInstID
         }
         return false;
     }
-
 
     public bool FINISHUPDATE_CONTRACTCONTRACT(Form106Data formData, UserInfoModel loginUser)
     {

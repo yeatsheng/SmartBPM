@@ -1005,7 +1005,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240611001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240612001"></script>
 
     <style>
         .XLabel46Style {
@@ -3627,8 +3627,23 @@
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
                 //送件前事件
-                return applyDoTransaction(data,1);
+                var bpStation = $("#hfBpStation").val();
+                var ContractRequirementId = data.FormData.FRM106.ContractRequirementId;
+                
+                //formdata在關卡b handlers抓無ContractRequirementId值
+                if (bpStation == "B" && ContractRequirementId == "2") {
+                    var Title = data.FormData.FRM106.ContractName;
+                    var CoCode = data.FormData.APP_EFORM_COMMON.Cocode;
+                    var LegalTaker = data.FormData.FRM106.LegalEmpNo;
+                    var LegalTakerName = data.FormData.FRM106.LegalEmpName;
+                    toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName);
+                }
+                
+                return applyDoTransaction(data, 1);
+                
+
             }
             //TOPCO.FnAfterRecedeApply = function (data) {
             //    //退件給申請人事件

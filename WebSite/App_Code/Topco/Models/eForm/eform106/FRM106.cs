@@ -12,6 +12,8 @@ public class FRM106
     public string SalesmanDeptABBV { get; set; }
     
     public string ContractName { get; set; }
+    
+        public string CaseNumber { get; set; }
     public string LegalEmpNo { get; set; }
     public string LegalEmpName { get; set; }
     public string ContractCode { get; set; }

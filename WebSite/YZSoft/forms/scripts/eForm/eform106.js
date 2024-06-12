@@ -144,6 +144,7 @@ function applyDoTransaction(data, idx) {
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
+
     
     
     debugger;
@@ -180,9 +181,12 @@ function applyDoTransaction(data, idx) {
     //    }
     //}
 
-
+    
 
     
+
+
+
 
     //insert
     //使用暫存方式可以，避免退件後還有合約單號重複insert更新到新的contractcode，12/13新增
@@ -493,7 +497,21 @@ function applyDoTransaction(data, idx) {
 
 }
 
+//單獨將update status4移出來，其餘變更contract表方式不變
+function toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName) {
 
+    // 錯誤 var tr33 = data.FormData.FRM106.ContractRequirementId;
+    debugger;
+    var caseNumberElement = document.getElementById('CaseNumber');
+    var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
+    if (caseNumberElement) {
+        //20240612test
+        //var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction&caseNumberElement=' + caseNumberValue);
+        var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=UPDATEtoCONTRACTCONTRACT&caseNumberElement=' + caseNumberValue + '&Title=' + Title + '&CoCode=' + CoCode + '&LegalTaker=' + LegalTaker + '&LegalTakerName=' + LegalTakerName);
+
+    }
+    
+}
 function approveDoTransaction(data,action) {
     TOPCO.tempData = data;
 
