@@ -91,7 +91,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得申訴通知收件人的SQL
+    /// 取得申訴通知收件人的SQL ok
     /// </summary>
     /// <param name="complainGrade"></param>
     /// <returns></returns>
