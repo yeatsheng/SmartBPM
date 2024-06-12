@@ -10,46 +10,6 @@ window.onload = function () {
             radioButton.style.color = 'blue';
         });
     });
-
-    //// 获取下拉列表元素
-    //var ddlPriority = document.getElementById("uceFormApplyInfoHR1_ddlPriority");
-
-    //// 禁用点击事件
-    //ddlPriority.addEventListener("click", function (event) {
-    //    event.preventDefault();
-    //});
-
-
-    //// 禁用
-    //var ddlPriority = document.getElementById('ext-element-6');
-    //if (ddlPriority !== null) {
-    //    ddlPriority.disabled = true;
-    //}
-
-    //debugger;
-    ////1211新增,退件控卡內容無法變更，新增退件可上傳附檔
-    //var AttachFiles = document.getElementById('ext-element-193');
-    //if (AttachFiles !== null) {
-    //    ddlPriority.disabled = false;
-    //}
-
-
-
-    //var ddlPriority = document.getElementById('ext-element-6');
-
-    //// 添加事件监听器来监视下拉选择框的变化
-    //ddlPriority.addEventListener('change', function () {
-    //    // 检查元素是否存在
-    //    if (ddlPriority) {
-    //        ddlPriority.addEventListener('change', function () {
-    //            if (ddlPriority.value === '0') {
-    //                ddlPriority.disabled = true;
-    //            } else {
-    //                ddlPriority.disabled = false;
-    //            }
-    //        });
-    //    }
-    //});
 };
 
 $(document).ready(function () {
@@ -92,18 +52,30 @@ $(document).ready(function () {
     }
 
 
-
+    //CodeReview調整
     TOPCO.FnAfterRecedeApply = function (data) {
-        //退件給申請人事件
-        //寫主旨
-        return folioValInsert(data); //這時候觸發已經被蓋過
-    }
-    TOPCO.FnAfterRecedeOther = function (data) {//指定退件人事件
-        //退件給申請人事件
-        //寫主旨
-        return folioValInsert(data);
+        try {
+            //退件給申請人事件
+            //寫主旨
+            return folioValInsert(data);
+        } catch (error) {
+            //console.error('An error occurred in FnAfterRecedeApply:', error);
 
+            return false;
+        }
     }
+
+    TOPCO.FnAfterRecedeOther = function (data) {
+        try {
+            //指定退件人事件
+            //寫主旨
+            return folioValInsert(data);
+        } catch (error) {
+            //console.error('An error occurred in FnAfterRecedeOther:', error);
+            return false;
+        }
+    }
+
 });
 
 function folioValInsert(data) {
@@ -111,17 +83,11 @@ function folioValInsert(data) {
 
     //點選退件後執行已經更新主旨
     var snValue = data.result.sn;
-
     //使用暫存方式可以
     var folioVal = $("#hfFolio").val();
     //編碼後再到cs就不會除掉加號
     var encodedFolioVal = encodeURIComponent(folioVal).replace(/%20/g, '+');
     var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + encodedFolioVal;
-
-
-    //塞資料
-    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + folioVal;
-    //var ajaxUrl = '../../Handlers/eForm106.ashx?method=UpdateFolio&FormInstID=' + snValue + '&folioVal=' + encodeURIComponent(folioVal);
 
 
     var resultDataVal = TOPCO.ajax(ajaxUrl);
@@ -136,57 +102,12 @@ function applyDoTransaction(data, idx) {
     if (bpStation == "") {
         if (idx == 1) {//送件才新增
             atcSalesmanValue(data);
-            //atcAccompanyValue
         }
     }
-    
-
+   
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
-
-    
-    
-    debugger;
-    /*var ContractCode = frm106['ContractCode'];*/
-
-    //// 获取具有ID为"CaseNumber"的元素
-    //var caseNumberElement = document.getElementById("CaseNumber");
-    //var COCODE = "A";
-
-
-    //// 检查元素是否存在
-    //if (caseNumberElement) {
-    //    // 获取元素的文本内容（即元素的值）
-    //    var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
-    //    //var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
-    //    var resultDataVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue);
-
-    //}
-
-
-    //if (bpStation == "FINISH") {
-    //    debugger;
-
-
-    //    // 获取具有ID为"CaseNumber"的元素
-    //    var caseNumberElement = document.getElementById("CaseNumber");
-
-    //    // 检查元素是否存在
-    //    if (caseNumberElement) {
-    //        // 获取元素的文本内容（即元素的值）
-    //        var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
-    //        var url = '../../Handlers/eForm106.ashx?method=SQLUpdate&cocode=' + COCODE + '&ContractCode=' + caseNumberValue;
-
-    //    }
-    //}
-
-    
-
-    
-
-
-
 
     //insert
     //使用暫存方式可以，避免退件後還有合約單號重複insert更新到新的contractcode，12/13新增
@@ -465,34 +386,6 @@ function applyDoTransaction(data, idx) {
         }
 
     }
-
-
-    //$.ajax({
-    //    type: 'Post',
-    //    url: '../../Handlers/eForm106.ashx?DateFormat=text&method=DoTransaction',
-    //    async: false,
-    //    data: JSON.stringify(data['FormData']),
-    //    success: function (result) {
-
-    //        try {
-    //            var data = JSON.parse(result);
-    //            //將要寫入的資料補充進去
-    //            //TOPCO.setFormValue('FRM106', 'DestinationUserA', data.DestinationUserA);
-    //            TOPCO.setFormValue('FRM106', 'DestinationUserL', data.DestinationUserL);
-    //            //TOPCO.setFormValue('FRM106', 'AfterInsertContractCode', data.AfterInsertContractCode);
-
-
-    //        } catch (e) {
-    //            return false;
-    //        }
-
-    //        TOPCO.showLoading(false);
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //        TOPCO.showLoading(false);
-    //        return false;
-    //    }
-    //});
     return true;
 
 }
@@ -735,19 +628,12 @@ function approveDoTransaction(data,action) {
         debugger;
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-        // 判断元素是否存在
+
         if (lblContractUseTimes) {
-            debugger;
-            // 获取元素的文本内容
             const textContent = lblContractUseTimes.textContent;
-            // 从文本内容中提取[]中的值
             const match = textContent.match(/\[(\d+)\]/);
-            // 判断是否匹配成功
             if (match) {
-                // 获取匹配到的值
                 const valueInsideBrackets = match[1];
-                debugger;
-                // 将值设置到指定字段中
                 TOPCO.setFormValue('FRM106', 'ContractUseTimes', valueInsideBrackets);
                 //除存案號
                 if (data.FormData.FRM106.ContractCode == '')
@@ -788,9 +674,7 @@ function validation(data) {
     var msgConfirm = '';
     var frm106 = data['FormData']['FRM106'];
 
-    // 获取附件项的父元素
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    // 获取所有附件项
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
     // 計算數量
     var attachmentCount = attachmentItems.length;
@@ -1992,14 +1876,14 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         document.getElementById("txtDeliveryDateAndPriceExtaxPrice").style.display = "block";
         document.getElementById("XLabel55").style.display = "block";
 
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和樣式
         errorMessageElement.textContent = '「交期、價格」選擇單次交易合約：請上傳報價單和訂單!';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
 
@@ -2103,24 +1987,17 @@ function OurResponsibilitiesId1AValueChange(val, e, target) {
         $('#XLabel52 input').val('');
     }
     if (value.includes("3")) {
-        //document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "block";
-        //document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "block";
         document.getElementById("txtOurResponsibilitiesStartDate1A").style.display = "block";
         document.getElementById("txtOurResponsibilitiesEndDate1A").style.display = "block";
         document.getElementById("dtpdash1a1").style.display = "block";
         document.getElementById("XLabel52").style.display = "block";
         
     }
-    else {
-        //document.getElementById("dtpOurResponsibilitiesStartDate1A").style.display = "none";
-        //document.getElementById("dtpOurResponsibilitiesEndDate1A").style.display = "none";
+    else {;
         document.getElementById("txtOurResponsibilitiesStartDate1A").style.display = "none";
         document.getElementById("txtOurResponsibilitiesEndDate1A").style.display = "none";
         document.getElementById("dtpdash1a1").style.display = "none";
         document.getElementById("XLabel52").style.display = "none";
-
-        //$('#dtpOurResponsibilitiesStartDate1A input').val('');
-        //$('#dtpOurResponsibilitiesEndDate1A input').val('');
         $('#txtOurResponsibilitiesStartDate1A input').val('');
         $('#txtOurResponsibilitiesEndDate1A input').val('');
     }
@@ -2193,16 +2070,16 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {//1B-我方責任�
     }
     //20240129新增附加檔案下面提示
     if (val != "") {
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有選擇「我方責任事項」：請上傳報價單!")').remove();
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '有選擇「我方責任事項」：請上傳報價單!';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
     }
@@ -2321,9 +2198,9 @@ function IsSetLimitofOurTotalLiability1BValueChange(val, e, target) {
 
 function PerfBondIdValueChange(val, e, target) {
 
-    // 获取所有具有特定ID前缀的复选框（例如，以 "chkPerfBondProjectPeriod_" 开头的复选框）
+    // 獲取所有具有特定ID前缀的複選框
     var checkboxes = document.querySelectorAll('input[id^="chkPerfBondProjectPeriod_"]');
-    // 遍历复选框并设置它们为不可选中
+    // 遍历複選框並設置置不可選中
     for (var i = 0; i < checkboxes.length; i++) {
         checkboxes[i].disabled = true;
     }
@@ -2425,7 +2302,7 @@ function PerfBondWarrantyIdValueChange(val, e, target) {
 function OurWorkContentIdValueChange(val, e, target) {
     // 移除特定字样的段落元素
     var removeErrorMessage = function () {
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")').remove();
     };
@@ -2488,13 +2365,9 @@ function OurWorkContentIdValueChange(val, e, target) {
         $('#txtOurWorkContent_OtherDesc input').val('');
 
         //20240129新增附加檔案下面提示
-        // 获取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")').remove();
-        // 创建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
         errorMessageElement.textContent = '「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!';
         errorMessageElement.classList.add('TableText', 'font-red');
         // 将段落元素插入到新增附件的下方
@@ -2732,44 +2605,23 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
             // 判断元素是否有值
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
+                // 獲取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
 
-                // 检查文本内容是否已经被包裹在 []
+                // 檢查文本内容是否已经被包裹在 []
                 if (!(/^\[.*\]$/.test(textContent))) {
-                    // 在有值的情况下，添加 [] 并重新设置文本值
+                    // 在有值的情况下，添加 [] 並重新設置文本值
                     lblContractUseTimes.textContent = `[${textContent}]`;
                 }
             }
             else {
-                // 如果元素为空，则将其内容设为包含1的数组
+                // 如果元素为空，則將其内容设为包含1的數组
                 lblContractUseTimes.textContent = '[1]';
             }
 
             var msgConfirm = '';
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
-
-            //$("#atcContractCode_txt_Value").show();
-            //// 获取元素
-            //var atcContractCodeValueElement = document.getElementById("atcContractCode_txt_Value");
-
-            //// 获取显示值的容器元素
-            //var displayContainer = document.getElementById("div_atcContractCode");
-
-            //// 检查元素和容器是否存在
-            //if (atcContractCodeValueElement && displayContainer) {
-            //    // 获取元素的值
-            //    var value = atcContractCodeValueElement.value;
-
-            //    // 直接将值添加到显示容器中
-            //    displayContainer.textContent = value;
-            //} else {
-            //    console.log("元素或容器未找到");
-            //}
-
-
-
 
         }
         if (val == "1") {
@@ -2780,7 +2632,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
                 $('#txtContractName input').val('');
-                // 获取具有指定id的元素
+                // 獲取具有指定id的元素
                 var element = document.getElementById("CaseNumber");
                 // 清空元素的内容
                 element.innerHTML = "";
@@ -2799,7 +2651,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
                 $('#txtContractName input').val('');
-                // 获取具有指定id的元素
+                // 獲取具有指定id的元素
                 var element = document.getElementById("CaseNumber");
                 // 清空元素的内容
                 element.innerHTML = "";
@@ -2824,11 +2676,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             // 获取具有 id 为 "lblContractUseTimes" 的元素
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-            // 判断元素是否有值
+            // 判斷元素是否有值
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
+                // 獲取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
-                // 在有值的情况下，添加 [] 并重新设置文本值
+                // 在有值的情况下，添加 [] 并重新設置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
         }
@@ -2836,12 +2688,12 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             document.getElementById("div_title1").style.display = "none";
             document.getElementById("div_title2").style.display = "none";
             document.getElementById("div_atcContractCode").style.display = "none";
-            //// 获取具有 id 为 "lblContractUseTimes" 的元素
+            //// 獲取具有 id 为 "lblContractUseTimes" 的元素
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
             debugger;
             // 判断元素是否有值
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
+                // 獲取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
 
                 // 在有值的情况下，添加 [] 并重新设置文本值
@@ -2853,7 +2705,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
                     
                 } else {
-                    // 如果元素为空，则将其内容设为包含1的数组
+                    // 如果元素為空，則將其内容設為包含1的数组
                     lblContractUseTimes.textContent = '[1]';
                 }
 
@@ -2863,12 +2715,12 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
     }
     else {
-        //// 获取具有 id 为 "lblContractUseTimes" 的元素
+        //// 獲取具有 id 为 "lblContractUseTimes" 的元素
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
         debugger;
         // 判断元素是否有值
         if (lblContractUseTimes.textContent.trim() !== '') {
-            // 获取元素的文本内容
+            // 獲取元素的文本内容
             const textContent = lblContractUseTimes.textContent;
 
             // 在有值的情况下，添加 [] 并重新设置文本值
@@ -2881,152 +2733,6 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-
-//function ContractRequirementIdValueChange(val, e, target) { //需求
-//    debugger;
-//    var bpStation = $("#hfBpStation").val();
-//    var FormInstID = document.getElementById("uceFormApplyInfoHR_lblFormInstID");
-//    //如果可以在js判斷退件狀態，可以在js控制將案號顯示
-
-//    if (bpStation == '') {
-//        if (val == "2") {
-//            document.getElementById("atcFilerNo").style.display = "block";
-//            document.getElementById("div_title1").style.display = "block";
-//            document.getElementById("div_title2").style.display = "block";
-//            $('#CaseNumber input').attr('disabled', false);
-//            document.getElementById("CaseNumber").style.display = "block";
-
-//            document.getElementById("atcContractCode").style.display = "block";
-//            $('#rblContractTypeId_2 input').prop('checked', true);
-//            $('#rblContractTypeId_2 input').attr('disabled', false);
-
-//            $('#rblContractTargetId_1 input').attr('disabled', false);
-//            $('#rblContractTargetId_2 input').attr('disabled', false);
-//            $('#rblContractTargetId_3 input').attr('disabled', false);
-//            $('#rblContractTargetId_4 input').attr('disabled', false);
-//            $('#rblContractTargetId_5 input').attr('disabled', false);
-//            $('#rblContractTargetId_6 input').attr('disabled', false);
-//            $('#txtContractName input').attr('disabled', false);
-//            document.getElementById("div_16k").style.display = "none";
-//            //選擇既有合約接續案號將標的顯示
-//            $("#div_ContractTarget").show();
-
-//        }
-//        if (val == "1" || val == "3") {
-//            document.getElementById("atcFilerNo").style.display = "none";
-//            document.getElementById("div_title1").style.display = "none";
-//            document.getElementById("CaseNumber").style.display = "none";
-//            document.getElementById("atcContractCode").style.display = "none";
-
-//            if (FormInstID == "") {//新增判斷FormInstID空代表新發單，不含退件
-//                //新約還要清空舊約有帶入的值(立案人、負責業務、合約編號)
-//                //$('#atcFilerNo input').val('');
-//                $('#atcContractCode input').val('');
-//                //$('#CaseNumber a').val('');
-//                $('#txtContractName input').val('');
-//                // 获取具有指定id的元素
-//                var element = document.getElementById("CaseNumber");
-//                // 清空元素的内容
-//                element.innerHTML = "";
-//                $('#lblContractUseTimes input').val('');
-//                document.getElementById("lblContractUseTimes").innerHTML = '';
-//            }
-//            //選擇新約、不接續案號隱藏標的
-//            $("#div_ContractTarget").hide();
-
-//        }
-//        else {
-
-
-//        }
-//    }
-
-//    else {
-//        if (val == "1" || val == "3") {
-
-//            var divToHide = document.getElementById("div_atcContractCode");
-//            divToHide.style.display = "none";
-//            document.getElementById("div_title1").style.display = "none";
-//            document.getElementById("div_title2").style.display = "none";
-
-//            //新約的狀態，次數只會有一次，接續前一案號的選項會另外計算次數
-//            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-//            //if (bpStation !== "B") {
-//            //    lblContractUseTimes.textContent = '[1]';//重送後關卡b沒有顯示次數
-//            //}
-
-
-//            // 判斷元素是否存在且不是關卡 B 且不是空字串
-//            if (lblContractUseTimes && lblContractUseTimes.textContent.trim() === '' && bpStation !== "B") {
-//                lblContractUseTimes.textContent = '[1]';
-//            }
-
-
-//            //const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-//            //// 判断元素是否有值且不是關卡b也不是發單頁
-//            //if (lblContractUseTimes.textContent.trim() === '' && bpStation !== "B") {
-//            //    const textContent = lblContractUseTimes.textContent;
-//            //    lblContractUseTimes.textContent = '[1]';
-//            //}
-
-//        }
-//        else {
-//            //簽核時、選項是2
-//            document.getElementById("div_atcContractCode").style.display = "none";
-
-//            // 获取具有 id 为 "lblContractUseTimes" 的元素
-//            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-//            // 判断元素是否有值
-//            if (lblContractUseTimes.textContent.trim() !== '') {
-//                // 获取元素的文本内容
-//                const textContent = lblContractUseTimes.textContent;
-
-//                // 在有值的情况下，添加 [] 并重新设置文本值
-//                lblContractUseTimes.textContent = `[${textContent}]`;
-//            }
-
-//        }
-//    }
-
-//    if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
-//        //新約的狀態，次數只會有一次，接續前一案號的選項會另外計算次數
-//        if (val == "2") {//既有合約
-//            //簽核時、選項是2
-//            document.getElementById("div_atcContractCode").style.display = "none";
-
-//            // 获取具有 id 为 "lblContractUseTimes" 的元素
-//            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-//            // 判断元素是否有值
-//            if (lblContractUseTimes.textContent.trim() !== '') {
-//                // 获取元素的文本内容
-//                const textContent = lblContractUseTimes.textContent;
-
-//                // 在有值的情况下，添加 [] 并重新设置文本值
-//                /*lblContractUseTimes.textContent = `[${textContent}]`;*/
-//                lblContractUseTimes.textContent = `${textContent}`;
-//            }
-//        }
-//        else {//=1、3
-//            //// 获取具有 id 为 "lblContractUseTimes" 的元素
-//            const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-//            // 判断元素是否有值
-//            if (lblContractUseTimes.textContent.trim() !== '') {
-//                // 获取元素的文本内容
-//                const textContent = lblContractUseTimes.textContent;
-
-//                // 在有值的情况下，添加 [] 并重新设置文本值
-//                lblContractUseTimes.textContent = `[${textContent}]`;
-//            }
-//        }
-
-//    }
-
-//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-//    return true;
-//}
 
 function ContractRequirementIdValue(val, e, target) {//需求載入時
     debugger;
@@ -3116,10 +2822,10 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
 
             // 判断元素是否有值
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
+                // 獲取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
 
-                // 在有值的情况下，添加 [] 并重新设置文本值
+                // 在有值的情况下，添加 [] 並重新設置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
             //20240319避免關卡B在第一次開啟就顯示使用次數(使用案號CaseNumber為空判斷)
@@ -3147,28 +2853,15 @@ function ContractRequirementIdUSEReturn(val, e, target) {
     //20240529新增
     const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-    // 判断元素是否有值加[]
+    // 判斷元素是否有值加[]
     if (lblContractUseTimes.textContent.trim() !== '') {
-        // 获取元素的文本内容
+        // 獲取元素的文本内容
         const textContent = lblContractUseTimes.textContent;
 
-        // 在有值的情况下，添加 [] 并重新设置文本值
+        // 在有值的情况下，添加 [] 并重新設置文本值
         lblContractUseTimes.textContent = `[${textContent}]`;
     }
 
-    //if (val == "2") {//既有合約
-    //    // 获取具有 id 为 "lblContractUseTimes" 的元素
-    //    const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-    //    // 判断元素是否有值
-    //    if (lblContractUseTimes.textContent.trim() !== '') {
-    //        // 获取元素的文本内容
-    //        const textContent = lblContractUseTimes.textContent;
-
-    //        // 在有值的情况下，添加 [] 并重新设置文本值
-    //        lblContractUseTimes.textContent = `[${textContent}]`;
-    //    }
-    //}
 
     if (bpStation == '' && hfDataTid != '') {//需求-20240523退件重送申請人關卡
         if (val == "2") {//既有合約
@@ -3176,22 +2869,7 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             document.getElementById("div_title1").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
-
             $('#lblContractUseTimes input').attr('disabled', false);
-
-            //加到上面
-            //// 获取具有 id 为 "lblContractUseTimes" 的元素
-            //const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-            //// 判断元素是否有值
-            //if (lblContractUseTimes.textContent.trim() !== '') {
-            //    // 获取元素的文本内容
-            //    const textContent = lblContractUseTimes.textContent;
-
-            //    // 在有值的情况下，添加 [] 并重新设置文本值
-            //    lblContractUseTimes.textContent = `[${textContent}]`;
-            //}
-
             $('#rblContractTargetId_1 input').attr('disabled', false);
             $('#rblContractTargetId_2 input').attr('disabled', false);
             $('#rblContractTargetId_3 input').attr('disabled', false);
@@ -3234,7 +2912,8 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
     debugger;
     //或是可以將lblContractUseTimes[]直接加在最下面
     var bpStation = $("#hfBpStation").val();
-    if (bpStation == '' || bpStation == 'L' || bpStation == 'A' || bpStation == 'FINISH') {//20240524加上關卡L收件夾跟FINISH 少了會簽關卡A也是使用APPROVE
+    if (bpStation == '' || bpStation == 'L' || bpStation == 'A' || bpStation == 'FINISH') {
+        //20240524加上關卡L收件夾跟FINISH 少了會簽關卡A也是使用APPROVE
         //這個funcction用在approve，bpStation == ''申請人代辦夾使用  
         if (val == "2") {//既有合約
             document.getElementById("atcFilerNo").style.display = "block";
@@ -3248,15 +2927,10 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
             //20240215代辦夾approve不顯示
             document.getElementById("div_atcContractCode").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
-            // 获取具有 id 为 "lblContractUseTimes" 的元素
+            // 獲取具有 id 为 "lblContractUseTimes" 的元素加入[]
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
-
-            // 判断元素是否有值
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
-
-                // 在有值的情况下，添加 [] 并重新设置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
 
@@ -3292,12 +2966,9 @@ function ContractRequirementIdApprove(val, e, target) {//需求 待辦夾 approv
             // 获取具有 id 为 "lblContractUseTimes" 的元素
             const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
-            // 判断元素是否有值
+            // 判斷元素是否有值加入[]
             if (lblContractUseTimes.textContent.trim() !== '') {
-                // 获取元素的文本内容
                 const textContent = lblContractUseTimes.textContent;
-
-                // 在有值的情况下，添加 [] 并重新设置文本值
                 lblContractUseTimes.textContent = `[${textContent}]`;
             }
 
@@ -3548,8 +3219,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
         }
         else if (val == "6") {
-            //$("#div_all, #div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_5A, #div_16k").hide();
-            //$("#div_4E").show();
             $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             $("#div_all").show();
             //2b移除附加檔案提示文字
@@ -3840,7 +3509,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //20240129清空1b我方責任事項
             var table = document.getElementById('ext-36');
             var checkboxes = table.querySelectorAll('input[type="checkbox"]');
-            // 遍历每个 checkbox，并将其勾选状态设置为未勾选
+            // 遍歷每个 checkbox，並將其狀態設置為未勾選
             checkboxes.forEach(function (checkbox) {
                 checkbox.checked = false;
             });
@@ -3868,7 +3537,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //20240129清空1b我方責任事項
             var table = document.getElementById('ext-36');
             var checkboxes = table.querySelectorAll('input[type="checkbox"]');
-            // 遍历每个 checkbox，并将其勾选状态设置为未勾选
+            //遍歷每個checkbox，並將其設置為未勾選
             checkboxes.forEach(function (checkbox) {
                 checkbox.checked = false;
             });
@@ -3908,7 +3577,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //20240129清空1b我方責任事項
             var table = document.getElementById('ext-36');
             var checkboxes = table.querySelectorAll('input[type="checkbox"]');
-            // 遍历每个 checkbox，并将其勾选状态设置为未勾选
+            //遍歷每個checkbox，並將其設置為未勾選
             checkboxes.forEach(function (checkbox) {
                 checkbox.checked = false;
             });
@@ -3952,7 +3621,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //20240129清空1b我方責任事項
             var table = document.getElementById('ext-36');
             var checkboxes = table.querySelectorAll('input[type="checkbox"]');
-            // 遍历每个 checkbox，并将其勾选状态设置为未勾选
+            //遍歷每個checkbox，並將其設置為未勾選
             checkboxes.forEach(function (checkbox) {
                 checkbox.checked = false;
             });
@@ -3964,16 +3633,16 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $('#rblOurWorkContentId_4 input').prop('checked', false);
             $('#rblOurWorkContentId_5 input').prop('checked', false);
 
-            // 获取新增附件的父元素
+            // 獲取新增附件的父元素
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
-            // 创建一个新的段落元素
+            // 創建一个新的段落元素
             var errorMessageElement = document.createElement('p');
-            // 设置段落元素的文本和样式
+            // 設置段落元素的文本和样式
             errorMessageElement.textContent = '有填寫「發包內容」：請上傳報採購單和報價單!';
             errorMessageElement.classList.add('TableText', 'font-red');
-            // 将段落元素插入到新增附件的下方
+            // 將段落元素插入到新增附件的下方
             attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
             //2c移除附加檔案提示文字
@@ -4005,7 +3674,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //20240129清空1b我方責任事項
             var table = document.getElementById('ext-36');
             var checkboxes = table.querySelectorAll('input[type="checkbox"]');
-            // 遍历每个 checkbox，并将其勾选状态设置为未勾选
+            //遍歷每個checkbox，並將其設置為未勾選
             checkboxes.forEach(function (checkbox) {
                 checkbox.checked = false;
             });
@@ -4262,16 +3931,16 @@ function IsCommAgencyOperateCompetitiveProd(val, e, target) {
 
 function CommAgencyExclusiveItemIdValueChange(val, e, target) {//佣金代理 獨家 是 val3=約定客戶
     if (val == "Y3") {//約定客戶
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「佣金代理」選擇約定客戶：請上傳客戶名單!」")').remove();
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '「佣金代理」選擇約定客戶：請上傳客戶名單!」';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
     }
     else {
@@ -4333,16 +4002,16 @@ function IsSpotDistributionOperateCompetProdValueChange(val, e, target) {
 }
 function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
     if (val == "Y3") {//約定客戶
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '「現品經銷」選擇約定客戶：請上傳客戶名單!」';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
     }
     else {
@@ -4524,33 +4193,7 @@ function CommAgencyPaymentTermId2AValueChange(val, e, target) {//佣金代理 �
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
-//function CommAgencyPaymentTermId2AValueChange(val, e, target) {//佣金代理 付款條件
-//    if (val == "4") {
-//        $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', false);
-//        $('#txtCommAgencyPaymentTermDays2A_3Days input').attr('disabled', false);
-//        document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "block";//其他
 
-//        document.getElementById("XLabel24").style.display = "none";
-//        document.getElementById("txtCommAgencyPaymentTermDays2A_3Days").style.display = "none";
-//        document.getElementById("XLabel25").style.display = "none";
-        
-
-//    } else {
-//        $('#txtCommAgencyPaymentTerm2A_OtherDesc input').val('');
-//        //$('#txtCommAgencyPaymentTermDays2A input').val('');
-//        $('#txtCommAgencyPaymentTerm2A_OtherDesc input').attr('disabled', true);
-//        //$('#txtCommAgencyPaymentTermDays2A input').attr('disabled', true);
-//        debugger;
-//        document.getElementById("txtCommAgencyPaymentTerm2A_OtherDesc").style.display = "none";//其他
-//        document.getElementById("XLabel24").style.display = "block";
-//        document.getElementById("txtCommAgencyPaymentTermDays2A_3Days").style.display = "block";
-//        document.getElementById("XLabel25").style.display = "block";
-//    }
-    
-
-//    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-//    return true;
-//}
 function CommAgencyTaxCommIdValueChange(val, e, target) {
     if (val == "2") {//未稅
         document.getElementById("txtCommAgencyExtaxOrderAmount").style.display = "block";
@@ -4811,16 +4454,16 @@ function TypeId2CValueChange(val, e, target) {//我方接單後的發包內容�
 
 
         //20240129新增附加檔案下面提示
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
 
@@ -5098,17 +4741,17 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         $("#div_2CIndustryUniversityCooperation").show();
         $("#div_2COTHER").hide();
 
-        // 获取新增附件的父元素
+        // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();//2c的(其他)
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '有填寫「計畫名稱」：請上傳計畫書!';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
         
@@ -5166,12 +4809,12 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
 
         //2c的非接單後發包的2c其他  有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();
-        // 创建一个新的段落元素
+        // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
-        // 设置段落元素的文本和样式
+        // 設置段落元素的文本和样式
         errorMessageElement.textContent = '有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!';
         errorMessageElement.classList.add('TableText', 'font-red');
-        // 将段落元素插入到新增附件的下方
+        // 將段落元素插入到新增附件的下方
         attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
     }
@@ -5288,8 +4931,6 @@ function TypeId4EValueChange(val, e, target) {
         $('#hidCreditBankGuar').attr('disabled', true);
         $('#hidCreditBankGuar input').attr('disabled', true)
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
-
-
 
         document.getElementById("chkCreditBankGuarId_0").checked = false;
         document.getElementById("chkCreditBankGuarId_1").checked = false;
@@ -5745,35 +5386,12 @@ function sendAjaxRequest(url, callback) {
 
 function fillCosignUsers() {
 
-
     var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
     macCoSignText.disabled = false;
-
-    //let result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDefaultCosignUsers');
-    //TOPCO.appendCosignUsers(result.cosignusers);
-
     var element = document.getElementById("uceFormApplyInfoHR1_lblFormInstID");
     var FormInstIDValue = element.querySelector(".yz-xform-field-label").textContent;
-
-    //var url = '../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + FormInstIDValue;
-    //TOPCO.ajax(url);
     var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + FormInstIDValue);
     TOPCO.appendCosignUsers(result.cosignusers);
-
-    //TOPCO.result.cosignusers;
-    //var value1 = result.cosignusers; // 這是一個 JavaScript 物件，請替換為你從資料庫獲得的值
-
-    // 將 JavaScript 物件轉換為 JSON 字串
-    //var resultString = JSON.stringify(result);
-
-    // 獲取 <textarea> 元素
-    //document.getElementById("ucSelectCoSign_macCoSign") = result.cosignusers;
-    //var textareaElement = document.getElementById("ucSelectCoSign_macCoSign");
-
-    // 將 JSON 字串設定為 <textarea> 的值
-    //textareaElement.value = result.cosignusers;
-
-
 }
 
 function lockReadOnlyEnableFileUpload() {
@@ -5799,7 +5417,7 @@ function lockReadOnlyEnableFileUpload() {
         }
     });
 
-    // 遍历页面上的所有单选按钮，并将其disabled属性设置为true
+    // 遍歷頁面上的所有單選按鈕，並將其disabled属性設置為true
     document.querySelectorAll('input[type="radio"]').forEach(function (radio) {
         radio.disabled = true;
     });
@@ -5819,5 +5437,3 @@ function lockReadOnlyEnableFileUpload() {
     //});
 
 }
-
-

@@ -37,27 +37,13 @@ public class eForm106 : YZServiceHandler
 
     public object DoTransaction(HttpContext context)//控制流程，另一檔案FRM106DestinationUser裡控制
     {
-        //var yzReq = new YZRequest(context);
-        //var formData = yzReq.GetFromPostData<Form106Data>(); //Form106Data強行別的class去接，formData可以接到全部的資料，表、名稱、欄位
+
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-        //var FormInstID = formData.FRM106.FormInstID;
-
 
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form106Data>();
-
-        //var hiredate = formData.FRM205.HireDate;
-        //var FormInstIDVal = formData.FRM106.FormInstID;
-
-        // 獲取 hfContractCode 欄位的值
-        //var hfContractCode = formData.hfContractCode;
-
-        //string ContractRequirementIdValue12 = formData.FRM106.ContractRequirementId;
-        //string ContractCodeValue12 = formData.FRM106.ContractCode; //因為這裡是空所以重撈一次合約號碼
-
-        //&& formData.FRM106.ContractCode == "" //ContractCode表單開啟有值、送出表單為null
 
         string ContractRequirementIdValue = formData.FRM106.ContractRequirementId;
         if (bpStation == "B" )//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
@@ -74,8 +60,7 @@ public class eForm106 : YZServiceHandler
                 }
                 catch (Exception ex)
                 {
-                    // 记录异常信息
-                    Console.WriteLine("Error in DoTransaction: " + ex.Message);
+
                 }
 
             }
@@ -87,12 +72,12 @@ public class eForm106 : YZServiceHandler
             }
 
         }
-        if (bpStation == "B" && ContractRequirementIdValue == "2")
-        {
-            //20240524測試需求=3執行insert語法看是否status更新為4，因為選取接續前一案號原先status=5
-            //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
-            _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
-        }
+        //if (bpStation == "B" && ContractRequirementIdValue == "2")//ContractRequirementIdValue無值改在TOPCO.FnBeforeSubmit值行傳值
+        //{
+        //    //20240524測試需求=3執行insert語法看是否status更新為4，因為選取接續前一案號原先status=5
+        //    //_frmSrv.INSERT_CONTRACTCONTRACT(formData, LoginUser);
+        //    _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
+        //}
 
 
         //20240523開放寫finish
@@ -100,17 +85,13 @@ public class eForm106 : YZServiceHandler
         {
             _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
         }
-        //_frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
+
         return new RespData
         {
             success = true,
             DestinationUserL = _frmSrv.GetAllUsersInStationL(formData),
             cosignusers = _frmSrv.GetAllUsersInStationA(formData),
-            //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
-
-        //return result;
-
     }
 
     public object UPDATEtoCONTRACTCONTRACT(HttpContext context)
@@ -123,11 +104,11 @@ public class eForm106 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form106Data>();
         var caseNumberElement = yzReq.GetString("caseNumberElement");
-            var Title = yzReq.GetString("Title");
-            var CoCode = yzReq.GetString("CoCode");
-            var LegalTaker = yzReq.GetString("LegalTaker");
-            var LegalTakerName = yzReq.GetString("LegalTakerName");
-//Title, CoCode, LegalTaker, LegalTakerName
+        var Title = yzReq.GetString("Title");
+        var CoCode = yzReq.GetString("CoCode");
+        var LegalTaker = yzReq.GetString("LegalTaker");
+        var LegalTakerName = yzReq.GetString("LegalTakerName");
+        //Title, CoCode, LegalTaker, LegalTakerName
         _frmSrv.UPDATE_CONTRACTCONTRACT123(caseNumberElement,Title, CoCode, LegalTaker, LegalTakerName);
         return true;
     }
@@ -138,12 +119,8 @@ public class eForm106 : YZServiceHandler
         var result = new FRM106DestinationUser(); //關卡相關
         var bpStation = GetBPstation(); //GetBPstation會告訴你當前再哪關卡
         result.BpStation = bpStation;
-
-
-
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form106Data>();
-
 
         if (bpStation == "B" )//法務主管(B)關卡 且 「合約案號」為空：送單後寫入合約資料
         {
@@ -158,11 +135,8 @@ public class eForm106 : YZServiceHandler
                 }
                 catch (Exception ex)
                 {
-                    // 记录异常信息
-                    Console.WriteLine("Error in DoTransaction: " + ex.Message);
+
                 }
-
-
 
             }
             if (ContractRequirementIdValue == "2") //2 – 既有合約(續約、增補、終止)-接續前一案號
@@ -170,22 +144,13 @@ public class eForm106 : YZServiceHandler
                 _frmSrv.UPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
             }
-
-
         }
-
-        //if (bpStation == "FINISH") 
-        //{ 
-        //      _frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
-        //}
-        //_frmSrv.FINISHUPDATE_CONTRACTCONTRACT(formData, LoginUser);
 
         return new RespData
         {
             success = true,
             DestinationUserL = _frmSrv.GetAllUsersInStationL(formData),
             cosignusers = _frmSrv.GetAllUsersInStationA(formData),
-            //hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
 
         //return result;
@@ -210,13 +175,13 @@ public class eForm106 : YZServiceHandler
         public bool success { get; set; }
         public string DestinationUserL { get; set; }
         public string cosignusers { get; set; }
-        //public string hiredatedayofweek { get; set; }
+
     }
     class RespData1
     {
         public bool success { get; set; }
         public string cosignusers { get; set; }
-        //public string hiredatedayofweek { get; set; }
+
     }
 
 
@@ -253,31 +218,20 @@ public class eForm106 : YZServiceHandler
         var cocode = yz.GetString("cocode");
         var val12 = _frmSrv.GetCnt(cocode, ContractCode);
 
-        /// 尝试将 val12 转换为整数
+        /// 轉為整數
         int result;
         if (int.TryParse(val12, out result))
         {
-            // 如果成功转换，对其进行加1操作
+            // 如果成功轉換對其進行+1
             result += 1;
-            // 将结果转换回字符串并返回
+            //將結果轉回字串返回
             return result.ToString();
         }
         else
         {
-            // 如果无法成功转换，返回原始的 val12 字符串
+            // 如果無法轉換則返回原始字串
             return val12;
         }
-
-        //var yz = new YZRequest(context);
-        //var cacheName = yz.GetString("cacheName", "");
-        //var ContractCode = yz.GetString("ContractCode");
-        //var cocode = yz.GetString("cocode");
-        ////var cocode = "A";
-        ////var dt = _frmSrv.GetCnt(cocode, ContractCode);
-        ////HttpContext.Current.Session[cacheName] = dt;
-        //var val12 = _frmSrv.GetCnt(cocode,ContractCode);
-        ////return _frmSrv.GetCnt(cocode,ContractCode);
-        //return val12;
     }
 
     //205
@@ -308,18 +262,7 @@ public class eForm106 : YZServiceHandler
         _frmSrv.UpdateFolio(snValue,folioVal);
         return "ok";
     }
-    //public string GetFolio(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cacheName = yz.GetString("cacheName", "");
-    //    //var ContractCode = yz.GetString("ContractCode");
-    //    var snValue = yz.GetString("snValue");
 
-    //    _frmSrv.sqlGetFolio(snValue);
-    //    return "ok";
-
-
-    //}
 
     public object GetFolio(HttpContext context)
     {

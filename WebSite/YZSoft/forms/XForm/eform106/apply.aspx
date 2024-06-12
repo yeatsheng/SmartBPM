@@ -20,16 +20,16 @@
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
 
-        if (Request["tid"] != null)//退件
+        if (!string.IsNullOrEmpty(tid))//退件
         {
-            hfDataTid.Value = Request["tid"].ToString();
-            if (Request["pid"] != null)
-            {
-                hfDataPid.Value = Request["pid"].ToString();
+            hfDataTid.Value = tid;
+            if (!string.IsNullOrEmpty(pid))
+            { 
+                hfDataPid.Value = pid;
             }
             hfBpStation.Value = GetBPstation();
         }
-
+        
 
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
         Title = formName;
@@ -1005,7 +1005,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240612001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240612002"></script>
 
     <style>
         .XLabel46Style {
