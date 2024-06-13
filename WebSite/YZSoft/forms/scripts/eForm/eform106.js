@@ -123,36 +123,34 @@ function applyDoTransaction(data, idx) {
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
 
-    
-
-
-    ////可以加一個是退件在寫入一次欄位內人員
-    //var tid = $("#hfDataTid").val();
-    //if (tid != "" && bpStation == "") {
-    //    //申請人非負責業務退件送單時將負責業務加入第一位會簽人員
-    //    debugger;
-    //    if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-    //        var addcosignuser = frm106['SalesmanEmpNo'] + ";";
-    //        var newcosignusers = addcosignuser + resultData.cosignusers;
-    //        TOPCO.setFormValue('FRM106', 'DestinationUserA', newcosignusers);
-    //    }
-    //} else {
-    //    /*TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);*/
-    //}
+   
     //var frm106 = data['FormData']['FRM106'];
     //var frm106D1b;
+    //不使用固定1000
+    //var OtherSideFullNameValue = '';
+    //for (var i = 0; i < 1000; i++) {
+    //    frm106D1b = data['FormData']['FRM106_D1'][i];
+    //    if (frm106D1b != undefined && frm106D1b['OtherSideFullName'] != undefined) {
+    //        if (OtherSideFullNameValue !== '') {
+    //            OtherSideFullNameValue += ', ';
+    //        }
+
+    //        OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
+    //    }
+    //}
     var OtherSideFullNameValue = '';
+    var frm106D1Array = data['FormData']['FRM106_D1'];
+    var frm106D1Length = frm106D1Array.length;
+    var fullNames = [];
 
-    for (var i = 0; i < 1000; i++) {
-        frm106D1b = data['FormData']['FRM106_D1'][i];
+    for (var i = 0; i < frm106D1Length; i++) {
+        var frm106D1b = frm106D1Array[i];
         if (frm106D1b != undefined && frm106D1b['OtherSideFullName'] != undefined) {
-            if (OtherSideFullNameValue !== '') {
-                OtherSideFullNameValue += ', ';
-            }
-
-            OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
+            fullNames.push(frm106D1b['OtherSideFullName']);
         }
     }
+
+    OtherSideFullNameValue = fullNames.join(', ');
 
 
     var OurSideIdentityId = frm106['OurSideIdentityId'];//對方身分
@@ -5182,7 +5180,7 @@ function atcSalesmanValue(data) { //atcSalesman
 
 }
 
-// 全局变量存储 deptno 的值
+// 全局變量儲存 deptno 的值
 var globalSalesmanDeptnoValue = '';
 var globalSalesmanDEPTABBVValue = '';
 
@@ -5208,7 +5206,7 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
     //$('#txtSalesmanExtNo input').val(ext_no);
 
     $('#txtSalesmanExtNo input').val(ext_no);
-    // 隐藏元素并设置值
+    // 隱藏元素並設置值
     $('#txtSalesmanDeptNo input').val(deptno);
     //$('#txtSalesmanDeptNo input').val(deptno).parent().hide();
 
