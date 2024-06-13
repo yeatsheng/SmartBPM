@@ -138,6 +138,7 @@ function applyDoTransaction(data, idx) {
     //        OtherSideFullNameValue += frm106D1b['OtherSideFullName'];
     //    }
     //}
+    //CodeReview調整
     var OtherSideFullNameValue = '';
     var frm106D1Array = data['FormData']['FRM106_D1'];
     var frm106D1Length = frm106D1Array.length;
@@ -323,15 +324,15 @@ function applyDoTransaction(data, idx) {
         // 判断元素是否存在
         if (lblContractUseTimes) {
             debugger;
-            // 获取元素的文本内容
+            // 獲取元素的文本内容
             const textContent = lblContractUseTimes.textContent;
-            // 从文本内容中提取[]中的值
+            // 從文本内容中提取[]中的值
             const match = textContent.match(/\[(\d+)\]/);
-            // 判断是否匹配成功
+            // 判斷是否匹配成功
             if (match) {
-                // 获取匹配到的值
+                // 獲取匹配到的值
                 const valueInsideBrackets = match[1];
-                // 将值设置到指定字段中
+                // 將值设置到指定字段中
                 TOPCO.setFormValue('FRM106', 'ContractUseTimes', valueInsideBrackets);
                 //除存案號
                 if (data.FormData.FRM106.ContractCode == '')
@@ -372,6 +373,9 @@ function toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName) {
     if (selectedValue !== undefined) {
         if (selectedValue == "K") {
             secretTitle = "保密";
+        }
+        else {
+            secretTitle = Title;
         }
 
     } else {
@@ -3750,7 +3754,7 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $("#div_16k").hide();
         }
         else {
-            alert("3D else");
+            
         }
     }
 
