@@ -112,18 +112,18 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationI(Form027Data formData, string QCstaffEmpNo)
+    public string GetAllUsersInStationI(Form027Data formData, string QCstaffEmpNo,string QCstaffCoCode)
     {
         BPMService bpmService = new BPMService();
-        string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
+        string QCstaffDeptNo = bpmService.GetDeptno(QCstaffCoCode, QCstaffEmpNo);
 
         if (string.IsNullOrEmpty(QCstaffDeptNo))
         {
-            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), formData.APP_EFORM_COMMON.Cocode));
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffCoCode));
             return string.Empty;
         }
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, QCstaffCoCode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -189,10 +189,10 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationK(Form027Data formData, string QCstaffEmpNo)
+    public string GetAllUsersInStationK(Form027Data formData, string QCstaffEmpNo, string QCstaffCoCode)
     {
         BPMService bpmService = new BPMService();
-        string QCstaffDeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, QCstaffEmpNo);
+        string QCstaffDeptNo = bpmService.GetDeptno(QCstaffCoCode, QCstaffEmpNo);
 
         if (string.IsNullOrEmpty(QCstaffEmpNo) || string.IsNullOrEmpty(QCstaffDeptNo))
         {
@@ -200,7 +200,7 @@ public class FRM027Service
             return string.Empty;
         }
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, QCstaffCoCode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -212,13 +212,15 @@ public class FRM027Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string QcStaffNo(Form027Data formData)
+    public string QcStaffNo(Form027Data formData, out string QCstaffCoCode)
     {
+        QCstaffCoCode = formData.APP_EFORM_COMMON.Cocode;
         var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管 
 
         if (QCstaffEmpNo == null)
         {
             QCstaffEmpNo = _procSrv.GetBPRoleUser("A", "QCstaff"); //若表單公司別簽核角色(QCstaff)為空，則改以崇越(A)取得 
+            QCstaffCoCode = "A";
         }
 
         var nextUsers = QCstaffEmpNo;
@@ -356,7 +358,7 @@ public class FRM027Service
                 WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
                         and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
                         and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -400,7 +402,7 @@ public class FRM027Service
                 WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
                         and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
                         and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -441,7 +443,7 @@ public class FRM027Service
                 ) X, {0}.DSA021@{1} Y, {0}.dcd101@{1} M
                 WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
 		                and Y.COCODE = M.COCODE and y.cuno = M.cuno 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -483,9 +485,9 @@ public class FRM027Service
                 WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
 		                and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
 		                and Y.COCODE = M.COCODE and y.cuno = M.cuno
-                                    ", dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
-            }
+        }
 
         return dtResult;
     }
@@ -502,7 +504,7 @@ public class FRM027Service
     public DataTable GetRtnMemoCAW5Data(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString ))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
@@ -516,7 +518,7 @@ public class FRM027Service
                 select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dsa031@{1}
                 where cocode =:cocode and doc_type =:docType 
 		                and doc_no =:docNo and doc_nos =:docNos
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -534,7 +536,7 @@ public class FRM027Service
     public DataTable GetRtnMemoFAFCData(string cocode, string docType, string docNo, string docNos)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString ))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
@@ -548,7 +550,7 @@ public class FRM027Service
                 select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dtx121@{1}
                 where cocode =:cocode and doc_type =:docType 
 		                and doc_no =:docNo and doc_nos =:docNos 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -575,7 +577,7 @@ public class FRM027Service
                 select distinct abbv_c, cuno
                 from {0}.dcd101@{1} 
                 where cocode=:cocode and cutype in (1,3) and stop_code is null 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             if (!string.IsNullOrEmpty(CustomerCode))
             {
                 sql += " and cuno=@CustomerCode";
@@ -608,7 +610,7 @@ public class FRM027Service
                 from {0}.dcd201@{1} a
                 left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
                 where a.cocode =:cocode 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             if (!string.IsNullOrEmpty(itemNo))
             {
                 sql += " and a.itemno=:itemno";
@@ -638,7 +640,7 @@ public class FRM027Service
             };
             var sql = string.Format(@"
                select distinct abbv_c, cuno from {0}.dcd101@{1} where cocode=:cocode and cutype in (2,3)
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
@@ -691,7 +693,7 @@ public class FRM027Service
             ee.BeginTransaction();
             try
             {
-            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+                var dblinkInfo = _commonSrv.GetDbLink(cocode);
                 var sqlParamsCount = new
                 {
                     cocode = cocode,
@@ -702,7 +704,7 @@ public class FRM027Service
                 var sqlCount = string.Format(@"
                         select count(*) DataCount from {0}.dsa031@{1} 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
                 int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
@@ -718,7 +720,7 @@ public class FRM027Service
                     var sql = string.Format(@"
                         update {0}.dsa031@{1} set eforminstid =:FormInstID
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
                     _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
@@ -753,7 +755,7 @@ public class FRM027Service
             ee.BeginTransaction();
             try
             {
-            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+                var dblinkInfo = _commonSrv.GetDbLink(cocode);
                 var sqlParamsCount = new
                 {
                     cocode = cocode,
@@ -764,7 +766,7 @@ public class FRM027Service
                 var sqlCount = string.Format(@"
                         select count(*) DataCount from {0}.dtx121@{1} 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
                 int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
 
                 if (DataCount > 0)
@@ -780,7 +782,7 @@ public class FRM027Service
                     var sql = string.Format(@"
                         update {0}.dtx121@{1} set eforminstid =:FormInstID 
                         where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
-                                    ",dblinkInfo.DBUSER,dblinkInfo.DBLINK);
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
                     _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
                     ee.Query<string>(sql, sqlParams);
                 }
