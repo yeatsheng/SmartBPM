@@ -5293,21 +5293,14 @@ function atcContractCodeOnChange(e, row, text) {
 
     document.getElementById("CaseNumber").innerHTML = ContractCode;
     $('#txtContractName input').val(ContractName);
-    /*$('#atcSalesmanEmpNo input').val(SALESMANEMPNAME);*/
-    //$('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#txtSalesmanExtNo input').val(SALESMANEXTNO);
 
     //$('#atcSalesman input').val(SALESMANEMPNAME);//塞到atc，但這樣的寫法會讓SalesmanEmpNo儲存中文值
     $('#atcSalesman_txt_Text').val(SALESMANEMPNAME);
 
-
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
-    /*    $('#rblContractTypeId input').val(CONTRACTTYPEID);*/
-
-    
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
-    //choContractCodeToChangeSalseman();
     globalSALESMANEMPNOValue = row.SALESMANEMPNO;
     globalSALESMANEMPNAMEValue = row.SALESMANEMPNAME;
     globalSalesmanDeptnoValue = row.APPLYDEPTNO;
@@ -5340,7 +5333,10 @@ function atcContractCodeOnChange(e, row, text) {
         //});
 
     }
-;
+    else {
+        $('#rblContractTypeId_2 input').prop('checked', true);//替換案號時自動變更文件的radiobutton
+    }
+
 
     var url = '../../Handlers/eForm106.ashx?method=GetCnt&cocode=' + COCODE + '&ContractCode=' + ContractCode;
 
