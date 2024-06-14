@@ -830,7 +830,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240613003"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240614001"></script>
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
@@ -3203,6 +3203,26 @@
                 errorSalesmanEmpNoOnChangeValue: '<%= PageLangs.Get("eform106_errorSalesmanEmpNoOnChangeValue", "請選擇正確的負責業務")%>',
 
             };
+            //提示訊息
+            valueErrorMessageText = {
+                ErrorMessage1: '<%= PageLangs.Get("eform106_ErrorMessage1", "「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")%>',
+                    ErrorMessage2: '<%= PageLangs.Get("eform106_ErrorMessage2", "有選擇「我方責任事項」：請上傳報價單!")%>',
+                    ErrorMessage3: '<%= PageLangs.Get("eform106_ErrorMessage3", "「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")%>',
+                    ErrorMessage4: '<%= PageLangs.Get("eform106_ErrorMessage4", "有選擇「我方工作內容」：請上傳報價單和訂單!")%>',
+                    ErrorMessage5: '<%= PageLangs.Get("eform106_ErrorMessage5", "請上傳 報價單/商品提報單!")%>',
+                    ErrorMessage6: '<%= PageLangs.Get("eform106_ErrorMessage6", "請上傳 業主訂單、得標通知 和報價單!")%>',
+                    ErrorMessage7: '<%= PageLangs.Get("eform106_ErrorMessage7", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
+                    //ErrorMessage8: '<%= PageLangs.Get("eform106_ErrorMessage8", "請上傳 業主訂單、得標通知 和報價單!")%>',
+                    //ErrorMessage9: '<%= PageLangs.Get("eform106_ErrorMessage9", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
+                    ErrorMessage10: '<%= PageLangs.Get("eform106_ErrorMessage10", "請上傳 報價單/商品提報單!")%>',
+                    ErrorMessage11: '<%= PageLangs.Get("eform106_ErrorMessage11", "「佣金代理」選擇約定客戶：請上傳客戶名單!」")%>',
+                    ErrorMessage12: '<%= PageLangs.Get("eform106_ErrorMessage12", "「現品經銷」選擇約定客戶：請上傳客戶名單!」")%>',
+                    ErrorMessage13: '<%= PageLangs.Get("eform106_ErrorMessage13", "有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單! ")%>',
+                    ErrorMessage14: '<%= PageLangs.Get("eform106_ErrorMessage14", "有填寫「計畫名稱」：請上傳計畫書!")%>',
+                    ErrorMessage15: '<%= PageLangs.Get("eform106_ErrorMessage15", "有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")%>',
+                    ErrorMessage16: '<%= PageLangs.Get("eform106_ErrorMessage16", "「租賃標的物」選擇不動產：請上傳謄本、產權證明!")%>',
+
+                };
             //必填欄位
             validateMsg = {
                 AttachFilesValue: '<%= PageLangs.Get("EForm106_SalesmanEmpNoValue","測試附件數量") %>',
