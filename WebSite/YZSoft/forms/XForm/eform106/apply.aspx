@@ -1005,8 +1005,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <%--<script src="../../scripts/eForm/eform106.min.js?20240614002"></script>--%>
-    <script src="../../scripts/eForm/eform106.js?20240614005"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240614003"></script>
+<%--    <script src="../../scripts/eForm/eform106.js?20240614005"></script--%>>
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
 
 </head>
