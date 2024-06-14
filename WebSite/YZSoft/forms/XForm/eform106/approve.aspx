@@ -830,7 +830,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240614001"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240614002"></script>
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
@@ -2275,27 +2275,6 @@
                                                 </div>
                                             </div>
                                         </div>
-
-                                        <%--<div class="row Border-bottom">
-                                            <div class="col-3 Title">
-                                                <aspxform:XLabel ID="XLabel22" runat="server" Text="付款條件"></aspxform:XLabel>
-                                            </div>
-                                            <div class="col-9">
-                                                <div class="DownText">
-                                                    <aspxform:XTextBox ID="hidCommAgencyPaymentTerm2A" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                    <aspxform:XRadioButtonList ID="rblCommAgencyPaymentTermId2A" runat="server" Enabled="false" RepeatDirection="Horizontal">
-                                                        <asp:ListItem Value="1" id="rblCommAgencyPaymentTermId2A_1" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶下單"></asp:ListItem>
-                                                        <asp:ListItem Value="2" id="rblCommAgencyPaymentTermId2A_2" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="交貨"></asp:ListItem>
-                                                        <asp:ListItem Value="3" id="rblCommAgencyPaymentTermId2A_3" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="客戶付款"></asp:ListItem>
-                                                        <asp:ListItem Value="4" id="rblCommAgencyPaymentTermId2A_4" type="radio" name="CommAgencyPaymentTermId2AOptions" Text="其他"></asp:ListItem>
-                                                    </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTerm2A_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                                    <aspxform:XLabel ID="XLabel24" runat="server" Text="後，"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCommAgencyPaymentTermDays2A" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
-                                                    <aspxform:XLabel ID="XLabel25" runat="server" Text="天"></aspxform:XLabel>
-                                                </div>
-                                            </div>
-                                        </div>--%>
                                         <div class="row Border-bottom">
                                             <div class="col-3 Title">
                                                 <aspxform:XLabel ID="XLabel21" runat="server" Text="如對方隱匿客戶訂單，效果"></aspxform:XLabel>
@@ -2959,16 +2938,6 @@
                             </div>
                         </div>
 
-                        <%--<div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="TableText font-red">*</span>
-                                <%=PageLangs.Get("EForm106_ShelfAccess", "上架通路的產品")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="XLabel46" runat="server" Text="[上傳報價單/商品提報單]"></aspxform:XLabel>
-                            </div>
-                        </div>--%>
-
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="TableText font-red">*</span>
@@ -3212,8 +3181,6 @@
                     ErrorMessage5: '<%= PageLangs.Get("eform106_ErrorMessage5", "請上傳 報價單/商品提報單!")%>',
                     ErrorMessage6: '<%= PageLangs.Get("eform106_ErrorMessage6", "請上傳 業主訂單、得標通知 和報價單!")%>',
                     ErrorMessage7: '<%= PageLangs.Get("eform106_ErrorMessage7", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
-                    //ErrorMessage8: '<%= PageLangs.Get("eform106_ErrorMessage8", "請上傳 業主訂單、得標通知 和報價單!")%>',
-                    //ErrorMessage9: '<%= PageLangs.Get("eform106_ErrorMessage9", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
                     ErrorMessage10: '<%= PageLangs.Get("eform106_ErrorMessage10", "請上傳 報價單/商品提報單!")%>',
                     ErrorMessage11: '<%= PageLangs.Get("eform106_ErrorMessage11", "「佣金代理」選擇約定客戶：請上傳客戶名單!」")%>',
                     ErrorMessage12: '<%= PageLangs.Get("eform106_ErrorMessage12", "「現品經銷」選擇約定客戶：請上傳客戶名單!」")%>',

@@ -1005,7 +1005,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240614001"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240614002"></script>
 <%--    <script src="../../scripts/eForm/eform106.js?20240614003"></script>--%>
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
 
@@ -3002,8 +3002,6 @@
                     ErrorMessage5: '<%= PageLangs.Get("eform106_ErrorMessage5", "請上傳 報價單/商品提報單!")%>',
                     ErrorMessage6: '<%= PageLangs.Get("eform106_ErrorMessage6", "請上傳 業主訂單、得標通知 和報價單!")%>',
                     ErrorMessage7: '<%= PageLangs.Get("eform106_ErrorMessage7", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
-                    //ErrorMessage8: '<%= PageLangs.Get("eform106_ErrorMessage8", "請上傳 業主訂單、得標通知 和報價單!")%>',
-                    //ErrorMessage9: '<%= PageLangs.Get("eform106_ErrorMessage9", "有填寫「發包內容」：請上傳報採購單和報價單!")%>',
                     ErrorMessage10: '<%= PageLangs.Get("eform106_ErrorMessage10", "請上傳 報價單/商品提報單!")%>',
                     ErrorMessage11: '<%= PageLangs.Get("eform106_ErrorMessage11", "「佣金代理」選擇約定客戶：請上傳客戶名單!」")%>',
                     ErrorMessage12: '<%= PageLangs.Get("eform106_ErrorMessage12", "「現品經銷」選擇約定客戶：請上傳客戶名單!」")%>',

@@ -1890,7 +1890,6 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         //20240129新增附加檔案下面提示
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage1 + '")').remove();
     }
     else if (val == "1") {
@@ -1919,7 +1918,6 @@ function DeliveryDateAndPriceIdValueChange(val, e, target) {
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage1 + '")').remove();
-    //    $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();
     }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
@@ -2063,11 +2061,9 @@ function OurResponsibilitiesId1BValueChange(val, e, target) {//1B-我方責任�
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage2 + '")').remove();
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有選擇「我方責任事項」：請上傳報價單!")').remove();
         // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
         // 設置段落元素的文本和样式
-        //errorMessageElement.textContent = '有選擇「我方責任事項」：請上傳報價單!';
         errorMessageElement.textContent = valueErrorMessageText["ErrorMessage2"];
         errorMessageElement.classList.add('TableText', 'font-red');
         // 將段落元素插入到新增附件的下方
@@ -3131,11 +3127,9 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             $("#div_1B").show();
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();//2b
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
 
             //20240129新增附加檔案下面提示
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
             var errorMessageElement = document.createElement('p');
             errorMessageElement.textContent = valueErrorMessageText["ErrorMessage6"];
@@ -3148,8 +3142,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             // 获取新增附件的父元素
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             // 创建一个新的段落元素
@@ -3166,8 +3158,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
         }
@@ -3184,12 +3174,10 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             $("#div_1C").show();
             //2c移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
             $('#rblTypeId2C_0 input').prop('checked', false);
             $('#rblTypeId2C_1 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
@@ -3204,12 +3192,10 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             $("#div_all").show();
             //2c移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
             $('#rblTypeId2C_0 input').prop('checked', false);
             $('#rblTypeId2C_1 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
@@ -3227,7 +3213,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
         }
         else {
@@ -3243,7 +3228,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
         }
         else if (val == "6") {
@@ -3252,7 +3236,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
         }
         else {
@@ -3267,7 +3250,6 @@ function OurSideIdentityIdValueChange(val, e, target) {//對方身分
         //2b移除附加檔案提示文字
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
     }
 
@@ -3429,18 +3411,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
     //20240129可以在val重選時就清空掉附加檔案底下文字
     var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
     // 移除特定字样的段落元素
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有選擇「我方責任事項」：請上傳報價單!")').remove();//1b
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「交期、價格」選擇單次交易合約：請上傳報價單和訂單!")').remove();//1a
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「我方工作內容」選擇廢棄物清除：請上傳處理場許可證!")').remove();//1c
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有選擇「我方工作內容」：請上傳報價單和訂單!")').remove();//1c
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();//2c
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();//2a
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「佣金代理」選擇約定客戶：請上傳客戶名單!」")').remove();//2a
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();//2c
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();//2c
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();//2c的2b
-    //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「租賃標的物」選擇不動產：請上傳謄本、產權證明!")').remove();//3d
     $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage2 + '")').remove();
     $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
     $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage1 + '")').remove();
@@ -3524,7 +3494,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
 
             //20240129新增附加檔案下面提示
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
             var errorMessageElement = document.createElement('p');
             errorMessageElement.textContent = valueErrorMessageText["ErrorMessage6"];
@@ -3556,7 +3525,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             });
 
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
         }
         else if (val == "D" || val == "E" || val == "F") {
@@ -3592,7 +3560,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $('#rblOurWorkContentId_5 input').prop('checked', false);
 
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 業主訂單、得標通知 和報價單!")').remove();//1b
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage6 + '")').remove();
         }
         else {
@@ -3634,15 +3601,12 @@ function ContractTargetIdValueChange(val, e, target) {//標的
 
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             //2c移除附加檔案提示文字
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
             $('#rblTypeId2C_0 input').prop('checked', false);
             $('#rblTypeId2C_1 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
@@ -3682,7 +3646,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             // 獲取新增附件的父元素
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             // 創建一个新的段落元素
             var errorMessageElement = document.createElement('p');
@@ -3693,12 +3656,10 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             attachmentsContainer.parentNode.insertBefore(errorMessageElement, attachmentsContainer.nextSibling);
 
             //2c移除附加檔案提示文字
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
             $('#rblTypeId2C_0 input').prop('checked', false);
             $('#rblTypeId2C_1 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
@@ -3731,16 +3692,13 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
             $('#rblNonOrderTypeId_2 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage15 + '")').remove();
         }
         else if (val == "D" || val == "E" || val == "F") {
@@ -3775,15 +3733,12 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $('#rblOurWorkContentId_5 input').prop('checked', false);
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
             //2c移除附加檔案提示文字
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
             $('#rblTypeId2C_0 input').prop('checked', false);
             $('#rblTypeId2C_1 input').prop('checked', false);
             //2c 類型-非接單後的發包2b
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
             $('#rblNonOrderTypeId_0 input').prop('checked', false);
             $('#rblNonOrderTypeId_1 input').prop('checked', false);
@@ -3834,7 +3789,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             //2b移除附加檔案提示文字
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
             // 移除特定字样的段落元素
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「發包內容」：請上傳報採購單和報價單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage7 + '")').remove();
         }
         else if (val == "A" || val == "B" || val == "C" || val == "D" || val == "F") {
@@ -3852,7 +3806,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $("#div_5A").show();
             //20240129新增附加檔案下面提示
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 報價單/商品提報單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage10 + '")').remove();
             var errorMessageElement = document.createElement('p');
             errorMessageElement.textContent = valueErrorMessageText["ErrorMessage10"];
@@ -3863,7 +3816,6 @@ function ContractTargetIdValueChange(val, e, target) {//標的
             $("#div_all").show();
             $("#div_1A, #div_1B, #div_1C, #div_2A, #div_2B, #div_2C, #div_3D, #div_4E, #div_5A, #div_16k").hide();
             var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-            //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("請上傳 報價單/商品提報單!")').remove();
             $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage10 + '")').remove();
         }
     }
@@ -3992,7 +3944,6 @@ function CommAgencyExclusiveItemIdValueChange(val, e, target) {//佣金代理 �
         // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「佣金代理」選擇約定客戶：請上傳客戶名單!」")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage11 + '")').remove();
         // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
@@ -4005,7 +3956,6 @@ function CommAgencyExclusiveItemIdValueChange(val, e, target) {//佣金代理 �
     else {
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「佣金代理」選擇約定客戶：請上傳客戶名單!」")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage11 + '")').remove();
     }
 
@@ -4033,7 +3983,6 @@ function IsSpotDistributionExclusiveValueChange(val, e, target) {
         //清空全區域後面radio
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage12 + '")').remove();
     }
     else if (val == "Y") {
@@ -4066,7 +4015,6 @@ function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
         // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage12 + '")').remove();
         // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
@@ -4079,7 +4027,6 @@ function SpotDistributionExclusiveItemIdValueChange(val, e, target) {
     else {
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「現品經銷」選擇約定客戶：請上傳客戶名單!」")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage12 + '")').remove();
     }
     debugger;
@@ -4520,7 +4467,6 @@ function TypeId2CValueChange(val, e, target) {//我方接單後的發包內容�
         // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「我方接單後的發包內容」：請上傳 客戶訂單或合約、報價單和我方採購單!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage13 + '")').remove();
         // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
@@ -4762,8 +4708,6 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         $("#div_2COTHER").hide();
 
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();//2b的
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();//2c的
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage15 + '")').remove();
     }
@@ -4811,8 +4755,6 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         // 獲取新增附件的父元素
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
         // 移除特定字样的段落元素
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();//2c的(其他)
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage15 + '")').remove();
         // 創建一个新的段落元素
@@ -4874,10 +4816,8 @@ function NonOrderTypeIdValueChange(val, e, target) {//內部顧問
         $("#div_2COTHER").show();
 
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「計畫名稱」：請上傳計畫書!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage14 + '")').remove();
         //2c的非接單後發包的2c其他  有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("有填寫「其他發包內容」：請上傳 報價單、採購單 和我方採購單!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage15 + '")').remove();
         // 創建一个新的段落元素
         var errorMessageElement = document.createElement('p');
@@ -4926,7 +4866,6 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
 
         //20240129新增附加檔案下面提示
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「租賃標的物」選擇不動產：請上傳謄本、產權證明!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage16 + '")').remove();//3d
         var errorMessageElement = document.createElement('p');
         errorMessageElement.textContent = valueErrorMessageText["ErrorMessage16"]; '';
@@ -4942,7 +4881,6 @@ function LeaseSubjectMatterIdValueChange(val, e, target) {
         $("#div_3DLeasePurpose").hide();
 
         var attachmentsContainer = document.getElementById('uceFormFileUpload_attAttachFiles');
-        //$(attachmentsContainer.parentNode).find('.TableText.font-red:contains("「租賃標的物」選擇不動產：請上傳謄本、產權證明!")').remove();
         $(attachmentsContainer.parentNode).find('.TableText.font-red:contains("' + valueErrorMessageText.ErrorMessage16 + '")').remove();//3d
     }
     else {
