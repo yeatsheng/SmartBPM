@@ -79,14 +79,16 @@ function applyDoTransaction(data, idx) {
     if (hfContractCode == "" ) {
         var resultData = TOPCO.ajax('../../Handlers/eForm106.ashx?method=ContractCodeDoTransaction', data['FormData']);
         if (bpStation == "" && tid == "") {//只有第一關卡會選擇負責業務，此時寫入即可否則會寫入空值?
-            TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
-            TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
+            //暫存重開會儲存空
+            //TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
+            //TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
             //20240607新增，需求選擇2另外儲存底下欄位
             if (globalSALESMANEMPNOValue != "") {
                 TOPCO.setFormValue('FRM106', 'SalesmanEmpNo', globalSALESMANEMPNOValue);
                 TOPCO.setFormValue('FRM106', 'SalesmanEmpName', globalSALESMANEMPNAMEValue);
-
-
+                //暫存沒有存到業務部門
+                TOPCO.setFormValue('FRM106', 'SalesmanDeptNo', globalSalesmanDeptnoValue);//20240529儲存負責業務部門
+                TOPCO.setFormValue('FRM106', 'SalesmanDeptABBV', globalSalesmanDEPTABBVValue);
             }
 
         }
