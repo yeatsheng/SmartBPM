@@ -281,7 +281,7 @@ public class FRM036Service
         var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
         var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList(); //原本原簽核人
         var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
-        var newsignusers = orisignusers.Concat(orisupervisor).ToList(); //結合階層主管
+        var newsignusers = (orisignusers == null ? new List<string>() : orisignusers).Concat(orisupervisor).ToList(); //結合階層主管
         newsignusers = newsignusers.Distinct().ToList();
         var employeequit = new List<string>();
         newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
