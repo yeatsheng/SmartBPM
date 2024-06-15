@@ -208,6 +208,7 @@ function SystemValueChange(val, e, target) {
     agent.findGridFromTableName('', 'FRM036_D1').clearBlocks();
     $('#divD1 select').val('');
     $('#ddlPlatFormId select').val('');
+    $('#hidPlatFormName input').val('')
     var now = new Date(); //當前日期
     var today = formatInputDate(now);
     var nowDay = now.getDate(); //當前日
@@ -277,6 +278,8 @@ function SystemValueChange(val, e, target) {
     $('#hidStatus').val('');
     $('#txtGist input').val('');
     $('#txtRemark textarea').val('');
+    $('input[id*=atcDocType_txt_Value]').val('')
+    $('input[id*=atcDocType_txt_Text]').val('')
 
     $('#txtPlatFormName').hide();
 
@@ -718,6 +721,7 @@ function GetControl(obj, ChangeColumnType, ChangeColumnName, SourceData1, Source
                 if (systemid === '2' || systemid === '4') {
                     if (temp === true) {
                         $divAtcDocType.find('table input[id *= _txt_Text]').val(agent.FormTablesByName.FRM036.Rows[0]['DocTypeName']);
+                        $divAtcDocType.find('table input[id *= _txt_Value]').val(agent.FormTablesByName.FRM036.Rows[0]['DocType']);
                         $divAtcDocType.find('table input[id *= _txt_Text]').attr('disabled', true);
                         $divAtcDocType.find('table').css('background-color', '#e9ecef');
                     }
