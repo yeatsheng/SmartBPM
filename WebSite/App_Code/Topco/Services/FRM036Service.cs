@@ -805,7 +805,7 @@ public class FRM036Service
                       select CoCode, eFormInstID as FormInstID, eFormInstFolio as Folio,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl
                       from [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY
                       where eFormAction = N'START' and eFormStatus = N'FILED' 
-		              and Cocode = @CoCode and SUser = @SUser and DocID = @FormId
+		              and Cocode = @CoCode and SUser = @Suser and DocID = @FormId
 		              and Convert(nvarchar(12), SDateTime, 111) >= @StartDate
 		              and Convert(nvarchar(12), SDateTime, 111) <= @EndDate
 		              {1})
@@ -863,7 +863,7 @@ public class FRM036Service
 	                  WHERE 1 = 1
 		              AND (resda.resda020 = 3 AND resda.resda021 = 2) 
 		              AND replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak.resak015 else resda.resda065 END,1,3),'XX','') = @CoCode
-		              AND resak.resak001 = @SUser
+		              AND resak.resak001 = @Suser
 		              AND resdd.resdd001 = @FormId
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) >= @StartDate
 		              AND Convert(nvarchar(12), Convert(DateTime, resda.resda015), 111) <= @EndDate
