@@ -2584,8 +2584,8 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //$("#atcContractCode").show();
 
 
-            $('#rblContractTypeId_2 input').prop('checked', true);
-            $('#rblContractTypeId_2 input').attr('disabled', false);
+            //$('#rblContractTypeId_2 input').prop('checked', true);
+            //$('#rblContractTypeId_2 input').attr('disabled', false);
 
             $('#rblContractTargetId_1 input').attr('disabled', false);
             $('#rblContractTargetId_2 input').attr('disabled', false);
@@ -2627,8 +2627,8 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
                 $('#txtContractName input').val('');
-                $('#rblContractTypeId_1 input').prop('checked', false);
-                $('#rblContractTypeId_2 input').prop('checked', false);
+                //$('#rblContractTypeId_1 input').prop('checked', false);
+                //$('#rblContractTypeId_2 input').prop('checked', false);
 
                 // 獲取具有指定id的元素
                 var element = document.getElementById("CaseNumber");
@@ -2649,8 +2649,8 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
                 $('#txtContractName input').val('');
-                $('#rblContractTypeId_1 input').prop('checked', false);
-                $('#rblContractTypeId_2 input').prop('checked', false);
+                //$('#rblContractTypeId_1 input').prop('checked', false);
+                //$('#rblContractTypeId_2 input').prop('checked', false);
 
                 // 獲取具有指定id的元素
                 var element = document.getElementById("CaseNumber");
