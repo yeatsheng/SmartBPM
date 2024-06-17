@@ -58,14 +58,17 @@ public class eForm036 : YZServiceHandler
                 break;
             case "I":
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
+                {
+                    result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                }
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "E":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                break;
-            case "F":
+                if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
+                {
+                    result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                }
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             default:
