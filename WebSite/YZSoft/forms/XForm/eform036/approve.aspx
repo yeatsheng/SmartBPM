@@ -371,7 +371,7 @@
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                         <div class="col-12">
-                            <h2 class="SubTitle"><%=PageLangs.Get("eform011_Des", "注意事項")%>：
+                            <h2 class="SubTitle"><%=PageLangs.Get("eform011_Desc", "注意事項")%>：
                             </h2>
                             <p class="ListText font-red">
                                 <%=PageLangs.Get("EForm036_Remark_A", "1.原因說明欄請詳填修改理由。")%>
