@@ -238,7 +238,7 @@ public class eForm038 : YZServiceHandler
                 empno = empno,
                 deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 serino = formData.APP_EFORM_COMMON.FormInstID,
-                status = "N",
+                status = "P",
                 xuser = empno,
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss")
