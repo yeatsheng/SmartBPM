@@ -340,6 +340,7 @@ function SerinoSeqValueGet(val, type, e, target) {
 //異動欄位切換帶出原始資料控件
 function SourceControlTypeValueChange(val, type, e, target) {
     var result = '';
+    var systemid = $('#ddlSystemId select').val();
     var systemsubid = $("input:radio[name='rblReportClass']:checked").val();
     var source = $(target).parent().parent().find('select option:selected').attr('source');
     var $div = $(target).parent().parent().parent().parent().parent().find('#lblChangeInfo span').text();
@@ -353,6 +354,13 @@ function SourceControlTypeValueChange(val, type, e, target) {
     $(target).parent().find('#hidOldCDeptNo input').val('');
     $(target).parent().find('#hidOldCDeptAbbv input').val('');
     $(target).parent().parent().find('div#divAtcSourceData table input').val('');
+
+    if (systemid = '1' && val !== '1') {
+        $(target).parent().parent().find('#hidChangeColumnKey input').val('');
+        $(target).parent().parent().parent().parent().parent().parent().find('#hidFormDocNoD input').val('')
+        $(target).parent().parent().parent().parent().parent().parent().find('#hidDocTypeD input').val('');
+    }
+
     if (val !== '3') {
         $(target).parent().find('#hidOldJobType input').val('');
         $(target).parent().find('#ddlOldWorkType select').val('');
