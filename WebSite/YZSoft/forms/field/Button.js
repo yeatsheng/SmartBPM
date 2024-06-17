@@ -25,6 +25,7 @@ Ext.define('YZSoft.forms.field.Button', {
         ctrls.button.on({
             scope: me,
             click: function (e) {
+                if (!me.dom) return;
                 if (!me.dom.disabled) { //IE10 bug 按鈕disable 還能觸發click事件
                     Ext.defer(function () { //IE10 bug 處理程序中存在錯誤，會導致click事件不斷發送
                         me.onClick(e);
