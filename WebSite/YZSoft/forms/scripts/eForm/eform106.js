@@ -725,6 +725,12 @@ function validation(data) {
 
 
     if (frm106['FormInstID'] == "" || frm106['FormInstID'] == undefined) {//無單號是新發單
+        if (frm106['ContractRequirementId'] == '2') {
+            if (frm106['ContractCode'] == '') {
+                msg += (validateMsg['atcContractCodeValue'] + '\n');
+                result = false;
+            }
+        }
         if (frm106['ContractRequirementId'] != '2') {//需求
             //判斷不同條件前先判斷文件是否有選擇
             if (frm106['ContractTypeId'] == '') {

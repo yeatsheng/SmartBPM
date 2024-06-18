@@ -1005,7 +1005,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240617002"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240618001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
@@ -3037,6 +3037,7 @@
                     chkOurSideItemIdAValue: '<%= PageLangs.Get("EForm106_OurSideItemIdAValue","正確未勾選") %>',
                     txtOurSideItemDescValue: '<%= PageLangs.Get("EForm106_OurSideItemDescValueValue","勾選關企共簽欄位必填") %>',
                     txtContractEffectiveDateValue: '<%= PageLangs.Get("EForm106_ContractEffectiveDateValue","合約生效日必填") %>',
+                    atcContractCodeValue: '<%= PageLangs.Get("EForm106_atcContractCodeValueValue","合約案號必填") %>',
                     txtOurSideIdentityIdValue: '<%= PageLangs.Get("EForm106_OurSideIdentityIdValue","請選擇對方身分") %>',
                     txtOurSideIdentity_OtherDescValue: '<%= PageLangs.Get("EForm106_OurSideIdentity_OtherDescValue","請填寫對方身分的其它") %>',
                     alertMsgValue: '<%= PageLangs.Get("EForm106_alertMsgValue","請上傳原約") %>',
