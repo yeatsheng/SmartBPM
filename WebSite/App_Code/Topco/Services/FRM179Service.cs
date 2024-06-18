@@ -1,7 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.ServiceModel.Configuration;
+using System.Text.RegularExpressions;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 /// <summary>
@@ -120,32 +123,40 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得收件人手機號碼的SQL 2024 test
+    /// 取得收件人手機號碼的SQL 2024
     /// </summary>
     /// <param name="MailReceiver"></param>
     /// <returns></returns>
-    public DataTable GetTransTypeFCData(string MailReceiver)
+    public string GetMobileReceiverData(string MailReceiver)
     {
-        DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
+            MailReceiver = MailReceiver.Replace(";", "','");
             var sqlParams = new
             {
-                MailReceiver = MailReceiver
             };
             var sql = string.Format(@"
                 select distinct empno,mobileno
                 from dcd003$master
-                where empno in (@MailReceiver) 
+                where empno in ('@MailReceiver') 
 		                and quitdate is null and estatus <>'3' 
 		                and rtrim(mobileno) is not null
-
                                     ");
-            sql.Replace("@MailReceiver", MailReceiver);
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+            sql = sql.Replace("@MailReceiver", MailReceiver);
+            DataTable dtMobile = ee.ExecuteDataTable(sql, null);
+            List<string> list = new List<string>();
+            foreach (DataRow row in dtMobile.Rows)
+            {
+                if (Regex.IsMatch(row["MOBILENO"].ToString(), @"^[0]{1}\d{9}$"))
+                {
+                    list.Add(row["MOBILENO"].ToString());
+                }
+            }
+            string result = string.Join(";", list);
+            if (string.IsNullOrEmpty(result)) return string.Empty;
+            return result;
         }
 
-        return dtResult;
     }
 
     /// <summary>
@@ -233,7 +244,7 @@ public class FRM179Service
     /// 取得分類明細SQL語法
     /// </summary>
     /// <returns></returns>
-    public DataTable GetQuestionTypeData(string QuestionType)
+    public DataTable GetComplainTypeData(string QuestionType)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
@@ -378,6 +389,40 @@ public class FRM179Service
         return dtResult;
     }
 
+
+    /// <summary>
+    /// 更新退件FRM179的案件狀態
+    /// </summary>
+    /// <param name="complainGrade"></param>
+    /// <returns></returns>
+    public Boolean updateCaseStatusByReject(Form179Data formData)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var sqlParams = new
+                {
+                    TaskID = formData.FRM179.TaskID
+                };
+                var sql = string.Format(@" 
+                  UPDATE [TOPCO_BPM].[dbo].[FRM179]
+                  SET CaseStatus='2'
+                  WHERE TaskID=@TaskID                                 
+                ");
+                ee.Query<string>(sql, sqlParams);
+                ee.Commit();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+                return false;
+            }
+        }
+    }
     #endregion
 
 }

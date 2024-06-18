@@ -4,6 +4,7 @@
 public class FRM179DestinationUser
 { 
     public string MailReceiver { get; set; }
+    public string MobileReceiver { get; set; }
     public string DestinationUserH { get; set; }
     public string DestinationUserG { get; set; }
     

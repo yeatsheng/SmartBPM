@@ -44,8 +44,11 @@ public class eForm179 : YZServiceHandler
         {
             case "":
                 result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
+                result.MobileReceiver = _frmSrv.GetMobileReceiverData(result.MailReceiver);
                 break;
             case "A":
+                result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
+                result.MobileReceiver = _frmSrv.GetMobileReceiverData(result.MailReceiver);
                 break;
             case "B":
                 break;
@@ -239,12 +242,12 @@ public class eForm179 : YZServiceHandler
 
     }
 
-    public DataTable GetQuestionTypeData(HttpContext context)
+    public DataTable GetComplainTypeData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         QuestionTypeModel questionTypeModel = yzReq.GetFromPostData<QuestionTypeModel>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetQuestionTypeData(questionTypeModel.QuestionType);
+        dt = _frmSrv.GetComplainTypeData(questionTypeModel.QuestionType);
         foreach (System.Data.DataRow row in dt.Rows)
         {
             row["ComplainTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ComplainTypeName"].ToString());
@@ -270,7 +273,22 @@ public class eForm179 : YZServiceHandler
         dt = _frmSrv.GetHandleEmpNoData(handleEmpNoModel.CoCode, handleEmpNoModel.QuestionType, handleEmpNoModel.ComplainType);
         return dt;
     }
-
+    /// <summary>
+    /// 退件資料處理
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object RejectHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form179Data>();
+        var checkType = false;
+        if (formData != null && formData.FRM179.CaseStatus == "3")
+        {
+            checkType = _frmSrv.updateCaseStatusByReject(formData);
+        }
+        return new { checkType };
+    }
     #endregion
 
     //public void initAtcProduct(HttpContext context)

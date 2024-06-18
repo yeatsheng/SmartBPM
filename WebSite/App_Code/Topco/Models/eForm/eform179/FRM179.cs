@@ -34,6 +34,8 @@
     public string ProductQty { get; set; }
     public string ProductCompanyName { get; set; }
     public string CaseDateTime { get; set; }
+    
+    public string CaseStatus { get; set; }
     public string CaseStatusName { get; set; }
 
 }

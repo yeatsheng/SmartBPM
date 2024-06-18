@@ -107,7 +107,7 @@
         //hidCaseStatusName.XDataBind = hidCaseStatusName.GetBPMBindingString(masterTable);
         hidCaseStatus.XDataBind = hidCaseStatus.GetBPMBindingString(masterTable);
         hidCaseStatusName.XDataBind = hidCaseStatusName.GetBPMBindingString(masterTable);
-        lblCaseStatusNameInfo.DisableExpress = string.Format("javascript('CaseStatusNameInfoValueChange',{0},{1})", hidCaseStatus.XDataBind, hidCaseStatusName.XDataBind);
+        //lblCaseStatusNameInfo.DisableExpress = string.Format("javascript('CaseStatusNameInfoValueChange',{0},{1})", hidCaseStatus.XDataBind, hidCaseStatusName.XDataBind);
         #endregion
 
         #region 分案區塊
@@ -183,7 +183,7 @@
         txtHandleDays.XDataBind = txtHandleDays.GetBPMBindingString(masterTable);
         if (Array.IndexOf(new string[] { "D" }, GetBPstation()) == -1)
         {
-            lblHandleDays.XDataBind = lblHandleDays.GetBPMBindingString(masterTable); 
+            lblHandleDays.XDataBind = lblHandleDays.GetBPMBindingString(masterTable);
         }
         lblDaysTitle.Text = PageLangs.Get("eform179_lblDaysTitle", "天");
 
@@ -241,7 +241,7 @@
         {
             hidBpStation.Value = GetBPstation();
         }
-         //除了收件匣，其他匣開啟表單隱藏意見欄
+        //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
         {
             uceFormComment.Visible = false;
@@ -561,8 +561,8 @@
                                     <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 </div>--%>
                                 <aspxform:XLabel ID="lblCaseStatusNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                    <aspxform:XTextBox ID="hidCaseStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCaseStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -873,8 +873,15 @@
             };
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
-                $('#hidCaseStatus ').val('2');
-                $('#hidCaseStatusName ').val('處理中');//2024 test
+                console.log('退件給申請人');
+                if (data.success === false) return;
+                //if (agent.StepName.split('-')[0] === 'FINISH') {
+                console.log('退件給申請人:' + TOPCO.tempData);
+                var dResult = RejectHandle(data, TOPCO.tempData);
+                return dResult;
+                //}
+                //$('#hidCaseStatus ').val('2');
+                //$('#hidCaseStatusName ').val('處理中');//2024 test
             };
             TOPCO.FnAfterRecedeOther = function (data) {
                 //退件給非申請人事件
