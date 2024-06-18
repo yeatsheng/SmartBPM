@@ -30,6 +30,7 @@
             hfBpStation.Value = GetBPstation();
         }
         
+        lblALERTtitle.Text = PageLangs.Get("EForm106_ALERTtitle", "提醒：表單填寫問題請洽法務室");
 
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
         Title = formName;
@@ -995,7 +996,7 @@
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
- <%=PageLangs.Get("EForm106_ALERTtitle", "<span style='color:blue; font-size:18px; margin-left:150px;'>提醒：表單填寫問題請洽法務室</span>")%>
+    <aspxform:XLabel ID="lblALERTtitle" runat="server" style='color:blue; font-size:20px; margin-left:150px; font-weight:bold;' Text="" ></aspxform:XLabel>
 <head runat="server">
     <title><%=PageLangs.Get("EFormName_106", "合約撰擬及審閱單")%></title>
     <meta charset="utf-8" />
