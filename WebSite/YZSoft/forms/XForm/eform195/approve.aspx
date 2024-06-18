@@ -21,14 +21,14 @@
         var srv = new FRM195Service(_dbSrv);
         var BPstation=GetBPstation();
         uceFormHeader.FormName = PageLangs.Get("eform195_FormName", "新供應商/新產品評鑑表");
-        lblEvalCateTitle.Text = PageLangs.Get("eform195_DeferNote1", "評鑑類型");
-        lblSupplierNameTitle.Text = PageLangs.Get("eform195_DeferNote1", "廠商名稱");
-        lblProductBrandNameTitle.Text = PageLangs.Get("eform195_Content_description1", "產品或") + "<br />" + PageLangs.Get("eform195_Content_description2", "品牌名稱");
-        lblProductAttributeTitle.Text = PageLangs.Get("eform195_DeferNote1", "產品屬性");
-        lblAssignEmpNoTitle.Text = PageLangs.Get("eform195_DeferNote1", "分案指定人員");
-        lblEvalExpTitle.Text = PageLangs.Get("eform195_DeferNote1", "評估說明");
-        lblDataSubmitExpTitle.Text = PageLangs.Get("eform195_DeferNote1", "資料提交與說明");
-        lblEvalResultExpTitle.Text = PageLangs.Get("eform195_DeferNote1", "評鑑結果及說明");
+        lblEvalCateTitle.Text= PageLangs.Get("eform195_EvalCate", "評鑑類型");
+        lblSupplierNameTitle.Text= PageLangs.Get("eform195_SupplierName", "廠商名稱");
+        lblProductBrandNameTitle.Text=PageLangs.Get("eform195_ProductNameOr", "產品或") + "<br />" + PageLangs.Get("eform195_BrandName", "品牌名稱");
+        lblProductAttributeTitle.Text= PageLangs.Get("eform195_ProductAttribute", "產品屬性");
+        lblAssignEmpNoTitle.Text = PageLangs.Get("eform195_AssignEmpNo", "分案指定人員");
+        lblEvalExpTitle.Text = PageLangs.Get("eform195_EvalExp", "評估說明");
+        lblDataSubmitExpTitle.Text = PageLangs.Get("eform195_DataSubmitExp", "資料提交與說明");
+        lblEvalResultExpTitle.Text = PageLangs.Get("eform195_EvalResultExp", "評鑑結果及說明");
 
         hidEvalCate.XDataBind = hidEvalCate.GetBPMBindingString(masterTable);
         lblEvalCateName.XDataBind = lblEvalCateName.GetBPMBindingString(masterTable);
@@ -37,25 +37,20 @@
         hidProductAttribute.XDataBind = hidProductAttribute.GetBPMBindingString(masterTable);
         lblProductAttributeName.XDataBind = lblProductAttributeName.GetBPMBindingString(masterTable);
 
-        if (BPstation.Equals("C"))
-        {
-            atcAssignEmpNo.XDataBindText = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpName");
-            atcAssignEmpNo.XDataBindValue = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpNo");
-        }
-        else
-        {
-            lblAssignEmpName.XDataBind = lblAssignEmpName.GetBPMBindingString(masterTable);
-            hidAssignEmpNo.XDataBind = hidAssignEmpNo.GetBPMBindingString(masterTable);
-        }
+       
+        atcAssignEmpNo.XDataBindText = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpName");
+        atcAssignEmpNo.XDataBindValue = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpNo");
+        lblAssignEmpName.XDataBind = lblAssignEmpName.GetBPMBindingString(masterTable);
+
         uctEvalExp.XDataBind = uctEvalExp.GetBPMBindingString(masterTable);
         txtEvalExp.XDataBind = txtEvalExp.GetBPMBindingString(masterTable);
-        
-         uctDataSubmitExp.XDataBind = uctDataSubmitExp.GetBPMBindingString(masterTable);
+
+        uctDataSubmitExp.XDataBind = uctDataSubmitExp.GetBPMBindingString(masterTable);
         txtDataSubmitExp.XDataBind = txtDataSubmitExp.GetBPMBindingString(masterTable);
-        
-         uctEvalResultExp.XDataBind = uctEvalResultExp.GetBPMBindingString(masterTable);
-         txtEvalResultExp.XDataBind = txtEvalResultExp.GetBPMBindingString(masterTable);
-       
+
+        uctEvalResultExp.XDataBind = uctEvalResultExp.GetBPMBindingString(masterTable);
+        txtEvalResultExp.XDataBind = txtEvalResultExp.GetBPMBindingString(masterTable);
+
 
         if (GetBPstation().Equals("B"))//會簽+瞭解
         {
@@ -102,7 +97,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform195.js?2023105"></script>
+    <script src="../../scripts/eForm/eform195.js?20240618"></script>
 </head>
 <body>
     <form runat="server">
@@ -206,7 +201,6 @@
                     </div>
 
                     <input type="hidden" id="hidBpStation" runat="server">
-                    <aspxform:XTextBox ID="hidAssignEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -261,10 +255,10 @@
         };
 
             validateMsg = {
-                NoAssignEmpNoValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","分案指定人員為必填！") %>',
-                NoEvalExpValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","評估說明為必填！") %>',
-                NoDataSubmitExpValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","資料提交及說明為必填！") %>',
-                NoEvalResultExpValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","評鑑結果及說明為必填！") %>',
+                NoAssignEmpNoValue: '<%= PageLangs.Get("eform195_Validate_AssignEmpNo","分案指定人員為必填！") %>',
+                NoEvalExpValue: '<%= PageLangs.Get("eform195_Validate_EvalExp","評估說明為必填！") %>',
+                NoDataSubmitExpValue: '<%= PageLangs.Get("eform195_Validate_DataSubmitExp","資料提交及說明為必填！") %>',
+                NoEvalResultExpValue: '<%= PageLangs.Get("eform195_Validate_EvalResultExp","評鑑結果及說明為必填！") %>',
 
            };
         </script>

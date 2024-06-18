@@ -80,42 +80,42 @@ public class FRM195Service
     public string SetDataStationFinish(Form195Data formData)
     {
         DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            //try
-            //{
-            //    ee.BeginTransaction();
-
-            //    var data = Convert.ToInt32(ee.ExecuteScalar(string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",
-            //                            formData.APP_EFORM_COMMON.FormInstID)));
-            //    if (data == 0)
-            //    {
-            //        ee.Execute(string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
-            //                        values ('{0}','{1}','{2}','{3}','{4}','{5}','{6}','Y')",
-            //                                   WriteDate,
-            //                                   DateIntervalE,
-            //                                   formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM095.WriteDateWeek,
-            //                                   DateIntervalS.ToString("yyyyMMdd"), DateIntervalE.ToString("yyyyMMdd"),
-            //                                   formData.APP_EFORM_COMMON.FormInstID));
-            //    }
-            //    ee.Commit();
-            //    return "true";
-            //}
-            //catch (Exception ex)
-            //{
-            //    ee.Rollback();
-            //    _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-            //    return string.Empty;
-            //}
+            try
+            {
+                ee.BeginTransaction();
+                var datasql = string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",formData.APP_EFORM_COMMON.FormInstID);
+                var data = ee.ExecuteScalar(datasql);
+                var dataNum = Convert.ToInt32(data);
+                if (dataNum == 0)
+                {
+                    var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
+                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
+                    var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FormInstID= formData.APP_EFORM_COMMON.FormInstID, EvalCate = formData.FRM195.EvalCate,
+                        SupplierName=formData.FRM195.SupplierName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"),
+                        ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID
+                    };
+                    ee.Execute(sql, sqlParams);
+                    ee.Commit();
+                }
+                
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
         }
-        return "true";
     }
-        /// <summary>
-        /// 取得 資料
-        /// </summary>
-        /// <param name="cocode"></param>
-        /// <returns></returns>
-        public DataTable GetEvalCate(string cocode)
+    /// <summary>
+    /// 取得 評鑑類型資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetEvalCate(string cocode)
     {
         DataTable dt = new DataTable();
         DateTime now = DateTime.Now;
@@ -185,48 +185,6 @@ public class FRM195Service
                                     and ((a.cocode, a.deptno) IN ({0}) or (a.cocode, a.deptno,a.empno) IN ({1})) ORDER BY empno", SQLTemp_1, SQLTemp_2);
             dtTemp = ee.ExecuteDataTable(SQL);
             dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
-
-            //if(dt195R2_1.Length>0)
-            //{
-            //    bool bFirst = false;
-            //    foreach (DataRow row in dt195R2_1)
-            //    {
-            //        if(bFirst)
-            //        {
-            //            SQLTEMP += ",";
-            //        }
-            //        SQLTEMP += "('" + row["CoCode"]+"','"+ row["DeptNo"] +"')";
-            //        bFirst=true;
-            //    }
-            //    SQL += string.Format(@" select distinct a.cocode,a.empno, a.empnamec
-            //                            from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-            //                            where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-            //                            and (a.cocode, a.deptno) IN ({0}) ", SQLTEMP);
-            //}
-            //SQLTEMP = "";
-            //if (dt195R2_2.Length > 0)
-            //{
-            //    if (SQL != "")
-            //    {
-            //        SQL += " union ";
-            //    }
-            //    bool bFirst = false;
-            //    foreach (DataRow row in dt195R2_2)
-            //    {
-            //        if (bFirst)
-            //        {
-            //            SQLTEMP += ",";
-            //        }
-            //        SQLTEMP += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
-            //        bFirst = true;
-            //    }
-            //    SQL += string.Format(@"select distinct a.cocode,a.empno, a.empnamec
-            //                            from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-            //                            where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-            //                            and (a.cocode, a.deptno,a.empno) IN ({0}) ", SQLTEMP);
-            //}
-            //SQL += " ORDER BY empno";
-            //dt = ee.ExecuteDataTable(SQL);
         }
 
         return dt;

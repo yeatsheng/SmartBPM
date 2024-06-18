@@ -19,10 +19,14 @@
          var srv = new FRM195Service(_dbSrv);
         var cocode = LoginUser.CoCode;
         uceFormHeader.FormName = PageLangs.Get("eform195_FormName", "新供應商/新產品評鑑表");
-        lblEvalCateTitle.Text= PageLangs.Get("eform195_DeferNote1", "評鑑類型");
-        lblSupplierNameTitle.Text= PageLangs.Get("eform195_DeferNote1", "廠商名稱");
-        lblProductBrandNameTitle.Text=PageLangs.Get("eform195_Content_description1", "產品或") + "<br />" + PageLangs.Get("eform195_Content_description2", "品牌名稱");    
-        lblProductAttributeTitle.Text= PageLangs.Get("eform195_DeferNote1", "產品屬性");
+        lblEvalCateTitle.Text= PageLangs.Get("eform195_EvalCate", "評鑑類型");
+        lblSupplierNameTitle.Text= PageLangs.Get("eform195_SupplierName", "廠商名稱");
+        lblProductBrandNameTitle.Text=PageLangs.Get("eform195_ProductNameOr", "產品或") + "<br />" + PageLangs.Get("eform195_BrandName", "品牌名稱");    
+        lblProductAttributeTitle.Text= PageLangs.Get("eform195_ProductAttribute", "產品屬性");
+        lblAssignEmpNoTitle.Text = PageLangs.Get("eform195_AssignEmpNo", "分案指定人員");
+        lblEvalExpTitle.Text = PageLangs.Get("eform195_EvalExp", "評估說明");
+        lblDataSubmitExpTitle.Text = PageLangs.Get("eform195_DataSubmitExp", "資料提交與說明");
+        lblEvalResultExpTitle.Text = PageLangs.Get("eform195_EvalResultExp", "評鑑結果及說明");
 
         ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
         hidEvalCateName.XDataBind = hidEvalCateName.GetBPMBindingString(masterTable);
@@ -30,6 +34,12 @@
         txtProductBrandName.XDataBind = txtProductBrandName.GetBPMBindingString(masterTable);
         ddlProductAttribute.XDataBind = ddlProductAttribute.GetBPMBindingString(masterTable);
         hidProductAttributeName.XDataBind = hidProductAttributeName.GetBPMBindingString(masterTable);
+
+        atcAssignEmpNo.XDataBindText = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpName");
+        atcAssignEmpNo.XDataBindValue = atcAssignEmpNo.GetBPMBindingString(tableName: masterTable, colName: "AssignEmpNo");
+        txtEvalExp.XDataBind = txtEvalExp.GetBPMBindingString(masterTable);
+        txtDataSubmitExp.XDataBind = txtDataSubmitExp.GetBPMBindingString(masterTable);
+        txtEvalResultExp.XDataBind = txtEvalResultExp.GetBPMBindingString(masterTable);
 
         hidEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
         hidProductAttributeName.Express = string.Format("javascript('ProductAttributeChange',{0})", ddlProductAttribute.XDataBind);
@@ -41,9 +51,9 @@
         }
 
         ddlProductAttribute.Items.Add(new ListItem("", ""));
-        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_Declaration"), "自有商品"), "1"));
-        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_Declaration"), "外購商品"), "2"));
-        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_Declaration"), "受託代工產品"), "3"));
+        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OwnProducts"), "自有商品"), "1"));
+        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OutsourcedGoods"), "外購商品"), "2"));
+        ddlProductAttribute.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "受託代工產品"), "3"));
     }
 
 </script>
@@ -60,7 +70,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform195.js?20231233032323323305"></script>
+    <script src="../../scripts/eForm/eform195.js?20240618"></script>
 </head>
 <body>
     <form runat="server">
@@ -112,7 +122,53 @@
                                    <aspxform:XTextBox ID="hidProductAttributeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                               </div>
                           </div>
-                     
+                    <div id="CaseC" class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">                          
+                            <aspxform:XLabel ID="lblAssignEmpNoTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <div class="col-4 BPMelementA">
+
+                                <cc1:AutoComplete ID="atcAssignEmpNo" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="工號" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div id="CaseD" class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <aspxform:XLabel ID="lblEvalExpTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtEvalExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+
+
+
+                        </div>
+                    </div>
+                    <div id="CaseE" class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <aspxform:XLabel ID="lblDataSubmitExpTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtDataSubmitExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+
+                        </div>
+                    </div>
+                    <div id="CaseG" class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <aspxform:XLabel ID="lblEvalResultExpTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtEvalResultExp" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+
+                        </div>
+                    </div>
                    
                     
                     <div class="mt-4">
@@ -145,13 +201,14 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApplyShowUI();
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-                NoEvalCateValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","評鑑類型為必填！") %>',
-                NoSupplierNameValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","廠商名稱為必填！") %>',
-                NoProductBrandNameValue: '<%= PageLangs.Get("eform195_Validate_BookingDate","產品或品牌名稱為必填！") %>',
-                NoProductAttributeValue: '<%= PageLangs.Get("eform195_Validate_BookingTime","產品屬性為必填！") %>',
+                NoEvalCateValue: '<%= PageLangs.Get("eform195_Validate_EvalCate","評鑑類型為必填！") %>',
+                NoSupplierNameValue: '<%= PageLangs.Get("eform195_Validate_SupplierName","廠商名稱為必填！") %>',
+                NoProductBrandNameValue: '<%= PageLangs.Get("eform195_Validate_ProductBrandName","產品或品牌名稱為必填！") %>',
+                NoProductAttributeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","產品屬性為必填！") %>',
 
          };
         </script>
