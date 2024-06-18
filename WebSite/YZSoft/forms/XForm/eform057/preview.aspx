@@ -19,9 +19,6 @@
     private string empno;
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM057";
-        var d1Table = "FRM057_D1";
-        var d2Table = "FRM057_D2";
         var srv = new FRM057Service(_dbSrv);
 
         uceFormHeader.FormName = PageLangs.Get("eform057_FormName", "績效主管評分表");
@@ -183,7 +180,7 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js"></script>
+    <%--<script src="../../scripts/eForm/Base.min.js"></script>--%>
     <script src="../../scripts/eForm/eform057.js?20231026001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
@@ -406,8 +403,6 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
-                var totalScore = numeral($('span[name=itemScoreTotal]').html()).format('0.0');
-                $('span[name=itemScoreGrade]').html("(" + GetGradeByScore(totalScore) + ")");
             });
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform057_FormName", "績效主管評分表") %>'
