@@ -583,7 +583,7 @@
             rblContractRequirementId.Enabled = true;
             //ucSelectCoSign.Visible = false;
             //ucSelectCoSign.ReadOnly = false;
-
+            
 
             if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
@@ -626,6 +626,7 @@
         }
         else
         {
+            ucUsereFormHistory.ReadOnly = true;
             //簽核中
             //if (Request["tid"] != null)
             //{
