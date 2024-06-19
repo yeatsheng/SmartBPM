@@ -29,14 +29,7 @@
             CoCode = formData.APP_EFORM_COMMON.Cocode;
             HandleManagerEmpNo = formData.FRM179.HandleManagerEmpNo;
             hidIsAYCSstaff.Value = formData.FRM179.IsAYCSstaff;
-
-        }
-        ////判斷是否為客服人員
-        ////string isCustomer = "";
-        //hidIsAYCSstaff.XDataBind = hidIsAYCSstaff.GetBPMBindingString(masterTable);
-        ////System.Data.DataTable dtCustomer = srv.GetAYCSstaffData(LoginUser.CoCode, LoginUser.UserID);
-        ////isCustomer = dtCustomer.Rows.Count > 0 ? "Y" : "N";
-        ////hidIsAYCSstaff.Text = isCustomer.ToString();
+        } 
 
 
         #region 進案
@@ -100,11 +93,10 @@
         lblProductCompanyName.XDataBind = lblProductCompanyName.GetBPMBindingString(masterTable);
 
         lblCaseDateTimeTitle.Text = PageLangs.Get("eform179_lblCaseDateTimeTitle", "受理時間");
-        //dtpCaseDateTime.XDataBind = dtpCaseDateTime.GetBPMBindingString(masterTable);
-        lblCaseDateTime.XDataBind = lblCaseDateTime.GetBPMBindingString(masterTable);
+        hidCaseDateTime.XDataBind = hidCaseDateTime.GetBPMBindingString(masterTable);
+        lblCaseDateTime.HiddenExpress = string.Format("javascript('GetFormatDateByYYYYMMDDHHSS',{0})", hidCaseDateTime.XDataBind);
 
         lblCaseStatusTitle.Text = PageLangs.Get("eform179_lblCaseStatusTitle", "案件狀況");
-        //hidCaseStatusName.XDataBind = hidCaseStatusName.GetBPMBindingString(masterTable);
         hidCaseStatus.XDataBind = hidCaseStatus.GetBPMBindingString(masterTable);
         hidCaseStatusName.XDataBind = hidCaseStatusName.GetBPMBindingString(masterTable);
         //lblCaseStatusNameInfo.DisableExpress = string.Format("javascript('CaseStatusNameInfoValueChange',{0},{1})", hidCaseStatus.XDataBind, hidCaseStatusName.XDataBind);
@@ -116,33 +108,14 @@
         lblComplainTypeTitle.Text = PageLangs.Get("eform179_lblChannelTitle", "分類明細");
         lblComplainTypeName.XDataBind = lblComplainTypeName.GetBPMBindingString(masterTable);
         ddlComplainType.XDataBind = ddlComplainType.GetBPMBindingString(masterTable);
+        hidComplainTypeName.XDataBind = hidComplainTypeName.GetBPMBindingString(masterTable);
         hidComplainTypeName.HiddenExpress = string.Format("javascript('ComplainTypeValueChange',{0})", ddlComplainType.XDataBind);
-        //hidComplainTypeName.XDataBind = hidComplainTypeName.GetBPMBindingString(masterTable);
-        ////System.Data.DataTable dtQuestionType = srv.GetQuestionTypeData();
-        ////foreach (System.Data.DataRow row in dtChannel.Rows)
-        ////{
-        ////    row["ComplainTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ComplainTypeName"].ToString());
-        ////}
-        ////ddlChannel.DataTextField = "ComplainTypeName";
-        ////ddlChannel.DataValueField = "ComplainType";
-        ////ddlChannel.DataSource = dtChannel;
-        ////ddlChannel.DataBind();
-        ////ddlChannel.Items.Insert(0, new ListItem("", ""));
-        ////ddlComplainType.Items.Insert(0, new ListItem(PageLangs.Get("eform179_ddlComplainType", "請選擇..."), ""));
 
         lblHandleManagerEmpNoTitle.Text = PageLangs.Get("eform179_lblHandleManagerEmpNoTitle", "權責單位主管");
         lblHandleManagerEmpName.XDataBind = lblHandleManagerEmpName.GetBPMBindingString(masterTable);
-        //ddlHandleManagerEmpNo.XDataBind = ddlHandleManagerEmpNo.GetBPMBindingString(masterTable);
-        //hidHandleManagerEmpName.HiddenExpress = string.Format("javascript('HandleManagerValueChange',{0})", ddlHandleManagerEmpNo.XDataBind);
-        //hidHandleManagerEmpName.XDataBind = hidHandleManagerEmpName.GetBPMBindingString(masterTable);
-        ////System.Data.DataTable dt = srv.GetPreFormTypeData(CoCode, UserID);
-        ////foreach (System.Data.DataRow row in dt.Rows)
-        ////{
-        ////    ListItem item = new ListItem(row["name"].ToString(), row["value"].ToString());
-        ////    item.Attributes["Type"] = row["type"].ToString();
-        ////    ddlChannel.Items.Add(item);
-        ////}
-        //ddlHandleManagerEmpNo.Items.Insert(0, new ListItem(PageLangs.Get("eform179_ddlHandleManagerEmpNo", "請選擇..."), ""));
+        ddlHandleManagerEmpNo.XDataBind = ddlHandleManagerEmpNo.GetBPMBindingString(masterTable);
+        hidHandleManagerEmpName.XDataBind = hidHandleManagerEmpName.GetBPMBindingString(masterTable);
+        hidHandleManagerEmpName.HiddenExpress = string.Format("javascript('HandleManagerValueChange',{0})", ddlHandleManagerEmpNo.XDataBind);
 
 
         lblComplainGradeTitle.Text = PageLangs.Get("eform179_lblComplainGradeTitle", "申訴等級");
@@ -152,9 +125,8 @@
         ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "2"), "第二級緊急事件"), "2"));
         ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "3"), "第三級緊急事件"), "3"));
         ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "4"), "非緊急事件"), "4"));
-
-        hidComplainGradeName.HiddenExpress = string.Format("javascript('ComplainGradeValueChange',{0})", ddlComplainGrade.XDataBind);
         hidComplainGradeName.XDataBind = hidComplainGradeName.GetBPMBindingString(masterTable);
+        hidComplainGradeName.HiddenExpress = string.Format("javascript('ComplainGradeValueChange',{0})", ddlComplainGrade.XDataBind);
 
         #endregion
 
@@ -229,7 +201,7 @@
         }
         if (Array.IndexOf(new string[] { "A", "F" }, GetBPstation()) != -1)
         {
-            uceFormFileUpload.ReadOnly = false;//附加檔案
+            uceFormFileUpload.ReadOnly = false;//附加檔案 2024 test 
         }
         //顯示瞭解按鈕
         if (Array.IndexOf(new string[] { "H" }, GetBPstation()) != -1)
@@ -281,14 +253,12 @@
                     <div class="mt-4 mb-4">
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                <%--<span   class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblCaseTitle" runat="server" CssClass="text-break fw-bold"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--問題分類--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblQuestionTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -299,15 +269,9 @@
                         <%--進案來源--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblCaseSourceTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%-- <aspxform:XDropDownList ID="ddlCaseSource" runat="server" CssClass="w-25">
-                                </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidCaseSourceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubCaseSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25 ml-3 mr-2"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblSubCaseSourceTitle" runat="server" ForeColor="Blue" CssClass="text-break"></aspxform:XLabel>--%>
                                 <aspxform:XLabel ID="lblCaseSourceNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidCaseSourceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidSubCaseSource" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -316,15 +280,9 @@
                         <%--購買通路--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblChannelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%-- <aspxform:XDropDownList ID="ddlChannel" runat="server" CssClass="w-25">
-                                </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubChannelName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25 ml-3 mr-2"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblSubChannelNameTitle" runat="server" ForeColor="Blue" CssClass="text-break"></aspxform:XLabel>--%>
                                 <aspxform:XLabel ID="lblChannelNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidSubChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -337,7 +295,6 @@
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblCompanyName" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                <%--<aspxform:XTextBox ID="txtCompanyName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--客戶姓名--%>
@@ -346,7 +303,6 @@
                                 <aspxform:XLabel ID="lblCustomerNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--<aspxform:XTextBox ID="txtCustomerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                 <aspxform:XLabel ID="lblCustomerName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -356,21 +312,6 @@
                                 <aspxform:XLabel ID="lblCustomerGenderTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--<div name="divL" class="col-12 tr-box AlignL pl-2">
-                                    <div class="form-check form-check-inline m-1 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="M" id="rblCustomerGenderM" name="rblCustomerGender" onclick="CustomerGenderValueChange(this)">
-                                        <label class="form-check-label" for="rblCustomerGenderM" id="rblCustomerGenderMTitle">
-                                            <%= PageLangs.Get("eform179_rblCustomerGenderValueM", "男") %>
-                                        </label>
-                                    </div>
-                                    <div class="form-check form-check-inline m-1 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="F" id="rblCustomerGenderF" name="rblCustomerGender" onclick="CustomerGenderValueChange(this)">
-                                        <label class="form-check-label" for="rblCustomerGenderF" id="rblCustomerGenderFTitle">
-                                            <%= PageLangs.Get("eform179_rblCustomerGenderValueF", "女") %>
-                                        </label>
-                                    </div>
-                                    <aspxform:XTextBox ID="hidCustomerGenderName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                </div>--%>
                                 <aspxform:XLabel ID="lblCustomerGenderName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -391,11 +332,9 @@
                                     <%--手機--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblMobileTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtMobile" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblMobile" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -405,18 +344,15 @@
                                             <aspxform:XLabel ID="lblTelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtTel" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblTel" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <%--Email--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblEmailTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtEmail" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblEmail" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -426,7 +362,6 @@
                                             <aspxform:XLabel ID="lblAddressTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblAddress" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -438,19 +373,16 @@
                         <%--問題說明--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblQdescTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctQdesc" runat="server" />
-                                <%--<aspxform:XTextBox ID="txtQdesc" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
 
                         <%--產品資料--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblProductTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
@@ -458,7 +390,6 @@
                                     <%--料號/條碼(擇一填寫)--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <div class="row-auto">
                                                 <aspxform:XLabel ID="lblProductCunoTitle1" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                 <div class="row">
@@ -467,51 +398,42 @@
                                             </div>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtProductCuno" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblProductCuno" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <%--名稱--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblProductNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtProductName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblProductName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <%--規格--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblProductSpecTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtProductSpec" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblProductSpec" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <%--數量--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblProductQtyTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtProductQty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblProductQty" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
                                     <%--廠商名稱--%>
                                     <div class="row TBborder" runat="server">
                                         <div class="col-2 Title bg-gray d-flex justify-content-start">
-                                            <%--<span class="font-red">*</span>--%>
                                             <aspxform:XLabel ID="lblProductCompanyNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
-                                            <%--<aspxform:XTextBox ID="txtProductCompanyName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                                             <aspxform:XLabel ID="lblProductCompanyName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                     </div>
@@ -525,21 +447,18 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCaseDateTimeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
-                                <%--<aspxform:XDateTimePicker ID="dtpCaseDateTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25" />--%>
-                                <%--<aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
-                                <%--<aspxform:XDateTimePicker ID="dptUseDate" runat="server" Type="TimeMinutes" DisplayOnly="false" />--%>
+                            <div class="col-10 ContentB d-flex align-items-center"> 
                                 <aspxform:XLabel ID="lblCaseDateTime" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidCaseDateTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
                         </div>
                         <%--案件狀況--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <%--<span class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblCaseStatusTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <%--  <div name="divL" class="col-12 tr-box AlignL pl-2">
+                                  <div name="divL" class="col-12 tr-box AlignL pl-2 d-none">
                                     <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblCaseStatus1" name="rblCaseStatus" onclick="CaseStatusValueChange(this)">
                                         <label class="form-check-label" for="rblCaseStatus1" id="rblCaseStatus1Title">
@@ -557,9 +476,8 @@
                                         <label class="form-check-label" for="rblCaseStatus3" id="rblCaseStatus3Title">
                                             <%= PageLangs.Get("eform179_rblCaseStatusValue3", "結案") %>
                                         </label>
-                                    </div>
-                                    <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                </div>--%>
+                                    </div> 
+                                </div>
                                 <aspxform:XLabel ID="lblCaseStatusNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidCaseStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -622,7 +540,7 @@
                     <div id="divDelegation" class="mt-4 mb-4">
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                <%--<span   class="font-red">*</span>--%>
+                                <span id="spanDelegation"  class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblDelegationTitle" runat="server" CssClass="text-break fw-bold"></aspxform:XLabel>
                             </div>
                         </div>
@@ -630,13 +548,12 @@
                         <%--處理人員--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span id="spanHandleEmpNoTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblHandleEmpNoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcHandleEmpNo" TextField="EMPNAMEC" ValueField="EMPNO"
-                                    runat="server" SearchField="EMPNO,EMPNAMEC "
-                                    OnClientSelectedValueChanged="atcHandleEmpValueChange">
+                                    runat="server" SearchField="EMPNO,EMPNAMEC ">
+                                <%--    OnClientSelectedValueChanged="atcHandleEmpValueChange">--%>
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="130px" Title="工號" />
                                         <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="130px" Title="姓名" />
@@ -653,7 +570,6 @@
                     <div id="divHandle" class="mt-4 mb-4">
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                <%--<span   class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblHandleTitle" runat="server" CssClass="text-break fw-bold"></aspxform:XLabel>
                             </div>
                         </div>
@@ -859,10 +775,8 @@
                 });
                 console.log('hidIsAYCSstaff:' + $('#hidIsAYCSstaff').val());
                 console.log('hidBpStation:' + $('#hidBpStation').val());
-                ////////console.log('<%= PageLangs.Get("eform179_FormName", "@@@！") %>');
                 console.log('<%= PageLangs.Get("eform179_ComplainType_1_1", "@@@！") %>');
                 init('approve');
-                initRadioButton();
             });
             //檔案刪除控制
             TOPCO.FnAttachmentsReady = function () {
@@ -873,15 +787,15 @@
             };
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
-                console.log('退件給申請人');
-                if (data.success === false) return;
-                //if (agent.StepName.split('-')[0] === 'FINISH') {
-                console.log('退件給申請人:' + TOPCO.tempData);
-                var dResult = RejectHandle(data, TOPCO.tempData);
-                return dResult;
-                //}
-                //$('#hidCaseStatus ').val('2');
-                //$('#hidCaseStatusName ').val('處理中');//2024 test
+                //console.log('退件給申請人');
+                //if (data.success === false) return;
+                ////if (agent.StepName.split('-')[0] === 'FINISH') {
+                //console.log('退件給申請人:' + TOPCO.tempData);
+                //var dResult = RejectHandle(data, TOPCO.tempData);
+                //return dResult;
+                ////}
+                ////$('#hidCaseStatus ').val('2');
+                ////$('#hidCaseStatusName ').val('處理中');//2024 test
             };
             TOPCO.FnAfterRecedeOther = function (data) {
                 //退件給非申請人事件

@@ -94,7 +94,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得申訴通知收件人的SQL ok
+    /// 取得申訴通知收件人的SQL  
     /// </summary>
     /// <param name="complainGrade"></param>
     /// <returns></returns>
@@ -123,7 +123,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得收件人手機號碼的SQL 2024
+    /// 取得收件人手機號碼的SQL  
     /// </summary>
     /// <param name="MailReceiver"></param>
     /// <returns></returns>
@@ -160,33 +160,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得申訴通知收件人的SQL 2024 test
-    /// </summary>
-    /// <param name="complainGrade"></param>
-    /// <returns></returns>
-    public DataTable insertSMSData(string complainGrade)
-    {
-        DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
-        {
-            var sqlParams = new
-            {
-                ComplainGrade = complainGrade
-            };
-            var sql = string.Format(@"
-                insert into sms_sendair (sno, smsg, cocode, deptno, xuser, xdate, xtime, btime, xtype, xprg, xmsg)
-                values ('{手機號碼}', '{簡訊內容}', '{CoCode}', '{ApplyDeptNO}', '{ApplyEmpNo}', '{系統日，格式為yyyyMMdd}', '{系統時間，格式為HHmmss}', GETDATE(), 'eForm', 'eForm179', 'eForm179 Message')
-                                    ");
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
-        }
-
-        return dtResult;
-    }
-
-
-
-    /// <summary>
-    /// 取得進案來源的SQL 2024 ok
+    /// 取得進案來源的SQL
     /// </summary>
     /// <returns></returns>
     public DataTable GetCaseSourceData()
@@ -214,7 +188,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得購買通路的SQL 2024 ok
+    /// 取得購買通路的SQL
     /// </summary>
     /// <returns></returns>
     public DataTable GetChannelData()
@@ -271,7 +245,7 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得權責單位主管SQL語法 2024 test
+    /// 取得權責單位主管SQL語法   
     /// </summary>
     /// <returns></returns>
     public DataTable GetHandleEmpNoData(string CoCode, string QuestionType, string ComplainType)
@@ -328,33 +302,8 @@ public class FRM179Service
         return dtResult;
     }
 
-    ///// <summary>
-    ///// 取得在職人員姓名SQL語法 2024 test
-    ///// </summary>
-    ///// <param name="MailReceiver"></param>
-    ///// <returns></returns>
-    //public DataTable GetEmpNoData(string cocode, string EmpNo)
-    //{
-    //    DataTable dtResult = new DataTable();
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        var sqlParams = new
-    //        {
-    //            CoCode = cocode
-    //        };
-    //        var sql = string.Format(@"
-    //            select distinct empno, empnamec 
-    //            from dcd003$master 
-    //            where quitdate is null and cocode =:CoCode and empno in (@EmpNo)
-    //                                ");
-    //        sql.Replace("@EmpNo", EmpNo);
-    //        dtResult = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dtResult;
-    //}
     /// <summary>
-    /// 取得全集團同仁(不包含集董及工號Z開頭)SQL語法 2024 test
+    /// 取得全集團同仁(不包含集董及工號Z開頭)SQL語法 
     /// </summary>
     /// <param name="MailReceiver"></param>
     /// <returns></returns>
@@ -389,6 +338,36 @@ public class FRM179Service
         return dtResult;
     }
 
+
+
+
+
+    //等待刪除 2024 test
+
+
+    /// <summary>
+    /// 取得申訴通知收件人的SQL 2024 test
+    /// </summary>
+    /// <param name="complainGrade"></param>
+    /// <returns></returns>
+    public DataTable insertSMSData(string complainGrade)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sqlParams = new
+            {
+                ComplainGrade = complainGrade
+            };
+            var sql = string.Format(@"
+                insert into sms_sendair (sno, smsg, cocode, deptno, xuser, xdate, xtime, btime, xtype, xprg, xmsg)
+                values ('{手機號碼}', '{簡訊內容}', '{CoCode}', '{ApplyDeptNO}', '{ApplyEmpNo}', '{系統日，格式為yyyyMMdd}', '{系統時間，格式為HHmmss}', GETDATE(), 'eForm', 'eForm179', 'eForm179 Message')
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
 
     /// <summary>
     /// 更新退件FRM179的案件狀態
