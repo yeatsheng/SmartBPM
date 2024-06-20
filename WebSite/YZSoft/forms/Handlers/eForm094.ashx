@@ -36,8 +36,8 @@ public class eForm094 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form094Data>();
         var result = new FRM094DestinationUser();
         var bpStation = GetBPstation();
-        var val11 = formData.FRM094.AnnounceRangeValue;//是null
-        var val22 = formData.FRM094.AnnounceRange;
+        //var val11 = formData.FRM094.AnnounceRangeValue;//是null
+        //var val22 = formData.FRM094.AnnounceRange;
         switch (bpStation)
         {
             case "":
@@ -56,28 +56,26 @@ public class eForm094 : YZServiceHandler
         }
 
         result.MailTo = _frmSrv.GetMailToAddrs(formData);
-        var toCNTAnnounce = new List<string> { "01", "03" };
-        var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
-        var cntid = -1;
+        //var toCNTAnnounce = new List<string> { "01", "03" };
+        //var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
+        //var cntid = -1;
 
         //if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))//AnnounceRangeValue是unll
         //    _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
 
-        if (toNewCheck.Any(x => x == formData.FRM094.AnnounceRange))
-            _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
+        //if (toNewCheck.Any(x => x == formData.FRM094.AnnounceRange))
+        //    _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
 
-        //if (bpStation == "B")
-        //{
-        //    var toCNTAnnounce = new List<string> { "01", "03" };
-        //    var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
-        //    var cntid = -1;
+        if (bpStation == "B")
+        {
+            var toCNTAnnounce = new List<string> { "01", "03" };
+            var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
+            var cntid = -1;
 
-        //    if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))//AnnounceRangeValue是unll
-        //        _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
+            if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))//AnnounceRangeValue是unll
+                _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
 
-        //    if (toNewCheck.Any(x => x == formData.FRM094.AnnounceRange))
-        //        _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
-        //}
+        }
 
         return result;
     }
