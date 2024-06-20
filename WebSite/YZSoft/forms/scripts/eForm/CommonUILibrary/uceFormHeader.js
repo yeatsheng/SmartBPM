@@ -1,0 +1,22 @@
+﻿TOPCO.FnsReady.push(function () {
+    var cocode = UceFormHeader['$hidCoCode'].val();
+
+    if (cocode == '') {
+        cocode = UceFormHeader['LoginUserCoCode'];
+        UceFormHeader['$hidCoCode'].val(cocode);
+    }
+
+    YZSoft.LoginUser.CoCode = cocode;
+
+    UceFormHeader['$imgLogo'].attr('src', '../../images/eform/form_logo_' + cocode + '.gif');
+
+    if (TOPCO.getUrlParams().tid != undefined
+        && location.href.indexOf('/apply.aspx') >= 0
+        && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].Folio != UceFormHeader['pureFormName']) {
+        UceFormHeader['$hidFolio'].val(UceFormHeader['pureFormName']);
+    }
+
+    if (agent.FormTablesByName.APP_EFORM_COMMON !== undefined && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID !== undefined) {
+        this.parent.document.title += '(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].FormInstID + ')';
+    }
+});

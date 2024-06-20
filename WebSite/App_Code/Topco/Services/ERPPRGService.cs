@@ -140,7 +140,7 @@ public class ERPPRGService : TriggerEvent
     public string GetAllUsersInStationA(DPU151 master)
     {
         var bpChainId = GetBPChainID(master);
-        return _procSrv.GetFoodChainAllUsers(FORM_ID, bpChainId, master.COCODE, master.DOC_DEPTNO);
+        return _procSrv.GetFoodChainAllUsersByCDept(formid: FORM_ID, bpChainId: bpChainId, cocode: master.COCODE, cDeptno: master.DOC_DEPTNO, applyEmpno: master.ADD_EMPNO);
     }
     /// <summary>
     /// 取得資產管理中心
@@ -205,7 +205,12 @@ public class ERPPRGService : TriggerEvent
     }
     public DPU151 GetMasterData(string cocode, string docType, string forminstid)
     {
-        var sql = " select * from dpu151 where cocode=:cocode and req_serino =:forminstid and doc_type =:docType ";
+        var sql = @"
+            select d151.*,d23.projno||' '|| d23.projabbv as PROJ_NAME
+            from dpu151 d151
+            left join dcd023 d23 on d151.cocode = d23.cocode and d151.projno = d23.projno
+            where d151.cocode=:cocode and d151.req_serino =:forminstid and d151.doc_type =:docType
+        ";
         var sqlParams = new
         {
             cocode = cocode,
@@ -280,7 +285,7 @@ public class ERPPRGService : TriggerEvent
         if (master.AMT1 <= 30000) return "WebERP4";
         if (master.AMT1 <= 50000) return "WebERP3";
 
-        if ( (master.COCODE == "M" || master.COCODE=="I") && master.AMT1 > 50000) return "WebERP3";
+        if ((master.COCODE == "M" || master.COCODE == "I") && master.AMT1 > 50000) return "WebERP3";
 
         return "WebERP1";
     }
