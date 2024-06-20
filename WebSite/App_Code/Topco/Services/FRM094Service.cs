@@ -171,6 +171,16 @@ public class FRM094Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             mailList = ee.Query<FRM094_R4>(sql, sqlParams).Select(x => x.GroupEmails).ToList();
+            // 如果找不到記錄，使用 '*' 作為替代的 cocode 再次查詢
+            if (!mailList.Any())
+            {
+                sqlParams = new
+                {
+                    cocode = "*",
+                    mailIds = formData.FRM094.EmailAnnounceCocodeList
+                };
+                mailList = ee.Query<FRM094_R4>(sql, sqlParams).Select(x => x.GroupEmails).ToList();
+            }
         }
 
         if (!mailList.Any()) return string.Empty;
@@ -316,11 +326,12 @@ public class FRM094Service
     public DataTable GetEmailAnnounceCocode(IExecutionEngine ee, string cocode)
     {
         var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y'";
-        var sqlParams = new
-        {
-            Cocode = cocode
-        };
-        return ee.ExecuteDataTable(sql, sqlParams);
+        return GetFinalData(ee, sql, cocode);//如果要使用*號
+        //var sqlParams = new
+        //{
+        //    Cocode = cocode
+        //};
+        //return ee.ExecuteDataTable(sql, sqlParams);
     }
     /// <summary>
     /// 取得最後的資料

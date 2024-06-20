@@ -14,6 +14,17 @@
         msg += (validateMsg['ddlAnnounceRangeClassValue'] + '\n');
         result = false;
     }
+    debugger;
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
+    if (frm094['AnnounceRangeClassValue'] == "02") {
+        if (attachmentCount < 1) {//附件數量
+            msg += (validateMsg['AttachFilesValue'] + '\n');
+            result = false;
+        }
+    }
  
     if (!$('#atcRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
         msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
@@ -106,6 +117,7 @@ function setCtlCoCode(values, leftCtrId, rightCtrId) {
 }
 
 function rangeValueChange(val, e, target) {
+    debugger;
     $(target).find('input').val($('#ddlAnnounceRangeValue select option:selected').text());
 
     var $divMail = $('#divMail');
@@ -176,6 +188,7 @@ function minusCoCodes(leftCtl, rightCtl) {
 }
 
 function zoneInit(val, stru, el) {
+    debugger;
     if (val == '') return true;
 
     var $select = $(el).next();
@@ -243,7 +256,7 @@ function doTransaction(data) {
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
-
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {

@@ -130,7 +130,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20220822001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240620001"></script>
 </head>
 <body>
     <form runat="server">
@@ -364,9 +364,11 @@
                 txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
                 dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
                 dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+                AttachFilesValue: '<%= PageLangs.Get("eform094_AttachFilesValue","「必須檢附書面簽呈Scan檔或附加簽呈表單！」") %>',
             };
 
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 return doTransaction(data);
             }
 
@@ -384,7 +386,7 @@
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
             setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
             
-            TOPCO.lockRejectForm();
+            //TOPCO.lockRejectForm();
         });
     </script>
 </body>
