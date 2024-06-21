@@ -26,9 +26,6 @@
         System.Data.DataTable dtCustomer = srv.GetAYCSstaffData(LoginUser.CoCode, LoginUser.UserID);
         isCustomer = dtCustomer.Rows.Count > 0 ? "Y" : "N";
         hidIsAYCSstaff.Value = isCustomer.ToString();
-        hidIsAYCSstaff.Value = "Y".ToString();//2024 tests
-
-
 
         #region 進案
         lblCaseTitle.Text = PageLangs.Get("eform179_lblCaseTitle", "進案");
@@ -236,8 +233,7 @@
             <section class="main-box">
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
-                    <!-- 各表單內容 -->
-
+                    <!-- 各表單內容 --> 
 
                     <%--進案區塊--%>
                     <div class="mt-4 mb-4">
@@ -726,6 +722,10 @@
                     lblContactTitle1Value: '<%= PageLangs.Get("eform179_validate_lblContactTitle1Value", "聯絡方式為必填！") %>',
                     txtQdescValue: '<%= PageLangs.Get("eform179_validate_txtQdescValue", "問題說明為必填！") %>',
 
+                    lblComplainTypeTitleValue: '<%= PageLangs.Get("eform179_validate_lblComplainTypeTitleValue", "分案明細為必填！") %>',
+                    lblHandleManagerEmpNameValue: '<%= PageLangs.Get("eform179_validate_lblHandleManagerEmpNameValue", "權責單位主管為必填！") %>',
+                    lblComplainGradeNameValue: '<%= PageLangs.Get("eform179_validate_lblComplainGradeNameValue", "申訴等級為必填！") %>',
+
                     txtProductCunoValue: '<%= PageLangs.Get("eform179_validate_txtProductCunoValue", "料號/條碼(擇一填寫)為必填！") %>',
                     txtProductNameValue: '<%= PageLangs.Get("eform179_validate_txtProductNameValue", "名稱為必填！") %>',
                     txtProductSpecValue: '<%= PageLangs.Get("eform179_validate_txtProductSpecValue", "規格為必填！") %>',
@@ -752,7 +752,6 @@
                 console.log('hidBpStation:' + $('#hidBpStation').val());
                 var nowVal = formatInputDate(new Date());
                 $('#dtpCaseDateTime input').val(nowVal);
-
                 init('apply');
             });
         </script>

@@ -337,44 +337,13 @@ public class FRM179Service
 
         return dtResult;
     }
-
-
-
-
-
-    //等待刪除 2024 test
-
-
-    /// <summary>
-    /// 取得申訴通知收件人的SQL 2024 test
-    /// </summary>
-    /// <param name="complainGrade"></param>
-    /// <returns></returns>
-    public DataTable insertSMSData(string complainGrade)
-    {
-        DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
-        {
-            var sqlParams = new
-            {
-                ComplainGrade = complainGrade
-            };
-            var sql = string.Format(@"
-                insert into sms_sendair (sno, smsg, cocode, deptno, xuser, xdate, xtime, btime, xtype, xprg, xmsg)
-                values ('{手機號碼}', '{簡訊內容}', '{CoCode}', '{ApplyDeptNO}', '{ApplyEmpNo}', '{系統日，格式為yyyyMMdd}', '{系統時間，格式為HHmmss}', GETDATE(), 'eForm', 'eForm179', 'eForm179 Message')
-                                    ");
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
-        }
-
-        return dtResult;
-    }
-
+     
     /// <summary>
     /// 更新退件FRM179的案件狀態
     /// </summary>
     /// <param name="complainGrade"></param>
     /// <returns></returns>
-    public Boolean updateCaseStatusByReject(Form179Data formData)
+    public Boolean updateCaseStatusByReject(int TaskID)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
@@ -383,7 +352,7 @@ public class FRM179Service
             {
                 var sqlParams = new
                 {
-                    TaskID = formData.FRM179.TaskID
+                    TaskID = TaskID
                 };
                 var sql = string.Format(@" 
                   UPDATE [TOPCO_BPM].[dbo].[FRM179]
@@ -402,6 +371,7 @@ public class FRM179Service
             }
         }
     }
+
     #endregion
 
 }
