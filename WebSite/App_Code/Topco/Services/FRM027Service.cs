@@ -1,0 +1,876 @@
+﻿using iTextSharp.text;
+using Newtonsoft.Json;
+using NLog.LayoutRenderers;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Web;
+using Topco.DAL;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
+using System.Collections.Generic;
+using System.Threading;
+using BPM.Client;
+using System.Data.Common.CommandTrees;
+/// <summary>
+/// FRM027Service 的摘要描述
+/// </summary>TPDBConnString
+public class FRM027Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
+    private readonly CommonService _commonSrv;
+    private const string FORM_ID = "027";
+    private const string FORM_Name = "FRM027";
+    public FRM027Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+        _logSrv = new LogService();
+        _commonSrv = new CommonService();
+    }
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form027Data formData)
+    {
+
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊-E
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationE(Form027Data formData)
+    {
+
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.FRM027_D1, false);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得A-階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationA(Form027Data formData)
+    {
+
+        var bpChainId = "supers-6";//supers-6 簽到部經理層級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+    /// <summary>
+    /// 取得部門秘書工號
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetDeptSecretaryNo(Form027Data formData)
+    {
+        List<string> Users = new List<string>();
+        Users = GetDeptSecretaryNoData(formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+    /// <summary>
+    /// 取得D-階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationD(Form027Data formData)
+    {
+        var bpChainId = "supers-6";//supers-6 簽到部經理層級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+    /// <summary>
+    /// 取得I-品管階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationI(Form027Data formData, string QCstaffEmpNo,string QCstaffCoCode)
+    {
+        BPMService bpmService = new BPMService();
+        string QCstaffDeptNo = bpmService.GetDeptno(QCstaffCoCode, QCstaffEmpNo);
+
+        if (string.IsNullOrEmpty(QCstaffDeptNo))
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffCoCode));
+            return string.Empty;
+        }
+        var bpChainId = "supers-4";//supers-4 簽到副總經理層級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, QCstaffCoCode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+    /// <summary>
+    /// 取得G-階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationG(Form027Data formData)
+    {
+        var bpChainId = "supers-5";//supers-5 簽到協理等級
+        if (formData.APP_EFORM_COMMON.Cocode == "A")
+        {
+            //2.若表單公司 = A 且 取得提升簽核層級的部門資料SQL，
+            DataTable dt = GetUpperSignDeptNoData(formData.APP_EFORM_COMMON.ApplyDeptNO);
+            //若取得資料筆數大於0，則簽核至副總經理層級
+            if (dt.Rows.Count > 0) bpChainId = "supers-4";//supers-4 簽到副總等級
+        }
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+    /// <summary>
+    /// 取得提升簽核的部門資料SQL語法
+    /// </summary>
+    /// <param name="deptno"></param>
+    /// <returns></returns>
+    public DataTable GetUpperSignDeptNoData(string deptno)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                deptno = deptno
+            };
+            var sql = string.Format(@"
+                SELECT Value
+                FROM FRM027_R2 
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND Type = 'UpperSignDeptNo' AND Value = @deptno
+
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 取得K-品管階層主管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationK(Form027Data formData, string QCstaffEmpNo, string QCstaffCoCode)
+    {
+        BPMService bpmService = new BPMService();
+        string QCstaffDeptNo = bpmService.GetDeptno(QCstaffCoCode, QCstaffEmpNo);
+
+        if (string.IsNullOrEmpty(QCstaffEmpNo) || string.IsNullOrEmpty(QCstaffDeptNo))
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("{0}:品管人員({1})取不到該公司({2})的部門代碼", FORM_Name, QCstaffEmpNo.ToString(), QCstaffDeptNo.ToString()));
+            return string.Empty;
+        }
+        var bpChainId = "supers-4";//supers-4 簽到副總經理層級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, QCstaffCoCode, bpChainId, QCstaffDeptNo, QCstaffEmpNo).Split(';').ToList();
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+
+    /// <summary>
+    /// 取得L-品管資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string QcStaffNo(Form027Data formData, out string QCstaffCoCode)
+    {
+        QCstaffCoCode = formData.APP_EFORM_COMMON.Cocode;
+        var QCstaffEmpNo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "QCstaff"); //品管 
+
+        if (QCstaffEmpNo == null)
+        {
+            QCstaffEmpNo = _procSrv.GetBPRoleUser("A", "QCstaff"); //若表單公司別簽核角色(QCstaff)為空，則改以崇越(A)取得 
+            QCstaffCoCode = "A";
+        }
+
+        var nextUsers = QCstaffEmpNo;
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+
+    }
+
+    #region UI Data
+
+    /// <summary>
+    /// 取得是否為海外公司SQL語法
+    /// 取得部門秘書工號SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <returns></returns>
+    public List<string> GetDeptSecretaryNoData(string applyEmpNo, string cocode, string deptno)
+    {
+        List<string> listCount = new List<string>();
+        List<string> returnResult = new List<string>();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            var sql = string.Format(@"
+                SELECT Value
+                FROM FRM027_R2 
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                  AND Type = 'SecretaryCoCode' AND Value = @cocode
+                                    ");
+            listCount = ee.Query<string>(sql, sqlParams).ToList();
+        }
+        //若取得資料筆數大於0，則取得部門秘書工號SQL
+        if (listCount.Count > 0)
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var sqlParamsSecretaryNo = new
+                {
+                    cocode = cocode,
+                    deptno = deptno
+                };
+                var sqlSecretaryNo = string.Format(@"
+                    select cocode,deptno,empno,empnamec,dutyscript from dcd003$master
+                    where cocode=:cocode and quitdate is null 
+                            and deptno in (select deptno  from dcd002$master where cocode=:cocode and sbu='1' and status='1' and deptno=:deptno)
+                            and dutyscript like '%秘書%' 
+                                    ");
+
+                var resultSecretaryNo = ee.Query<SecretaryNoData>(sqlSecretaryNo, sqlParamsSecretaryNo).FirstOrDefault();
+                if (resultSecretaryNo != null) returnResult.Add(resultSecretaryNo.EMPNO.ToString());
+            }
+            if (returnResult.Count == 0) returnResult.Add(applyEmpNo);
+
+        }
+        return returnResult;
+    }
+
+    /// <summary>
+    ///參考客訴處理紀錄表
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="loginUser"></param>
+    /// <param name=""></param>
+    /// <returns></returns>
+    public DataTable GetPreFormTypeData(string cocode, string applyEmpNo)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode,
+                applyEmpNo = applyEmpNo
+            };
+            var sql = string.Format(@"
+                    SELECT 'K2' as type, FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '　' + FormInstID + '　' + Folio) AS name ,SDateTime
+                    FROM TOPCO_EFORM.dbo.FRM027
+                    WHERE SUser=@applyEmpNo AND CoCode=@cocode AND Action in ('START', 'RESTART', 'AGREE', 'FINISH') 
+		                    AND Status in ('RUNNING', 'FILED')
+                    UNION ALL
+                    SELECT 'BPM' as type, a.FormInstID AS value, (CONVERT(varchar(20), b.SDateTime, 120) + '　' + a.FormInstID + '　' + b.Folio) AS name ,SDateTime
+                    FROM TOPCO_BPM.dbo.FRM027 a
+                    INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID and CHARINDEX(':', b.Folio) = 0
+                    WHERE b.SUser=@applyEmpNo AND a.CoCode=@cocode
+                    ORDER BY SDateTime DESC
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 若“來源表單代碼”為“CA”，則取得基本資料SQL語法，
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetTransTypeCAData(string transType, string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                transType = transType,
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
+		                (Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ) as TscPoNo
+                FROM (
+                    select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
+			                B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
+                    from {0}.dsa031@{1} A, {0}.dsa032@{1} B
+                    where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
+                            and A.trans_type = :TransType and A.rtn_type = '11' and A.send_eform = 'Y'
+                            and A.cocode =:cocode and A.doc_type =:docType and A.doc_no =:docNo and A.doc_nos =:docNos
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
+                WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
+                        and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
+                        and Y.COCODE = M.COCODE and y.cuno = M.cuno 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 若“來源表單代碼”為“W5”，則取得基本資料SQL語法，
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetTransTypeW5Data(string transType, string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                transType = transType,
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName, Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE as Invoice, 
+		                (Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ) as TscPoNo
+                FROM (
+                    select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.cu_cont, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, 
+			                B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
+                    from {0}.dsa031@{1} A, {0}.dsa032@{1} B
+                    where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
+                            and A.trans_type =:transType and A.rtn_type = '11' and A.send_eform = 'Y'
+                            and A.cocode =:cocode and A.doc_type =:docType and A.doc_no =:docNo and A.doc_nos =:docNos
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
+                WHERE X.COCODE = Y.COCODE AND X.SDOC_TYPE = Y.DOC_TYPE AND X.SDOC_NO = Y.DOC_NO
+                        and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
+                        and Y.COCODE = M.COCODE and y.cuno = M.cuno 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 若“來源表單代碼”為“FA”，則取得基本資料SQL語法，
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetTransTypeFAData(string transType, string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                transType = transType,
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, '' as ProductNo, Y.INVOICE, '' as TSC_PONO
+                FROM (
+	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
+	                from {0}.dtx121@{1} A, {0}.dtx124@{1} B
+	                where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
+			                and A.trans_type =:transType and A.rtn_type = '02' and A.send_eform = 'Y'
+			                and A.cocode =:cocode and A.doc_type  =:docType and A.doc_no =:docNo and A.doc_nos =:docNos 
+                ) X, {0}.DSA021@{1} Y, {0}.dcd101@{1} M
+                WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
+		                and Y.COCODE = M.COCODE and y.cuno = M.cuno 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 若“來源表單代碼”為“FC”，則取得基本資料SQL語法，
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetTransTypeFCData(string transType, string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                transType = transType,
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                SELECT Y.cuno as CustomerCode, m.abbv_c as CustomerName , Y.CUST_PONO as PoNo, Z.ItemNo as ProductNo, Y.INVOICE, Z.SDOC_TYPE||'-'||Z.SDOC_NO||'-'||Z.SDOC_SEQ TSC_PONO
+                FROM (
+	                select A.cocode, A.doc_type, A.doc_no, A.doc_nos, A.trans_type, A.sales, A.rtn_type, A.rtn_memo, B.DOC_SEQ, B.SDOC_TYPE, B.SDOC_NO, B.SDOC_SEQ
+	                from {0}.dtx121@{1} A, {0}.dtx124@{1} B
+	                where A.COCODE = B.COCODE and A.DOC_TYPE = B.DOC_TYPE and A.DOC_NO = B.DOC_NO
+			                and A.trans_type =:transType and A.rtn_type = '02' and A.send_eform = 'Y'
+			                and A.cocode =:cocode and A.doc_type  =:docType and A.doc_no =:docNo and A.doc_nos =:docNos 
+                ) X, {0}.DSA021@{1} Y, {0}.DSA022@{1} Z, {0}.dcd101@{1} M
+                WHERE X.COCODE = Y.COCODE and X.SDOC_TYPE = Y.DOC_TYPE and X.SDOC_NO = Y.DOC_NO
+		                and Y.COCODE = Z.COCODE and Y.DOC_TYPE = Z.DOC_TYPE and Y.DOC_NO = Z.DOC_NO and X.SDOC_SEQ = Z.DOC_SEQ
+		                and Y.COCODE = M.COCODE and y.cuno = M.cuno
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 取得原因資料SQL語法--CA、W5
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetRtnMemoCAW5Data(string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dsa031@{1}
+                where cocode =:cocode and doc_type =:docType 
+		                and doc_no =:docNo and doc_nos =:docNos
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+    /// <summary>
+    /// 取得原因資料SQL語法--FA、FCS
+    /// </summary>
+    /// <param name="transType"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public DataTable GetRtnMemoFAFCData(string cocode, string docType, string docNo, string docNos)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                cocode = cocode,
+                docType = docType,
+                docNo = docNo,
+                docNos = docNos,
+            };
+            var sql = string.Format(@"
+                select rtn_type as RtnType, rtn_memo as RtnMemo from {0}.dtx121@{1}
+                where cocode =:cocode and doc_type =:docType 
+		                and doc_no =:docNo and doc_nos =:docNos 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 自動完成-取得參考客訴處理紀錄表SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetCustomerData(string cocode, string CustomerCode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                cocode = cocode,
+                CustomerCode = CustomerCode
+            };
+            var sql = string.Format(@"
+                select distinct abbv_c, cuno
+                from {0}.dcd101@{1} 
+                where cocode=:cocode and cutype in (1,3) and stop_code is null 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            if (!string.IsNullOrEmpty(CustomerCode))
+            {
+                sql += " and cuno=@CustomerCode";
+            }
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 自動完成-取得料號資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetProductNoData(string cocode, string itemNo)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                cocode = cocode,
+                itemno = itemNo
+            };
+
+            var sql = string.Format(@"
+                select a.itemno, a.itemdesc1, a.whunit, a.product_class as productclass, b.product_name as productclassname
+                from {0}.dcd201@{1} a
+                left join dcd427 b on a.cocode = b.cocode and a.product_class = b.product_class
+                where a.cocode =:cocode 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            if (!string.IsNullOrEmpty(itemNo))
+            {
+                sql += " and a.itemno=:itemno";
+            }
+            sql += " order by a.itemno asc";
+
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 自動完成-取得供應商資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetSupplierData(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var dblinkInfo = _commonSrv.GetDbLink(cocode);
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            var sql = string.Format(@"
+               select distinct abbv_c, cuno from {0}.dcd101@{1} where cocode=:cocode and cutype in (2,3)
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 取得是否顯示品管分類欄位SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetProductClassData(string cocode)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                cocode = cocode
+            };
+            var sql = string.Format(@"
+                SELECT Value
+                FROM FRM027_R2 
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                    OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                    OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                    OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+	                    AND Type = 'ProductClassCoCode' AND Value =@cocode
+
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 更新資料SQL語法-CA、W5
+    /// </summary>
+    /// <param name="formInstID"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public bool UpdateCAW5(string formInstID, string cocode, string docType, string docNo, string docNos)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var dblinkInfo = _commonSrv.GetDbLink(cocode);
+                var sqlParamsCount = new
+                {
+                    cocode = cocode,
+                    docType = docType,
+                    docNo = docNo,
+                    docNos = docNos,
+                };
+                var sqlCount = string.Format(@"
+                        select count(*) DataCount from {0}.dsa031@{1} 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+                int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
+
+                if (DataCount > 0)
+                {
+                    var sqlParams = new
+                    {
+                        FormInstID = formInstID,
+                        cocode = cocode,
+                        docType = docType,
+                        docNo = docNo,
+                        docNos = docNos,
+                    };
+                    var sql = string.Format(@"
+                        update {0}.dsa031@{1} set eforminstid =:FormInstID
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
+                    ee.Query<string>(sql, sqlParams);
+                }
+                ee.Commit();
+                return true;
+
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+                return false;
+            }
+
+        }
+
+    }
+
+    /// <summary>
+    /// 更新資料SQL語法-FA、FC
+    /// </summary>
+    /// <param name="formInstID"></param>
+    /// <param name="cocode"></param>
+    /// <param name="docType"></param>
+    /// <param name="docNo"></param>
+    /// <param name="docNos"></param>
+    /// <returns></returns>
+    public bool UpdateFAFC(string formInstID, string cocode, string docType, string docNo, string docNos)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            ee.BeginTransaction();
+            try
+            {
+                var dblinkInfo = _commonSrv.GetDbLink(cocode);
+                var sqlParamsCount = new
+                {
+                    cocode = cocode,
+                    docType = docType,
+                    docNo = docNo,
+                    docNos = docNos,
+                };
+                var sqlCount = string.Format(@"
+                        select count(*) DataCount from {0}.dtx121@{1} 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos 
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+                int DataCount = Convert.ToInt32(ee.ExecuteScalar(sqlCount, sqlParamsCount));
+
+                if (DataCount > 0)
+                {
+                    var sqlParams = new
+                    {
+                        FormInstID = formInstID,
+                        cocode = cocode,
+                        docType = docType,
+                        docNo = docNo,
+                        docNos = docNos,
+                    };
+                    var sql = string.Format(@"
+                        update {0}.dtx121@{1} set eforminstid =:FormInstID 
+                        where cocode =:cocode and doc_type  =:docType and doc_no =:docNo and doc_nos =:docNos  
+                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+                    _logSrv.Log(LogLevel.Information, string.Format("{0}{1}{2}:", FORM_Name, "：", sql.ToString()), sqlParams.ToString());
+                    ee.Query<string>(sql, sqlParams);
+                }
+                ee.Commit();
+                return true;
+
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+                return false;
+            }
+
+        }
+
+    }
+
+
+    /// <summary>
+    /// 取得BPM表單Url
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetBPMUrl(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                FormInstID = formInstID
+            };
+            var sql = string.Format(@"
+               	 select a.CoCode 
+				,'BPM' as FormType
+                ,a.FormInstID as FormInstID
+                ,('/BPM/yzsoft/forms/Read.aspx?tid=' + convert(varchar, c.TaskID)) as Link
+	            from BPMDB.dbo.BPMInstTasks c
+	            inner join TOPCO_BPM.dbo.FRM027 a on c.TaskID = a.TaskID and c.ProcessName = 'eform027' 
+	            inner join TOPCO_BPM.dbo.APP_EFORM_COMMON b on a.TaskID = b.TaskID
+                where a.FormInstID=@FormInstID and a.CoCode=@CoCode 
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    /// <summary>
+    /// 取得K2表單Url
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetK2Url(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                FormInstID = formInstID
+            };
+            var sql = string.Format(@"
+               	select a.CoCode
+                     ,a.FormInstID as FormInstID
+			         ,'K2' as FormType
+                     , (b.ItemClient + '?FormStatus=view&cocode=' + a.CoCode + '&FormInstSN=' + a.FormInstID) as Link
+	            from TOPCO_EFORM.dbo.FRM027 a
+	            left join 
+	            (
+		            select CoCode, eFormInstID,ItemClient from TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+		            where DocID = '027' and CHARINDEX('~', eFormInstID) = 0
+		           and  CoCode=@CoCode
+		            group by CoCode, eFormInstID, ItemClient
+	            ) b on a.CoCode = b.CoCode and a.FormInstID = b.eFormInstID
+	            where CHARINDEX('~', a.FormInstID) = 0 
+		        and b.eFormInstID =@FormInstID
+                and a.CoCode=@CoCode
+                                    ");
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
+
+    #endregion
+
+}
