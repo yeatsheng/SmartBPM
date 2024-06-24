@@ -302,9 +302,13 @@ function applyDoTransaction(data, idx) {
 
         //申請人非負責業務送單時將負責業務加入第一位會簽人員
         //var applyEmpno = YZSoft.LoginUser.Account;
-        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-            TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+        if (frm106['ContractRequirementId'] != "2") {
+            //需求不等於2比對負責業務跟申請人寫入，需求等於2在選案號的時候已經寫入，否則寫入欄位只會剩負責業務
+            if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+                TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+            }
         }
+        
     }
     if (bpStation == '' && tid != "") { //退件
         var originalTextElement = document.getElementById('lblContractUseTimes');
@@ -402,6 +406,7 @@ function approveDoTransaction(data,action) {
     }
     var resultData1 = TOPCO.ajax('../../Handlers/eForm106.ashx?method=DoTransaction', data['FormData']);
 
+
     var bpStation = $("#hfBpStation").val();
     /*var ContractCode = frm106['ContractCode'];*/
     if (bpStation == "FINISH" ) {//1212新增，更新合約用印狀態，20240327移除關卡"L"的條件(階層主管不需要更新用印狀態5)
@@ -419,6 +424,7 @@ function approveDoTransaction(data,action) {
 
         }
     }
+
 
     ////法務主管(B)關卡 且 「需求」選擇"既有合約(續約、增補、終止)-接續前一案號" 且 有合約資料：應更新SignetStatus = 
     //if (bpStation == "B") {
@@ -599,6 +605,10 @@ function approveDoTransaction(data,action) {
         if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
             TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
         }
+        //if (frm106['ContractRequirementId'] != '2') {//需求不等於2再比對申請人跟業務，等於2會自動寫入所選案號原先的會簽人員
+            
+        //}
+        
     }
     if (bpStation == '' && tid != "") { //退件
         var originalTextElement = document.getElementById('lblContractUseTimes');
@@ -5187,31 +5197,31 @@ function atcSalesmanValue(data) { //atcSalesman
         
     }
 
-    //需求等於2重撈
-    var radios = document.getElementsByName('rblContractRequirementId');
-    var selectedRadio = null;
-    for (var i = 0; i < radios.length; i++) {
-        if (radios[i].checked) {
-            selectedRadio = radios[i];
-            break;
-        }
-    }
+    ////需求等於2重撈 20240621取消重撈，塞值在撈取案號時發生
+    //var radios = document.getElementsByName('rblContractRequirementId');
+    //var selectedRadio = null;
+    //for (var i = 0; i < radios.length; i++) {
+    //    if (radios[i].checked) {
+    //        selectedRadio = radios[i];
+    //        break;
+    //    }
+    //}
 
-    if (selectedRadio.value == "2") {
-        if (tempSalesmanEmpNo != '') {
-            //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
-            if (YZSoft.LoginUser.Account != tempSalesmanEmpNo) {
-                let newData = {
-                    CosignUser: tempSalesmanEmpNo,
-                    CosignUserName: tempSalesmanEmpName,
-                    RelationRowGuid: '',
-                    RowPrimaryKeys: ''
-                };
-                data.FormData.APP_EFORM_COSIGN.push(newData);
-            }
+    //if (selectedRadio.value == "2") {
+    //    if (tempSalesmanEmpNo != '') {
+    //        //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+    //        if (YZSoft.LoginUser.Account != tempSalesmanEmpNo) {
+    //            let newData = {
+    //                CosignUser: tempSalesmanEmpNo,
+    //                CosignUserName: tempSalesmanEmpName,
+    //                RelationRowGuid: '',
+    //                RowPrimaryKeys: ''
+    //            };
+    //            data.FormData.APP_EFORM_COSIGN.push(newData);
+    //        }
 
-        }
-    }
+    //    }
+    //}
 
 }
 
@@ -5312,6 +5322,10 @@ function atcContractCodeOnChange(e, row, text) {
     var SALESMANEMPNAME = row.SALESMANEMPNAME;
     var SALESMANEXTNO = row.SALESMANEXTNO;
     var CONTRACTTYPEID = row.CONTRACTTYPEID;
+    //取得對應案號的會簽人員塞入會簽欄位
+    //var COSIGNUSER = row.COSIGNUSER;
+    //var textArea = document.getElementById("ucSelectCoSign_macCoSign");
+    //textArea.value = COSIGNUSER;
 
     //0607新增撈取
     var APPLYDEPTNAME = row.APPLYDEPTNAME;//"人力發展部"
@@ -5337,7 +5351,8 @@ function atcContractCodeOnChange(e, row, text) {
     globalSalesmanDeptnoValue = row.APPLYDEPTNO;
     globalSalesmanDEPTABBVValue = row.APPLYDEPTNAME;
 
-
+    
+    
 
     if (ContractName == "保密") {
         $('#rblContractTypeId_1 input').prop('checked', true);
@@ -5398,15 +5413,65 @@ function sendAjaxRequest(url, callback) {
     xhr.send();
 }
 
-function fillCosignUsers() {
-
-    var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");//會簽
-    macCoSignText.disabled = false;
-    var element = document.getElementById("uceFormApplyInfoHR1_lblFormInstID");
-    var FormInstIDValue = element.querySelector(".yz-xform-field-label").textContent;
-    var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + FormInstIDValue);
-    TOPCO.appendCosignUsers(result.cosignusers);
+function getFormInstIDValue(contractCodeVal, callback) {
+    TOPCO.ajax({
+        url: '../../Handlers/eForm106.ashx?method=GetDBOldFormInstIDVal&contractCodeVal=' + contractCodeVal,
+        method: 'GET',
+        success: function (response) {
+            try {
+                const resultVal = JSON.parse(response);
+                if (resultVal.success) {
+                    callback(null, resultVal.FormInstIDValue);
+                } else {
+                    callback(new Error('Failed to get FormInstIDValue'), null);
+                }
+            } catch (error) {
+                callback(error, null);
+            }
+        },
+        error: function (xhr, status, error) {
+            callback(error, null);
+        }
+    });
 }
+
+function getCosignUsers(formInstIDValue, callback) {
+    TOPCO.ajax({
+        url: '../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + formInstIDValue,
+        method: 'GET',
+        success: function (response) {
+            try {
+                const result = JSON.parse(response);
+                callback(null, result);
+            } catch (error) {
+                callback(error, null);
+            }
+        },
+        error: function (xhr, status, error) {
+            callback(error, null);
+        }
+    });
+}
+
+function fillCosignUsers() {
+    debugger;
+
+    var macCoSignText = document.getElementById("ucSelectCoSign_macCoSign");
+    macCoSignText.disabled = false;
+
+    // 取 ContractCodeVal
+    var element = document.getElementById('atcContractCode_txt_Value');
+    var ContractCodeVal = element.value;
+    var resultVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldFormInstIDVal&ContractCodeVal=' + ContractCodeVal);//案號取單號
+    var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + resultVal.FormInstIDValue);//單號取會簽
+    var cosignUsers = result.cosignusers;
+
+    TOPCO.appendCosignUsers(cosignUsers);
+    TOPCO.setFormValue('FRM106', 'DestinationUserA', cosignUsers);
+    
+}
+
+
 
 function lockReadOnlyEnableFileUpload() {
     //20240529新增退件唯獨但啟用附加檔案

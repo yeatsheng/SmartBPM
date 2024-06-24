@@ -151,6 +151,8 @@ order by d003.empno
         }
     }
 
+
+
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -583,13 +585,74 @@ GROUP BY FormInstID
         return 0; // 删除操作失败时返回0
     }
 
-    public string GetDBOldCosignUsers(string FormInstIDValue)
+    public string GetDBOldCosignUsers(string FormInstIDValue)//單號取會簽
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var dfCosignUsers = "";
-            var sql = "SELECT DestinationUserA FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue";
+            //var sql = "SELECT DestinationUserA FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue";//改撈
+
+            var sql = "SELECT TOP(1) DestinationUserA FROM [TOPCO_BPM].[dbo].[FRM106] WHERE FormInstID = @FormInstIDValue ORDER BY TaskID DESC;";
+
+            //SELECT TOP(1) DestinationUserA FROM [TOPCO_BPM].[dbo].[FRM106] WHERE ContractCode = '2024060302' ORDER BY TaskID DESC;
             var sqlParams = new { FormInstIDValue };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result != null)
+            {
+                return result.ToString();
+            }
+            else
+            {
+                return null; // 或者你可以返回其他預設值或處理方式
+            }
+        }
+    }
+    public string GetAPP_EFORM_COSIGN_CosignUsers(string FormInstIDValue) // 單號取APP_EFORM_COSIGN會簽
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            //var sql = "SELECT CosignUser, CosignUserName FROM [TOPCO_BPM].[dbo].[APP_EFORM_COSIGN] WHERE FormInstID = @FormInstIDValue";
+
+            var sql = "SELECT CosignUser FROM [TOPCO_BPM].[dbo].[APP_EFORM_COSIGN] WHERE FormInstID = @FormInstIDValue";
+
+            var sqlParams = new { FormInstIDValue };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result != null)
+            {
+                return result.ToString();
+            }
+            else
+            {
+                return null; // 或者你可以返回其他預設值或處理方式
+            }
+
+            //var result = ee.Query<CosignUserInfo>(sql, sqlParams).ToList();
+
+            //return result ?? new List<CosignUserInfo>(); // 返回空列表而不是 null
+        }
+    }
+
+    public class CosignUserInfo
+    {
+        public string CosignUser { get; set; }
+        public string CosignUserName { get; set; }
+    }
+
+
+
+
+
+    public string GetDBOldFormInstIDVal(string ContractCodeVal)//案號取單號
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var dfCosignUsers = "";
+            var sql = "SELECT FormInstID FROM [TOPCO_BPM].[dbo].[FRM106] WHERE ContractCode = @ContractCodeVal";
+
+            //SELECT FormInstID, DestinationUserA FROM[TOPCO_BPM].[dbo].[FRM106] WHERE ContractCode = '2024060302'
+            var sqlParams = new { ContractCodeVal };
             var result = ee.ExecuteScalar(sql, sqlParams);
 
             if (result != null)

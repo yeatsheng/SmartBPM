@@ -155,21 +155,6 @@ public class eForm106 : YZServiceHandler
 
         //return result;
     }
-    public object GetDBOldCosignUsers(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var cocode = yz.GetString("cocode", "A");
-
-        var FormInstIDValue = yz.GetString("FormInstIDValue", "");
-        var formData = yz.GetFromPostData<Form106Data>();
-        //var FormInstID = formData.FRM106.FormInstID;
-        return new RespData1
-        {
-            success = true,
-            cosignusers = _frmSrv.GetDBOldCosignUsers(FormInstIDValue)
-            //cosignusers = _frmSrv.GetAllUsersInStationA(formData)
-        };
-    }
     class RespData
     {
         public bool success { get; set; }
@@ -177,13 +162,129 @@ public class eForm106 : YZServiceHandler
         public string cosignusers { get; set; }
 
     }
+    public object GetDBOldCosignUsers(HttpContext context)//單號取會簽
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode", "A");
+        //var empno = yz.GetString("empno");
+        var FormInstIDValue = yz.GetString("FormInstIDValue", "");
+        var formData = yz.GetFromPostData<Form106Data>();
+        //var FormInstID = formData.FRM106.FormInstID;
+        return new RespData1
+        {
+            success = true,
+            cosignusers = _frmSrv.GetDBOldCosignUsers(FormInstIDValue)
+
+            //cosignusers = _frmSrv.GetAllUsersInStationA(formData)
+        };
+    }
     class RespData1
     {
         public bool success { get; set; }
         public string cosignusers { get; set; }
 
     }
+    //public object GetAPP_EFORM_COSIGN_CosignUsers(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode", "A");
+    //    var FormInstIDValue = yz.GetString("FormInstIDValue", "");
+    //    var formData = yz.GetFromPostData<Form106Data>();
 
+    //    List<CosignUserInfo> cosignUsers = _frmSrv.GetAPP_EFORM_COSIGN_CosignUsers(FormInstIDValue);
+
+    //    return new RespData3
+    //    {
+    //        success = true,
+    //        cosignusers = cosignUsers
+    //    };
+    //}
+
+        public object GetAPP_EFORM_COSIGN111(HttpContext context)//單號取會簽APP_EFORM_COSIG
+        {
+            var yz = new YZRequest(context);
+            var cocode = yz.GetString("cocode", "A");
+            //var empno = yz.GetString("empno");
+            var FormInstIDValue = yz.GetString("FormInstIDValue", "");
+            var formData = yz.GetFromPostData<Form106Data>();
+            //var FormInstID = formData.FRM106.FormInstID;
+            return new RespData3
+            {
+                success = true,
+                cosignusers = _frmSrv.GetAPP_EFORM_COSIGN_CosignUsers(FormInstIDValue)
+
+                //cosignusers = _frmSrv.GetAllUsersInStationA(formData)
+            };
+        }
+        class RespData3
+        {
+            public bool success { get; set; }
+            public string cosignusers { get; set; }
+
+        }
+
+
+
+    
+
+
+
+
+
+
+    public object GetDBOldFormInstIDVal(HttpContext context)
+    {
+        try
+        {
+            var yz = new YZRequest(context);
+            var ContractCodeVal = yz.GetString("ContractCodeVal", "");
+            var formInstIDValue = _frmSrv.GetDBOldFormInstIDVal(ContractCodeVal);
+
+            return new RespData2
+            {
+                success = true,
+                FormInstIDValue = formInstIDValue
+            };
+        }
+        catch (Exception ex)
+        {
+            // Logging the exception
+            System.Diagnostics.Debug.WriteLine("Error in GetDBOldFormInstIDVal: " + ex.Message);
+            return new RespData2
+            {
+                success = false,
+                FormInstIDValue = null
+            };
+        }
+    }
+    class RespData2
+    {
+        public bool success { get; set; }
+        public string FormInstIDValue { get; set; }
+    }
+
+    //public object GetDBOldFormInstIDVal(HttpContext context)//案號取單號
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode", "A");
+    //        var empno = yz.GetString("empno");
+    //    var contractCodeVal = yz.GetString("contractCodeVal", "");
+    //    var formData = yz.GetFromPostData<Form106Data>();
+    //    //var FormInstID = formData.FRM106.FormInstID;
+    //    return new RespData2
+    //    {
+    //        success = true,
+    //        FormInstIDValue = _frmSrv.GetDBOldFormInstIDVal(contractCodeVal)
+
+    //        //cosignusers = _frmSrv.GetAllUsersInStationA(formData)
+    //    };
+    //}
+    //class RespData2
+    //{
+    //    public bool success { get; set; }
+    //    public string FormInstIDValue { get; set; }
+
+    //}
 
     //主要是將自動完成的CatchName換掉，來達到資料的替換
     public void GetFrom(HttpContext context)

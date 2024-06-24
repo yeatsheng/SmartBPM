@@ -1008,7 +1008,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240618001"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240621003"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
@@ -3248,8 +3248,26 @@
                     //需求選擇既有合約2，下面欄位有一處不相等就無法更新狀態
                     toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName);
                 }
-                
+
+
+                debugger;
+                //需求等於2重撈
+                var radios = document.getElementsByName('rblContractRequirementId');
+                var selectedRadio = null;
+                for (var i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) {
+                        selectedRadio = radios[i];
+                        break;
+                    }
+                }
+
+                if (selectedRadio.value == "2" && bpStation =="") {
+                    fillCosignUsers();//抓會簽
+                }
+
                 return applyDoTransaction(data, 1);
+
+
                 
 
             }
@@ -3274,8 +3292,20 @@
 
                 //新發單不顯示其他時間要顯示
                 if (bpStation == "" && tid == "") {
-                    $('#divSelectCoSign').hide();
-                    $('#ucSelectCoSign').hide();
+                    //$('#divSelectCoSign').hide();
+                    //$('#ucSelectCoSign').hide();
+
+                    // 將元素移出頁面並設置透明度
+                    $('#divSelectCoSign').css({
+                        'position': 'absolute',
+                        'left': '-9999px',
+                        'opacity': '0'
+                    });
+                    $('#ucSelectCoSign').css({
+                        'position': 'absolute',
+                        'left': '-9999px',
+                        'opacity': '0'
+                    });
                 }
                 else {
                     $('#divSelectCoSign').show();
@@ -3300,14 +3330,27 @@
                         lockReadOnlyEnableFileUpload(); //20240529新增退件唯獨但啟用附加檔案
                     }
                 }
-                
-                
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
-                atcSelectEmpnoOnChange();
 
-                fillCosignUsers();//抓會簽
+                atcSelectEmpnoOnChange();
+                //debugger;
+                ////需求等於2重撈
+                //var radios = document.getElementsByName('rblContractRequirementId');
+                //var selectedRadio = null;
+                //for (var i = 0; i < radios.length; i++) {
+                //    if (radios[i].checked) {
+                //        selectedRadio = radios[i];
+                //        break;
+                //    }
+                //}
+
+                //if (selectedRadio.value == "2") {
+                //    fillCosignUsers();//抓會簽
+                //}
+
+                
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
                 getCosignUsers();//取得當前會簽人員資料
 
