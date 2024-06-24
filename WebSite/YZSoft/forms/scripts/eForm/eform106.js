@@ -92,7 +92,8 @@ function applyDoTransaction(data, idx) {
             }
 
         }
-        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
+        var DestinationUserVal = resultData.cosignusers + ";";
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', DestinationUserVal);
         //要新增一段需求=2，儲存自動帶出的值(SalesmanDeptNo、SalesmanDeptABBV)
 
         //加條件，globalSalesmanDeptnoValue為空代表負責業務沒有點選，需求選項=2會自動帶入負責業務
@@ -115,12 +116,14 @@ function applyDoTransaction(data, idx) {
     if (tid != "" && tid != undefined) {
         //TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);//除了新發單寫入會簽人員其餘時間會寫入空
     } else {
-        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
+        var DestinationUserVal = resultData.cosignusers + ";";
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', DestinationUserVal);
     }
 
     //原先會簽人員邏輯只在負責業務與申請人不同時啟用，底下新增欄位：若有值就寫入
     if (resultData.cosignusers != "") {
-        TOPCO.setFormValue('FRM106', 'DestinationUserA', resultData.cosignusers);
+        var DestinationUserVal = resultData.cosignusers + ";";
+        TOPCO.setFormValue('FRM106', 'DestinationUserA', DestinationUserVal);
     }
     var frm106 = data['FormData']['FRM106'];
     var frm106D1b;
@@ -305,7 +308,9 @@ function applyDoTransaction(data, idx) {
         if (frm106['ContractRequirementId'] != "2") {
             //需求不等於2比對負責業務跟申請人寫入，需求等於2在選案號的時候已經寫入，否則寫入欄位只會剩負責業務
             if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-                TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+                //配合使用TOPCO.appendCosignUsers DestinationUserA工號後面需要分號，寫入時加上
+                var DestinationUserVal = frm106['SalesmanEmpNo'] + ";";
+                TOPCO.setFormValue('FRM106', 'DestinationUserA', DestinationUserVal);
             }
         }
         
@@ -603,7 +608,8 @@ function approveDoTransaction(data,action) {
         debugger;
         //var applyEmpno = YZSoft.LoginUser.Account;
         if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
-            TOPCO.setFormValue('FRM106', 'DestinationUserA', frm106['SalesmanEmpNo']);
+            var DestinationUserVal = frm106['SalesmanEmpNo'] + ";";
+            TOPCO.setFormValue('FRM106', 'DestinationUserA', DestinationUserVal);
         }
         //if (frm106['ContractRequirementId'] != '2') {//需求不等於2再比對申請人跟業務，等於2會自動寫入所選案號原先的會簽人員
             
@@ -2634,7 +2640,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
 
-            //選擇案號後將負責業務控制唯獨
+            //選擇需求2後將負責業務控制唯獨
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = true;
             });
@@ -2660,7 +2666,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //選擇新約、不接續案號隱藏標的
             $("#div_ContractTarget").hide();
 
-            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = false;
             });
@@ -2691,7 +2697,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
 
-            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = false;
             });
@@ -2792,7 +2798,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             //非保密合約把16 + K隱藏
             document.getElementById("div_16k").style.display = "none";
 
-            //選擇案號後將負責業務控制唯獨
+            //選擇需求2後將負責業務控制唯獨
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = true;
             });
@@ -2803,7 +2809,7 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
             document.getElementById("lblContractUseTimes").style.display = "none";
-            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = false;
             });
@@ -5398,6 +5404,12 @@ function atcContractCodeOnChange(e, row, text) {
         //        radioButton.disabled = true;
         //    }
         //});
+
+        //保密的會簽在fillCosignUsers塞不進去，fillCosignUsers的TOPCO.appendCosignUsers(cosignUsers);在非保密合約才生效?
+        ////取得對應案號的會簽人員塞入會簽欄位
+        //var COSIGNUSER = row.COSIGNUSER;
+        //var textArea = document.getElementById("ucSelectCoSign_macCoSign");
+        //textArea.value = COSIGNUSER;
 
     }
     else {
