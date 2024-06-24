@@ -59,6 +59,11 @@ RecedeBack = function (btn_ele) {
     if (YZSoft.TOPCO.HiddenPostResultMessage === false && !confirm(window['UceFormApply_EForm_FormApprove_Msg_1'])) return false;
 
     var $txtComment = $('#uceFormComment_txtComment');
+    if (UceFormApply_IsValidateRecedeBackReason === true && $txtComment.val().trim().length === 0) {
+        alert(UceFormApply_EForm_FormApprove_Msg_4);
+        return false;
+    }
+
     YZSoft.TOPCO.RecedeComment = $txtComment.val();
     if (YZSoft.TOPCO.RecedeComment == '') YZSoft.TOPCO.RecedeComment = ' ';
 
