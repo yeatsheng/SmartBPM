@@ -2634,6 +2634,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
 
+            //選擇案號後將負責業務控制唯獨
+            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+                input.readOnly = true;
+            });
         }
         if (val == "1") {
 
@@ -2656,6 +2660,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //選擇新約、不接續案號隱藏標的
             $("#div_ContractTarget").hide();
 
+            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+                input.readOnly = false;
+            });
         }
         if (val == "3") {
 
@@ -2682,6 +2690,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             var msgConfirm = '';
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
+
+            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+                input.readOnly = false;
+            });
         }
     }
     else if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
@@ -2779,7 +2792,10 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             //非保密合約把16 + K隱藏
             document.getElementById("div_16k").style.display = "none";
 
-
+            //選擇案號後將負責業務控制唯獨
+            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+                input.readOnly = true;
+            });
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
             document.getElementById("atcFilerNo").style.display = "none";
@@ -2787,7 +2803,10 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
             document.getElementById("lblContractUseTimes").style.display = "none";
-
+            //選擇案號後將負責業務控制唯獨，這裡控制可使用
+            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+                input.readOnly = false;
+            });
 
         }
     }
@@ -5345,6 +5364,8 @@ function atcContractCodeOnChange(e, row, text) {
 
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
+
+    
 
     globalSALESMANEMPNOValue = row.SALESMANEMPNO;
     globalSALESMANEMPNAMEValue = row.SALESMANEMPNAME;
