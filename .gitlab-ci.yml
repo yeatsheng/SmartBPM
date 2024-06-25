@@ -67,7 +67,7 @@ uat publish:
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force      
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
-# 整進整出的檔案覆蓋、IIS、AP重啟
+# (Stage)整進整出的檔案覆蓋、IIS、AP重啟
 stage 10.129.1.92:
   before_script: 
     - chcp 65001
@@ -107,48 +107,9 @@ stage 10.129.1.92:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-
-# (Stage) TODO:只針對此次有異動的檔案進行覆蓋、flo更新與IIS重啟
-stage 10.129.1.92:
-  before_script: 
-    - chcp 65001
-  stage: publish
-  only:
-    - /^Stage.*$/
-  tags:
-    - bpm
-    - stage 
-    - web
-    - win 
-  variables:
-    URL: "http://microservice.topco-global.com:5010/v3/index.json" 
-  when: manual    
-  script:    
-      - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
-    - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
-    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Forc
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START
-    - echo "==================================== process dll build ===================================="
-    - cd Topco.Process
-    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
-    - '& "$env:NUGET_PATH" restore'
-    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
-    - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
-    - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
-    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
 # (new Stage)整進整出的檔案覆蓋、IIS、AP重啟
@@ -186,31 +147,10 @@ new stage publish:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-
-# (new Stage)只針對此次有異動的檔案進行覆蓋、flo更新與IIS重啟
-new stage publish:
-  before_script: 
-    - chcp 65001
-  stage: publish
-  only:
-    - /^Stage.*$/
-  tags:
-    - bpm
-    - new_stage 
-    - web
-    - win 
-  variables:
-    URL: "http://10.129.10.65:5010/v3/index.json" 
-  when: manual    
-  script:    
-    - IISReset /STOP
-    - git diff-tree -r --no-commit-id --name-only origin/master HEAD^ | sed 's,/,\\\\,g' > ChangeFiles.txt
+    - echo "==================================== setting config ===================================="
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
-    - IISReset /START
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode   
-  
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
 10.129.1.83:
   before_script: 
@@ -251,4 +191,7 @@ new stage publish:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
