@@ -415,7 +415,7 @@ public class SharedService
 	                from f
 	                inner join s on f.OwnerAccount = s.HandlerAccount and f.LastUpdate >= s.ReceiveAt
 	                inner join BPMDB.dbo.BPMSysUsers u on u.Account = f.OwnerAccount
-	                where f.LastUpdate <= s.FinishAt or DATEDIFF(ss,s.FinishAt,f.LastUpdate) <= 60
+	                where f.LastUpdate <= s.FinishAt or DATEDIFF(ss,s.FinishAt,f.LastUpdate) between 0 and 60
                 )
                 {0}
             ", useSQL);
