@@ -113,7 +113,7 @@ namespace YZSoft.Services.REST.Attachment
             context.Response.AppendHeader("Content-Type", contentType);
 
             if (contentDisposition)
-                context.Response.AppendHeader("Content-Disposition", "attachment;filename=" + fileName);
+                context.Response.AppendHeader("Content-Disposition", "attachment;filename=" + Uri.EscapeDataString(fileName));
 
             context.Response.HeaderEncoding = System.Text.Encoding.UTF8;
             context.Response.AppendHeader("Accept-Ranges", "bytes");
