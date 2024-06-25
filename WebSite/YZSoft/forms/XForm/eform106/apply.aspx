@@ -3261,7 +3261,8 @@
                     }
                 }
 
-                if (selectedRadio.value == "2" && bpStation =="") {
+                if (selectedRadio.value == "2" && bpStation == "" && tid == "") {//新發起非退件
+
                     fillCosignUsers();//抓會簽
                 }
 
