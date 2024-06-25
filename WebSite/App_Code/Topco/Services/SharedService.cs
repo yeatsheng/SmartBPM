@@ -413,8 +413,9 @@ public class SharedService
 	                select f.Name as 'FileName','/BPM/YZSoft.Services.REST/Attachment/Download.ashx?method=Download&fileid='+f.FileID as 'DownLoadUrl', u.DisplayName +'(' + u.Account + ')' as 'Uploader','BPM' as 'From',f.FileID as 'FileID',
 		                DENSE_RANK () OVER(ORDER BY s.StepId) as 'rid',f.formid
 	                from f
-	                inner join s on f.OwnerAccount = s.HandlerAccount and f.LastUpdate between s.ReceiveAt and s.FinishAt
+	                inner join s on f.OwnerAccount = s.HandlerAccount and f.LastUpdate >= s.ReceiveAt
 	                inner join BPMDB.dbo.BPMSysUsers u on u.Account = f.OwnerAccount
+	                where f.LastUpdate <= s.FinishAt or DATEDIFF(ss,s.FinishAt,f.LastUpdate) <= 60
                 )
                 {0}
             ", useSQL);
