@@ -3237,6 +3237,7 @@
                 debugger;
                 //送件前事件
                 var bpStation = $("#hfBpStation").val();
+                var tid = $("#hfDataTid").val();
                 var ContractRequirementId = data.FormData.FRM106.ContractRequirementId;
                 
                 //formdata在關卡b handlers抓無ContractRequirementId值
