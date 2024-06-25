@@ -1654,10 +1654,26 @@ Ext.define('YZSoft.Ajax', {
 
                         if (config.failure) config.failure.call(config.scope || config, action);
 
-                        var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
-                        $topco.log($topco.LogLevel.Warning, action.result.errorMessage);
+                        Ext.Ajax.request({
+                            method: 'Post',
+                            disableCaching: true,
+                            url: YZSoft.$url('YZSoft/forms/Handlers/Shared.ashx'),
+                            params: {
+                                method: 'SendLog'
+                            },
+                            jsonData: {
+                                Level: 'Warning',
+                                Message: action.result.errorMessage,
+                            },
+                            success: function (response) {
+                                //YZSoft.alert(RS.$('APPLY_FAIL_CUST_ERRORMESSAGE'));
+                            },
+                            failure: function (response) {
+                                //YZSoft.alert(action.result.errorMessage);
+                            }
+                        });
 
-                        YZSoft.alert(RS.$('APPLY_FAIL_CUST_ERRORMESSAGE'));
+                        YZSoft.alert(action.result.errorMessage);
                     });
                 };
 

@@ -52,5 +52,11 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/CommonUILibrary/ucUsereFormHistory.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform036.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform036.js"
+    ]
   }
 ]
