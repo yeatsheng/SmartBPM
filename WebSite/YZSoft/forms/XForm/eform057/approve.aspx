@@ -20,6 +20,7 @@
     {
         var masterTable = "FRM057";
         var d1Table = "FRM057_D1";
+        var d2Table = "FRM057_D2";
         var srv = new FRM057Service(_dbSrv);
         var formData = GetFormData<Form057Data>();
         var signusers = formData.FRM057.DestinationUserA.Split(';');
@@ -42,7 +43,133 @@
         lblGrade.HiddenExpress = string.Format("javascript('getGradeApprove',{0})", lblScore.XDataBind);
         uctComment.XDataBind = uctComment.GetBPMBindingString(d1Table);
 
+        tableD2.SetGridAttr(d2Table);
+        lblDocSeq_D2.XDataBind = lblDocSeq_D2.GetBPMBindingString(d2Table, colName: "Doc_seq");
+        lblItem_signuser.XDataBind = lblItem_signuser.GetBPMBindingString(d2Table);
+        lblItem_no.XDataBind = lblItem_no.GetBPMBindingString(d2Table);
+        lblItem_score.XDataBind = lblItem_score.GetBPMBindingString(d2Table);
+
         hfLoginUser.Value = _tamSrv.LoginUser.UserID;
+
+        if (formData.FRM057.Form_role != null)
+        {
+            PageInit(srv);
+        }
+    }
+    protected void PageInit(FRM057Service srv)
+    {
+        var formData = GetFormData<Form057Data>();
+        tableD1.Attributes["style"] = "display: none;";
+
+        System.Data.DataTable dtD1 = new System.Data.DataTable();
+        dtD1.Columns.Add("Doc_seq");
+        dtD1.Columns.Add("Signuser");
+        dtD1.Columns.Add("SignuserName");
+        dtD1.Columns.Add("DutyScript");
+        dtD1.Columns.Add("Score");
+        dtD1.Columns.Add("Comment");
+
+        foreach (var item in formData.FRM057_D1)
+        {
+            System.Data.DataRow dr = dtD1.NewRow();
+            dr["Doc_seq"] = item.Doc_seq;
+            dr["Signuser"] = item.Signuser;
+            dr["SignuserName"] = item.SignuserName;
+            dr["DutyScript"] = item.DutyScript;
+            dr["Score"] = item.Score;
+            dr["Comment"] = item.Comment;
+            dtD1.Rows.Add(dr);
+        }
+
+        System.Data.DataTable dtD2 = srv.GetScoringItems(formData.FRM057.Obj_year, formData.FRM057.Obj_ver, formData.FRM057.Form_role);
+
+        if (!string.IsNullOrEmpty(formData.FRM057.Form_role))
+        {
+            rptScoringItems.DataSource = dtD2;
+            rptScoringItems.DataBind();
+            rptSupervisorsOnlyComment.DataSource = dtD1;
+            rptSupervisorsOnlyComment.DataBind();
+        }
+    }
+
+    protected void rptScoringItems_ItemDataBound(object sender, RepeaterItemEventArgs e)
+    {
+        var formData = GetFormData<Form057Data>();
+        var srv = new FRM057Service(_dbSrv);
+        var dt = GetSupervisors(formData);
+        if (e.Item.ItemType == ListItemType.Header)
+        {
+            Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderJobTitle.DataSource = dt;
+                rptLeaderJobTitle.DataBind();
+            }
+        }
+        if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
+        {
+            System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
+            var itemNo = rowv["Item_no"].ToString();
+
+            var dtItemScores = new System.Data.DataTable();
+            dtItemScores.Columns.Add("Doc_seq");
+            dtItemScores.Columns.Add("Item_signuser");
+            dtItemScores.Columns.Add("Item_score");
+            foreach (var item in formData.FRM057_D2.Where(w => w.Item_no == itemNo).OrderBy(o => o.Doc_seq))
+            {
+                System.Data.DataRow dr = dtItemScores.NewRow();
+                dr["Doc_seq"] = item.Doc_seq;
+                dr["Item_signuser"] = item.Item_signuser;
+                dr["Item_score"] = item.Item_score;
+                dtItemScores.Rows.Add(dr);
+            }
+
+            Repeater rptLeaderScore = e.Item.FindControl("rptLeaderScore") as Repeater;
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderScore.DataSource = dtItemScores;
+                rptLeaderScore.DataBind();
+            }
+
+            HtmlGenericControl itemScoreFinal = e.Item.FindControl("itemScoreFinal") as HtmlGenericControl;
+            var lastDocSeq = formData.FRM057_D2.Where(w => !string.IsNullOrEmpty(w.Item_score)).OrderByDescending(o => o.Doc_seq).First().Doc_seq;
+            itemScoreFinal.InnerHtml = formData.FRM057_D2.Where(w => w.Doc_seq == lastDocSeq && w.Item_no == itemNo).First().Item_score;
+        }
+        if (e.Item.ItemType == ListItemType.Footer)
+        {
+            HtmlGenericControl itemScoreTotal = e.Item.FindControl("itemScoreTotal") as HtmlGenericControl;
+            Repeater rptLeaderScoreTotal = e.Item.FindControl("rptLeaderScoreTotal") as Repeater;
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderScoreTotal.DataSource = dt;
+                rptLeaderScoreTotal.DataBind();
+            }
+            var lastDocSeq = formData.FRM057_D1.Where(w => !string.IsNullOrEmpty(w.Score)).OrderByDescending(o => o.Doc_seq).First().Doc_seq;
+            itemScoreTotal.InnerHtml = formData.FRM057_D1.Where(w => w.Doc_seq == lastDocSeq).First().Score;
+        }
+    }
+    public System.Data.DataTable GetSupervisors(Form057Data formData)
+    {
+        System.Data.DataTable dtD1 = new System.Data.DataTable();
+        dtD1.Columns.Add("Doc_seq");
+        dtD1.Columns.Add("Signuser");
+        dtD1.Columns.Add("SignuserName");
+        dtD1.Columns.Add("DutyScript");
+        dtD1.Columns.Add("Score");
+        dtD1.Columns.Add("Comment");
+
+        foreach (var item in formData.FRM057_D1)
+        {
+            System.Data.DataRow dr = dtD1.NewRow();
+            dr["Doc_seq"] = item.Doc_seq;
+            dr["Signuser"] = item.Signuser;
+            dr["SignuserName"] = item.SignuserName;
+            dr["DutyScript"] = item.DutyScript;
+            dr["Score"] = item.Score;
+            dtD1.Rows.Add(dr);
+        }
+
+        return dtD1;
     }
 </script>
 <!DOCTYPE html>
@@ -75,6 +202,112 @@
                     <h2 class="SubTitle">
                         <%=PageLangs.Get("eform057_FormName", "績效主管評分表")%>：
                     </h2>
+
+                    <%--績效主管評分表(高階)區塊--%>
+                    <asp:Repeater ID="rptScoringItems" runat="server" OnItemDataBound="rptScoringItems_ItemDataBound">
+                        <HeaderTemplate>
+                            <div class="row TBborder">
+                                <div class="col-1 Title bg-gray LineR">
+                                    <%=PageLangs.Get("eform057_Item_Title", "項目")%>
+                                </div>
+                                <div class="col-4 Title bg-gray LineR">
+                                    <%=PageLangs.Get("eform057_Item_Desc", "成果責任")%>
+                                </div>
+                                <div class="col-1 Title bg-gray LineR">
+                                    <%=PageLangs.Get("eform057_Item_Weight", "權重")%>
+                                </div>
+                                <div class="col-4 bg-gray LineR row TBborder">
+                                    <asp:Repeater ID="rptLeaderJobTitle" runat="server">
+                                        <ItemTemplate>
+                                            <div class="col Title LineR">
+                                                <%#Eval("SignuserName") %><br />
+                                                <%#Eval("DutyScript") %>
+                                            </div>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                </div>
+                                <div class="col-2 Title bg-gray LineR">
+                                    <%=PageLangs.Get("eform057_Item_Score", "實績")%>
+                                </div>
+                            </div>
+                        </HeaderTemplate>
+                        <ItemTemplate>
+                            <div name="itemScoring_<%#Eval("Item_no") %>" class="row TBborder">
+                                <div class="col-1 ContentA LineR AlignC"><%#Eval("Item_no") %></div>
+                                <div class="col-4 ContentA LineR">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr class="bg-light-gray">
+                                                <td>
+                                                    <span class="Title"><%#Eval("Item_title") %></span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="text-align: left;">
+                                                    <span class="ContentA"><%#Eval("Item_desc") %></span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-1 ContentA LineR AlignC"><%#Eval("Item_weight") %>%</div>
+                                <div class="col-4 row TBNOborder">
+                                    <asp:Repeater ID="rptLeaderScore" runat="server">
+                                        <ItemTemplate>
+                                            <div class="col ContentA LineR AlignC" name="<%#Eval("Item_signuser") %>">
+                                                <span id="showItemScore" runat="server"><%#Eval("Item_score") %></span>
+                                            </div>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                </div>
+                                <div class="col-2 ContentA LineR AlignC"><span id="itemScoreFinal" name="itemScoreFinal" runat="server">-</span></div>
+                            </div>
+                        </ItemTemplate>
+                        <FooterTemplate>
+                            <div name="itemScoring_Total>" class="row TBborder">
+                                <div class="col-5 Title LineR AlignC">
+                                    <%=PageLangs.Get("eform057_Total", "總計")%>
+                                </div>
+                                <div class="col-1 ContentA LineR AlignC">100%</div>
+                                <div class="col-4 row TBNOborder">
+                                    <asp:Repeater ID="rptLeaderScoreTotal" runat="server">
+                                        <ItemTemplate>
+                                            <div class="col ContentA LineR AlignC"><span><%#Eval("Score") %></span></div>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                </div>
+                                <div class="col-2 ContentA LineR AlignC">
+                                    <span id="itemScoreTotal" runat="server" name="itemScoreTotal">-</span> <span id="itemScoreGrade" runat="server" name="itemScoreGrade">-</span>
+                                </div>
+                            </div>
+                        </FooterTemplate>
+                    </asp:Repeater>
+                    <asp:Repeater ID="rptSupervisorsOnlyComment" runat="server">
+                        <HeaderTemplate>
+                            <div class="row TBborder">
+                                <div class="col-2 Title bg-gray LineR">
+                                    <%=PageLangs.Get("eform057_SuName_Title", "主管姓名")%>
+                                </div>
+                                <div class="col-10 Title bg-gray">
+                                    <%=PageLangs.Get("eform057_Comment_Title", "評分說明及調整意見")%><br />
+                                    ※<%=PageLangs.Get("eform057_CommentRequire_Title", "評等為甲等以上需填說明")%>
+                                </div>
+                            </div>
+                        </HeaderTemplate>
+                        <ItemTemplate>
+                            <div class="row TBborder">
+                                <div class="col-2 ContentA AlignC LineR">
+                                    <%#Eval("SignuserName") %><br />
+                                    <%#Eval("DutyScript") %>
+                                </div>
+                                <div class="col-10 ContentA AlignC" name="<%#Eval("Signuser") %>">
+                                    <span runat="server" id="showRemark"><%#Eval("Comment") %></span>
+                                </div>
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
+
+                    <%--績效主管評分表(一般)區塊--%>
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
@@ -125,6 +358,7 @@
                             </tr>
                         </tbody>
                     </table>
+
                     <h2 class="SubTitle">
                         <%=PageLangs.Get("eform057_Interval_Table_Title", "績效考核分數及等級劃分如下表")%>：
                     </h2>
@@ -180,6 +414,33 @@
                             </li>
                         </ul>
                     </div>
+                    <div style="display: none;">
+                        <table id="tableD2" runat="server" class="w-100">
+                            <tbody>
+                                <tr>
+                                    <th style="background: #f6f6f6;">#</th>
+                                    <th style="background: #f6f6f6;">主管</th>
+                                    <th style="background: #f6f6f6;">評分項代號</th>
+                                    <th style="background: #f6f6f6;">評分項得分</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <aspxform:XGridLineNo ID="gnoD2" BorderWidth="1" runat="server" Width="100%" TextAlign="Center" BorderStyle="None"></aspxform:XGridLineNo>
+                                        <aspxform:XLabel ID="lblDocSeq_D2" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td>
+                                        <aspxform:XLabel ID="lblItem_signuser" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td>
+                                        <aspxform:XLabel ID="lblItem_no" runat="server"></aspxform:XLabel>
+                                    </td>
+                                    <td>
+                                        <aspxform:XLabel ID="lblItem_score" runat="server"></aspxform:XLabel>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <br />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -200,6 +461,8 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnsReady.push(function () {
+                var totalScore = numeral($('span[name=itemScoreTotal]').html()).format('0.0');
+                $('span[name=itemScoreGrade]').html("(" + GetGradeByScore(totalScore) + ")");
             });
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform057_FormName", "績效主管評分表") %>'
