@@ -76,19 +76,22 @@ public class FRM094Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form094Data formData)
     {
+        // 取得指定角色 "GroupChairman" 的使用者
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        // 判斷是否跨公司
         var isCross = IsCrossCo(formData);
+        // 建立一個包含指定角色 "CEO" 和 "Chairman" 使用者的列表
         var signUsers = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman")
         };
-
+        // 如果是跨公司或者 signUsers 包含 gMan，則將 gMan 添加到 signUsers 列表中
         if (isCross || signUsers.Contains(gMan))
         {
             signUsers.Add(gMan);
         }
-
+        // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
         var nextUser = string.Join(";", signUsers);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
