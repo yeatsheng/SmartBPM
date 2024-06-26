@@ -62,7 +62,6 @@ public class FRM179Service
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-
     }
 
     #region UI Data 
@@ -143,15 +142,22 @@ public class FRM179Service
 		                and rtrim(mobileno) is not null
                                     ");
             sql = sql.Replace("@MailReceiver", MailReceiver);
-            DataTable dtMobile = ee.ExecuteDataTable(sql, null);
+            var listMobile = ee.Query<MobileReceiver>(sql, null);
+            var qMobile = listMobile
+                .GroupBy(x => x.EMPNO)
+                .Select(item => item.First())
+                .ToList();
+
             List<string> list = new List<string>();
-            foreach (DataRow row in dtMobile.Rows)
-            {
-                if (Regex.IsMatch(row["MOBILENO"].ToString(), @"^[0]{1}\d{9}$"))
+            if (qMobile != null && qMobile.Any())
+                foreach (var item in qMobile)
                 {
-                    list.Add(row["MOBILENO"].ToString());
+                    if (Regex.IsMatch(item.MOBILENO, @"^[0]{1}\d{9}$"))
+                    {
+                        list.Add(item.MOBILENO);
+                    }
                 }
-            }
+            list = list.Distinct().ToList();
             string result = string.Join(";", list);
             if (string.IsNullOrEmpty(result)) return string.Empty;
             return result;
@@ -337,7 +343,7 @@ public class FRM179Service
 
         return dtResult;
     }
-     
+
     /// <summary>
     /// 更新退件FRM179的案件狀態
     /// </summary>

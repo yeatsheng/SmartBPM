@@ -124,8 +124,11 @@ public class eForm179 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<FRM179>();
-        var checkType = false;
-        checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
+        var checkType = true;
+        if (formData != null && formData.CaseStatus == "3")
+        {
+            checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
+        }
         return new { checkType };
     }
     #endregion

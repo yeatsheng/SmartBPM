@@ -59,7 +59,7 @@
         lblCustomerGenderName.XDataBind = lblCustomerGenderName.GetBPMBindingString(masterTable);
 
         lblContactTitle1.Text = PageLangs.Get("eform179_lblContactTitle1", "聯絡方式");
-        lblContactTitle2.Text = PageLangs.Get("eform179_lblContactTitle2", "(四擇一必填)");
+        //lblContactTitle2.Text = PageLangs.Get("eform179_lblContactTitle2", "(四擇一必填)");
         lblMobileTitle.Text = PageLangs.Get("eform179_lblMobileTitle", "手機");
         lblMobile.XDataBind = lblMobile.GetBPMBindingString(masterTable);
 
@@ -104,7 +104,7 @@
         #region 分案區塊
 
         lblComplainTitle.Text = PageLangs.Get("eform179_lblComplainTitle", "分案");
-        lblComplainTypeTitle.Text = PageLangs.Get("eform179_lblChannelTitle", "分類明細");
+        lblComplainTypeTitle.Text = PageLangs.Get("eform179_lblComplainTypeTitle", "分類明細");
         lblComplainTypeName.XDataBind = lblComplainTypeName.GetBPMBindingString(masterTable);
         ddlComplainType.XDataBind = ddlComplainType.GetBPMBindingString(masterTable);
         hidComplainTypeName.XDataBind = hidComplainTypeName.GetBPMBindingString(masterTable);
@@ -189,7 +189,7 @@
         #region 矯正預防區塊
 
         lblPreventTitle.Text = PageLangs.Get("eform179_lblPreventTitle", "矯正預防");
-        lblPreventMemoTitle.Text = PageLangs.Get("eform179_lblCauseAnalysisTitle", "矯正預防措施");
+        lblPreventMemoTitle.Text = PageLangs.Get("eform179_lblPreventMemoTitle", "矯正預防措施");
         txtPreventMemo.XDataBind = txtPreventMemo.GetBPMBindingString(masterTable);
         uctPreventMemo.XDataBind = uctPreventMemo.GetBPMBindingString(masterTable);
         #endregion
@@ -235,7 +235,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240319023"></script>
+    <script src="../../scripts/eForm/eform179.js?20240624002"></script>
 </head>
 <body>
     <form runat="server">
@@ -320,9 +320,9 @@
                             <div class="col-2 Title bg-gray">
                                 <div class="row-auto">
                                     <aspxform:XLabel ID="lblContactTitle1" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                    <div class="row">
+                                   <%-- <div class="row">
                                         <aspxform:XLabel ID="lblContactTitle2" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                    </div>
+                                    </div>--%>
                                 </div>
 
                             </div>
@@ -330,7 +330,7 @@
                                 <div class="col-12 p-1">
                                     <%--手機--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblMobileTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -339,7 +339,7 @@
                                     </div>
                                     <%--市話--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblTelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -348,7 +348,7 @@
                                     </div>
                                     <%--Email--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblEmailTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -357,7 +357,7 @@
                                     </div>
                                     <%--地址--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblAddressTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -388,7 +388,7 @@
                                 <div class="col-12 p-1">
                                     <%--料號/條碼(擇一填寫)--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <div class="row-auto">
                                                 <aspxform:XLabel ID="lblProductCunoTitle1" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                 <div class="row">
@@ -402,7 +402,7 @@
                                     </div>
                                     <%--名稱--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblProductNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -411,7 +411,7 @@
                                     </div>
                                     <%--規格--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblProductSpecTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -420,7 +420,7 @@
                                     </div>
                                     <%--數量--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblProductQtyTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -429,7 +429,7 @@
                                     </div>
                                     <%--廠商名稱--%>
                                     <div class="row TBborder" runat="server">
-                                        <div class="col-2 Title bg-gray d-flex justify-content-start">
+                                        <div class="col-2 Title bg-gray">
                                             <aspxform:XLabel ID="lblProductCompanyNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                         </div>
                                         <div class="col-10 ContentB">
@@ -510,7 +510,7 @@
                         </div>
                         <%--權責單位主管--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblHandleManagerEmpNoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -579,7 +579,7 @@
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblHandleDays" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtHandleDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtHandleDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblDaysTitle" runat="server" CssClass="text-break d-none"></aspxform:XLabel>
                             </div>
                         </div>
@@ -753,6 +753,7 @@
                     txtProductNameValue: '<%= PageLangs.Get("eform179_validate_txtProductNameValue", "名稱為必填！") %>',
                     txtProductSpecValue: '<%= PageLangs.Get("eform179_validate_txtProductSpecValue", "規格為必填！") %>',
                     txtProductQtyValue: '<%= PageLangs.Get("eform179_validate_txtProductQtyValue", "數量為必填！") %>',
+                    ProductQtyValue: '<%= PageLangs.Get("eform179_validate_ProductQtyValue", "數量請填入數字！") %>',
                     txtProductCompanyNameValue: '<%= PageLangs.Get("eform179_validate_txtProductCompanyNameValue", "廠商名稱為必填！") %>',
 
                     atcHandleEmpNoNameValue: '<%= PageLangs.Get("eform179_validate_atcHandleEmpNoNameValue", "處理人員為必填！") %>',
@@ -774,9 +775,7 @@
                 //檢核Qty欄位
                 $('#txtHandleDays input').on('blur', function () {
                     checkHandleDaysData();
-                });
-                console.log('hidIsAYCSstaff:' + $('#hidIsAYCSstaff').val());
-                console.log('hidBpStation:' + $('#hidBpStation').val());
+                }); 
                 init('approve');
             });
             //檔案刪除控制
@@ -788,13 +787,12 @@
             };
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
-                console.log('退件給申請人');
-                console.log('退件給申請人');
                 if (data.success === false) return;
                 var dResult = false;
                 if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) {
-                    if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != null || agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != "") {
-                        dResult = RejectHandle(agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID);
+                    if ((agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != null || agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != "") &&
+                        (agent.FormTablesByName['FRM179'].Rows[0].CaseStatus != null || agent.FormTablesByName['FRM179'].Rows[0].CaseStatus != "")) {
+                        dResult = RejectHandle(agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID, agent.FormTablesByName['FRM179'].Rows[0].CaseStatus);
                     }
                 }
                 return dResult;
