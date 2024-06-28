@@ -59,7 +59,7 @@ public class FRM094Service
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-
+        // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
         if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
@@ -78,25 +78,45 @@ public class FRM094Service
     {
         // 取得指定角色 "GroupChairman" 的使用者
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
         // 判斷是否跨公司
         var isCross = IsCrossCo(formData);
-        // 建立一個包含指定角色 "CEO" 和 "Chairman" 使用者的列表
+
+        // 建立一個包含指定角色 "CEO" 使用者的列表
         var signUsers = new List<string>
         {
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman")
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
         };
-        // 如果是跨公司或者 signUsers 包含 gMan，則將 gMan 添加到 signUsers 列表中
-        if (isCross || signUsers.Contains(gMan))
+
+        // 如果 Cocode 不是 "J10"，則加入 "Chairman"
+        if (formData.APP_EFORM_COMMON.Cocode != "J10")
         {
-            signUsers.Add(gMan);
+            signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
         }
+
+        // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+        if (isCross || signUsers.Contains(gMan))//規格新增
+        {
+            if (formData.FRM094.AnnounceRangeClassValue != "01"
+                && formData.FRM094.AnnounceRangeClassValue != null
+                || formData.FRM094.AnnounceRangeClass != "例行性公告"
+                || EIPAnnounceDept != "行政支援處"
+                || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+            {
+                signUsers.Add(gMan);
+            }
+        }
+
         // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
         var nextUser = string.Join(";", signUsers);
+
+        // 如果 nextUser 為空，則返回空字符串
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
+        // 返回包含所有使用者的字符串
         return nextUser;
     }
+
     /// <summary>
     /// 存入公司公告相關資料表內
     /// </summary>
@@ -174,16 +194,6 @@ public class FRM094Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             mailList = ee.Query<FRM094_R4>(sql, sqlParams).Select(x => x.GroupEmails).ToList();
-            // 如果找不到記錄，使用 '*' 作為替代的 cocode 再次查詢
-            if (!mailList.Any())
-            {
-                sqlParams = new
-                {
-                    cocode = "*",
-                    mailIds = formData.FRM094.EmailAnnounceCocodeList
-                };
-                mailList = ee.Query<FRM094_R4>(sql, sqlParams).Select(x => x.GroupEmails).ToList();
-            }
         }
 
         if (!mailList.Any()) return string.Empty;
@@ -329,12 +339,11 @@ public class FRM094Service
     public DataTable GetEmailAnnounceCocode(IExecutionEngine ee, string cocode)
     {
         var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y'";
-        return GetFinalData(ee, sql, cocode);//如果要使用*號
-        //var sqlParams = new
-        //{
-        //    Cocode = cocode
-        //};
-        //return ee.ExecuteDataTable(sql, sqlParams);
+        var sqlParams = new
+        {
+            Cocode = cocode
+        };
+        return ee.ExecuteDataTable(sql, sqlParams);
     }
     /// <summary>
     /// 取得最後的資料
