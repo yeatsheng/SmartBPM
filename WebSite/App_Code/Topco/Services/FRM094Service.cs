@@ -76,6 +76,10 @@ public class FRM094Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form094Data formData)
     {
+        //EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
+        //var EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
         // 取得指定角色 "GroupChairman" 的使用者
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
 
