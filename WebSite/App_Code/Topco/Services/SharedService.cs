@@ -471,10 +471,10 @@ public class SharedService
                 };
                 sql = string.Format(@"
                     with t1 as (
-	                    select u.CoCode,u.eFormInstID,u.UploadID,u.XUser,u.XUserName,u.FileName,DENSE_RANK () OVER(ORDER BY h.ProcSerialNumber) as 'rid'
+	                    select u.CoCode,u.eFormInstID,u.UploadID,u.XUser,u.XUserName,u.FileName,DENSE_RANK () OVER(ORDER BY h.XDateTime desc) as 'rid'
                         from TOPCO_EFORM.dbo.APP_EFORM_UPLOAD u
                         inner join TOPCO_EFORM.dbo.APP_EFORM_HISTORY h on u.CoCode =h.CoCode and u.eFormInstID=h.eFormInstID
-                        where u.CoCode =@CoCode and u.eFormInstID=@Forminstid and u.XUser = h.XUser
+                        where u.CoCode =@CoCode and u.eFormInstID=@Forminstid and u.XUser = h.XUser and ABS(DATEDIFF(ss,u.XDateTime,h.XDateTime)) between 0 and 30
                     ),
                     t2 as ({0})
                     select t2.FileName as 'FileName','/eForm/getUpload.aspx?cocode='+ t2.CoCode +'&eformInstId='+ t2.eFormInstID +'&uploadId='+ CONVERT(varchar,t2.UploadID) as 'DownLoadUrl',t2.XUserName+'('+t2.XUser+')' as 'Uploader',
