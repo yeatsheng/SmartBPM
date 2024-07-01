@@ -144,7 +144,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-<script src="../../scripts/eForm/eform148.js?20240118001"></script>
+<script src="../../scripts/eForm/eform148.js?20240701001"></script>
     
 </head>
 <body>
@@ -278,6 +278,12 @@
                 AttachFilesValue: '<%= PageLangs.Get("eform148_AttachFilesValue","請上傳附件") %>',
                 atcTakerEmpNoValue: '<%= PageLangs.Get("eform148_TakerEmpNoValue","請選擇接單人") %>',
                 
+            };
+            valueText = {
+                titleText: '<%= PageLangs.Get("eform148_titleText", "公函審閱用印")%>',
+                yes: '<%= PageLangs.Get("eform148_yes", "是")%>',
+                no: '<%= PageLangs.Get("eform148_no", "否")%>',
+
             };
         </script>
     </form>

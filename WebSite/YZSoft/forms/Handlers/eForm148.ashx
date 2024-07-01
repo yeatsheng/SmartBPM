@@ -22,20 +22,11 @@ using System.Data;
 
 public class eForm148 : YZServiceHandler
 {
-    private readonly IDbService _dbSrv;
-    private readonly IEncryptService _encryptSrv;
-    private readonly IConfigService _configSrv;
-    private readonly IBPMClientService _bpmClientSrv;
-    private readonly ILogService _logSrv;
+
     private readonly FRM148Service _frmSrv;
 
     public eForm148()
     {
-        _dbSrv = new DbService();
-        _encryptSrv = new EncryptService();
-        _configSrv = new ConfigService();
-        _bpmClientSrv = new BPMClientService();
-        _logSrv = new LogService();
         _frmSrv = new FRM148Service(_dbSrv);
     }
     public object DoTransaction(HttpContext context)

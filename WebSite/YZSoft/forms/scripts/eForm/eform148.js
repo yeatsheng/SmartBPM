@@ -2,7 +2,6 @@
 
 function applyDoTransaction(data, action) {
     TOPCO.tempData = data;
-    debugger;
     var bpStation = $("#hidBpStation").val();
 
     if (!validation(data)) return false;
@@ -20,10 +19,11 @@ function applyDoTransaction(data, action) {
     TOPCO.setFormValue('FRM148', 'DestinationUserP', resultData.DestinationUserP);
 
 
-    var title = "公函審閱用印";
+    //var title = "公函審閱用印";
+    var titleText = valueText["titleText"];
     var txtGist = frm148['Gist'];
 
-    var titleFolio = title + "-" + txtGist;
+    var titleFolio = titleText + "-" + txtGist;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     //專案簽核API出錯訊息
@@ -156,7 +156,6 @@ function validation(data) {
 
 }
 function validationD1(data) {
-    debugger;
     var msg = '';
     var frm148 = data['FormData']['FRM148'];
 
@@ -221,7 +220,6 @@ function approveValidation(data) {
 
 }
 function DocumentTypeIdValueChange(val, e, target) {//文件性質
-    debugger;
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {
 
@@ -241,7 +239,7 @@ function DocumentTypeIdValueChange(val, e, target) {//文件性質
     return true;
 }
 function DocumentTypeIdValueProject(val, e, target) {//文件性質
-    debugger;
+
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {
 
@@ -262,7 +260,7 @@ function DocumentTypeIdValueProject(val, e, target) {//文件性質
 }
 
 function SealTypeIdValueChange(val, e, target) {//用印種類
-    debugger;
+
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {//建越、建越台中顯示: 公文條戳，儲存值: 16，預設選取。
 
@@ -291,7 +289,6 @@ function SealTypeIdValueChange(val, e, target) {//用印種類
 }
 
 function SealTypeIdValueProject(val, e, target) {//用印種類
-    debugger;
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {//建越、建越台中顯示: 公文條戳，儲存值: 16，預設選取。
 
@@ -319,7 +316,6 @@ function SealTypeIdValueProject(val, e, target) {//用印種類
     return true;
 }
 function chkIsGroupProjectChange(val, e, target) {
-    debugger;
 
     // 將 val 值轉換為相應的字母
     var convertedValue = (val === 1) ? 'Y' : 'N';
@@ -329,8 +325,6 @@ function chkIsGroupProjectChange(val, e, target) {
     return true;
 }
 function hidIsGroupProjectShow(val, e, target) {
-    debugger;
-
     var checkbox = $(target).find('input');
 
     if (val === 'Y') {
@@ -343,16 +337,17 @@ function hidIsGroupProjectShow(val, e, target) {
 }
 function ApproveIsGroupProjectShow(val, e, target) {
     debugger;
-
     var checkbox = $(target).find('input');
     var label = $(target).find('.yz-xform-field-label');
 
     if (val === 'Y') {
         checkbox.prop('checked', true);
-        label.text('是');
+        //label.text('是');
+        label.text(valueText["yes"]);
     } else {
         checkbox.prop('checked', false);
-        label.text('否');
+        //label.text('否');
+        label.text(valueText["no"]);
     }
 
     return false;

@@ -257,6 +257,12 @@
                 AttachFilesValue: '<%= PageLangs.Get("eform148_AttachFilesValue","請上傳附件") %>',
 
             };
+            valueText = {
+                titleText: '<%= PageLangs.Get("eform148_titleText", "公函審閱用印")%>',
+                yes: '<%= PageLangs.Get("eform148_yes", "是")%>',
+                no: '<%= PageLangs.Get("eform148_no", "否")%>',
+                
+            };
         </script>
     </form>
 </body>
