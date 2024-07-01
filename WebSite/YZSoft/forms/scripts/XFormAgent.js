@@ -3348,6 +3348,8 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
             });
 
             $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
+
+            if (typeof (TOPCO.FnAfterRecedeBackOptions) === 'function') TOPCO.FnAfterRecedeBackOptions();       
         },
         failure: function (action) {
             TOPCO.log(TOPCO.LogLevel.Warning, action.result.errorMessage);
@@ -3490,8 +3492,9 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
                         if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && TOPCO.FnAfterRecedeApply(action) === false) {
                             try {
                                 TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
                             } catch (e) {
-                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
                                 throw e;
                             }
                             throw new Error('退件後異動資料異常，流程回朔');
@@ -3577,8 +3580,9 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                         if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && action.result.tosteps.indexOf('開始') >= 0 && TOPCO.FnAfterRecedeApply(action) === false) {
                             try {
                                 TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
                             } catch (e) {
-                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
                                 throw e;
                             }
                             throw new Error('退件後異動資料異常，流程回朔');
@@ -3587,8 +3591,9 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                         if (action.result.success && TOPCO.FnAfterRecedeOther !== undefined && action.result.tosteps.indexOf('開始') < 0 && TOPCO.FnAfterRecedeOther(action) === false) {
                             try {
                                 TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
                             } catch (e) {
-                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗(TaskID:${TOPCO.getUrlParams().tid},StepID:${TOPCO.getUrlParams().pid})`);
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
                                 throw e;
                             }
                             throw new Error('退件後異動資料異常，流程回朔');

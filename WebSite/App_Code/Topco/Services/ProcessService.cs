@@ -17,7 +17,12 @@ public class ProcessService
     private readonly ILogService _logSrv;
     private readonly BPMService _bpm;
     private readonly SharedService _sharedSrv;
-
+    private Dictionary<string, IEnumerable<BPFoodChain>> FoodChainDic = new Dictionary<string, IEnumerable<BPFoodChain>>();
+    private Dictionary<string, string> CustomizedBPChainDic = new Dictionary<string, string>();
+    private Dictionary<string, BPChain> BPChainDic = new Dictionary<string, BPChain>();
+    private Dictionary<string, IEnumerable<string>> BPRoleUsersDic = new Dictionary<string, IEnumerable<string>>();
+    private Dictionary<string, List<string>> FoodChainPureAllUsersDic = new Dictionary<string, List<string>>();
+    private Dictionary<string, BPCustomizedApproval> BPCustomizedApprovalDic = new Dictionary<string, BPCustomizedApproval>();
     public ProcessService()
     {
         _dbSrv = new DbService();
@@ -54,7 +59,12 @@ public class ProcessService
     /// <returns></returns>
     public IEnumerable<string> GetBPRoleUsers(string cocode, string roleId)
     {
-        return _bpm.GetBPRoleUser(cocode, roleId).Select(x => x.UserAccount);
+        var dicKey = string.Format("{0}-{1}", cocode, roleId);
+        if (BPRoleUsersDic.ContainsKey(dicKey)) return BPRoleUsersDic[dicKey];
+
+        var result = _bpm.GetBPRoleUser(cocode, roleId).Select(x => x.UserAccount);
+        BPRoleUsersDic[dicKey] = result;
+        return result;
     }
     /// <summary>
     /// 取得腳色成員工號
@@ -249,15 +259,24 @@ public class ProcessService
     /// <summary>
     /// 依照成本中心取得簽核流程資料(WebERP)
     /// </summary>
-    /// <param name="formid"></param>
+    /// <param name="formid">ex:RPG</param>
+    /// <param name="bpChainId"></param>
     /// <param name="cocode">公司別</param>
     /// <param name="cDeptno">成本中心</param>
+    /// <param name="applyEmpno">表單申請人工號</param>
     /// <returns></returns>
-    public string GetFoodChainAllUsers(string formid, string bpChainId, string cocode, string cDeptno)
+    public string GetFoodChainAllUsersByCDept(string formid, string bpChainId, string cocode, string cDeptno, string applyEmpno = "")
     {
         var initialUserId = GetLeader(cocode, cDeptno);
         var initialDeptno = GetDeptno(cocode, initialUserId);
         var users = GetFoodChainAllUsers(formid: formid, cocode: cocode, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, modeType: FoodChainModeType.WebERP);
+
+        //當成本中心主管自己簽核，然後簽核人員只有自己時，往上再加簽一層
+        if (!string.IsNullOrEmpty(applyEmpno) && users == applyEmpno)
+        {
+            var appendUser = GetLeaderFromEmployee(cocode, applyEmpno);
+            users = string.Join(";", new List<string> { users, appendUser });
+        }
 
         return _sharedSrv.ToCorrectUserId(users);
     }
@@ -291,7 +310,7 @@ public class ProcessService
             modeType: modeType
         );
         var result = users.Select(x => x).ToList();
-        var custApproval = GetBPCustomizedApproval(cocode, initialUserId, formid);
+        var custApproval = GetBPCustomizedApproval(cocode: cocode, deptno: initialDeptno, userId: initialUserId, formId: formid);
 
         if (custApproval != null)
         {
@@ -349,15 +368,20 @@ public class ProcessService
     /// <returns></returns>
     private List<string> GetFoodChainPureAllUsers(string formid, string cocode, string bpChainId, string initialDeptno, string initialUserId, string appendUserId = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        var dicKey = string.Format("{0}-{1}-{2}-{3}-{4}-{5}-{6}", formid, cocode, bpChainId, initialDeptno, initialUserId, appendUserId, modeType);
+        if (FoodChainPureAllUsersDic.ContainsKey(dicKey)) return FoodChainPureAllUsersDic[dicKey];
+
         var currentUserId = initialUserId;
-        var custApproval = GetBPCustomizedApproval(cocode, currentUserId, formid);
+        var custApproval = GetBPCustomizedApproval(cocode: cocode, deptno: initialDeptno, userId: currentUserId, formId: formid);
+        var result = new List<string>();
 
         if (custApproval != null && !string.IsNullOrEmpty(custApproval.CustomizedApprovalPath))
         {
-            return custApproval.CustomizedApprovalPath.Split(';').Where(uid => !string.IsNullOrEmpty(uid)).ToList();
+            result = custApproval.CustomizedApprovalPath.Split(';').Where(uid => !string.IsNullOrEmpty(uid)).ToList();
+            FoodChainPureAllUsersDic.Add(dicKey, result);
+            return result;
         }
 
-        var users = new List<string>();
         var nextUser = string.Empty;
         var counter = 1;
         var maxCount = 20;
@@ -375,19 +399,24 @@ public class ProcessService
                 modeType: modeType
             );
 
-            if (!string.IsNullOrEmpty(nextUser)) users.Add(nextUser);
+            if (!string.IsNullOrEmpty(nextUser)) result.Add(nextUser);
 
             counter++;
 
         } while (!string.IsNullOrEmpty(nextUser) && counter < maxCount);
 
-        if (string.IsNullOrEmpty(appendUserId)) return users;
+        if (string.IsNullOrEmpty(appendUserId))
+        {
+            FoodChainPureAllUsersDic.Add(dicKey, result);
+            return result;
+        }
 
-        if (users.Any(x => x == appendUserId)) users.Remove(appendUserId);
+        if (result.Any(x => x == appendUserId)) result.Remove(appendUserId);
 
-        users.Add(appendUserId);
+        result.Add(appendUserId);
 
-        return users;
+        FoodChainPureAllUsersDic.Add(dicKey, result);
+        return result;
     }
     /// <summary>
     /// 單純只抓出正常簽核的流程資料
@@ -421,9 +450,9 @@ public class ProcessService
         var bpchain = GetBPChainFromSQL(cocode, bpChainId, modeType);
         var handleType = (BPChainHandleType)(int.Parse(bpchain.HandleType));
         var HaveGroupChain = false; //20210304 by barbara: 判斷FoodChain是否有集董(false:FoodChain無集董,true:FoodChain有集董)
-        var groupChairman = _bpm.GetBPRoleUser(cocode, "GroupChairman");
-        var masterChairman = _bpm.GetBPRoleUser("A", "Chairman");
-        var chairman = _bpm.GetBPRoleUser(cocode, "Chairman");
+        var groupChairman = GetBPRoleUsers(cocode, "GroupChairman");
+        var masterChairman = GetBPRoleUsers("A", "Chairman");
+        var chairman = GetBPRoleUsers(cocode, "Chairman");
 
         //簽核控制型態
         switch (handleType)
@@ -510,10 +539,10 @@ public class ProcessService
             #region 控制型態: 目標管理層級
             case BPChainHandleType.TargetRankType:            //設定到哪個管理層級.
 
-                var hasGroupChairmanInFoodChn = foodchnList.Any(x => x.SUPERVISOR == groupChairman.FirstOrDefault().UserAccount);
+                var hasGroupChairmanInFoodChn = foodchnList.Any(x => groupChairman.Contains(x.SUPERVISOR));
                 foodchn = GetNextSpecies(cocode: cocode, initialDeptno: initialDeptno, initialUserId: initialUserId, currentUserId: currentUserId, modeType: modeType);//設定要簽核到哪個職級.
                 if (!hasGroupChairmanInFoodChn && !string.IsNullOrEmpty(appendUserId)
-                    && appendUserId.Equals(chairman) && !currentUserId.Equals(groupChairman)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
+                    && chairman.Contains(appendUserId) && !groupChairman.Contains(currentUserId)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
                 {
                     HaveGroupChain = true;
                     foodchnList_New = GetFoodChain(cocode, supervisor: appendUserId, deptno: initialDeptno, modeType: modeType).ToList();
@@ -534,7 +563,7 @@ public class ProcessService
                     break;
                 }
 
-                if (!hasGroupChairmanInFoodChn && !string.IsNullOrEmpty(appendUserId) && appendUserId.Equals(chairman)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
+                if (!hasGroupChairmanInFoodChn && !string.IsNullOrEmpty(appendUserId) && chairman.Contains(appendUserId)) //20210304 by barbara: 若人事架構最高主管為集董且指定加簽人員(AppendUser)為該公司董事長,則將該公司董事長提至集董前面簽核
                 {
                     returnValue = _sharedSrv.ToCorrectUserId(foodchn.SUPERVISOR);
                     break;
@@ -780,8 +809,11 @@ public class ProcessService
     /// <param name="userId"></param>
     /// <param name="formId"></param>
     /// <returns></returns>
-    public BPCustomizedApproval GetBPCustomizedApproval(string cocode, string userId, string formId)
+    public BPCustomizedApproval GetBPCustomizedApproval(string cocode, string deptno, string userId, string formId)
     {
+        var dicKey = string.Format("{0}-{1}-{2}-{3}", cocode, deptno, userId, formId);
+        if (BPCustomizedApprovalDic.ContainsKey(dicKey)) return BPCustomizedApprovalDic[dicKey];
+
         var sql = @"
             with a as (
                 select c.*,1 as 'lv' from TOPCO_SYS.dbo.APP_BPAPPROVAL_CUSTOMIZED c where CoCode=@CoCode and UserID=@UserID and eFormID=@eFormID
@@ -803,13 +835,15 @@ public class ProcessService
             CoCode = cocode,
             eFormID = formId,
             UserID = userId,
-            Deptno = _bpm.GetDeptno(cocode, userId)
+            Deptno = deptno,
         };
 
         var path = string.Empty;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            return ee.Query<BPCustomizedApproval>(sql, sqlParams).FirstOrDefault();
+            var result = ee.Query<BPCustomizedApproval>(sql, sqlParams).FirstOrDefault();
+            BPCustomizedApprovalDic.Add(dicKey, result);
+            return result;
         }
     }
     /// <summary>
@@ -890,6 +924,10 @@ public class ProcessService
     /// <returns></returns>
     public IEnumerable<BPFoodChain> GetFoodChain(string cocode, string userId = "", string deptno = "", string supervisor = "", FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        var dicKey = string.Format("{0}-{1}-{2}-{3}-{4}", cocode, userId, deptno, supervisor, modeType);
+        if (FoodChainDic.ContainsKey(dicKey)) return FoodChainDic[dicKey];
+
+        IEnumerable<BPFoodChain> result = new List<BPFoodChain>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             dynamic sqlParams = new ExpandoObject();
@@ -914,7 +952,7 @@ public class ProcessService
                 sqlParams.supervisor = supervisor;
             }
 
-            IEnumerable<BPFoodChain> result = ee.Query<BPFoodChain>(sql, sqlParams); ;
+            result = ee.Query<BPFoodChain>(sql, sqlParams); ;
 
             if (modeType == FoodChainModeType.WebERP)
             {
@@ -950,7 +988,10 @@ public class ProcessService
                 }));
             }
 
-            return result.OrderBy(x => x.XLEVEL);
+            result = result.OrderBy(x => x.XLEVEL);
+
+            FoodChainDic.Add(dicKey, result);
+            return result;
         }
     }
     /// <summary>
@@ -964,6 +1005,9 @@ public class ProcessService
     /// <returns></returns>
     public string GetCustomizedBPChain(string cocode, string formid, string initDeptno, string initUserId, string oriBPChainID)
     {
+        var dicKey = string.Format("{0}-{1}-{2}-{3}-{4}", cocode, formid, initDeptno, initUserId, oriBPChainID);
+        if (CustomizedBPChainDic.ContainsKey(dicKey)) return CustomizedBPChainDic[dicKey];
+
         var sql = @"
                 WITH C as (
 	                SELECT * FROM [TOPCO_SYS].[dbo].[APP_BPCHAIN_CUSTOMIZED] 
@@ -992,10 +1036,11 @@ public class ProcessService
             Deptno = initDeptno,
             Empno = initUserId,
         };
-
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            return ee.ExecuteScalar<string>(sql, sqlParams);
+            var result = ee.ExecuteScalar<string>(sql, sqlParams);
+            CustomizedBPChainDic[dicKey] = result;
+            return result;
         }
     }
     /// <summary>
@@ -1016,6 +1061,9 @@ public class ProcessService
     /// <returns></returns>
     public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        var dicKey = string.Format("{0}-{1}-{2}", cocode, bpChainId, modeType);
+        if (BPChainDic.ContainsKey(dicKey)) return BPChainDic[dicKey];
+
         var sql = "select * from APP_BPCHAIN where CoCode = @CoCode and CHARINDEX(@BPChainID,BPChainID) > 0 order by BPChainID ";
         var sqlParams = new
         {
@@ -1028,13 +1076,16 @@ public class ProcessService
 
         using (var ee = _dbSrv.CreateExecutionEngine(connStrEnum))
         {
-            var result = ee.Query<BPChain>(sql, sqlParams);
+            var data = ee.Query<BPChain>(sql, sqlParams);
 
-            if (!result.Any()) _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
+            if (!data.Any()) _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
 
-            if (result.Any(x => x.BPChainID == bpChainId)) return result.FirstOrDefault(x => x.BPChainID == bpChainId);
+            if (data.Any(x => x.BPChainID == bpChainId)) return data.FirstOrDefault(x => x.BPChainID == bpChainId);
 
-            return result.FirstOrDefault(x => x.BPChainID.StartsWith(bpChainId));
+            var result = data.FirstOrDefault(x => x.BPChainID.StartsWith(bpChainId));
+            BPChainDic[dicKey] = result;
+
+            return result;
         }
     }
     /// <summary>

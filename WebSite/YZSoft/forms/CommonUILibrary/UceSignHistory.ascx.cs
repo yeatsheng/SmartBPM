@@ -59,7 +59,14 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                 var data = ee.Query<SignHistoryVM>(sql, sqlParams);
 
                 var runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && !string.IsNullOrEmpty(x.RecedeFromStep));
-                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;
+                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;//抓取退件的關卡(指定退件人)
+
+                //抓取退件的關卡(退回申請人)
+                if (string.IsNullOrEmpty(RecedeStep))
+                {
+                    runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && x.NodeName == "開始");
+                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y")) RecedeStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y").NodeName;
+                }
 
                 foreach (var item in data)
                 {

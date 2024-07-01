@@ -7,7 +7,7 @@ variables:
   NUGET_PATH: "C:\\Tools\\nuget.exe"
   MSBUILD_PATH: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\MSBuild\\Current\\Bin\\msbuild.exe"
   NUGET_SOURCE: "topco"
-  TARGET_PATH: "C:\\Program Files (x86)\\Smartsoft\\SmartBPM.NET 6"
+  TARGET_PATH: "C:\\Program Files (x86)\\Smartsoft\\SmartBPM.NET 6"  
 
 dev publish:
   before_script: 
@@ -67,7 +67,7 @@ uat publish:
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force      
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
-
+# (Stage)整進整出的檔案覆蓋、IIS、AP重啟
 stage 10.129.1.92:
   before_script: 
     - chcp 65001
@@ -107,8 +107,12 @@ stage 10.129.1.92:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-    
+
+# (new Stage)整進整出的檔案覆蓋、IIS、AP重啟
 new stage publish:
   before_script: 
     - chcp 65001
@@ -143,8 +147,10 @@ new stage publish:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-  
 
 10.129.1.83:
   before_script: 
@@ -185,4 +191,7 @@ new stage publish:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode

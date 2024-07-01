@@ -885,7 +885,13 @@ Ext.define('YZSoft.Enum', {
             case 'native':
                 var errmsg = Ext.String.format(RS.$('All_JSErr_Msg'), this.msg, this.url, this.line);
                 //YZSoft.alert(errmsg);有的時候顯不出來，比如在流程庫界面加一句錯誤的代碼
-                alert(errmsg);
+
+                //置換JS錯誤訊息提示內容
+                var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
+                $topco.log($topco.LogLevel.Warning, errmsg);
+
+                alert(RS.$('All_JSErr_Msg_Cust'));
+
                 break;
             default:
                 Ext.Msg.show({
@@ -1637,7 +1643,7 @@ Ext.define('YZSoft.Ajax', {
 
                 fail = function (action) {
                     wait.onFailure(me, function () {
-                       
+
                         var matchMethod = ['RecedeBack', 'ReturnToInitiator', 'Post'];//特定對象需要屏蔽的錯誤訊息
                         var iframe = document.getElementsByTagName('iframe')[0];
                         var window = iframe === undefined ? this : iframe.contentWindow;
@@ -1647,7 +1653,26 @@ Ext.define('YZSoft.Ajax', {
                         }
 
                         if (config.failure) config.failure.call(config.scope || config, action);
-                        
+
+                        Ext.Ajax.request({
+                            method: 'Post',
+                            disableCaching: true,
+                            url: YZSoft.$url('YZSoft/forms/Handlers/Shared.ashx'),
+                            params: {
+                                method: 'SendLog'
+                            },
+                            jsonData: {
+                                Level: 'Warning',
+                                Message: action.result.errorMessage,
+                            },
+                            success: function (response) {
+                                //YZSoft.alert(RS.$('APPLY_FAIL_CUST_ERRORMESSAGE'));
+                            },
+                            failure: function (response) {
+                                //YZSoft.alert(action.result.errorMessage);
+                            }
+                        });
+
                         YZSoft.alert(action.result.errorMessage);
                     });
                 };

@@ -1,4 +1,5 @@
-﻿var confirmButtonText = '確認';
+﻿var pageLoadsStartTime = new Date();
+var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
 var hintInputSizeText = '上限字數';
@@ -15,8 +16,10 @@ TOPCO = {
     FnBeforeRecede: undefined,//退件前觸發事件
     FnAfterRecedeApply: undefined,// 退回申請人後事件
     FnAfterRecedeOther: undefined,//退回指定退件人後事件
+    FnAfterRecedeBackOptions: undefined,//指定退件人選項載入
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
+    isValidateRecedeBackReason: false,//是否驗證必填意見
     getOwnerCt: function () {
         return window.frameElement.containerPanel.ownerCt.ownerCt;
     },//取得BPM表單工具列物件
@@ -778,6 +781,9 @@ agent.on({
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
+
+        var executionTimeInSeconds = (new Date() - pageLoadsStartTime) / 1000;
+        TOPCO.log(TOPCO.LogLevel.Information, agent.FormTables[2].TableName + ' frontend exec time: ' + executionTimeInSeconds);
 
         function handlerPermission() {
 
