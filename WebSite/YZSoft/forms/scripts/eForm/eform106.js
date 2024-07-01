@@ -2588,6 +2588,8 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
     if (bpStation == '' || bpStation == "A") {
         if (val == "2") {
+            //去撈立案人合約資料
+            atcSelectEmpnoOnChange();
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
             document.getElementById("div_title2").style.display = "block";
