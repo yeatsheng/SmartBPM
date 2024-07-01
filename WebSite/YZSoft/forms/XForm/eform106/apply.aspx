@@ -1008,7 +1008,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240624005"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240701001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
@@ -3312,6 +3312,9 @@
                 else {
                     $('#divSelectCoSign').show();
                     $('#ucSelectCoSign').show();
+                    //不可在新發單執行單號取會簽
+                    getCosignUsers();
+
                 }
                 //退件在申請人關卡
                 if (tid != "" && tid != undefined) {
@@ -3335,8 +3338,21 @@
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
+                //需求等於2在執行
+                var radios = document.getElementsByName('rblContractRequirementId');
+                var selectedRadio = null;
+                for (var i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) {
+                        selectedRadio = radios[i];
+                        break;
+                    }
+                }
+                if (selectedRadio.value == "2") {
+                    //新增判斷需求等於2在執行
+                    atcSelectEmpnoOnChange();
+                }
+                
 
-                atcSelectEmpnoOnChange();
                 //debugger;
                 ////需求等於2重撈
                 //var radios = document.getElementsByName('rblContractRequirementId');
@@ -3352,9 +3368,11 @@
                 //    fillCosignUsers();//抓會簽
                 //}
 
-                
+
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
-                getCosignUsers();//取得當前會簽人員資料
+
+                //監控通知錯誤不可在新發單執行
+                //getCosignUsers();//取得當前會簽人員資料
 
             });
         </script>

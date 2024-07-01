@@ -5308,6 +5308,11 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
 //立案人
 function atcSelectEmpnoOnChange(e, row, text) {
     debugger;
+    //// 新增判斷，如果 row 傳來是 undefined 就不繼續執行
+    //if (row === undefined) {
+    //    return;
+    //}
+
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
@@ -5321,10 +5326,26 @@ function atcSelectEmpnoOnChange(e, row, text) {
 
 
     if (empno == '') return; //立案人工號為空就不繼續執行
-    var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
-    var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
-    TOPCO.ajax(url);
-    div_atcContractCode.style.display = "block";
+    //var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+    //var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
+    //TOPCO.ajax(url);
+    //div_atcContractCode.style.display = "block";
+
+    // 新增判斷，檢查 atcContractCode_txt_Text_parameter 和 extraParams 是否已定義
+    if (typeof atcContractCode_txt_Text_parameter !== 'undefined' &&
+        atcContractCode_txt_Text_parameter !== null &&
+        typeof atcContractCode_txt_Text_parameter.extraParams !== 'undefined' &&
+        atcContractCode_txt_Text_parameter.extraParams !== null &&
+        typeof atcContractCode_txt_Text_parameter.extraParams.cacheName !== 'undefined') {
+
+        var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+        var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
+        TOPCO.ajax(url);
+        div_atcContractCode.style.display = "block";
+    } else {
+        //console.error("atcContractCode_txt_Text_parameter 或其 extraParams.cacheName 未定義");
+        return;
+    }
 }
 
 //需求選擇2帶出合約資訊要更新負責業務資料
@@ -5469,6 +5490,10 @@ function getFormInstIDValue(contractCodeVal, callback) {
 }
 
 function getCosignUsers(formInstIDValue, callback) {
+    debugger;
+    if (formInstIDValue === undefined) {
+        return;
+    }
     TOPCO.ajax({
         url: '../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + formInstIDValue,
         method: 'GET',
