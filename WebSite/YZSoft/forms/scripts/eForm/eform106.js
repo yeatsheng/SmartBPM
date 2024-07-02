@@ -5522,10 +5522,16 @@ function fillCosignUsers() {
     // 取 ContractCodeVal
     var element = document.getElementById('atcContractCode_txt_Value');
     var ContractCodeVal = element.value;
+    if (!ContractCodeVal) {
+        return; // 終止函數執行
+    }
+
     var resultVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldFormInstIDVal&ContractCodeVal=' + ContractCodeVal);//案號取單號
     var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + resultVal.FormInstIDValue);//單號取會簽
     var cosignUsers = result.cosignusers;
-
+    if (!cosignUsers) {
+        return; // 終止函數執行
+    }
     TOPCO.appendCosignUsers(cosignUsers);
     TOPCO.setFormValue('FRM106', 'DestinationUserA', cosignUsers);
     
