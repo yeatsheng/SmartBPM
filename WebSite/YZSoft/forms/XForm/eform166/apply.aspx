@@ -123,8 +123,9 @@
             if(ucFileDownload.Fileid=="")
             {
                 Patentdx2.Style["display"] = "block";
-                lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
-                lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
+                hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
+                //lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
+                //lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
             }
             else
             {
@@ -134,8 +135,8 @@
         var Opinion165 = srv.GetOpinion(CoCode, IPR_ID);
         if (Opinion165.Rows.Count > 0)
         {
-           hidPT_OfficalDocFileID.Text = Opinion165.Rows[0]["PT_ManualFileID"].ToString();
-           hidPT_OfficalDocName.Text= Opinion165.Rows[0]["FileName"].ToString();
+            hidPT_OfficalDocFileID.Text = Opinion165.Rows[0]["PT_ManualFileID"].ToString();
+            hidPT_OfficalDocName.Text= Opinion165.Rows[0]["FileName"].ToString();
 
         }
 
@@ -207,7 +208,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240606"></script>
+    <script src="../../scripts/eForm/eform166.js?20240703"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -297,7 +298,7 @@
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                         </div>
                                     <div id="Patentdx2"  runat="server" style="display:none" >
-                                    <aspxform:XHyperLink ID="lblPatent" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                    <a ID="lblPatent" runat="server" Target="_blank" href="#"></a>
                                         </div>
 
                                 </td>
@@ -480,6 +481,7 @@
 
 
                     </div>
+                    <aspxform:XTextBox ID="hidPatentName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

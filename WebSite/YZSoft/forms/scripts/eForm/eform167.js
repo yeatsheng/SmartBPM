@@ -195,6 +195,8 @@ function ApplyShowUI() {
         dollar[i].innerText = validateMsg['DollarValue'];
     }
     $("#uceFormFileUpload_attAttachFiles span").show();
+    $("#lblPatent").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM165CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblPatent").text($("#hidPatentName input").val());
 }
 function txtcaltotalcost(val, str, el) {
   
@@ -336,6 +338,8 @@ function ApproveShowUI() {
     if (bpStation != 'A') {
         $("#PT_ROStar").hide();
     }
+    $("#lblPatent").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM165CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblPatent").text($("#hidPatentName input").val());
 }
 function ReplyOptionChange(val, str, el) {
     for (var i = 1; i <= 2; i++) {
