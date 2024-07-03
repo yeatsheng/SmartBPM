@@ -2588,6 +2588,8 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
     if (bpStation == '' || bpStation == "A") {
         if (val == "2") {
+            //去撈立案人合約資料
+            atcSelectEmpnoOnChange();
             document.getElementById("atcFilerNo").style.display = "block";
             document.getElementById("div_title1").style.display = "block";
             document.getElementById("div_title2").style.display = "block";
@@ -5308,6 +5310,11 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
 //立案人
 function atcSelectEmpnoOnChange(e, row, text) {
     debugger;
+    //// 新增判斷，如果 row 傳來是 undefined 就不繼續執行
+    //if (row === undefined) {
+    //    return;
+    //}
+
     var $table = $('#atcContractCode');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
     var empno = '';
@@ -5321,10 +5328,26 @@ function atcSelectEmpnoOnChange(e, row, text) {
 
 
     if (empno == '') return; //立案人工號為空就不繼續執行
-    var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
-    var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
-    TOPCO.ajax(url);
-    div_atcContractCode.style.display = "block";
+    //var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+    //var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
+    //TOPCO.ajax(url);
+    //div_atcContractCode.style.display = "block";
+
+    // 新增判斷，檢查 atcContractCode_txt_Text_parameter 和 extraParams 是否已定義
+    if (typeof atcContractCode_txt_Text_parameter !== 'undefined' &&
+        atcContractCode_txt_Text_parameter !== null &&
+        typeof atcContractCode_txt_Text_parameter.extraParams !== 'undefined' &&
+        atcContractCode_txt_Text_parameter.extraParams !== null &&
+        typeof atcContractCode_txt_Text_parameter.extraParams.cacheName !== 'undefined') {
+
+        var cacheName = atcContractCode_txt_Text_parameter.extraParams.cacheName;
+        var url = '../../Handlers/eForm106.ashx?method=GetFrom&cacheName=' + cacheName + '&empno=' + empno + '&cocode=' + cocode;
+        TOPCO.ajax(url);
+        div_atcContractCode.style.display = "block";
+    } else {
+        //console.error("atcContractCode_txt_Text_parameter 或其 extraParams.cacheName 未定義");
+        return;
+    }
 }
 
 //需求選擇2帶出合約資訊要更新負責業務資料
@@ -5469,6 +5492,10 @@ function getFormInstIDValue(contractCodeVal, callback) {
 }
 
 function getCosignUsers(formInstIDValue, callback) {
+    debugger;
+    if (formInstIDValue === undefined) {
+        return;
+    }
     TOPCO.ajax({
         url: '../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + formInstIDValue,
         method: 'GET',
@@ -5495,10 +5522,16 @@ function fillCosignUsers() {
     // 取 ContractCodeVal
     var element = document.getElementById('atcContractCode_txt_Value');
     var ContractCodeVal = element.value;
+    if (!ContractCodeVal) {
+        return; // 終止函數執行
+    }
+
     var resultVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldFormInstIDVal&ContractCodeVal=' + ContractCodeVal);//案號取單號
     var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + resultVal.FormInstIDValue);//單號取會簽
     var cosignUsers = result.cosignusers;
-
+    if (!cosignUsers) {
+        return; // 終止函數執行
+    }
     TOPCO.appendCosignUsers(cosignUsers);
     TOPCO.setFormValue('FRM106', 'DestinationUserA', cosignUsers);
     
