@@ -203,7 +203,7 @@ function ApplyShowUI() {
     $("#uceFormFileUpload_attAttachFiles span").show();
    
     $("#lblLogo").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM163CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
-    $("#lblLogo").attr('download', $("#hidLogoFileName input").val());
+    $("#lblLogo").attr('download', '');
     $("#lblLogo").text($("#hidLogoFileName input").val());
 }
 function txtcaltotalcost(val, str, el) {
