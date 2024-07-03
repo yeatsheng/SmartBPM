@@ -110,6 +110,22 @@ order by d003.empno
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
+    //public string GetAllUsersInStationA(Form106Data formData)
+    //{
+
+    //    //var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+    //    var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, true);//按照輸入順序簽核
+    //    List<string> Users = new List<string>();
+    //    if (!string.IsNullOrEmpty(Cosign))
+    //    {
+    //        Users = Cosign.Split(';').ToList();
+
+    //    }
+
+    //    var nextUser = string.Join(";", Users.ToArray());
+    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+    //    return nextUser;
+    //}
     public string GetAllUsersInStationA(Form106Data formData)
     {
 
@@ -119,14 +135,14 @@ order by d003.empno
         if (!string.IsNullOrEmpty(Cosign))
         {
             Users = Cosign.Split(';').ToList();
-
+            // JS比較負責業務會有重複寫入問題，排除重複並移除空值
+            Users = Users.Distinct().Where(user => !string.IsNullOrWhiteSpace(user)).ToList();
         }
 
         var nextUser = string.Join(";", Users.ToArray());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-
     /// <summary>
     /// 取得姓名(工號)資料
     /// </summary>
