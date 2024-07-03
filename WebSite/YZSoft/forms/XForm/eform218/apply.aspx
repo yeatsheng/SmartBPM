@@ -153,7 +153,7 @@
                             <%=PageLangs.Get("EForm218_RemitDept", "單筆")%>
                             </div>
                         <div class="col-6 ContentB">
-                              <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" ValueField="empno,empnamec,deptno,deptabbv" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
+                              <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" SearchField="empno,empnamec,deptno,deptabbv" ValueField="empno" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
                        <div class="col-2 ContentA AlignL">
                             <%=PageLangs.Get("EForm218_TempAmt", "金額")%>：
                            </div>
