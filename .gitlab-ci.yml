@@ -166,8 +166,7 @@ new stage publish:
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
-  script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
+  script:        
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP   
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
@@ -178,18 +177,12 @@ new stage publish:
     - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
     - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START    
-    - echo "==================================== process dll build ===================================="
-    - cd Topco.Process
-    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
-    - '& "$env:NUGET_PATH" restore'
-    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
-    - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
+    - IISReset /START        
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force  
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
     - $CurrentPath = Get-Location
