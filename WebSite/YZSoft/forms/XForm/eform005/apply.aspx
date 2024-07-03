@@ -29,7 +29,7 @@
 
         if (!uctApproveType.IsActive)
         {
-            //divApproveType.Visible = false;
+            divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
         uctApproveType.BindTable = masterTable;
