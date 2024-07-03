@@ -203,6 +203,7 @@ function ApplyShowUI() {
     $("#uceFormFileUpload_attAttachFiles span").show();
    
     $("#lblLogo").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM163CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblLogo").attr('download', $("#hidLogoFileName input").val());
     $("#lblLogo").text($("#hidLogoFileName input").val());
 }
 function txtcaltotalcost(val, str, el) {
@@ -347,6 +348,7 @@ function ApproveShowUI() {
         $("#PT_ROStar").hide();
     }
     $("#lblLogo").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM163CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblLogo").attr('download', $("#hidLogoFileName input").val());
     $("#lblLogo").text($("#hidLogoFileName input").val());
 }
 function ReplyOptionChange(val, str, el) {
