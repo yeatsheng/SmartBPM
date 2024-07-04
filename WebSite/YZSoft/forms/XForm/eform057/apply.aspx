@@ -341,7 +341,7 @@
                                 </div>
                                 <div class="col-10 ContentA AlignC" name="<%#Eval("Signuser") %>">
                                     <span runat="server" id="showRemark"><%#Eval("Comment") %></span>
-                                    <textarea runat="server" id="txtRemark" class="form-control w-100" onkeyup="changeComment(this);" />
+                                    <textarea runat="server" id="txtRemark" class="form-control w-100" onkeyup="changeComment(this);"><%#Eval("Comment") %></textarea>
                                 </div>
                             </div>
                         </ItemTemplate>
