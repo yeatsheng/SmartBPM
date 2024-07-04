@@ -2672,6 +2672,7 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = false;
             });
+
         }
         if (val == "3") {
 
@@ -2804,6 +2805,9 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
                 input.readOnly = true;
             });
+            //再將負責業務清空原先需等於1時所選值
+            document.getElementById('atcSalesman_txt_Text').value = '';
+            document.getElementById('atcSalesman_txt_Value').value = '';
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
             document.getElementById("atcFilerNo").style.display = "none";
@@ -5200,8 +5204,8 @@ function atcLegalEmpNoOnChange(e, row, text) {
 //20240605新增
 function atcSalesmanValue(data) { //atcSalesman
     debugger;
-    var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
-    var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
+    //var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
+    //var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
 
     var cosign = data.FormData.APP_EFORM_COSIGN;
     var frm106 = data['FormData']['FRM106'];
@@ -5210,18 +5214,49 @@ function atcSalesmanValue(data) { //atcSalesman
             return;
         }
     }
-    if (frm106['SalesmanEmpNo'] != '') {
-        //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
-        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) { 
+    //if (frm106['SalesmanEmpNo'] != '') {
+    //    //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+    //    if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+    //        let newData = {
+    //            CosignUser: frm106['SalesmanEmpNo'],
+    //            CosignUserName: frm106['SalesmanEmpName'],
+    //            RelationRowGuid: '',
+    //            RowPrimaryKeys: ''
+    //        };
+    //        data.FormData.APP_EFORM_COSIGN.push(newData);
+    //    }
+
+    //}
+
+    if (frm106['ContractRequirementId'] == "2") {//防止先選擇負責業務後再選取需求等於2，案號帶來的負責業務蓋不過去
+        var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
+        var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
+        if (tempSalesmanEmpNo != "") {
             let newData = {
-                CosignUser: frm106['SalesmanEmpNo'],
-                CosignUserName: frm106['SalesmanEmpName'],
+                CosignUser: tempSalesmanEmpNo,
+                CosignUserName: tempSalesmanEmpName,
                 RelationRowGuid: '',
                 RowPrimaryKeys: ''
             };
             data.FormData.APP_EFORM_COSIGN.push(newData);
         }
-        
+
+
+    }
+    else {
+        if (frm106['SalesmanEmpNo'] != '') {
+            //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+            if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+                let newData = {
+                    CosignUser: frm106['SalesmanEmpNo'],
+                    CosignUserName: frm106['SalesmanEmpName'],
+                    RelationRowGuid: '',
+                    RowPrimaryKeys: ''
+                };
+                data.FormData.APP_EFORM_COSIGN.push(newData);
+            }
+
+        }
     }
 
     ////需求等於2重撈 20240621取消重撈，塞值在撈取案號時發生
