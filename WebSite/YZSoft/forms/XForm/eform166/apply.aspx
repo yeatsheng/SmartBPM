@@ -124,8 +124,6 @@
             {
                 Patentdx2.Style["display"] = "block";
                 hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
-                //lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
-                //lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
             }
             else
             {
@@ -208,7 +206,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240703001"></script>
+    <script src="../../scripts/eForm/eform166.js?20240704"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
