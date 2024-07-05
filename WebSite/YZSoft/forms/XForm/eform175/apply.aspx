@@ -21,6 +21,8 @@
         var CoAbbv = LoginUser.CoAbbv;
         uceFormHeader.FormName = PageLangs.Get("eform175_FormName", "新產品(供應商)暨交易變更評鑑表");
 
+        //Title
+        #region 階段1(發起人)
         lblTitle1.InnerText = PageLangs.Get("eform175_Purpose", "階段1(發起人)");
         lblCocodeTitle.InnerText = PageLangs.Get("eform175_illustrate", "申請評鑑公司");
         lblCocodeName.Text = CoAbbv;
@@ -35,7 +37,8 @@
         rdoTradePatternOption2.Text = PageLangs.Get("eform095_ApplyType2", "佣金");
         rdoTradeOnceOption1.Text = PageLangs.Get("eform095_ApplyType1", "否");
         rdoTradeOnceOption2.Text = PageLangs.Get("eform095_ApplyType2", "是");
-
+         #endregion
+        #region 階段2(負責業務)
         lblTitle2.InnerText = PageLangs.Get("eform175_Purpose", "階段2(負責業務)");
         lblTitle2farther.InnerText = PageLangs.Get("eform175_Purpose", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. CSR回簽」");
         lblTitle2_1.InnerText = PageLangs.Get("eform175_Purpose", "供應商資訊");
@@ -45,7 +48,6 @@
         lblSupplierEmployeeNumberTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商員工人數");
         lblManufacturerName1Title.InnerText = PageLangs.Get("eform175_illustrate", "供應商若是代理商、經銷商。請填");
         lblManufacturerName2Title.InnerText = PageLangs.Get("eform175_illustrate", "製造商名稱");
-
         lblTitle2_2.InnerText = PageLangs.Get("eform175_Purpose", "產品資訊");
         lblProductNameTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品名稱");
         lblProductApplicationTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品用途");
@@ -66,22 +68,26 @@
         lblCSRfarther2.InnerText = PageLangs.Get("eform175_ApplyType1", "(網址，或相關訊息於附加檔案中新增)");
         lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "請回簽『企業社會責任宣言』(CSR宣言簽回並於附加檔案中新增)");
         lblCSRfarther4.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言 下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
-
+         #endregion
+        #region 階段3(品管中心)
         lblTitle3.InnerText = PageLangs.Get("eform175_Purpose", "階段3(品管中心)");
         lblEvalMemoTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估說明");
         lblDocIDsTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充評估文件");
         lblEvalOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充作業");
         rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType1", "無");
         rdoEvalOption2.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
-
+         #endregion
+        #region 階段4(負責業務)
         lblTitle4.InnerText = PageLangs.Get("eform175_Purpose", "階段4(負責業務)");
         lblSupplementaryDocTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充文件及說明");
-
+         #endregion
+        #region 階段5(品管中心)
         lblTitle5.InnerText = PageLangs.Get("eform175_Purpose", "階段5(品管中心)");
         lblInfoOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "資訊通知");
         rdoInfoOption1.Text = PageLangs.Get("eform175_ApplyType1", "無");
         rdoInfoOption2.Text = PageLangs.Get("eform175_ApplyType2", "評估資訊通知相關單位");
-
+         #endregion
+        #region 階段6(品管中心)
         lblTitle6.InnerText = PageLangs.Get("eform175_Purpose", "階段6(品管中心)");
         lblTitle6_1.InnerText = PageLangs.Get("eform175_Purpose", "評鑑結果及說明");
         lblEvalRecommendTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估建議");
@@ -96,29 +102,39 @@
         rdoAuditInterval2.Text = PageLangs.Get("eform175_ApplyType2", "半年");
         rdoAuditInterval3.Text = PageLangs.Get("eform175_ApplyType1", "一年");
         rdoAuditInterval4.Text = PageLangs.Get("eform175_ApplyType2", "不定期稽核");
+         #endregion
 
-        ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
-        txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
-        ddlEvalCate.Items.Add(new ListItem("",""));
-        ddlEvalCate.Items.Add(new ListItem("新供應商，導入新產品","1"));
-        ddlEvalCate.Items.Add(new ListItem("既有供應商，導入新產品","2"));
-        ddlEvalCate.Items.Add(new ListItem("既有產品類別，導入新供應商","3"));
-        ddlEvalCate.Items.Add(new ListItem("交易模式由佣金轉現品","4"));
-        ddlEvalCate.Items.Add(new ListItem("供應商停用後再重新啟用","5"));
-        ddlEvalCate.Items.Add(new ListItem("既有供應商新增交易據點(子公司,關係企業…)","6"));
-        ddlEvalCate.Items.Add(new ListItem("送樣測試再次評鑑","7"));
-        lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
-        txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
+        //資料綁定
+        #region 階段1(發起人)
+         ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
+         txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
+         txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
+         ddlEvalCate.Items.Add(new ListItem("",""));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "交易模式由佣金轉現品"),"4"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
+         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
+         lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
+         txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
 
+        #endregion
         rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
         rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
         rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
+        rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
+        rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
+
+        hidContractDemandOption1.Express = string.Format("javascript('ProdDvptStatus',{0})", rdoProdDvptStatus1.XDataBind);
+        hidContractDemandOption2.Express = string.Format("javascript('ProdDvptStatus',{0})", rdoProdDvptStatus2.XDataBind);
+   
+        
         hidContractDemandOption1.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption1.XDataBind);
         hidContractDemandOption2.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption2.XDataBind);
         hidContractDemandOption3.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption3.XDataBind);
 
-        rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
-        rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
         hidSupplierCSR1.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR1.XDataBind);
         hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
 
@@ -215,7 +231,7 @@
                             </div>
                              <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             <div id="EvalCateFarther" class="w100-btn d-none">
-                                <aspxform:XTextBox ID="txtEvalCate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25" />&nbsp;
+                                <aspxform:XTextBox ID="txtEvalCateFormId" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25" />&nbsp;
                                 <aspxform:XLabel ID="lblEvalCateExplanation" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -287,7 +303,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblSupplierNameTitle" runat="server" />
 
                         </div>
@@ -297,7 +313,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblSupplierCountryTitle" runat="server" />
 
                         </div>
@@ -305,7 +321,7 @@
                             <aspxform:XTextBox ID="txtSupplierCountry" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblSupplierCapitalTitle" runat="server" />
 
                         </div>
@@ -315,7 +331,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblSupplierEmployeeNumberTitle" runat="server" />
 
                         </div>
@@ -323,7 +339,7 @@
                             <aspxform:XTextBox ID="txtSupplierEmployeeNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                         <div class="col-2 Title bg-gray justify-content-start">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <div>
                             <label id="lblManufacturerName1Title" runat="server" />
                             <label id="lblManufacturerName2Title" runat="server" class="font-red"/>
@@ -340,7 +356,7 @@
                       </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblProductNameTitle" runat="server" />
 
                         </div>
@@ -350,7 +366,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblProductApplicationTitle" runat="server" />
 
                         </div>
@@ -360,7 +376,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblProductFeatureTitle" runat="server" />
 
                         </div>
@@ -370,7 +386,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblTargetCustomersTitle" runat="server" />
 
                         </div>
@@ -380,7 +396,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblTradingPatternTitle" runat="server" />
 
                         </div>
@@ -390,7 +406,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblContractDemandTitle" runat="server" />
 
                         </div>
@@ -413,7 +429,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
+                            <span class="font-red"></span>
                             <label id="lblSupplierCSRTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText AlignL">

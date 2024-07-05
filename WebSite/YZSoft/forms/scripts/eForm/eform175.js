@@ -1,4 +1,5 @@
 ﻿function applyDoTransaction(data) {
+    return false;
     if (!validation(data)) return false;
     TOPCO.tempData = data;
 
