@@ -37,6 +37,7 @@
         rdoTradePatternOption2.Text = PageLangs.Get("eform095_ApplyType2", "佣金");
         rdoTradeOnceOption1.Text = PageLangs.Get("eform095_ApplyType1", "否");
         rdoTradeOnceOption2.Text = PageLangs.Get("eform095_ApplyType2", "是");
+        lblTradeOnceRemark.InnerText = PageLangs.Get("eform095_ApplyType1", "請說明");
          #endregion
         #region 階段2(負責業務)
         lblTitle2.InnerText = PageLangs.Get("eform175_Purpose", "階段2(負責業務)");
@@ -106,6 +107,7 @@
 
         //資料綁定
         #region 階段1(發起人)
+            //--評鑑類型
          ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
          txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
          txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
@@ -118,19 +120,71 @@
          ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
          ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
          lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
-         txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
+         
+            //--產品開發現況
+         rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
+         rdoProdDvptStatus2.XDataBind = rdoProdDvptStatus2.GetBPMBindingString(masterTable);
+         hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
+         hidProdDvptStatusName.XDataBind = hidProdDvptStatusName.GetBPMBindingString(masterTable);
+            //--交易模式
+        rdoTradePatternOption1.XDataBind = rdoTradePatternOption1.GetBPMBindingString(masterTable);
+        rdoTradePatternOption2.XDataBind = rdoTradePatternOption2.GetBPMBindingString(masterTable);
+        hidTradePatternOption.XDataBind = hidTradePatternOption.GetBPMBindingString(masterTable);
+         //--一次性交易
+        rdoTradeOnceOption1.XDataBind = rdoTradeOnceOption1.GetBPMBindingString(masterTable);
+        rdoTradeOnceOption2.XDataBind = rdoTradeOnceOption2.GetBPMBindingString(masterTable);
+        hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
+        txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
 
+        atcSalesEmpno.XDataBindText = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpName");
+        atcSalesEmpno.XDataBindValue = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpno");
+        hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
+        hidSalesDeptName.XDataBind = hidSalesDeptName.GetBPMBindingString(masterTable);
         #endregion
+
+         #region 階段2
+            //--供應商名稱
+            txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
+            //--所在地國家
+            atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
+            atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
+            //--資本額
+            txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
+            //--供應商員工人數
+            txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
+            //--供應商若是代理商、經銷商的製造商名稱
+            txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
+            //--產品名稱
+            txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
+            //--產品用途
+            txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
+            //--產品特性
+            txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
+            //--產品特性
+            txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
+            //--交易流程
+            txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
+         #endregion
+        //偵測動作
+        txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
+
         rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
         rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
         rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
         rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
         rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
 
-        hidContractDemandOption1.Express = string.Format("javascript('ProdDvptStatus',{0})", rdoProdDvptStatus1.XDataBind);
-        hidContractDemandOption2.Express = string.Format("javascript('ProdDvptStatus',{0})", rdoProdDvptStatus2.XDataBind);
+        hidProdDvptStatus1.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus1.XDataBind);
+        hidProdDvptStatus2.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus2.XDataBind);
    
-        
+        hidTradePatternOption1.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption1.XDataBind);
+        hidTradePatternOption2.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption2.XDataBind);
+
+
+        hidTradeOnceOption1.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption1.XDataBind);
+        hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind);
+   
+
         hidContractDemandOption1.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption1.XDataBind);
         hidContractDemandOption2.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption2.XDataBind);
         hidContractDemandOption3.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption3.XDataBind);
@@ -140,6 +194,7 @@
 
          ChkBind(srv);//補充評估文件資料綁定
          Bind(srv);//負責業務資料綁定autoComplete
+        CountryBind(srv);//所在地國家資料綁定autoComplete
     }
  /// <summary>
  /// 補充評估文件資料繫結
@@ -157,6 +212,14 @@
      atcSalesEmpno.DataSource = srv.GetSalesEmpno(LoginUser.CoCode);
      atcSalesEmpno.DataBind();
  }
+/// <summary>
+/// 所在地國家資料繫結
+/// </summary>
+private void CountryBind(FRM175Service srv)
+{
+    atcSupplierCountry.DataSource = srv.GetSupplierCountry();
+    atcSupplierCountry.DataBind();
+}
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -171,7 +234,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240445445314445454533444147"></script>
+    <script src="../../scripts/eForm/eform175.js?20240445445351445444454244555454334444147"></script>
 
     <style>
         .radio-group {
@@ -264,9 +327,15 @@
                             <label id="lblTradeOnceOptionTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB align-items-center">
+                        <div class="col-10 ContentB BrText">
+                             <div class="w100-btn" style="margin: 1% 0 1% 0">
                             <aspxform:XRadioButton ID="rdoTradeOnceOption1" runat="server" />&nbsp;
                             <aspxform:XRadioButton ID="rdoTradeOnceOption2" runat="server" />
+                                 </div>
+                             <div id="TradeOnceFarther" class="w100-btn d-none">
+                                    <label id="lblTradeOnceRemark" runat="server"/>&nbsp;：&nbsp;
+                                    <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="w-75"   />
+                                 </div>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -285,7 +354,8 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
-         
+                                     <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                     <aspxform:XTextBox ID="hidSalesDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -318,7 +388,13 @@
 
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtSupplierCountry" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                             <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name"> <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
+                                  <Columns>
+                                      <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
+                                      <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
+                                  </Columns>
+                              </cc1:AutoComplete>
+                           
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red"></span>
@@ -419,7 +495,7 @@
                              <div id="DemandFarther1" class="col-12 tr-box AlignL d-none">
                                  <label id="lblContractDemandRemark1" runat="server" />
                                  <label id="lblContractDemandRemark2" runat="server"/>&nbsp;：&nbsp;
-                                 <aspxform:XTextBox ID="txtDoneContractDemandRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                                 <aspxform:XTextBox ID="txtContractDemandRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
                                  
                              </div>
                                 <div id="DemandFarther2" class="col-12 tr-box AlignL d-none">
@@ -579,9 +655,23 @@
                         </div>
                     </div>
 
+                    <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidProdDvptStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradePatternOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradePatternOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                    <aspxform:XTextBox ID="hidTradeOnceOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidTradeOnceOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                   
+                     <aspxform:XTextBox ID="hidContractDemand" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidContractDemandOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidContractDemandOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidContractDemandOption3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                      <aspxform:XTextBox ID="hidSupplierCSR1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidSupplierCSR2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -611,16 +701,20 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+           /* ApplyShowUI();*/
+            TOPCO.lockRejectForm();
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>

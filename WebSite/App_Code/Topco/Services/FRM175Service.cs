@@ -223,4 +223,17 @@ public class FRM175Service
 
         return dt;
     }
+    public DataTable GetSupplierCountry()
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var sql = string.Format(@"
+                          select country, (country_abbv || '　' || country_dsc) as country_name, country_abbv, country_dsc FROM dcd116 order by sort_level, country
+                                ");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
 }
