@@ -303,7 +303,7 @@ public class FRM022Service
         string Proj_Name = "FRM022";
         DataTable dt = new DataTable();
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
             {
                 try
                 {
