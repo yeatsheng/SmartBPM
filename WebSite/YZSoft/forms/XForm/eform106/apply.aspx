@@ -24,12 +24,12 @@
         {
             hfDataTid.Value = tid;
             if (!string.IsNullOrEmpty(pid))
-            { 
+            {
                 hfDataPid.Value = pid;
             }
             hfBpStation.Value = GetBPstation();
         }
-        
+
         lblALERTtitle.Text = PageLangs.Get("EForm106_ALERTtitle", "提醒：表單填寫問題請洽法務室");
 
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
@@ -584,7 +584,7 @@
             rblContractRequirementId.Enabled = true;
             //ucSelectCoSign.Visible = false;
             //ucSelectCoSign.ReadOnly = false;
-            
+
 
             if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
@@ -1008,7 +1008,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240702001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240702004"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
