@@ -99,11 +99,6 @@ public class eForm214 : YZServiceHandler
     /// <returns></returns>
     public DataTable GetActuallyHireDateSendForm(HttpContext context)
     {
-        //CoCode = cocode,
-        //ApplyEmpNo = applyEmpNo,
-        //ChildID = "",
-        //ActuallyHireDate = ""
-
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form214Data>();
         DataTable dt = new DataTable();

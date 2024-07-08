@@ -25,18 +25,7 @@ public class FRM214Service
         _logSrv = new LogService();
         _commonSrv = new CommonService();
     }
-    /// <summary>
-    /// 取得相關會簽人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationH(Form214Data formData)
-    {
-
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
-    }
+ 
     /// <summary>
     /// 取得A-階層主管
     /// </summary>
@@ -122,7 +111,7 @@ public class FRM214Service
     /// <param name="cocode"></param>
     /// <param name="applyEmpNo"></param>
     /// <returns></returns>
-    public DataTable GetActuallyHireDateSendForm(Form214Data formData)//,string cocode, string applyEmpNo,string actuallyHireDate,string ChildID)
+    public DataTable GetActuallyHireDateSendForm(Form214Data formData) 
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))

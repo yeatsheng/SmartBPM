@@ -17,14 +17,12 @@
     protected void Page_Load(object sender, EventArgs e)
     {
 
-        var masterTable = "FRM214";
         var d1Table = "FRM214_D1";
         uceFormHeader.FormName = PageLangs.Get("eform214_FormName", "育兒津貼申請單");
         hidFormName.Value = PageLangs.Get("eform214_FormName", "育兒津貼申請單");
 
         //明細表
         tableD1.SetGridAttr(d1Table, trHeaderCounts: 2, trCounts: 1);
-        //tableD1.SetGridAttr(d1Table );
         lblChildNameTitle.Text = PageLangs.Get("eform214_lblChildNameTitle", "兒童姓名");
         lblChildName.XDataBind = lblChildName.GetBPMBindingString(d1Table);
 
@@ -40,7 +38,7 @@
         lblAllowanceDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAllowanceDate.XDataBind);
 
         lblAllowanceTitle.Text = PageLangs.Get("eform214_lblAllowanceTitle", "建議補助金額");
-        lblAllowance.XDataBind = lblAllowance.GetBPMBindingString(d1Table);
+        lblAllowance.XDataBind = lblAllowance.GetBPMBindingString(d1Table); 
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
@@ -165,9 +163,7 @@
                             </tfoot>
                         </table>
 
-
                     </div>
-
 
 
                     <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
@@ -186,11 +182,7 @@
 
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
-
-
-
-
-
+                     
                 </div>
             </section>
             <footer>
@@ -199,7 +191,6 @@
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidActuallyHireDate" runat="server">
-                
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -216,7 +207,6 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                TOPCO.lockRejectForm();
                 validateMsg = {
                     txtChildNameValue: '<%= PageLangs.Get("eform214_validate_txtChildNameValue", "兒童姓名為必填！") %>',
 
@@ -224,8 +214,6 @@
                     txtChildIDErrorValue: '<%= PageLangs.Get("eform214_validate_txtChildIDErrorValue", "無效的身份證字號！") %>',
 
                     dtpChildBirthdayValue: '<%= PageLangs.Get("eform214_validate_dtpChildBirthdayValue", "出生年月日為必填！") %>',
-                    dtpAllowanceDateValue: '<%= PageLangs.Get("eform214_validate_dtpAllowanceDateValue", "津貼起算日為必填！") %>',
-
 
                     ChildAgeErrorValue: '<%= PageLangs.Get("eform214_validate_ChildAgeErrorValue", "兒童歲數未符合未滿6歲資格！") %>',
                     D1NullValue: '<%= PageLangs.Get("eform214_validate_D1NullValue", "請新增需申請的兒童資料！") %>',
@@ -233,6 +221,7 @@
 
                     uceFormFileUploadValue: '<%= PageLangs.Get("eform214_validate_uceFormFileUploadValue", "請附件提供戶口名簿影本！") %>',
 
+                    dtpAllowanceDateValue: '<%= PageLangs.Get("eform214_validate_dtpAllowanceDateValue", "津貼起算日為必填！") %>',
                     dtpAllowanceDateError1Value: '<%= PageLangs.Get("eform214_validate_dtpAllowanceDateError1Value", "津貼起算日不得小於2022/05/01！") %>',
                     dtpAllowanceDateError2Value: '<%= PageLangs.Get("eform214_validate_dtpAllowanceDateError2Value", "新生兒已逾60天申請，津貼起算日應於當月1日後起算！") %>',
 
@@ -243,10 +232,9 @@
                     Error2Value: '<%= PageLangs.Get("eform214_validate_txtAllowanceError2Value", "您申請資格未符合年資滿一年且4職等以上！") %>',
                 };
 
-                if (TOPCO.getUrlParams().did == undefined) {// 2024 test
+                if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) { 
                     agent.findGridFromTableName('', 'FRM214_D1').clearBlocks();
                 }
-
                 init();
 
 
