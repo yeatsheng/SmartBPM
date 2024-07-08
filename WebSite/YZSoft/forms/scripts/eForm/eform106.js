@@ -2595,12 +2595,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             document.getElementById("div_title2").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
+
+
             //debugger;
             ////document.getElementById("CaseNumber").innerHTML = $('#atcContractCode_txt_Text').val();
             //document.getElementById("CaseNumber").innerHTML = $('#atcContractCode_txt_Value').val();
-
-            //var val123 = $('#atcContractCode_txt_Value').val();
-            //var val333 = $('#atcFilerNo_txt_Text').val();
 
             document.getElementById("div_atcContractCode").style.display = "block";
             document.getElementById("atcContractCode").style.display = "block";
@@ -2648,6 +2647,12 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //});
         }
         if (val == "1") {
+            //草稿隱藏合約案號選項
+            document.getElementById("atcFilerNo").style.display = "none";
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("CaseNumber").style.display = "none";
+            document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
 
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();
@@ -2675,6 +2680,12 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
         }
         if (val == "3") {
+            //草稿隱藏合約案號選項
+            document.getElementById("atcFilerNo").style.display = "none";
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("CaseNumber").style.display = "none";
+            document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
 
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();

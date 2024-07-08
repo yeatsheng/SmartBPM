@@ -45,7 +45,7 @@ public class FRM106Service
             sql = string.Format(@"
                               select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
                               inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                              where estatus <> '3' and quitdate is null and (d003.cocode = '{1}' OR d003.cocode IN ('A', 'Z'))
+                              where  quitdate is null and (d003.cocode = '{1}' OR d003.cocode IN ('A', 'Z'))
                        order by d003.cocode,d003.deptno,d003.empno
         ", empno, cocode);
         }
@@ -53,7 +53,7 @@ public class FRM106Service
             sql = string.Format(@"
                                 select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno,d003.ext_no from dcd003$master d003　
                           inner join dcd002$master d002 on d002.status ='1' and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-                  where estatus <> '3' and quitdate is null and d003.cocode = '{1}'
+                  where  quitdate is null and d003.cocode = '{1}'
                        order by d003.cocode,d003.deptno,d003.empno
         ", empno, cocode);
         }
@@ -169,23 +169,24 @@ order by d003.empno
 
 
 
-    /// <summary>
-    /// 取得階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
+    ///// <summary>
+    ///// 取得階層主管的簽核資訊
+    ///// </summary>
+    ///// <param name="formData"></param>
+    ///// <param name="loginUser"></param>
+    ///// <returns></returns> 
     public string GetAllUsersInStationL(Form106Data formData)
     {
+        //如果申請人是SalesmanDeptNo的主管，那GetFoodChainAllUsers使用申請人去跑
 
         var bpChainId = "supers-6";//(部門主管)
         //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM106.SalesmanDeptNo, formData.FRM106.SalesmanEmpNo);
-
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
 
     }
+
 
 
     /// <summary>

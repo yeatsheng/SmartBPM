@@ -543,7 +543,8 @@
         {
             hfTempDataDid.Value = Request["did"].ToString();
             //div_ContractTarget.Style["display"] = "block";
-
+            var ContractRequirementId = formData.FRM106.ContractRequirementId;
+            PageInit(srv);//開啟草稿夾未顯示已選案號，重撈
         }
 
 
@@ -575,7 +576,7 @@
 
         if (bpStation.Equals("") && Request["tid"] == null)//新發單並且非退件
         {
-
+            
             var extnoVal = srv.GetExtNo(LoginUser.UserID,LoginUser.CoCode);
             txtSalesmanExtNo.Text = extnoVal;
 
@@ -1008,7 +1009,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240702004"></script>
+    <script src="../../scripts/eForm/eform106.js?20240708001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
