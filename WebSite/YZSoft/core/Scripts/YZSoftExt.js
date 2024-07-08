@@ -1654,6 +1654,12 @@ Ext.define('YZSoft.Ajax', {
 
                         if (config.failure) config.failure.call(config.scope || config, action);
 
+                        //AP錯誤訊息在後端已經完成置換，這邊不需要再額外做處理
+                        if (typeof (action.result['errorType']) === 'string' && action.result['errorType'] != '') {
+                            YZSoft.alert(action.result.errorMessage);
+                            return;
+                        }
+
                         Ext.Ajax.request({
                             method: 'Post',
                             disableCaching: true,
