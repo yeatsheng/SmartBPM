@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BPM.Client;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
@@ -25,7 +26,7 @@ public class FRM214Service
         _logSrv = new LogService();
         _commonSrv = new CommonService();
     }
- 
+
     /// <summary>
     /// 取得A-階層主管
     /// </summary>
@@ -111,19 +112,25 @@ public class FRM214Service
     /// <param name="cocode"></param>
     /// <param name="applyEmpNo"></param>
     /// <returns></returns>
-    public DataTable GetActuallyHireDateSendForm(Form214Data formData) 
+    public DataTable GetActuallyHireDateSendForm(Form214Data formData)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var childID = string.Format("{0}", string.Join("','", formData.FRM214_D1.Select(x => x.ChildID).ToList()));
+            var childID = string.Format("'{0}'", string.Join("','", formData.FRM214_D1.Select(x => x.ChildID).ToList()));
+            string RejectConditionBPM = "";
+            if (!string.IsNullOrEmpty(formData.FRM214.BPMFormState) && formData.FRM214.BPMFormState == "reject")
+            {
+                RejectConditionBPM = string.Format("and a.FormInstID<>@FormInstID");
+            }
             var sqlParams = new
             {
                 CoCode = formData.APP_EFORM_COMMON.Cocode,
                 ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo,
                 ActuallyHireDate = formData.FRM214.ActuallyHireDate,
-                ChildID = childID
+                FormInstID = formData.FRM214.FormInstID
             };
+
             var sql = string.Format(@"
                 with K2 as (
 	                select a.CoCode, a.ApplyDate, b.ChildName, b.ChildID  
@@ -132,7 +139,7 @@ public class FRM214Service
 	                where a.Status in ('RUNNING', 'FILED') and a.Action <> 'REJECT' 
 			                and a.CoCode =@CoCode and a.ApplyEmpno = @ApplyEmpNo 
 			                and a.ApplyDate > @ActuallyHireDate 
-			                and b.ChildID in (@ChildID)
+			                and b.ChildID in (@ChildID) 
                 ),
                 BPM as (
 	                select a.CoCode, d.ApplyDate, b.ChildName, b.ChildID  
@@ -143,12 +150,15 @@ public class FRM214Service
 	                where c.State in ('Running', 'Approved')
 			                and a.CoCode = @CoCode and d.ApplyEmpno = @ApplyEmpNo 
 			                and d.ApplyDate > @ActuallyHireDate 
-			                and b.ChildID in (@ChildID)
+			                and b.ChildID in (@ChildID) 
+                            @RejectConditionBPM
                 )
                 select * from K2
                 union all
                 select * from BPM
-                                    " );
+                                    ");
+            sql = sql.Replace("@ChildID", childID);
+            sql = sql.Replace("@RejectConditionBPM", RejectConditionBPM);
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
