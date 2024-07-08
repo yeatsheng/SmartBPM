@@ -15,131 +15,130 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFileDownload.ascx" TagName="ucFileDownload" TagPrefix="uc3" %>
 <script runat="server">
 
-            protected void Page_Load(object sender, EventArgs e)
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        var formData = GetFormData<Form166Data>();
+        var masterTable = "FRM166";
+        var d1Table = "FRM166_D1";
+        var srv = new FRM166Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "專利核駁處理單");
+        lblAttachTitle.InnerText = PageLangs.Get("eform166_NewCaseAppForm", "新案申請單");
+        lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_Applicant", "申請人");
+        lblNationNameTitle.InnerText = PageLangs.Get("eform166_Country", "國別");
+        lblNameTitle.InnerText = PageLangs.Get("eform166_Patentname", "專利名稱");
+        lblInventorTitle.InnerText = PageLangs.Get("eform166_Inventor", "發明人");
+        lblOwnerTitle.InnerText = PageLangs.Get("eform166_Owner", "所有權人");
+        lblManualNameTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "專利說明書");
+        lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
+        lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
+        lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
+        lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
+        lblPT_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
+        rdoReplyOption1.Text = PageLangs.Get("eform166_ReplyOption1", "放棄答辯，本申請案結案");
+        rdoReplyOption2.Text = PageLangs.Get("eform166_ReplyOption2", "同意答辯");
+        rdoReplyOption3.Text = PageLangs.Get("eform166_ReplyOption3", "由事務所提供進一步意見");
+        lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
+        lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
+        uctPT_AdminMemo.XDataBind = uctPT_AdminMemo.GetBPMBindingString(masterTable);
+        lblPT_ROCurrency.XDataBind = lblPT_ROCurrency.GetBPMBindingString(masterTable);
+        rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
+        rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
+        rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
+        hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
+        hidPT_ApplyEmpno.XDataBind = hidPT_ApplyEmpno.GetBPMBindingString(masterTable);
+        hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
+        hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);
+        hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
+        hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
+        hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
+        hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
+        hidPT_OfficalDocFileID.XDataBind = hidPT_OfficalDocFileID.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
+        txt2PT_ROofficialfee.XDataBind = txt2PT_ROofficialfee.GetBPMBindingString(d1Table);
+        txt2PT_ROagentfee.XDataBind = txt2PT_ROagentfee.GetBPMBindingString(d1Table);
+        txt2PT_ROofficefee.XDataBind = txt2PT_ROofficefee.GetBPMBindingString(d1Table);
+        txt2PT_ROotherfee.XDataBind = txt2PT_ROotherfee.GetBPMBindingString(d1Table);
+        hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
+        hidPT_ROofficialfee.XDataBind = hidPT_ROofficialfee.GetBPMBindingString(d1Table);
+        hidPT_ROagentfee.XDataBind = hidPT_ROagentfee.GetBPMBindingString(d1Table);
+        hidPT_ROofficefee.XDataBind = hidPT_ROofficefee.GetBPMBindingString(d1Table);
+        hidPT_ROotherfee.XDataBind = hidPT_ROotherfee.GetBPMBindingString(d1Table);
+        uctPT_ROother.XDataBind = uctPT_ROother.GetBPMBindingString(d1Table);
+        var CoCode = "";
+        var FormInstID = "";
+        var IPR_ID = "";
+        if (formData != null && formData.FRM166.AttachFRM165CoCode != "")
+        {
+            CoCode = formData.FRM166.AttachFRM165CoCode;
+            hidAttachFRM165CoCode.Text = CoCode;
+        }
+        if (formData != null && formData.FRM166.AttachFRM165 != "")
+        {
+            FormInstID = formData.FRM166.AttachFRM165;
+        }
+        if (formData != null && formData.FRM166.IPR_ID != "")
+        {
+            IPR_ID = formData.FRM166.IPR_ID;
+            hidIPR_ID.Text = IPR_ID;
+        }
+        if (formData != null && formData.FRM166.PT_OfficalDocFileID != "")
+        {
+            ucFileOfficalDownload.Fileid = formData.FRM166.PT_OfficalDocFileID;
+        }
+
+        var DB165 = srv.GetAttach(CoCode, FormInstID);
+        if (DB165.Rows.Count > 0)
+        {
+            var row = DB165.Rows[0];
+            hidFormUrl.Text = DB165.Rows[0]["FormUrl"].ToString();
+            hidFormName.Text = DB165.Rows[0]["FormName"].ToString();
+
+
+            lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
+            lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
+            lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
+            lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
+        }
+        var Patent165 = srv.GetPatent(CoCode, IPR_ID);
+        if (Patent165.Rows.Count > 0)
+        {
+            ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
+            if(ucFileDownload.Fileid=="")
             {
-                var formData = GetFormData<Form166Data>();
-                var masterTable = "FRM166";
-                var d1Table = "FRM166_D1";
-                var srv = new FRM166Service(_dbSrv);
-                uceFormHeader.FormName = PageLangs.Get("eform166_FormName", "專利核駁處理單");
-                lblAttachTitle.InnerText = PageLangs.Get("eform166_NewCaseAppForm", "新案申請單");
-                lblApplyEmpnoTitle.InnerText = PageLangs.Get("eform166_Applicant", "申請人");
-                lblNationNameTitle.InnerText = PageLangs.Get("eform166_Country", "國別");
-                lblNameTitle.InnerText = PageLangs.Get("eform166_Patentname", "專利名稱");
-                lblInventorTitle.InnerText = PageLangs.Get("eform166_Inventor", "發明人");
-                lblOwnerTitle.InnerText = PageLangs.Get("eform166_Owner", "所有權人");
-                lblManualNameTitle.InnerText = PageLangs.Get("eform166_Patent_Specification", "專利說明書");
-                lblApplyCaseNoTitle.InnerText = PageLangs.Get("eform166_ApplicationNumber", "申請案號");
-                lblOfficalDocNameTitle.InnerText = PageLangs.Get("eform166_Official_opinion_letter", "官方意見書");
-                lblAdminMemoTitle.InnerText = PageLangs.Get("eform166_Opinion", "意見");
-                lblROCurrencyTitle.InnerText = PageLangs.Get("eform166_Defense_Option_Currency", "答辯選項幣別");
-                lblPT_ROTitle.InnerText = PageLangs.Get("eform166_DefenseOptions", "答辯選項");
-                rdoReplyOption1.Text = PageLangs.Get("eform166_ReplyOption1", "放棄答辯，本申請案結案");
-                rdoReplyOption2.Text = PageLangs.Get("eform166_ReplyOption2", "同意答辯");
-                rdoReplyOption3.Text = PageLangs.Get("eform166_ReplyOption3", "由事務所提供進一步意見");
-                lblPT_ApplyEmpName.XDataBind = lblPT_ApplyEmpName.GetBPMBindingString(masterTable);
-                lblPT_ApplyCaseNo.XDataBind = lblPT_ApplyCaseNo.GetBPMBindingString(masterTable);
-                uctPT_AdminMemo.XDataBind = uctPT_AdminMemo.GetBPMBindingString(masterTable);
-                lblPT_ROCurrency.XDataBind = lblPT_ROCurrency.GetBPMBindingString(masterTable);
-                rdoReplyOption1.XDataBind = rdoReplyOption1.GetBPMBindingString(masterTable);
-                rdoReplyOption2.XDataBind = rdoReplyOption2.GetBPMBindingString(masterTable);
-                rdoReplyOption3.XDataBind = rdoReplyOption3.GetBPMBindingString(masterTable);
-                hidPT_ReplyOption.XDataBind = hidPT_ReplyOption.GetBPMBindingString(masterTable);
-                hidPT_ApplyEmpno.XDataBind = hidPT_ApplyEmpno.GetBPMBindingString(masterTable);
-                hidIPR_ID.XDataBind = hidIPR_ID.GetBPMBindingString(masterTable);
-                hidAttachFRM165CoCode.XDataBind = hidAttachFRM165CoCode.GetBPMBindingString(masterTable);  
-                hidPT_OfficalDocName.XDataBind = hidPT_OfficalDocName.GetBPMBindingString(masterTable);
-                hidFormUrl.XDataBind= hidFormUrl.GetBPMBindingString(masterTable);
-                hidFormName.XDataBind= hidFormName.GetBPMBindingString(masterTable);
-                hidFormUrl.HiddenExpress = string.Format("javascript('FormUrlShow',{0})", hidFormUrl.XDataBind);
-                hidPT_OfficalDocFileID.XDataBind = hidPT_OfficalDocFileID.GetBPMBindingString(masterTable);
+                Patentdx2.Style["display"] = "block";
+                hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
+            }
+            else
+            {
+                Patentdx1.Style["display"] = "block";
+            }
+        }
+        if (GetBPstation().Equals("A"))
+        {
+            hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
+            hidReplyOption2.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption2.XDataBind);
+            hidReplyOption3.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption3.XDataBind);
+        }
+        else
+        {
+            rdoReplyOption1.Enabled = false;
+            rdoReplyOption2.Enabled = false;
+            rdoReplyOption3.Enabled = false;
+        }
+        hidBpStation.Value = GetBPstation();
 
-                tableD1.SetGridAttr(d1Table);
-                txt2PT_ROtotalcost.XDataBind = txt2PT_ROtotalcost.GetBPMBindingString(d1Table);
-                txt2PT_ROofficialfee.XDataBind = txt2PT_ROofficialfee.GetBPMBindingString(d1Table);
-                txt2PT_ROagentfee.XDataBind = txt2PT_ROagentfee.GetBPMBindingString(d1Table);
-                txt2PT_ROofficefee.XDataBind = txt2PT_ROofficefee.GetBPMBindingString(d1Table);
-                txt2PT_ROotherfee.XDataBind = txt2PT_ROotherfee.GetBPMBindingString(d1Table);
-                hidPT_ROtotalcost.XDataBind = hidPT_ROtotalcost.GetBPMBindingString(d1Table);
-                hidPT_ROofficialfee.XDataBind = hidPT_ROofficialfee.GetBPMBindingString(d1Table);
-                hidPT_ROagentfee.XDataBind = hidPT_ROagentfee.GetBPMBindingString(d1Table);
-                hidPT_ROofficefee.XDataBind = hidPT_ROofficefee.GetBPMBindingString(d1Table);
-                hidPT_ROotherfee.XDataBind = hidPT_ROotherfee.GetBPMBindingString(d1Table);
-                uctPT_ROother.XDataBind = uctPT_ROother.GetBPMBindingString(d1Table);
-                var CoCode = "";
-                var FormInstID = "";
-                var IPR_ID = "";
-                if (formData != null && formData.FRM166.AttachFRM165CoCode != "")
-                {
-                    CoCode = formData.FRM166.AttachFRM165CoCode;
-                    hidAttachFRM165CoCode.Text = CoCode;
-                }
-                if (formData != null && formData.FRM166.AttachFRM165 != "")
-                {
-                    FormInstID = formData.FRM166.AttachFRM165;
-                }
-                if (formData != null && formData.FRM166.IPR_ID != "")
-                {
-                    IPR_ID = formData.FRM166.IPR_ID;
-                    hidIPR_ID.Text = IPR_ID;
-                }
-                 if (formData != null && formData.FRM166.PT_OfficalDocFileID != "")
-                {
-                    ucFileOfficalDownload.Fileid = formData.FRM166.PT_OfficalDocFileID;
-                }
+        if (hidBpStation.Value.Equals("B") || hidBpStation.Value.Equals("C"))
+        {
+            uceFormFileUpload.ReadOnly = false;
+        }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
 
-                var DB165 = srv.GetAttach(CoCode, FormInstID);
-                if (DB165.Rows.Count > 0)
-                {
-                    var row = DB165.Rows[0];
-                    hidFormUrl.Text = DB165.Rows[0]["FormUrl"].ToString();
-                    hidFormName.Text = DB165.Rows[0]["FormName"].ToString();
-
-
-                    lblNationName.Text = DB165.Rows[0]["NationName"].ToString();
-                    lblName.Text = DB165.Rows[0]["PT_Name"].ToString();
-                    lblInventor.Text = DB165.Rows[0]["PT_Inventor"].ToString();
-                    lblOwner.Text = DB165.Rows[0]["PT_Owner"].ToString();
-                }
-                  var Patent165 = srv.GetPatent(CoCode, IPR_ID);
-                     if (Patent165.Rows.Count > 0)
-                     {
-                         ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
-                         if(ucFileDownload.Fileid=="")
-                         {
-                             Patentdx2.Style["display"] = "block";
-                             lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
-                             lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
-                         }
-                         else
-                         {
-                             Patentdx1.Style["display"] = "block";
-                         }
-                     }
-                if (GetBPstation().Equals("A"))
-                {
-                    hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
-                    hidReplyOption2.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption2.XDataBind);
-                    hidReplyOption3.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption3.XDataBind);
-                }
-                else
-                {
-                    rdoReplyOption1.Enabled = false;
-                    rdoReplyOption2.Enabled = false;
-                    rdoReplyOption3.Enabled = false;
-                }
-                hidBpStation.Value = GetBPstation();
-
-                if (hidBpStation.Value.Equals("B") || hidBpStation.Value.Equals("C"))
-                {
-                        uceFormFileUpload.ReadOnly = false;
-                }
-                if (Request["pid"] == null)
-                {
-                    uceFormComment.Visible = false;
-                }
-
-            }       
+    }
 
 </script>
 <!DOCTYPE html>
@@ -155,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform166.js?20240606"></script>
+    <script src="../../scripts/eForm/eform166.js?20240704"></script>
 </head>
 <body>
     <form runat="server">
@@ -240,7 +239,7 @@
                                         <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                             </div>
                                         <div id="Patentdx2"  runat="server" style="display:none" >
-                                        <aspxform:XHyperLink ID="lblPatent" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                        <a ID="lblPatent" runat="server" Target="_blank" href="#"></a>
                                             </div>                                 
                                 </td>
                             </tr>
@@ -415,6 +414,7 @@
 
 
                     </div>
+                     <aspxform:XTextBox ID="hidPatentName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidPT_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
