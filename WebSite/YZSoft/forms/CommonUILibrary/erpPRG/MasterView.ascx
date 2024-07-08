@@ -67,57 +67,31 @@
         <asp:Label ID="lblAmt1" runat="server"></asp:Label>
         <asp:Label ID="lblAmt1_Value" runat="server" Visible="false"></asp:Label>
     </div>
-    <div class="col-4 ContentA AlignL"></div>
-</div>
-<div class="row TBborder">
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("InvoiceDeliveryAddress", "發票寄送地址") %></div>
-    <div class="col-10 ContentA AlignL">
-        <asp:Label ID="lblINV_ADDR" runat="server"></asp:Label>
-    </div>
-</div>
-<div class="row TBborder">
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("ReceivingStaff", "執收人") %></div>
-    <div class="col-2 ContentA AlignL">
-        <asp:Label ID="lblINV_EMPNO" runat="server"></asp:Label>
-    </div>
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("Receiving", "執收") %></div>
-    <div class="col-2 ContentA AlignL">
-        <asp:Label ID="lblINV_TEL" runat="server"></asp:Label>
-    </div>
-    <div class="col-4 ContentA AlignL"></div>
-</div>
-<div class="row TBborder">
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("DeliveryAddress", "送貨地址") %></div>
-    <div class="col-10 ContentA AlignL">
-        <asp:Label ID="lblCHECK_ADDR" runat="server"></asp:Label>
-    </div>
-</div>
-<div class="row TBborder">
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("SupervisingAndAcceptingPerson", "監造驗收人") %></div>
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("SupervisingAndAcceptingPerson", "驗收人") %></div>
     <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblCHECK_EMPNO" runat="server"></asp:Label>
     </div>
-    <div class="col-2 Title bg-gray"><%= PageLangs.Get("SupervisionAndAcceptance", "監造驗收") %></div>
-    <div class="col-2 ContentA AlignL">
-        <asp:Label ID="lblCHECK_TEL" runat="server"></asp:Label>
-    </div>
-    <div class="col-4 ContentA AlignL"></div>
 </div>
 <div class="row TBborder">
     <div class="col-2 Title bg-gray"><%= PageLangs.Get("ProjNo", "專案編號") %></div>
-    <div class="col-10 ContentA AlignL">
+    <div class="col-2 ContentA AlignL">
         <asp:Label ID="lblPROJ_NAME" runat="server"></asp:Label>
     </div>
+    <div class="col-2 Title bg-gray"><%= PageLangs.Get("OSHChecklist", "安全衛生審查表") %></div>
+    <div class="col-2 ContentA AlignL">
+        <asp:Label ID="lblCHECKLIST" runat="server"></asp:Label>
+    </div>
+    <div class="col-4 ContentA AlignL"></div>
 </div>
 <br />
 <div class="row TBborder">
     <div class="col-12 Title bg-gray LineR"><%= PageLangs.Get("MaterialInfo", "料件資訊") %></div>
 </div>
 <table class="table table-bordered">
-    <thead class="table-warning">
+    <thead class="table-active">
         <tr>
             <th class="align-middle" rowspan="2"><%= PageLangs.Get("DocSeq", "項次") %></th>
-            <th class=""><%= PageLangs.Get("ReferenceManufacturer", "參考廠商") %></th>
+            <th class=""><%= PageLangs.Get("ReferenceSuno", "參考供應商") %></th>
             <th class="" colspan="2"><%= PageLangs.Get("MaterialNo", "料件編號") %></th>
             <th class="" colspan="2"><%= PageLangs.Get("ProductName", "品名") %></th>
             <th class="align-middle" rowspan="2"><%= PageLangs.Get("Spec", "規格") %></th>
