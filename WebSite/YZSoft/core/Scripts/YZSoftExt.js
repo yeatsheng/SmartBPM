@@ -1729,6 +1729,20 @@ Ext.define('YZSoft.Ajax', {
 
                     errorMessage = Ext.String.format(RS.$('All_Ajax_HttpFail_Msg'), config.url) + (response.status == 404 ? response.statusText : (response.responseText || ''));
 
+                    Ext.Ajax.request({
+                        method: 'Post',
+                        disableCaching: true,
+                        url: YZSoft.$url('YZSoft/forms/Handlers/Shared.ashx'),
+                        params: {
+                            method: 'SendLog'
+                        },
+                        jsonData: {
+                            Level: 'Warning',
+                            Message: errorMessage,
+                        }
+                    });
+
+                    errorMessage = RS.$('All_Ajax_HttpFail_Msg_1');
                     if (config.exception) {
                         YZSoft.alert(errorMessage, function () {
                             action = {
