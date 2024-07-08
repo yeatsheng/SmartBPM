@@ -98,11 +98,11 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
         try
         {
             string method = request.GetString("Method");
-            
+
             if (method.Contains(",")) method = HttpUtility.ParseQueryString(context.Request.Url.Query).Get("Method");//當傳遞過來的資料有重複的變數時，以url params為主
 
             if (method.Contains(",")) method = HttpUtility.ParseQueryString(context.Request.Url.Query).Get("Method");//當傳遞過來的資料有重複的變數時，以url params為主
-          
+
             if (!YZNameChecker.IsValidMethodName(method))
                 throw new Exception("Invalid method name");
 
@@ -191,10 +191,23 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
                     if (expDic != null)
                     {
-                        var hasKey = expDic.ContainsKey(bpmExpType);
-
-                        if (hasKey) errorMessage = expDic[bpmExpType];
-                        if (!hasKey) _logSrv.Log(LogLevel.Information, string.Format("BPMException沒有對應的訊息代號設定：{0}", bpmExpType));
+                        switch (expDic.ContainsKey(bpmExpType))
+                        {
+                            case true:
+                                errorMessage = expDic[bpmExpType];
+                                break;
+                            default:
+                                var langDic = _commSrv.GetLangText(loginUser.UserID, loginUser.UserPwd, query);
+                                if (langDic != null && langDic.ContainsKey(bpmExpType))
+                                {
+                                    cache.Remove(cacheKey);
+                                    cache.Insert(cacheKey, _commSrv.GetLangText(loginUser.UserID, loginUser.UserPwd, query), null, DateTime.Now.AddMinutes(10), Cache.NoSlidingExpiration);
+                                    errorMessage = langDic[bpmExpType];
+                                    break;
+                                }
+                                _logSrv.Log(LogLevel.Warning, string.Format("BPMException沒有設定AP對應的替換訊息代號設定：{0}", bpmExpType));
+                                break;
+                        }
                     }
                 }
             }
@@ -344,7 +357,7 @@ public class YZServiceHandler : IHttpHandler, IRequiresSessionState
 
         result = result.Split('-').FirstOrDefault();
 
-        if(string.IsNullOrEmpty(result)) return string.Empty;
+        if (string.IsNullOrEmpty(result)) return string.Empty;
 
         return result.Trim();
     }

@@ -884,13 +884,14 @@ Ext.define('YZSoft.Enum', {
                 break;
             case 'native':
                 var errmsg = Ext.String.format(RS.$('All_JSErr_Msg'), this.msg, this.url, this.line);
-                //YZSoft.alert(errmsg);有的時候顯不出來，比如在流程庫界面加一句錯誤的代碼
+                var altErrmsg = RS.$('All_JSErr_Msg_Cust');
 
                 //置換JS錯誤訊息提示內容
                 var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
-                $topco.log($topco.LogLevel.Warning, errmsg);
+                $topco.log($topco.LogLevel.Warning, Ext.String.format('替換訊息:{0}\n系統訊息:{1}', altErrmsg, errmsg));
+                errmsg = altErrmsg;
 
-                alert(RS.$('All_JSErr_Msg_Cust'));
+                alert(errmsg);
 
                 break;
             default:
@@ -1669,13 +1670,7 @@ Ext.define('YZSoft.Ajax', {
                             },
                             jsonData: {
                                 Level: 'Warning',
-                                Message: action.result.errorMessage,
-                            },
-                            success: function (response) {
-                                //YZSoft.alert(RS.$('APPLY_FAIL_CUST_ERRORMESSAGE'));
-                            },
-                            failure: function (response) {
-                                //YZSoft.alert(action.result.errorMessage);
+                                Message: Ext.String.format('替換訊息:{0}\n系統訊息:{1}', '同系統訊息', action.result.errorMessage),
                             }
                         });
 
@@ -1727,6 +1722,7 @@ Ext.define('YZSoft.Ajax', {
                     if (config.requestend)
                         config.requestend.call(config.scope || config);
 
+                    var altErrorMessage = RS.$('All_Ajax_HttpFail_Msg_1');
                     errorMessage = Ext.String.format(RS.$('All_Ajax_HttpFail_Msg'), config.url) + (response.status == 404 ? response.statusText : (response.responseText || ''));
 
                     Ext.Ajax.request({
@@ -1738,11 +1734,11 @@ Ext.define('YZSoft.Ajax', {
                         },
                         jsonData: {
                             Level: 'Warning',
-                            Message: errorMessage,
+                            Message: Ext.String.format('替換訊息:{0}\n系統訊息:{1}', altErrorMessage, errorMessage),
                         }
                     });
 
-                    errorMessage = RS.$('All_Ajax_HttpFail_Msg_1');
+                    errorMessage = altErrorMessage;
                     if (config.exception) {
                         YZSoft.alert(errorMessage, function () {
                             action = {
