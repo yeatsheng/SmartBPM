@@ -16,6 +16,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
         var masterTable = "FRM106";
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
