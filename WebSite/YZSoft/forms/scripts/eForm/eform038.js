@@ -191,7 +191,7 @@ function getAppendMBOItemHtml(face, itemSeq) {
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
     mboHtml += '               <tr>';
-    mboHtml += '                    <td class="tg-0pky bg-' + colorClass + ' Tb-middle" rowspan="2" name="docSeq">' + itemSeq + '<span class="hidden" name="objType">0</span></td>';
+    mboHtml += '                    <td class="tg-0pky bg-' + colorClass + ' Tb-middle" rowspan="2"><span name="docSeq>"' + itemSeq + '</span><span class="hidden" name="objType">0</span></td>';
     mboHtml += '                    <td class="tg-0pky"><textarea rows="3" cols="20" name="objDes" maxLength="400"></textarea></td>';
     mboHtml += '                    <td class="tg-0pky">' + ddlKPINo + txtKPIdes + '</td>';
     mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><input class="TitleInput" name="sWeight" onkeyup="checkInt(this);sWeightChange();" />%</td>';
@@ -274,7 +274,7 @@ function getAppendMBOItemHtmlWithMBOData(face, itemSeq, mboItem) {
     mboHtml += '          </thead>';
     mboHtml += '          <tbody>';
     mboHtml += '               <tr class="bg-white">';
-    mboHtml += '                    <td class="tg-0pky bg-' + colorClass + ' Tb-middle" rowspan="2" name="docSeq">' + itemSeq + '<span class="hidden" name="objType">' + (mboItem.obj_type != null ? mboItem.obj_type : "") + '</span></td>';
+    mboHtml += '                    <td class="tg-0pky bg-' + colorClass + ' Tb-middle" rowspan="2"<span name="docSeq>"' + itemSeq + '</span><span class="hidden" name="objType">' + (mboItem.obj_type != null ? mboItem.obj_type : "0") + '</span></td>';
     mboHtml += '                    <td class="tg-0pky"><textarea rows="3" cols="20" name="objDes" ' + isReadonly + '>' + (mboItem.Obj_des != null ? mboItem.Obj_des : "") + '</textarea></td>';
     mboHtml += '                    <td class="tg-0pky">' + ddlKPINo + txtKPIdes + '</td>';
     mboHtml += '                    <td class="tg-0pky Tb-middle" rowspan="2"><input class="TitleInput" name="sWeight" value="' + mboItem.s_weight + '" ' + isReadonly + ' onkeyup="checkInt(this);sWeightChange();" />%</td>';
