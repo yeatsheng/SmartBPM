@@ -158,7 +158,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
-                                <asp:ListItem Value="9" Text="登入印鑑"></asp:ListItem>
+                                <asp:ListItem Value="9" Text="登錄印鑑"></asp:ListItem>
                                     <asp:ListItem Value="16" Text="公文條戳"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidSealType" runat="server" HiddenInput="true"></aspxform:XTextBox>
