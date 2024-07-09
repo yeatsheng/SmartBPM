@@ -64,7 +64,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform214.js?20240702001"></script>
+    <script src="../../scripts/eForm/eform214.js?20240702003"></script>
 </head>
 <body>
     <form runat="server">
@@ -228,8 +228,8 @@
                     txtAllowanceError1Value: '<%= PageLangs.Get("eform214_validate_txtAllowanceError1Value", "建議補助金額為必填！") %>',
                     txtAllowanceError2Value: '<%= PageLangs.Get("eform214_validate_txtAllowanceError2Value", "建議補助金額只允許輸入數字！") %>',
 
-                    Error1Value: '<%= PageLangs.Get("eform214_validate_txtAllowanceError2Value", "棒球隊請洽人事處理！") %>',
-                    Error2Value: '<%= PageLangs.Get("eform214_validate_txtAllowanceError2Value", "您申請資格未符合年資滿一年且4職等以上！") %>',
+                    PermissionsError1Value: '<%= PageLangs.Get("eform214_validate_PermissionsError1Value", "棒球隊請洽人事處理！") %>',
+                    PermissionsError2Value: '<%= PageLangs.Get("eform214_validate_PermissionsError2Value", "您申請資格未符合年資滿一年且4職等以上！") %>',
                 };
 
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) { 

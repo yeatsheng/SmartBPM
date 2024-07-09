@@ -67,7 +67,6 @@ public class eForm214 : YZServiceHandler
                 result.HRAdmin1No = _frmSrv.GetAllUsersInStationE(formData);
                 break;
             case "E":
-                result.HRAdmin1No = _frmSrv.GetAllUsersInStationE(formData);
                 break;
             case "FINISH":
                 break;

@@ -70,6 +70,13 @@ function validation(data) {
     var frm214_D1 = data['FormData']['FRM214_D1'];
     var $frm214_D1Count = frm214_D1.length;
 
+    $("div[id=lblChildNameTitle]").find('span').removeClass('font-red');
+    $("div[id=lblChildIDTitle]").find('span').removeClass('font-red');
+    $("div[id=lblChildBirthdayTitle]").find('span').removeClass('font-red');
+
+    $("div[id=lblAllowanceDateTitle]").find('span').removeClass('font-red');
+    $("div[id=lblAllowanceTitle]").find('span').removeClass('font-red');
+    $('#divFormFileUpload .Title').removeClass('font-red');
     var files = TOPCO.getUploadFiles().map(function (file) {
         return file.fileid;
     });
@@ -77,7 +84,6 @@ function validation(data) {
     if ([''].some(value => $('#hidBpStation').val() == value) && $frm214_D1Count == 0) {//請新增需申請的兒童資料！
         msg += (validateMsg['D1NullValue'] + '\n');
         result = false;
-        $("div[id=lblChildBirthdayTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (validationD1(data) != '') {//檢核資產細目
@@ -154,11 +160,15 @@ function validationD1(data) {
             msg += (validateMsg['dtpAllowanceDateValue'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && (ConvertYYYYMMDD($AllowanceDate) < ConvertYYYYMMDD('2022/05/01'))) {//津貼起算日不得小於2022/05/01！ 2024 test
+        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && (getCompareDate(ConvertYYYYMMDD($AllowanceDate), ConvertYYYYMMDD('2022/05/01')))) {//津貼起算日不得小於2022/05/01！ 2024 test
             msg += (validateMsg['dtpAllowanceDateError1Value'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && (ConvertYYYYMMDD($maxChildBirthday) < ConvertYYYYMMDD($ApplyDate)) && ConvertYYYYMMDD($AllowanceDate) < ConvertYYYYMMDD($minMonthDay)) {//新生兒已逾60天申請，津貼起算日應於當月1日後起算！ 2024 test
+        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) &&
+            getCompareDate(ConvertYYYYMMDD($maxChildBirthday), ConvertYYYYMMDD($ApplyDate)//+2birthday< appplyDate 	兒童出生日+2個月小於申請日
+            ) &&
+            getCompareDate(ConvertYYYYMMDD($AllowanceDate), ConvertYYYYMMDD($minMonthDay))//津貼起算日小於當月1號
+        ) {//新生兒已逾60天申請，津貼起算日應於當月1日後起算！ 2024 test
             msg += (validateMsg['dtpAllowanceDateError2Value'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -242,14 +252,7 @@ function IsNaN(val, str, el) {
     return false;
 }
 
-////格式化日期字串為yyyy/MM/dd
-function formatInputDate(date) {
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
 
-    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
-}
 
 function GetFormatDate(val, stre, el) {
     $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
@@ -261,11 +264,10 @@ function init() {
     if ([''].some(value => $('#hidBpStation').val() == value)) {
 
         if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00281') {
-            console.log(validateMsg['Error1Value']);//棒球隊請洽人事處理！
-            checkType = confirm(validateMsg['Error1Value']);
-            //if (!checkType) return false;
-            //window.open('', '_self').close();
-            //window.close();
+            console.log(validateMsg['PermissionsError1Value']);//棒球隊請洽人事處理！
+            TOPCO.OrigAlert(validateMsg['PermissionsError1Value']);//棒球隊請洽人事處理！
+            window.open('', '_self').close();
+            window.close();
         } else {
             var APIPostData = { CoCode: YZSoft.LoginUser.CoCode, ApplyEmpNo: YZSoft.LoginUser.Account };
             var dbData = TOPCO.ajax('../../Handlers/eForm214.ashx?method=GetActuallyHireDate', APIPostData);
@@ -274,12 +276,15 @@ function init() {
                 var DClass = dbData[0]['DCLASS'];
                 $('#hidActuallyHireDate').val(ActuallyHireDate);//您申請資格未符合年資滿一年且4職等以上
 
-                if (!((ConvertYYYYMMDD(ActuallyHireDate) - ConvertYYYYMMDD(new Date())) > 364 && (DClass > 4))) {
-                    console.log(validateMsg['Error2Value']);
-                    checkType = confirm(validateMsg['Error2Value']);//您申請資格未符合年資滿一年且4職等以上
-                    //if (!checkType) return false;
-                    //window.open('', '_self').close();
-                    //window.close();
+                console.log('年資(天):' + getSeniority(ConvertYYYYMMDD(ActuallyHireDate), ConvertYYYYMMDD(new Date())))
+                console.log('職等:' + DClass)
+                console.log(ConvertYYYYMMDD(new Date()));
+                if (!((getSeniority(ConvertYYYYMMDD(ActuallyHireDate), ConvertYYYYMMDD(new Date())) > 364) && (DClass >= 4))) {
+
+                    console.log(validateMsg['PermissionsError2Value']);
+                    TOPCO.OrigAlert(validateMsg['PermissionsError2Value']);//您申請資格未符合年資滿一年且4職等以上
+                    window.open('', '_self').close();
+                    window.close();
                 }
 
             }
@@ -299,7 +304,7 @@ function init() {
                     var $ChildBirthday = new Date(frm214_D1.Rows[i].ChildBirthday);
                     //	兒童出生日 + 2個月小於申請日時，預設為當月1日, 否則預設同出生年月日
                     $($('#dtpAllowanceDate input')[i]).val(formatInputDate($ChildBirthday));
-                    if (ConvertYYYYMMDD(getMaxChildBirthday($ChildBirthday)) < new Date($ApplyDate)) $($('#dtpAllowanceDate input')[i]).val(formatInputDate($minMonthDay));
+                    if (getCompareDate(ConvertYYYYMMDD(getMaxChildBirthday($ChildBirthday)), ConvertYYYYMMDD($ApplyDate))) $($('#dtpAllowanceDate input')[i]).val(formatInputDate($minMonthDay));
 
                     //	B - 人事承辦關卡 / C - 人事承辦關卡：顯示可供輸入，TextBox，預設值為5,000
                     if (frm214_D1.Rows[i].Allowance != null && frm214_D1.Rows[i].Allowance == '') $($('#txtAllowance input')[i]).val(5000);
@@ -340,23 +345,7 @@ function delD1Row(obj) {
     //delCount++;
 }
 
-//轉換日期yyyyMMdd
-function ConvertYYYYMMDD(date) {
-    date = new Date(date);
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
 
-    return new Date(year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day));
-
-}
-
-//取得生日+2個月
-function getMaxChildBirthday(date) {
-    var d1 = new Date(date)
-    d1 = d1.getFullYear() + '/' + (d1.getMonth() + 1 + 2) + '/' + d1.getDate();
-    return d1;
-}
 
 // 驗證台灣身份證
 function ValidateID(ID) {
@@ -394,4 +383,63 @@ function getChildAge(date1, date2) {
     var differenceDay = (date2utc - date1utc) / day;
     console.log(differenceDay / 365);
     return differenceDay / 365;
+}
+
+//計算年資的JS函式
+function getSeniority(date1, date2) {
+    const date1utc = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
+    const date2utc = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
+    day = 1000 * 60 * 60 * 24;
+    var differenceDay = (date2utc - date1utc) / day;
+    return differenceDay;// 365;
+}
+
+////格式化日期字串為yyyy/MM/dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+//轉換日期yyyyMMdd
+//return yyyy/MM/dd Date
+function ConvertYYYYMMDD(date) {
+    date = new Date(date);
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return new Date(year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day));
+
+}
+
+//取得生日+2個月
+function getMaxChildBirthday(date) {
+    var d1 = new Date(date)
+    const date1utc = Date.UTC(d1.getFullYear(), (d1.getMonth() + 2), d1.getDate());
+    return date1utc;
+}
+
+//比較日期
+function getCompareDate(date1, date2) {
+    const date1utc = Date.UTC(date1.getFullYear(), date1.getMonth(), date1.getDate());
+    const date2utc = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
+    var result = false;
+    if (date1utc < date2utc) result = true;
+    return result;
+}
+
+//檢查建議補助金額
+function checkAllowance(target) {
+    var AllowanceList = $('tr[name="trD1"').find('#txtAllowance input');
+    if (AllowanceList != null) {
+        for (var i = 0; i < AllowanceList.length; i++) {
+            if (isNaN($(AllowanceList[i]).val())) {
+                alert(validateMsg['txtAllowanceError2Value'] + '\n');
+                $("div[id=lblAllowanceTitle]").find('span').addClass('font-red');
+                return;
+            }
+        }
+    }
 }

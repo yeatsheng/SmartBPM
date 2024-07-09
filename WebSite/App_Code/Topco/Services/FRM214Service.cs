@@ -86,9 +86,8 @@ public class FRM214Service
     public DataTable GetActuallyHireDate(string cocode, string applyEmpNo)
     {
         DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
-            var dblinkInfo = _commonSrv.GetDbLink(cocode);
             var sqlParams = new
             {
                 CoCode = cocode,
@@ -97,9 +96,9 @@ public class FRM214Service
             var sql = string.Format(@"
                 SELECT to_char(to_date(hiredate,'yyyyMMdd') - startyear,'yyyy/MM/dd') AS ActuallyHireDate, 
                            grp_hiredate, hiredate, startyear, dclass 
-                FROM {0}.dcd003@{1} 
+                FROM dcd003
                 WHERE cocode =:CoCode AND empno =:ApplyEmpNo and estatus<>'3'
-                                    ", dblinkInfo.DBUSER, dblinkInfo.DBLINK);
+                                    ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
 
