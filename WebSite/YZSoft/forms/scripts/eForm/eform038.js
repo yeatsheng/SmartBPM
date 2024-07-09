@@ -144,7 +144,7 @@ function refreshIndex(table, face) {
     for (var i = 0; i < table.find('div[name=MBOItem]').length; i++) {
         let newIdx = parseInt(i) + 1;
         table.find('div[name=MBOItem]').eq(i).attr('id', 'mboItem' + face + '_' + newIdx);
-        table.find('div[name=MBOItem]').eq(i).find('td[name=docSeq]').html(newIdx);
+        table.find('div[name=MBOItem]').eq(i).find('span[name=docSeq]').html(newIdx);
         table.find('div[name=MBOItem]').eq(i).find('a[name=delMBO]').attr('onclick', 'deleteMBOItem("' + face + '","' + newIdx + '")');
     }
 }
