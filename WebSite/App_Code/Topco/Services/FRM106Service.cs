@@ -177,15 +177,51 @@ order by d003.empno
     ///// <returns></returns> 
     public string GetAllUsersInStationL(Form106Data formData)
     {
-        //如果申請人是SalesmanDeptNo的主管，那GetFoodChainAllUsers使用申請人去跑
+        var bpChainId = "supers-6"; // 部門主管
 
-        var bpChainId = "supers-6";//(部門主管)
-        //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM106.SalesmanDeptNo, formData.FRM106.SalesmanEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        // 獲取第一個列表
+        var nextUsers1 = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM106.SalesmanDeptNo, formData.FRM106.SalesmanEmpNo);
+
+        if (string.IsNullOrEmpty(nextUsers1)) return string.Empty;
+
+        // 將 nextUsers1 轉換為列表
+        var nextUsersList = nextUsers1.Split(';').ToList();
+
+        // 檢查 ApplyEmpNo 是否在 nextUsers 裡
+        if (nextUsersList.Contains(formData.APP_EFORM_COMMON.ApplyEmpNo))
+        {
+            // 獲取第二個列表
+            var nextUsers2 = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            if (!string.IsNullOrEmpty(nextUsers2))
+            {
+                // 將 nextUsers2 轉換為列表
+                var nextUsersList2 = nextUsers2.Split(';').ToList();
+
+                // 合併兩個列表並去除重複
+                nextUsersList = nextUsersList.Concat(nextUsersList2).Distinct().ToList();
+            }
+        }
+
+        // 將合併後的列表轉換回字串
+        var nextUsers = string.Join(";", nextUsersList);
+
         return nextUsers;
-
     }
+
+
+
+
+    //public string GetAllUsersInStationL(Form106Data formData)
+    //{
+    //    //如果申請人是SalesmanDeptNo的主管，那GetFoodChainAllUsers使用申請人去跑
+
+    //    var bpChainId = "supers-3";//(部門主管)
+    //    //var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.FRM106.SalesmanDeptNo, formData.FRM106.SalesmanEmpNo);
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+    //    return nextUsers;
+
+    //}
 
 
 
