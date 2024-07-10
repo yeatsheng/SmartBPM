@@ -1,10 +1,13 @@
 ﻿using BPM.Client;
 using Newtonsoft.Json;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Caching;
 using System.Web.Security;
 using System.Xml;
 using Topco.DAL.Services.DB;
@@ -277,6 +280,17 @@ public class BPMService
             }
         }
 
+        #region 莫名其妙的BPM，bool的欄位有時候會給true/false，有時候給0/1
+        XmlNode nodeIsCosignByAdd = null;
+        if (doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd").Count > 0) nodeIsCosignByAdd = doc.SelectNodes("FormData/APP_EFORM_COMMON/IsCosignByAdd")[0];
+        if (nodeIsCosignByAdd != null && !string.IsNullOrEmpty(nodeIsCosignByAdd.InnerText))
+        {
+            var IsCosignByAdd = false;
+            bool.TryParse(nodeIsCosignByAdd.InnerText, out IsCosignByAdd);
+            nodeIsCosignByAdd.InnerText = Convert.ToString(IsCosignByAdd).ToLower();
+        }
+        #endregion
+
         var json = JsonConvert.SerializeXmlNode(doc);
         if (json.Contains("FormData"))
         {
@@ -298,6 +312,7 @@ public class BPMService
     {
         if (string.IsNullOrEmpty(tid)) return string.Empty;
 
+        _logSrv.Log(LogLevel.Information, string.Format("開始 GetJsonFormData:{0}", tid));
         var json = string.Empty;
         var props = typeof(T).GetProperties();
         var sql = "select * from {0} where TaskID = @TaskID";
@@ -311,7 +326,9 @@ public class BPMService
                 var propName = prop.Name;
                 var propTypeName = prop.PropertyType.Name;
                 var qSql = string.Format(sql, propName);
+                _logSrv.Log(LogLevel.Information, string.Format("開始抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var data = ee.Query<dynamic>(qSql, sqlParams);
+                _logSrv.Log(LogLevel.Information, string.Format("結束抓取資訊 GetJsonFormData:{0} {1}", tid, propName));
                 var singleJson = JsonConvert.SerializeObject(data.FirstOrDefault());
 
                 if (propTypeName.Contains("List")) singleJson = JsonConvert.SerializeObject(data);
@@ -321,7 +338,7 @@ public class BPMService
         }
 
         json = "{" + json + "}";
-
+        _logSrv.Log(LogLevel.Information, string.Format("結束 GetJsonFormData:{0}", tid));
         return json;
     }
     /// <summary>
@@ -360,6 +377,9 @@ public class BPMService
             case "en_US":
                 lcid = 1033;
                 break;
+            case "ja_JP":
+                lcid = 1041;
+                break;
         }
         YZAuthHelper.SetLangPersistent(lcid);
     }
@@ -385,18 +405,176 @@ public class BPMService
 
         try
         {
-            using (var conn = _bpmClientSrv.GetConnection())
-            {
-                var task = new BPMTask();
-                task.Open(conn, taskId);
+            var cache = HttpRuntime.Cache;
+            var cacheKey = string.Format("ProcessName_{0}", taskId);
 
-                return task.ProcessName;
+            if (cache.Get(cacheKey) == null)
+            {
+                using (var conn = _bpmClientSrv.GetConnection())
+                {
+                    var task = new BPMTask();
+                    task.Open(conn, taskId);
+
+                    cache.Insert(cacheKey, task.ProcessName, null, DateTime.Now.AddMinutes(3), Cache.NoSlidingExpiration);
+                }
             }
+
+            return Convert.ToString(cache.Get(cacheKey));
         }
         catch (Exception ex)
         {
             _logSrv.Log(LogLevel.Information, ex, "taskid:" + taskId);
         }
         return string.Empty;
+    }
+    /// <summary>
+    /// 將剛發出的流程回朔至指定流程
+    /// </summary>
+    /// <param name="taskid">流程編號</param>
+    /// <param name="stepid">當前關卡編號</param>
+    /// <returns></returns>
+    public bool StepRollBack(int taskid, int stepid)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            try
+            {
+                var sqlParams = new
+                {
+                    taskid = taskid,
+                    stepid = stepid
+                };
+
+                ee.BeginTransaction();
+
+                //刪除後續流程資料(非同關卡)
+                ee.Execute(@"
+                    delete t
+                    FROM BPMInstProcSteps t
+                    INNER JOIN BPMInstProcSteps s on t.TaskID = s.TaskID and s.StepID = @stepid and s.HumanStep = 1
+                    where t.TaskID = @taskid and t.ReceiveAt >= s.FinishAt and t.BelongConsignID is null
+                ", sqlParams);
+                //刪除後續加簽資料
+                ee.Execute(@"
+                    delete BPMDB.dbo.BPMInstProcSteps 
+                    where TaskID = @taskid and BelongConsignID in (select RisedConsignID from BPMDB.dbo.BPMInstProcSteps where StepID=@stepid and TaskID = @taskid and StepID=@stepid and RisedConsignID is not null)
+                ", sqlParams);
+                //回朔原關卡資訊
+                ee.Execute(@"
+                    update BPMDB.dbo.BPMInstProcSteps  set FinishAt=null,SelAction=null,HandlerAccount=null
+                    where TaskID = @taskid and StepID = @stepid
+                ", sqlParams);
+                //回朔歸檔任務資訊
+                ee.Execute(@"
+                    update BPMDB.dbo.BPMInstTasks  set State = 'Running', FinishAt = null
+                    where TaskID = @taskid and State = 'Approved' 
+                ", sqlParams);
+
+                ee.Commit();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("回朔流程失敗,TaskID:{0},StepID:{1}", taskid, stepid));
+                return false;
+            }
+        }
+    }
+    /// <summary>
+    /// 取消表單刪除
+    /// </summary>
+    /// <param name="taskId">流程編號</param>
+    /// <returns></returns>
+    public bool CancelDelete(int taskId)
+    {
+        var stepId = -1;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            try
+            {
+                var data = ee.ExecuteScalar("select max(StepID) from BPMDB.dbo.BPMInstProcSteps where TaskID = @TaskId group by TaskID", new { TaskId = taskId });
+
+                if (!int.TryParse(Convert.ToString(data), out stepId)) return false;
+
+                var sqlParams = new { StepId = stepId };
+
+                ee.BeginTransaction();
+
+                ee.Execute(@"
+                    update t set t.State = s.Memo,t.OptUser = null,t.OptAt = null,t.OptMemo=null
+                    from BPMDB.dbo.BPMInstProcSteps s
+                    inner join BPMDB.dbo.BPMInstTasks t on s.TaskID = t.TaskID
+                    where s.StepID = @StepId and s.SelAction = 'sysDelete'
+                ", sqlParams);
+
+                ee.Execute("delete BPMDB.dbo.BPMInstProcSteps where StepID = @StepId  and SelAction = 'sysDelete'", sqlParams);
+
+                ee.Commit();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("取消表單刪除失敗,TaskID:{0},StepID:{1}", taskId, stepId));
+            }
+            return false;
+        }
+    }
+    /// <summary>
+    /// 取得流程號碼
+    /// </summary>
+    /// <param name="taskId"></param>
+    /// <returns></returns>
+    public string GetProcessNameByTaskId(int taskId)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var data = ee.ExecuteScalar("select ProcessName from BPMDB.dbo.BPMInstTasks where TaskID =@TaskID", new { TaskID = taskId });
+            return Convert.ToString(data);
+        }
+    }
+    /// <summary>
+    /// 取得流程關卡資訊
+    /// </summary>
+    /// <param name="taskId">流程編號</param>
+    /// <param name="stepId">流程節點編號</param>
+    /// <returns></returns>
+    public BPMInstProcSteps GetProcStep(int taskId, int stepId)
+    {
+        var sql = "select ProcessName,ProcessVersion,NodeName,OwnerAccount,AgentAccount,ConsignOwnerAccount from BPMDB.dbo.BPMInstProcSteps where TaskID=@TaskID and StepID=@StepID";
+        var sqlParams = new
+        {
+            TaskID = taskId,
+            StepId = stepId,
+        };
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        {
+            var result = ee.Query<BPMInstProcSteps>(sql, sqlParams);
+            return result.FirstOrDefault();
+        }
+    }
+    /// <summary>
+    /// 刪除暫存表單
+    /// </summary>
+    /// <param name="dfaftid"></param>
+    /// <returns></returns>
+    public bool DeleteDraft(string dfaftid)
+    {
+        try
+        {
+            using (var conn = _bpmClientSrv.GetConnection())
+            {
+                _bpmClientSrv.DeleteDraft(conn, dfaftid);
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));
+        }
+        return false;
     }
 }

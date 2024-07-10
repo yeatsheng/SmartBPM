@@ -69,7 +69,7 @@ public class FRM061Service
             return dt;
         }
     }
-    
+
     /// <summary>
     /// 取得階層主管所有簽核人員
     /// </summary>
@@ -144,10 +144,26 @@ public class FRM061Service
             ee.Execute(sql, sqlParams);
         }
     }
-    public void UpdateHRM(string pass, string cert_date, string cocode, string empno)
+    public void UpdateHRM_Pass(string pass, string empno)
+    {
+        string url;
+        if (pass == "Y")
+        {            
+            url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=EmployeeStateId&val03={3}&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass, "EmployeeState2001");
+            //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=EmployeeStateId&val03={3}&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass, "EmployeeState2001");
+        }
+        else
+        {
+            url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass);
+            //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass);
+        }
+        string result = CallWebService(url);
+    }
+    public void UpdateHRM_Extend(string pass, string cert_date, string empno)
     {
         string url;
         url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
+        //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
         string result = CallWebService(url);
     }
     public string ReportToPreSigner(Form061Data formData)
@@ -217,6 +233,11 @@ public class FRM061Service
     }
     public List<string> GetCocodeUseHRM()
     {
-        return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select Cocode from FRM061_R4";
+            return ee.Query<string>(sql, null).ToList();
+            //return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+        }
     }
 }

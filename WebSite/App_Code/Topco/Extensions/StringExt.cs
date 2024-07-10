@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 
 //TODO:邏輯處理改成呼叫Topco.Utility.Extends裡的函式
@@ -126,5 +127,28 @@ public static class StringExt
         temp_value = temp_value.Substring(0, end_index);
 
         return temp_value;
+    }
+    /// <summary>
+    /// 移除多餘簽核人
+    /// </summary>
+    /// <param name="value">原簽核人字串(分號隔開)</param>
+    /// <param name="removeValues">需要移除的簽核人字串(分號隔開)</param>
+    /// <returns></returns>
+    public static string RemoveRepeatSigner(this string value, params string[] removeValues)
+    {
+        if (string.IsNullOrEmpty(value)) return string.Empty;
+        if(removeValues == null || removeValues.Length == 0) return string.Empty;
+
+        var orignUsers = value.Split(';').ToList().AsEnumerable();
+
+        foreach (var item in removeValues)
+        {
+            var itemList = item.Split(';').ToList();
+            orignUsers = orignUsers.Except(itemList);
+        }
+
+        if(!orignUsers.Any()) return string.Empty;
+
+        return string.Join(";", orignUsers);
     }
 }

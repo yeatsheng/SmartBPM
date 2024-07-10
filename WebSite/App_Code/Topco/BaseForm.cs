@@ -1,10 +1,12 @@
 ﻿using BPM;
+using BPM.Client;
 using iTextSharp.text.pdf.parser;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Web;
 using System.Web.Caching;
@@ -30,6 +32,7 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
+    public readonly SettingService _settingSrv;
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -37,6 +40,9 @@ public class BaseForm : System.Web.UI.Page
     private bool _permission = true;
     private bool _isShowCostInfo = true;
     private string _permissionMsg;
+    private string _erpCoCode;
+    private string _erpDocType;
+    private string _erpFormInstID;
     /// <summary>
     /// 開始執行時間
     /// </summary>
@@ -149,6 +155,47 @@ public class BaseForm : System.Web.UI.Page
     /// </summary>
     public string tid { get; set; }
 
+    public string erpCoCode
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpCoCode)) SetERPInfo();
+            return _erpCoCode;
+        }
+        set
+        {
+            _erpCoCode = value;
+        }
+    }
+    public string erpDocType
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpDocType)) SetERPInfo();
+            return _erpDocType;
+        }
+        set
+        {
+            _erpDocType = value;
+        }
+    }
+    public string erpFormInstID
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(_erpFormInstID)) SetERPInfo();
+            return _erpFormInstID;
+        }
+        set
+        {
+            _erpFormInstID = value;
+        }
+    }
+    /// <summary>
+    /// 表單共用設定檔
+    /// </summary>
+    public FormSettingModel FormSetting { get; set; }
+
     public BaseForm()
     {
         _tamSrv = new TAMService(Context);
@@ -160,15 +207,28 @@ public class BaseForm : System.Web.UI.Page
         _wamSrv = new WAMService(Context);
         _bpmSrv = new BPMService(_dbSrv);
         _commonLangs = new Dictionary<string, string>();
+        _settingSrv = new SettingService(Context);
 
         SetPageLangs();
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
 
+        var yzReq = new YZRequest(Context);
+        var erpSn = yzReq.GetString("FormInstSN", string.Empty);
+
+        if (!string.IsNullOrEmpty(erpSn) && erpSn.Count(x => x == '.') == 2)
+        {
+            var spiltSn = erpSn.Split('.');
+            erpCoCode = spiltSn.FirstOrDefault();
+            erpFormInstID = spiltSn.LastOrDefault();
+            erpDocType = spiltSn[1];
+        }
+        FormSetting = _settingSrv.GetFormSetting(PageName);
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm OnPreRenderComplete:{0}", tid));
         if (!HasPermission)
         {
             ClientScript.RegisterStartupScript(this.GetType(), "validePermission",
@@ -218,10 +278,10 @@ public class BaseForm : System.Web.UI.Page
                 }
             }
 
-            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
+            ClientScript.RegisterStartupScript(this.GetType(), "hasSendFormMsg", string.Format(@"<script>if(typeof(YZSoft) != 'undefined' && YZSoft.TOPCO !== undefined) YZSoft.TOPCO.HiddenPostResultMessage={0}</script>",
                hasSendFormMsg("0", PageName.Substring(PageName.Length - 3), LoginUser.CoCode, LoginUser.UserID).ToString().ToLower()));
 
-            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
+            ClientScript.RegisterStartupScript(this.GetType(), "FormID", string.Format(@"<script>if(typeof(YZSoft) != 'undefined' && YZSoft.TOPCO !== undefined) YZSoft.TOPCO.FORMID='{0}'</script>", FormID));
         }
         catch (Exception ex)
         {
@@ -241,8 +301,12 @@ public class BaseForm : System.Web.UI.Page
             }
         };
 
-        _wamSrv.SaveWA(waData);
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SaveWALog:{0}", tid));
+        //_wamSrv.SaveWA(waData);
         _wamSrv.SaveWALog(waData);
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SaveWALog:{0}", tid));
+
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm OnPreRenderComplete:{0}", tid));
     }
 
     protected override void OnPreInit(EventArgs e)
@@ -258,30 +322,37 @@ public class BaseForm : System.Web.UI.Page
 
     private void SetLoginUser()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SetLoginUser:{0}", tid));
+
+        var cocode = _tamSrv.LoginUser.CoCode;
+        var userid = _tamSrv.LoginUser.UserID;
+        var request = new YZRequest(Context);
+        var reqCoCode = request.GetString("cocode", string.Empty);
+        var lang = _tamSrv.LoginUser.Language;
+
+        if (!string.IsNullOrEmpty(reqCoCode)) cocode = reqCoCode;
+        if (!string.IsNullOrEmpty(did))
         {
-            if (!_tamSrv.IsAuthenticated(ee)) return;
-
-            if (_tamSrv.LoginUser == null)
-            {
-                throw new Exception("查無人事資料");
-            }
-
-            var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);            
-
-            if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
-            {
-                _loginUserVM = _tamSrv.LoginUser;
-                return;
-            }
-
-            _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
-
-            if (_loginUserVM.CoCode != reqCoCode) _loginUserVM.CoCode = reqCoCode;
-
-            return;
+            var baseFormData = GetFormData<BaseFormData>();
+            cocode = baseFormData.APP_EFORM_COMMON.Cocode;
         }
+
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("{0}-{1}", cocode, userid);
+        if (cache.Get(cacheKey) == null)
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var cacheData = _tamSrv.GetUserProfile(ee, cocode, userid);
+                if (cacheData != null)
+                    cache.Insert(cacheKey, cacheData, null, DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
+            }
+        }
+
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if (string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
     }
     /// <summary>
     /// 是否顯示表單送件後彈跳訊息
@@ -333,7 +404,7 @@ public class BaseForm : System.Web.UI.Page
     private void SetPageLangs()
     {
         if (LoginUser == null) return;
-
+        _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SetPageLangs:{0}", tid));
         var query = new LangQueryModel
         {
             ProjName = "BPM",
@@ -344,11 +415,12 @@ public class BaseForm : System.Web.UI.Page
         var cache = HttpRuntime.Cache;
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
 
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
         if (PageLangs == null) PageLangs = new Dictionary<string, string>();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetPageLangs:{0}", tid));
     }
     /// <summary>
     /// 取得表單相關資料(Json)
@@ -385,7 +457,7 @@ public class BaseForm : System.Web.UI.Page
 
         if (string.IsNullOrEmpty(result) || !result.Contains("-")) return string.Empty;
 
-        return result.Split('-').FirstOrDefault();
+        return result.Trim().Split('-').FirstOrDefault();
     }
 
     private string GetFileHashCode(string targetFile)
@@ -408,5 +480,12 @@ public class BaseForm : System.Web.UI.Page
         }
 
         return Convert.ToString(cache.Get(cacheKey));
+    }
+    private void SetERPInfo()
+    {
+        var data = GetFormData<BaseFormData>();
+        erpCoCode = data.APP_EFORM_COMMON.Cocode;
+        erpDocType = data.APP_EFORM_COMMON.DocType;
+        erpFormInstID = data.APP_EFORM_COMMON.FormInstID;
     }
 }

@@ -255,7 +255,7 @@ body {
 
 .bpm-form .LeftTitle {
     text-align: left;
-    font-size: 18px;
+    font-size: 16px;
     margin: 0;
     padding: 0;
 }
@@ -429,14 +429,23 @@ body {
         min-width: 99%;
     }
 
+        .bpm-form .TBContent table tr th, .bpm-form .TBContent table tr td {
+            vertical-align: middle;
+        }
+
+        .bpm-form .TBContent table tr th, .bpm-form .TBContent table tr td {
+            vertical-align: middle;
+        }
+
 
 @media print {
     .bpm-form .TBContent {
         overflow: initial;
     }
-    .bpm-form .TBContent table {
-        width: 100% !important;
-    }
+
+        .bpm-form .TBContent table {
+            width: 100% !important;
+        }
 }
 
 .bpm-form .ContentB {
@@ -946,7 +955,7 @@ body {
 
 /*控件對應*/
 .ac-DropDownSpanStyle-Normal {
-    display: block;
+    /*    display: block;
     width: 18px;
     height: 18px;
     cursor: pointer;
@@ -954,7 +963,7 @@ body {
     background-repeat: no-repeat;
     background-position: center center;
     cursor: pointer;
-    position: relative;
+    position: relative;*/
     background-image: none !important;
     /*background-image: url(WebResource.axd?d=NpnQtV00Co_qM5cKMW9KSznyOx78p0GFfCr0RPKNFuBPpZItFN4QsGzltGyb2A22H3cXqSd5xPCtQa3zMJ5bDY6JyK1eqACrMDZpoX8OY7QUUT_3KT60KaRCvm6mnumSHpyW4W7yBXRNPwJUJ7r9PoZ4ettPkB1VQ9Tc0n1iKNrT5xws0&t=637850240104193983);*/
 }
@@ -963,12 +972,13 @@ body {
         content: "\f078";
         font-family: "Font Awesome 5 Free";
         font-weight: 900;
-        font-size: 14px;
-        position: absolute;
+        font-size: 12px;
+        margin-right: 4px;
+        /*        position: absolute;
         right: 6px;
         top: 50%;
         -webkit-transform: translateY(-50%);
-        transform: translateY(-50%);
+        transform: translateY(-50%);*/
     }
 
 .yz-xform-field-cnt .yz-xform-field-wrap {
@@ -1066,16 +1076,16 @@ body {
     border-radius: 0.25em;
 }
 
-input#ext-28 {
+/*input#ext-28 {
     border-radius: 6px;
     -webkit-box-shadow: none;
     box-shadow: none;
     border: 1px solid #ddd;
     padding: 6px;
     width: 16%;
-    font-size: 14px;
-    background: #e2e2e2;
-}
+    font-size: 14px;*/
+    /*background: #e2e2e2;*/
+/*}
 
     input#ext-28:hover {
         opacity: 0.8;
@@ -1094,7 +1104,7 @@ input#ext-28 {
         background-color: #000;
         left: 4px;
         font-size: 24px;
-    }
+    }*/
 
 .yz-xform-field-content-wrap2 {
     font-size: 16px;
@@ -1507,11 +1517,11 @@ div#XDateTimePicker1, div#XTextBox1 {
 }
 
 .TF {
-    text-align: left;
+    text-align: left !important;
 }
 
 .TR {
-    text-align: right;
+    text-align: right !important;
 }
 
 .AlignC {
@@ -1870,30 +1880,30 @@ input[type=date]::-webkit-clear-button {
 }
 
 
-    .FBtn .btnPrint {
-        border: 1px solid #b3c300;
-        ;
-        background: rgb(255,255,255); /* Old browsers */
-        background: -moz-linear-gradient(top, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* FF3.6-15 */
-        background: -webkit-linear-gradient(top, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* Chrome10-25,Safari5.1-6 */
-        background: linear-gradient(to bottom, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
-        padding: 10px 12px !important;
-        border-radius: 20px !important;
-        margin: 0 !important;
-        font-size: 10px;
-        color: #c4d700;
-        font-style: oblique;
-        box-shadow: 2px 2px 3px 1px rgba(171, 251, 10, 0.15);
-        font-weight: bold;
-        margin-right: 15px !important;
-    }
+.FBtn .btnPrint {
+    border: 1px solid #b3c300;
+    ;
+    background: rgb(255,255,255); /* Old browsers */
+    background: -moz-linear-gradient(top, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, rgb(250, 255, 225) 0%, rgb(247, 255, 220) 38%, rgb(251, 255, 228) 66%, rgb(251, 255, 233) 90%, rgb(253, 255, 237) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#bfbfbf',GradientType=0 ); /* IE6-9 */
+    padding: 10px 12px !important;
+    border-radius: 20px !important;
+    margin: 0 !important;
+    font-size: 10px;
+    color: #c4d700;
+    font-style: oblique;
+    box-shadow: 2px 2px 3px 1px rgba(171, 251, 10, 0.15);
+    font-weight: bold;
+    margin-right: 15px !important;
+}
 
-        .FBtn .btnPrint:hover {
-            background: #c4d700; /* Old browsers */
-            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#9dd53a', endColorstr='#7cbc0a',GradientType=0 ); /* IE6-9 */
-            color: #FFF;
-        }
+    .FBtn .btnPrint:hover {
+        background: #c4d700; /* Old browsers */
+        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#9dd53a', endColorstr='#7cbc0a',GradientType=0 ); /* IE6-9 */
+        color: #FFF;
+    }
 
 
 /*BPM*/
@@ -1909,6 +1919,10 @@ input[type=date]::-webkit-clear-button {
     vertical-align: middle !important;
 }
 
+.Tb-top {
+    vertical-align: top !important;
+}
+
 .yz-xform-field-repeater-cnt td, .yz-xform-field-radiobuttonlist-cnt td {
     border: 0 !important;
 }
@@ -1918,7 +1932,7 @@ input[type=date]::-webkit-clear-button {
 }
 
 .yz-xform-field-attachments-item {
-    background: #FCFFF4;
+    background: #EFF9D7;
     margin-bottom: -1px;
     border: 1px solid #BCCB96;
     box-sizing: border-box;
@@ -1931,10 +1945,53 @@ input[type=date]::-webkit-clear-button {
 @media print {
     body {
         -webkit-print-color-adjust: exact;
+        margin: 0;
+    }
+
+    .time-box {
+        display: none !important;
+    }
+
+    .bpm-form {
+        margin: 0 auto !important;
+        padding-top: 0.5cm;
+    }
+
+    #divSignHistory table TR.HeaderRow {
+        background-color: #32404e;
+        color: #fff;
+    }
+
+    #divSignHistory table TD {
+        border-top: white 0px solid;
+        border-left: white 0px solid;
+        border-right: black 1px solid;
+        border-bottom: black 1px solid;
+    }
+
+    #divSignHistory table TR.DataRow {
+        background-color: #fff;
+    }
+
+    #divSignHistory table TR.Running TD.NoCell {
+        background-color: #e95266;
+    }
+
+    #divSignHistory table TR.HeaderRow TD {
+        height: 0px;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+    #divSignHistory table TR.DataRow TD {
+        height: 0px;
+        text-align: center;
+        padding: 10px 0;
     }
 
     @page {
         size: A4 portrait;
+        margin: 1cm 0;
     }
 }
 
@@ -1962,22 +2019,19 @@ input[type=date]::-webkit-clear-button {
 }
 
 span.uploader {
-    background: #FCFFF4;
-    color: #666;
-    padding: 4px;
-    border-radius: 4px;
-    margin-left: 8px;
-    border: 1px solid #C3D700;
-    font-size: 15px;
-}
-
-span.uploader i,
-small.lastUpdate{
-    color: #9EAD06;
+    background: #CFE1A2;
+    color: #3F5014;
+    padding: 5px;
+    border-radius: 7px;
+    margin-left: 10px;
 }
 
 .yz-xform-field-attachments-item a {
     background: no-repeat 7px 7px;
+}
+
+.FS15 {
+    font-size: 15px;
 }
 
 .FS20 {
@@ -2065,6 +2119,8 @@ small.lastUpdate{
 .bpm-form .IconTitle a {
     text-decoration: none;
     color: #666;
+    display: inline-flex;
+    margin-bottom: 5px;
 }
 
 .TitleRcolorLBlue {
@@ -2072,7 +2128,6 @@ small.lastUpdate{
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
-    white-space: nowrap;
 }
 
 .bg-min-Lblue {
@@ -2089,7 +2144,6 @@ small.lastUpdate{
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
-    white-space: nowrap;
 }
 
 .bg-min-Orange {
@@ -2101,12 +2155,15 @@ small.lastUpdate{
     background: #ffeec8 !important;
 }
 
+.bg-LYellow {
+    background: #fefde1 !important;
+}
+
 .TitleRcolorRed {
     background: #E95266;
     border-radius: 20px;
     color: #FFF;
     padding: 8px 12px;
-    white-space: nowrap;
 }
 
 .bg-min-Red {
@@ -2118,6 +2175,63 @@ small.lastUpdate{
     background: #ffdce1 !important;
 }
 
+.TitleRcolorLGreen {
+    background: #7cb459;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-Green {
+    background: #7cb459 !important;
+    color: #FFF;
+}
+
+.bg-Green {
+    background: #d8f0cb !important;
+}
+
+
+.TitleRcolorLPurple {
+    background: #9368b8;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-Purple {
+    background: #9368b8 !important;
+    color: #FFF;
+}
+
+.bg-Purple {
+    background: #deceed !important;
+}
+
+.TitleRcolorDBlue {
+    background: #5475d0;
+    border-radius: 20px;
+    color: #FFF;
+    padding: 8px 12px;
+}
+
+.bg-min-DBlue {
+    background: #5475d0 !important;
+    color: #FFF;
+}
+
+.TitleRcolorWhite {
+    background: #ffffff;
+    border-radius: 20px;
+    color: #666666;
+    padding: 8px 12px;
+    border: 1px solid #999;
+}
+
+.bg-DBlue {
+    background: #dde8ff !important;
+}
+
 .font-black {
     color: #000;
 }
@@ -2126,10 +2240,81 @@ small.lastUpdate{
     color: #61bad8;
 }
 
-.font-orange {
-    color: #f1b431;
+.font-DBlue {
+    color: #5475d0;
 }
 
-.tb-min-w {
-    min-width: 800px;
+.font-orange {
+    color: #f39e30;
+}
+
+.font-green {
+    color: #7cb459;
+}
+
+.lineModalG {
+    border: 5px solid #7cb459 !important;
+}
+
+.font-purple {
+    color: #9368b8;
+}
+
+.lineModalP {
+    border: 5px solid #9368b8 !important;
+}
+
+.font-Dblue {
+    color: #5475d0;
+}
+
+.lineModalB {
+    border: 5px solid #5475d0 !important;
+}
+
+.linebottomGray {
+    border-bottom: 5px solid #EEE;
+    padding-bottom: 5px;
+    margin: 0 0 -8px 0;
+}
+
+.linebottomLBlue {
+    border-bottom: 5px solid #ddf7ff;
+    padding-bottom: 5px;
+    margin: 0 0 -8px 0;
+}
+
+.linebottomBlue {
+    border-bottom: 5px solid #61bad8;
+    padding-bottom: 5px;
+    margin: 0 0 -8px 0;
+}
+
+.linebottomLOrange {
+    border-bottom: 5px solid #ffeec8;
+    padding-bottom: 5px;
+    margin: 0 0 -8px 0;
+}
+
+.linebottomOrange {
+    border-bottom: 5px solid #f1b431;
+    padding-bottom: 5px;
+    margin: 0 0 -8px 0;
+}
+
+.lineTop {
+    border-top: 1px solid #eee;
+    padding: 7px 10px;
+}
+
+.linetop {
+    border-top: 1px solid #eee;
+}
+
+.linebottom {
+    border-bottom: 1px solid #eee;
+}
+
+.linePD {
+    padding: 7px 10px;
 }

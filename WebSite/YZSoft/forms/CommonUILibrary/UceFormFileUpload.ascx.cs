@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Topco.Utility.Services;
 using XFormDesigner.Framework;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserControl
@@ -38,6 +39,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
         set
         {
             _bindColumn = value;
+        }
+    }
+
+    public string XDataBind
+    {
+        set
+        {
+            if (string.IsNullOrEmpty(value) || !value.Contains(":") || !value.Contains(".")) return;
+
+            var tableInfo = value.Split(':').LastOrDefault();
+            BindTable = tableInfo.Split('.').FirstOrDefault();
+            BindColumn = tableInfo.Split('.').LastOrDefault();
         }
     }
     /// <summary>
@@ -77,14 +90,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormFileUpload : BaseUserCo
 
     public bool ReadOnly { get; set; }
     /// <summary>
-    /// 隱藏所有附件刪除按鈕
+    /// 附加檔案前端資料完全載入後需要觸發的JS事件
     /// </summary>
-    public bool HideDelBtn { get; set; }
+    public string AfterReady { get; set; } 
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         attAttachFiles.XDataBind = attAttachFiles.GetBPMBindingString(tableName: BindTable, colName: BindColumn);
         attAttachFiles.MaximumFileSize = new XFileSize(MaxFileSize, XFileSizeUnit.MB);
         attAttachFiles.Enabled = !ReadOnly;
         attAttachFiles.FileTypes = FileTypes;
+
+        AfterReady = AfterReady ?? "undefined";
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 }

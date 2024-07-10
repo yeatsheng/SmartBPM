@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
 using Topco.WebUserControls.AutoComplete;
 
 public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserControl
@@ -29,8 +30,23 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             return new SharedService().GetEasyFlowSuperHashId(LoginUser.UserID);
         }
     }
+    /// <summary>
+    /// 選項切換綁定JS事件
+    /// </summary>
 
     public string OnClientSelectedValueChanged { get; set; }
+    /// <summary>
+    /// 是否顯示附加表單的附件連結
+    /// </summary>
+    public bool IsShowOptionFiles { get; set; }
+    /// <summary>
+    /// 是否夾帶附加表單的附件做為表單附件
+    /// </summary>
+    public bool IsAttachOptionFiles { get; set; }
+    /// <summary>
+    /// 附加表單的附件顯示後的JS事件呼叫的function
+    /// </summary>
+    public string AfterShowUpFiles { get; set; }
 
     public YZSoft_forms_CommonUILibrary_ucUsereFormHistory()
     {
@@ -39,7 +55,9 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         InitControl();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
     private void InitControl()
