@@ -261,6 +261,32 @@ function GetFormatDate(val, stre, el) {
 
 //初始化
 function init() {
+
+    //載入表單資料
+    if (agent.FormTablesByName['FRM214_D1'].Rows.length > 0) {
+        if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && agent.FormTablesByName['FRM214_D1'].Rows[0].ChildBirthday != null && agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyDate != null) {
+            var frm214_D1 = agent.FormTablesByName['FRM214_D1'];
+            var $ApplyDate = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyDate;
+
+            var $nowDate = new Date();
+            var $minMonthDay = new Date($nowDate.getFullYear() + '/' + ($nowDate.getMonth() + 1) + '/' + '1');
+            for (var i = 0; i < frm214_D1.Rows.length; i++) {
+                if (frm214_D1.Rows[i].ChildBirthday != null) {
+                    var $ChildBirthday = new Date(frm214_D1.Rows[i].ChildBirthday);
+                    //	兒童出生日 + 2個月小於申請日時，預設為當月1日, 否則預設同出生年月日
+                    $($('#dtpAllowanceDate input')[i]).val(formatInputDate($ChildBirthday));
+                    if (getCompareDate(ConvertYYYYMMDD(getMaxChildBirthday($ChildBirthday)), ConvertYYYYMMDD($ApplyDate))) $($('#dtpAllowanceDate input')[i]).val(formatInputDate($minMonthDay));
+
+                    //	B - 人事承辦關卡 / C - 人事承辦關卡：顯示可供輸入，TextBox，預設值為5,000
+                    if (frm214_D1.Rows[i].Allowance != null && frm214_D1.Rows[i].Allowance == '') $($('#txtAllowance input')[i]).val(5000);
+                }
+
+            }
+        }
+    }
+}
+//判斷資格
+function checkPermission() {
     if ([''].some(value => $('#hidBpStation').val() == value)) {
 
         if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00281') {
@@ -285,28 +311,6 @@ function init() {
             }
         }
 
-    }
-    //載入表單資料
-    if (agent.FormTablesByName['FRM214_D1'].Rows.length > 0) {
-        if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && agent.FormTablesByName['FRM214_D1'].Rows[0].ChildBirthday != null && agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyDate != null) {
-            var frm214_D1 = agent.FormTablesByName['FRM214_D1'];
-            var $ApplyDate = agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].ApplyDate;
-
-            var $nowDate = new Date();
-            var $minMonthDay = new Date($nowDate.getFullYear() + '/' + ($nowDate.getMonth() + 1) + '/' + '1');
-            for (var i = 0; i < frm214_D1.Rows.length; i++) {
-                if (frm214_D1.Rows[i].ChildBirthday != null) {
-                    var $ChildBirthday = new Date(frm214_D1.Rows[i].ChildBirthday);
-                    //	兒童出生日 + 2個月小於申請日時，預設為當月1日, 否則預設同出生年月日
-                    $($('#dtpAllowanceDate input')[i]).val(formatInputDate($ChildBirthday));
-                    if (getCompareDate(ConvertYYYYMMDD(getMaxChildBirthday($ChildBirthday)), ConvertYYYYMMDD($ApplyDate))) $($('#dtpAllowanceDate input')[i]).val(formatInputDate($minMonthDay));
-
-                    //	B - 人事承辦關卡 / C - 人事承辦關卡：顯示可供輸入，TextBox，預設值為5,000
-                    if (frm214_D1.Rows[i].Allowance != null && frm214_D1.Rows[i].Allowance == '') $($('#txtAllowance input')[i]).val(5000);
-                }
-
-            }
-        }
     }
 }
 
