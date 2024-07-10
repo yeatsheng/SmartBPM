@@ -118,8 +118,7 @@
             if(ucFileDownload.Fileid=="")
             {
                 Logodx2.Style["display"] = "block";
-                lblLogo.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=TM&IPR_ID=" + IPR_ID + "&FileType=TM_Logo";
-                lblLogo.Text = Logo163.Rows[0]["FileName"].ToString();
+                hidLogoFileName.Text = Logo163.Rows[0]["FileName"].ToString();
             }
             else
             {
@@ -204,7 +203,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform164.js?20240606"></script>
+     <script src="../../scripts/eForm/eform164.js?20240704"></script>
     <script src="../../scripts/numeral.min.js"></script>
 
 </head>
@@ -285,7 +284,7 @@
                                     <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                         </div>
                                     <div id="Logodx2"  runat="server" style="display:none" >
-                                    <aspxform:XHyperLink ID="lblLogo" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                        <a ID="lblLogo" runat="server" Target="_blank" href="#"></a>
                                         </div>
                                 </td>
                             </tr>
@@ -479,6 +478,7 @@
 
 
                     </div>
+                     <aspxform:XTextBox ID="hidLogoFileName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidTM_OfficalDocName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidTM_OfficalDocFileID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
