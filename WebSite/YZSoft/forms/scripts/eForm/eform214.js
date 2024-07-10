@@ -144,7 +144,7 @@ function validationD1(data) {
             msg += (validateMsg['txtChildIDValue'] + '\n');
             $("div[id=lblChildIDTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if ([''].some(value => $('#hidBpStation').val() == value) && !ValidateID($ChildID)) {//驗證台灣身分證字號 2024 test
+        } else if ([''].some(value => $('#hidBpStation').val() == value) && !ValidateID($ChildID)) {//驗證台灣身分證字號 
             msg += (validateMsg['txtChildIDErrorValue'] + '\n');
             $("div[id=lblChildIDTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -152,7 +152,7 @@ function validationD1(data) {
             msg += (validateMsg['dtpChildBirthdayValue'] + '\n');
             $("div[id=lblChildBirthdayTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if ([''].some(value => $('#hidBpStation').val() == value) && getChildAge(ConvertYYYYMMDD($ChildBirthday), ConvertYYYYMMDD(new Date())) > 6) {//兒童歲數未符合未滿6歲資格！ 2024 test 需確認<0的部分
+        } else if ([''].some(value => $('#hidBpStation').val() == value) && getChildAge(ConvertYYYYMMDD($ChildBirthday), ConvertYYYYMMDD(new Date())) > 6) {//兒童歲數未符合未滿6歲資格！ 
             msg += (validateMsg['ChildAgeErrorValue'] + '\n');
             $("div[id=lblChildBirthdayTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -160,7 +160,7 @@ function validationD1(data) {
             msg += (validateMsg['dtpAllowanceDateValue'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && (getCompareDate(ConvertYYYYMMDD($AllowanceDate), ConvertYYYYMMDD('2022/05/01')))) {//津貼起算日不得小於2022/05/01！ 2024 test
+        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && (getCompareDate(ConvertYYYYMMDD($AllowanceDate), ConvertYYYYMMDD('2022/05/01')))) {//津貼起算日不得小於2022/05/01！ 
             msg += (validateMsg['dtpAllowanceDateError1Value'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -168,7 +168,7 @@ function validationD1(data) {
             getCompareDate(ConvertYYYYMMDD($maxChildBirthday), ConvertYYYYMMDD($ApplyDate)//+2birthday< appplyDate 	兒童出生日+2個月小於申請日
             ) &&
             getCompareDate(ConvertYYYYMMDD($AllowanceDate), ConvertYYYYMMDD($minMonthDay))//津貼起算日小於當月1號
-        ) {//新生兒已逾60天申請，津貼起算日應於當月1日後起算！ 2024 test
+        ) {//新生兒已逾60天申請，津貼起算日應於當月1日後起算！ 
             msg += (validateMsg['dtpAllowanceDateError2Value'] + '\n');
             $("div[id=lblAllowanceDateTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -176,7 +176,7 @@ function validationD1(data) {
             msg += (validateMsg['txtAllowanceError1Value'] + '\n');
             $("div[id=lblAllowanceTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
-        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && isNaN($Allowance)) {//建議補助金額只允許輸入數字！ 2024 test
+        } else if (['B', 'C'].some(value => $('#hidBpStation').val() == value) && isNaN($Allowance)) {//建議補助金額只允許輸入數字！ 
             msg += (validateMsg['txtAllowanceError2Value'] + '\n');
             $("div[id=lblAllowanceTitle]").find('span').addClass('font-red');
             if (msg != '') return msg;
@@ -217,7 +217,7 @@ function validationByAddD1Row(data) {
         $("div[id=lblChildIDTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && !ValidateID($ChildID)) {//驗證台灣身分證字號 2024 test
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && !ValidateID($ChildID)) {//驗證台灣身分證字號  
         msg += (validateMsg['txtChildIDErrorValue'] + '\n');
         result = false;
         $("div[id=lblChildIDTitle]").find('span').addClass('font-red');
@@ -229,7 +229,7 @@ function validationByAddD1Row(data) {
         $("div[id=lblChildBirthdayTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && getChildAge(ConvertYYYYMMDD($ChildBirthday), ConvertYYYYMMDD(new Date())) > 6) {//兒童歲數未符合未滿6歲資格！ 2024 test 需確認<0的部分
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && getChildAge(ConvertYYYYMMDD($ChildBirthday), ConvertYYYYMMDD(new Date())) > 6) {//兒童歲數未符合未滿6歲資格！  
         msg += (validateMsg['ChildAgeErrorValue'] + '\n');
         result = false;
         $("div[id=lblChildBirthdayTitle]").find('span').addClass('font-red');
@@ -264,7 +264,6 @@ function init() {
     if ([''].some(value => $('#hidBpStation').val() == value)) {
 
         if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00281') {
-            console.log(validateMsg['PermissionsError1Value']);//棒球隊請洽人事處理！
             TOPCO.OrigAlert(validateMsg['PermissionsError1Value']);//棒球隊請洽人事處理！
             window.open('', '_self').close();
             window.close();
@@ -276,12 +275,8 @@ function init() {
                 var DClass = dbData[0]['DCLASS'];
                 $('#hidActuallyHireDate').val(ActuallyHireDate);//您申請資格未符合年資滿一年且4職等以上
 
-                console.log('年資(天):' + getSeniority(ConvertYYYYMMDD(ActuallyHireDate), ConvertYYYYMMDD(new Date())))
-                console.log('職等:' + DClass)
-                console.log(ConvertYYYYMMDD(new Date()));
                 if (!((getSeniority(ConvertYYYYMMDD(ActuallyHireDate), ConvertYYYYMMDD(new Date())) > 364) && (DClass >= 4))) {
 
-                    console.log(validateMsg['PermissionsError2Value']);
                     TOPCO.OrigAlert(validateMsg['PermissionsError2Value']);//您申請資格未符合年資滿一年且4職等以上
                     window.open('', '_self').close();
                     window.close();
@@ -381,7 +376,6 @@ function getChildAge(date1, date2) {
     const date2utc = Date.UTC(date2.getFullYear(), date2.getMonth(), date2.getDate());
     day = 1000 * 60 * 60 * 24;
     var differenceDay = (date2utc - date1utc) / day;
-    console.log(differenceDay / 365);
     return differenceDay / 365;
 }
 
