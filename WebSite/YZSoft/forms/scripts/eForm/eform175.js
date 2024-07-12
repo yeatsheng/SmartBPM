@@ -153,88 +153,102 @@ function ApplyShowUI() {
     }
 }
 function ApproveShowUI() {
+
+    Lock175();
     var bpStation = $("#hidBpStation").val();
-    var Station = ['C', 'D', 'E', 'G'];
-    var StationC = "C";
-    var StationD = "D";
-    var StationE = "E";
-    var StationG = "G";
-    var ReturnState = "";
-    if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
-        ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
-    }
 
-    if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
-        bpStation = "Z";
+
+    if (bpStation == 'A') {
+
     }
+    if (bpStation == 'B') {
+
+    }
+    if (bpStation == 'C') {
+
+    }
+    //var bpStation = $("#hidBpStation").val();
+    //var Station = ['C', 'D', 'E', 'G'];
+    //var StationC = "C";
+    //var StationD = "D";
+    //var StationE = "E";
+    //var StationG = "G";
+    //var ReturnState = "";
+    //if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
+    //    ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
+    //}
+
+    //if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
+    //    bpStation = "Z";
+    //}
     
-    if (bpStation != StationC) {        
-        $("span[id=caseCstar]").hide();
-        if (ReturnState == '') {
-            $("#atcAssignEmpNo").hide();
-            if (bpStation < StationC) {//非退件及小於C關卡不顯示C關卡欄位
-                $("div[id=CaseC]").hide();
-            }
-        }
-        else {
-            $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態
-            $('#atcAssignEmpNo input').attr('disabled', true);
-        }
-    }
-    else {      
-            $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態   
-    }
+    //if (bpStation != StationC) {        
+    //    $("span[id=caseCstar]").hide();
+    //    if (ReturnState == '') {
+    //        $("#atcAssignEmpNo").hide();
+    //        if (bpStation < StationC) {//非退件及小於C關卡不顯示C關卡欄位
+    //            $("div[id=CaseC]").hide();
+    //        }
+    //    }
+    //    else {
+    //        $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態
+    //        $('#atcAssignEmpNo input').attr('disabled', true);
+    //    }
+    //}
+    //else {      
+    //        $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態   
+    //}
 
-    if (bpStation != StationD) {       
-        $("span[id=caseDstar]").hide();
-        if (ReturnState == '') {
-            $("#txtEvalExp").hide();
-            if (bpStation < StationD) {//非退件及小於D關卡不顯示D關卡欄位
-                $("div[id=CaseD]").hide();
-            }
-        }
-        else {
-            $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-            $('#txtEvalExp textarea').attr('disabled', true);
-        }
-    }
-    else {
-        $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-    }
+    //if (bpStation != StationD) {       
+    //    $("span[id=caseDstar]").hide();
+    //    if (ReturnState == '') {
+    //        $("#txtEvalExp").hide();
+    //        if (bpStation < StationD) {//非退件及小於D關卡不顯示D關卡欄位
+    //            $("div[id=CaseD]").hide();
+    //        }
+    //    }
+    //    else {
+    //        $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
+    //        $('#txtEvalExp textarea').attr('disabled', true);
+    //    }
+    //}
+    //else {
+    //    $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
+    //}
 
-    if (bpStation != StationE) {      
-        $("span[id=caseEstar]").hide();
-        if (ReturnState == '') {
-            $("#txtDataSubmitExp").hide();
-            if (bpStation < StationE) {//非退件及小於E關卡不顯示E關卡欄位
-                $("div[id=CaseE]").hide();
-            }
-        }
-        else {
-            $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-            $('#txtDataSubmitExp textarea').attr('disabled', true);
-        }
-    }
-    else {
-        $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-    }
+    //if (bpStation != StationE) {      
+    //    $("span[id=caseEstar]").hide();
+    //    if (ReturnState == '') {
+    //        $("#txtDataSubmitExp").hide();
+    //        if (bpStation < StationE) {//非退件及小於E關卡不顯示E關卡欄位
+    //            $("div[id=CaseE]").hide();
+    //        }
+    //    }
+    //    else {
+    //        $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
+    //        $('#txtDataSubmitExp textarea').attr('disabled', true);
+    //    }
+    //}
+    //else {
+    //    $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
+    //}
 
-    if (bpStation != StationG) {       
-        $("span[id=caseGstar]").hide();
-        if (ReturnState == '') {
-            $("#txtEvalResultExp").hide();
-            if (bpStation < StationG) {//非退件及小於G關卡不顯示G關卡欄位
-                $("div[id=CaseG]").hide();
-            }
-        }
-        else {
-            $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
-            $('#txtEvalResultExp textarea').attr('disabled', true);
-        }
-    }
-    else {
-        $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
-    }
+    //if (bpStation != StationG) {       
+    //    $("span[id=caseGstar]").hide();
+    //    if (ReturnState == '') {
+    //        $("#txtEvalResultExp").hide();
+    //        if (bpStation < StationG) {//非退件及小於G關卡不顯示G關卡欄位
+    //            $("div[id=CaseG]").hide();
+    //        }
+    //    }
+    //    else {
+    //        $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
+    //        $('#txtEvalResultExp textarea').attr('disabled', true);
+    //    }
+    //}
+    //else {
+    //    $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
+    //}
 }
 
 function SupplierCSRChange(val, str, el) {
@@ -410,3 +424,28 @@ function ContractDemandChange(val, str, el) {
         }
     }
 } 
+
+function Lock175() {
+    $('input').attr('disabled', true);
+    $('select').attr('disabled', true);
+    $('textarea').attr('disabled', true);
+    $('button').attr('disabled', true);
+    $('div.yz-xform-field-trigger-date').remove();
+
+    //$('label').removeAttr('for');
+    //$('label').removeAttr('id');
+
+    var $extraButtons = $('div.Btns');
+    $extraButtons.find('input').removeAttr('disabled');
+    $extraButtons.find('select').removeAttr('disabled');
+    $extraButtons.find('button').removeAttr('disabled');
+    var $actionButtons = $('div.action-buttons');
+    $actionButtons.find('input').removeAttr('disabled');
+    $actionButtons.find('select').removeAttr('disabled');
+    $actionButtons.find('button').removeAttr('disabled');
+    $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
+    $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
+    $('div[id*="divRemind"]').find('input').removeAttr('disabled');
+
+    $('div.FBtn button').removeAttr('disabled');
+}
