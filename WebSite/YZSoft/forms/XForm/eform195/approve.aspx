@@ -33,7 +33,7 @@
         hidEvalCate.XDataBind = hidEvalCate.GetBPMBindingString(masterTable);
         lblEvalCateName.XDataBind = lblEvalCateName.GetBPMBindingString(masterTable);
         lblSupplierName.XDataBind = lblSupplierName.GetBPMBindingString(masterTable);
-        lblProductBrandName.XDataBind = lblProductBrandName.GetBPMBindingString(masterTable);
+        uctProductBrandName.XDataBind = uctProductBrandName.GetBPMBindingString(masterTable);
         hidProductAttribute.XDataBind = hidProductAttribute.GetBPMBindingString(masterTable);
         lblProductAttributeName.XDataBind = lblProductAttributeName.GetBPMBindingString(masterTable);
 
@@ -131,7 +131,7 @@
                             <aspxform:XLabel ID="lblProductBrandNameTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblProductBrandName" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctProductBrandName" runat="server" /> 
                         </div>
                     </div>
                     <div class="row TBborder">

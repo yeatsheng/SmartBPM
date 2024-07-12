@@ -44,7 +44,8 @@
         hidEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
         hidProductAttributeName.Express = string.Format("javascript('ProductAttributeChange',{0})", ddlProductAttribute.XDataBind);
         
-        var EvalCate = srv.GetEvalCate(cocode);    
+        var EvalCate = srv.GetEvalCate(cocode);   
+        ddlEvalCate.Items.Add(new ListItem("", ""));
         for (int i = 0; i < EvalCate.Rows.Count; i++)
         {
             ddlEvalCate.Items.Add(new ListItem(EvalCate.Rows[i]["EvalCateName"].ToString(), EvalCate.Rows[i]["EvalCate"].ToString()));
@@ -109,7 +110,7 @@
                               
                           </div>
                           <div class="col-10 ContentA AlignL">
-                           <aspxform:XTextBox ID="txtProductBrandName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>  
+                           <aspxform:XTextBox ID="txtProductBrandName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>  
                           </div>
                       </div>
                      <div class="row TBborder">
