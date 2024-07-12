@@ -5245,7 +5245,9 @@ function atcSalesmanValue(data) { //atcSalesman
     if (frm106['ContractRequirementId'] == "2") {//防止先選擇負責業務後再選取需求等於2，案號帶來的負責業務蓋不過去
         var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
         var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
-        if (tempSalesmanEmpNo != "") {
+        var loginuser = YZSoft.LoginUser.Account;
+        if (tempSalesmanEmpNo != ""  && loginuser != tempSalesmanEmpNo) {
+            //加上負責業務與申請人不相等才新增負責業務到會簽
             let newData = {
                 CosignUser: tempSalesmanEmpNo,
                 CosignUserName: tempSalesmanEmpName,
@@ -5596,9 +5598,16 @@ function fillCosignUsers() {
     if (newUser && newUser.trim() !== '') {
         cosignUsers = [newUser].concat(cosignUsers.filter(user => user !== newUser));
     }
+    //最後如果名單中有申請人須將申請人移除
+    var loginuser = YZSoft.LoginUser.Account;
+    // 移除包含 loginuser 的項
+    cosignUsers = cosignUsers.filter(user => user !== loginuser);
 
+    // 去除重複項
+    cosignUsers = [...new Set(cosignUsers)];
 
-    cosignUsers = [...new Set(cosignUsers)].join(';');
+    // 拼接成字符串
+    cosignUsers = cosignUsers.join(';');
     cosignUsers = cosignUsers.replace(/;+/g, ';').replace(/^;|;$/g, '');
 
     TOPCO.appendCosignUsers(cosignUsers);
