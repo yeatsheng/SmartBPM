@@ -153,19 +153,85 @@ function ApplyShowUI() {
     }
 }
 function ApproveShowUI() {
+    debugger;
+    Lock175Data();
 
-    Lock175();
+    //階段1
     var bpStation = $("#hidBpStation").val();
+    var EvalCate = $("#ddlEvalCate").find('select option:selected').val();
+    if (EvalCate == '7') {
+        $("#EvalCateFarther").removeClass("d-none");       
+    }
+    var ProdDvptStatus = $("#hidProdDvptStatus").val();
+    if (ProdDvptStatus == '1') {
+        $("input[name='rdoProdDvptStatus1']").prop('checked', true);
+    }
+    else {
+        $("input[name='rdoProdDvptStatus2']").prop('checked', true);
+    }
 
+    $("input[name='rdoTradePatternOption'" + $("#hidTradePatternOption").val() + "]").prop('checked', true);
+    var TradeOnceOption = $("#hidTradeOnceOption").val();
+    $("input[name='rdoTradePatternOption'" + TradeOnceOption + "]").prop('checked', true);
+    if (TradeOnceOption == 'Y') {
+        $("#TradeOnceFarther").removeClass("d-none");
+    }
+    //階段2
+    $("#txtSupplierName").addClass("d-none");
+    $("#atcSupplierCountry").addClass("d-none");
+    $("#txtSupplierCapital").addClass("d-none");
+    $("#txtSupplierEmployeeNumber").addClass("d-none");
+    $("#txtManufacturerName").addClass("d-none");
+    $("#txtProductName").addClass("d-none");
+    $("#txtProductApplication").addClass("d-none");
+    $("#txtProductFeature").addClass("d-none");
+    $("#txtTargetCustomers").addClass("d-none");
+    $("#txtTradingPattern").addClass("d-none");
+    var ContractDemand = $("#hidContractDemand").val();
+    $("input[name='rdoContractDemandOption'" + ContractDemand + "]").prop('checked', true);
+    if (ContractDemand == '1') {
+        $("#DemandFarther1").removeClass("d-none");
+        $("#lblContractDemandRemark2").hide();
+    }
+    else if (ContractDemand == '2') {
+        $("#DemandFarther1").removeClass("d-none");
+        $("#lblContractDemandRemark2").hide();
+    }
+    else if (ContractDemand == '3') {
+        $("#DemandFarther1").removeClass("d-none");
+        $("#lblContractDemandRemark1").hide();
+    }
+    var SupplierCSR = $("#hidSupplierCSR").val();
+    $("input[name='rdoContractDemandOption'" + ContractDemand + "]").prop('checked', true);
+    if (SupplierCSR == '1') {
+        $("#CSRFarther1").removeClass("d-none");
 
-    if (bpStation == 'A') {
+    }
+    else if (SupplierCSR == '2') {
+        $("#CSRFarther1").removeClass("d-none");
 
     }
     if (bpStation == 'B') {
-
+        $("#lblSupplierName").addClass("d-none");
+        $("#lblSupplierCountry").addClass("d-none");
+        $("#lblSupplierCapital").addClass("d-none");
+        $("#lblSupplierEmployeeNumber").addClass("d-none");
+        $("#lblManufacturerName").addClass("d-none");
+        $("#lblProductName").addClass("d-none");
+        $("#lblProductApplication").addClass("d-none");
+        $("#lblProductFeature").addClass("d-none");
+        $("#lblTargetCustomers").addClass("d-none");
+        $("#uctTradingPattern_lblData").addClass("d-none");
     }
     if (bpStation == 'C') {
 
+    }
+    if (bpStation == 'D') {
+        $("#lblEvalMemoTitle").prev()[0].innerText = '*'
+        $("#lblDocIDsTitle").prev()[0].innerText = "*";
+        $("#lblEvalOptionTitle").prev()[0].innerText = "*";
+        
+        
     }
     //var bpStation = $("#hidBpStation").val();
     //var Station = ['C', 'D', 'E', 'G'];
@@ -425,7 +491,7 @@ function ContractDemandChange(val, str, el) {
     }
 } 
 
-function Lock175() {
+function Lock175Data() {
     $('input').attr('disabled', true);
     $('select').attr('disabled', true);
     $('textarea').attr('disabled', true);

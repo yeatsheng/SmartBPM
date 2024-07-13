@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -35,8 +36,8 @@
         rdoProdDvptStatus2.Text = PageLangs.Get("eform095_ApplyType2", "驗證通過，正式交易");
         rdoTradePatternOption1.Text = PageLangs.Get("eform095_ApplyType1", "現品");
         rdoTradePatternOption2.Text = PageLangs.Get("eform095_ApplyType2", "佣金");
-        rdoTradeOnceOption1.Text = PageLangs.Get("eform095_ApplyType1", "否");
-        rdoTradeOnceOption2.Text = PageLangs.Get("eform095_ApplyType2", "是");
+        rdoTradeOnceOptionN.Text = PageLangs.Get("eform095_ApplyType1", "否");
+        rdoTradeOnceOptionY.Text = PageLangs.Get("eform095_ApplyType2", "是");
         lblTradeOnceRemark.InnerText = PageLangs.Get("eform095_ApplyType1", "請說明");
          #endregion
         #region 階段2(負責業務)
@@ -122,48 +123,57 @@
          lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
          
             //--產品開發現況
-         rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
-         rdoProdDvptStatus2.XDataBind = rdoProdDvptStatus2.GetBPMBindingString(masterTable);
          hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
-         hidProdDvptStatusName.XDataBind = hidProdDvptStatusName.GetBPMBindingString(masterTable);
+
             //--交易模式
-        rdoTradePatternOption1.XDataBind = rdoTradePatternOption1.GetBPMBindingString(masterTable);
-        rdoTradePatternOption2.XDataBind = rdoTradePatternOption2.GetBPMBindingString(masterTable);
         hidTradePatternOption.XDataBind = hidTradePatternOption.GetBPMBindingString(masterTable);
          //--一次性交易
-        rdoTradeOnceOption1.XDataBind = rdoTradeOnceOption1.GetBPMBindingString(masterTable);
-        rdoTradeOnceOption2.XDataBind = rdoTradeOnceOption2.GetBPMBindingString(masterTable);
         hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
         txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
-
-        atcSalesEmpno.XDataBindText = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpName");
-        atcSalesEmpno.XDataBindValue = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpno");
-        hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
-        hidSalesDeptName.XDataBind = hidSalesDeptName.GetBPMBindingString(masterTable);
+        //--負責業務
+        lblSalesEmpName.XDataBind = lblSalesEmpName.GetBPMBindingString(masterTable);
         #endregion
 
          #region 階段2
             //--供應商名稱
             txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
+            lblSupplierName.XDataBind = lblSupplierName.GetBPMBindingString(masterTable);
             //--所在地國家
             atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
             atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
+            lblSupplierCountry.XDataBind = lblSupplierCountry.GetBPMBindingString(masterTable);
             //--資本額
             txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
+            lblSupplierCapital.XDataBind = lblSupplierCapital.GetBPMBindingString(masterTable);
             //--供應商員工人數
             txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
+            lblSupplierEmployeeNumber.XDataBind = lblSupplierEmployeeNumber.GetBPMBindingString(masterTable);
             //--供應商若是代理商、經銷商的製造商名稱
             txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
+            lblManufacturerName.XDataBind = lblManufacturerName.GetBPMBindingString(masterTable);
             //--產品名稱
             txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
+            lblProductName.XDataBind = lblProductName.GetBPMBindingString(masterTable);
             //--產品用途
             txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
+            lblProductApplication.XDataBind = lblProductApplication.GetBPMBindingString(masterTable);
             //--產品特性
             txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
+            lblProductFeature.XDataBind = lblProductFeature.GetBPMBindingString(masterTable);
             //--產品特性
-            txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
+             txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
+            lblTargetCustomers.XDataBind = lblTargetCustomers.GetBPMBindingString(masterTable);
             //--交易流程
             txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
+            uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
+            //--合約需求
+            hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
+            //--供應商『企業社會責任CSR』相關策略導入
+            rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
+            rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
+            hidSupplierCSR1.XDataBind = hidSupplierCSR1.GetBPMBindingString(masterTable);
+            hidSupplierCSR2.XDataBind = hidSupplierCSR2.GetBPMBindingString(masterTable);
+            hidSupplierCSR.XDataBind = hidSupplierCSR.GetBPMBindingString(masterTable);
          #endregion
         //偵測動作
         txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
@@ -173,16 +183,6 @@
         rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
         rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
         rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
-
-        hidProdDvptStatus1.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus1.XDataBind);
-        hidProdDvptStatus2.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus2.XDataBind);
-   
-        hidTradePatternOption1.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption1.XDataBind);
-        hidTradePatternOption2.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption2.XDataBind);
-
-
-        hidTradeOnceOption1.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption1.XDataBind);
-        hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind);
    
 
         hidContractDemandOption1.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption1.XDataBind);
@@ -193,8 +193,6 @@
         hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
 
          ChkBind(srv);//補充評估文件資料綁定
-         Bind(srv);//負責業務資料綁定autoComplete
-        CountryBind(srv);//所在地國家資料綁定autoComplete
 
         hidBpStation.Value = GetBPstation();
         if (Request["pid"] == null)
@@ -210,22 +208,8 @@
     rptDocIDsItem.DataSource = srv.GetSupplementaryDoc(LoginUser.CoCode);
     rptDocIDsItem.DataBind();
  }
- /// <summary>
- /// 負責業務資料繫結
- /// </summary>
- private void Bind(FRM175Service srv)
- {
-     atcSalesEmpno.DataSource = srv.GetSalesEmpno(LoginUser.CoCode);
-     atcSalesEmpno.DataBind();
- }
-/// <summary>
-/// 所在地國家資料繫結
-/// </summary>
-private void CountryBind(FRM175Service srv)
-{
-    atcSupplierCountry.DataSource = srv.GetSupplierCountry();
-    atcSupplierCountry.DataBind();
-}
+
+
 
 </script>
 <!DOCTYPE html>
@@ -241,7 +225,7 @@ private void CountryBind(FRM175Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202404454453514454444542445355454334444147"></script>
+     <script src="../../scripts/eForm/eform175.js?20240445445351445444454442244233445355343354334444147"></script>
 </head>
 <body>
     <form runat="server">
@@ -268,7 +252,6 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblEvalCateTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText">
@@ -284,62 +267,57 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblProdDvptStatusTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
                             <aspxform:XRadioButton ID="rdoProdDvptStatus1" runat="server" />&nbsp;
-             <aspxform:XRadioButton ID="rdoProdDvptStatus2" runat="server" />
+                             <aspxform:XRadioButton ID="rdoProdDvptStatus2" runat="server" />
                         </div>
+                         
+                          <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblTradePatternOptionTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
                             <aspxform:XRadioButton ID="rdoTradePatternOption1" runat="server" />&nbsp;
-         <aspxform:XRadioButton ID="rdoTradePatternOption2" runat="server" />
+                            <aspxform:XRadioButton ID="rdoTradePatternOption2" runat="server" />
                         </div>
+                          
+                           <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblTradeOnceOptionTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="w100-btn" style="margin: 1% 0 1% 0">
-                                <aspxform:XRadioButton ID="rdoTradeOnceOption1" runat="server" />&nbsp;
-         <aspxform:XRadioButton ID="rdoTradeOnceOption2" runat="server" />
+                                <aspxform:XRadioButton ID="rdoTradeOnceOptionN" runat="server" />&nbsp;
+                                <aspxform:XRadioButton ID="rdoTradeOnceOptionY" runat="server" />
                             </div>
                             <div id="TradeOnceFarther" class="w100-btn d-none">
                                 <label id="lblTradeOnceRemark" runat="server" />
                                 &nbsp;：&nbsp;
-                 <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
+                            <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
                             </div>
+
+                              
+                                <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblSalesTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB">
-                            <div class="col-3 text-left" style="padding-top: 5px; padding-left: 0px">
-                                <cc1:AutoComplete ID="atcSalesEmpno" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,deptabbv" OnClientSelectedValueChanged="atcSalesValueChange">
-                                    <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
-                                    </Columns>
-                                </cc1:AutoComplete>
-                            </div>
-                            <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidSalesDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblSalesEmpName" runat="server"></aspxform:XLabel>
+                            
                         </div>
                     </div>
 
@@ -362,6 +340,7 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblSupplierName" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtSupplierName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
@@ -372,13 +351,13 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-4 ContentB">
-                            <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name">
-                                <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
-                                <Columns>
-                                    <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
-                                    <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
-                                </Columns>
-                            </cc1:AutoComplete>
+                            <aspxform:XLabel ID="lblSupplierCountry" runat="server"></aspxform:XLabel>
+                            <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name"> <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
+                                  <Columns>
+                                      <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
+                                      <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
+                                  </Columns>
+                              </cc1:AutoComplete>
 
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -387,6 +366,7 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-4 ContentB">
+                             <aspxform:XLabel ID="lblSupplierCapital" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtSupplierCapital" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
@@ -397,7 +377,8 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtSupplierEmployeeNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                             <aspxform:XLabel ID="lblSupplierEmployeeNumber" runat="server"></aspxform:XLabel>
+                             <aspxform:XTextBox ID="txtSupplierEmployeeNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                         <div class="col-2 Title bg-gray justify-content-start">
                             <span class="font-red"></span>
@@ -407,7 +388,8 @@ private void CountryBind(FRM175Service srv)
                             </div>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtManufacturerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                             <aspxform:XLabel ID="lblManufacturerName" runat="server"></aspxform:XLabel>
+                             <aspxform:XTextBox ID="txtManufacturerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -422,6 +404,7 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtProductName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
@@ -432,7 +415,8 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtProductApplication" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                             <aspxform:XLabel ID="lblProductApplication" runat="server"></aspxform:XLabel>
+                             <aspxform:XTextBox ID="txtProductApplication" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -442,6 +426,7 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblProductFeature" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtProductFeature" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
@@ -452,7 +437,8 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtTargetCustomers" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                            <aspxform:XLabel ID="lblTargetCustomers" runat="server"></aspxform:XLabel>
+                           <aspxform:XTextBox ID="txtTargetCustomers" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -462,6 +448,7 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-10 ContentB">
+                             <uc3:ucHtmlText ID="uctTradingPattern" runat="server" />
                             <aspxform:XTextBox ID="txtTradingPattern" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" />
                         </div>
                     </div>
@@ -487,6 +474,11 @@ private void CountryBind(FRM175Service srv)
                             <div id="DemandFarther2" class="col-12 tr-box AlignL d-none">
                                 <label id="lblContractDemandRemark3" runat="server" />
                             </div>
+
+                              <aspxform:XTextBox ID="hidContractDemand" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                              <aspxform:XTextBox ID="hidContractDemandOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                              <aspxform:XTextBox ID="hidContractDemandOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                              <aspxform:XTextBox ID="hidContractDemandOption3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -497,13 +489,13 @@ private void CountryBind(FRM175Service srv)
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <aspxform:XRadioButton ID="rdoSupplierCSR1" runat="server" />&nbsp;
-               <aspxform:XRadioButton ID="rdoSupplierCSR2" runat="server" />
+                                <aspxform:XRadioButton ID="rdoSupplierCSR2" runat="server" />
                             </div>
                             <div id="CSRFarther1" class="col-12 tr-box AlignL d-none">
                                 <label id="lblCSRfarther1" runat="server" />
                                 &nbsp;&nbsp;
-                  <aspxform:XTextBox ID="txtSupplierCSRRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />&nbsp;
-                   <label id="lblCSRfarther2" runat="server" />
+                                <aspxform:XTextBox ID="txtSupplierCSRRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />&nbsp;
+                            <label id="lblCSRfarther2" runat="server" />
                             </div>
                             <div id="CSRFarther2" class="col-12 tr-box AlignL d-none">
                                 <label id="lblCSRfarther3" runat="server" />
@@ -511,6 +503,10 @@ private void CountryBind(FRM175Service srv)
                             <div id="CSRFarther3" class="col-12 tr-box AlignL">
                                 <label id="lblCSRfarther4" runat="server" class="font-red" />
                             </div>
+
+                              <aspxform:XTextBox ID="hidSupplierCSR1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                               <aspxform:XTextBox ID="hidSupplierCSR2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidSupplierCSR" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -523,6 +519,7 @@ private void CountryBind(FRM175Service srv)
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                             <span class="font-red"></span>
                             <label id="lblEvalMemoTitle" runat="server" />
 
                         </div>
@@ -532,6 +529,7 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red"></span>
                             <label id="lblDocIDsTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
@@ -549,6 +547,7 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red"></span>
                             <label id="lblEvalOptionTitle" runat="server" />
 
                         </div>
@@ -642,25 +641,14 @@ private void CountryBind(FRM175Service srv)
                         </div>
                     </div>
 
-                    <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidProdDvptStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidTradePatternOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidTradePatternOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                  
+                 
 
-                    <aspxform:XTextBox ID="hidTradeOnceOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidTradeOnceOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                
 
-                    <aspxform:XTextBox ID="hidContractDemand" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidContractDemandOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidContractDemandOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidContractDemandOption3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                  
 
-                    <aspxform:XTextBox ID="hidSupplierCSR1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidSupplierCSR2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                  
                     <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidEvalCate2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidEvalCate3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
