@@ -83,18 +83,6 @@ stage 10.129.1.92:
     URL: "http://microservice.topco-global.com:5010/v3/index.json" 
   when: manual    
   script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
-    - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
-    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Forc
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
     - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
@@ -106,11 +94,23 @@ stage 10.129.1.92:
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
     - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+    - echo "==================================== website deploy ===================================="
+    - IISReset /STOP
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
+    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Forc
+    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
+    - IISReset /START
 
 # (new Stage)整進整出的檔案覆蓋、IIS、AP重啟
 new stage publish:
@@ -128,7 +128,18 @@ new stage publish:
     URL: "http://10.129.10.65:5010/v3/index.json" 
   when: manual    
   script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
+    - echo "==================================== process dll build ===================================="        
+    - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
+    - echo "==================================== process deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force  
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
@@ -139,18 +150,7 @@ new stage publish:
     - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
     - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START    
-    - echo "==================================== process dll build ===================================="        
-    - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
-    - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
-    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
-    - echo "==================================== setting config ===================================="
-    - $CurrentPath = Get-Location
-    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+    - IISReset /START  
 
 10.129.1.83:
   before_script: 
@@ -167,6 +167,16 @@ new stage publish:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
   script:        
+    - echo "==================================== process deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
+    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
+    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force  
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
+    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     - echo "==================================== website deploy ===================================="
     - IISReset /STOP   
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
@@ -178,13 +188,3 @@ new stage publish:
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
     - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
     - IISReset /START        
-    - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force  
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
-    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
-    - echo "==================================== setting config ===================================="
-    - $CurrentPath = Get-Location
-    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
