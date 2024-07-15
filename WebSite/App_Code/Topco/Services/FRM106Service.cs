@@ -224,11 +224,35 @@ order by d003.empno
     //}
 
 
-
     /// <summary>
     /// 取得合約案號
     /// </summary>
     /// <returns>合約案號資料</returns>
+    public DataTable GetFrom(string empno, string cocode)//調整規格版本
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //撈清單
+        {
+            var sql = @"SELECT LIST.ApplyDate, LIST.ContractCode, LIST.ContractName, LIST.SalesmanEmpNo, LIST.SalesmanEmpName, LIST.SalesmanExtNo, LIST.CosignUser, LIST.CurrentVersion 
+FROM (
+SELECT MAX(CONVERT(NVARCHAR(10),A.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, ISNULL(SalesmanExtNo,'') AS SalesmanExtNo, REPLACE(M.DestinationUserA,';', '') AS CosignUser, C.CurrentVersion 
+FROM TOPCO_BPM.dbo.FRM106 M
+INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
+LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
+WHERE M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo AND C.SignetStatus <> '0' AND C.SignetStatus <> '4'
+GROUP BY M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA, C.CurrentVersion 
+UNION ALL 
+SELECT MAX(CONVERT(NVARCHAR(10),M.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractTitle AS ContractName, M.ApplyEmpno AS SalesmanEmpNo, M.ApplyEmpName AS SalesmanEmpName, '' AS SalesmanExtNo, M.AssignUser AS CosignUser, C.CurrentVersion 
+FROM TOPCO_EFORM.dbo.FRM106 M 
+LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
+WHERE M.CoCode=@CoCode AND M.SUser=@EmpNo 
+AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
+GROUP BY M.ContractCode, M.ContractTitle, M.ApplyEmpno, M.ApplyEmpName, M.AssignUser, C.CurrentVersion 
+) LIST GROUP BY ApplyDate, ContractCode, ContractName, SalesmanEmpNo, SalesmanEmpName, SalesmanExtNo, CosignUser, CurrentVersion";
+
+            var sqlParams = new { EmpNo = empno, CoCode = cocode };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
     //public DataTable GetFrom(string empno, string cocode)
     //{
     //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))//撈清單
@@ -320,55 +344,55 @@ order by d003.empno
     //}
 
 
-    public DataTable GetFrom(string empno, string cocode)//偉伶版本
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //撈清單
-        {
-            var sql = @"SELECT MAX(A.ApplyDate) AS ApplyDate, 
-                           M.ContractCode, 
-                           M.ContractName, 
-                           M.SalesmanEmpNo, 
-                           M.SalesmanEmpName, 
-                           M.SalesmanExtNo, 
-                           M.DestinationUserA AS CosignUser, 
-                           C.CurrentVersion 
-                    FROM FRM106 M
-                    INNER JOIN APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
-                    LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
-                    WHERE M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo 
-                    AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
-                    GROUP BY M.ContractCode, 
-                             M.ContractName, 
-                             M.SalesmanEmpNo, 
-                             M.SalesmanEmpName, 
-                             M.SalesmanExtNo, 
-                             M.DestinationUserA, 
-                             C.CurrentVersion 
-                    UNION ALL 
-                    SELECT MAX(M.ApplyDate) AS ApplyDate, 
-                           M.ContractCode, 
-                           M.ContractTitle AS ContractName, 
-                           M.ApplyEmpno AS SalesmanEmpNo, 
-                           M.ApplyEmpName AS SalesmanEmpName, 
-                           '' AS SalesmanExtNo, 
-                           M.AssignUser AS CosignUser, 
-                           C.CurrentVersion 
-                    FROM TOPCO_EFORM.dbo.FRM106 M 
-                    LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
-                    WHERE M.CoCode=@CoCode AND M.SUser=@EmpNo 
-                    AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
-                    GROUP BY M.ContractCode, 
-                             M.ContractTitle, 
-                             M.ApplyEmpno, 
-                             M.ApplyEmpName, 
-                             M.AssignUser, 
-                             C.CurrentVersion 
-                    ORDER BY C.CurrentVersion DESC";
+    //public DataTable GetFrom(string empno, string cocode)//偉伶版本
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //撈清單
+    //    {
+    //        var sql = @"SELECT MAX(A.ApplyDate) AS ApplyDate, 
+    //                       M.ContractCode, 
+    //                       M.ContractName, 
+    //                       M.SalesmanEmpNo, 
+    //                       M.SalesmanEmpName, 
+    //                       M.SalesmanExtNo, 
+    //                       M.DestinationUserA AS CosignUser, 
+    //                       C.CurrentVersion 
+    //                FROM FRM106 M
+    //                INNER JOIN APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
+    //                LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
+    //                WHERE M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo 
+    //                AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
+    //                GROUP BY M.ContractCode, 
+    //                         M.ContractName, 
+    //                         M.SalesmanEmpNo, 
+    //                         M.SalesmanEmpName, 
+    //                         M.SalesmanExtNo, 
+    //                         M.DestinationUserA, 
+    //                         C.CurrentVersion 
+    //                UNION ALL 
+    //                SELECT MAX(M.ApplyDate) AS ApplyDate, 
+    //                       M.ContractCode, 
+    //                       M.ContractTitle AS ContractName, 
+    //                       M.ApplyEmpno AS SalesmanEmpNo, 
+    //                       M.ApplyEmpName AS SalesmanEmpName, 
+    //                       '' AS SalesmanExtNo, 
+    //                       M.AssignUser AS CosignUser, 
+    //                       C.CurrentVersion 
+    //                FROM TOPCO_EFORM.dbo.FRM106 M 
+    //                LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
+    //                WHERE M.CoCode=@CoCode AND M.SUser=@EmpNo 
+    //                AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
+    //                GROUP BY M.ContractCode, 
+    //                         M.ContractTitle, 
+    //                         M.ApplyEmpno, 
+    //                         M.ApplyEmpName, 
+    //                         M.AssignUser, 
+    //                         C.CurrentVersion 
+    //                ORDER BY C.CurrentVersion DESC";
 
-            var sqlParams = new { EmpNo = empno, CoCode = cocode };
-            return ee.ExecuteDataTable(sql, sqlParams);
-        }
-    }
+    //        var sqlParams = new { EmpNo = empno, CoCode = cocode };
+    //        return ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+    //}
 
 
     //public DataTable GetFrom(string empno, string cocode)//正式區版本
