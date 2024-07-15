@@ -140,23 +140,26 @@ public class FRM195Service
         DataTable dt = new DataTable();
         DataTable dtTemp = new DataTable();
         DataTable dt195R2 = new DataTable();
+        DataTable dtDtpt = new DataTable();
+        DataTable dtEmpno= new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM [TOPCO_BPM].[dbo].[FRM195_R2] WHERE XStatus='Y'");
-            dt195R2 = ee.ExecuteDataTable(sql);
+            var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo FROM FRM195_R2 WHERE CoCode in (SELECT DISTINCT CoCode FROM FRM195_R2 WHERE XStatus='Y' and EmpNo is null)");
+            dtDtpt = ee.ExecuteDataTable(sql);
+            sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM FRM195_R2 WHERE XStatus='Y' and EmpNo is not null");
+            dtEmpno = ee.ExecuteDataTable(sql);
         }
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
+            var SQLTemp = "";
             var SQLTemp_1 = "";
             var SQLTemp_2 = "";
             var SQL = "";
-            DataRow[] dt195R2_1 = dt195R2.Select("EmpNo is null");
-            DataRow[] dt195R2_2 = dt195R2.Select("EmpNo is not null");
-            if (dt195R2_1.Length > 0)
+            if (dtDtpt.Rows.Count > 0)
             {
                 bool bFirst = false;
-                foreach (DataRow row in dt195R2_1)
+                foreach (DataRow row in dtDtpt.Rows)
                 {
                     if (bFirst)
                     {
@@ -165,11 +168,13 @@ public class FRM195Service
                     SQLTemp_1 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "')";
                     bFirst = true;
                 }
+                SQLTemp_1 = "(a.cocode, a.deptno) IN (" + SQLTemp_1 + ")";
+                SQLTemp = SQLTemp_1;
             }
-            if (dt195R2_2.Length > 0)
+            if (dtEmpno.Rows.Count > 0)
             {              
                 bool bFirst = false;
-                foreach (DataRow row in dt195R2_2)
+                foreach (DataRow row in dtEmpno.Rows)
                 {
                     if (bFirst)
                     {
@@ -178,11 +183,18 @@ public class FRM195Service
                     SQLTemp_2 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
                     bFirst = true;
                 }
+                SQLTemp_2 = "(a.cocode, a.deptno,a.empno) IN (" + SQLTemp_2 + ")";
+                SQLTemp = SQLTemp_2;
             }
+            if(SQLTemp_1!="" && SQLTemp_2!="")
+            {
+                SQLTemp = SQLTemp_1 + " or " + SQLTemp_2;
+            }
+           
             SQL = string.Format(@"select distinct a.cocode,a.empno, a.empnamec
                                     from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
                                     where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-                                    and ((a.cocode, a.deptno) IN ({0}) or (a.cocode, a.deptno,a.empno) IN ({1})) ORDER BY empno", SQLTemp_1, SQLTemp_2);
+                                    and ({0}) ORDER BY empno", SQLTemp);
             dtTemp = ee.ExecuteDataTable(SQL);
             dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
         }
