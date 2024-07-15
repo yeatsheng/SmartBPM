@@ -97,11 +97,11 @@ stage 10.129.1.92:
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
+    - IISReset /STOP
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
@@ -137,11 +137,11 @@ new stage publish:
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force  
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
+    - IISReset /STOP
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
@@ -174,11 +174,11 @@ new stage publish:
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
+    - IISReset /STOP   
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
     - echo "==================================== website deploy ===================================="
-    - IISReset /STOP   
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
