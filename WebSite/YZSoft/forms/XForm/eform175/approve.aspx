@@ -203,6 +203,10 @@
          ChkBind(srv);//補充評估文件資料綁定
 
         hidBpStation.Value = GetBPstation();
+        if ( GetBPstation()=="B")
+            {
+            CountryBind(srv);//所在地國家資料綁定autoComplete
+            }
         if (Request["pid"] == null)
         {
             uceFormComment.Visible = false;
@@ -216,7 +220,14 @@
     rptDocIDsItem.DataSource = srv.GetSupplementaryDoc(LoginUser.CoCode);
     rptDocIDsItem.DataBind();
  }
-
+/// <summary>
+/// 所在地國家資料繫結
+/// </summary>
+private void CountryBind(FRM175Service srv)
+{
+    atcSupplierCountry.DataSource = srv.GetSupplierCountry();
+    atcSupplierCountry.DataBind();
+}
 
 
 </script>

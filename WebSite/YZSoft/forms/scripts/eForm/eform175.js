@@ -156,7 +156,10 @@ function ApproveShowUI() {
     ShowStage3(bpStation);
     //階段4
     ShowStage4(bpStation);
-   
+    //階段5
+    ShowStage5(bpStation);
+    //階段6
+    ShowStage6(bpStation);
     //var bpStation = $("#hidBpStation").val();
     //var Station = ['C', 'D', 'E', 'G'];
     //var StationC = "C";
@@ -278,6 +281,20 @@ function ShowStage1(Case) {
 }
 function ShowStage2(Case) {
     if (Case == 'A' || Case == 'B') {
+        if (Case == 'B') {
+            $("#lblSupplierNameTitle").prev()[0].innerText = '*'
+            $("#lblSupplierCountryTitle").prev()[0].innerText = "*";
+            $("#lblSupplierCapitalTitle").prev()[0].innerText = "*";
+
+            $("#lblSupplierEmployeeNumberTitle").prev()[0].innerText = "*";
+            $("#lblProductNameTitle").prev()[0].innerText = "*";
+            $("#lblProductApplicationTitle").prev()[0].innerText = "*";
+            $("#lblProductFeatureTitle").prev()[0].innerText = "*";
+            $("#lblTargetCustomersTitle").prev()[0].innerText = "*";
+            $("#lblTradingPatternTitle").prev()[0].innerText = "*";
+            $("#lblContractDemandTitle").prev()[0].innerText = "*";
+            $("#lblSupplierCSRTitle").prev()[0].innerText = "*";
+        }
         $("#lblSupplierName").addClass("d-none");
         $("#lblSupplierCountry").addClass("d-none");
         $("#lblSupplierCapital").addClass("d-none");
@@ -288,6 +305,23 @@ function ShowStage2(Case) {
         $("#lblProductFeature").addClass("d-none");
         $("#lblTargetCustomers").addClass("d-none");
         $("#uctTradingPattern_lblData").addClass("d-none");
+        $("#txtSupplierName input").attr('disabled', false);
+        $("#txtSupplierCapital input").attr('disabled', false);
+        $("#txtSupplierEmployeeNumber input").attr('disabled', false);
+        $("#txtManufacturerName input").attr('disabled', false);
+        $("#txtProductName input").attr('disabled', false);
+        $("#txtProductApplication input").attr('disabled', false);
+        $("#txtProductFeature input").attr('disabled', false);
+        $("#txtTargetCustomers input").attr('disabled', false);
+        $("#txtTradingPattern textarea").attr('disabled', false);
+        $("#txtContractDemandRemark input").attr('disabled', false);
+        $("#txtSupplierCSRRemark input").attr('disabled', false);
+        $("input[name='rdoContractDemandOption1']").attr('disabled', false);
+        $("input[name='rdoContractDemandOption2']").attr('disabled', false);
+        $("input[name='rdoContractDemandOption3']").attr('disabled', false);
+        $("input[name='rdoSupplierCSR1']").attr('disabled', false);
+        $("input[name='rdoSupplierCSR2']").attr('disabled', false);
+        $("#atcSupplierCountry").find('input').attr('disabled', false);
     }
     else {
         $("#txtSupplierName").addClass("d-none");
@@ -329,6 +363,10 @@ function ShowStage2(Case) {
 function ShowStage3(Case) {
     if (Case <= 'D') {
         $("#uctEvalMemo_lblData").addClass("d-none");
+        $("input[name='rdoEvalOption1']").next().removeAttr('for');
+        $("input[name='rdoEvalOption1']").next().removeAttr('id');
+        $("input[name='rdoEvalOption2']").next().removeAttr('for');
+        $("input[name='rdoEvalOption2']").next().removeAttr('id'); 
         if (Case == 'D') {
             $("#lblEvalMemoTitle").prev()[0].innerText = '*'
             $("#lblDocIDsTitle").prev()[0].innerText = "*";
@@ -340,8 +378,43 @@ function ShowStage3(Case) {
     }
 }
 function ShowStage4(Case) {
+    if (Case == 'E') {
+    }
 }
+function ShowStage5(Case) {
+    if (Case == 'L') {
+   
+    }
+    else {
+    $("input[name='rdoInfoOption1']").next().removeAttr('for');
+    $("input[name='rdoInfoOption1']").next().removeAttr('id');
+    $("input[name='rdoInfoOption2']").next().removeAttr('for');
+    $("input[name='rdoInfoOption2']").next().removeAttr('id');
+    }
+}
+function ShowStage6(Case) {
+    if (Case == 'L') {
 
+    }
+    else {
+        $("input[name='rdoAuditNeed1']").next().removeAttr('for');
+        $("input[name='rdoAuditNeed1']").next().removeAttr('id');
+        $("input[name='rdoAuditNeed2']").next().removeAttr('for');
+        $("input[name='rdoAuditNeed2']").next().removeAttr('id');
+        $("input[name='rdoAuditMethod1']").next().removeAttr('for');
+        $("input[name='rdoAuditMethod1']").next().removeAttr('id');
+        $("input[name='rdoAuditMethod2']").next().removeAttr('for');
+        $("input[name='rdoAuditMethod2']").next().removeAttr('id');
+        $("input[name='rdoAuditInterval1']").next().removeAttr('for');
+        $("input[name='rdoAuditInterval1']").next().removeAttr('id');
+        $("input[name='rdoAuditInterval2']").next().removeAttr('for');
+        $("input[name='rdoAuditInterval2']").next().removeAttr('id');
+        $("input[name='rdoAuditInterval3']").next().removeAttr('for');
+        $("input[name='rdoAuditInterval3']").next().removeAttr('id');
+        $("input[name='rdoAuditInterval4']").next().removeAttr('for');
+        $("input[name='rdoAuditInterval4']").next().removeAttr('id');
+        }
+}
 function Lock175UI() {
     $('input').attr('disabled', true);
     $('select').attr('disabled', true);
