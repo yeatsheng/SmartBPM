@@ -105,6 +105,7 @@ stage 10.129.1.92:
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
     - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_GlobalResources\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_GlobalResources" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Forc
     - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
@@ -145,6 +146,7 @@ new stage publish:
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
     - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_GlobalResources\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_GlobalResources" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
@@ -182,6 +184,7 @@ new stage publish:
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
     - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    - Copy-Item -Path  "WebSite\\App_GlobalResources\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_GlobalResources" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
     - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
