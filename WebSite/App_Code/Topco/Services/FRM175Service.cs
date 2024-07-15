@@ -27,35 +27,103 @@ public class FRM175Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationB(Form175Data formData)
+    public string GetAllUsersInStationA(Form175Data formData)
     {
         var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         List<string> Users = new List<string>();
         if (!string.IsNullOrEmpty(Cosign))
         {
             Users = Cosign.Split(';').ToList();
-
         }
-
         var nextUser = string.Join(";", Users.ToArray());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-
     /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 取得K品管中心指定會簽的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationK(Form175Data formData)
+    {
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        List<string> Users = new List<string>();
+        if (!string.IsNullOrEmpty(Cosign))
+        {
+            Users = Cosign.Split(';').ToList();
+        }
+        var nextUser = string.Join(";", Users.ToArray());
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得M品管中心指定會簽的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationM(Form175Data formData)
+    {
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        List<string> Users = new List<string>();
+        if (!string.IsNullOrEmpty(Cosign))
+        {
+            Users = Cosign.Split(';').ToList();
+        }
+        var nextUser = string.Join(";", Users.ToArray());
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得C/F-負責業務階層主管階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form175Data formData)
+    public string GetAllUsersInStationCF(Form175Data formData)
     {
         var bpChainId = "supers-6";
         string coCode = formData.APP_EFORM_COMMON.Cocode;
-        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-
+        string applyDeptNo = formData.FRM175.SalesDeptno;
+        string applyEmpNo = formData.FRM175.SalesEmpno;
+        if(coCode=="T")
+        {
+            bpChainId = "supers-5";
+        }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得H階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationH(Form175Data formData)
+    {
+        var bpChainId = "supers-4";
+        string coCode = formData.APP_EFORM_COMMON.Cocode;
+        string applyDeptNo = formData.FRM175.SalesDeptno;
+        string applyEmpNo = formData.FRM175.SalesEmpno;
+      
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得N-品管中心階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationN(Form175Data formData)
+    {
+        var bpChainId = "supers-4";
+        var CTO_Member = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CTO_Member");
+        string coCode = formData.APP_EFORM_COMMON.Cocode;
+        string DeptNo = GetDeptNo(coCode, CTO_Member);
+       
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, DeptNo, CTO_Member);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -110,6 +178,9 @@ public class FRM175Service
             }
         }
     }
+
+
+
     /// <summary>
     /// 取得 評鑑類型資料
     /// </summary>
@@ -125,66 +196,6 @@ public class FRM175Service
             var sql = string.Format(@"select * from FRM175_R1 where CoCode=@CoCode and @Time >= StartDate and EndDate is null order by SortNo
                         ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
-        }
-
-        return dt;
-    }
-
-    /// <summary>
-    /// 取得分案指定人員 資料
-    /// </summary>
-    /// <param></param>
-    /// <returns></returns>
-    public DataTable GetAssignEmpNo()
-    {
-        DataTable dt = new DataTable();
-        DataTable dtTemp = new DataTable();
-        DataTable dt175R2 = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM [TOPCO_BPM].[dbo].[FRM175_R2] WHERE XStatus='Y'");
-            dt175R2 = ee.ExecuteDataTable(sql);
-        }
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var SQLTemp_1 = "";
-            var SQLTemp_2 = "";
-            var SQL = "";
-            DataRow[] dt175R2_1 = dt175R2.Select("EmpNo is null");
-            DataRow[] dt175R2_2 = dt175R2.Select("EmpNo is not null");
-            if (dt175R2_1.Length > 0)
-            {
-                bool bFirst = false;
-                foreach (DataRow row in dt175R2_1)
-                {
-                    if (bFirst)
-                    {
-                        SQLTemp_1 += ",";
-                    }
-                    SQLTemp_1 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "')";
-                    bFirst = true;
-                }
-            }
-            if (dt175R2_2.Length > 0)
-            {              
-                bool bFirst = false;
-                foreach (DataRow row in dt175R2_2)
-                {
-                    if (bFirst)
-                    {
-                        SQLTemp_2 += ",";
-                    }
-                    SQLTemp_2 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
-                    bFirst = true;
-                }
-            }
-            SQL = string.Format(@"select distinct a.cocode,a.empno, a.empnamec
-                                    from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-                                    where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-                                    and ((a.cocode, a.deptno) IN ({0}) or (a.cocode, a.deptno,a.empno) IN ({1})) ORDER BY empno", SQLTemp_1, SQLTemp_2);
-            dtTemp = ee.ExecuteDataTable(SQL);
-            dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
         }
 
         return dt;
@@ -205,7 +216,11 @@ public class FRM175Service
 
         return dt;
     }
-
+    /// <summary>
+    /// 取得負責業務 資料
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
     public DataTable GetSalesEmpno(string cocode)
     {
         DataTable dt = new DataTable();
@@ -223,6 +238,11 @@ public class FRM175Service
 
         return dt;
     }
+    /// <summary>
+    /// 取得所在地國家 資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
     public DataTable GetSupplierCountry()
     {
         DataTable dt = new DataTable();
@@ -235,5 +255,22 @@ public class FRM175Service
         }
 
         return dt;
+    }
+
+    /// <summary>
+    /// 取得部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <returns></returns>
+    public string GetDeptNo(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select deptno from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode = cocode, empno = empno };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result != null ? result.ToString() : string.Empty;
+        }
     }
 }

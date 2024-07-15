@@ -34,18 +34,31 @@ public class eForm175 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationCF(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationCF(formData);
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
+                result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
+                result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 break;
             case "A":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationCF(formData);
+                break;
+            case "D":
+                result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
                 break;
             case "E":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationCF(formData);
                 break;
-             case "I":
-                 result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+             case "L":
+                 result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
+                 result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
+                 break;
+             case "G":
+                 result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
+                 break;
+             case "N":
+                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                  break;
             default:
                 break;

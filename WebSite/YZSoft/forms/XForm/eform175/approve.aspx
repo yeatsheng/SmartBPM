@@ -132,6 +132,8 @@
         txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
         //--負責業務
         lblSalesEmpName.XDataBind = lblSalesEmpName.GetBPMBindingString(masterTable);
+        hidSalesEmpno.XDataBind = hidSalesEmpno.GetBPMBindingString(masterTable);
+        hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
         #endregion
 
          #region 階段2
@@ -175,6 +177,12 @@
             hidSupplierCSR2.XDataBind = hidSupplierCSR2.GetBPMBindingString(masterTable);
             hidSupplierCSR.XDataBind = hidSupplierCSR.GetBPMBindingString(masterTable);
          #endregion
+
+         #region 階段3
+        txtEvalMemo.XDataBind = txtEvalMemo.GetBPMBindingString(masterTable);
+         uctEvalMemo.XDataBind = uctEvalMemo.GetBPMBindingString(masterTable);
+        
+        #endregion
         //偵測動作
         txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
 
@@ -225,7 +233,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20240445445351445444454442244233445355343354334444147"></script>
+     <script src="../../scripts/eForm/eform175.js?202404454453514454444544423244233333445355343354334444147"></script>
 </head>
 <body>
     <form runat="server">
@@ -237,6 +245,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
+                    <%--階段1--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle1" runat="server" />
@@ -319,9 +328,10 @@
                             <aspxform:XLabel ID="lblSalesEmpName" runat="server"></aspxform:XLabel>
                             
                         </div>
+                        <aspxform:XTextBox ID="hidSalesEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                         <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     </div>
-
-
+                    <%--階段2--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray BrText AlignL">
                             <label id="lblTitle2" runat="server" class="w-100" />
@@ -509,14 +519,12 @@
                              <aspxform:XTextBox ID="hidSupplierCSR" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
-
-
+                    <%--階段3--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle3" runat="server" />
                         </div>
                     </div>
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                              <span class="font-red"></span>
@@ -524,7 +532,8 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" DisableExpress="Global.StepName == '開始'" />
+                             <uc3:ucHtmlText ID="uctEvalMemo" runat="server" />
+                            <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -552,11 +561,11 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoEvalOption1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-         <aspxform:XRadioButton ID="rdoEvalOption2" runat="server" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />&nbsp;
+                            <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  />
                         </div>
                     </div>
-
+                    <%--階段4--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle4" runat="server" />
@@ -568,11 +577,10 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  />
                         </div>
                     </div>
-
-
+                    <%--階段5--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle5" runat="server" />
@@ -584,11 +592,11 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoInfoOption1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-         <aspxform:XRadioButton ID="rdoInfoOption2" runat="server" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XRadioButton ID="rdoInfoOption1" runat="server"  />&nbsp;
+                            <aspxform:XRadioButton ID="rdoInfoOption2" runat="server"  />
                         </div>
                     </div>
-
+                    <%--階段6--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle6" runat="server" />
@@ -605,7 +613,7 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEvalRecommend" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XTextBox ID="txtEvalRecommend" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -614,8 +622,8 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoAuditNeed1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-          <aspxform:XRadioButton ID="rdoAuditNeed2" runat="server" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XRadioButton ID="rdoAuditNeed1" runat="server"  />&nbsp;
+                            <aspxform:XRadioButton ID="rdoAuditNeed2" runat="server"  />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -624,8 +632,8 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoAuditMethod1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-          <aspxform:XRadioButton ID="rdoAuditMethod2" runat="server" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XRadioButton ID="rdoAuditMethod1" runat="server"  />&nbsp;
+                            <aspxform:XRadioButton ID="rdoAuditMethod2" runat="server"  />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -634,28 +642,13 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoAuditInterval1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-         <aspxform:XRadioButton ID="rdoAuditInterval2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-         <aspxform:XRadioButton ID="rdoAuditInterval3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-         <aspxform:XRadioButton ID="rdoAuditInterval4" runat="server" DisableExpress="Global.StepName == '開始'" />
+                            <aspxform:XRadioButton ID="rdoAuditInterval1" runat="server"  />&nbsp;
+                             <aspxform:XRadioButton ID="rdoAuditInterval2" runat="server"  />&nbsp;
+                             <aspxform:XRadioButton ID="rdoAuditInterval3" runat="server"  />&nbsp;
+                             <aspxform:XRadioButton ID="rdoAuditInterval4" runat="server"  />
                         </div>
                     </div>
 
-                  
-                 
-
-                
-
-                  
-
-                  
-                    <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate6" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEvalCate7" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                       <input type="hidden" id="hidBpStation" runat="server">
                     <div class="mt-4">

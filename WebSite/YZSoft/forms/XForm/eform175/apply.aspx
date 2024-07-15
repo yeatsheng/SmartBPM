@@ -105,95 +105,103 @@
         rdoAuditInterval4.Text = PageLangs.Get("eform175_ApplyType2", "不定期稽核");
          #endregion
 
-        //資料綁定
+        ////資料綁定
         #region 階段1(發起人)
-            //--評鑑類型
-         ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
-         txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
-         txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
-         ddlEvalCate.Items.Add(new ListItem("",""));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "交易模式由佣金轉現品"),"4"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
-         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
-         lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
+        //--評鑑類型
+        ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
+        txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
+        txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
+        ddlEvalCate.Items.Add(new ListItem("",""));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "交易模式由佣金轉現品"),"4"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
+        lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
          
-            //--產品開發現況
-         rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
-         rdoProdDvptStatus2.XDataBind = rdoProdDvptStatus2.GetBPMBindingString(masterTable);
-         hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
-         hidProdDvptStatusName.XDataBind = hidProdDvptStatusName.GetBPMBindingString(masterTable);
-            //--交易模式
+        //--產品開發現況
+        rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
+        rdoProdDvptStatus2.XDataBind = rdoProdDvptStatus2.GetBPMBindingString(masterTable);
+        hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
+        hidProdDvptStatusName.XDataBind = hidProdDvptStatusName.GetBPMBindingString(masterTable);
+        //--交易模式
         rdoTradePatternOption1.XDataBind = rdoTradePatternOption1.GetBPMBindingString(masterTable);
         rdoTradePatternOption2.XDataBind = rdoTradePatternOption2.GetBPMBindingString(masterTable);
         hidTradePatternOption.XDataBind = hidTradePatternOption.GetBPMBindingString(masterTable);
-         //--一次性交易
+        //--一次性交易
         rdoTradeOnceOption1.XDataBind = rdoTradeOnceOption1.GetBPMBindingString(masterTable);
         rdoTradeOnceOption2.XDataBind = rdoTradeOnceOption2.GetBPMBindingString(masterTable);
         hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
         txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
-
+        //負責業務
         atcSalesEmpno.XDataBindText = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpName");
         atcSalesEmpno.XDataBindValue = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpno");
         hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
         hidSalesDeptName.XDataBind = hidSalesDeptName.GetBPMBindingString(masterTable);
         #endregion
-
-         #region 階段2
-            //--供應商名稱
-            txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
-            //--所在地國家
-            atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
-            atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
-            //--資本額
-            txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
-            //--供應商員工人數
-            txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
-            //--供應商若是代理商、經銷商的製造商名稱
-            txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
-            //--產品名稱
-            txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
-            //--產品用途
-            txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
-            //--產品特性
-            txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
-            //--產品特性
-            txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
-            //--交易流程
-            txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
-         #endregion
-        //偵測動作
-        txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
-
+        #region 階段2
+        //--供應商名稱
+        txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
+        //--所在地國家
+        atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
+        atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
+        //--資本額
+        txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
+        //--供應商員工人數
+        txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
+        //--供應商若是代理商、經銷商的製造商名稱
+        txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
+        //--產品名稱
+        txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
+        //--產品用途
+        txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
+        //--產品特性
+        txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
+        //--產品特性
+        txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
+        //--交易流程
+        txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
+        //--合約需求
         rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
         rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
         rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
+        hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
+        txtContractDemandRemark.XDataBind = txtContractDemandRemark.GetBPMBindingString(masterTable);
+        //--供應商『企業社會責任CSR』相關策略導入
         rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
         rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
+        hidSupplierCSR.XDataBind= hidSupplierCSR.GetBPMBindingString(masterTable);
+        txtSupplierCSRRemark.XDataBind= txtSupplierCSRRemark.GetBPMBindingString(masterTable);
+         #endregion
 
+        ////偵測動作
+        #region 階段1(發起人)
+         //--評鑑類型
+        txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
+         //--產品開發現況
         hidProdDvptStatus1.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus1.XDataBind);
         hidProdDvptStatus2.Express = string.Format("javascript('ProdDvptStatusChange',{0})", rdoProdDvptStatus2.XDataBind);
-   
+        //--交易模式
         hidTradePatternOption1.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption1.XDataBind);
         hidTradePatternOption2.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption2.XDataBind);
-
-
+        //--一次性交易
         hidTradeOnceOption1.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption1.XDataBind);
-        hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind);
-   
-
+        hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind); 
+        #endregion
+        #region 階段2
+        //--合約需求
         hidContractDemandOption1.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption1.XDataBind);
         hidContractDemandOption2.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption2.XDataBind);
         hidContractDemandOption3.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption3.XDataBind);
-
+        //--供應商『企業社會責任CSR』相關策略導入
         hidSupplierCSR1.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR1.XDataBind);
         hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
+        #endregion
 
-         ChkBind(srv);//補充評估文件資料綁定
-         Bind(srv);//負責業務資料綁定autoComplete
+        ChkBind(srv);//補充評估文件資料綁定
+        Bind(srv);//負責業務資料綁定autoComplete
         CountryBind(srv);//所在地國家資料綁定autoComplete
     }
  /// <summary>
@@ -234,7 +242,7 @@ private void CountryBind(FRM175Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240445445351445444454244555454334444147"></script>
+    <script src="../../scripts/eForm/eform175.js?20240445445351445444454242333433454554754334444147"></script>
 
     <style>
         .radio-group {
@@ -671,7 +679,7 @@ private void CountryBind(FRM175Service srv)
                      <aspxform:XTextBox ID="hidContractDemandOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidContractDemandOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidContractDemandOption3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-
+                     <aspxform:XTextBox ID="hidSupplierCSR" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidSupplierCSR1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidSupplierCSR2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -681,6 +689,7 @@ private void CountryBind(FRM175Service srv)
                      <aspxform:XTextBox ID="hidEvalCate5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate6" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate7" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
@@ -711,9 +720,15 @@ private void CountryBind(FRM175Service srv)
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-           /* ApplyShowUI();*/
             TOPCO.lockRejectForm();
         });
+            validateMsg = {
+                NoEvalCateValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","評鑑類型為必填！") %>',
+                NoProdDvptStatusValue: '<%= PageLangs.Get("eform206_validate_NoInternalLoginValue","產品開放現況為必填！") %>',
+                NoTradePatternOptionValue: '<%= PageLangs.Get("eform206_validate_NoNoticeDateValue","交易模式為必填！") %>',
+                NoTradeOnceOptionValue: '<%= PageLangs.Get("eform005_validate_txtTopic","一般性交易為必填！") %>',
+                NoSalesEmpnoValue: '<%= PageLangs.Get("eform206_validate_NoPlatNameValue","負責業務為必填！") %>',
+         };
         </script>
     </form>
 </body>

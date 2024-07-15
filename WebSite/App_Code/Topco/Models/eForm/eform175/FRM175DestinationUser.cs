@@ -8,8 +8,11 @@ public class FRM175DestinationUser
     /// </summary>
     public string BpStation { get; set; }
     public string DestinationUserA { get; set; }
-    public string DestinationUserB { get; set; }
+    public string DestinationUserC { get; set; }
     public string DestinationUserF { get; set; }
-    public string DestinationUserJ { get; set; }
+    public string DestinationUserK { get; set; }
+    public string DestinationUserM { get; set; }
+    public string DestinationUserN { get; set; }
+    public string DestinationUserH { get; set; }
     public string DestinationFinish { get; set; }
 }
