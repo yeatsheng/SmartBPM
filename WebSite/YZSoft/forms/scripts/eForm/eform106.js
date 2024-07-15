@@ -718,9 +718,9 @@ function validation(data) {
 
 
     }
-
-
-    if (frm106['SalesmanEmpNo'] == '') {
+    //動作：需求等於2選擇合約案號後，將合約案號及負責業務刪除重新選擇導致負責業務沒有抓取到值
+    var salesmanTxtValue = $('#atcSalesman_txt_Text').val();
+    if (frm106['SalesmanEmpNo'] == '' && salesmanTxtValue == "") {
         msg += (validateMsg['atcSalesmanEmpNoValue'] + '\n');
         result = false;
     }
@@ -5446,6 +5446,7 @@ function atcContractCodeOnChange(e, row, text) {
     //$('#atcSalesman input').val(SALESMANEMPNAME);//塞到atc，但這樣的寫法會讓SalesmanEmpNo儲存中文值
     $('#atcSalesman_txt_Text').val(SALESMANEMPNAME);
 
+
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
@@ -5505,6 +5506,12 @@ function atcContractCodeOnChange(e, row, text) {
     //單號變動顯示使用次數
     document.getElementById("lblContractUseTimes").style.display = "block";
 
+    //// 一併更新 atcSalesmanEmpNoOnChange負責業務
+    //var salesmanRow = {
+    //    EMPNO: row.SALESMANEMPNO,
+    //    EMPNAMEC: row.SALESMANEMPNAME
+    //};
+    //atcSalesmanEmpNoOnChange(e, salesmanRow, text);
 }
 
 function ajaxCallback(response) {

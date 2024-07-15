@@ -1010,7 +1010,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240712002"></script>
+    <script src="../../scripts/eForm/eform106.js?20240715001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
@@ -3241,7 +3241,7 @@
                 var bpStation = $("#hfBpStation").val();
                 var tid = $("#hfDataTid").val();
                 var ContractRequirementId = data.FormData.FRM106.ContractRequirementId;
-                
+
                 //formdata在關卡b handlers抓無ContractRequirementId值
                 if (bpStation == "B" && ContractRequirementId == "2") {
                     var Title = data.FormData.FRM106.ContractName;
