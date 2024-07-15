@@ -201,6 +201,10 @@ function ApplyShowUI() {
         dollar[i].innerText = validateMsg['DollarValue'];
     }
     $("#uceFormFileUpload_attAttachFiles span").show();
+   
+    $("#lblLogo").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM163CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblLogo").attr('download', '');
+    $("#lblLogo").text($("#hidLogoFileName input").val());
 }
 function txtcaltotalcost(val, str, el) {
 
@@ -343,6 +347,9 @@ function ApproveShowUI() {
     if (bpStation!='A') {
         $("#PT_ROStar").hide();
     }
+    $("#lblLogo").attr('href', "/eForm/Common/getUploadFile.aspx?cocode=" + $("#hidAttachFRM163CoCode input").val() + "&Category=TM&IPR_ID=" + $("#hidIPR_ID input").val() + "&FileType=TM_Logo");
+    $("#lblLogo").attr('download', '');
+    $("#lblLogo").text($("#hidLogoFileName input").val());
 }
 function ReplyOptionChange(val, str, el) {
     for (var i = 1; i <= 3; i++) {

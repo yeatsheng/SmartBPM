@@ -68,26 +68,24 @@ public class FRM167Service
         {
             var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
-                       with BPM as (
-                        SELECT i.Cocode,i.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear,RegisterNo,i.ApplyCaseNo 
-                        FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
-                        inner join [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-                        on i.CoCode=e.CoCode and i.FormInstID=e.FormInstID
-                        WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
-                        ),
-                        K2 as (
-                        SELECT i.Cocode,i.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear ,RegisterNo,i.ApplyCaseNo 
-                        FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
-                        inner join [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
-                        on i.CoCode=h.CoCode and i.FormInstID=h.eFormInstID
-                        inner join [TOPCO_EFORM].[dbo].FRM165 m
-                        on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
-                        WHERE eFormAction = N'START'  and i.Cocode = @CoCode  and i.FormInstID = @FormInstID
-                        )
-                        select * from BPM
-                        union
-                        select * from K2
-                        order by FormInstID desc
+                      with BPM as (
+                            SELECT i.Cocode,i.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear,RegisterNo,i.ApplyCaseNo
+                            FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
+                            inner join [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+                            on i.CoCode=e.CoCode and i.FormInstID=e.FormInstID
+                            WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
+                            ),
+                            K2 as (
+                            SELECT i.Cocode,i.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear ,RegisterNo,i.ApplyCaseNo 
+                            FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
+                            left join [TOPCO_EFORM].[dbo].FRM165 m
+                            on i.CoCode=m.CoCode and i.FormInstID=m.FormInstID 
+                            WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
+                            )
+                            select * from BPM
+                            union
+                            select * from K2
+                            order by FormInstID desc
                         ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
