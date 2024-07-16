@@ -80,7 +80,7 @@ public class FRM195Service
     public string SetDataStationFinish(Form195Data formData)
     {
         DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
         {
             try
             {
