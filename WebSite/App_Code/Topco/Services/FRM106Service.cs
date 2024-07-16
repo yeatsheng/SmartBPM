@@ -236,15 +236,16 @@ order by d003.empno
 FROM (
 SELECT MAX(CONVERT(NVARCHAR(10),A.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, ISNULL(SalesmanExtNo,'') AS SalesmanExtNo, CASE M.DestinationUserA WHEN ';' THEN REPLACE(M.DestinationUserA,';', '') ELSE M.DestinationUserA END AS CosignUser, C.CurrentVersion 
 FROM TOPCO_BPM.dbo.FRM106 M
+INNER JOIN BPMDB.dbo.BPMInstTasks T ON T.TaskID=M.TaskID
 INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
 LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
-WHERE M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo AND C.SignetStatus <> '0' AND C.SignetStatus <> '4'
+WHERE T.State ='Approved' AND M.CoCode=@CoCode AND A.ApplyEmpno=@EmpNo AND C.SignetStatus <> '0' AND C.SignetStatus <> '4'
 GROUP BY M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, M.SalesmanExtNo, M.DestinationUserA, C.CurrentVersion 
 UNION ALL 
 SELECT MAX(CONVERT(NVARCHAR(10),M.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractTitle AS ContractName, M.ApplyEmpno AS SalesmanEmpNo, M.ApplyEmpName AS SalesmanEmpName, '' AS SalesmanExtNo, M.AssignUser AS CosignUser, C.CurrentVersion 
 FROM TOPCO_EFORM.dbo.FRM106 M 
 LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
-WHERE M.CoCode=@CoCode AND M.SUser=@EmpNo 
+WHERE M.Status='FILED'AND M.CoCode=@CoCode AND M.SUser=@EmpNo 
 AND C.SignetStatus <> '0' AND C.SignetStatus <> '4' 
 GROUP BY M.ContractCode, M.ContractTitle, M.ApplyEmpno, M.ApplyEmpName, M.AssignUser, C.CurrentVersion 
 ) LIST GROUP BY ApplyDate, ContractCode, ContractName, SalesmanEmpNo, SalesmanEmpName, SalesmanExtNo, CosignUser, CurrentVersion";
