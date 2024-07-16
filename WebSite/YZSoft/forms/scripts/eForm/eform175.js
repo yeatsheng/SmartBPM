@@ -295,9 +295,11 @@ function ShowStage2(Case) {
             $("#lblContractDemandTitle").prev()[0].innerText = "*";
             $("#lblSupplierCSRTitle").prev()[0].innerText = "*";
         }
-        $("#lblSupplierName").addClass("d-none");
+        $("div[name='Stage2_2']").hide();
+        $("div[name='Stage2_1']").find('input').attr('disabled', true);
+       // $("#lblSupplierName").addClass("d-none");
         $("#lblSupplierCountry").addClass("d-none");
-        $("#lblSupplierCapital").addClass("d-none");
+       // $("#lblSupplierCapital").addClass("d-none");
         $("#lblSupplierEmployeeNumber").addClass("d-none");
         $("#lblManufacturerName").addClass("d-none");
         $("#lblProductName").addClass("d-none");
@@ -305,8 +307,8 @@ function ShowStage2(Case) {
         $("#lblProductFeature").addClass("d-none");
         $("#lblTargetCustomers").addClass("d-none");
         $("#uctTradingPattern_lblData").addClass("d-none");
-        $("#txtSupplierName input").attr('disabled', false);
-        $("#txtSupplierCapital input").attr('disabled', false);
+        //$("#txtSupplierName input").attr('disabled', false);
+        //$("#txtSupplierCapital input").attr('disabled', false);
         $("#txtSupplierEmployeeNumber input").attr('disabled', false);
         $("#txtManufacturerName input").attr('disabled', false);
         $("#txtProductName input").attr('disabled', false);

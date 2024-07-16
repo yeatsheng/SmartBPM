@@ -244,7 +244,7 @@ private void CountryBind(FRM175Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202404454453514454444544423244233333445355343354334444147"></script>
+     <script src="../../scripts/eForm/eform175.js?20240445445351445444454442324423333344532553433543344434147"></script>
 </head>
 <body>
     <form runat="server">
@@ -356,18 +356,22 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblSupplierNameTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblSupplierName" runat="server"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="txtSupplierName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
-                        </div>
+                         <div class="col-10 ContentB" name="Stage2_2">
+                             <aspxform:XLabel ID="lblSupplierName" runat="server"></aspxform:XLabel>
+    
+                         </div>
+                          <div class="col-10 ContentB" name="Stage2_1">
+                             <aspxform:XTextBox ID="txtSupplierName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                          </div>
+                       
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblSupplierCountryTitle" runat="server" />
 
                         </div>
@@ -382,18 +386,20 @@ private void CountryBind(FRM175Service srv)
 
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblSupplierCapitalTitle" runat="server" />
 
                         </div>
-                        <div class="col-4 ContentB">
-                             <aspxform:XLabel ID="lblSupplierCapital" runat="server"></aspxform:XLabel>
-                            <aspxform:XTextBox ID="txtSupplierCapital" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
-                        </div>
+                         <div class="col-4 ContentB" name="Stage2_2">
+                              <aspxform:XLabel ID="lblSupplierCapital" runat="server"></aspxform:XLabel>  
+                         </div>
+                         <div class="col-4 ContentB" name="Stage2_1">
+                              <aspxform:XTextBox ID="txtSupplierCapital" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                         </div>                  
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblSupplierEmployeeNumberTitle" runat="server" />
 
                         </div>
