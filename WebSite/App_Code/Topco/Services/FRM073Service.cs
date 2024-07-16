@@ -23,7 +23,25 @@ public class FRM073Service
     /// <summary>
     /// 取得商品類別資料
     /// </summary>
-    /// <param name=""></param>
+    /// <param cocode=""></param>
+    /// <param empno=""></param>
+    /// <returns></returns>
+    public DataTable GetSubsidyMoney(string cocode,string empno)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT YY,BEGIN_Date,this_amt,ship_amt,Ship_a_amt,ship_c_amt,ship_c_qty,conf_amt,conf_a_amt,conf_c_amt,conf_c_qty FROM twf_emp_master_V
+                                    where cocode=:cocode and empno=:empno and YY=:ym");
+            var sqlParams = new { cocode = cocode, empno= empno, ym = DateTime.Now.ToString("yyyy") };
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+        return dt;
+    }
+    /// <summary>
+    /// 取得商品類別資料
+    /// </summary>
+    /// <param cocode=""></param>
     /// <returns></returns>
     public DataTable GetData_Type(string cocode)
     {
@@ -75,9 +93,9 @@ public class FRM073Service
                         Data_TypeTemp += "'" + row["Data_Type"] + "'";
                         bFirst = true;
                     }
-                    string ShowData_Type = "";
-                    var sqlTypeName = string.Format(@"SELECT DATA_TYPE , DATA_DESC FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE = '{表單公司別}' AND DATA_TYPE in (:Data_Type) AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE");
-                    var sqlTypeNameParams = new { Data_Type = Data_TypeTemp, ym = DateTime.Now.ToString("yyyy") };
+                    Data_TypeTemp = "(" + Data_TypeTemp + ")";
+                    var sqlTypeName = string.Format(@"SELECT DATA_TYPE , DATA_DESC FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE = :cocode AND DATA_TYPE in {0} AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE", Data_TypeTemp);
+                    var sqlTypeNameParams = new { cocode = cocode, ym = DateTime.Now.ToString("yyyy") };
                     dtTypeName = ff.ExecuteDataTable(sqlTypeName, sqlTypeNameParams);
                 }
                

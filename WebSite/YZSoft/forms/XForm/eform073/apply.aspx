@@ -29,8 +29,29 @@
         lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
         lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
 
+        var DB073 = srv.GetSubsidyMoney(LoginUser.CoCode, LoginUser.UserID);
+        if (DB073.Rows.Count > 0)
+        {
+            var AmountRemain = Convert.ToInt32(DB073.Rows[0]["this_amt"].ToString())-Convert.ToInt32(DB073.Rows[0]["conf_amt"].ToString());//年度剩餘額度
+            //剩餘額度大於等於總購買金額，則顯示總購買金額//年度剩餘額度小於總購買金額，則顯示年度剩餘額度
+            var SubsidySupport=(0).ToString();
+
+            //總購買金額 – 福利金補助金額
+            var SalarySupport=(0).ToString();
+            //單身福利商品總金額
+            lblSubsidyYear.Text = DB073.Rows[0]["YY"].ToString();
+            lblEffectDate.Text = DB073.Rows[0]["BEGIN_Date"].ToString();
+            lblAmountTotal.Text = DB073.Rows[0]["this_amt"].ToString();
+            lblAmountApply.Text = DB073.Rows[0]["ship_amt"].ToString();
+            lblAmountRemain.Text = AmountRemain.ToString();
+            lblSubsidySupport.Text = SubsidySupport.ToString();
+            lblSalarySupport.Text = SalarySupport.ToString();
+            lblPurchaseTotalAmount.Text = "";
+
+        }
+
         var Data_Type = srv.GetData_Type(LoginUser.CoCode);
-         for (int i = 0; i < Data_Type.Rows.Count; i++)
+        for (int i = 0; i < Data_Type.Rows.Count; i++)
         {
             ddlData_Type.Items.Add(new ListItem(Data_Type.Rows[i]["DATA_DESC"].ToString(), Data_Type.Rows[i]["DATA_TYPE"].ToString()));
         }
@@ -136,13 +157,13 @@
                              <label id="lblData_TypeTitle" runat="server" />
                          </div>
                          <div class="col-10 ContentB">
-                             <aspxform:XDropDownList ID="ddlData_Type" runat="server">
+                             <aspxform:XDropDownList ID="ddlData_Type" runat="server" CssClass="w-25">
                                </aspxform:XDropDownList>
                                <aspxform:XTextBox ID="hidData_TypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                          </div>   
                      </div>
 
-                    <table id="tableD1" runat="server" class="table table-bordered">
+                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
                                 <th class="TBborder align-middle" style="display: none; width: 5%" />
@@ -162,31 +183,31 @@
                                     </div>
                                 </td>
                                 <td class="TBborder col-3">
-                                    <div class="Title RowStyle">
+                                   
                                         <aspxform:XLabel ID="lblProductNo" runat="server"></aspxform:XLabel>
                                       
-                                    </div>
+                                  
                                 </td>
                                 <td class="TBborder col-5">
-                                    <div class="Title RowStyle">
+                                   
                                         <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
                                        
-                                    </div>
+                                   
                                 </td>
                                 <td class="TBborder col-1">
-                                    <div class="Title RowStyle">
+                                   
                                          <aspxform:XLabel ID="lblProductPrice" runat="server"></aspxform:XLabel>
-                                    </div>
+                                   
                                 </td>
                                  <td class="TBborder col-1">
-                                     <div class="Title RowStyle">
+                                    
                                           <aspxform:XTextBox ID="txtNum" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
-                                     </div>
+                                    
                                  </td>
                                  <td class="TBborder col-2">
-                                     <div class="Title RowStyle">
+                                    
                                           <aspxform:XLabel ID="lblMoney" runat="server"></aspxform:XLabel>
-                                     </div>
+                                   
                                  </td>
                             </tr>
                         </tbody>
