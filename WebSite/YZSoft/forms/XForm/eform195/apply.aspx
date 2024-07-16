@@ -16,12 +16,12 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM195";
-         var srv = new FRM195Service(_dbSrv);
+        var srv = new FRM195Service(_dbSrv);
         var cocode = LoginUser.CoCode;
         uceFormHeader.FormName = PageLangs.Get("eform195_FormName", "新供應商/新產品評鑑表");
         lblEvalCateTitle.Text= PageLangs.Get("eform195_EvalCate", "評鑑類型");
         lblSupplierNameTitle.Text= PageLangs.Get("eform195_SupplierName", "廠商名稱");
-        lblProductBrandNameTitle.Text=PageLangs.Get("eform195_ProductNameOr", "產品或") + "<br />" + PageLangs.Get("eform195_BrandName", "品牌名稱");    
+        lblProductBrandNameTitle.Text=PageLangs.Get("eform195_ProductNameOr", "產品或") + "<br />" + PageLangs.Get("eform195_BrandName", "品牌名稱");
         lblProductAttributeTitle.Text= PageLangs.Get("eform195_ProductAttribute", "產品屬性");
         lblAssignEmpNoTitle.Text = PageLangs.Get("eform195_AssignEmpNo", "分案指定人員");
         lblEvalExpTitle.Text = PageLangs.Get("eform195_EvalExp", "評估說明");
@@ -43,12 +43,13 @@
 
         hidEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
         hidProductAttributeName.Express = string.Format("javascript('ProductAttributeChange',{0})", ddlProductAttribute.XDataBind);
-        
-        var EvalCate = srv.GetEvalCate(cocode);   
+
+        var EvalCate = srv.GetEvalCate(cocode);
         ddlEvalCate.Items.Add(new ListItem("", ""));
         for (int i = 0; i < EvalCate.Rows.Count; i++)
         {
-            ddlEvalCate.Items.Add(new ListItem(EvalCate.Rows[i]["EvalCateName"].ToString(), EvalCate.Rows[i]["EvalCate"].ToString()));
+             ListItem listitem = new ListItem(PageLangs.Get("eform195_EvalCate" + EvalCate.Rows[i]["EvalCate"].ToString(), EvalCate.Rows[i]["EvalCateName"].ToString()), EvalCate.Rows[i]["EvalCate"].ToString());
+            ddlEvalCate.Items.Add(listitem);
         }
 
         ddlProductAttribute.Items.Add(new ListItem("", ""));
