@@ -282,48 +282,40 @@ function ShowStage1(Case) {
 function ShowStage2(Case) {
     if (Case == 'A' || Case == 'B') {
         if (Case == 'B') {
-            $("#lblSupplierNameTitle").prev()[0].innerText = '*'
-            $("#lblSupplierCountryTitle").prev()[0].innerText = "*";
-            $("#lblSupplierCapitalTitle").prev()[0].innerText = "*";
-
-            $("#lblSupplierEmployeeNumberTitle").prev()[0].innerText = "*";
-            $("#lblProductNameTitle").prev()[0].innerText = "*";
-            $("#lblProductApplicationTitle").prev()[0].innerText = "*";
-            $("#lblProductFeatureTitle").prev()[0].innerText = "*";
-            $("#lblTargetCustomersTitle").prev()[0].innerText = "*";
-            $("#lblTradingPatternTitle").prev()[0].innerText = "*";
-            $("#lblContractDemandTitle").prev()[0].innerText = "*";
-            $("#lblSupplierCSRTitle").prev()[0].innerText = "*";
+            $("span[name='Stage2_Star']").each(function () {
+                $(this).text($(this).text() + '*');
+            });
         }
         $("div[name='Stage2_2']").hide();
-        $("div[name='Stage2_1']").find('input').attr('disabled', true);
+        $("div[name='Stage2_1']").find('input').attr('disabled', false);
+        $("div[name='Stage2_1']").find('textarea').attr('disabled', false);
        // $("#lblSupplierName").addClass("d-none");
-        $("#lblSupplierCountry").addClass("d-none");
+       // $("#lblSupplierCountry").addClass("d-none");
        // $("#lblSupplierCapital").addClass("d-none");
-        $("#lblSupplierEmployeeNumber").addClass("d-none");
-        $("#lblManufacturerName").addClass("d-none");
-        $("#lblProductName").addClass("d-none");
-        $("#lblProductApplication").addClass("d-none");
-        $("#lblProductFeature").addClass("d-none");
-        $("#lblTargetCustomers").addClass("d-none");
-        $("#uctTradingPattern_lblData").addClass("d-none");
+        //$("#lblSupplierEmployeeNumber").addClass("d-none");
+        //$("#lblManufacturerName").addClass("d-none");
+        //$("#lblProductName").addClass("d-none");
+        //$("#lblProductApplication").addClass("d-none");
+        //$("#lblProductFeature").addClass("d-none");
+        //$("#lblTargetCustomers").addClass("d-none");
+        //$("#uctTradingPattern_lblData").addClass("d-none");
         //$("#txtSupplierName input").attr('disabled', false);
         //$("#txtSupplierCapital input").attr('disabled', false);
-        $("#txtSupplierEmployeeNumber input").attr('disabled', false);
-        $("#txtManufacturerName input").attr('disabled', false);
-        $("#txtProductName input").attr('disabled', false);
-        $("#txtProductApplication input").attr('disabled', false);
-        $("#txtProductFeature input").attr('disabled', false);
-        $("#txtTargetCustomers input").attr('disabled', false);
-        $("#txtTradingPattern textarea").attr('disabled', false);
-        $("#txtContractDemandRemark input").attr('disabled', false);
-        $("#txtSupplierCSRRemark input").attr('disabled', false);
+        //$("#txtSupplierEmployeeNumber input").attr('disabled', false);
+        //$("#txtManufacturerName input").attr('disabled', false);
+        //$("#txtProductName input").attr('disabled', false);
+        //$("#txtProductApplication input").attr('disabled', false);
+        //$("#txtProductFeature input").attr('disabled', false);
+        //$("#txtTargetCustomers input").attr('disabled', false);
+        //$("#txtTradingPattern textarea").attr('disabled', false);
+        //$("#txtContractDemandRemark input").attr('disabled', false);
+        //$("#txtSupplierCSRRemark input").attr('disabled', false);
         $("input[name='rdoContractDemandOption1']").attr('disabled', false);
         $("input[name='rdoContractDemandOption2']").attr('disabled', false);
         $("input[name='rdoContractDemandOption3']").attr('disabled', false);
         $("input[name='rdoSupplierCSR1']").attr('disabled', false);
         $("input[name='rdoSupplierCSR2']").attr('disabled', false);
-        $("#atcSupplierCountry").find('input').attr('disabled', false);
+       // $("#atcSupplierCountry").find('input').attr('disabled', false);
     }
     else {
         $("#txtSupplierName").addClass("d-none");

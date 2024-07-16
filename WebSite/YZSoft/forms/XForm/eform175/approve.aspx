@@ -375,8 +375,11 @@ private void CountryBind(FRM175Service srv)
                             <label id="lblSupplierCountryTitle" runat="server" />
 
                         </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblSupplierCountry" runat="server"></aspxform:XLabel>
+                        <div class="col-4 ContentB" name="Stage2_2">
+                           <aspxform:XLabel ID="lblSupplierCountry" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-4 ContentB" name="Stage2_1">
+                            
                             <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name"> <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
                                   <Columns>
                                       <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
@@ -403,19 +406,24 @@ private void CountryBind(FRM175Service srv)
                             <label id="lblSupplierEmployeeNumberTitle" runat="server" />
 
                         </div>
-                        <div class="col-4 ContentB">
-                             <aspxform:XLabel ID="lblSupplierEmployeeNumber" runat="server"></aspxform:XLabel>
+                         <div class="col-4 ContentB" name="Stage2_2">
+                              <aspxform:XLabel ID="lblSupplierEmployeeNumber" runat="server"></aspxform:XLabel>
+                         </div>
+                        <div class="col-4 ContentB" name="Stage2_1">
+                            
                              <aspxform:XTextBox ID="txtSupplierEmployeeNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                         <div class="col-2 Title bg-gray justify-content-start">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <div>
                                 <label id="lblManufacturerName1Title" runat="server" />
                                 <label id="lblManufacturerName2Title" runat="server" class="font-red" />
                             </div>
                         </div>
-                        <div class="col-4 ContentB">
-                             <aspxform:XLabel ID="lblManufacturerName" runat="server"></aspxform:XLabel>
+                         <div class="col-4 ContentB" name="Stage2_2">
+                              <aspxform:XLabel ID="lblManufacturerName" runat="server"></aspxform:XLabel>
+                         </div>
+                        <div class="col-4 ContentB" name="Stage2_1">                         
                              <aspxform:XTextBox ID="txtManufacturerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
@@ -426,76 +434,86 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblProductNameTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+                         <div class="col-10 ContentB" name="Stage2_2">
+                           <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+                         </div>
+                        <div class="col-10 ContentB" name="Stage2_1">                          
                             <aspxform:XTextBox ID="txtProductName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblProductApplicationTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                             <aspxform:XLabel ID="lblProductApplication" runat="server"></aspxform:XLabel>
+                         <div class="col-10 ContentB" name="Stage2_2">
+                          <aspxform:XLabel ID="lblProductApplication" runat="server"></aspxform:XLabel>
+                     </div>
+                        <div class="col-10 ContentB" name="Stage2_1">                          
                              <aspxform:XTextBox ID="txtProductApplication" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblProductFeatureTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblProductFeature" runat="server"></aspxform:XLabel>
+                          <div class="col-10 ContentB" name="Stage2_2">
+                              <aspxform:XLabel ID="lblProductFeature" runat="server"></aspxform:XLabel>
+                          </div>
+                        <div class="col-10 ContentB" name="Stage2_1">                        
                             <aspxform:XTextBox ID="txtProductFeature" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblTargetCustomersTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblTargetCustomers" runat="server"></aspxform:XLabel>
+                         <div class="col-10 ContentB" name="Stage2_2">
+                           <aspxform:XLabel ID="lblTargetCustomers" runat="server"></aspxform:XLabel>
+                         </div>
+                        <div class="col-10 ContentB" name="Stage2_1">                        
                            <aspxform:XTextBox ID="txtTargetCustomers" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblTradingPatternTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
+                         <div class="col-10 ContentB" name="Stage2_2">
                              <uc3:ucHtmlText ID="uctTradingPattern" runat="server" />
+                         </div>
+                        <div class="col-10 ContentB" name="Stage2_1">                           
                             <aspxform:XTextBox ID="txtTradingPattern" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" />
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblContractDemandTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box">
                                 <aspxform:XRadioButton ID="rdoContractDemandOption1" runat="server" />&nbsp;
-              <aspxform:XRadioButton ID="rdoContractDemandOption2" runat="server" />&nbsp;
-              <aspxform:XRadioButton ID="rdoContractDemandOption3" runat="server" />
+                              <aspxform:XRadioButton ID="rdoContractDemandOption2" runat="server" />&nbsp;
+                              <aspxform:XRadioButton ID="rdoContractDemandOption3" runat="server" />
                             </div>
                             <div id="DemandFarther1" class="col-12 tr-box AlignL d-none">
                                 <label id="lblContractDemandRemark1" runat="server" />
                                 <label id="lblContractDemandRemark2" runat="server" />
                                 &nbsp;：&nbsp;
-              <aspxform:XTextBox ID="txtContractDemandRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                             <aspxform:XTextBox ID="txtContractDemandRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
 
                             </div>
                             <div id="DemandFarther2" class="col-12 tr-box AlignL d-none">
@@ -510,7 +528,7 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage2_Star"></span>
                             <label id="lblSupplierCSRTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
