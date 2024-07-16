@@ -57,6 +57,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     {
         _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         InitControl();
+        RegisterClientScript();
         _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
@@ -91,6 +92,27 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     /// 指定單別
     /// </summary>
     public IEnumerable<string> AssignForms { get; set; }
+    private void RegisterClientScript()
+    {
+        var js = string.Empty;
+        js += "<script type=\"text/javascript\">";
+        js += string.Format("isShowOptionFiles = '{0}'.toLowerCase() == 'true';", IsShowOptionFiles);
+        js += string.Format("isAttachOptionFiles = '{0}'.toLowerCase() == 'true';", IsAttachOptionFiles);
+        js += "ucUsereFormHistory = {};";
+        js += string.Format("ucUsereFormHistory.$ucUsereFormHistory = $('#{0} input');", hidAttachFormUrl.ClientID);
+        js += string.Format("ucUsereFormHistory.OnClientSelectedValueChanged = '{0}';", OnClientSelectedValueChanged);
+        js += string.Format("ucUsereFormHistory.EasyFlowURL = '{0}';", EasyFlowURL);
+        js += string.Format("ucUsereFormHistory.UserID = '{0}';", LoginUser.UserID);
+        js += string.Format("ucUsereFormHistory.EasyFlowId = '{0}';", EasyFlowId);
+        js += string.Format("ucUsereFormHistory.AfterShowUpFiles = '{0}';", AfterShowUpFiles);
+        js += "</script>";
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init"))
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init", js.ToString());
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js"))
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.js?20240430001");
+    }
 }
 
 class AttachInfo

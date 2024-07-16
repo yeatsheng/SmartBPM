@@ -158,7 +158,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
-                                <asp:ListItem Value="9" Text="登入印鑑"></asp:ListItem>
+                                <asp:ListItem Value="9" Text="登錄印鑑"></asp:ListItem>
                                     <asp:ListItem Value="16" Text="公文條戳"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidSealType" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -201,7 +201,7 @@
                     <br />
 
                     <div class="mt-4">
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" IsShowUploader="true"/>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                             <div class="not007" id="DesignRemark" >
