@@ -234,7 +234,7 @@ order by d003.empno
         {
             var sql = @"SELECT LIST.ApplyDate, LIST.ContractCode, LIST.ContractName, LIST.SalesmanEmpNo, LIST.SalesmanEmpName, LIST.SalesmanExtNo, LIST.CosignUser, LIST.CurrentVersion 
 FROM (
-SELECT MAX(CONVERT(NVARCHAR(10),A.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, ISNULL(SalesmanExtNo,'') AS SalesmanExtNo, REPLACE(M.DestinationUserA,';', '') AS CosignUser, C.CurrentVersion 
+SELECT MAX(CONVERT(NVARCHAR(10),A.ApplyDate,112)) AS ApplyDate, M.ContractCode, M.ContractName, M.SalesmanEmpNo, M.SalesmanEmpName, ISNULL(SalesmanExtNo,'') AS SalesmanExtNo, CASE M.DestinationUserA WHEN ';' THEN REPLACE(M.DestinationUserA,';', '') ELSE M.DestinationUserA END AS CosignUser, C.CurrentVersion 
 FROM TOPCO_BPM.dbo.FRM106 M
 INNER JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON A ON A.TaskID=M.TaskID 
 LEFT JOIN TOPCO_CONTRACT.dbo.CONTRACT_CONTRACT C ON (C.Code COLLATE Chinese_Taiwan_Stroke_CI_AS)=M.ContractCode 
