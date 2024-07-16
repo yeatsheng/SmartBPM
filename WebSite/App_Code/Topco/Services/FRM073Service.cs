@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
 using System.Web;
@@ -24,30 +25,64 @@ public class FRM073Service
     /// </summary>
     /// <param name=""></param>
     /// <returns></returns>
-    public DataTable GetNation(string cocode)
+    public DataTable GetData_Type(string cocode)
     {
         DataTable dtType = new DataTable();
         DataTable dtShowType = new DataTable();
         DataTable dtTypeName = new DataTable();
+        
         using (var ff = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sqlType = string.Format(@"SELECT DATA_TYPE FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE =:cocode AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE");
             var sqlTypeParams = new { cocode = cocode, ym = DateTime.Now.ToString("yyyy") };
             dtType=ff.ExecuteDataTable(sqlType, sqlTypeParams);
-            string Data_Type = "";
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            //string Data_Type = "";
+            if(dtType.Rows.Count > 0)
             {
-                var sqlShowType = string.Format(@"SELECT DISTINCT Data_Type FROM TOPCO_BPM.dbo.FRM073_R1 WHERE cocode=@cocode and data_type in (@data_type)
+                var TypeTemp = "";
+                bool bFirst = false;
+                foreach (DataRow row in dtType.Rows)
+                {
+                    if (bFirst)
+                    {
+                        TypeTemp += ",";
+                    }
+                    TypeTemp +=  "'"+row["DATA_TYPE"]+"'";
+                    bFirst = true;
+                }
+                TypeTemp = "(" + TypeTemp + ")";
+
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+                {
+                    var sqlShowType = string.Format(@"SELECT DISTINCT Data_Type FROM TOPCO_BPM.dbo.FRM073_R1 WHERE cocode='{0}' and data_type in {1}
                                                     AND ((StartDate IS NULL AND EndDate IS NULL)
                                                     OR(CONVERT(varchar(10), GETDATE(), 111) between StartDate and EndDate)
                                                     OR (StartDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDate, 111))
-                                                    OR (EndDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDate, 111)))");
-                var sqlShowParams = new { cocode = cocode, data_type = Data_Type };
-                dtShowType=ee.ExecuteDataTable(sqlShowType, sqlShowParams);
+                                                    OR (EndDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDate, 111)))", cocode, TypeTemp);
+                    dtShowType = ee.ExecuteDataTable(sqlShowType);
+                    
+                }
+                if(dtShowType.Rows.Count > 0)
+                {
+                    var Data_TypeTemp = "";
+                    bFirst = false;
+                    foreach (DataRow row in dtShowType.Rows)
+                    {
+                        if (bFirst)
+                        {
+                            Data_TypeTemp += ",";
+                        }
+                        Data_TypeTemp += "'" + row["Data_Type"] + "'";
+                        bFirst = true;
+                    }
+                    string ShowData_Type = "";
+                    var sqlTypeName = string.Format(@"SELECT DATA_TYPE , DATA_DESC FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE = '{表單公司別}' AND DATA_TYPE in (:Data_Type) AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE");
+                    var sqlTypeNameParams = new { Data_Type = Data_TypeTemp, ym = DateTime.Now.ToString("yyyy") };
+                    dtTypeName = ff.ExecuteDataTable(sqlTypeName, sqlTypeNameParams);
+                }
+               
             }
-            var sqlTypeName = string.Format(@"SELECT DATA_TYPE FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE =:cocode AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE");
-            var sqlTypeNameParams = new { cocode = cocode, ym = DateTime.Now.ToString("yyyy") };
-            dtTypeName = ff.ExecuteDataTable(sqlTypeName, sqlTypeNameParams);
+           
         }
         return dtTypeName;
     }

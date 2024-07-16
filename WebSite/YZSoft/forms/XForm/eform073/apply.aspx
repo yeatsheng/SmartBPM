@@ -29,11 +29,10 @@
         lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
         lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
 
-        var Nation = srv.GetData_Type();
-        foreach(var item in Nation)
+        var Data_Type = srv.GetData_Type(LoginUser.CoCode);
+         for (int i = 0; i < Data_Type.Rows.Count; i++)
         {
-            ListItem listitem = new ListItem(item.DATA_DESC, item.DATA_TYPE);
-            ddlData_Type.Items.Add(listitem);
+            ddlData_Type.Items.Add(new ListItem(Data_Type.Rows[i]["DATA_DESC"].ToString(), Data_Type.Rows[i]["DATA_TYPE"].ToString()));
         }
         lblProductNoTitle.InnerText = PageLangs.Get("eform073_Date", "料號");
         lblProductNameTitle.InnerText = PageLangs.Get("eform073_Date", "品名");
