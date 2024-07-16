@@ -10655,4 +10655,7 @@
   <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
     <value>An exception occurred, please try again</value>
   </data>
+  <data name="All_Ajax_HttpFail_Msg_1" xml:space="preserve">
+    <value>The network connection failed. Please confirm that your network condition is normal before trying again.</value>
+  </data>
 </root>
