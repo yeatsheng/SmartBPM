@@ -96,6 +96,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     {
         var js = string.Empty;
         js += "<script type=\"text/javascript\">";
+        js += "TOPCO.FnsReady.push(function () {";
         js += string.Format("isShowOptionFiles = '{0}'.toLowerCase() == 'true';", IsShowOptionFiles);
         js += string.Format("isAttachOptionFiles = '{0}'.toLowerCase() == 'true';", IsAttachOptionFiles);
         js += "ucUsereFormHistory = {};";
@@ -105,13 +106,14 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
         js += string.Format("ucUsereFormHistory.UserID = '{0}';", LoginUser.UserID);
         js += string.Format("ucUsereFormHistory.EasyFlowId = '{0}';", EasyFlowId);
         js += string.Format("ucUsereFormHistory.AfterShowUpFiles = '{0}';", AfterShowUpFiles);
+        js += "});";
         js += "</script>";
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init"))
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init", js.ToString());
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.js?20240430001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.min.js?20240430001");
     }
 }
 
