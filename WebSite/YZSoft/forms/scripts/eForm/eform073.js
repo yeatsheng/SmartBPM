@@ -212,62 +212,80 @@ function GetFormatDate(val, stre, el) {
 }
 
 function ApplyShowUI() {
-    var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
-    var count = grid.Blocks.length;
-    if (count > 1) {
-        let title = $("th[id=DelD1ItemTitle]");
-        title.show();
-        let item = $("td[name=DelD1Item]");
-        var rows = item.length;
-        for (var i = 0; i < rows; i++) {
-            item.eq(i).show();
-        }
-        let additem = $("td[id=AddD1Item]");
-        additem.attr("colspan", 4)
-    }
+    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
-    if ($("#dtpSbookingDate input").val() == "") {
-        $("#dtpSbookingDate input").val(Today);
+    if ($("#hidEffectDate input").val() == "") {
+        $("#hidEffectDate input").val($("#lblEffectDateTemp span")[0].innerText);
     }
-    if ($("#dtpEbookingDate input").val() == "") {
-        $("#dtpEbookingDate input").val(Today);
-    }
-    var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
-    if (typeof (Sbookingtime) != "undefined") {
-        var SbookingtimeTemp = Sbookingtime.split(":");
-        var countH = $("#txt2SbookingtimeH select")[0].length;
-        for (var i = 0; i < countH; i++) {
-            if ($("#txt2SbookingtimeH select").get(0).options[i].text == SbookingtimeTemp[0]) {
-                $("#txt2SbookingtimeH select").get(0).options[i].selected = true;
-            }
-        }
-        var countM = $("#txt2SbookingtimeM select")[0].length;
-        for (var i = 0; i < countM; i++) {
-            if ($("#txt2SbookingtimeM select").get(0).options[i].text == SbookingtimeTemp[1]) {
-                $("#txt2SbookingtimeM select").get(0).options[i].selected = true;
-            }
-        }
-        
-    }
-    
-    var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
-    if (typeof (Ebookingtime) != "undefined") {
-        var EbookingtimeTemp = Ebookingtime.split(":");
-        var countH = $("#txt2EbookingtimeH select")[0].length;
-        for (var i = 0; i < countH; i++) {
-            if ($("#txt2EbookingtimeH select").get(0).options[i].text == EbookingtimeTemp[0]) {
-                $("#txt2EbookingtimeH select").get(0).options[i].selected = true;
-            }
-        }
-        var countM = $("#txt2EbookingtimeM select")[0].length;
-        for (var i = 0; i < countM; i++) {
-            if ($("#txt2EbookingtimeM select").get(0).options[i].text == EbookingtimeTemp[1]) {
-                $("#txt2EbookingtimeM select").get(0).options[i].selected = true;
-            }
-        }
 
-    }
+    var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
+    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + '>' + $("#hidNote2Link input").val() + '</a>');
+    var DeferNote3 = $("#lblDeferNote3")[0].innerText + '〔' + $("#hidNote3Link input").val() + '〕。';
+    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + '>' + $("#hidNote3Link input").val() + '</a>');
+    var DeferNote4 = $("#lblDeferNote4")[0].innerText + '〔' + $("#hidNote4Link input").val() +'〕。';
+    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + '>' + $("#hidNote4Link input").val()+ '</a>');
+
+    var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
+    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
+   // $("#lblDeferNote5sign1 input").val() 
+//    $("label[name='lblDeferNoteEnd']")[0].innerText=" 〕。";
+    //var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
+    //var count = grid.Blocks.length;
+    //if (count > 1) {
+    //    let title = $("th[id=DelD1ItemTitle]");
+    //    title.show();
+    //    let item = $("td[name=DelD1Item]");
+    //    var rows = item.length;
+    //    for (var i = 0; i < rows; i++) {
+    //        item.eq(i).show();
+    //    }
+    //    let additem = $("td[id=AddD1Item]");
+    //    additem.attr("colspan", 4)
+    //}
+    //var now = new Date();
+    //var Today = formatInputDate(now);
+    //if ($("#dtpSbookingDate input").val() == "") {
+    //    $("#dtpSbookingDate input").val(Today);
+    //}
+    //if ($("#dtpEbookingDate input").val() == "") {
+    //    $("#dtpEbookingDate input").val(Today);
+    //}
+    //var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
+    //if (typeof (Sbookingtime) != "undefined") {
+    //    var SbookingtimeTemp = Sbookingtime.split(":");
+    //    var countH = $("#txt2SbookingtimeH select")[0].length;
+    //    for (var i = 0; i < countH; i++) {
+    //        if ($("#txt2SbookingtimeH select").get(0).options[i].text == SbookingtimeTemp[0]) {
+    //            $("#txt2SbookingtimeH select").get(0).options[i].selected = true;
+    //        }
+    //    }
+    //    var countM = $("#txt2SbookingtimeM select")[0].length;
+    //    for (var i = 0; i < countM; i++) {
+    //        if ($("#txt2SbookingtimeM select").get(0).options[i].text == SbookingtimeTemp[1]) {
+    //            $("#txt2SbookingtimeM select").get(0).options[i].selected = true;
+    //        }
+    //    }
+        
+    //}
+    
+    //var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
+    //if (typeof (Ebookingtime) != "undefined") {
+    //    var EbookingtimeTemp = Ebookingtime.split(":");
+    //    var countH = $("#txt2EbookingtimeH select")[0].length;
+    //    for (var i = 0; i < countH; i++) {
+    //        if ($("#txt2EbookingtimeH select").get(0).options[i].text == EbookingtimeTemp[0]) {
+    //            $("#txt2EbookingtimeH select").get(0).options[i].selected = true;
+    //        }
+    //    }
+    //    var countM = $("#txt2EbookingtimeM select")[0].length;
+    //    for (var i = 0; i < countM; i++) {
+    //        if ($("#txt2EbookingtimeM select").get(0).options[i].text == EbookingtimeTemp[1]) {
+    //            $("#txt2EbookingtimeM select").get(0).options[i].selected = true;
+    //        }
+    //    }
+
+    //}
   
 }
 

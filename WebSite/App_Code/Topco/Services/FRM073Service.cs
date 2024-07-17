@@ -104,6 +104,68 @@ public class FRM073Service
         }
         return dtTypeName;
     }
+
+    /// <summary>
+    /// 取得注意事項連結資料
+    /// </summary>
+    /// <param cocode=""></param>
+    /// <returns></returns>
+    public DataTable GetNoteUrlMain(string cocode)
+    {
+        DataTable dtNoteUrl = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+                var sql = string.Format(@"SELECT UrlName,Url FROM FRM073_R3
+                                                WHERE cocode='{0}'
+                                                AND ((StartDate IS NULL AND EndDate IS NULL)
+                                                OR(CONVERT(varchar(10), GETDATE(), 111) between StartDate and EndDate)
+                                                OR (StartDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDate, 111))
+                                                OR (EndDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDate, 111)))
+                                                ", cocode);
+            dtNoteUrl = ee.ExecuteDataTable(sql);
+        }
+            return dtNoteUrl;
+    }
+    /// <summary>
+    /// 取得注意事項連結資料
+    /// </summary>
+    /// <param cocode=""></param>
+    /// <returns></returns>
+    public DataTable GetNoteUrlMinor()
+    {
+        DataTable dtNoteUrl = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {           
+                string sql = string.Format(@"SELECT UrlName,Url FROM FRM073_R3
+                                        WHERE cocode='*'
+                                        AND ((StartDate IS NULL AND EndDate IS NULL)
+                                        OR(CONVERT(varchar(10), GETDATE(), 111) between StartDate and EndDate)
+                                        OR (StartDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDate, 111))
+                                        OR (EndDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDate, 111)))");
+                dtNoteUrl = ee.ExecuteDataTable(sql);   
+        }
+        return dtNoteUrl;
+    }
+    /// <summary>
+    /// 取得公司別福委資訊
+    /// </summary>
+    /// <param cocode=""></param>
+    /// <returns></returns>
+    public DataTable GetWelfare(string Cocode)
+    {
+        DataTable dt = new DataTable();
+        string UserId = _procSrv.GetBPRoleUser(Cocode, "WelfareMember5");
+        if (UserId != "")
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var sql = string.Format(@"SELECT EMPNAMEC, EXT_NO FROM DCD003$MASTER WHERE EMPNO = :EMPNO AND ESTATUS <> '3' AND EXT_NO IS NOT NULL GROUP BY EMPNAMEC, EXT_NO");
+                var sqlParams = new { EMPNO = UserId };
+                dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
+        }
+        return dt;
+    }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>

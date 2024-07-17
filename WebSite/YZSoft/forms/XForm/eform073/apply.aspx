@@ -17,6 +17,7 @@
     {
         var masterTable = "FRM073";
         var d1Table = "FRM073_D1";
+
         var srv = new FRM073Service(_dbSrv);
         uceFormHeader.FormName =  PageLangs.Get("eform073_FormName", "福利商品申請單");
         lblSubsidyYearTitle.InnerText = PageLangs.Get("eform169_date", "補助年度");
@@ -29,25 +30,47 @@
         lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
         lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
 
+        lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
+        lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.額度明細請見員工網站褔委會");
+        lblDeferNote3.InnerText = PageLangs.Get("eform095_DeferNote3", "2.生效日期及褔利補助分類，請見員工網站褔委會");
+        lblDeferNote4.InnerText = PageLangs.Get("eform095_DeferNote3", "3.當年度內離職員工，需視離職當月已使用金額數，依比例計算是否需退還福委會");
+        lblDeferNote5.InnerText = PageLangs.Get("eform095_DeferNote3", "4.員工福利金於每月1號及15號為表單統計截止日，截止日統計後作業時間約2-3 周，即將申請員工福利金撥入安永鮮物會員口袋錢包中，匯入完成後發送系統通知信件，請收到通知信件後再至實體門市使用。福利金點數僅限安永鮮物實體門市使用，如有相關問題可洽");
+        //lblDeferNote5_1.InnerText = PageLangs.Get("eform005_Desc", "分機");
+
+        lblSubsidyYear.XDataBind = lblSubsidyYear.GetBPMBindingString(masterTable);
+        hidEffectDate.XDataBind = hidEffectDate.GetBPMBindingString(masterTable);
+        lblAmountTotal.XDataBind = lblAmountTotal.GetBPMBindingString(masterTable);
+        lblAmountApply.XDataBind = lblAmountApply.GetBPMBindingString(masterTable);
+        lblAmountRemain.XDataBind = lblAmountRemain.GetBPMBindingString(masterTable);
+        lblSubsidySupport.XDataBind = lblSubsidySupport.GetBPMBindingString(masterTable);
+        lblSalarySupport.XDataBind = lblSalarySupport.GetBPMBindingString(masterTable);
+        lblPurchaseTotalAmount.XDataBind = lblPurchaseTotalAmount.GetBPMBindingString(masterTable);
+        ddlData_Type.XDataBind = ddlData_Type.GetBPMBindingString(masterTable);
+        hidData_TypeName.XDataBind = hidData_TypeName.GetBPMBindingString(masterTable);
+
+
         var DB073 = srv.GetSubsidyMoney(LoginUser.CoCode, LoginUser.UserID);
         if (DB073.Rows.Count > 0)
         {
             var AmountRemain = Convert.ToInt32(DB073.Rows[0]["this_amt"].ToString())-Convert.ToInt32(DB073.Rows[0]["conf_amt"].ToString());//年度剩餘額度
             //剩餘額度大於等於總購買金額，則顯示總購買金額//年度剩餘額度小於總購買金額，則顯示年度剩餘額度
             var SubsidySupport=(0).ToString();
-
             //總購買金額 – 福利金補助金額
             var SalarySupport=(0).ToString();
             //單身福利商品總金額
+            var PurchaseTotalAmount=(0).ToString();
             lblSubsidyYear.Text = DB073.Rows[0]["YY"].ToString();
-            lblEffectDate.Text = DB073.Rows[0]["BEGIN_Date"].ToString();
+            if (!String.IsNullOrEmpty(DB073.Rows[0]["BEGIN_Date"].ToString()))
+            {
+                string BEGIN_Date = DB073.Rows[0]["BEGIN_Date"].ToString();
+                lblEffectDateTemp.Text = BEGIN_Date.Substring(0, 4) + "/" + BEGIN_Date.Substring(4, 2) + "/" + BEGIN_Date.Substring(6, 2);
+            }
             lblAmountTotal.Text = DB073.Rows[0]["this_amt"].ToString();
             lblAmountApply.Text = DB073.Rows[0]["ship_amt"].ToString();
             lblAmountRemain.Text = AmountRemain.ToString();
             lblSubsidySupport.Text = SubsidySupport.ToString();
             lblSalarySupport.Text = SalarySupport.ToString();
-            lblPurchaseTotalAmount.Text = "";
-
+            lblPurchaseTotalAmount.Text = PurchaseTotalAmount.ToString();
         }
 
         var Data_Type = srv.GetData_Type(LoginUser.CoCode);
@@ -60,6 +83,40 @@
         lblProductPriceTitle.InnerText = PageLangs.Get("eform073_Date", "單價");
         lblNumTitle.InnerText = PageLangs.Get("eform073_Date", "數量");
         lblMoneyTitle.InnerText = PageLangs.Get("eform073_Date", "金額");
+
+        var NoteUrlMain = srv.GetNoteUrlMain(LoginUser.CoCode);
+        if (NoteUrlMain.Rows.Count >= 4)
+        {
+             hidNote2Link.Text  = PageLangs.Get("eform073_NoteUrl1_" + LoginUser.CoCode, NoteUrlMain.Rows[0]["UrlName"].ToString());
+             hidNote3Link.Text  = PageLangs.Get("eform073_NoteUrl2_" + LoginUser.CoCode, NoteUrlMain.Rows[1]["UrlName"].ToString());
+             hidNote4Link.Text  = PageLangs.Get("eform073_NoteUrl3_" + LoginUser.CoCode, NoteUrlMain.Rows[2]["UrlName"].ToString());
+             hidNote5Link.Text  = PageLangs.Get("eform073_NoteUrl4_" + LoginUser.CoCode, NoteUrlMain.Rows[3]["UrlName"].ToString());
+            hidNote2Url.Text = NoteUrlMain.Rows[0]["Url"].ToString();
+            hidNote3Url.Text = NoteUrlMain.Rows[1]["Url"].ToString();
+            hidNote4Url.Text = NoteUrlMain.Rows[2]["Url"].ToString();
+            hidNote5Url.Text = NoteUrlMain.Rows[3]["Url"].ToString();
+        }
+        else
+        {
+            var NoteUrlMinor = srv.GetNoteUrlMinor();
+            if (NoteUrlMinor.Rows.Count >= 4)
+            {
+                hidNote2Link.Text = PageLangs.Get("eform073_NoteUrl1", NoteUrlMinor.Rows[0]["UrlName"].ToString());
+                hidNote3Link.Text = PageLangs.Get("eform073_NoteUrl2", NoteUrlMinor.Rows[1]["UrlName"].ToString());
+                hidNote4Link.Text = PageLangs.Get("eform073_NoteUrl3", NoteUrlMinor.Rows[2]["UrlName"].ToString());
+                hidNote5Link.Text = PageLangs.Get("eform073_NoteUrl4", NoteUrlMinor.Rows[3]["UrlName"].ToString());
+
+                hidNote2Url.Text = NoteUrlMinor.Rows[0]["Url"].ToString();
+                hidNote3Url.Text = NoteUrlMinor.Rows[1]["Url"].ToString();
+                hidNote4Url.Text = NoteUrlMinor.Rows[2]["Url"].ToString();
+                hidNote5Url.Text = NoteUrlMinor.Rows[3]["Url"].ToString();
+            }
+        }
+        var Welfare = srv.GetWelfare(LoginUser.CoCode);
+        if (Welfare.Rows.Count >= 0)
+        {
+            lblDeferNote5.InnerText =lblDeferNote5.InnerText+Welfare.Rows[0]["EMPNAMEC"].ToString()+"("+PageLangs.Get("eform005_Desc", "分機")+Welfare.Rows[0]["EXT_NO"].ToString()+")";
+        }
     }
 
 </script>
@@ -76,7 +133,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?20240104"></script>
+    <script src="../../scripts/eForm/eform073.js?20242033333231304"></script>
 </head>
 <body>
     <form runat="server">
@@ -101,7 +158,8 @@
 
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblEffectDate" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblEffectDateTemp" runat="server"></aspxform:XLabel>
+                             <aspxform:XDateTimePicker ID="hidEffectDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  HiddenInput="true" CssClass="d-none"/>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -170,7 +228,9 @@
                                 <th class="TBborder bg-gray align-middle" id="lblProductNoTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductNameTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductPriceTitle" runat="server" />
-                                <th class="TBborder bg-gray align-middle" id="lblNumTitle" runat="server" />
+                                <th class="TBborder bg-gray align-middle" runat="server" >
+                                    <span class="font-red">*</span> <label  ID="lblNumTitle" runat="server"/> 
+                                </th>
                                 <th class="TBborder bg-gray align-middle" id="lblMoneyTitle" runat="server" />
 
                             </tr>
@@ -212,10 +272,34 @@
                             </tr>
                         </tbody>
                     </table>
+
+                     <aspxform:XTextBox ID="hidNote2Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidNote3Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidNote4Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidNote5Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote2Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote3Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote4Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote5Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <div class="mt-4">
                         <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                         <div class="justify-content-start">
+                            <h2 class="SubTitle" id="lblDeferNote1" runat="server"/>
+                            <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote2" runat="server" style="margin-left: 14px;"/>                        
+                            </p>
+                              <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote3" runat="server" style="margin-left: 14px;"/>                      
+                             </p>
+                              <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote4" runat="server" style="margin-left: 14px;"/>                         
+                            </p>
+                             <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote5" runat="server" style="margin-left: 14px;"/>                                                           
+                            </p>                       
+                         </div>
                         <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
@@ -238,8 +322,10 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApplyShowUI();
+            TOPCO.lockRejectForm();
         });
-    </script>
+        </script>
     </form>
 </body>
 </html>
