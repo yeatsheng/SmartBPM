@@ -113,7 +113,7 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init", js.ToString());
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.js?20240430001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.min.js?20240430001");
     }
 }
 
