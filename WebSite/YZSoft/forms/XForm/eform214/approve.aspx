@@ -57,6 +57,13 @@
             txtAllowance.Visible = false;
             lblAllowanceDate.Visible = true;
             lblAllowance.Visible = true;
+            if (Array.IndexOf(new string[] { "A" }, GetBPstation()) != -1)
+            {
+                tdAllowance1.Visible = false;
+                tdAllowance2.Visible = false;
+                tdAllowanceDate1.Visible = false;
+                tdAllowanceDate2.Visible = false;
+            }
         }
 
 
@@ -112,10 +119,10 @@
                                     <td class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <aspxform:XLabel ID="lblChildBirthdayTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
-                                    <td class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                    <td id="tdAllowanceDate1" runat="server" class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <aspxform:XLabel ID="lblAllowanceDateTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
-                                    <td class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                    <td id="tdAllowance1" runat="server" class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <aspxform:XLabel ID="lblAllowanceTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
                                 </tr>
@@ -139,13 +146,13 @@
                                         <aspxform:XLabel ID="lblChildBirthday" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
                                     <%--津貼起算日--%>
-                                    <td class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                    <td id="tdAllowanceDate2" runat="server" class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <aspxform:XDateTimePicker ID="dtpAllowanceDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto" />
                                         <aspxform:XTextBox ID="hidAllowanceDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblAllowanceDate" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
                                     <%--建議補助金額--%>
-                                    <td class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                    <td id="tdAllowance2" runat="server" class="col-2" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                         <aspxform:XTextBox ID="txtAllowance" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                         <aspxform:XLabel ID="lblAllowance" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </td>
