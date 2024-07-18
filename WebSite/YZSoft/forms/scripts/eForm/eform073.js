@@ -1,7 +1,11 @@
-﻿function applyDoTransaction(data) {
-    TimeUpdate(data);
+﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
+function applyDoTransaction(data) {
+    debugger;
+   
+    if (!validationD1(data)) return false;
 
-    if (!validation(data)) return false;
+
+    return false;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=DoTransaction', data['FormData']);
@@ -41,163 +45,41 @@ function approveDoTransaction(data) {
 
     return true;
 }
-function validation(data) {
-    var result = true;
-    var msg = '';
-    var frm077 = data['FormData']['FRM077'];
 
-    $("label[id=lblTitle1_1]").removeClass('font-red');
-    $("label[id=lblTitle1_2]").removeClass('font-red');
-
-
-    if (frm077['SbookingDate'] == '' || frm077['SbookingDate'].trim().length == 0) {
-        result = false;
-        msg += validateMsg['NoDateValue'] + '\n';
-        $("label[id=lblTitle1_1]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm077['EbookingDate'] == '' || frm077['EbookingDate'].trim().length == 0) {
-        result = false;
-        msg += validateMsg['NoDateValue'] + '\n';
-        $("label[id=lblTitle1_1]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    var SbookingDate = new Date(frm077['SbookingDate']);
-    var EbookingDate = new Date(frm077['EbookingDate']);
-    SbookingDate.setHours(0, 0, 0, 0);
-    EbookingDate.setHours(0, 0, 0, 0);
-
-    if (SbookingDate.getTime() > EbookingDate.getTime()) {
-        msg += validateMsg['SbookingDateLateValue'] + '\n';
-        $("label[id=lblTitle1_1]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm077['Sbookingtime'] == '' || frm077['Sbookingtime'].trim().length == 0) {
-        result = false;
-        msg += validateMsg['NoTimeValue'] + '\n';
-        $("label[id=lblTitle1_2]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm077['Ebookingtime'] == '' || frm077['Ebookingtime'].trim().length == 0) {
-        result = false;
-        msg += validateMsg['NoTimeValue'] + '\n';
-        $("label[id=lblTitle1_2]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-   if (SbookingDate.getTime() == EbookingDate.getTime()) {//處理同一天不同時間的大小
-        let SbookingtimeArr = frm077['Sbookingtime'].split(':');
-        let EbookingtimeArr = frm077['Ebookingtime'].split(':');
-        SbookingDate.setHours(SbookingtimeArr[0], SbookingtimeArr[1], 0, 0);
-        EbookingDate.setHours(EbookingtimeArr[0], EbookingtimeArr[1], 0, 0);
-        if (SbookingDate.getTime() >= EbookingDate.getTime()) {
-            msg += validateMsg['TimeLateValue'] + '\n';
-            $("label[id=lblTitle1_2]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-       
-    }
-   
-    if (!validationD1(data)) return false;
-
-    return result;
-}
-function TimeChange(obj, idx) {
- 
-    if (idx == 1) {
-        $("#hidSbookingtime input").val($(obj).val());
-    }
-    else if (idx == 2) {
-        $("#hidEbookingtime input").val($(obj).val());
-    }
-    
-   
-
-}
 function validationD1(data) {
-    var result = true;
+    var result = false;
     var msg = '';
-    var frm077 = data['FormData']['FRM077'];
-    var frm077_D1 = data['FormData']['FRM077_D1'];
+    var frm073 = data['FormData']['FRM073'];
+    var frm073_D1 = data['FormData']['FRM073_D1'];
 
-    
-    for (var i = 0; i < frm077_D1.length; i++) {
-        if (frm077_D1[i].ScheduleDate == '' || frm077_D1[i].ScheduleDate.trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoScheduleDateValue'] + '\n';
-            if (msg != '') alert(msg);
-            $('#lblTitle2').focus();
+    var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
+    $("label[id=lblNumTitle]").removeClass('font-red');
+    var Type = ["D0", "D7", "D9"];
+    for (let i = 0; i < Type.length; i++) {
+        if (Number(SalarySupport.text()) > 0 && $("#ddlData_Type select").val() == Type[i]) {
+            alert(validateMsg['NoSalarySupportValue'] + "[" + $("#ddlData_Type").find('select option:selected').text() +"]" + validateMsg['NoSalarySupport2Value']+ '\n');
+            // PurchasetAmount.eq(i).val('');
             return false;
         }
-        var SbookingDate = new Date(frm077['SbookingDate']);
-        var EbookingDate = new Date(frm077['EbookingDate']);
-        var ScheduleDate = new Date(frm077_D1[i].ScheduleDate);
-        SbookingDate.setHours(0, 0, 0, 0);
-        EbookingDate.setHours(0, 0, 0, 0);
-        ScheduleDate.setHours(0, 0, 0, 0);
-        if (SbookingDate.getTime() > ScheduleDate.getTime() || EbookingDate.getTime() < ScheduleDate.getTime()) {
-            msg += validateMsg['ScheduleDateOverDateValue'] + '\n';
-            if (msg != '') alert(msg);
-            return false;
-        } 
-        if ((frm077_D1[i].Visitor == '' || frm077_D1[i].Visitor.trim().length == 0) && (frm077_D1[i].Telephone == '' || frm077_D1[i].Telephone.trim().length == 0)) {
-            result = false;
-            msg += validateMsg['NoDataValue'] + '\n';         
-            if (msg != '') alert(msg);
-            $('#lblTitle2').focus();
-            return false;
-        }    
-       
+    }
+
+    for (var i = 0; i < frm073_D1.length; i++) {
+        if (frm073_D1[i].PurchasetAmount != '' || frm073_D1[i].PurchasetAmount.trim().length > 0) {
+            result = true;
+            break;
+        }
+    }
+    if (!result) {
+        msg += validateMsg['NoNumValue'] + '\n';
+        if (msg != '') alert(msg);
+        $("label[id=lblNumTitle]").addClass('font-red');
+        return false;
     }
 
 
-    return result;
+    return true;
 }
 
-function addD1Row() {
-
-    var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
-
-    grid.appendBlock(0);//增加一行明細
-    var count = grid.Blocks.length;
-    if (count > 1) {
-        let title = $("th[id=DelD1ItemTitle]");
-        title.show();
-        let item = $("td[name=DelD1Item]");
-        var rows = item.length;
-        for (var i = 0; i < rows; i++) {
-            item.eq(i).show();
-        }
-        let additem = $("td[id=AddD1Item]");
-        additem.attr("colspan", 4)
-    }
-
-}
-function delD1Row(obj) {
-
-    var grid = agent.findGridFromTableName('', 'FRM077_D1');
-    var index = parseInt($(obj).parent().parent().find('td span').first().html());
-    if (isNaN(index)) return;
-
-    grid.deleteBlocks(index - 1, 1);
-    var count = grid.Blocks.length;
-    if (count == 1) {
-        let title = $("th[id=DelD1ItemTitle]");
-        title.hide();
-        let item = $("td[name=DelD1Item]");
-        var rows = item.length;
-        for (var i = 0; i < rows; i++) {
-            item.eq(i).hide();
-        }
-        let additem = $("td[id=AddD1Item]");
-        additem.attr("colspan", 3)
-    }
-}
 
 function formatInputDate(date) {
     var year = date.getFullYear();
@@ -228,7 +110,9 @@ function ApplyShowUI() {
 
     var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
     $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
-   // $("#lblDeferNote5sign1 input").val() 
+
+    InitData_Type();
+    // $("#lblDeferNote5sign1 input").val()
 //    $("label[name='lblDeferNoteEnd']")[0].innerText=" 〕。";
     //var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
     //var count = grid.Blocks.length;
@@ -322,4 +206,98 @@ function TimeUpdate(data) {
     data.FormData.FRM077.Ebookingtime = Ebookingtime;
 }
 
+function Data_TypeValueChange(val, e, target) {
+    debugger;
+    var ProductInfo = {
+        cocode:$("#uceFormHeader_hidCoCode input").val(),
+        data_type:val,
+    };
 
+    var resultData =TOPCO.ajax('../../Handlers/eForm073.ashx?method=GetProduct', ProductInfo);
+    var grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
+    grid.clearBlocks();
+    for (let i = 0; i < resultData.length; i++) {     
+        grid.appendBlock(0);//增加一行明細
+        grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
+        grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
+        grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
+        grid.Blocks[i].Eles[5].setValue('0');
+    }
+    return $(target).parent().find('select option:selected').text();
+}
+function InitData_Type() {
+    debugger;
+    var ProductInfo = {
+        cocode: $("#uceFormHeader_hidCoCode input").val(),
+        data_type: $("#ddlData_Type select").val() ,
+    };
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=GetProduct', ProductInfo);
+    var grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
+    grid.clearBlocks();
+    for (let i = 0; i < resultData.length; i++) {
+        grid.appendBlock(0);//增加一行明細
+        grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
+        grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
+        grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
+        grid.Blocks[i].Eles[5].setValue('0');
+    }
+
+    $("#hidData_TypeName input").val($("#ddlData_Type option:selected").text());
+  
+}
+function CalItemCost(val, str, el) {
+    debugger;
+    //var PurchasetAmount = $("div[name=PurchasetAmount] input");
+    //if ($(el).find('input').val() != '') {
+    //    var realval = Number($(el).find('input').val());
+    //    if (isNaN(realval) == true || realval < 0) {
+    //        alert(validateMsg['NanQtyValue'] + '\n');
+    //        $(el).find('input').val('');
+    //        return;
+    //    }
+    //}
+    var PurchaseTotalAmount = $("#lblPurchaseTotalAmount span");//總購買金額
+    var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
+    var AmountRemain = $("#lblAmountRemain span");//年度剩餘額度
+    var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
+
+    var ProductPrice = $("div[name=ProductPrice] span");
+    var PurchasetAmount = $("div[name=PurchasetAmount] input");
+    var PurchasetTotal = $("div[name=PurchasetTotal] span");
+
+    var rows = PurchasetAmount.length;
+    var Total = numeral(0);
+    var SalarySupportTotal = numeral(0);
+    for (var i = 0; i < rows; i++) {
+        if (!PurchasetAmount.eq(i).val()) {
+            PurchasetTotal.eq(i).text('0');
+            continue;
+        }
+        else {
+            var realval = Number(PurchasetAmount.eq(i).val());
+        if (isNaN(realval) == true || realval < 0) {
+            alert(validateMsg['NanPurchasetAmountValue'] + '\n');
+            PurchasetAmount.eq(i).val('');
+            return;
+        }
+        }
+        var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
+        var ProductPriceValue = Number(ProductPrice.eq(i).text());
+        
+        PurchasetTotal.eq(i).text(ProductPriceValue * PurchasetAmountValue)
+        Total.add(Number(PurchasetTotal.eq(i).text()));
+       
+    }
+    PurchaseTotalAmount.text(Total.value());
+    SubsidySupport.text(Total.value());
+    if (Number(AmountRemain.text()) < Number(PurchaseTotalAmount.text())) {
+        SubsidySupport.text(AmountRemain.text());
+    }
+    SalarySupportTotal.add(Number(PurchaseTotalAmount.text()));
+    SalarySupportTotal.add(-Number(SubsidySupport.text()));
+
+   
+    
+    SalarySupport.text(SalarySupportTotal.value());
+}

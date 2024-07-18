@@ -166,6 +166,27 @@ public class FRM073Service
         }
         return dt;
     }
+
+    public DataTable GetProduct(Product formData)
+    {
+        DataTable dt = new DataTable();
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlShowType = string.Format(@"SELECT ProductNo,ProductName,ProductPrice FROM TOPCO_BPM.dbo.FRM073_R1 WHERE cocode='{0}' and data_type='{1}'
+                                                AND ((StartDate IS NULL AND EndDate IS NULL)
+                                                OR(CONVERT(varchar(10), GETDATE(), 111) between StartDate and EndDate)
+                                                OR (StartDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) <= CONVERT(varchar(10), EndDate, 111))
+                                                OR (EndDate IS NULL AND CONVERT(varchar(10), GETDATE(), 111) >= CONVERT(varchar(10), StartDate, 111)))
+                                                ", formData.cocode, formData.data_type);
+            dt = ee.ExecuteDataTable(sqlShowType);
+
+        }
+        return dt;
+    }
+
+
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>

@@ -35,7 +35,6 @@
         lblDeferNote3.InnerText = PageLangs.Get("eform095_DeferNote3", "2.生效日期及褔利補助分類，請見員工網站褔委會");
         lblDeferNote4.InnerText = PageLangs.Get("eform095_DeferNote3", "3.當年度內離職員工，需視離職當月已使用金額數，依比例計算是否需退還福委會");
         lblDeferNote5.InnerText = PageLangs.Get("eform095_DeferNote3", "4.員工福利金於每月1號及15號為表單統計截止日，截止日統計後作業時間約2-3 周，即將申請員工福利金撥入安永鮮物會員口袋錢包中，匯入完成後發送系統通知信件，請收到通知信件後再至實體門市使用。福利金點數僅限安永鮮物實體門市使用，如有相關問題可洽");
-        //lblDeferNote5_1.InnerText = PageLangs.Get("eform005_Desc", "分機");
 
         lblSubsidyYear.XDataBind = lblSubsidyYear.GetBPMBindingString(masterTable);
         hidEffectDate.XDataBind = hidEffectDate.GetBPMBindingString(masterTable);
@@ -48,6 +47,12 @@
         ddlData_Type.XDataBind = ddlData_Type.GetBPMBindingString(masterTable);
         hidData_TypeName.XDataBind = hidData_TypeName.GetBPMBindingString(masterTable);
 
+        tableD1.SetGridAttr(d1Table);
+        lblProductNo.XDataBind = lblProductNo.GetBPMBindingString(d1Table);
+        lblProductName.XDataBind = lblProductName.GetBPMBindingString(d1Table);
+        txtPurchasetAmount.XDataBind = txtPurchasetAmount.GetBPMBindingString(d1Table);
+        lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
+        hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
 
         var DB073 = srv.GetSubsidyMoney(LoginUser.CoCode, LoginUser.UserID);
         if (DB073.Rows.Count > 0)
@@ -117,6 +122,10 @@
         {
             lblDeferNote5.InnerText =lblDeferNote5.InnerText+Welfare.Rows[0]["EMPNAMEC"].ToString()+"("+PageLangs.Get("eform005_Desc", "分機")+Welfare.Rows[0]["EXT_NO"].ToString()+")";
         }
+
+         hidData_TypeName.Express = string.Format("javascript('Data_TypeValueChange',{0})", ddlData_Type.XDataBind);
+         
+         hid2PurchasetAmount.Express = string.Format("javascript('CalItemCost',{0})", txtPurchasetAmount.XDataBind);
     }
 
 </script>
@@ -133,7 +142,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?20242033333231304"></script>
+    <script src="../../scripts/eForm/eform073.js?202443322232303433333"></script>
+    <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -215,16 +225,16 @@
                              <label id="lblData_TypeTitle" runat="server" />
                          </div>
                          <div class="col-10 ContentB">
-                             <aspxform:XDropDownList ID="ddlData_Type" runat="server" CssClass="w-25">
+                             <aspxform:XDropDownList ID="ddlData_Type" runat="server" CssClass="w-25" >
                                </aspxform:XDropDownList>
-                               <aspxform:XTextBox ID="hidData_TypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                               <aspxform:XTextBox ID="hidData_TypeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>   
                      </div>
 
                     <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="TBborder align-middle" style="display: none; width: 5%" />
+                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
                                 <th class="TBborder bg-gray align-middle" id="lblProductNoTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductNameTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductPriceTitle" runat="server" />
@@ -242,31 +252,31 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>
-                                <td class="TBborder col-3">
+                                <td class="TBborder col-3 align-middle">
                                    
                                         <aspxform:XLabel ID="lblProductNo" runat="server"></aspxform:XLabel>
                                       
                                   
                                 </td>
-                                <td class="TBborder col-5">
+                                <td class="TBborder col-5 align-middle">
                                    
                                         <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
                                        
                                    
                                 </td>
-                                <td class="TBborder col-1">
+                                <td class="TBborder col-1 align-middle">
                                    
-                                         <aspxform:XLabel ID="lblProductPrice" runat="server"></aspxform:XLabel>
+                                         <aspxform:XLabel ID="lblProductPrice" name="ProductPrice" runat="server"></aspxform:XLabel>
                                    
                                 </td>
-                                 <td class="TBborder col-1">
+                                 <td class="TBborder col-1 align-middle">
                                     
-                                          <aspxform:XTextBox ID="txtNum" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
-                                    
+                                          <aspxform:XTextBox ID="txtPurchasetAmount" name="PurchasetAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
+                                          <aspxform:XTextBox ID="hid2PurchasetAmount" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                  </td>
-                                 <td class="TBborder col-2">
+                                 <td class="TBborder col-2 align-middle">
                                     
-                                          <aspxform:XLabel ID="lblMoney" runat="server"></aspxform:XLabel>
+                                          <aspxform:XLabel ID="lblPurchasetTotal" name="PurchasetTotal" runat="server"></aspxform:XLabel>
                                    
                                  </td>
                             </tr>
@@ -314,10 +324,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
@@ -325,6 +337,19 @@
             ApplyShowUI();
             TOPCO.lockRejectForm();
         });
+            validateMsg = {
+                ApplyItemNullValue: '<%= PageLangs.Get("eform007_validate_ApplyItemNullValue","請至少填選一組品名/規格！") %>',
+                ApplyLessZeroValue: '<%= PageLangs.Get("eform007_validate_ApplyLessZeroValue","數量和單價不能小於0！") %>',
+                NoDescNameValue: '<%= PageLangs.Get("eform007_validate_NoDescNameValue","品名/規格為必填！") %>',
+                NoTypeValue: '<%= PageLangs.Get("eform007_validate_NoTypeValue","型號為必填！") %>',
+                NoUnitValue: '<%= PageLangs.Get("eform007_validate_NoUnitValue","單位為必填！") %>',
+
+                NoNumValue: '<%= PageLangs.Get("eform007_validate_NoQtyValue","請至少輸入一筆數量！！") %>',
+                NoSalarySupportValue: '<%= PageLangs.Get("eform007_validate_NoAmountValue","所選購的商品") %>',
+                NoSalarySupport2Value: '<%= PageLangs.Get("eform007_validate_NoAmountValue","不能使用薪資扣款，請調整數量。") %>',
+                NanPurchasetAmountValue: '<%= PageLangs.Get("eform007_validate_NanQtyValue","數量需為數字！") %>',
+
+            };
         </script>
     </form>
 </body>
