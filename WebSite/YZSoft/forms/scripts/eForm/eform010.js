@@ -278,21 +278,16 @@ function validation(data) {
 
 
     if (atcAttachForm != "" && atcAttachForm != undefined) {
-
-
-
-        var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-        var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-        if (isEnglishLetter) {
-            var resultJS = atcAttachForm.replace(/^[^.]*\./, '');
-            targresultJS = resultJS.substring(0, 3);
-
+        var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
+        if (match && match[1]) {
+            targresultJS = match[1];
         } else {
-            targresultJS = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
+            // 如果沒有匹配到，可以設置默認值或處理錯誤
+            targresultJS = "";
         }
+
+    } else {
+        // 處理 atcAttachForm 為空或未定義的情況
 
     }
 
