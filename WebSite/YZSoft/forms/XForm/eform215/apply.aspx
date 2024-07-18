@@ -134,7 +134,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform215.js?20240702005"></script>
+    <script src="../../scripts/eForm/eform215.js?20240718001"></script>
 </head>
 <body>
     <form runat="server">
@@ -323,8 +323,7 @@
                                                         <aspxform:XTextBox ID="txtIsPreMonthInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                     </td>
                                                     <%--表單來源--%>
-                                                    <td class="d-none text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                                    </td>
+                                                    <td class="d-none text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important"></td>
 
                                                     <td class="align-middle" id="divAdd" name="divAdd" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <button id="btnAdd" name="btnAdd" type="button" class="btn btn-secondary m-0 p-1" onclick="addD1Row()"><%=PageLangs.Get("eform215_D1AddItem", "新增")%></button>
@@ -439,7 +438,7 @@
 
 
                     </div>
-                     
+
 
                     <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
                     <%--<uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>--%>
@@ -508,9 +507,10 @@
                 $('#txtYM input').val(moment().format('YYYYMM'));
 
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) {
-                    agent.findGridFromTableName('', 'FRM215_D1').clearBlocks();
+                    agent.findGridFromTableName('', 'FRM215_D1').clearBlocks();//清除BPM預設一筆空白問題
                 }
-    
+                setValueDetail()
+
                 //檢核小計欄位
                 $('#txtSubTotalInfo input').on('blur', function () {
                     checkSubTotalData();
@@ -535,8 +535,11 @@
                     $(this).val($(this).val().toUpperCase());
                 });
 
-                // 在輸入後轉換為大寫（可選）
+                // 在輸入後轉換為大寫 
                 $('#txtIsPreMonthInfo input').on('input', function () {
+                    if (!/^[YNyn]$/.test($(this).val())) {//避免使用右鍵貼上
+                        $('#txtIsPreMonthInfo input').val('');
+                    }
                     $(this).val($(this).val().toUpperCase());
                 });
 

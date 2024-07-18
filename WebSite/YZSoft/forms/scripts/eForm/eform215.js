@@ -143,7 +143,7 @@ function validationByAddD1Row(data) {
         $("div[id=lblEmpNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    }   else if ([''].some(value => $('#hidBpStation').val() == value) && $ChildName == '') {//兒童姓名為必填！
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && $ChildName == '') {//兒童姓名為必填！
         msg += (validateMsg['lblChildNameTitleValue'] + '\n');
         result = false;
         $("div[id=lblChildNameTitle]").find('span').addClass('font-red');
@@ -320,7 +320,7 @@ function setValueDetail() {
             var resultEffectDays = 0;
 
 
-            console.log('[' + (i + 1) + ']' + 'test_計算有效天數');
+            //console.log('[' + (i + 1) + ']' + 'test_計算有效天數');
 
             //初始化
             var $NowMonth01 = moment.utc([$YM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
@@ -336,12 +336,14 @@ function setValueDetail() {
             //計算當月在職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[在職，quitdate = 空白]
             if (IsPreMonth == 'N' && estatus == '1' && QuitDate == '') {
                 resultEffectDays = GetEffectDaysByWorking($YM, ChildBirthday, FilingDate, AllowanceDate);
-                console.log('[' + (i + 1) + ']' + 'a1'); console.log(dbData[i]);//2024 test
+                //console.log('[' + (i + 1) + ']' + 'a1');
+                console.log(dbData[i]);//2024 test
             }
             //計算當月離職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[離職日，quitdate]> 當月1號
             else if (IsPreMonth == 'N' && estatus == '1' && QuitDate > $NowMonth01) {
                 resultEffectDays = GetEffectDaysByResign($YM, ChildBirthday, QuitDate);
-                console.log('[' + (i + 1) + ']' + 'a2'); console.log(dbData[i]);//2024 test
+                //console.log('[' + (i + 1) + ']' + 'a2');
+                console.log(dbData[i]);//2024 test
             }
             //計算當月轉調新公司：
             //若[計算當月，IsPreMonth = N]且[虛擬，estatus = 3]且[在職，quitdate = 空白]
@@ -351,23 +353,25 @@ function setValueDetail() {
                 if (result != null) {
                     resultEffectDays = result.resultDay;
                     dbData[i].QuitDate = result.QuitDate;
-                    console.log('[' + (i + 1) + ']' + 'a3'); console.log(dbData[i]);//2024 test
+                    //console.log('[' + (i + 1) + ']' + 'a3');
+                    console.log(dbData[i]);//2024 test
                 }
             }
             //補算上月：若[計算當月，IsPreMonth = Y]且[正職，estatus = 1]且[在職，quitdate = 空白]
             else if (IsPreMonth == 'Y' && estatus == '1' && QuitDate == '') {
-                //else if (IsPreMonth == 'Y' && estatus == '3' && QuitDate == '') {//2024 test
                 resultEffectDays = GetEffectDaysByCompensate($YM, ChildBirthday, FilingDate, AllowanceDate);
-                console.log('[' + (i + 1) + ']' + 'a4'); console.log(dbData[i]);//2024 test
+                //console.log('[' + (i + 1) + ']' + 'a4');
+                console.log(dbData[i]);//2024 test
             } else {
                 resultEffectDays = GetEffectDaysByOther();
-                console.log('[' + (i + 1) + ']' + 'a5'); console.log(dbData[i]);//2024 test
+                //console.log('[' + (i + 1) + ']' + 'a5');
+                console.log(dbData[i]);//2024 test
             }
             console.log('resultEffectDays:' + resultEffectDays)//2024 test
-            console.log('[' + (i + 1) + ']' + 'test_計算有效天數End');//2024 test
+            console.log('-------------------------------------' + '[' + (i + 1) + ']' + '-------------------------------------');//2024 test
 
 
-            console.log('test_計算小計和合計');//2024 test
+            //console.log('test_計算小計和合計');//2024 test
 
             var subTotal = GetSubTotal(resultEffectDays, Allowance);//取得計算後小計
 
@@ -399,12 +403,11 @@ function setValueDetail() {
                 $(targetID).find('#lblSubTotalInfo span').text(formatNum(subTotal));
                 Total += subTotal;
             }
-            console.log('test_計算小計和合計End');//2024 test
+            //console.log('test_計算小計和合計End');//2024 test
         }
-
-        $('#hidTotal input').val(Total);
-        $('#lblTotalInto span').text(formatNum(Total));
     }
+    $('#hidTotal input').val(Total);
+    $('#lblTotalInto span').text(formatNum(Total));
     TOPCO.showLoading(false);
 
 }
@@ -446,6 +449,25 @@ function addD1Row() {
 
         $('#hidTotal input').val(Total);
         $('#lblTotalInto span').text(formatNum(Total));
+
+        $('#atcEmpNoInfo input').val('');
+        $('#lblEmpNameInfo span').text('');
+        $('#lblDeptNoInfo span').text('');
+        $('#lblDeptNameInfo span').text('');
+        $('#lblHireDateInfo span').text('');
+        $('#lblQuitDateInfo span').text('');
+
+        $('#atcChildNameInfo input').val('');
+        $('#hidAllowance input').val('');
+        $('#lblChildIDInfo span').text('');
+        $('#lblChildBirthdayInfo span').text('');
+        $('#lblAllowanceDateInfo span').text('');
+        $('#lblFilingDateInfo span').text('');
+
+        $('#txtEffectDaysInfo input').val('');
+        $('#txtIsPreMonthInfo input').val('');
+
+        $('#txtSubTotalInfo input').val('');
     }
 }
 
@@ -628,16 +650,16 @@ function GetEffectDaysByTranspose(queryYM, empNo) {
     try {
         var Proj_Name = 'FRM215';
         var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
-        //var AtcPostData = {
-        //    CoCode: YZSoft.LoginUser.CoCode,
-        //    EmpNo: empNo,
-        //    CurrentMonth01: $NowMonth01
-        //};
-        var AtcPostData = {//2024 test
-            CoCode: 'A',
-            EmpNo: '10710',
-            CurrentMonth01: '20120907'
+        var AtcPostData = {
+            CoCode: YZSoft.LoginUser.CoCode,
+            EmpNo: empNo,
+            CurrentMonth01: $NowMonth01
         };
+        //var AtcPostData = {//2024 test
+        //    CoCode: 'A',
+        //    EmpNo: '10710',
+        //    CurrentMonth01: '20120907'
+        //};
         var result = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetPreQuitDateData', AtcPostData);
         var ValDate = '';
         if (result != null && result.length > 0) ValDate = result[0].VALDATE;
