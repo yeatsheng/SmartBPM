@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-public class AtcChildNameResult
+public class AtcChildNameModel
 {
     public string cacheName { get; set; }
     public string CoCode { get; set; } 

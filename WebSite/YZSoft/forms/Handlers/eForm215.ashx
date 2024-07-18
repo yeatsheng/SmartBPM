@@ -91,11 +91,11 @@ public class eForm215 : YZServiceHandler
     //}
 
     /// <summary>
-    /// 退件資料處理
+    /// FINISH關卡更新資料處理
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public object RejectHandle(HttpContext context)
+    public object UpdateHandle(HttpContext context)
     {
         //var yzReq = new YZRequest(context);
         //var formData = yzReq.GetFromPostData<FRM215>();
@@ -111,10 +111,10 @@ public class eForm215 : YZServiceHandler
     public void initAtcChildName(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        AtcChildNameResult AtcChildNameResult = yzReq.GetFromPostData<AtcChildNameResult>();
+        AtcChildNameModel AtcChildNameModel = yzReq.GetFromPostData<AtcChildNameModel>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetChildNameData(AtcChildNameResult.CoCode, AtcChildNameResult.ApplyEmpNo);
-        HttpContext.Current.Session[AtcChildNameResult.cacheName] = dt;
+        dt = _frmSrv.GetChildNameData(AtcChildNameModel.CoCode, AtcChildNameModel.ApplyEmpNo);
+        HttpContext.Current.Session[AtcChildNameModel.cacheName] = dt;
     }
 
     /// <summary>
@@ -124,15 +124,30 @@ public class eForm215 : YZServiceHandler
     /// <param name="CurrentYear"></param>
     /// <param name="CurrentMonth"></param>
     /// <returns></returns>
-    public object GetChildAllwanceData(HttpContext context)
+    public DataTable GetChildAllwanceData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        ChildAllwanceResult ChildAllwanceResult = yzReq.GetFromPostData<ChildAllwanceResult>();
-        //DataTable dt = new DataTable();
-        var dt = _frmSrv.GetChildAllwanceData(ChildAllwanceResult.CoCode, ChildAllwanceResult.CurrentYear, ChildAllwanceResult.CurrentMonth);
+        ChildAllwanceModel ChildAllwanceModel = yzReq.GetFromPostData<ChildAllwanceModel>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetChildAllwanceData(ChildAllwanceModel.CoCode, ChildAllwanceModel.CurrentYear, ChildAllwanceModel.CurrentMonth);
         return dt;
     }
-    
+    /// <summary>
+    /// 取得原公司離職日SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <param name="CurrentYear"></param>
+    /// <param name="CurrentMonth"></param>
+    /// <returns></returns>
+    public DataTable GetPreQuitDateData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        PreQuitDateModel PreQuitDateModel = yzReq.GetFromPostData<PreQuitDateModel>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetPreQuitDateData(PreQuitDateModel.CoCode, PreQuitDateModel.EmpNo, PreQuitDateModel.CurrentMonth01);
+        return dt;
+    }
+
     #endregion
 
 }

@@ -6,6 +6,7 @@ using System.Linq;
 using System.ServiceModel.Configuration;
 using System.Text.RegularExpressions;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Extends;
 using Topco.Utility.Services;
 /// <summary>
 /// FRM215Service 的摘要描述
@@ -129,10 +130,9 @@ public class FRM215Service
     /// <param name="CurrentYear"></param>
     /// <param name="CurrentMonth"></param>
     /// <returns></returns>
-    public List<ChildAllwanceModel> GetChildAllwanceData(string cocode, string CurrentYear, string CurrentMonth)
+    public DataTable GetChildAllwanceData(string cocode, string CurrentYear, string CurrentMonth)
     {
-        DataTable dtResult = new DataTable();
-        List<ChildAllwanceModel> result = new List<ChildAllwanceModel>();  
+        List<ChildAllwanceResult> result = new List<ChildAllwanceResult>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
         {
             int currentYYYY = int.Parse(CurrentYear);
@@ -203,33 +203,33 @@ public class FRM215Service
 
                 ");
 
-            //dtResult = ee.ExecuteDataTable(sql, sqlParams);
-              result = ee.Query<ChildAllwanceModel>(sql, sqlParams).ToList();
+            result = ee.Query<ChildAllwanceResult>(sql, sqlParams).ToList();
 
             if (result != null && result.Any())
             {
+                //取得實際的到職日期SQL語法
                 var empNoList = string.Join("','", result.Select(x => x.EmpNo).ToList());
-                var resultDt = GetHireDateData(cocode, empNoList);
+                var dtHireDateData = GetHireDateData(cocode, empNoList);
                 result.ToList().ForEach(x =>
                 {
-                    var data = resultDt.FirstOrDefault(y => y.EMPNO == x.EmpNo);
-                    x.DeptNo=data.DEPTNO;
-                    x.DeptName=data.DEPTABBV;
-                    x.EmpName=data.EMPNAMEC;
-                    x.HireDate=data.HIREDATE;
+                    var data = dtHireDateData.FirstOrDefault(y => y.EMPNO == x.EmpNo);
+                    x.DeptNo = data.DEPTNO;
+                    x.DeptName = data.DEPTABBV;
+                    x.EmpName = data.EMPNAMEC;
+                    x.HireDate = data.HIREDATE;
                     x.QuitDate = data.QUITDATE;
                     x.estatus = data.ESTATUS;
                 });
-                 
+
             }
 
         }
 
-        return result;
+        return result.ToDataTable<ChildAllwanceResult>();
     }
 
     /// <summary>
-    /// 取得實際的到職日期SQL語法 2024 test
+    /// 取得實際的到職日期SQL語法 
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
@@ -237,7 +237,7 @@ public class FRM215Service
     {
         List<HireDateModel> dtResult = new List<HireDateModel>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
-        { 
+        {
             var sqlParams = new
             {
                 CoCode = cocode
@@ -249,7 +249,7 @@ public class FRM215Service
                 left join dcd002 b on a.cocode=b.cocode and a.deptno=b.deptno 
                 where a.cocode =:CoCode and a.empno in ('@empno') 
                 ");
-            sql= sql.Replace("@empno", empNo);
+            sql = sql.Replace("@empno", empNo);
             dtResult = ee.Query<HireDateModel>(sql, sqlParams).ToList();
         }
 
@@ -257,29 +257,26 @@ public class FRM215Service
     }
 
     /// <summary>
-    /// 取得原公司離職日SQL語法 2024 test
+    /// 取得原公司離職日SQL語法 
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetPreQuitDateData(string cocode, string empNo, string CurrentYear, string CurrentMonth)
+    public DataTable GetPreQuitDateData(string cocode, string empNo, string CurrentMonth01)
     {
         DataTable dtResult = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
-            int currentYYYY = int.Parse(CurrentYear);
-            int currentMM = int.Parse(CurrentMonth);
-            string empno = string.Join("','", empNo.Split(',').ToList());
             var sqlParams = new
             {
                 CoCode = cocode,
                 empno = empNo,
-                nowDate = new DateTime(currentYYYY, currentMM, 1)
+                nowDate = CurrentMonth01
             };
 
             var sql = string.Format(@"
                 select valdate from dhr102 
                 where cocode=:CoCode and empno=:empno and valdate>=:nowDate  
-                        and estatus='1' and trancode='16' 
+                      and estatus='1' and trancode='16' 
                 order by valdate desc
 
                 ");
