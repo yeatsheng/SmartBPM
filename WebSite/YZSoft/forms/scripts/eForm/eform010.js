@@ -278,12 +278,15 @@ function validation(data) {
 
 
     if (atcAttachForm != "" && atcAttachForm != undefined) {
-        var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
+       
+        var match = atcAttachForm.match(/(\d+)\.[^.]*\.[^.]*$/);
+
         if (match && match[1]) {
             targresultJS = match[1];
         } else {
-            // 如果沒有匹配到，可以設置默認值或處理錯誤
-            targresultJS = "";
+            // 如果沒有匹配到，匹配任意開頭
+            match = atcAttachForm.match(/.*\.(\d+)\.[^.]*$/);
+            targresultJS = match ? match[1] : ""; 
         }
     
     } else {
@@ -413,12 +416,15 @@ function validation(data) {
                 var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
                
                 if (atcAttachForm != "" && atcAttachForm != undefined) {
-                    var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
+                   
+                    var match = atcAttachForm.match(/(\d+)\.[^.]*\.[^.]*$/);
+
                     if (match && match[1]) {
                         targetresult = match[1];
                     } else {
-                        // 如果沒有匹配到，可以設置默認值或處理錯誤
-                        targetresult = "";
+                        // 如果沒有匹配到，嘗試匹配任意開頭
+                        match = atcAttachForm.match(/.*\.(\d+)\.[^.]*$/);
+                        targetresult = match ? match[1] : ""; 
                     }
 
                 } else {
@@ -1010,13 +1016,15 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
 
                 if (ChecklatestContract != "" && ChecklatestContract != undefined && ChecklatestContract == atcAttachForm) {
                                      
-                        var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
-                        if (match && match[1]) {
-                            targetresult = match[1];
-                        } else {
-                            // 如果沒有匹配到，可以設置默認值或處理錯誤
-                            targetresult = "";
-                        }
+                    var match = atcAttachForm.match(/(\d+)\.[^.]*\.[^.]*$/);
+
+                    if (match && match[1]) {
+                        targetresult = match[1];
+                    } else {
+                        // 如果沒有匹配到，嘗試匹配任意開頭
+                        match = atcAttachForm.match(/.*\.(\d+)\.[^.]*$/);
+                        targetresult = match ? match[1] : ""; 
+                    }
 
                   
                     if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
