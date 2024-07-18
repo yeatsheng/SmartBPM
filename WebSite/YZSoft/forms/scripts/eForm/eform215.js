@@ -604,7 +604,7 @@ function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDat
 function GetEffectDaysByResign(queryYM, childBirthday, quitDate) {
     var resultDay = 0;
     var $QuitDate = moment.utc(quitDate);//.format('YYYY/MM/DD');//離職日期
-    var $ChildBirthday = moment.uct(childBirthday);//.format('YYYY/MM/DD');//兒童生日
+    var $ChildBirthday = moment.utc(childBirthday);//.format('YYYY/MM/DD');//兒童生日
     var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//.format('YYYY/MM/DD');//兒童生日+6年
 
     var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
@@ -704,7 +704,7 @@ function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowance
     else if ($ChildBirthday >= $PreMonth01) {
         //	有效天數：30 - [兒童出生年月，ChildBirthday]的日期 + 1
         //	例：2022 /03 / 10出生，3 / 25歸檔，4月補算3月份 => 有效天數 = 30 - 10 + 1=21
-        resultDay = 30 - moment.uct($ChildBirthday).date() + 1;
+        resultDay = 30 - moment.utc($ChildBirthday).date() + 1;
         console.log('[a4]上月出生');
     }
     //    - 追溯起算日：若[歸檔日，FilingDate]>= 上月1號 且[津貼起算日，AllowanceDate]>= [兒童出生年月，ChildBirthday]
@@ -729,8 +729,8 @@ function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowance
 
 //	其他：有效天數：0
 function GetEffectDaysByOther() {
-    return 0;
     console.log('[a5]其他');
+    return 0;
 }
 
 
