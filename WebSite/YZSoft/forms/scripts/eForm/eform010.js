@@ -285,10 +285,10 @@ function validation(data) {
             // 如果沒有匹配到，可以設置默認值或處理錯誤
             targresultJS = "";
         }
-
+    
     } else {
         // 處理 atcAttachForm 為空或未定義的情況
-
+      
     }
 
     if (bpStation == '') {
@@ -411,21 +411,19 @@ function validation(data) {
             if (GetContractCode != '') {
 
                 var atcAttachForm = $('#ucUsereFormHistory_atcAttachForm_txt_Value').val();
-
+               
                 if (atcAttachForm != "" && atcAttachForm != undefined) {
-
-                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                    if (isEnglishLetter) {
-                        var atcAttachFormresult = atcAttachForm.replace(/^[^.]*\./, '');
-                        targetresult = atcAttachFormresult.substring(0, 3);
-
+                    var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
+                    if (match && match[1]) {
+                        targetresult = match[1];
                     } else {
-                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
+                        // 如果沒有匹配到，可以設置默認值或處理錯誤
+                        targetresult = "";
                     }
+
+                } else {
+                    // 處理 atcAttachForm 為空或未定義的情況
+
                 }
 
 
@@ -1011,20 +1009,16 @@ function formSelectedValueChanged(obj, selectedRow, selectedText) {
                 $('#hidLegalEmpNo input').val(LSID);
 
                 if (ChecklatestContract != "" && ChecklatestContract != undefined && ChecklatestContract == atcAttachForm) {
+                                     
+                        var match = atcAttachForm.match(/^[^.]*\.(\d+)\./); // 匹配第一個句號後的數字
+                        if (match && match[1]) {
+                            targetresult = match[1];
+                        } else {
+                            // 如果沒有匹配到，可以設置默認值或處理錯誤
+                            targetresult = "";
+                        }
 
-                    var firstLetter = atcAttachForm.charAt(0); // 取得第一個字母
-
-                    var isEnglishLetter = /^[A-Za-z]/.test(firstLetter);
-
-                    if (isEnglishLetter) {
-                        var result = atcAttachForm.replace(/^[^.]*\./, '');
-                        targetresult = result.substring(0, 3);
-
-                    } else {
-                        targetresult = atcAttachForm.substring(0, 3); // 如果第一碼不是英文，則取前三個字元
-
-                    }
-
+                  
                     if (targetresult == '106' && ContractCode != '' && ContractCode != undefined) {
                         if (ContractuseTimes == '') { ContractuseTimes = '0' };
 
