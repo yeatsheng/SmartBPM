@@ -17,8 +17,13 @@
     {
         var masterTable = "FRM073";
         var d1Table = "FRM073_D1";
-
+        var formData = GetFormData<Form073Data>();
         var srv = new FRM073Service(_dbSrv);
+        var cocode = LoginUser.CoCode;
+        if (formData != null)
+        {
+            cocode = formData.APP_EFORM_COMMON.Cocode;
+        }
         uceFormHeader.FormName =  PageLangs.Get("eform073_FormName", "福利商品申請單");
         lblSubsidyYearTitle.InnerText = PageLangs.Get("eform169_date", "補助年度");
         lblEffectDateTitle.InnerText = PageLangs.Get("eform169_date", "生效日期");
@@ -29,6 +34,12 @@
         lblSalarySupportTitle.InnerText = PageLangs.Get("eform169_date", "薪資扣款金額");
         lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
         lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
+
+        lblProductNoTitle.InnerText = PageLangs.Get("eform073_Date", "料號");
+        lblProductNameTitle.InnerText = PageLangs.Get("eform073_Date", "品名");
+        lblProductPriceTitle.InnerText = PageLangs.Get("eform073_Date", "單價");
+        lblNumTitle.InnerText = PageLangs.Get("eform073_Date", "數量");
+        lblMoneyTitle.InnerText = PageLangs.Get("eform073_Date", "金額");
 
         lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.額度明細請見員工網站褔委會");
@@ -54,48 +65,49 @@
         lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
         hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
 
-        var DB073 = srv.GetSubsidyMoney(LoginUser.CoCode, LoginUser.UserID);
-        if (DB073.Rows.Count > 0)
+        //單頭資料初始
+        if (formData==null)
         {
-            var AmountRemain = Convert.ToInt32(DB073.Rows[0]["this_amt"].ToString())-Convert.ToInt32(DB073.Rows[0]["conf_amt"].ToString());//年度剩餘額度
-            //剩餘額度大於等於總購買金額，則顯示總購買金額//年度剩餘額度小於總購買金額，則顯示年度剩餘額度
-            var SubsidySupport=(0).ToString();
-            //總購買金額 – 福利金補助金額
-            var SalarySupport=(0).ToString();
-            //單身福利商品總金額
-            var PurchaseTotalAmount=(0).ToString();
-            lblSubsidyYear.Text = DB073.Rows[0]["YY"].ToString();
-            if (!String.IsNullOrEmpty(DB073.Rows[0]["BEGIN_Date"].ToString()))
+            var DB073 = srv.GetSubsidyMoney(cocode, LoginUser.UserID);
+            if (DB073.Rows.Count > 0)
             {
-                string BEGIN_Date = DB073.Rows[0]["BEGIN_Date"].ToString();
-                lblEffectDateTemp.Text = BEGIN_Date.Substring(0, 4) + "/" + BEGIN_Date.Substring(4, 2) + "/" + BEGIN_Date.Substring(6, 2);
+                var AmountRemain = Convert.ToInt32(DB073.Rows[0]["this_amt"].ToString()) - Convert.ToInt32(DB073.Rows[0]["conf_amt"].ToString());//年度剩餘額度
+                //剩餘額度大於等於總購買金額，則顯示總購買金額//年度剩餘額度小於總購買金額，則顯示年度剩餘額度
+                var SubsidySupport = (0).ToString();
+                //總購買金額 – 福利金補助金額
+                var SalarySupport = (0).ToString();
+                //單身福利商品總金額
+                var PurchaseTotalAmount = (0).ToString();
+                lblSubsidyYear.Text = DB073.Rows[0]["YY"].ToString();
+                if (!String.IsNullOrEmpty(DB073.Rows[0]["BEGIN_Date"].ToString()))
+                {
+                    string BEGIN_Date = DB073.Rows[0]["BEGIN_Date"].ToString();
+                    lblEffectDateTemp.Text = BEGIN_Date.Substring(0, 4) + "/" + BEGIN_Date.Substring(4, 2) + "/" + BEGIN_Date.Substring(6, 2);
+                }
+                lblAmountTotal.Text = DB073.Rows[0]["this_amt"].ToString();
+                lblAmountApply.Text = DB073.Rows[0]["ship_amt"].ToString();
+                lblAmountRemain.Text = AmountRemain.ToString();
+                lblSubsidySupport.Text = SubsidySupport.ToString();
+                lblSalarySupport.Text = SalarySupport.ToString();
+                lblPurchaseTotalAmount.Text = PurchaseTotalAmount.ToString();
             }
-            lblAmountTotal.Text = DB073.Rows[0]["this_amt"].ToString();
-            lblAmountApply.Text = DB073.Rows[0]["ship_amt"].ToString();
-            lblAmountRemain.Text = AmountRemain.ToString();
-            lblSubsidySupport.Text = SubsidySupport.ToString();
-            lblSalarySupport.Text = SalarySupport.ToString();
-            lblPurchaseTotalAmount.Text = PurchaseTotalAmount.ToString();
         }
 
-        var Data_Type = srv.GetData_Type(LoginUser.CoCode);
+        //商品類別資料綁定
+        var Data_Type = srv.GetData_Type(cocode);
         for (int i = 0; i < Data_Type.Rows.Count; i++)
         {
             ddlData_Type.Items.Add(new ListItem(Data_Type.Rows[i]["DATA_DESC"].ToString(), Data_Type.Rows[i]["DATA_TYPE"].ToString()));
         }
-        lblProductNoTitle.InnerText = PageLangs.Get("eform073_Date", "料號");
-        lblProductNameTitle.InnerText = PageLangs.Get("eform073_Date", "品名");
-        lblProductPriceTitle.InnerText = PageLangs.Get("eform073_Date", "單價");
-        lblNumTitle.InnerText = PageLangs.Get("eform073_Date", "數量");
-        lblMoneyTitle.InnerText = PageLangs.Get("eform073_Date", "金額");
 
-        var NoteUrlMain = srv.GetNoteUrlMain(LoginUser.CoCode);
+
+        var NoteUrlMain = srv.GetNoteUrlMain(cocode);
         if (NoteUrlMain.Rows.Count >= 4)
         {
-             hidNote2Link.Text  = PageLangs.Get("eform073_NoteUrl1_" + LoginUser.CoCode, NoteUrlMain.Rows[0]["UrlName"].ToString());
-             hidNote3Link.Text  = PageLangs.Get("eform073_NoteUrl2_" + LoginUser.CoCode, NoteUrlMain.Rows[1]["UrlName"].ToString());
-             hidNote4Link.Text  = PageLangs.Get("eform073_NoteUrl3_" + LoginUser.CoCode, NoteUrlMain.Rows[2]["UrlName"].ToString());
-             hidNote5Link.Text  = PageLangs.Get("eform073_NoteUrl4_" + LoginUser.CoCode, NoteUrlMain.Rows[3]["UrlName"].ToString());
+            hidNote2Link.Text  = PageLangs.Get("eform073_NoteUrl1_" + cocode, NoteUrlMain.Rows[0]["UrlName"].ToString());
+            hidNote3Link.Text  = PageLangs.Get("eform073_NoteUrl2_" + cocode, NoteUrlMain.Rows[1]["UrlName"].ToString());
+            hidNote4Link.Text  = PageLangs.Get("eform073_NoteUrl3_" + cocode, NoteUrlMain.Rows[2]["UrlName"].ToString());
+            hidNote5Link.Text  = PageLangs.Get("eform073_NoteUrl4_" + cocode, NoteUrlMain.Rows[3]["UrlName"].ToString());
             hidNote2Url.Text = NoteUrlMain.Rows[0]["Url"].ToString();
             hidNote3Url.Text = NoteUrlMain.Rows[1]["Url"].ToString();
             hidNote4Url.Text = NoteUrlMain.Rows[2]["Url"].ToString();
@@ -117,15 +129,15 @@
                 hidNote5Url.Text = NoteUrlMinor.Rows[3]["Url"].ToString();
             }
         }
-        var Welfare = srv.GetWelfare(LoginUser.CoCode);
+        var Welfare = srv.GetWelfare(cocode);
         if (Welfare.Rows.Count >= 0)
         {
-            lblDeferNote5.InnerText =lblDeferNote5.InnerText+Welfare.Rows[0]["EMPNAMEC"].ToString()+"("+PageLangs.Get("eform005_Desc", "分機")+Welfare.Rows[0]["EXT_NO"].ToString()+")";
+            lblDeferNote5.InnerText = lblDeferNote5.InnerText + Welfare.Rows[0]["EMPNAMEC"].ToString() + "(" + PageLangs.Get("eform005_Desc", "分機") + Welfare.Rows[0]["EXT_NO"].ToString() + ")";
         }
 
-         hidData_TypeName.Express = string.Format("javascript('Data_TypeValueChange',{0})", ddlData_Type.XDataBind);
-         
-         hid2PurchasetAmount.Express = string.Format("javascript('CalItemCost',{0})", txtPurchasetAmount.XDataBind);
+        hidData_TypeName.Express = string.Format("javascript('Data_TypeValueChange',{0})", ddlData_Type.XDataBind);
+
+        hid2PurchasetAmount.Express = string.Format("javascript('CalItemCost',{0})", txtPurchasetAmount.XDataBind);
     }
 
 </script>
@@ -142,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?202443322232303433333"></script>
+    <script src="../../scripts/eForm/eform073.js?202443322233222333340213432333223333"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>

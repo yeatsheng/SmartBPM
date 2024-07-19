@@ -15,7 +15,85 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+     var masterTable = "FRM073";
+     var d1Table = "FRM073_D1";
+     var formData = GetFormData<Form073Data>();
+     var srv = new FRM073Service(_dbSrv);
+     var cocode = formData.APP_EFORM_COMMON.Cocode;
+ 
+     uceFormHeader.FormName =  PageLangs.Get("eform073_FormName", "福利商品申請單");
+     lblSubsidyYearTitle.InnerText = PageLangs.Get("eform169_date", "補助年度");
+     lblEffectDateTitle.InnerText = PageLangs.Get("eform169_date", "生效日期");
+     lblAmountTotalTitle.InnerText = PageLangs.Get("eform169_date", "總額度");
+     lblAmountApplyTitle.InnerText = PageLangs.Get("eform169_date", "申請中額度");
+     lblAmountRemainTitle.InnerText = PageLangs.Get("eform169_date", "年度剩餘額度");
+     lblSubsidySupportTitle.InnerText = PageLangs.Get("eform169_date", "福利金補助金額");
+     lblSalarySupportTitle.InnerText = PageLangs.Get("eform169_date", "薪資扣款金額");
+     lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
+     lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
+
+     lblProductNoTitle.InnerText = PageLangs.Get("eform073_Date", "料號");
+     lblProductNameTitle.InnerText = PageLangs.Get("eform073_Date", "品名");
+     lblProductPriceTitle.InnerText = PageLangs.Get("eform073_Date", "單價");
+     lblNumTitle.InnerText = PageLangs.Get("eform073_Date", "數量");
+     lblMoneyTitle.InnerText = PageLangs.Get("eform073_Date", "金額");
+
+     lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
+     lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.額度明細請見員工網站褔委會");
+     lblDeferNote3.InnerText = PageLangs.Get("eform095_DeferNote3", "2.生效日期及褔利補助分類，請見員工網站褔委會");
+     lblDeferNote4.InnerText = PageLangs.Get("eform095_DeferNote3", "3.當年度內離職員工，需視離職當月已使用金額數，依比例計算是否需退還福委會");
+     lblDeferNote5.InnerText = PageLangs.Get("eform095_DeferNote3", "4.員工福利金於每月1號及15號為表單統計截止日，截止日統計後作業時間約2-3 周，即將申請員工福利金撥入安永鮮物會員口袋錢包中，匯入完成後發送系統通知信件，請收到通知信件後再至實體門市使用。福利金點數僅限安永鮮物實體門市使用，如有相關問題可洽");
+
+     lblSubsidyYear.XDataBind = lblSubsidyYear.GetBPMBindingString(masterTable);
+     hidEffectDate.XDataBind = hidEffectDate.GetBPMBindingString(masterTable);
+     lblAmountTotal.XDataBind = lblAmountTotal.GetBPMBindingString(masterTable);
+     lblAmountApply.XDataBind = lblAmountApply.GetBPMBindingString(masterTable);
+     lblAmountRemain.XDataBind = lblAmountRemain.GetBPMBindingString(masterTable);
+     lblSubsidySupport.XDataBind = lblSubsidySupport.GetBPMBindingString(masterTable);
+     lblSalarySupport.XDataBind = lblSalarySupport.GetBPMBindingString(masterTable);
+     lblPurchaseTotalAmount.XDataBind = lblPurchaseTotalAmount.GetBPMBindingString(masterTable);
+     hidData_Type.XDataBind = hidData_Type.GetBPMBindingString(masterTable);
+     lblData_TypeName.XDataBind = lblData_TypeName.GetBPMBindingString(masterTable);
+
+     tableD1.SetGridAttr(d1Table);
+     lblProductNo.XDataBind = lblProductNo.GetBPMBindingString(d1Table);
+     lblProductName.XDataBind = lblProductName.GetBPMBindingString(d1Table);
+     lblPurchasetAmount.XDataBind = lblPurchasetAmount.GetBPMBindingString(d1Table);
+     lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
+     
+     var NoteUrlMain = srv.GetNoteUrlMain(cocode);
+     if (NoteUrlMain.Rows.Count >= 4)
+     {
+         hidNote2Link.Text  = PageLangs.Get("eform073_NoteUrl1_" + cocode, NoteUrlMain.Rows[0]["UrlName"].ToString());
+         hidNote3Link.Text  = PageLangs.Get("eform073_NoteUrl2_" + cocode, NoteUrlMain.Rows[1]["UrlName"].ToString());
+         hidNote4Link.Text  = PageLangs.Get("eform073_NoteUrl3_" + cocode, NoteUrlMain.Rows[2]["UrlName"].ToString());
+         hidNote5Link.Text  = PageLangs.Get("eform073_NoteUrl4_" + cocode, NoteUrlMain.Rows[3]["UrlName"].ToString());
+         hidNote2Url.Text = NoteUrlMain.Rows[0]["Url"].ToString();
+         hidNote3Url.Text = NoteUrlMain.Rows[1]["Url"].ToString();
+         hidNote4Url.Text = NoteUrlMain.Rows[2]["Url"].ToString();
+         hidNote5Url.Text = NoteUrlMain.Rows[3]["Url"].ToString();
+     }
+     else
+     {
+         var NoteUrlMinor = srv.GetNoteUrlMinor();
+         if (NoteUrlMinor.Rows.Count >= 4)
+         {
+             hidNote2Link.Text = PageLangs.Get("eform073_NoteUrl1", NoteUrlMinor.Rows[0]["UrlName"].ToString());
+             hidNote3Link.Text = PageLangs.Get("eform073_NoteUrl2", NoteUrlMinor.Rows[1]["UrlName"].ToString());
+             hidNote4Link.Text = PageLangs.Get("eform073_NoteUrl3", NoteUrlMinor.Rows[2]["UrlName"].ToString());
+             hidNote5Link.Text = PageLangs.Get("eform073_NoteUrl4", NoteUrlMinor.Rows[3]["UrlName"].ToString());
+
+             hidNote2Url.Text = NoteUrlMinor.Rows[0]["Url"].ToString();
+             hidNote3Url.Text = NoteUrlMinor.Rows[1]["Url"].ToString();
+             hidNote4Url.Text = NoteUrlMinor.Rows[2]["Url"].ToString();
+             hidNote5Url.Text = NoteUrlMinor.Rows[3]["Url"].ToString();
+         }
+     }
+     var Welfare = srv.GetWelfare(cocode);
+     if (Welfare.Rows.Count >= 0)
+     {
+         lblDeferNote5.InnerText = lblDeferNote5.InnerText + Welfare.Rows[0]["EMPNAMEC"].ToString() + "(" + PageLangs.Get("eform005_Desc", "分機") + Welfare.Rows[0]["EXT_NO"].ToString() + ")";
+     }
     }
 
 </script>
@@ -32,28 +110,181 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+     <script src="../../scripts/eForm/eform073.js?20244332223322233302343223333"></script>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
-                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
-                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblSubsidyYearTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblSubsidyYear" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblEffectDateTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblEffectDateTemp" runat="server"></aspxform:XLabel>
+                            <aspxform:XDateTimePicker ID="hidEffectDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" HiddenInput="true" CssClass="d-none" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblAmountTotalTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblAmountTotal" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblAmountApplyTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblAmountApply" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblAmountRemainTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblAmountRemain" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblSubsidySupportTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblSubsidySupport" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblSalarySupportTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblSalarySupport" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblPurchaseTotalAmountTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblPurchaseTotalAmount" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblData_TypeTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB">
+                             <aspxform:XLabel ID="lblData_TypeName" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidData_Type" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                        </div>
+                    </div>
+
+                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="d-none" style="width: 100px;" id="thGno" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblProductNoTitle" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblProductNameTitle" runat="server" />
+                                <th class="TBborder bg-gray align-middle" id="lblProductPriceTitle" runat="server" />
+                                <th class="TBborder bg-gray align-middle" runat="server">
+                                    <span class="font-red">*</span>
+                                    <label id="lblNumTitle" runat="server" />
+                                </th>
+                                <th class="TBborder bg-gray align-middle" id="lblMoneyTitle" runat="server" />
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="Tb-middle TBborder" style="display: none">
+                                    <div>
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                    </div>
+                                </td>
+                                <td class="TBborder col-3 align-middle">
+
+                                    <aspxform:XLabel ID="lblProductNo" runat="server"></aspxform:XLabel>
+
+
+                                </td>
+                                <td class="TBborder col-5 align-middle">
+
+                                    <aspxform:XLabel ID="lblProductName" runat="server"></aspxform:XLabel>
+
+
+                                </td>
+                                <td class="TBborder col-1 align-middle">
+
+                                    <aspxform:XLabel ID="lblProductPrice" name="ProductPrice" runat="server"></aspxform:XLabel>
+
+                                </td>
+                                <td class="TBborder col-1 align-middle">
+                                    <aspxform:XLabel ID="lblPurchasetAmount" name="PurchasetAmount" runat="server"></aspxform:XLabel>
+
+                                </td>
+                                <td class="TBborder col-2 align-middle">
+
+                                    <aspxform:XLabel ID="lblPurchasetTotal" name="PurchasetTotal" runat="server"></aspxform:XLabel>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <aspxform:XTextBox ID="hidNote2Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote3Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote4Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote5Link" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote2Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote3Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote4Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidNote5Url" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <div class="mt-4">
+
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                        <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
+                        <div class="justify-content-start">
+                            <h2 class="SubTitle" id="lblDeferNote1" runat="server" />
+                            <p class="ListText font-red" runat="server">
+                                <label id="lblDeferNote2" runat="server" style="margin-left: 14px;" />
+                            </p>
+                            <p class="ListText font-red" runat="server">
+                                <label id="lblDeferNote3" runat="server" style="margin-left: 14px;" />
+                            </p>
+                            <p class="ListText font-red" runat="server">
+                                <label id="lblDeferNote4" runat="server" style="margin-left: 14px;" />
+                            </p>
+                            <p class="ListText font-red" runat="server">
+                                <label id="lblDeferNote5" runat="server" style="margin-left: 14px;" />
+                            </p>
+                        </div>
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                        <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
             </div>
         </div>

@@ -1,11 +1,9 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
 function applyDoTransaction(data) {
     debugger;
-   
+
     if (!validationD1(data)) return false;
 
-
-    return false;
     TOPCO.tempData = data;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=DoTransaction', data['FormData']);
@@ -95,12 +93,12 @@ function GetFormatDate(val, stre, el) {
 
 function ApplyShowUI() {
     debugger;
-    var now = new Date();
-    var Today = formatInputDate(now);
     if ($("#hidEffectDate input").val() == "") {
         $("#hidEffectDate input").val($("#lblEffectDateTemp span")[0].innerText);
     }
-
+    else {
+        $("#lblEffectDateTemp span")[0].innerText = $("#hidEffectDate input").val();
+    }
     var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
     $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + '>' + $("#hidNote2Link input").val() + '</a>');
     var DeferNote3 = $("#lblDeferNote3")[0].innerText + '〔' + $("#hidNote3Link input").val() + '〕。';
@@ -188,26 +186,17 @@ function ApproveShowUI() {
         $("div[id=lblScheduleDate]").eq(i).find('span')[0].innerText = ScheduleDate;
     }
 }
-function TimeUpdate(data) {
-    var Sbookingtime = "";
-    var Ebookingtime = "";
-    txt2SbookingtimeH = $("#txt2SbookingtimeH").find('select option:selected').text();
-    txt2SbookingtimeM = $("#txt2SbookingtimeM").find('select option:selected').text();
-    if (txt2SbookingtimeH != '' && txt2SbookingtimeM != '') {
-        Sbookingtime = txt2SbookingtimeH + ":" + txt2SbookingtimeM;
-    }
-    txt2EbookingtimeH = $("#txt2EbookingtimeH").find('select option:selected').text();
-    txt2EbookingtimeM = $("#txt2EbookingtimeM").find('select option:selected').text();
-    if (txt2EbookingtimeH != '' && txt2EbookingtimeM != '') {
-        Ebookingtime = txt2EbookingtimeH + ":" + txt2EbookingtimeM;
-    }
-
-    data.FormData.FRM077.Sbookingtime = Sbookingtime;
-    data.FormData.FRM077.Ebookingtime = Ebookingtime;
-}
 
 function Data_TypeValueChange(val, e, target) {
     debugger;
+    var PurchaseTotalAmount = $("#lblPurchaseTotalAmount span");//總購買金額
+    var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
+    var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
+
+    PurchaseTotalAmount.text('0');
+    SalarySupport.text('0');
+    SubsidySupport.text('0');
+
     var ProductInfo = {
         cocode:$("#uceFormHeader_hidCoCode input").val(),
         data_type:val,
@@ -221,73 +210,61 @@ function Data_TypeValueChange(val, e, target) {
         grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
         grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
         grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
-        grid.Blocks[i].Eles[5].setValue('0');
+        grid.Blocks[i].Eles[6].setValue('0');
     }
     return $(target).parent().find('select option:selected').text();
 }
 function InitData_Type() {
     debugger;
-    var ProductInfo = {
-        cocode: $("#uceFormHeader_hidCoCode input").val(),
-        data_type: $("#ddlData_Type select").val() ,
-    };
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=GetProduct', ProductInfo);
-    var grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
-    grid.clearBlocks();
-    for (let i = 0; i < resultData.length; i++) {
-        grid.appendBlock(0);//增加一行明細
-        grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
-        grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
-        grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
-        grid.Blocks[i].Eles[5].setValue('0');
+    if (agent.FormTablesByName['FRM073_D1'].Rows.length <= 0) {
+        let ProductInfo = {
+            cocode: $("#uceFormHeader_hidCoCode input").val(),
+            data_type: $("#ddlData_Type select").val(),
+        };
+        let resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=GetProduct', ProductInfo);
+        let grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
+        grid.clearBlocks();
+        for (let i = 0; i < resultData.length; i++) {
+            grid.appendBlock(0);//增加一行明細
+            grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
+            grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
+            grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
+            grid.Blocks[i].Eles[6].setValue('0');
+        }
+        $("#hidData_TypeName input").val($("#ddlData_Type option:selected").text());
     }
-
-    $("#hidData_TypeName input").val($("#ddlData_Type option:selected").text());
-  
+   
 }
 function CalItemCost(val, str, el) {
     debugger;
-    //var PurchasetAmount = $("div[name=PurchasetAmount] input");
-    //if ($(el).find('input').val() != '') {
-    //    var realval = Number($(el).find('input').val());
-    //    if (isNaN(realval) == true || realval < 0) {
-    //        alert(validateMsg['NanQtyValue'] + '\n');
-    //        $(el).find('input').val('');
-    //        return;
-    //    }
-    //}
+    
     var PurchaseTotalAmount = $("#lblPurchaseTotalAmount span");//總購買金額
     var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
     var AmountRemain = $("#lblAmountRemain span");//年度剩餘額度
     var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
-
-    var ProductPrice = $("div[name=ProductPrice] span");
-    var PurchasetAmount = $("div[name=PurchasetAmount] input");
-    var PurchasetTotal = $("div[name=PurchasetTotal] span");
-
-    var rows = PurchasetAmount.length;
+    //////////
     var Total = numeral(0);
     var SalarySupportTotal = numeral(0);
-    for (var i = 0; i < rows; i++) {
-        if (!PurchasetAmount.eq(i).val()) {
-            PurchasetTotal.eq(i).text('0');
-            continue;
+    var grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
+    var count = grid.rows.length;// agent.FormTablesByName['FRM073_D1'].Rows.length;
+    for (var i = 0; i < count; i++) {
+        if (grid.Blocks[i].Eles[4].getValue() == "") {
+            grid.Blocks[i].Eles[6].setValue('0');
         }
         else {
-            var realval = Number(PurchasetAmount.eq(i).val());
-        if (isNaN(realval) == true || realval < 0) {
+            var realval = Number(grid.Blocks[i].Eles[4].getValue());
+            if (isNaN(realval) == true || realval < 0) {
             alert(validateMsg['NanPurchasetAmountValue'] + '\n');
-            PurchasetAmount.eq(i).val('');
+                grid.Blocks[i].Eles[4].setValue('0');
             return;
+            }
         }
-        }
-        var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
-        var ProductPriceValue = Number(ProductPrice.eq(i).text());
-        
-        PurchasetTotal.eq(i).text(ProductPriceValue * PurchasetAmountValue)
-        Total.add(Number(PurchasetTotal.eq(i).text()));
-       
+        var PurchasetAmountValue = Number(grid.Blocks[i].Eles[4].getValue());
+        var ProductPriceValue = Number(grid.Blocks[i].Eles[3].getValue());
+
+        grid.Blocks[i].Eles[6].setValue((ProductPriceValue * PurchasetAmountValue).toString());
+
+        Total.add(Number(grid.Blocks[i].Eles[6].getValue()));
     }
     PurchaseTotalAmount.text(Total.value());
     SubsidySupport.text(Total.value());
@@ -296,8 +273,47 @@ function CalItemCost(val, str, el) {
     }
     SalarySupportTotal.add(Number(PurchaseTotalAmount.text()));
     SalarySupportTotal.add(-Number(SubsidySupport.text()));
+    SalarySupport.text(SalarySupportTotal.value());
+
+
+
+    //////////
+    ////var ProductPrice = $("div[name=ProductPrice] span");
+    ////var PurchasetAmount = $("div[name=PurchasetAmount] input");
+    ////var PurchasetTotal = $("div[name=PurchasetTotal] span");
+
+    ////var rows = PurchasetAmount.length;
+    ////var Total = numeral(0);
+    ////var SalarySupportTotal = numeral(0);
+    ////for (var i = 0; i < rows; i++) {
+    ////    if (!PurchasetAmount.eq(i).val()) {
+    ////        PurchasetTotal.eq(i).text('0');
+    ////        continue;
+    ////    }
+    ////    else {
+    ////        var realval = Number(PurchasetAmount.eq(i).val());
+    ////    if (isNaN(realval) == true || realval < 0) {
+    ////        alert(validateMsg['NanPurchasetAmountValue'] + '\n');
+    ////        PurchasetAmount.eq(i).val('');
+    ////        return;
+    ////    }
+    ////    }
+    ////    var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
+    ////    var ProductPriceValue = Number(ProductPrice.eq(i).text());
+        
+    ////    PurchasetTotal.eq(i).text(ProductPriceValue * PurchasetAmountValue);
+    ////    Total.add(Number(PurchasetTotal.eq(i).text()));
+       
+    ////}
+    ////PurchaseTotalAmount.text(Total.value());
+    ////SubsidySupport.text(Total.value());
+    ////if (Number(AmountRemain.text()) < Number(PurchaseTotalAmount.text())) {
+    ////    SubsidySupport.text(AmountRemain.text());
+    ////}
+    ////SalarySupportTotal.add(Number(PurchaseTotalAmount.text()));
+    ////SalarySupportTotal.add(-Number(SubsidySupport.text()));
 
    
     
-    SalarySupport.text(SalarySupportTotal.value());
+    ////SalarySupport.text(SalarySupportTotal.value());
 }
