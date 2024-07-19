@@ -35,8 +35,19 @@
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
+        //txtFormUrl.XDataBind = txtFormUrl.GetBPMBindingString(masterTable);
+        //txtFormUrl.Visible = false;
         #endregion
+        var formData = GetFormData<Form001Data>();
+        var FormUrl = formData.FRM001.FormUrl;
+         var AttachList = formData.FRM001.AttachList;
 
+        // 設定超連結的 NavigateUrl
+        XHyperLink1.NavigateUrl = FormUrl;
+        XHyperLink1.Text = AttachList;
+        //string formUrl = "/eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A";
+        
+        //XHyperLink1.NavigateUrl = txtFormUrl.Text;
     }
 
     /// <summary>
@@ -78,7 +89,19 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
-
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm001_attachApprove", "出差申請表")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row ContentB">  
+                                <div class="col-12">
+                                    <aspxform:XHyperLink ID="XHyperLink1" runat="server" Target="_blank"  CssClass="left-align-link"></aspxform:XHyperLink>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_TripDate", "出差期間")%>

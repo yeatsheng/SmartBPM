@@ -155,6 +155,9 @@ function atcAttachListOnChange(e, row, text) {
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
+    var FOLIO = row.FOLIO;
+    var ITEMCLIENT = row.ITEMCLIENT;
+
     var resultData = TOPCO.ajax('../../Handlers/eForm001.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
     var isDomestic = resultData.AreaId == "1";
     $('#rblAreaId_1 input').prop('checked', isDomestic);
@@ -171,6 +174,12 @@ function atcAttachListOnChange(e, row, text) {
 
     $('#dtpSBuisnessTripDate input').val(formatSDate);
     $('#dtpEBuisnessTripDate input').val(formatEDate);
+
+    //新增URL塞到hidFormUrl欄位 EXE格式 /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
+    // FORMINSTID 028.11.360
+    //FOLIO 2024-07-18 15:43:55 陳藝中::出差申請表
+    //ITEMCLIENT /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
+    $('#hidFormUrl input').val(ITEMCLIENT);
 
 }
 
@@ -215,4 +224,24 @@ function AreaIdValueChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
+}
+
+function setAttachLink(val, constructor, dom) {
+    debugger;
+    var $a = $(dom).find('a');
+
+    if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
+
+    var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+
+    if (text === undefined) return false;
+
+    if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
+        text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+    }
+
+    $a.attr('href', val);
+    $a.html(text);
+
+    return false;
 }
