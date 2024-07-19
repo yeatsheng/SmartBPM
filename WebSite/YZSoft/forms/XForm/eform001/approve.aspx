@@ -43,7 +43,9 @@
          var AttachList = formData.FRM001.AttachList;
 
         // 設定超連結的 NavigateUrl
-        XHyperLink1.NavigateUrl = FormUrl;
+        //XHyperLink1.NavigateUrl = FormUrl;
+        // 使用 ResolveUrl 生成相对 URL
+        XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
         XHyperLink1.Text = AttachList;
         //string formUrl = "/eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A";
         
