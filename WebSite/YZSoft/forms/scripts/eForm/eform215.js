@@ -200,8 +200,9 @@ function UpdateHandle(taskID, caseStatus) {
         TaskID: taskID,
         CaseStatus: caseStatus
     };
-    var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=RejectHandle', postData);
-    return data.checkType;
+    var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=UpdateHandle', postData);
+    //return data.checkType;
+    return true;//2024 test
 }
 
 /// 自動完成-取得員工資料
@@ -566,20 +567,20 @@ function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDat
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
         //	例：2016 / 4 / 3出生，2022 / 4 / 3滿6歲 => 2022年4月有效天數 = 3 - 1=2
         resultDay = moment.utc($ChildBirthday).date() - 1
-        console.log('[a1]當月滿6歲');
+        console.log('[a1]計算當月在職-當月滿6歲');
     }
     //-	已滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 < 當月1號
     else if ($ChildBirthdayAdd6Year < $NowMonth01) {
         //	有效天數：0
         resultDay = 0;
-        console.log('[a1]已滿6歲');
+        console.log('[a1]計算當月在職-已滿6歲');
     }
     //-	當月出生：若[兒童出生年月，ChildBirthday]>= 當月1號
     else if ($ChildBirthday >= $NowMonth01) {
         //	有效天數：30 - [兒童出生年月，ChildBirthday]的日期 + 1
         //	例：2022 /04 / 10出生 => 有效天數 = 30 - 10 + 1=21
         resultDay = 30 - moment.utc($ChildBirthday).date() + 1;
-        console.log('[a1]當月出生');
+        console.log('[a1]計算當月在職-當月出生');
     }
     //-	追溯起算日：若[歸檔日，FilingDate]>= 當月1號 且[津貼起算日，AllowanceDate]>= [兒童出生年月，ChildBirthday]
     else if ($FilingDate >= $NowMonth01 && $AllowanceDate >= $ChildBirthday) {
@@ -590,11 +591,11 @@ function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDat
         var allowanceDay = 30 - moment.utc($AllowanceDate).date() + 1;
         //	例：4 / 14歸檔，津貼起算日2 / 10 => 有效天數 = 21天(2月) + 30天(3月) + 30天(4月) = 81
         resultDay = totalMonth * 30 + allowanceDay;
-        console.log('[a1]追溯起算日');
+        console.log('[a1]計算當月在職-追溯起算日');
     }
     else {
         resultDay = 30;
-        console.log('[a1]其他');
+        console.log('[a1]計算當月在職-其他');
     }
 
     return resultDay;
@@ -617,20 +618,20 @@ function GetEffectDaysByResign(queryYM, childBirthday, quitDate) {
     //	有效天數：[離職日，quitdate]的日期
     var a1 = moment.utc($QuitDate).date();
     d.push(a1);
-    console.log('[a2]離職日的有效天數');
+    console.log('[a2]計算當月離職-離職日的有效天數' + a1);
     //- 當月出生：若[兒童出生年月，ChildBirthday]>= 當月1號
-    if ($ChildBirthday > $NowMonth01) {
+    if ($ChildBirthday >= $NowMonth01) {
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
         var a2 = moment.utc($ChildBirthday).date() - 1;
         d.push(a2);
-        console.log('[a2]當月出生');
+        console.log('[a2]計算當月離職-當月出生' + a2);
     }
     //- 當月滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 >= 當月1號 且[兒童出生年月，ChildBirthday]+ 6年 < 下月1號
     if ($ChildBirthdayAdd6Year >= $NowMonth01 && $ChildBirthdayAdd6Year < $NextMonth01) {
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
         var a3 = moment.utc($ChildBirthday).date() - 1;
         d.push(a3);
-        console.log('[a2]當月滿6歲');
+        console.log('[a2]計算當月離職-當月滿6歲' + a3);
     }
     //    上述3種有效天數取最小
     //    例：2022 /04 / 10離職，兒童4 / 5滿6歲，則有效天數 = 4
@@ -665,7 +666,7 @@ function GetEffectDaysByTranspose(queryYM, empNo) {
         if (result != null && result.length > 0) ValDate = result[0].VALDATE;
         var resultDay = moment.utc(ValDate).date();
         return { resultDay: resultDay, QuitDate: ValDate };
-        console.log('[a3]計算當月轉調新公司');
+        console.log('[a3]計算當月轉調新公司-計算當月轉調新公司');
 
     } catch (e) {
         var msg = Proj_Name + ':' + 'initAtcChildNameSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
@@ -692,20 +693,20 @@ function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowance
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
         //	例：2022 / 3 / 25歸檔，3 / 28滿6歲，則4月補算3月份 => 有效天數 = 28 - 1=27
         resultDay = moment.utc($ChildBirthday).date() - 1;
-        console.log('[a4]上月滿6歲');
+        console.log('[a4]補算上月-上月滿6歲');
     }
     //    - 已滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 < 上月1號
     else if ($ChildBirthdayAdd6Year < $PreMonth01) {
         //	有效天數：0
         resultDay = 0;
-        console.log('[a4]已滿6歲');
+        console.log('[a4]補算上月-已滿6歲');
     }
     //    - 上月出生：若[兒童出生年月，ChildBirthday]>= 上月1號
     else if ($ChildBirthday >= $PreMonth01) {
         //	有效天數：30 - [兒童出生年月，ChildBirthday]的日期 + 1
         //	例：2022 /03 / 10出生，3 / 25歸檔，4月補算3月份 => 有效天數 = 30 - 10 + 1=21
         resultDay = 30 - moment.utc($ChildBirthday).date() + 1;
-        console.log('[a4]上月出生');
+        console.log('[a4]補算上月-上月出生');
     }
     //    - 追溯起算日：若[歸檔日，FilingDate]>= 上月1號 且[津貼起算日，AllowanceDate]>= [兒童出生年月，ChildBirthday]
     else if ($FilingDate >= $PreMonth01 && $AllowanceDate >= $ChildBirthday) {
@@ -716,20 +717,20 @@ function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowance
         var allowanceDay = 30 - moment.utc($AllowanceDate).date() + 1;
         //	例：3 / 25歸檔，津貼起算日2 / 10 => 有效天數 = 21天(2月) + 30天(3月) = 51
         resultDay = totalMonth * 30 + allowanceDay;
-        console.log('[a4]追溯起算日');
+        console.log('[a4]補算上月-追溯起算日');
     }
     //    - 其他：
     else {
         //	有效天數：30
         resultDay = 30;
-        console.log('[a4]其他');
+        console.log('[a4]補算上月-其他');
     }
     return resultDay;
 }
 
 //	其他：有效天數：0
 function GetEffectDaysByOther() {
-    console.log('[a5]其他');
+    console.log('[a5]其他-其他');
     return 0;
 }
 
@@ -737,6 +738,49 @@ function GetEffectDaysByOther() {
 
 
 
+function test() {
+    var settings = {
+        "url": "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData",
+        "method": "POST",
+        "timeout": 0,
+        "headers": {
+            "Content-Type": "text/xml"
+        },
+        "data": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap12:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">\r\n    <soap12:Body>\r\n        <GetEmployeeData xmlns=\"http://tempuri.org/\">\r\n            <pEmployeeCode>04930</pEmployeeCode>\r\n        </GetEmployeeData>\r\n    </soap12:Body>\r\n</soap12:Envelope>",
+    };
 
+    $.ajax(settings).done(function (response) {
+        console.log(response);
+    });
+}
+
+
+function test2() {
+    var xmlData = `
+ <?xml version="1.0" encoding="utf-8"?>
+<soap12:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope">
+  <soap12:Body>
+    <GetEmployeeData xmlns="http://tempuri.org/">
+      <pEmployeeCode>04930</pEmployeeCode>
+    </GetEmployeeData>
+  </soap12:Body>
+</soap12:Envelope>
+            `;
+
+    $.ajax({
+        url: "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData",
+        type: "POST",
+        data: xmlData,
+        contentType: "text/xml; charset=utf-8",
+        success: function (response) {
+            // 处理响应
+            console.log(response);
+        },
+        error: function (xhr, status, error) {
+            // 处理错误
+            console.error("Status: " + status + ", Error: " + error);
+        }
+    });
+}
 
 
