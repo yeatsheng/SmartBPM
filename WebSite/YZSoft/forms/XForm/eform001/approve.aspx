@@ -40,6 +40,7 @@
         #endregion
         var formData = GetFormData<Form001Data>();
         var FormUrl = formData.FRM001.FormUrl;
+        FormUrl = FormUrl.Replace("/NoAuthCommonApi", "");
          var AttachList = formData.FRM001.AttachList;
 
         // 設定超連結的 NavigateUrl
