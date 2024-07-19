@@ -324,7 +324,7 @@ function setValueDetail() {
             //console.log('[' + (i + 1) + ']' + 'test_計算有效天數');
 
             //初始化
-            var $NowMonth01 = moment.utc([$YM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
+            var $NowMonth01 = moment.utc([$YM, '1'], 'YYYYMM');//查詢月1號
             var ChildBirthday = dbData[i].ChildBirthday, FilingDate = dbData[i].FilingDate, AllowanceDate = dbData[i].AllowanceDate;
             var IsPreMonth = dbData[i].IsPreMonth, estatus = dbData[i].estatus, QuitDate = dbData[i].QuitDate != null ? moment.utc(dbData[i].QuitDate) : '', HireDate = dbData[i].HireDate;
             var EmpNo = dbData[i].EmpNo;
@@ -551,14 +551,14 @@ function GetSubTotal(effectDays, allowance) {
 //	計算當月在職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[在職，quitdate = 空白]
 function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDate) {
 
-    var $FilingDate = moment.utc(filingDate);//.format('YYYY/MM/DD');//歸檔日
-    var $AllowanceDate = moment.utc(allowanceDate);//.format('YYYY/MM/DD');//津貼起算日
+    var $FilingDate = moment.utc(filingDate);//歸檔日
+    var $AllowanceDate = moment.utc(allowanceDate);//津貼起算日
 
-    var $ChildBirthday = moment.utc(childBirthday);//.format('YYYY/MM/DD');//兒童生日
-    var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//.format('YYYY/MM/DD');//兒童生日+6年
+    var $ChildBirthday = moment.utc(childBirthday);//兒童生日
+    var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//兒童生日+6年
 
-    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
-    var $NextMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(1, 'M');//.format('YYYY/MM/DD');//查詢下月1號
+    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//查詢月1號
+    var $NextMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(1, 'M');//查詢下月1號
 
     var resultDay = 0;//計算後的有效天數
 
@@ -604,12 +604,12 @@ function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDat
 //	計算當月離職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[離職日，quitdate]> 當月1號
 function GetEffectDaysByResign(queryYM, childBirthday, quitDate) {
     var resultDay = 0;
-    var $QuitDate = moment.utc(quitDate);//.format('YYYY/MM/DD');//離職日期
-    var $ChildBirthday = moment.utc(childBirthday);//.format('YYYY/MM/DD');//兒童生日
-    var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//.format('YYYY/MM/DD');//兒童生日+6年
+    var $QuitDate = moment.utc(quitDate);//離職日期
+    var $ChildBirthday = moment.utc(childBirthday);//兒童生日
+    var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//兒童生日+6年
 
-    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
-    var $NextMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(1, 'M');//.format('YYYY/MM/DD');//查詢下月1號
+    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//查詢月1號
+    var $NextMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(1, 'M');//查詢下月1號
 
 
     var d = [];
@@ -650,7 +650,7 @@ function GetEffectDaysByTranspose(queryYM, empNo) {
     //        - 更新此筆資料的[離職日，quitdate]，改顯示[原公司離職日，valdate]
     try {
         var Proj_Name = 'FRM215';
-        var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
+        var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//查詢月1號
         var AtcPostData = {
             CoCode: YZSoft.LoginUser.CoCode,
             EmpNo: empNo,
@@ -677,14 +677,14 @@ function GetEffectDaysByTranspose(queryYM, empNo) {
 //	補算上月：若[計算當月，IsPreMonth = Y]且[正職，estatus = 1]且[在職，quitdate = 空白]
 function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowanceDate) {
 
-    var $FilingDate = moment.utc(filingDate);//.format('YYYY/MM/DD');//歸檔日
-    var $AllowanceDate = moment.utc(allowanceDate);//.format('YYYY/MM/DD');//津貼起算日
+    var $FilingDate = moment.utc(filingDate);//歸檔日
+    var $AllowanceDate = moment.utc(allowanceDate);//津貼起算日
 
-    var $ChildBirthday = moment.utc(childBirthday);//.format('YYYY/MM/DD');//兒童生日
-    var $ChildBirthdayAdd6Year = moment.utc(childBirthday);//.add(6, 'Y').format('YYYY/MM/DD');//兒童生日+6年
+    var $ChildBirthday = moment.utc(childBirthday);//兒童生日
+    var $ChildBirthdayAdd6Year = moment.utc(childBirthday).add(6, 'Y');//兒童生日+6年
 
-    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//.format('YYYY/MM/DD');//查詢月1號
-    var $PreMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(-1, 'M');//.format('YYYY/MM/DD');//查詢上月1號 
+    var $NowMonth01 = moment.utc([queryYM, '1'], 'YYYYMM');//查詢月1號
+    var $PreMonth01 = moment.utc([queryYM, '1'], 'YYYYMM').add(-1, 'M');//查詢上月1號 
 
     var resultDay = 0;//計算後的有效天數
 

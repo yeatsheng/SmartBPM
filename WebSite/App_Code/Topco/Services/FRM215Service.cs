@@ -148,59 +148,58 @@ public class FRM215Service
 
             var sql = string.Format(@"
               with K2Data as
-                (
-	                select a.ApplyEmpno as EmpNo, a.ApplyEmpName as EmpName, a.ApplyDeptno as DeptNo, a.ApplyDeptName as DeptName,
-		                   0 as SubTotal, '' as HireDate, '' as QuitDate, b.ChildName, b.ChildID, 
-		                   Convert(nvarchar(8), b.ChildBirthday, 112) as ChildBirthday, Convert(nvarchar(8), b.AllowanceDate, 112) as AllowanceDate, b.Allowance,
-		                   0 as EffectDays, a.IsPreMonth,
-		                   a.XDateTime, Convert(nvarchar(8), a.XDateTime, 112) as FilingDate,
-		                   ROW_NUMBER() over (partition by a.ApplyEmpno, b.ChildID order by a.xdatetime desc) as GroupNo
-	                from
-	                (
-		                select *, 'N' as IsPreMonth
-		                from TOPCO_EFORM.dbo.FRM214
-		                where Status = 'FILED' and CoCode = @CoCode and XDateTime <= @CurrentMonth15
-		                union all
-		                select *, 'Y' as IsPreMonth
-		                from TOPCO_EFORM.dbo.FRM214
-		                where Status = 'FILED' and CoCode= @CoCode and (XDateTime >= @PreMonth16 and XDateTime < @CurrentMonth1)
-	                ) a
-	                left join TOPCO_EFORM.dbo.FRM214_D1 b on a.CoCode = b.CoCode and a.FormInstID = b.FormInstID 
-                ),
-                BPMData as
-                (
-		                select c.ApplyEmpNo as EmpNo, c.ApplyEmpName as EmpName, c.ApplyDeptno as DeptNo, c.ApplyDeptName as DeptName,
-		                   0 as SubTotal, '' as HireDate, '' as QuitDate, b.ChildName, b.ChildID, 
-		                   Convert(nvarchar(8), b.ChildBirthday, 112) as ChildBirthday, Convert(nvarchar(8), b.AllowanceDate, 112) as AllowanceDate, b.Allowance,
-		                   0 as EffectDays, a.IsPreMonth,
-		                   a.XDateTime, Convert(nvarchar(8), a.XDateTime, 112) as FilingDate,
-		                   ROW_NUMBER() over (partition by c.ApplyEmpNo, b.ChildID order by a.xdatetime desc) as GroupNo
-	                from
-	                (
-		                select c.*, d.FinishAt as XDateTime, 'N' as IsPreMonth
-		                from TOPCO_BPM.dbo.FRM214 c
-		                inner join BPMDB.dbo.BPMInstTasks d on d.TaskID = c.TaskID
-		                where d.State = 'Approved' and c.CoCode = @CoCode and d.FinishAt <= @CurrentMonth15
-		                union all
-		                select c.*, d.FinishAt as XDateTime, 'Y' as IsPreMonth
-		                from TOPCO_BPM.dbo.FRM214 c
-		                inner join BPMDB.dbo.BPMInstTasks d on d.TaskID = c.TaskID
-		                where d.State = 'Approved' and c.CoCode = @CoCode and (d.FinishAt >= @PreMonth16 and d.FinishAt < @CurrentMonth1)
-	                ) a
-	                inner join TOPCO_BPM.dbo.FRM214_D1 b on b.TaskID = a.TaskID 
-	                inner join TOPCO_BPM.dbo.APP_EFORM_COMMON c on c.TaskID = a.TaskID 
-                )
-                select a.*
-                from
-                (
-	                select *, 'K2' as FormSource from K2Data
-	                where GroupNo = 1
-	                union all
-	                select *, 'BPM' as FormSource from BPMData
-	                where GroupNo = 1
-                ) a
-                order by a.EmpNo, a.ChildBirthday, a.IsPreMonth
-
+            (
+	            select a.ApplyEmpno as EmpNo, a.ApplyEmpName as EmpName, a.ApplyDeptno as DeptNo, a.ApplyDeptName as DeptName,
+		                0 as SubTotal, '' as HireDate, '' as QuitDate, b.ChildName, b.ChildID, 
+		                Convert(nvarchar(8), b.ChildBirthday, 112) as ChildBirthday, Convert(nvarchar(8), b.AllowanceDate, 112) as AllowanceDate, b.Allowance,
+		                0 as EffectDays, a.IsPreMonth,
+		                a.XDateTime, Convert(nvarchar(8), a.XDateTime, 112) as FilingDate,
+		                ROW_NUMBER() over (partition by a.ApplyEmpno, b.ChildID, a.IsPreMonth order by a.xdatetime desc) as GroupNo
+	            from
+	            (
+		            select *, 'N' as IsPreMonth
+		            from TOPCO_EFORM.dbo.FRM214
+		            where Status = 'FILED' and CoCode = @CoCode and XDateTime <= @CurrentMonth15
+		            union all
+		            select *, 'Y' as IsPreMonth
+		            from TOPCO_EFORM.dbo.FRM214
+		            where Status = 'FILED' and CoCode=@CoCode and (XDateTime >= @PreMonth16 and XDateTime < @CurrentMonth1)
+	            ) a
+	            left join TOPCO_EFORM.dbo.FRM214_D1 b on a.CoCode = b.CoCode and a.FormInstID = b.FormInstID 
+            ),
+            BPMData as
+            (
+		            select c.ApplyEmpNo as EmpNo, c.ApplyEmpName as EmpName, c.ApplyDeptno as DeptNo, c.ApplyDeptName as DeptName,
+		                0 as SubTotal, '' as HireDate, '' as QuitDate, b.ChildName, b.ChildID, 
+		                Convert(nvarchar(8), b.ChildBirthday, 112) as ChildBirthday, Convert(nvarchar(8), b.AllowanceDate, 112) as AllowanceDate, b.Allowance,
+		                0 as EffectDays, a.IsPreMonth,
+		                a.XDateTime, Convert(nvarchar(8), a.XDateTime, 112) as FilingDate,
+		                ROW_NUMBER() over (partition by c.ApplyEmpNo, b.ChildID, a.IsPreMonth order by a.xdatetime desc) as GroupNo
+	            from
+	            (
+		            select c.*, d.FinishAt as XDateTime, 'N' as IsPreMonth
+		            from TOPCO_BPM.dbo.FRM214 c
+		            inner join BPMDB.dbo.BPMInstTasks d on d.TaskID = c.TaskID
+		            where d.State = 'Approved' and c.CoCode = @CoCode and d.FinishAt <= @CurrentMonth15
+		            union all
+		            select c.*, d.FinishAt as XDateTime, 'Y' as IsPreMonth
+		            from TOPCO_BPM.dbo.FRM214 c
+		            inner join BPMDB.dbo.BPMInstTasks d on d.TaskID = c.TaskID
+		            where d.State = 'Approved' and c.CoCode = @CoCode and (d.FinishAt >= @PreMonth16 and d.FinishAt < @CurrentMonth1)
+	            ) a
+	            inner join TOPCO_BPM.dbo.FRM214_D1 b on b.TaskID = a.TaskID 
+	            inner join TOPCO_BPM.dbo.APP_EFORM_COMMON c on c.TaskID = a.TaskID 
+            )
+            select a.*
+            from
+            (
+	            select *, 'K2' as FormSource from K2Data
+	            where GroupNo = 1
+	            union all
+	            select *, 'BPM' as FormSource from BPMData
+	            where GroupNo = 1
+            ) a
+            order by a.EmpNo, a.ChildBirthday, a.IsPreMonth
                 ");
 
             result = ee.Query<ChildAllwanceResult>(sql, sqlParams).ToList();
