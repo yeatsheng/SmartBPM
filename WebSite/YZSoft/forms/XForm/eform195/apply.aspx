@@ -17,7 +17,13 @@
     {
         var masterTable = "FRM195";
         var srv = new FRM195Service(_dbSrv);
+        var formData = GetFormData<Form195Data>();
         var cocode = LoginUser.CoCode;
+        if(formData != null && Request["did"] != null)
+        {
+            cocode = formData.APP_EFORM_COMMON.Cocode;
+        }
+
         uceFormHeader.FormName = PageLangs.Get("eform195_FormName", "新供應商/新產品評鑑表");
         lblEvalCateTitle.Text= PageLangs.Get("eform195_EvalCate", "評鑑類型");
         lblSupplierNameTitle.Text= PageLangs.Get("eform195_SupplierName", "廠商名稱");
@@ -48,7 +54,7 @@
         ddlEvalCate.Items.Add(new ListItem("", ""));
         for (int i = 0; i < EvalCate.Rows.Count; i++)
         {
-             ListItem listitem = new ListItem(PageLangs.Get("eform195_EvalCate" + EvalCate.Rows[i]["EvalCate"].ToString(), EvalCate.Rows[i]["EvalCateName"].ToString()), EvalCate.Rows[i]["EvalCate"].ToString());
+            ListItem listitem = new ListItem(PageLangs.Get("eform195_EvalCate" + EvalCate.Rows[i]["EvalCate"].ToString(), EvalCate.Rows[i]["EvalCateName"].ToString()), EvalCate.Rows[i]["EvalCate"].ToString());
             ddlEvalCate.Items.Add(listitem);
         }
 
