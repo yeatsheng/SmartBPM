@@ -19,7 +19,7 @@
         var srv = new FRM195Service(_dbSrv);
         var formData = GetFormData<Form195Data>();
         var cocode = LoginUser.CoCode;
-        if(formData != null && Request["did"] != null)
+        if(formData != null)
         {
             cocode = formData.APP_EFORM_COMMON.Cocode;
         }
