@@ -10,7 +10,17 @@ $(document).ready(function () {
         return DoTransaction(data);
     }
 });
-
+debugger;
+document.addEventListener("DOMContentLoaded", function () {
+    var links = document.querySelectorAll("a");
+    links.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (href && href.includes("/NoAuthCommonApi")) {
+            href = href.replace("/NoAuthCommonApi", "");
+            link.setAttribute("href", href);
+        }
+    });
+});
 function DoTransaction(data) {
     TOPCO.tempData = data;
 
