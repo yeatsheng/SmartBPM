@@ -17,13 +17,8 @@
     {
         var masterTable = "FRM195";
         var srv = new FRM195Service(_dbSrv);
-        var formData = GetFormData<Form195Data>();
         var cocode = LoginUser.CoCode;
-        if(formData != null)
-        {
-            cocode = formData.APP_EFORM_COMMON.Cocode;
-        }
-
+       
         uceFormHeader.FormName = PageLangs.Get("eform195_FormName", "新供應商/新產品評鑑表");
         lblEvalCateTitle.Text= PageLangs.Get("eform195_EvalCate", "評鑑類型");
         lblSupplierNameTitle.Text= PageLangs.Get("eform195_SupplierName", "廠商名稱");
