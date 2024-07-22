@@ -90,23 +90,34 @@ public class eForm215 : YZServiceHandler
     //    return dt;
     //}
 
+    ///// <summary>
+    ///// FINISH關卡更新資料處理
+    ///// </summary>
+    ///// <param name="context"></param>
+    ///// <returns></returns>
+    //public object UpdateHandle(HttpContext context)
+    //{
+    //    //var yzReq = new YZRequest(context);
+    //    //var formData = yzReq.GetFromPostData<FRM215>();
+    //    var checkType = true;
+    //    //if (formData != null && formData.CaseStatus == "3")
+    //    //{
+    //    //    checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
+    //    //}
+    //    return new { checkType };
+    //}
     /// <summary>
-    /// FINISH關卡更新資料處理
+    ///  FINISH關卡更新資料處理
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public object UpdateHandle(HttpContext context)
+    public object FinishHandle(HttpContext context)
     {
-        //var yzReq = new YZRequest(context);
-        //var formData = yzReq.GetFromPostData<FRM215>();
-        var checkType = true;
-        //if (formData != null && formData.CaseStatus == "3")
-        //{
-        //    checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
-        //}
-        return new { checkType };
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form215Data>();
+        DataTable dt = _frmSrv.GetSubTotalData(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
+        return dt;
     }
-
     //autoComplete呼叫serivce重新取得來源資料
     public void initAtcChildName(HttpContext context)
     {

@@ -285,7 +285,35 @@ public class FRM215Service
         return dtResult;
     }
 
+    /// <summary>
+    /// 每個人員小計加總後資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetSubTotalData(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                FormInstID = formInstID
+            };
 
+            var sql = string.Format(@"
+                select a.CoCode, a.FormInstID, b.YM, a.EmpNo, sum(SubTotal) as SubTotal 
+                from FRM215_D1 a
+                inner join FRM215 b on b.TaskID = a.TaskID
+                where a.CoCode = @CoCode and a.FormInstID = @FormInstID 
+                group by a.CoCode, a.FormInstID, b.YM, a.EmpNo
+                ");
+
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dtResult;
+    }
 
     #endregion
 

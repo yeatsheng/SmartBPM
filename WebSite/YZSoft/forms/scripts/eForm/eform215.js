@@ -195,12 +195,21 @@ function validationByAddD1Row(data) {
 
 //FINISH-薪資負責人，送件後
 //	若表單公司別為H或H01，將明細BY員工的小計加總後，逐一寫入HRM
-function UpdateHandle(taskID, caseStatus) {
-    var postData = {
-        TaskID: taskID,
-        CaseStatus: caseStatus
-    };
-    var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=UpdateHandle', postData);
+function FinishHandle(d, topcoData) {
+    if (['H', 'H01'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {
+        var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
+        console.log(data);
+    }
+
+
+
+
+    //    var postData = {
+    //        TaskID: taskID,
+    //        : data
+    //    };
+
+    //var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=UpdateHandle', postData);
     //return data.checkType;
     return true;//2024 test
 }
@@ -319,9 +328,6 @@ function setValueDetail() {
         console.log(dbData);
         for (var i = 0; i < dbData.length; i++) {
             var resultEffectDays = 0;
-
-
-            //console.log('[' + (i + 1) + ']' + 'test_計算有效天數');
 
             //初始化
             var $NowMonth01 = moment.utc([$YM, '1'], 'YYYYMM');//查詢月1號
@@ -473,13 +479,11 @@ function addD1Row() {
 }
 
 //明細表-刪除
-var delCount = 0;//紀錄目前刪除數量
 function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     var grid = agent.findGridFromTableName('', 'FRM215_D1');
     grid.deleteBlocks(index - 1, 1);
-    delCount++;
     var gonCount = agent.findGridFromTableName('', 'FRM215_D1').getBlockCountDom();
 
     //更新編號和合計
@@ -498,15 +502,23 @@ function delD1Row(obj) {
 
 //檢核小計欄位
 function checkSubTotalData() {
+    $("div[id=lblEmpNoTitle]").find('span').removeClass('font-red');
+    $("div[id=lblSubTotalTitle]").find('span').removeClass('font-red');
+    $("div[id=lblChildNameTitle]").find('span').removeClass('font-red');
+    $("div[id=lblEffectDaysTitle]").find('span').removeClass('font-red');
+    $("div[id=lblIsPreMonthTitle]").find('span').removeClass('font-red');
+
     var $EffectDays = $('#txtEffectDaysInfo input').val();
     var $Allowance = $('#hidAllowance input').val();
     var $SubTotal = $('#txtSubTotalInfo input').val();
     if ($SubTotal == undefined) return;
 
     if ($SubTotal.length > 0 && isNaN($SubTotal)) {
-        alert(validateMsg['lblSubTotalTitleError1Value'] + '\n')
+        alert(validateMsg['lblSubTotalTitleError1Value'] + '\n');
+        $("div[id=lblSubTotalTitle]").find('span').addClass('font-red');
     } else if ($SubTotal.length > 0 && $SubTotal == '0') {
-        alert(validateMsg['lblSubTotalTitleError2Value'] + '\n')
+        alert(validateMsg['lblSubTotalTitleError2Value'] + '\n');
+        $("div[id=lblSubTotalTitle]").find('span').addClass('font-red');
     } else if ($EffectDays != null && !isNaN($EffectDays) && $Allowance != null) {
         var subTotal = GetSubTotal($EffectDays, $Allowance);
         $('#txtSubTotalInfo input').val(subTotal);
@@ -514,29 +526,22 @@ function checkSubTotalData() {
 }
 //檢核有效天數欄位
 function checkEffectDaysData() {
+    $("div[id=lblEmpNoTitle]").find('span').removeClass('font-red');
+    $("div[id=lblSubTotalTitle]").find('span').removeClass('font-red');
+    $("div[id=lblChildNameTitle]").find('span').removeClass('font-red');
+    $("div[id=lblEffectDaysTitle]").find('span').removeClass('font-red');
+    $("div[id=lblIsPreMonthTitle]").find('span').removeClass('font-red');
+
     var $EffectDays = $('#txtEffectDaysInfo input').val();
     var $Allowance = $('#hidAllowance input').val();
     if ($EffectDays == undefined) return;
 
     if ($EffectDays.length > 0 && isNaN($EffectDays)) {
+        $("div[id=lblEffectDaysTitle]").find('span').addClass('font-red');
         alert(validateMsg['lblEffectDaysTitleError1Value'] + '\n')
     } else if ($EffectDays > 0 && $Allowance != null) {
         var subTotal = GetSubTotal($EffectDays, $Allowance);
         $('#txtSubTotalInfo input').val(subTotal);
-    }
-
-
-}
-
-//檢核是否為補上月欄位
-function checkIsPreMonthData() {
-    var $IsPreMonth = $('#txtIsPreMonthInfo input').val();
-    if ($IsPreMonth == undefined) return;
-
-    if ($IsPreMonth.length > 0 && isNaN($IsPreMonth)) {
-        alert(validateMsg['lblSubTotalTitleError1Value'] + '\n')
-    } else if ($IsPreMonth.length > 0 && $IsPreMonth == '0') {
-        alert(validateMsg['lblSubTotalTitleError2Value'] + '\n')
     }
 }
 
@@ -545,8 +550,6 @@ function GetSubTotal(effectDays, allowance) {
     var subTotal = (effectDays / 30) * allowance
     return subTotal;
 }
-
-
 
 //	計算當月在職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[在職，quitdate = 空白]
 function GetEffectDaysByWorking(queryYM, childBirthday, filingDate, allowanceDate) {
@@ -619,6 +622,7 @@ function GetEffectDaysByResign(queryYM, childBirthday, quitDate) {
     var a1 = moment.utc($QuitDate).date();
     d.push(a1);
     console.log('[a2]計算當月離職-離職日的有效天數' + a1);
+
     //- 當月出生：若[兒童出生年月，ChildBirthday]>= 當月1號
     if ($ChildBirthday >= $NowMonth01) {
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
@@ -626,6 +630,7 @@ function GetEffectDaysByResign(queryYM, childBirthday, quitDate) {
         d.push(a2);
         console.log('[a2]計算當月離職-當月出生' + a2);
     }
+
     //- 當月滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 >= 當月1號 且[兒童出生年月，ChildBirthday]+ 6年 < 下月1號
     if ($ChildBirthdayAdd6Year >= $NowMonth01 && $ChildBirthdayAdd6Year < $NextMonth01) {
         //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1

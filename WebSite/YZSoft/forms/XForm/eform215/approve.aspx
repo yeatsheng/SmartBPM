@@ -108,7 +108,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform215.js?20240718001"></script>
+    <script src="../../scripts/eForm/eform215.js?20240718002"></script>
 </head>
 <body>
     <form runat="server">
@@ -379,7 +379,7 @@
                 //送件提交後事件    
                 if (data.success === false) return;
                 if (agent.StepName.split('-')[0] === 'FINISH') {
-                    var dResult = UpdateHandle(data, TOPCO.tempData);
+                    var dResult = FinishHandle(data, TOPCO.tempData);
                     return dResult;
                 }
             };
