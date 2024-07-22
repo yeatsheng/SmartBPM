@@ -34,22 +34,15 @@ public class eForm073 : YZServiceHandler
         var result = new FRM073DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
-
         switch (bpStation)
         {
-            //case "":
-            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-            //    result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-            //    result.MailReceiver = _frmSrv.MailReceiver(formData);
-            //    break;
-            //case "B":
-            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-            //    break;
-            //case "A":
-            //    result.MailReceiver = _frmSrv.MailReceiver(formData);
-            //    break;
-            //default:
-            //    break;
+            case "":
+                result.SetDestination = _frmSrv.SetDataStation(formData);
+                break;
+
+            default:
+                break;
+
         }
 
         return result;
@@ -60,16 +53,24 @@ public class eForm073 : YZServiceHandler
         Product Product = yzReq.GetFromPostData<Product>();
         DataTable dt = new DataTable();
         dt = _frmSrv.GetProduct(Product);
-        //HttpContext.Current.Session["Product"] = dt;
         return dt;
     }
-    public object ApplyHandle(HttpContext context)
-    {
-    var yzReq = new YZRequest(context);
-    var formData = yzReq.GetFromPostData<Form073Data>();
-    var result = new FRM073DestinationUser();
-    result.Destination=_frmSrv.SetDataStation(formData);
+    //public object ApplyHandle(HttpContext context)
+    //{
+    //var yzReq = new YZRequest(context);
+    //var formData = yzReq.GetFromPostData<Form073Data>();
+    //var result = new FRM073DestinationUser();
+    //result.SetDestination=_frmSrv.SetDataStation(formData);
 
-    return result;
-    }    
+    //return result;
+    //}    
+    public object ApproveHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form073Data>();
+        var result = new FRM073DestinationUser();
+        result.UpdateDestination=_frmSrv.UpdateDataStation(formData);
+
+        return result;
+    }
 }

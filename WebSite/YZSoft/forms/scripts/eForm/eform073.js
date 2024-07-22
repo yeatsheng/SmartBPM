@@ -1,11 +1,13 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
-function applyDoTransaction(data) {
+function applyDoTransaction(data,state) {
     debugger;
 
     if (!validationD1(data)) return false;
 
     TOPCO.tempData = data;
-
+    if (state == 0) {
+        return true;
+    }
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
@@ -331,7 +333,14 @@ function CalItemCost(val, str, el) {
 }
 function ApplyHandle(tempData) {
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApplyHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
+    if (resultData.SetDestination == "") {
+        return false;
+    }
+    return true;
+}
+function ApproveHandle(tempData) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApproveHandle', tempData['FormData']);
+    if (resultData.UpdateDestination == "") {
         return false;
     }
     return true;

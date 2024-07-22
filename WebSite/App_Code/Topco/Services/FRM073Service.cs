@@ -188,23 +188,31 @@ public class FRM073Service
         return dt;
     }
     /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 新增福委費用補助資料
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string SetDataStation(Form167Data formData)
+    public string SetDataStation(Form073Data formData)
     {
         DateTime now = DateTime.Now;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             try
             {
-                ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), FormInstID = formData.APP_EFORM_COMMON.FormInstID, IPR_ID = formData.FRM167.IPR_ID, PT_RegisterNo = formData.FRM167.PT_RegisterNo, PT_ApplyCaseNo = formData.FRM167.PT_ApplyCaseNo };
-                ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
-                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'167',@FormInstID,@IPR_ID)"), sqlParams);
+                var sql = string.Format(@"SELECT SEQ_TWF_TRANS.NEXTVAL AS WF_SEQ FROM DUAL");
+                DataTable val = ee.ExecuteDataTable(sql);
+                if(val.Rows.Count<=0)
+                {
+                    _logSrv.Log(LogLevel.Warning, string.Format("無序號資料,{0}", formData.APP_EFORM_COMMON.FormInstID));
+                    return string.Empty;
+                }
 
-                ee.Execute(string.Format(@"update [TOPCO_CONTRACT].[dbo].[IPR_MAIN] set ApplyCaseNo=@PT_ApplyCaseNo,RegisterNo=@PT_RegisterNo where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID"), sqlParams);
+                ee.BeginTransaction();
+              
+                var sqlParams = new { WF_SERINO = val.Rows[0][0].ToString(), CoCode = formData.APP_EFORM_COMMON.Cocode, EMPNO = formData.APP_EFORM_COMMON.ApplyEmpNo, AMT = formData.FRM073.SubsidySupport, DEDUCT_SALARY = formData.FRM073.SalarySupport, DATA_TYPE = formData.FRM073.Data_type, MEMO = formData.FRM073.Data_TypeName, Date = now.ToString("yyyyMMdd"), Time = now.ToString("HH:mm:ss"), FORMINSTID = formData.APP_EFORM_COMMON.FormInstID };
+                ee.Execute(string.Format(@"insert into TWF_TRANS (WF_SERINO, COCODE, EMPNO, AMT,  DEDUCT_SALARY, STATUS, DATA_TYPE, MEMO, QTY, DOC_DATE, FORMCOCODE, FORMINSTID, XUser, XDate, XTime) 
+                                        values (:WF_SERINO,:CoCode,:EMPNO,:AMT,:DEDUCT_SALARY,'P',:DATA_TYPE,:MEMO,'0',:Date,:CoCode,:FORMINSTID,:EMPNO,:Date,:Time)"), sqlParams);
+                
                 ee.Commit();
                 return "true";
             }
@@ -217,5 +225,32 @@ public class FRM073Service
         }
 
     }
-  
+
+    /// <summary>
+    /// 退件更新福利金交易紀錄狀態
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string UpdateDataStation(Form073Data formData)
+    {
+        DateTime now = DateTime.Now;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            try
+            {               
+                ee.BeginTransaction();
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FORMINSTID = formData.APP_EFORM_COMMON.FormInstID };
+                ee.Execute(string.Format(@"UPDATE TWF_TRANS SET STATUS = 'D' WHERE  FORMCOCODE = :CoCode AND FORMINSTID = :FORMINSTID AND STATUS <> 'D'"), sqlParams);
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }
+
+    }
 }

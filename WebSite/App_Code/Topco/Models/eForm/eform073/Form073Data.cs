@@ -6,7 +6,6 @@ using System.ComponentModel.DataAnnotations;
 public class Form073Data : BaseFormData
 {
     public FRM073 FRM073 { get; set; }
-
 }
 public class Product
 {

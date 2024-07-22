@@ -156,7 +156,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?202443322233222333340213432333223333"></script>
+    <script src="../../scripts/eForm/eform073.js?202443322233222333340221343322333223333"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -338,18 +338,18 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,0);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,1);
 		}
-        TOPCO.FnAfterPost = function (data) {
-                //送件提交後事件 
-            if (data.success === false) return false;
-                return ApplyHandle(TOPCO.tempData);
-            };
+        //TOPCO.FnAfterPost = function (data) {
+        //        //送件提交後事件 
+        //    if (data.success === false) return false;
+        //        return ApplyHandle(TOPCO.tempData);
+        //    };
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();

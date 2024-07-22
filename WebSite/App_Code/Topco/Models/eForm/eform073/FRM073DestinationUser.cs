@@ -8,8 +8,8 @@ public class FRM073DestinationUser
     /// 目前關卡
     /// </summary>
     public string BpStation { get; set; }
-    public string Destination { get; set; }
-
+    public string SetDestination { get; set; }
+    public string UpdateDestination { get; set; }
 
 }
 
@@ -19,6 +19,5 @@ public class FRM073Product
     /// 目前關卡
     /// </summary>
     public DataTable dt { get; set; }
-
 
 }
