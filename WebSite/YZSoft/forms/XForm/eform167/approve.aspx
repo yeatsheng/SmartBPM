@@ -83,7 +83,7 @@
             IPR_ID = formData.FRM167.IPR_ID;
             hidIPR_ID.Text = IPR_ID;
         }
-        var DB165 = srv.GetAttach(CoCode, FormInstID);
+        var DB165 = srv.GetAttach(CoCode, FormInstID, IPR_ID);
         if (DB165.Rows.Count > 0)
         {
 

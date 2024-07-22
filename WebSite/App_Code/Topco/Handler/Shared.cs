@@ -397,5 +397,30 @@ namespace Topco.Handler
 
             return result;
         }
+        /// <summary>
+        /// 取得階層主管關卡所有簽核人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public object GetFoodChainAllUsers(HttpContext context)
+        {
+            try
+            {
+                var yzReq = new YZRequest(context);
+                var formid = yzReq.GetString("formid", string.Empty);
+                var cocode = yzReq.GetString("cocode", string.Empty);
+                var bpChainId = yzReq.GetString("bpChainId", string.Empty);
+                var initialDeptno = yzReq.GetString("initialDeptno", string.Empty);
+                var initialUserId = yzReq.GetString("initialUserId", string.Empty);
+                var appendUserId = yzReq.GetString("appendUserId", string.Empty);
+
+                return _procSrv.GetFoodChainAllUsers(cocode: cocode, formid: formid, bpChainId: bpChainId, initialDeptno: initialDeptno, initialUserId: initialUserId, appendUserId: appendUserId);
+            }
+            catch (Exception ex)
+            {
+                _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
+                throw ex;
+            }
+        }
     }
 }
