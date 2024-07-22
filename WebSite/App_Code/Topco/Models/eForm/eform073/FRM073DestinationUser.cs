@@ -8,6 +8,7 @@ public class FRM073DestinationUser
     /// 目前關卡
     /// </summary>
     public string BpStation { get; set; }
+    public string Destination { get; set; }
 
 
 }

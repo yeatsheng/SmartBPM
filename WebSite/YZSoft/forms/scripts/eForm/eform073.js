@@ -68,7 +68,7 @@ function validationD1(data) {
         }
     }
     if (!result) {
-        msg += validateMsg['NoNumValue'] + '\n';
+        msg += validateMsg['NoPurchasetAmountValue'] + '\n';
         if (msg != '') alert(msg);
         $("label[id=lblNumTitle]").addClass('font-red');
         return false;
@@ -172,19 +172,31 @@ function ApplyShowUI() {
 }
 
 function ApproveShowUI() {
-    var SbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].SbookingDate);
-    var SbookingDate = formatInputDate(SbookingDateTemp);
-    $("div[id=lblSbookingDate]").find('span')[0].innerText = SbookingDate;
-    var EbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].EbookingDate);
-    var EbookingDate = formatInputDate(EbookingDateTemp);
-    $("div[id=lblEbookingDate]").find('span')[0].innerText = EbookingDate;
+    debugger;
+    $("#lblEffectDateTemp span")[0].innerText = $("#hidEffectDate input").val();
 
-    var d1length = agent.FormTablesByName.FRM077_D1.Rows.length;
-    for (var i = 0; i < d1length; i++) {
-        var ScheduleDateTemp = new Date(agent.FormTablesByName.FRM077_D1.Rows[i].ScheduleDate);
-        var ScheduleDate = formatInputDate(ScheduleDateTemp);
-        $("div[id=lblScheduleDate]").eq(i).find('span')[0].innerText = ScheduleDate;
-    }
+    var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
+    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + '>' + $("#hidNote2Link input").val() + '</a>');
+    var DeferNote3 = $("#lblDeferNote3")[0].innerText + '〔' + $("#hidNote3Link input").val() + '〕。';
+    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + '>' + $("#hidNote3Link input").val() + '</a>');
+    var DeferNote4 = $("#lblDeferNote4")[0].innerText + '〔' + $("#hidNote4Link input").val() + '〕。';
+    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + '>' + $("#hidNote4Link input").val() + '</a>');
+
+    var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
+    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
+    //var SbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].SbookingDate);
+    //var SbookingDate = formatInputDate(SbookingDateTemp);
+    //$("div[id=lblSbookingDate]").find('span')[0].innerText = SbookingDate;
+    //var EbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].EbookingDate);
+    //var EbookingDate = formatInputDate(EbookingDateTemp);
+    //$("div[id=lblEbookingDate]").find('span')[0].innerText = EbookingDate;
+
+    //var d1length = agent.FormTablesByName.FRM077_D1.Rows.length;
+    //for (var i = 0; i < d1length; i++) {
+    //    var ScheduleDateTemp = new Date(agent.FormTablesByName.FRM077_D1.Rows[i].ScheduleDate);
+    //    var ScheduleDate = formatInputDate(ScheduleDateTemp);
+    //    $("div[id=lblScheduleDate]").eq(i).find('span')[0].innerText = ScheduleDate;
+    //}
 }
 
 function Data_TypeValueChange(val, e, target) {
@@ -254,7 +266,7 @@ function CalItemCost(val, str, el) {
         else {
             var realval = Number(grid.Blocks[i].Eles[4].getValue());
             if (isNaN(realval) == true || realval < 0) {
-            alert(validateMsg['NanPurchasetAmountValue'] + '\n');
+            alert(validateMsg['NoNumPurchasetAmountValue'] + '\n');
                 grid.Blocks[i].Eles[4].setValue('0');
             return;
             }
@@ -316,4 +328,11 @@ function CalItemCost(val, str, el) {
    
     
     ////SalarySupport.text(SalarySupportTotal.value());
+}
+function ApplyHandle(tempData) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApplyHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
 }

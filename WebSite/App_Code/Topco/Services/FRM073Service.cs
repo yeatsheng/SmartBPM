@@ -6,6 +6,7 @@ using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM073Service 的摘要描述
@@ -14,6 +15,7 @@ public class FRM073Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "073";
     public FRM073Service(IDbService dbSrv)
     {
@@ -186,7 +188,31 @@ public class FRM073Service
         return dt;
     }
 
+    public string SetDataStation(Form167Data formData)
+    {
+        DateTime now = DateTime.Now;
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            try
+            {
+                ee.BeginTransaction();
+                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo, ApplyEmpName = formData.APP_EFORM_COMMON.ApplyEmpName, Time = now.ToString("yyyy-MM-dd HH:mm:ss"), FormInstID = formData.APP_EFORM_COMMON.FormInstID, IPR_ID = formData.FRM167.IPR_ID, PT_RegisterNo = formData.FRM167.PT_RegisterNo, PT_ApplyCaseNo = formData.FRM167.PT_ApplyCaseNo };
+                ee.Execute(string.Format(@"insert into [TOPCO_CONTRACT].[dbo].[IPR_FORM] (CoCode, Category, XUser, XUserName, XDateTime, XStatus, FormID, FormInstID, IPR_ID) 
+                                            values (@CoCode,'PT',@ApplyEmpNo,@ApplyEmpName,@Time,0,'167',@FormInstID,@IPR_ID)"), sqlParams);
 
+                ee.Execute(string.Format(@"update [TOPCO_CONTRACT].[dbo].[IPR_MAIN] set ApplyCaseNo=@PT_ApplyCaseNo,RegisterNo=@PT_RegisterNo where CoCode=@CoCode and Category='PT' and IPR_ID=@IPR_ID"), sqlParams);
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }
+
+    }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>

@@ -63,4 +63,13 @@ public class eForm073 : YZServiceHandler
         //HttpContext.Current.Session["Product"] = dt;
         return dt;
     }
+    public object ApplyHandle(HttpContext context)
+    {
+    var yzReq = new YZRequest(context);
+    var formData = yzReq.GetFromPostData<Form073Data>();
+    var result = new FRM073DestinationUser();
+    result.Destination=_frmSrv.SetDataStation(formData);
+
+    return result;
+    }    
 }

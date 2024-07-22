@@ -22,27 +22,27 @@
      var cocode = formData.APP_EFORM_COMMON.Cocode;
  
      uceFormHeader.FormName =  PageLangs.Get("eform073_FormName", "福利商品申請單");
-     lblSubsidyYearTitle.InnerText = PageLangs.Get("eform169_date", "補助年度");
-     lblEffectDateTitle.InnerText = PageLangs.Get("eform169_date", "生效日期");
-     lblAmountTotalTitle.InnerText = PageLangs.Get("eform169_date", "總額度");
-     lblAmountApplyTitle.InnerText = PageLangs.Get("eform169_date", "申請中額度");
-     lblAmountRemainTitle.InnerText = PageLangs.Get("eform169_date", "年度剩餘額度");
-     lblSubsidySupportTitle.InnerText = PageLangs.Get("eform169_date", "福利金補助金額");
-     lblSalarySupportTitle.InnerText = PageLangs.Get("eform169_date", "薪資扣款金額");
-     lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform169_date", "總購買金額");
-     lblData_TypeTitle.InnerText = PageLangs.Get("eform169_date", "商品類別");
+     lblSubsidyYearTitle.InnerText = PageLangs.Get("eform073_SubsidyYear", "補助年度");
+     lblEffectDateTitle.InnerText = PageLangs.Get("eform073_EffectDate", "生效日期");
+     lblAmountTotalTitle.InnerText = PageLangs.Get("eform073_AmountTotal", "總額度");
+     lblAmountApplyTitle.InnerText = PageLangs.Get("eform073_AmountApply", "申請中額度");
+     lblAmountRemainTitle.InnerText = PageLangs.Get("eform073_AmountRemain", "年度剩餘額度");
+     lblSubsidySupportTitle.InnerText = PageLangs.Get("eform073_SubsidySupport", "福利金補助金額");
+     lblSalarySupportTitle.InnerText = PageLangs.Get("eform073_SalarySupport", "薪資扣款金額");
+     lblPurchaseTotalAmountTitle.InnerText = PageLangs.Get("eform073_PurchaseTotalAmount", "總購買金額");
+     lblData_TypeTitle.InnerText = PageLangs.Get("eform073_Data_Type", "商品類別");
 
-     lblProductNoTitle.InnerText = PageLangs.Get("eform073_Date", "料號");
-     lblProductNameTitle.InnerText = PageLangs.Get("eform073_Date", "品名");
-     lblProductPriceTitle.InnerText = PageLangs.Get("eform073_Date", "單價");
-     lblNumTitle.InnerText = PageLangs.Get("eform073_Date", "數量");
-     lblMoneyTitle.InnerText = PageLangs.Get("eform073_Date", "金額");
+     lblProductNoTitle.InnerText = PageLangs.Get("eform073_ProductNo", "料號");
+     lblProductNameTitle.InnerText = PageLangs.Get("eform073_ProductName", "品名");
+     lblProductPriceTitle.InnerText = PageLangs.Get("eform073_ProductPrice", "單價");
+     lblNumTitle.InnerText = PageLangs.Get("eform073_PurchasetAmount", "數量");
+     lblMoneyTitle.InnerText = PageLangs.Get("eform073_PurchasetTotal", "金額");
 
-     lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
-     lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.額度明細請見員工網站褔委會");
-     lblDeferNote3.InnerText = PageLangs.Get("eform095_DeferNote3", "2.生效日期及褔利補助分類，請見員工網站褔委會");
-     lblDeferNote4.InnerText = PageLangs.Get("eform095_DeferNote3", "3.當年度內離職員工，需視離職當月已使用金額數，依比例計算是否需退還福委會");
-     lblDeferNote5.InnerText = PageLangs.Get("eform095_DeferNote3", "4.員工福利金於每月1號及15號為表單統計截止日，截止日統計後作業時間約2-3 周，即將申請員工福利金撥入安永鮮物會員口袋錢包中，匯入完成後發送系統通知信件，請收到通知信件後再至實體門市使用。福利金點數僅限安永鮮物實體門市使用，如有相關問題可洽");
+     lblDeferNote1.InnerText = PageLangs.Get("eform073_Desc", "注意事項：");
+     lblDeferNote2.InnerText = PageLangs.Get("eform073_DeferNote1", "1.額度明細請見員工網站褔委會");
+     lblDeferNote3.InnerText = PageLangs.Get("eform073_DeferNote2", "2.生效日期及褔利補助分類，請見員工網站褔委會");
+     lblDeferNote4.InnerText = PageLangs.Get("eform073_DeferNote3", "3.當年度內離職員工，需視離職當月已使用金額數，依比例計算是否需退還福委會");
+     lblDeferNote5.InnerText = PageLangs.Get("eform073_DeferNote4", "4.員工福利金於每月1號及15號為表單統計截止日，截止日統計後作業時間約2-3 周，即將申請員工福利金撥入安永鮮物會員口袋錢包中，匯入完成後發送系統通知信件，請收到通知信件後再至實體門市使用。福利金點數僅限安永鮮物實體門市使用，如有相關問題可洽");
 
      lblSubsidyYear.XDataBind = lblSubsidyYear.GetBPMBindingString(masterTable);
      hidEffectDate.XDataBind = hidEffectDate.GetBPMBindingString(masterTable);
@@ -58,9 +58,10 @@
      tableD1.SetGridAttr(d1Table);
      lblProductNo.XDataBind = lblProductNo.GetBPMBindingString(d1Table);
      lblProductName.XDataBind = lblProductName.GetBPMBindingString(d1Table);
+     lblProductPrice.XDataBind = lblProductPrice.GetBPMBindingString(d1Table);
      lblPurchasetAmount.XDataBind = lblPurchasetAmount.GetBPMBindingString(d1Table);
      lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
-     
+     //說明附件連結
      var NoteUrlMain = srv.GetNoteUrlMain(cocode);
      if (NoteUrlMain.Rows.Count >= 4)
      {
@@ -89,10 +90,11 @@
              hidNote5Url.Text = NoteUrlMinor.Rows[3]["Url"].ToString();
          }
      }
+     //福委姓名分機資料
      var Welfare = srv.GetWelfare(cocode);
      if (Welfare.Rows.Count >= 0)
      {
-         lblDeferNote5.InnerText = lblDeferNote5.InnerText + Welfare.Rows[0]["EMPNAMEC"].ToString() + "(" + PageLangs.Get("eform005_Desc", "分機") + Welfare.Rows[0]["EXT_NO"].ToString() + ")";
+         lblDeferNote5.InnerText = lblDeferNote5.InnerText + Welfare.Rows[0]["EMPNAMEC"].ToString() + "(" + PageLangs.Get("eform073_EXT_NO", "分機") + Welfare.Rows[0]["EXT_NO"].ToString() + ")";
      }
     }
 
@@ -110,7 +112,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform073.js?20244332223322233302343223333"></script>
+     <script src="../../scripts/eForm/eform073.js?2024433222332322333302343223333"></script>
 </head>
 <body>
     <form runat="server">
@@ -205,10 +207,7 @@
                                 <th class="TBborder bg-gray align-middle" id="lblProductNoTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductNameTitle" runat="server" />
                                 <th class="TBborder bg-gray align-middle" id="lblProductPriceTitle" runat="server" />
-                                <th class="TBborder bg-gray align-middle" runat="server">
-                                    <span class="font-red">*</span>
-                                    <label id="lblNumTitle" runat="server" />
-                                </th>
+                                <th class="TBborder bg-gray align-middle" id="lblNumTitle" runat="server"/>
                                 <th class="TBborder bg-gray align-middle" id="lblMoneyTitle" runat="server" />
 
                             </tr>
@@ -296,10 +295,12 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -310,7 +311,7 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
 		};
-    </script>
+        </script>
     </form>
 </body>
 </html>
