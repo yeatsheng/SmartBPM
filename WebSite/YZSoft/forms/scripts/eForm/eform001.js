@@ -10,7 +10,7 @@ $(document).ready(function () {
         return DoTransaction(data);
     }
 });
-debugger;
+//移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
     var links = document.querySelectorAll("a");
     links.forEach(function (link) {

@@ -35,44 +35,14 @@
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
-        //txtFormUrl.XDataBind = txtFormUrl.GetBPMBindingString(masterTable);
-        //txtFormUrl.Visible = false;
+
         #endregion
         var formData = GetFormData<Form001Data>();
         var FormUrl = formData.FRM001.FormUrl;
-        //FormUrl = FormUrl.Replace("/NoAuthCommonApi", "");
-        // 移除 /NoAuthCommonApi
-        FormUrl = RemoveNoAuthCommonApi(FormUrl);
-
         var AttachList = formData.FRM001.AttachList;
-
-        // 設定超連結的 NavigateUrl
-        //XHyperLink1.NavigateUrl = FormUrl;
-        // 使用 ResolveUrl 生成相对 URL
         XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
         XHyperLink1.Text = AttachList;
-        //string formUrl = "/eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A";
 
-        //XHyperLink1.NavigateUrl = txtFormUrl.Text;
-    }
-    private string RemoveNoAuthCommonApi(string url)
-    {
-        // 移除 /NoAuthCommonApi
-        if (url.Contains("/NoAuthCommonApi"))
-        {
-            url = url.Replace("/NoAuthCommonApi", "");
-        }
-
-        // 处理相对 URL，确保返回完整的 URL
-        if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-        {
-            //url = "https://yourdomain.com" + url; // 替换为实际的域名或基础 URL
-            // 获取当前请求的域名和协议
-            string baseUrl = string.Format("{0}://{1}", Request.Url.Scheme, Request.Url.Authority);
-            url = baseUrl + url;
-        }
-
-        return url;
     }
     /// <summary>
     /// 初始化多語系
