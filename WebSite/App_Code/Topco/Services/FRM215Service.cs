@@ -1,13 +1,21 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlTypes;
+using System.IO;
 using System.Linq;
 using System.ServiceModel.Configuration;
 using System.Text.RegularExpressions;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
+using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
+using System.Net;
+using System.Text;
+using System.Xml;
+ 
 /// <summary>
 /// FRM215Service 的摘要描述
 /// </summary>TPDBConnString
@@ -315,6 +323,176 @@ public class FRM215Service
         return dtResult;
     }
 
+
+    /// <summary>
+    /// 每個人員小計加總後資料SQL語法
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public DataTable GetSubTotalData1(string cocode, string formInstID)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                FormInstID = formInstID
+            };
+
+            var sql = string.Format(@"
+                select a.CoCode, a.FormInstID, b.YM, a.EmpNo, sum(SubTotal) as SubTotal 
+                from FRM215_D1 a
+                inner join FRM215 b on b.TaskID = a.TaskID
+                where a.CoCode = @CoCode and a.FormInstID = @FormInstID 
+                group by a.CoCode, a.FormInstID, b.YM, a.EmpNo
+                ");
+
+            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+
+            foreach (DataRow row in dtResult.Rows)
+            {
+                //-依HRM Web Service，
+                //AddSalaryVarItem(
+                //string[表單公司別，CoCode],
+                //string[工號，EmpNo],
+                //string[計薪年月，YM],
+                //"EFORM215",
+                //[表單單號，FormInstID],
+                //[加總小計，SubTotal]
+                //)，公司別需3碼, 不足後補XX, 例: 公司別為“H”更改為“HXX”，逐一呼叫
+
+                object[] args = { row["CoCode"].ToString().PadRight(3, 'X'), row["EmpNo"].ToString(), row["YM"].ToString(), "EFORM215", row["FormInstID"].ToString(), row["SubTotal"].ToString() };
+                //object obj = WebServiceHelper.InvokeWebService("http://10.129.1.153/Hrws_Test/Efintegration.Asmx", "Efintegration", "GetEmployeeData", args);
+            }
+
+        }
+
+        return dtResult;
+    }
+
+
     #endregion
 
+
+
+
+    #region WebServiceTest
+
+    public string GetWS(Form215Data formData, UserInfoModel loginUser)
+    //private string GetWS(  UserInfoModel loginUser)
+    {
+        var empnos = "";
+        var msg = "";
+        var msgresult = "";
+        List<string> list = new List<string>();
+        //var result = string.Empty;
+        var _configSrv = new ConfigService();
+        //var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
+        //var url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx?op={0}", "GetEmployeeData");
+        object postdata = new { pEmployeeCode = "04930" };
+        try
+        {
+            //var client = new HttpClient();
+            //var request = new HttpRequestMessage(HttpMethod.Post, "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData");
+            //var content = new StringContent("<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap12:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">\r\n  <soap12:Body>\r\n    <GetEmployeeData xmlns=\"http://tempuri.org/\">\r\n      <pEmployeeCode>04930</pEmployeeCode>\r\n    </GetEmployeeData>\r\n  </soap12:Body>\r\n</soap12:Envelope>", null, "text/xml");
+            //request.Content = content;
+            //var response = await client.SendAsync(request);
+            //response.EnsureSuccessStatusCode();
+            //Console.WriteLine(await response.Content.ReadAsStringAsync());
+
+            object[] args = new object[1];
+            args.SetValue("cyy_JS", 0);
+
+            var url = "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData";
+            var soapEnvelope = @"<?xml version=""1.0"" encoding=""utf-8""?>
+                                <soap12:Envelope xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance"" xmlns:xsd=""http://www.w3.org/2001/XMLSchema"" xmlns:soap12=""http://www.w3.org/2003/05/soap-envelope"">
+                                  <soap12:Body>
+                                    <GetEmployeeData xmlns=""http://tempuri.org/"">
+                                      <pEmployeeCode>04930</pEmployeeCode>
+                                    </GetEmployeeData>
+                                  </soap12:Body>
+                                </soap12:Envelope>";
+
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "POST";
+            request.ContentType = "text/xml; charset=utf-8";
+
+            // Write the SOAP envelope to the request stream
+            using (StreamWriter writer = new StreamWriter(request.GetRequestStream(), Encoding.UTF8))
+            {
+                writer.Write(soapEnvelope);
+            }
+
+            // Get the response
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                {
+                    //WebReference.efIntegration ef = new WebReference.efIntegration();  
+                    string resultXML = reader.ReadToEnd();
+                    Console.WriteLine(resultXML);
+                    //msgresult = resultT;
+                    XmlDocument doc = new XmlDocument();
+
+                    //doc.LoadXml(ef.GetEmployeeData("04930").ToString());
+                    string josn = JsonConvert.SerializeXmlNode(doc);
+                    msgresult = josn;
+                }
+            }
+
+
+            //var postapi = _commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
+            //if (postapi)
+            //{
+            //    JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
+            //    jsonTextReader.SupportMultipleContent = true;
+            //    if (jsonTextReader.Read())
+            //    {
+            //        var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
+            //        if (data["ResponseData"] != null)
+            //        {
+            //            var responsedata = data["ResponseData"].ToString();
+            //            var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
+            //            foreach (var item in ProjEmpNoData)
+            //            {
+            //                list.Add(item.EmpNo);
+            //            }
+            //            empnos = string.Join(";", list);
+            //        }
+            //    }
+            //}
+            //else
+            //{
+            //    msg = result;
+            //    _logSrv.Log(LogLevel.Information, result);
+            //}
+        }
+        catch (Exception ex)
+        {
+            msg = ex.Message;
+            _logSrv.Log(LogLevel.Information, ex);
+        }
+
+        return msgresult;
+    }
+
+
+    public object GetWS1(string cocode, string empno, string forminstid)
+    {
+        string result = "";
+        object[] args = new object[2];
+        args.SetValue(cocode, 0);
+        args.SetValue(forminstid, 1);
+        //-依HRM Web Service，
+        //AddSalaryVarItem(string[表單公司別，CoCode], string[工號，EmpNo], string[計薪年月，YM], "EFORM215", [表單單號，FormInstID], [加總小計，SubTotal])，公司別需3碼, 不足後補XX, 例: 公司別為“H”更改為“HXX”，逐一呼叫
+        //string[] args = { "参数1", "参数2" };
+        object[] args2 = { cocode, empno, forminstid };
+        //object obj = WebServiceHelper.InvokeWebService("http://10.129.1.153/Hrws_Test/Efintegration.Asmx", "Efintegration", "GetEmployeeData", args);
+        object obj = WebServiceHelper.InvokeWebService("http://10.129.1.153/Hrws_Test/Efintegration.Asmx", "Efintegration", "GetEmployeeData", args);
+
+        return obj;
+    }
+
+    #endregion
 }

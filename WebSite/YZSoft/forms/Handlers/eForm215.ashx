@@ -57,55 +57,7 @@ public class eForm215 : YZServiceHandler
     }
 
     #region UI Data
-
-    ///// <summary>
-    ///// 取得分類明細
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns></returns>
-    //public DataTable GetComplainTypeData(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    QuestionTypeModel questionTypeModel = yzReq.GetFromPostData<QuestionTypeModel>();
-    //    DataTable dt = new DataTable();
-    //    dt = _frmSrv.GetComplainTypeData(questionTypeModel.QuestionType);
-    //    foreach (System.Data.DataRow row in dt.Rows)
-    //    {
-    //        row["ComplainTypeName"] = PageLangs.Get(row["TitleKey"].ToString(), row["ComplainTypeName"].ToString());
-    //    }
-    //    return dt;
-    //}
-
-    ///// <summary>
-    ///// 取得權責單位主管SQL語法
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns></returns>
-    //public DataTable GetHandleEmpNoData(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    HandleEmpNoModel handleEmpNoModel = yzReq.GetFromPostData<HandleEmpNoModel>();
-    //    DataTable dt = new DataTable();
-    //    dt = _frmSrv.GetHandleEmpNoData(handleEmpNoModel.CoCode, handleEmpNoModel.QuestionType, handleEmpNoModel.ComplainType);
-    //    return dt;
-    //}
-
-    ///// <summary>
-    ///// FINISH關卡更新資料處理
-    ///// </summary>
-    ///// <param name="context"></param>
-    ///// <returns></returns>
-    //public object UpdateHandle(HttpContext context)
-    //{
-    //    //var yzReq = new YZRequest(context);
-    //    //var formData = yzReq.GetFromPostData<FRM215>();
-    //    var checkType = true;
-    //    //if (formData != null && formData.CaseStatus == "3")
-    //    //{
-    //    //    checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
-    //    //}
-    //    return new { checkType };
-    //}
+     
     /// <summary>
     ///  FINISH關卡更新資料處理
     /// </summary>
@@ -157,6 +109,23 @@ public class eForm215 : YZServiceHandler
         DataTable dt = new DataTable();
         dt = _frmSrv.GetPreQuitDateData(PreQuitDateModel.CoCode, PreQuitDateModel.EmpNo, PreQuitDateModel.CurrentMonth01);
         return dt;
+    }
+
+    #endregion
+
+
+
+    #region WebServiceTest
+
+    public object GetWS(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form215Data>();
+        //var result = _frmSrv.GetWS(formData, LoginUser);
+        var result = _frmSrv.GetSubTotalData1(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
+        return result;
+
     }
 
     #endregion

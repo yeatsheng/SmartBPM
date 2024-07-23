@@ -378,7 +378,7 @@
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件    
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === 'FINISH') {
+                if (agent.StepName.split('-')[0] === 'A') {//2024 test
                     var dResult = FinishHandle(data, TOPCO.tempData);
                     return dResult;
                 }

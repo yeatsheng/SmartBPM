@@ -196,22 +196,18 @@ function validationByAddD1Row(data) {
 //FINISH-薪資負責人，送件後
 //	若表單公司別為H或H01，將明細BY員工的小計加總後，逐一寫入HRM
 function FinishHandle(d, topcoData) {
-    if (['H', 'H01'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {
-        var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
+    if (['H', 'H01', 'A'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {//2024 test
+        //var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
+        var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetWS1', topcoData['FormData']);
         console.log(data);
+        if (data.length == 0) return false;
+        if (data[0] == "N") {
+            alert(data[1]); return false;
+        }
     }
-
-
-
-
-    //    var postData = {
-    //        TaskID: taskID,
-    //        : data
-    //    };
-
-    //var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=UpdateHandle', postData);
+     
     //return data.checkType;
-    return true;//2024 test
+    return false;//2024 test
 }
 
 /// 自動完成-取得員工資料
@@ -737,55 +733,4 @@ function GetEffectDaysByCompensate(queryYM, childBirthday, filingDate, allowance
 function GetEffectDaysByOther() {
     console.log('[a5]其他-其他');
     return 0;
-}
-
-
-
-
-
-function test() {
-    var settings = {
-        "url": "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData",
-        "method": "POST",
-        "timeout": 0,
-        "headers": {
-            "Content-Type": "text/xml"
-        },
-        "data": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<soap12:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">\r\n    <soap12:Body>\r\n        <GetEmployeeData xmlns=\"http://tempuri.org/\">\r\n            <pEmployeeCode>04930</pEmployeeCode>\r\n        </GetEmployeeData>\r\n    </soap12:Body>\r\n</soap12:Envelope>",
-    };
-
-    $.ajax(settings).done(function (response) {
-        console.log(response);
-    });
-}
-
-
-function test2() {
-    var xmlData = `
- <?xml version="1.0" encoding="utf-8"?>
-<soap12:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://www.w3.org/2003/05/soap-envelope">
-  <soap12:Body>
-    <GetEmployeeData xmlns="http://tempuri.org/">
-      <pEmployeeCode>04930</pEmployeeCode>
-    </GetEmployeeData>
-  </soap12:Body>
-</soap12:Envelope>
-            `;
-
-    $.ajax({
-        url: "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetEmployeeData",
-        type: "POST",
-        data: xmlData,
-        contentType: "text/xml; charset=utf-8",
-        success: function (response) {
-            // 处理响应
-            console.log(response);
-        },
-        error: function (xhr, status, error) {
-            // 处理错误
-            console.error("Status: " + status + ", Error: " + error);
-        }
-    });
-}
-
-
+} 
