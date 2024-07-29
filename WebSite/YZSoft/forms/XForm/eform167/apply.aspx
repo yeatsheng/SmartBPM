@@ -93,7 +93,7 @@
             hidIPR_ID.Text = IPR_ID;
         }
         Bind(srv);
-        var DB165  = srv.GetAttach(CoCode, FormInstID);
+        var DB165 = srv.GetAttach(CoCode, FormInstID, IPR_ID);
         if (DB165 .Rows.Count > 0)
         {
             var row = DB165 .Rows[0];
@@ -118,7 +118,7 @@
             if(ucFileDownload.Fileid=="")
             {
                 Patentdx2.Style["display"] = "block";
-                 hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
+                hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
             }
             else
             {
