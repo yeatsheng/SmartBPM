@@ -91,6 +91,8 @@
             dtpEIPAnnounceDateE.XDataBind = dtpEIPAnnounceDateE.GetBPMBindingString(masterTable);
             #endregion
 
+            hidEIPAnnounceDept.DisableExpress = string.Format("javascript('EIPAnnounceDeptValueChange',{0})", ddlEIPAnnounceDeptValue.XDataBind);
+
             #region Email公告
             //公告公司別
             libEmailAnnounceCocodeList.XDataBind = libEmailAnnounceCocodeList.GetBPMBindingString(masterTable);
@@ -130,7 +132,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20240620001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240730001"></script>
 </head>
 <body>
     <form runat="server">
@@ -350,6 +352,10 @@
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "公告申請表 ")%>',
+            };
+
             validateMsg = {
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
                 ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
@@ -364,7 +370,7 @@
                 txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
                 dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
                 dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
-                AttachFilesValue: '<%= PageLangs.Get("eform094_AttachFilesValue","「必須檢附書面簽呈Scan檔或附加簽呈表單！」") %>',
+                //AttachFilesValue: '<%= PageLangs.Get("eform094_AttachFilesValue","「必須檢附書面簽呈Scan檔或附加簽呈表單！」") %>',
             };
 
             TOPCO.FnBeforeDraft = function (data) {

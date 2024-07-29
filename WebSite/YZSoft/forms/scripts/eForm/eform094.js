@@ -17,14 +17,14 @@
     debugger;
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    // 計算數量
-    var attachmentCount = attachmentItems.length;
-    if (frm094['AnnounceRangeClassValue'] == "02") {
-        if (attachmentCount < 1) {//附件數量
-            msg += (validateMsg['AttachFilesValue'] + '\n');
-            result = false;
-        }
-    }
+    //// 計算數量20240723移除
+    //var attachmentCount = attachmentItems.length;
+    //if (frm094['AnnounceRangeClassValue'] == "02") {
+    //    if (attachmentCount < 1) {//附件數量
+    //        msg += (validateMsg['AttachFilesValue'] + '\n');
+    //        result = false;
+    //    }
+    //}
  
     if (!$('#atcRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
         msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
@@ -65,7 +65,7 @@
             msg += (validateMsg['ddlEIPAnnounceDeptValue'] + '\n');
             result = false;
         }
-
+        
         if (frm094['EIPAnnounceClassValue'] == '') {
             msg += (validateMsg['ddlEIPAnnounceClassValue'] + '\n');
             result = false;
@@ -259,6 +259,7 @@ function doTransaction(data) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
 
+
     if (resultData == null) {
         return false;
     }
@@ -268,5 +269,29 @@ function doTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
 
+    debugger;
+    var titleFolio = valueText["titleFolioText"];
+    var frm094 = data['FormData']['FRM094'];
+    if (frm094['EIPAnnounceDateS'] != "") {
+        var dateOnly = frm094['EIPAnnounceDateS'].split(' ')[0];
+        var newtitle = titleFolio + "（" + dateOnly + "）";
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', newtitle);
+    }
+    else {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    }
+    
     return true;
+}
+function EIPAnnounceDeptValueChange(val) {
+    debugger;
+    //EIP公告：公告部門」選擇"員工福委會"：「EIP公告：公告類別」固定選擇"一般公告"，不開放修改
+    var ddl = document.getElementById("ext-element-27");
+    if (val == "10") {
+        ddl.value = "general"; // 設置為 "一般公告"
+        ddl.disabled = true;   // 禁用選擇
+    } else {
+        ddl.disabled = false;  // 啟用選擇
+    }
+    
 }

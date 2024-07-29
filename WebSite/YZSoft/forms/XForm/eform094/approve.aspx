@@ -31,10 +31,11 @@
         //申請類型
         lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
         lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
-
+        hidRoutineAnnounceDeptno.XDataBind = hidRoutineAnnounceDeptno.GetBPMBindingString(masterTable);
         #region EIP公告
         //公告部門
         lblEIPAnnounceDept.XDataBind = lblEIPAnnounceDept.GetBPMBindingString(masterTable);
+        hidEIPAnnounceDeptValue.XDataBind = hidEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
         //公告類別
         lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
         //公告公司別
@@ -123,6 +124,8 @@
                             <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
+                        <aspxform:XTextBox ID="hidRoutineAnnounceDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        
                     </div>
                     <div class="row TBborder" id="divMail" style="display: none;">
                         <div class="col-12 Title bg-gray">
@@ -158,6 +161,8 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
+                        <aspxform:XTextBox ID="hidEIPAnnounceDeptValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        
                         <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %>

@@ -64,8 +64,20 @@ public class FRM094Service
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
         }
+        //「EIP公告：公告部門」選擇員工福委會+「例行性公告的部門」選擇福委會
+        //取得所有簽核角色(Welfare_Admin和Welfare_Leader)的簽核人員將值存入主表，排除原先的階層主管
+        int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        var Welfare_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
+        var Welfare_Leader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Leader");
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0") {
 
-        return nextUsers;
+            nextUsers = string.Empty;
+            var welfareUsers = new List<string> { Welfare_Admin, Welfare_Leader };
+            nextUsers = string.Join(";", new[] { nextUsers }.Concat(welfareUsers).Where(u => !string.IsNullOrEmpty(u)));
+        
+        }
+
+            return nextUsers;
     }
     /// <summary>
     /// 取得所有高階主管簽核資訊
@@ -76,8 +88,7 @@ public class FRM094Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form094Data formData)
     {
-        //EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
-        //var EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        // EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
         int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
         var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
         // 取得指定角色 "GroupChairman" 的使用者
@@ -99,7 +110,7 @@ public class FRM094Service
         }
 
         // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
-        if (isCross || signUsers.Contains(gMan))//規格新增
+        if (isCross || signUsers.Contains(gMan))
         {
             if (formData.FRM094.AnnounceRangeClassValue != "01"
                 && formData.FRM094.AnnounceRangeClassValue != null
@@ -108,6 +119,20 @@ public class FRM094Service
                 || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
             {
                 signUsers.Add(gMan);
+            }
+        }
+
+        // 如果 EIPAnnounceDeptValue == 10 或 RoutineAnnounceDeptno == "0"，清空 signUsers 並重新添加 CEO 和 Chairman
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+        {
+            signUsers.Clear();
+            var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+            var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+            signUsers.Add(ceoUser);
+            if (formData.APP_EFORM_COMMON.Cocode != "J10")
+            {
+                signUsers.Add(chairmanUser);
             }
         }
 
@@ -120,6 +145,56 @@ public class FRM094Service
         // 返回包含所有使用者的字符串
         return nextUser;
     }
+
+
+
+
+    //public string GetAllUsersInStationC(Form094Data formData)
+    //{
+    //    //EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
+    //    //var EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
+    //    // 取得指定角色 "GroupChairman" 的使用者
+    //    var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+    //    // 判斷是否跨公司
+    //    var isCross = IsCrossCo(formData);
+
+    //    // 建立一個包含指定角色 "CEO" 使用者的列表
+    //    var signUsers = new List<string>
+    //    {
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    //    };
+
+    //    // 如果 Cocode 不是 "J10"，則加入 "Chairman"
+    //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //    {
+    //        signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
+    //    }
+
+    //    // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+    //    if (isCross || signUsers.Contains(gMan))//規格新增
+    //    {
+    //        if (formData.FRM094.AnnounceRangeClassValue != "01"
+    //            && formData.FRM094.AnnounceRangeClassValue != null
+    //            || formData.FRM094.AnnounceRangeClass != "例行性公告"
+    //            || EIPAnnounceDept != "行政支援處"
+    //            || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+    //        {
+    //            signUsers.Add(gMan);
+    //        }
+    //    }
+
+    //    // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
+    //    var nextUser = string.Join(";", signUsers);
+
+    //    // 如果 nextUser 為空，則返回空字符串
+    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+    //    // 返回包含所有使用者的字符串
+    //    return nextUser;
+    //}
 
     /// <summary>
     /// 存入公司公告相關資料表內
