@@ -272,6 +272,9 @@
     <script type="text/javascript">
         $(document).ready(function () {
             validateMsg = undefined;
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "公告申請表 ")%>',
+            };
             TOPCO.FnBeforeSubmit = function (data) {
                 return doTransaction(data);
             }
