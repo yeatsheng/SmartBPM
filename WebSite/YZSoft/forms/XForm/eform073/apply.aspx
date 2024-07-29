@@ -345,11 +345,12 @@
 			//送件前事件
             return applyDoTransaction(data,1);
 		}
-        //TOPCO.FnAfterPost = function (data) {
-        //        //送件提交後事件 
-        //    if (data.success === false) return false;
-        //        return ApplyHandle(TOPCO.tempData);
-        //    };
+        TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件 
+            return false;
+            if (data.success === false) return false;
+                return ApplyHandle(TOPCO.tempData);
+            }
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();

@@ -37,7 +37,7 @@ public class eForm073 : YZServiceHandler
         switch (bpStation)
         {
             case "":
-                result.SetDestination = _frmSrv.SetDataStation(formData);
+                //      result.SetDestination = _frmSrv.SetDataStation(formData);
                 break;
 
             default:
@@ -55,15 +55,15 @@ public class eForm073 : YZServiceHandler
         dt = _frmSrv.GetProduct(Product);
         return dt;
     }
-    //public object ApplyHandle(HttpContext context)
-    //{
-    //var yzReq = new YZRequest(context);
-    //var formData = yzReq.GetFromPostData<Form073Data>();
-    //var result = new FRM073DestinationUser();
-    //result.SetDestination=_frmSrv.SetDataStation(formData);
+    public object ApplyHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form073Data>();
+        var result = new FRM073DestinationUser();
+        result.SetDestination = _frmSrv.SetDataStation(formData);
 
-    //return result;
-    //}    
+        return result;
+    }
     public object ApproveHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
