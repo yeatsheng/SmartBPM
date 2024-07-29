@@ -417,12 +417,26 @@ public class FRM094Service
     /// <returns></returns>
     public DataTable GetEmailAnnounceCocode(IExecutionEngine ee, string cocode)
     {
-        var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y'";
-        var sqlParams = new
+        using (var executionEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            Cocode = cocode
-        };
-        return ee.ExecuteDataTable(sql, sqlParams);
+            using (var innerEe = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                //var sql = @"select distinct Item, ItemName, Proportion from FRM061_R1 where cocode = @cocode";
+                var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE Cocode=@Cocode AND XStatus='Y'";
+                var sqlParams = new
+                {
+                    Cocode = cocode
+                };
+                DataTable dt = innerEe.ExecuteDataTable(sql, sqlParams);
+                if (dt.Rows.Count == 0)
+                {
+                    sql = @"select EmailID , DisplayText from FRM094_R4 where cocode = '*'";
+                    dt = innerEe.ExecuteDataTable(sql);
+                }
+
+                return dt;
+            }
+        }
     }
     /// <summary>
     /// 取得最後的資料
