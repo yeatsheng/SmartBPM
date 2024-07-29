@@ -385,9 +385,10 @@ namespace Topco.Handler
                 var data = yzReq.GetFromPostData<TaskInfoModel>();
 
                 taskId = Convert.ToString(data.TaskID.Value);
-                stepId = Convert.ToString(data.StepID.Value);
 
-                if (_bpmSrv.StepRollBack(data.TaskID.Value, data.StepID.Value)) return new Result { success = true };
+                if (data.StepID.HasValue) stepId = Convert.ToString(data.StepID.Value);
+
+                if (_bpmSrv.StepRollBack(data.TaskID, data.StepID)) return new Result { success = true };
 
             }
             catch (Exception ex)
