@@ -242,7 +242,7 @@ private void CountryBind(FRM175Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240445445351445444454242333433454554754334444147"></script>
+    <script src="../../scripts/eForm/eform175.js?2024404453445351445444454242322323334333454554754334444147"></script>
 
     <style>
         .radio-group {
@@ -278,6 +278,7 @@ private void CountryBind(FRM175Service srv)
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
+                     <!-- 階段1 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle1" runat="server" />
@@ -367,7 +368,7 @@ private void CountryBind(FRM175Service srv)
                         </div>
                     </div>
 
-
+                      <!-- 階段2 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray BrText AlignL">
                             <label id="lblTitle2" runat="server" class="w-100" />
@@ -535,7 +536,7 @@ private void CountryBind(FRM175Service srv)
                         </div>
                     </div>
 
-
+                      <!-- 階段3 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle3" runat="server" />
@@ -578,7 +579,7 @@ private void CountryBind(FRM175Service srv)
                             <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
                         </div>
                     </div>
-                    
+                      <!-- 階段4 -->
                      <div class="row TBborder mt-4">
                          <div class="col-12 Title bg-gray">
                              <label id="lblTitle4" runat="server" />
@@ -594,7 +595,7 @@ private void CountryBind(FRM175Service srv)
                         </div>
                     </div>
 
-
+                      <!-- 階段5 -->
                      <div class="row TBborder mt-4">
                          <div class="col-12 Title bg-gray">
                              <label id="lblTitle5" runat="server" />
@@ -610,7 +611,7 @@ private void CountryBind(FRM175Service srv)
                             <aspxform:XRadioButton ID="rdoInfoOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
                         </div>
                     </div>
-
+                      <!-- 階段6 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle6" runat="server" />
@@ -728,6 +729,19 @@ private void CountryBind(FRM175Service srv)
                 NoTradePatternOptionValue: '<%= PageLangs.Get("eform206_validate_NoNoticeDateValue","交易模式為必填！") %>',
                 NoTradeOnceOptionValue: '<%= PageLangs.Get("eform005_validate_txtTopic","一般性交易為必填！") %>',
                 NoSalesEmpnoValue: '<%= PageLangs.Get("eform206_validate_NoPlatNameValue","負責業務為必填！") %>',
+
+                NoSupplierNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
+                NoSupplierCountryValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
+                NoSupplierCapitalValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","資本額為必填！") %>',
+                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商員工人數為必填！") %>',
+                NoManufacturerNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
+                NoProductNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品名稱為必填！") %>',
+                NoProductApplicationValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品用途為必填！") %>',
+                NoProductFeatureValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品特性為必填！") %>',
+                NoTargetCustomersValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
+                NoTradingPatternValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","交易流程為必填！") %>',
+                NoContractDemandValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","合約需求為必填！") %>',
+                NoSupplierCSRValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商『企業社會責任CSR』相關策略導入為必填！") %>',
          };
         </script>
     </form>

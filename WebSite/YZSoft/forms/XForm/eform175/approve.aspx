@@ -169,19 +169,29 @@
             txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
             uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
             //--合約需求
-            hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
+             rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
+             rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
+             rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
+             hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
+             txtContractDemandRemark.XDataBind = txtContractDemandRemark.GetBPMBindingString(masterTable);
             //--供應商『企業社會責任CSR』相關策略導入
             rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
             rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
             hidSupplierCSR1.XDataBind = hidSupplierCSR1.GetBPMBindingString(masterTable);
             hidSupplierCSR2.XDataBind = hidSupplierCSR2.GetBPMBindingString(masterTable);
             hidSupplierCSR.XDataBind = hidSupplierCSR.GetBPMBindingString(masterTable);
+            txtSupplierCSRRemark.XDataBind= txtSupplierCSRRemark.GetBPMBindingString(masterTable);
          #endregion
 
          #region 階段3
         txtEvalMemo.XDataBind = txtEvalMemo.GetBPMBindingString(masterTable);
          uctEvalMemo.XDataBind = uctEvalMemo.GetBPMBindingString(masterTable);
         
+        #endregion
+         #region 階段4
+        txtSupplementaryDoc.XDataBind = txtSupplementaryDoc.GetBPMBindingString(masterTable);
+         uctSupplementaryDoc.XDataBind = uctSupplementaryDoc.GetBPMBindingString(masterTable);
+
         #endregion
         //偵測動作
         txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
@@ -244,7 +254,7 @@ private void CountryBind(FRM175Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20240445445351445444454442324423333344532553433543344434147"></script>
+     <script src="../../scripts/eForm/eform175.js?202404454453514454444544444223244333334323333334343345325353433543344434147"></script>
 </head>
 <body>
     <form runat="server">
@@ -562,18 +572,20 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                             <span class="font-red"></span>
+                             <span class="font-red" name="Stage3_Star"></span>
                             <label id="lblEvalMemoTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                             <uc3:ucHtmlText ID="uctEvalMemo" runat="server" />
-                            <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  />
-                        </div>
+                            <div class="col-10 ContentB" name="Stage3_2">
+                                <uc3:ucHtmlText ID="uctEvalMemo" runat="server" />
+                            </div>
+                           <div class="col-10 ContentB" name="Stage3_1">                           
+                               <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" />
+                           </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage3_Star"></span>
                             <label id="lblDocIDsTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
@@ -591,7 +603,7 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
+                            <span class="font-red" name="Stage3_Star"></span>
                             <label id="lblEvalOptionTitle" runat="server" />
 
                         </div>
@@ -608,12 +620,17 @@ private void CountryBind(FRM175Service srv)
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                             <span class="font-red" name="Stage4_Star"></span>
                             <label id="lblSupplementaryDocTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  />
-                        </div>
+                          <div class="col-10 ContentB" name="Stage4_2">
+                              <uc3:ucHtmlText ID="uctSupplementaryDoc" runat="server" />
+                          </div>
+                         <div class="col-10 ContentB" name="Stage4_1">                           
+                             <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" />
+                         </div>
+                      
                     </div>
                     <%--階段5--%>
                     <div class="row TBborder mt-4">
@@ -725,7 +742,21 @@ private void CountryBind(FRM175Service srv)
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
+            };
+            validateMsg = {
+               NoSupplierNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
+               NoSupplierCountryValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
+               NoSupplierCapitalValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","資本額為必填！") %>',
+               NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商員工人數為必填！") %>',
+               NoManufacturerNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
+               NoProductNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品名稱為必填！") %>',
+               NoProductApplicationValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品用途為必填！") %>',
+               NoProductFeatureValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品特性為必填！") %>',
+               NoTargetCustomersValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
+               NoTradingPatternValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","交易流程為必填！") %>',
+               NoContractDemandValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","合約需求為必填！") %>',
+               NoSupplierCSRValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商『企業社會責任CSR』相關策略導入為必填！") %>',
+           };
         </script>
     </form>
 </body>
