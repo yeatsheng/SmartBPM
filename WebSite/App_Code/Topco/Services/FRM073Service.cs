@@ -209,9 +209,9 @@ public class FRM073Service
 
                 ee.BeginTransaction();
               
-                var sqlParams = new { WF_SERINO = val.Rows[0][0].ToString(), CoCode = formData.APP_EFORM_COMMON.Cocode, EMPNO = formData.APP_EFORM_COMMON.ApplyEmpNo, AMT = formData.FRM073.SubsidySupport, DEDUCT_SALARY = formData.FRM073.SalarySupport, DATA_TYPE = formData.FRM073.Data_type, MEMO = formData.FRM073.Data_TypeName, Date = now.ToString("yyyyMMdd"), Time = now.ToString("HH:mm:ss"), FORMINSTID = formData.APP_EFORM_COMMON.FormInstID };
+                var sqlParams = new { WF_SERINO = val.Rows[0][0].ToString(), CoCode = formData.APP_EFORM_COMMON.Cocode, EMPNO = formData.APP_EFORM_COMMON.ApplyEmpNo, AMT = formData.FRM073.SubsidySupport, DEDUCT_SALARY = formData.FRM073.SalarySupport, DATA_TYPE = formData.FRM073.Data_type, MEMO = formData.FRM073.Data_TypeName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"), FORMINSTID = formData.APP_EFORM_COMMON.FormInstID };
                 ee.Execute(string.Format(@"insert into TWF_TRANS (WF_SERINO, COCODE, EMPNO, AMT,  DEDUCT_SALARY, STATUS, DATA_TYPE, MEMO, QTY, DOC_DATE, FORMCOCODE, FORMINSTID, XUser, XDate, XTime) 
-                                        values (:WF_SERINO,:CoCode,:EMPNO,:AMT,:DEDUCT_SALARY,'P',:DATA_TYPE,:MEMO,'0',:Date,:CoCode,:FORMINSTID,:EMPNO,:Date,:Time)"), sqlParams);
+                                        values (:WF_SERINO,:CoCode,:EMPNO,:AMT,:DEDUCT_SALARY,'P',:DATA_TYPE,:MEMO,'0',:XDate,:CoCode,:FORMINSTID,:EMPNO,:XDate,:XTime)"), sqlParams);
                 
                 ee.Commit();
                 return "true";

@@ -64,7 +64,7 @@
         lblProductPrice.XDataBind = lblProductPrice.GetBPMBindingString(d1Table);
         txtPurchasetAmount.XDataBind = txtPurchasetAmount.GetBPMBindingString(d1Table);
         lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
-        hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
+       // hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
 
         //單頭資料初始
         if (formData==null)
@@ -156,7 +156,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?202443322233222333340221343322333223333"></script>
+    <script src="../../scripts/eForm/eform073.js?2024433232233"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -347,9 +347,9 @@
 		}
         TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件 
-            return false;
+
             if (data.success === false) return false;
-                return ApplyHandle(TOPCO.tempData);
+            return ApplyHandle(TOPCO.tempData, data);
             }
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件

@@ -58,7 +58,6 @@ function validationD1(data) {
     for (let i = 0; i < Type.length; i++) {
         if (Number(SalarySupport.text()) > 0 && $("#ddlData_Type select").val() == Type[i]) {
             alert(validateMsg['NoSalarySupportValue'] + "[" + $("#ddlData_Type").find('select option:selected').text() +"]" + validateMsg['NoSalarySupport2Value']+ '\n');
-            // PurchasetAmount.eq(i).val('');
             return false;
         }
     }
@@ -75,8 +74,6 @@ function validationD1(data) {
         $("label[id=lblNumTitle]").addClass('font-red');
         return false;
     }
-
-
     return true;
 }
 
@@ -112,65 +109,6 @@ function ApplyShowUI() {
     $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
 
     InitData_Type();
-    // $("#lblDeferNote5sign1 input").val()
-//    $("label[name='lblDeferNoteEnd']")[0].innerText=" 〕。";
-    //var grid = agent.findGridFromTableName('', 'FRM077_D1');//取得BPM明細物件
-    //var count = grid.Blocks.length;
-    //if (count > 1) {
-    //    let title = $("th[id=DelD1ItemTitle]");
-    //    title.show();
-    //    let item = $("td[name=DelD1Item]");
-    //    var rows = item.length;
-    //    for (var i = 0; i < rows; i++) {
-    //        item.eq(i).show();
-    //    }
-    //    let additem = $("td[id=AddD1Item]");
-    //    additem.attr("colspan", 4)
-    //}
-    //var now = new Date();
-    //var Today = formatInputDate(now);
-    //if ($("#dtpSbookingDate input").val() == "") {
-    //    $("#dtpSbookingDate input").val(Today);
-    //}
-    //if ($("#dtpEbookingDate input").val() == "") {
-    //    $("#dtpEbookingDate input").val(Today);
-    //}
-    //var Sbookingtime = agent.FormTablesByName.FRM077.Rows[0].Sbookingtime;
-    //if (typeof (Sbookingtime) != "undefined") {
-    //    var SbookingtimeTemp = Sbookingtime.split(":");
-    //    var countH = $("#txt2SbookingtimeH select")[0].length;
-    //    for (var i = 0; i < countH; i++) {
-    //        if ($("#txt2SbookingtimeH select").get(0).options[i].text == SbookingtimeTemp[0]) {
-    //            $("#txt2SbookingtimeH select").get(0).options[i].selected = true;
-    //        }
-    //    }
-    //    var countM = $("#txt2SbookingtimeM select")[0].length;
-    //    for (var i = 0; i < countM; i++) {
-    //        if ($("#txt2SbookingtimeM select").get(0).options[i].text == SbookingtimeTemp[1]) {
-    //            $("#txt2SbookingtimeM select").get(0).options[i].selected = true;
-    //        }
-    //    }
-        
-    //}
-    
-    //var Ebookingtime = agent.FormTablesByName.FRM077.Rows[0].Ebookingtime;
-    //if (typeof (Ebookingtime) != "undefined") {
-    //    var EbookingtimeTemp = Ebookingtime.split(":");
-    //    var countH = $("#txt2EbookingtimeH select")[0].length;
-    //    for (var i = 0; i < countH; i++) {
-    //        if ($("#txt2EbookingtimeH select").get(0).options[i].text == EbookingtimeTemp[0]) {
-    //            $("#txt2EbookingtimeH select").get(0).options[i].selected = true;
-    //        }
-    //    }
-    //    var countM = $("#txt2EbookingtimeM select")[0].length;
-    //    for (var i = 0; i < countM; i++) {
-    //        if ($("#txt2EbookingtimeM select").get(0).options[i].text == EbookingtimeTemp[1]) {
-    //            $("#txt2EbookingtimeM select").get(0).options[i].selected = true;
-    //        }
-    //    }
-
-    //}
-  
 }
 
 function ApproveShowUI() {
@@ -186,19 +124,7 @@ function ApproveShowUI() {
 
     var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
     $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
-    //var SbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].SbookingDate);
-    //var SbookingDate = formatInputDate(SbookingDateTemp);
-    //$("div[id=lblSbookingDate]").find('span')[0].innerText = SbookingDate;
-    //var EbookingDateTemp = new Date(agent.FormTablesByName.FRM077.Rows[0].EbookingDate);
-    //var EbookingDate = formatInputDate(EbookingDateTemp);
-    //$("div[id=lblEbookingDate]").find('span')[0].innerText = EbookingDate;
-
-    //var d1length = agent.FormTablesByName.FRM077_D1.Rows.length;
-    //for (var i = 0; i < d1length; i++) {
-    //    var ScheduleDateTemp = new Date(agent.FormTablesByName.FRM077_D1.Rows[i].ScheduleDate);
-    //    var ScheduleDate = formatInputDate(ScheduleDateTemp);
-    //    $("div[id=lblScheduleDate]").eq(i).find('span')[0].innerText = ScheduleDate;
-    //}
+   
 }
 
 function Data_TypeValueChange(val, e, target) {
@@ -256,29 +182,32 @@ function CalItemCost(val, str, el) {
     var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
     var AmountRemain = $("#lblAmountRemain span");//年度剩餘額度
     var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
-    //////////
+    var ProductPrice = $("div[name=ProductPrice] span");//單價
+    var PurchasetAmount = $("div[name=PurchasetAmount] input");//數量
+    var PurchasetTotal = $("div[name=PurchasetTotal] span");//金額
+    
+    var rows = ProductPrice.length;
     var Total = numeral(0);
     var SalarySupportTotal = numeral(0);
-    var grid = agent.findGridFromTableName('', 'FRM073_D1');//取得BPM明細物件
-    var count = grid.rows.length;// agent.FormTablesByName['FRM073_D1'].Rows.length;
-    for (var i = 0; i < count; i++) {
-        if (grid.Blocks[i].Eles[4].getValue() == "") {
-            grid.Blocks[i].Eles[6].setValue('0');
+     
+    for (var i = 0; i < rows; i++) {
+       
+        if (PurchasetAmount.eq(i).val() == "") {
+            PurchasetTotal.eq(i).text('0');
         }
         else {
-            var realval = Number(grid.Blocks[i].Eles[4].getValue());
+            let realval = Number(PurchasetAmount.eq(i).val());
             if (isNaN(realval) == true || realval < 0) {
-            alert(validateMsg['NoNumPurchasetAmountValue'] + '\n');
-                grid.Blocks[i].Eles[4].setValue('0');
-            return;
+                alert(validateMsg['NoNumPurchasetAmountValue'] + '\n');
+                PurchasetAmount.eq(i).val('0');
+                return;
             }
         }
-        var PurchasetAmountValue = Number(grid.Blocks[i].Eles[4].getValue());
-        var ProductPriceValue = Number(grid.Blocks[i].Eles[3].getValue());
 
-        grid.Blocks[i].Eles[6].setValue((ProductPriceValue * PurchasetAmountValue).toString());
-
-        Total.add(Number(grid.Blocks[i].Eles[6].getValue()));
+        var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
+        var ProductPriceValue = Number(ProductPrice.eq(i).text());
+        PurchasetTotal.eq(i).text((ProductPriceValue * PurchasetAmountValue).toString());
+        Total.add(Number(PurchasetTotal.eq(i).text()));
     }
     PurchaseTotalAmount.text(Total.value());
     SubsidySupport.text(Total.value());
@@ -288,50 +217,10 @@ function CalItemCost(val, str, el) {
     SalarySupportTotal.add(Number(PurchaseTotalAmount.text()));
     SalarySupportTotal.add(-Number(SubsidySupport.text()));
     SalarySupport.text(SalarySupportTotal.value());
-
-
-
-    //////////
-    ////var ProductPrice = $("div[name=ProductPrice] span");
-    ////var PurchasetAmount = $("div[name=PurchasetAmount] input");
-    ////var PurchasetTotal = $("div[name=PurchasetTotal] span");
-
-    ////var rows = PurchasetAmount.length;
-    ////var Total = numeral(0);
-    ////var SalarySupportTotal = numeral(0);
-    ////for (var i = 0; i < rows; i++) {
-    ////    if (!PurchasetAmount.eq(i).val()) {
-    ////        PurchasetTotal.eq(i).text('0');
-    ////        continue;
-    ////    }
-    ////    else {
-    ////        var realval = Number(PurchasetAmount.eq(i).val());
-    ////    if (isNaN(realval) == true || realval < 0) {
-    ////        alert(validateMsg['NanPurchasetAmountValue'] + '\n');
-    ////        PurchasetAmount.eq(i).val('');
-    ////        return;
-    ////    }
-    ////    }
-    ////    var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
-    ////    var ProductPriceValue = Number(ProductPrice.eq(i).text());
-        
-    ////    PurchasetTotal.eq(i).text(ProductPriceValue * PurchasetAmountValue);
-    ////    Total.add(Number(PurchasetTotal.eq(i).text()));
-       
-    ////}
-    ////PurchaseTotalAmount.text(Total.value());
-    ////SubsidySupport.text(Total.value());
-    ////if (Number(AmountRemain.text()) < Number(PurchaseTotalAmount.text())) {
-    ////    SubsidySupport.text(AmountRemain.text());
-    ////}
-    ////SalarySupportTotal.add(Number(PurchaseTotalAmount.text()));
-    ////SalarySupportTotal.add(-Number(SubsidySupport.text()));
-
-   
-    
-    ////SalarySupport.text(SalarySupportTotal.value());
 }
-function ApplyHandle(tempData) {
+function ApplyHandle(tempData,data) {
+    debugger;
+    tempData['FormData'].APP_EFORM_COMMON.FormInstID = data.SN;
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApplyHandle', tempData['FormData']);
     if (resultData.SetDestination == "") {
         return false;
