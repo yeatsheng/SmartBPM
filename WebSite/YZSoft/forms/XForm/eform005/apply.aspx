@@ -17,6 +17,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
         var masterTable = "FRM005";
         var srv = new FRM005Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform005_FormName", "簽呈");
@@ -24,18 +25,15 @@
         lblTopicTitle.Text = PageLangs.Get("eform005_Topic", "主旨");
         lblContextTitle.Text = PageLangs.Get("eform005_Context", "說明");
         lblIsReportToChairmanTitle.Text = PageLangs.Get("eform005_IsReportToChairman", "上呈集團董事長");
+        hidFormName.Value = PageLangs.Get("eform005_FormName", "簽呈");
 
-        uctApproveType.CoCode = LoginUser.CoCode;
-        uctApproveType.DeptNo = LoginUser.UserDeptNo;
-        uctApproveType.EmpNo = LoginUser.UserID;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             divApproveType.Visible = false;
             hidIsShowApproveType.Value = "false";
         }
-        hidFormName.Value = PageLangs.Get("eform005_FormName", "簽呈");
-
         uctApproveType.BindTable = masterTable;
+
         ddlApplyType.XDataBind = ddlApplyType.GetBPMBindingString(masterTable);
         hidApplyTypeName.XDataBind = hidApplyTypeName.GetBPMBindingString(masterTable);
         txtTopic.XDataBind = txtTopic.GetBPMBindingString(masterTable);
@@ -95,7 +93,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform005.js?20230607001"></script>
+    <script src="../../scripts/eForm/eform005.js?20230725001"></script>
 
     <style>
         .ddlhei {

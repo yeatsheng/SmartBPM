@@ -32,7 +32,7 @@
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             thContent.Visible = false;
         }
@@ -42,6 +42,8 @@
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
         lblDocName.XDataBind = lblDocName.GetBPMBindingString(d1Table);
         hidDocNo.XDataBind = hidDocNo.GetBPMBindingString(d1Table);
+        hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
+        hidIsPersonal.XDataBind = hidIsPersonal.GetBPMBindingString(d1Table);
         lblFormatName.XDataBind = lblFormatName.GetBPMBindingString(d1Table);
         lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
         hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
@@ -70,7 +72,7 @@
 
         hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (FormSetting.IsShowReportTo && GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -111,6 +113,7 @@
         {
             thGno.Visible = false;
         }
+        hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -127,10 +130,10 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform021.js?20230510"></script>
+    <script src="../../scripts/eForm/eform021.js?20230725001"></script>
     <style>
-        .RowStyle{
-            margin-top:100px;
+        .RowStyle {
+            margin-top: 100px;
         }
     </style>
 </head>
@@ -144,11 +147,12 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
+                        <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server"></th>
+                                <th class="TBborder d-none" style="width: 100px;" id="thGno" runat="server"></th>
                                 <th class="pt-0 pl-0 pb-0 pr-0">
                                     <div class="row TBborder" id="thContent" runat="server">
                                         <div class="col-2 Title bg-gray">
@@ -172,8 +176,10 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="TBborder bg-yellow d-none" style="width:100px;">
-                                    <div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
+                                <td class="TBborder bg-yellow d-none" style="width: 100px;">
+                                    <div class="Title RowStyle">
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
+                                </td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
@@ -191,6 +197,8 @@
                                         <div class="col-10 ContentB">
                                             <aspxform:XLabel ID="lblDocName" runat="server"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidDocNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidIsPersonal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">

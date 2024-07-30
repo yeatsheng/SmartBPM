@@ -35,17 +35,30 @@ public class eForm021 : YZServiceHandler
         result.BpStation = bpStation;
         switch (bpStation)
         {
-            case "P":
-            case "H":
-            case "A":
-            case "Finish":
-                break;
-            default:
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
+            case "":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserA);
+                result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "P":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.AccountingLeader = _frmSrv.GetAccountingLeader();
                 result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "H":
+                result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "A":
+                result.AccountingLeader = _frmSrv.GetAccountingLeader();
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "C":
+                result.CFO = _frmSrv.GetCFO(formData.APP_EFORM_COMMON.Cocode);
+                break;
+            case "Finish":
                 break;
         }
 

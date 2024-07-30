@@ -51,6 +51,9 @@ $(document).ready(function () {
             loadedData.FRM029.HasReceiver = "N";
             loadedData.FRM029.AssignReceivers = "";
 
+            if (data.FormData.FRM029 != null)
+                loadedData.FRM029.ReceiverAttachFiles = data.FormData.FRM029.ReceiverAttachFiles;
+
             if (bpStation == "B" || bpStation == "G") {
                 var assignReceivers = [];
                 var receivers = [];
@@ -156,10 +159,21 @@ $(document).ready(function () {
 
                     //將要寫入的資料補充進去
                     if (data.BpStation == "") {
-                        TOPCO.setFormValue(formId, 'MisAdminBpRoleId', data.MisAdminBpRoleId);
-                        TOPCO.setFormValue(formId, 'DestinationUserH', data.DestinationUserH);
-                        TOPCO.setFormValue(formId, 'DestinationUserA', data.DestinationUserA);                             
+                                               
                     }   
+                    var resultData = JSON.parse(result);
+                    if (resultData == null) {
+                        doTransactionresult = false;
+                        return;
+                    }
+                    //更新各節點簽核人員
+                    for (let i = 0; i < Object.keys(resultData).length; i++) {
+                        var key = Object.keys(resultData)[i];
+                        var val = resultData[key];
+                        if (val != null) {
+                            TOPCO.setFormValue(formId, key, val);
+                        }
+                    }
 
                 } catch (e) {
                     doTransactionresult = false;
@@ -508,6 +522,29 @@ function loadApproveData() {
         }
         else {
             $("#divSetupUsagerTable").hide();
+        }
+    }
+
+
+    if (bpStation == "B") {
+        //顯示接案人清單
+        if (data.FRM029.ReceiveEmpDetail != "" && data.FRM029.ReceiveEmpDetail != undefined) {
+            for (var i = 0; i < data.FRM029.ReceiveEmpDetail.split(';').length; i++) {
+                var receiver = data.FRM029.ReceiveEmpDetail.split(';')[i].split('_')[0];
+                var receiverName = data.FRM029.ReceiveEmpDetail.split(';')[i].split('_')[1];
+                appendUsage($("#receiverTable > tbody:last-child"), receiver, receiverName);
+            }
+        }
+        var misAdminID = TOPCO.getBPRoleUser(data.FRM029.MisAdminBpRoleId, data.FRM029.CoCode);
+        if (misAdminID.length != 0) {
+            if (misAdminID[0].userId != YZSoft.LoginUser.Account) {
+                $('#ccReceiver input').prop('readonly', true);
+                $('#btnAdd').prop('disabled', true);
+                $("#receiverTable > tbody:last-child a").prop("onclick", null).off("click");
+            } else {
+                $('#ccReceiver input').prop('readonly', false);
+                $('#btnAdd').prop('disabled', false);
+            }
         }
     }
 }
@@ -1077,7 +1114,7 @@ function showCoCodeColumns() {
 function showExpDateRow() {
     var systemId = $("#ddlSystemId").val();
     var showExpDateType = $("#ddlSystemId").find("option:selected").attr("showexpdatetype");
-    var showExpDateTitleKey = $("#ddlSystemId").find("option:selected").attr("expdatetitlekey");
+    var showExpDateTitleText = $("#ddlSystemId").find("option:selected").attr("expdatetitletext");
     var defaultmonth = parseInt($("#ddlSystemId").find("option:selected").attr("defaultexpmonths"), 10);
     var maxExpmonths = parseInt($("#ddlSystemId").find("option:selected").attr("maxExpmonths"), 10);
 
@@ -1095,11 +1132,12 @@ function showExpDateRow() {
         setExpDate(defaultmonth);
         $("#divExpDate").show();
 
-        if (showExpDateTitleKey == "0") {
+        if (showExpDateTitleText == "") {
             $("#pExpDataTip").hide();
         }
         else {
             $("#pExpDataTip").show();
+            $("#pExpDataTip").html(showExpDateTitleText);
         }
 
         if (showExpDateType == "2") {

@@ -70,6 +70,8 @@ namespace YZSoft.Services.REST.Attachment
                 string root = request.GetString("root");
                 string path = request.GetString("path");
                 fileName = request.GetString("name");
+                if (path.Contains(@"..\") || fileName.Contains(@"..\") || path.Contains(@"../") || fileName.Contains(@"../"))
+                    throw new Exception("檔名或路徑內有非法查詢字串");
                 string rootPath = YZSoft.FileSystem.OSDirectoryManager.GetRootPath(context, root);
                 filePath = Path.Combine(rootPath, path, fileName);
 
@@ -111,8 +113,9 @@ namespace YZSoft.Services.REST.Attachment
             context.Response.AppendHeader("Content-Type", contentType);
 
             if (contentDisposition)
-                context.Response.AppendHeader("Content-Disposition", "attachment;filename=" + context.Server.UrlEncode(fileName));
+                context.Response.AppendHeader("Content-Disposition", "attachment;filename=" + Uri.EscapeDataString(fileName));
 
+            context.Response.HeaderEncoding = System.Text.Encoding.UTF8;
             context.Response.AppendHeader("Accept-Ranges", "bytes");
 
             if (range == null)

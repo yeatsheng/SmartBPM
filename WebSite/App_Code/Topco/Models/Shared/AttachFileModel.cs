@@ -5,4 +5,5 @@ public class AttachFileModel
 {
     public string FileID { get; set; }
     public string OwnerName { get; set; }
+    public string LastUpdate { get; set; }
 }

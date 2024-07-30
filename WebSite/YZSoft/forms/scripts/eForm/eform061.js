@@ -5,6 +5,7 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM061', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM061', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM061.NewDeptName + '-(' + data.FormData.FRM061.NewEmpNo + ')' + data.FormData.FRM061.NewEmpName + ' : ' + Common['FormTitle']);
 
     return true;
 }
@@ -43,6 +44,7 @@ function approveDoTransaction(data, action) {
         TOPCO.ajax('../../Handlers/eForm061.ashx?method=DoTransaction', data['FormData']);
     }
 
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM061.NewDeptName + '-(' + data.FormData.FRM061.NewEmpNo + ')' + data.FormData.FRM061.NewEmpName + ' : ' + Common['FormTitle']);
     return true;
 }
 function validation(bpStation, data) {
@@ -203,6 +205,7 @@ function computeScores() {
         let scoreValue = numeral(score)._value;
         BScore += scoreValue;
     }
+    BScore = BScore.toFixed(1);
     $('#divBpartTotal').html(BScore);
     $('#divTotal').html(BScore - AScore);
 }

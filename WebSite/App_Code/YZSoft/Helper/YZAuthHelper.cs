@@ -12,6 +12,7 @@ using Newtonsoft.Json.Linq;
 using BPM;
 using BPM.Client;
 using System.Linq;
+using Topco.Utility.Service.Authentication;
 
 public class YZAuthHelper
 {
@@ -27,12 +28,14 @@ public class YZAuthHelper
 
             HttpContext context = HttpContext.Current;
 
+            var tamSrv = new TAMService(context);
             //1.與第三方系統集成驗證檢測（應在檢測通過後，設置認證Cookie）
-            var token = HttpContext.Current.Request.Headers.Get("wwwuser.empno");
+            var token = tamSrv.LoginUser.UserID;
             if (!String.IsNullOrEmpty(token))       //檢測驗證訊息
             {
                 string uid = token;               //解密token或使用token到認證中心認證讀取uid
                 YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
+                return true;
             }
 
             //2.檢查Windows認證

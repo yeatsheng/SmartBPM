@@ -23,7 +23,7 @@
         var srv = new FRM061Service(_dbSrv);
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form061Data>();
-        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform061_FormName", "新人試用考核表");
 
         lblNewEmpName.XDataBind = lblNewEmpName.GetBPMBindingString(masterTable);
@@ -74,6 +74,11 @@
         }
 
         PageInit(srv);
+
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
     protected void PageInit(FRM061Service srv)
@@ -99,6 +104,24 @@
             resultText = "延長試用期至" + formData.FRM061.ExtendDate;
         }
         lblLeaderComment.Text = resultText;
+        var hrResultText = "";
+        if (formData.FRM061.HR_Result == "1")
+        {
+            hrResultText = "正式任用";
+        }
+        if (formData.FRM061.HR_Result == "2")
+        {
+            hrResultText = "不予任用";
+        }
+        if (formData.FRM061.HR_Result == "3")
+        {
+            hrResultText = "延長試用期至" + formData.FRM061.HR_ExtendDate;
+        }
+        if (formData.FRM061.HR_Result == "4")
+        {
+            hrResultText = "員工不同意延長試用, 原因: " + formData.FRM061.HR_ExtendComment;
+        }
+        lblHRAdminResult.Text = hrResultText;
     }
 
     protected void rptScoreItems_ItemDataBound(object sender, RepeaterItemEventArgs e)
@@ -146,7 +169,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform061.js?20230619003"></script>
+    <script src="../../scripts/eForm/eform061.js?20231026002"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style>
         .rowSpanItem input, .rowSpanItem span {
@@ -380,7 +403,7 @@
                             <div class="col-4 Title bg-gray">
                                 <span><%=PageLangs.Get("eform061_hradmin_confirm", "最終考核結果：《人事主管確認》")%></span>
                             </div>
-                            <div class="col-8">
+                            <div class="col-8 ContentA AlignL">
                                 <div id="divHRAdminInput" style="margin-bottom: 5px;">
                                     <div class="row">
                                         <div class="col-12 tr-box">
@@ -422,9 +445,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div id="divHRAdminResult">
-                                    <aspxform:XLabel ID="lblHR_Result" runat="server"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblHR_ExtendDate" runat="server"></aspxform:XLabel>
+                                <div id="divHRAdminResult" class="ContentA BrText AlignL">
+                                    <asp:Label ID="lblHRAdminResult" runat="server" />
                                 </div>
                             </div>
                         </div>
@@ -440,6 +462,8 @@
                         <aspxform:XLabel ID="lblExtendDate" runat="server"></aspxform:XLabel>
                         <aspxform:XLabel ID="lblModifySalary" runat="server"></aspxform:XLabel>
                         <aspxform:XLabel ID="lblNewCocode" runat="server"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblHR_Result" runat="server"></aspxform:XLabel>
+                        <aspxform:XLabel ID="lblHR_ExtendDate" runat="server"></aspxform:XLabel>
                         <input id="listCount" runat="server" />
                         <input type="hidden" id="hfJsonFormData" runat="server">
                         <input type="hidden" id="hidGroupChairman" runat="server">
@@ -539,10 +563,10 @@
 
             computeScores();
 
-            //單位主管區塊
             $('#divDeptLeaderInput').hide();
             $('#divDeptLeaderResult').hide();
 
+            //單位主管區塊
             if (bpStation == "B") {
                 $('#divDeptLeaderInput').show();
                 $('#divDeptLeader :input').prop('disabled', false);
@@ -552,43 +576,32 @@
                 $('#divDeptLeaderResult').show();
             }
 
-            //人事主管區塊
             $('#divHRAdmin').hide();
             $('#divHRAdminInput').hide();
             $('#divHRAdminResult').hide();
 
+            //人事主管區塊
             $('#divHRAdmin :input').prop('disabled', true);
-            if (bpStation == "E" || bpStation == "F" || bpStation == "G" || bpStation == "FINISH" || bpStation == "") {
+            if (bpStation == "E") {
                 $('#divHRAdmin').show();
                 $('#divHRAdminInput').show();
 
-                let HRResultInputs = $('input[name=HRResult]');
-                let hrResult = loadedData.FRM061.HR_Result;
-                if (bpStation == 'E') {
-                    $('#divHRAdmin :input').prop('disabled', false);
-                    if (loadedData.FRM061.ExtendDate.length > 0) {
-                        let extendDate = loadedData.FRM061.ExtendDate
-                        $('#cpHRExtend').val(extendDate);
-                    }
+                $('#divHRAdmin :input').prop('disabled', false);
+                if (loadedData.FRM061.ExtendDate != undefined) {
+                    let extendDate = loadedData.FRM061.ExtendDate
+                    $('#cpHRExtend').val(extendDate);
                 }
-                else {
-                    for (var i = 0; i < HRResultInputs.length; i++) {
-                        if (HRResultInputs[i].value == hrResult) {
-                            HRResultInputs[i].checked = true;
-                            break;
-                        }
-                    }
-                    if (hrResult == '3') {
-                        $('#cpHRExtend').val(loadedData.FRM061.HR_ExtendDate);
-                    }
-                    if (hrResult == '4') {
-                        $('#cpHRExtend').val(loadedData.FRM061.HR_ExtendDate);
-                    }
-                }
+            }
+            if (bpStation == "F" || bpStation == "G" || bpStation == "FINISH" || bpStation == "") {
+                $('#divHRAdmin').show();
+                $('#divHRAdminResult').show();
             }
 
 
         });
+        Common = {
+            FormTitle: '<%= PageLangs.Get("eform061_FormName", "新人試用考核表") %>'
+        };
         validateMsg = {
             txtScore:'<%= PageLangs.Get("eform061_validate_txtScore","未輸入分數") %>',
             txtLeaderComment:'<%= PageLangs.Get("eform061_validate_txtLeaderComment","請輸入單位主管評語") %>',

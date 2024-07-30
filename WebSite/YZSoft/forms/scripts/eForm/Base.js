@@ -1,4 +1,5 @@
-﻿var confirmButtonText = '確認';
+﻿var pageLoadsStartTime = new Date();
+var confirmButtonText = '確認';
 var cancelButtonText = '取消';
 var validateInputSizeText = '以下資料長度超出限制，請調整輸入內容';
 var hintInputSizeText = '上限字數';
@@ -7,12 +8,18 @@ TOPCO = {
     INBOX_URL: '/TopcoWebCore/InBox',
     LogLevel: { Trace: 'Trace', Debug: 'Debug', Information: 'Information', Warning: 'Warning', Error: 'Error', Critical: 'Critical' },
     FnsReady: [],
+    FnAttachmentsReady: undefined,//附加檔案載入後事件
     FnAfterPost: undefined,//送件提交後事件
     FnBeforeDraft: undefined,//暫存前事件
     FnBeforeSubmit: undefined,//送件前事件
     FnAfterSave: undefined,//暫存後事件
+    FnBeforeRecede: undefined,//退件前觸發事件
+    FnAfterRecedeApply: undefined,// 退回申請人後事件
+    FnAfterRecedeOther: undefined,//退回指定退件人後事件
+    FnAfterRecedeBackOptions: undefined,//指定退件人選項載入
     tempData: {},//暫存資料
     isShowLoading: false, //是否顯示遮罩
+    isValidateRecedeBackReason: false,//是否驗證必填意見
     getOwnerCt: function () {
         return window.frameElement.containerPanel.ownerCt.ownerCt;
     },//取得BPM表單工具列物件
@@ -102,7 +109,7 @@ TOPCO = {
             var fileid = $(el).attr('fileid');
             var filename = $(el).attr('filename');
             if (fileid === undefined) return;
-          
+
             filesInfo.push({
                 fileid: fileid,
                 filename: filename,
@@ -145,7 +152,12 @@ TOPCO = {
     appendCosignUsers: function (userids) {
 
         if (userids === '' || userids === undefined) return;
-        if (userids.forEach === undefined) userids = userids.split(',');
+
+        if (userids.indexOf(';') >= 0) userids = userids.split(';');
+        else if (userids.indexOf(',') >= 0) userids = userids.split(',');
+
+        if (Array.isArray(userids) === false) return;
+
         var coUsers = TOPCO.getCosignUsers();
 
         //過濾掉重複工號
@@ -185,7 +197,6 @@ TOPCO = {
     },//附加會簽人員
     getBPRoleUser: function (roleid, cocode) {
         var url = '../../Handlers/Shared.ashx?method=getBPRoleUser';
-        debugger;
         if (roleid !== undefined) url += '&roleid=' + roleid;
         if (cocode !== undefined) url += '&rolecocode=' + cocode;
 
@@ -209,9 +220,19 @@ TOPCO = {
         var type = postData === undefined ? 'Get' : 'Post';
         var queryString = location.search.substring(1);
         var urlAppendSign = url.indexOf('?') < 0 ? '?' : '&';
+        var qParams = queryString.split('&');
 
         if (async === undefined) async = false;
-        if (url.indexOf(queryString) < 0) url += (urlAppendSign + queryString);
+
+        for (var i = 0; i < qParams.length; i++) {
+            var nv = qParams[i].split('=');
+            if (url.toUpperCase().indexOf(nv[0].toUpperCase()) >= 0) continue;
+
+            url += '&' + qParams[i];
+        }
+
+        if (url.indexOf('tid=') < 0 && agent !== undefined && agent.urlParams.tid !== undefined) url += ('&tid=' + agent.urlParams.tid);
+        if (url.indexOf('pid=') < 0 && agent !== undefined && agent.urlParams.pid !== undefined) url += ('&pid=' + agent.urlParams.pid);
 
         returnData = null;
         $.ajax({
@@ -257,11 +278,19 @@ TOPCO = {
         return undefined;
     },
     print: function () {
+        $('#divSignHistory').find('table').removeClass('SignTraceDefault');
         TOPCO.getOwnerCt().btnPrint.click();
+        $('#divSignHistory').find('table').addClass('SignTraceDefault');
     },//列印表單
     lockRejectForm: function () {
         var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
         if (!isReject) return;
+
+        //避免時間差處理兩次
+        TOPCO.FnAttachmentsReady = function () {
+            TOPCO.showAllAttachDel(false);
+        };
+        TOPCO.showAllAttachDel(false);
 
         $('input').attr('disabled', true);
         $('select').attr('disabled', true);
@@ -312,6 +341,7 @@ TOPCO = {
         }
     },//清除明細內必填欄位沒輸入項目
     alert: function (msg, func, icon) {
+        if (msg === undefined) return;
         TOPCO.initSwal(function () {
             msg = msg.replaceAll('\n', '<br>');
             Swal.fire({
@@ -468,7 +498,65 @@ TOPCO = {
         text = text.replaceAll('\r', '<br/>');
         return text;
     },//轉換字串格式為html
+    deleteblock: function (tableName, e) {
+        var index = $(e).parent().parent().index();
+        var ev = window.event;
+        var el = ev.target || ev.srcElement;
+        var vp = { x: ev.pageX, y: ev.pageY };
+        var g = YZSoft.forms.field.GridBase.hitTestGrid(vp);
+        var bi = -1;
+        if (g)
+            bi = YZSoft.forms.field.GridBase.hitTestBlock(g, vp.y);
+        if (typeof (e) == "undefined") {
+            if (agent.findGridFromTableName('', tableName))
+                agent.findGridFromTableName('', tableName).deleteBlocks(bi, 1);
+        } else {
+            agent.findGridFromTableName(Ext.getDom(e), tableName).deleteBlocks(index - 1, 1);
+        }
+    },//刪除當前明細行
+    resetAutoComplete: function ($table, rowNum) {
+
+        var matchParams = window[$table.attr('id') + '_txt_Text_parameter'];
+
+        if ($table.length === 0) return '';
+
+        var id = $table.attr('id');
+
+        if (matchParams === undefined) return id;
+
+        var cloneParams = Object.assign({}, matchParams);
+        var $input = $table.find('#' + cloneParams.InputID);
+        var $hidden = $table.find('#' + cloneParams.hiddenInputID);
+        var $bpmInput = $table.find('#' + id + '_xtxt_Text');
+        var $bpmHidden = $table.find('#' + id + '_xtxt_Value');
+        var $span = $table.find('#span_' + cloneParams.InputID);
+        var newID = rowNum != undefined ? 'RowNum' + rowNum + id : TOPCO.generateGUID();
+
+        cloneParams.InputID = cloneParams.InputID.replaceAll(id, newID);
+        cloneParams.hiddenInputID = cloneParams.hiddenInputID.replaceAll(id, newID);
+
+        $table.attr('id', newID);
+        $input.attr('id', cloneParams.InputID);
+        $hidden.attr('id', cloneParams.hiddenInputID);
+        $bpmInput.attr('id', $bpmInput.attr('id').replaceAll(id, newID));
+        $bpmHidden.attr('id', $bpmHidden.attr('id').replaceAll(id, newID));
+        $span.attr('id', $span.attr('id').replaceAll(id, newID));
+
+        AutoComplete_Init('AutoComplete_GetDataSource.aspx', cloneParams);
+
+        return newID;
+    },//明細自動初始設定
+    generateGUID: function () {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            const r = Math.random() * 16 | 0;
+            const v = c == 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+        });
+    },//取得GUID
     log: function (level, msg) {
+
+        msg = YZSoft.LoginUser.Account + ' \r\n ' + location.href + ' \r\n ' + msg;
+
         var postData = {
             Level: level,
             Message: msg,
@@ -495,13 +583,129 @@ TOPCO = {
         $acTableObj.find('input').val('');
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
-    }//清空自動完成舊資料來源選項(配合CacheName)
+    },//清空自動完成舊資料來源選項(配合CacheName)
+    stepRollBack: function () {
+
+        var info = TOPCO.getUrlParams();
+        var postData = {
+            TaskID: info.tid,
+            StepID: info.pid,
+        };
+
+        TOPCO.showLoading(true);
+        TOPCO.ajax('../../Handlers/Shared.ashx?method=StepRollBack', postData);
+        TOPCO.showLoading(false);
+    },//將剛發出的流程回朔
+    gotoWebGUI: function (url) {
+        window.parent.location = url;
+    },
+    showAllAttachDel: function (isShow, prefixId) {
+        var prefixSelector = '';
+
+        if (prefixId !== undefined) prefixSelector = 'div[id*="' + prefixId + '"] ';
+
+        var delSelector = prefixSelector + 'div[uploadid]';
+        var $del = $(delSelector).find('span.del.yz-xform-field-notprint');
+
+        if (isShow === true) {
+            $del.show();
+            return;
+        }
+        $del.hide();
+    },//是否顯示檔案刪除按鈕
+    showAttachDel: function (fileId, isShow) {
+        var selector = 'div[fileid="' + fileId + '"] span.del.yz-xform-field-notprint';
+        var $target = $(selector);
+
+        if (isShow === true) {
+            $target.show();
+            return;
+        }
+
+        $target.hide();
+    },//隱藏或顯示指定檔案編號的刪除按鈕
+    getBPStation: function () {
+        return agent.StepName.split('-')[0].trim();
+    },//取得當前關卡編號
+    IsNullOrEmpty: function (val) {
+        if (val === null || val === undefined) return true;
+
+        if ((val + '').length === 0) return true;
+
+        return false;
+    },//判斷是否為無用屬性或空值
+    doTransaction: function (handlerName, methodName, data, handFunc) {
+
+        var urlParams = TOPCO.getUrlParams();
+        var url = '../../Handlers/' + handlerName + '.ashx?method=' + methodName;
+
+        if (!isNaN(urlParams.tid)) url += '&tid=' + urlParams.tid;
+        if (!isNaN(urlParams.pid)) url += '&pid=' + urlParams.pid;
+
+        TOPCO.tempData = data;
+        TOPCO.showLoading();
+        $.ajax({
+            type: 'Post',
+            url: url,
+            async: false,
+            data: JSON.stringify(data['FormData']),
+            success: function (result) {
+                try {
+                    TOPCO.showLoading(false);
+                    var data = JSON.parse(result);
+                    handFunc(data);
+                    return true;
+                } catch (e) {
+                    TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    return false;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                TOPCO.showLoading(false);
+                return false;
+            }
+        });
+    },//送件前呼叫Handler
+    setAutoComplete: function (acId, text, value) {
+
+        if (typeof (TOPCO.SetACQue) === 'undefined') TOPCO.SetACQue = [];
+        TOPCO.SetACQue.push({ acId: acId, text: text, value: value });
+        $(document).ready(function () {
+            if (typeof (TOPCO.SetACQue) === 'undefined') return;
+            if (Array.isArray(TOPCO.SetACQue) === false) return;
+            if (TOPCO.SetACQue.length === 0) return;
+
+            var data = TOPCO.SetACQue.pop();
+            var $target = $('#' + data.acId);
+            $target.find('#' + data.acId + '_txt_Text').val(data.text);
+            $target.find('#' + data.acId + '_txt_Value').val(data.value);
+
+            $target.find('#' + data.acId + '_xtxt_Text input').val(data.text);
+            $target.find('#' + data.acId + '_xtxt_Value input').val(data.value);
+
+        });
+    },
+    appendFilesFromHisForm: function (data) {
+        var formAttaches = $('#divUsereFormHistory').find('#divFormAttach a');
+        var attachFiles = data.FormData['APP_EFORM_COMMON'].AttachFiles;
+
+        for (let index = 0; index < formAttaches.length; index++) {
+            var $a = $(formAttaches[index]);
+            var fileid = $a.data('fileid');
+            var from = $a.data('from');
+
+            if (from != 'BPM') fileid = from + '^' + fileid;
+
+            if (attachFiles.indexOf(fileid) === -1) attachFiles += (fileid + ';');
+        }
+        data.FormData['APP_EFORM_COMMON'].AttachFiles = attachFiles;
+    }//將附加表單的附件夾帶至表單附加檔案
 };
 
 try {
 
     TOPCO.initSwal();
-
+    TOPCO.OrigAlert = window.alert;
     alert = function (msg, func, icon) {
         TOPCO.alert(msg, func, icon);
     }
@@ -536,7 +740,7 @@ agent.on({
 
             //有EIP外框
             if (window.parent.parent.location.href != window.parent.location.href) {
-                var eipPrint = window.parent.parent.document.getElementById('panelicon');
+                var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
                 if (eipPrint !== null) {
                     eipPrint.style.display = "none";
                 }
@@ -574,23 +778,12 @@ agent.on({
                 targetDiv.className = targetDiv.className.replaceAll('yz-border-t', '');
             }, 10);
 
-            //將附加表單開放給簽核人員檢視
-            if (TOPCO.getUrlParams().pid != undefined
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachForm.length > 0
-                && agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl.indexOf('/BPM') >= 0) {
-                var formURL = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0].AttachFormUrl;
-                var taskId = parseInt(new URLSearchParams(formURL.substring(formURL.lastIndexOf('?'))).get('tid'));
-                if (!isNaN(taskId)) {
-                    var postData = {
-                        TaskIDs: []
-                    };
-                    postData.TaskIDs.push(taskId);
-                    TOPCO.ajax('../../Handlers/Shared.ashx?method=TaskPublic', postData, true);
-                }
-            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
         }
+
+        var executionTimeInSeconds = (new Date() - pageLoadsStartTime) / 1000;
+        TOPCO.log(TOPCO.LogLevel.Information, agent.FormTables[2].TableName + ' frontend exec time: ' + executionTimeInSeconds);
 
         function handlerPermission() {
 
@@ -650,12 +843,16 @@ agent.on({
             var filesInfo = TOPCO.getUploadFiles();
             var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
             for (var i = 0; i < notReadyFiles.length; i++) {
-                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                alert(UceFormApply_hintUploadingText + '(' + notReadyFiles[i].filename + ')');
                 TOPCO.showLoading(false);
                 return false;
             }
 
             if (TOPCO.FnBeforeSubmit !== undefined) result = TOPCO.FnBeforeSubmit(data, action);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -676,12 +873,19 @@ agent.on({
             var filesInfo = TOPCO.getUploadFiles();
             var notReadyFiles = filesInfo.filter(function (f) { return f.isUploading });
             for (var i = 0; i < notReadyFiles.length; i++) {
-                alert(hintUploadingText + '(' + notReadyFiles[i].filename + ')');
+                alert(UceFormApply_hintUploadingText + '(' + notReadyFiles[i].filename + ')');
                 TOPCO.showLoading(false);
                 return false;
             }
 
             if (TOPCO.FnBeforeDraft !== undefined) result = TOPCO.FnBeforeDraft(data);
+
+            if (typeof (isAttachOptionFiles) !== 'undefined' && isAttachOptionFiles === true && result === true) {
+                TOPCO.appendFilesFromHisForm(data);
+            }
+
+            if (typeof (data.FormData.APP_EFORM_COMMON.IsCosignByAdd) === 'number') data.FormData.APP_EFORM_COMMON.IsCosignByAdd = data.FormData.APP_EFORM_COMMON.IsCosignByAdd === 1;
+
         } catch (e) {
             TOPCO.log(TOPCO.LogLevel.Warning, e.stack);
             return false;
@@ -702,7 +906,15 @@ agent.on({
 
         if (postData.HasReportTo === true) TOPCO.ajax('../../Handlers/Shared.ashx?method=SetExtraStepInfo', postData);
 
-        if (TOPCO.FnAfterPost !== undefined) return TOPCO.FnAfterPost(info);
+        if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
+            try {
+                TOPCO.stepRollBack();
+            } catch (e) {
+                TOPCO.log(TOPCO.LogLevel.Warning, `送件後異動資料異常，流程回朔失敗(TaskID:${info.TaskID},StepID:${urlParams.pid})`);
+                throw e;
+            }
+            throw new Error('送件後異動資料異常，流程回朔');
+        }
     },
     afterSave: function (actioName, result) {
         if (TOPCO.FnAfterSave !== undefined) result = TOPCO.FnAfterSave(actioName, result);
@@ -721,7 +933,7 @@ $(document).keydown(function (e) {
 });
 
 $(window).bind('beforeunload', function (e) {
-    var eipPrint = window.parent.parent.document.getElementById('panelicon');
+    var eipPrint = window.parent.parent.parent.document.getElementById('panelicon');
     if (eipPrint === null || eipPrint === undefined) return;
     eipPrint.style.removeProperty('display');
 });

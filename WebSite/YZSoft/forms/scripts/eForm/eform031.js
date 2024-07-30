@@ -38,11 +38,21 @@
                         if (!isConfirm) return;
                     }
                     setValue();
-                    TOPCO.setFormValue('FRM031', 'DestinationUserH', data.DestinationUserH);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserB', data.DestinationUserB);
-                    TOPCO.setFormValue('FRM031', 'DestinationUserF', data.DestinationUserF);
-                    TOPCO.setFormValue('FRM031', 'MisAdminBpRoleId', data.MisAdminBpRoleId);
                 }
+                var resultData = JSON.parse(result);
+                if (resultData == null) {
+                    doTransactionresult = false;
+                    return;
+                }
+                //更新各節點簽核人員
+                for (let i = 0; i < Object.keys(resultData).length; i++) {
+                    var key = Object.keys(resultData)[i];
+                    var val = resultData[key];
+                    if (val != null) {
+                        TOPCO.setFormValue('FRM031', key, val);
+                    }
+                }
+
                 if (bpStation == "D") {
                     //多位接案人狀況
                     //var disposelist = [];
@@ -452,7 +462,8 @@ function setCValue(data) {
     }
     else {
         if (receivers.length != 0) {
-            var bprolename = $('#hidMisAdminBpRoleId input').val() == "ERP_MIS" ? "MIS2主管＿應用系統部" : "MIS3主管＿專案系統部";
+            var id = '#ddlForwardBpRole [value=\"' + frm031["MisAdminBpRoleId"] + '\"]';
+            var bprolename = $(id).text();
             TOPCO.setFormValue('FRM031', 'ForwardEmpNo', YZSoft.LoginUser.Account);
             TOPCO.setFormValue('FRM031', 'ForwardBpRoleName', bprolename);
         }

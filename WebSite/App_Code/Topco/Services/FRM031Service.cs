@@ -50,9 +50,9 @@ public class FRM031Service
         
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
 
-        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", deptno, empno);
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, empno);
         //只簽核（申請人的直屬主管為集董）
-        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
@@ -76,9 +76,9 @@ public class FRM031Service
         }
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-        var directLeader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-6", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         //只簽核（申請人的直屬主管為集董）
-        if (!directLeader.Contains(groupChairman) && nextUsers.Contains(groupChairman))
+        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
         }
@@ -184,7 +184,14 @@ public class FRM031Service
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
         {
-            var sql = string.Format(@"select BPRoleName,MemberEmpNo, BPRoleID from dbo.APP_BPROLE　where cocode='A' and bproleid in ('ERP_MIS','PRJ_MIS')");
+            var sql = string.Format(@"select a.ForwardBpRoleName as bprolename, b.MemberEmpNo as memberempno, a.ForwardBpRoleID as bproleid, a.TitleKey
+                                        from TOPCO_BPM.dbo.FRM031_R5 a
+                                        inner join TOPCO_SYS.dbo.APP_BPROLE b on b.CoCode = 'A' and b.BPRoleID = a.ForwardBpRoleID
+                                        where a.TitleKey is not null AND ((a.StartDate IS NULL AND a.EndDate IS NULL)
+		                                          OR (a.StartDate IS NULL AND GETDATE() < a.EndDate)
+		                                          OR (a.EndDate IS NULL AND GETDATE() > a.StartDate)
+		                                          OR (a.StartDate IS NOT NULL AND a.EndDate IS NOT NULL AND GETDATE() BETWEEN a.StartDate AND a.EndDate))
+                                        order by a.SortNo");
             var result = new List<APP_BPROLE>().AsEnumerable();
             result = ee.Query<APP_BPROLE>(sql);
             return result;

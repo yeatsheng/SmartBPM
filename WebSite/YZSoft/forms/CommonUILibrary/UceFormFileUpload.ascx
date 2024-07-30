@@ -10,46 +10,8 @@
         <p class="TableText font-red"><%= UnderHint %></p>
     </div>
 </div>
-<script>
-    if (TOPCO.ShowUploaderInfo === undefined) TOPCO.ShowUploaderInfo = {};
-
-    TOPCO.ShowUploaderInfo["<%= this.ID %>"] = function (files, target) {
-        var isShowUploader = "<%= IsShowUploader %>".toLowerCase() == true.toString();
-        if (isShowUploader === false || files === undefined || files.length === 0) return;
-
-        var tid = TOPCO.getUrlParams().tid;
-
-        if (isNaN(tid)) return;
-
-        var postData = {
-            taskid: tid,
-            bindTable: "<%= BindTable %>",
-            bindColumn: "<%= BindColumn %>"
-        };
-        $.ajax({
-            type: 'Post',
-            url: '../../Handlers/Shared.ashx?method=AttachFileInfo',
-            async: true,
-            data: JSON.stringify(postData),
-            success: function (result) {
-                try {
-                    var data = TOPCO.jsonStringToObj(result);
-                    if (data.success !== undefined && !data.success) {
-                        alert(data.errorMessage);
-                        return;
-                    }
-                    for (var i = 0; i < data.length; i++) {
-                        var info = data[i];
-                       $('div[fileid="' + info.FileID + '"] a span.size').before(' <span class="uploader"><i class="fa fa-user"></i> ' + info.OwnerName + '</span>');
-                    }
-                } catch (e) {
-                    return;
-                }
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                returnData = null;
-                return;
-            }
-        });
-    };
-</script>
+<style>
+    .yz-xform-attachments-cnt.yz-xform-attachments-bahavior-normal {
+        display: block;
+    }
+</style>

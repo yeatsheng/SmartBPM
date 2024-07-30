@@ -6,6 +6,7 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserControl
 {
@@ -69,8 +70,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         BindingControl();
         InitControlData();
+        RegisterClientScript();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
     private void BindingControl()
@@ -123,21 +127,39 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
             lblApplyDate.Text = applyDate.FormatString();
             hidApplyEmpNo.Text = userInfo.UserID;
             hidApplyDate.Text = applyDate.ToString();
-            hidApplyDeptNO.Text =  userInfo.UserDeptNo;
+            hidApplyDeptNO.Text = userInfo.UserDeptNo;
             lblApplyDeptName.Text = ApplyDeptName ?? (IsShowPracticeDept ? userInfo.Practice_Deptabbv : userInfo.UserDeptName);
 
             if (!string.IsNullOrEmpty(userInfo.Practice_Coabbv)) lblApplyDeptName.Text = string.Format("{0}({1})", lblApplyDeptName.Text, userInfo.Practice_Coabbv);
 
             hidApplyDeptName.Text = lblApplyDeptName.Text;
-            lblHireDate.Text = userInfo.HireDate.ToDatetime().FormatString();
-            hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            lblHireDate.Text = userInfo.HireDate.FormatString();
+
+            try
+            {
+                hidHireDate.Text = userInfo.HireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+
+            }
+
             lblTitle.Text = userInfo.UserDutyScript;
             lblEStatusName.Text = userInfo.EstatusName;
             hidEStatus.Text = userInfo.Estatus;
             lblDclass.Text = userInfo.DclassName;
             hidDclass.Text = userInfo.Dclass;
             lblGHireDate.Text = userInfo.GHireDate;
-            hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+
+            try
+            {
+                hidGHireDate.Text = userInfo.GHireDate.ToDatetime().ToString();
+            }
+            catch (Exception)
+            {
+
+            }
+
             lblWorkYears.Text = userInfo.WorkYears;
             hidCoCode.Text = userInfo.CoCode;
 
@@ -149,30 +171,32 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
 
             lbPriority.Visible = false;
 
-            /* 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
-            var deptDic = new Dictionary<string, string>();
-            if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
-            {
-                divSignleDept.Visible = false;
-                divMutipleDept.Visible = true;
-                foreach (var item in deptDic)
+            #region 暫時先將申請部門切換處理關閉，後續待其他狀況時再做調整跟處理
+            /* 
+                var deptDic = new Dictionary<string, string>();
+                if (_bpmSrv.HasMultipleDept(userInfo.CoCode, userInfo.UserID, out deptDic, IsShowPracticeDept))
                 {
-                    ddlApplyDeptNO.Items.Add(new ListItem
+                    divSignleDept.Visible = false;
+                    divMutipleDept.Visible = true;
+                    foreach (var item in deptDic)
                     {
-                        Text = item.Value,
-                        Value = item.Key,
-                        Selected = item.Key == userInfo.UserDeptNo
-                    });
+                        ddlApplyDeptNO.Items.Add(new ListItem
+                        {
+                            Text = item.Value,
+                            Value = item.Key,
+                            Selected = item.Key == userInfo.UserDeptNo
+                        });
+                    }
+                    hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
+                    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+                    {
+                        var deptnos = deptDic.Select(x => x.Key).ToList();
+                        var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
+                        MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
+                    }
                 }
-                hidApplyDeptName.HiddenExpress = string.Format("javascript('setApplyDeptNO',{0})", ddlApplyDeptNO.XDataBind);
-                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-                {
-                    var deptnos = deptDic.Select(x => x.Key).ToList();
-                    var userInfos = _tamSrv.GetUserProfiles(ee, userInfo.CoCode, userInfo.UserID).Where(x => deptnos.Contains(x.UserDeptNo));
-                    MultipleDeptInfos = YZJsonHelper.JsonSerializer(userInfos);
-                }
-            }
-            */
+                */
+            #endregion
         }
 
         switch (DisplayStyle)
@@ -214,5 +238,39 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR : BaseUserC
         }
 
         HintByPracticeCoCodeMsg = string.Format(PageLangs.Get("EForm005_Msg_ConfirmServiceCoCode", "表單公司別和您的服務公司別({0})不相同，請確認您要發起的表單公司別，謝謝！"), LoginUser.Practice_Coabbv);
+    }
+
+    private void RegisterClientScript()
+    {
+        var js = string.Empty;
+        #region init js
+        js += @"<script type=""text/javascript"">";
+        js += "uceFormApplyInfoHR = {};";
+        js += "TOPCO.FnsReady.push(function () {";
+        js += string.Format("uceFormApplyInfoHR['HintByPracticeCoCode'] = '{0}';", HintByPracticeCoCodeMsg);
+        js += string.Format("uceFormApplyInfoHR.$divPriority = $('#{0}');", ddlPriority.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$lbPriority = $('#{0}');", lbPriority.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$hidApplyDate = $('#{0} input');", hidApplyDate.ClientID);
+        js += string.Format("uceFormApplyInfoHR.jsonMultipleDeptInfos = '{0}';", MultipleDeptInfos);
+        js += string.Format("uceFormApplyInfoHR.IsHintByPracticeCoCode = '{0}';", FormSetting.IsHintByPracticeCoCode);
+        js += string.Format("uceFormApplyInfoHR.$lblGHireDate = $('#{0} span');", lblGHireDate.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$lblTitle = $('#{0} span');", lblTitle.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$lblWorkYears = $('#{0}> span');", lblWorkYears.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$lblDclass = $('#{0} span');", lblDclass.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$lblEStatusName = $('#{0} span');", lblEStatusName.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$hidEStatus = $('#{0} input');", hidEStatus.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$ddlApplyDeptNO = $('#{0} select');", ddlApplyDeptNO.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$hidApplyDeptName = $('#{0} input');", hidApplyDeptName.ClientID);
+        js += string.Format("uceFormApplyInfoHR.$hidDclass = $('#{0} input');", hidDclass.ClientID);
+        if (!string.IsNullOrEmpty(OnClientDeptChange)) js += string.Format("uceFormApplyInfoHR.OnClientDeptChange = {0};", OnClientDeptChange);
+        js += "});";
+        js += "</script>";
+        #endregion
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR_js_init"))
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR_js_init", js);
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR_js"))
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormApplyInfoHR_js", "../../scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.min.js?20240429001");
     }
 }

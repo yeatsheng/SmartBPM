@@ -37,23 +37,31 @@ public class eForm031 : YZServiceHandler
         //新增工作計畫、工作夥伴資料
         if (bpStation == "C" && !string.IsNullOrEmpty(formData.FRM031.ReceiveEmpNo))
         {
-            _frmSrv.InsertPlan(formData,LoginUser);
+            _frmSrv.InsertPlan(formData, LoginUser);
             //_frmSrv.InsertPlanParter(formData, LoginUser);
             //_frmSrv.InsertPlanDetail();
         }
 
         switch (bpStation)
         {
-            case "H":
-            case "B":
-            case "F":
-                break;
-            default:
+            case "":
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 break;
+            case "H":
+            case "A":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                break;
+            case "B":
+            case "E":
+                result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                break;
+            case "F":
+                break;
+
         }
 
 
@@ -66,7 +74,7 @@ public class eForm031 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = GetFormData<Form031Data>();
         var tid = yzReq.GetString("tid");
-        var mailContent = GetEmailContent(formData,tid);
+        var mailContent = GetEmailContent(formData, tid);
         try
         {
             return new Result
@@ -98,7 +106,7 @@ public class eForm031 : YZServiceHandler
             return new Result { success = false };
         }
     }
-    private StringBuilder GetEmailContent(Form031Data formData,string tid)
+    private StringBuilder GetEmailContent(Form031Data formData, string tid)
     {
         var _configSrv = new ConfigService();
         var frm031_d1 = formData.FRM031_D1;
@@ -135,11 +143,11 @@ public class eForm031 : YZServiceHandler
         }
         var formurl = "<a href=\"" + _configSrv.GetSetting("PreSiteURL") + "/BPM/yzsoft/forms/Read.aspx?tid=" + tid + "\" style=\"Color:Blue;\" target=\"_blank\">電腦程式需求單</a>";
         var updatelist = frm031_d1[0].UpdateList;
-        updatelist = updatelist.Replace(" ","&nbsp;");
-        updatelist = updatelist.Replace("\r\n","<br>");
-        updatelist = updatelist.Replace("\n","<br>");
+        updatelist = updatelist.Replace(" ", "&nbsp;");
+        updatelist = updatelist.Replace("\r\n", "<br>");
+        updatelist = updatelist.Replace("\n", "<br>");
         updatelist = updatelist.Replace("\n\r", "<br>");
-        updatelist = updatelist.Replace("\r","<br>");
+        updatelist = updatelist.Replace("\r", "<br>");
 
         StringBuilder _sb = new StringBuilder();
         _sb.Append("本郵件為電子表單系統自動通知，請勿回覆，謝謝!<br>");

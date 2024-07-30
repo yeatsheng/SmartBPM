@@ -2,10 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection.Emit;
 using System.Web;
 using System.Windows.Forms;
+using System.Xml;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
@@ -66,7 +69,7 @@ public class FRM061Service
             return dt;
         }
     }
-    
+
     /// <summary>
     /// 取得階層主管所有簽核人員
     /// </summary>
@@ -116,35 +119,6 @@ public class FRM061Service
 
         return nextUsers;
     }
-    /// <summary>
-    /// 取得一般系統名稱的簽核層級
-    /// </summary>
-    /// <param name="formData">表單資料</param>
-    /// <returns>簽核層級</returns>
-    private string GetFRM029R1_BPChainID(Form029Data formData)
-    {
-        object result = null;
-        string sql = string.Format(@"
-            SELECT BPChainID FROM FRM029_R1 
-            WHERE Status = 'Y' AND CoCode='{0}' AND SystemId = '{1}' 
-            ORDER BY OrderNo ASC", formData.APP_EFORM_COMMON.Cocode, formData.FRM029.SystemId);
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            result = ee.ExecuteScalar(sql);
-
-            if (result == null)//特殊公司別找不到資料時，使用一般公司別的系統類別
-            {
-                sql = string.Format(@"
-                    SELECT BPChainID FROM FRM029_R1 
-                    WHERE Status = 'Y' AND CoCode='*' AND SystemId = '{0}' 
-                    ORDER BY OrderNo ASC", formData.FRM029.SystemId);
-                result = ee.ExecuteScalar(sql);
-            }
-        }
-
-        return result != null ? result.ToString() : string.Empty;
-    }
     public void UpdateDCD003(string pass, string cert_date, string cocode, string empno)
     {
         if (cert_date.Length > 0)
@@ -170,6 +144,28 @@ public class FRM061Service
             ee.Execute(sql, sqlParams);
         }
     }
+    public void UpdateHRM_Pass(string pass, string empno)
+    {
+        string url;
+        if (pass == "Y")
+        {            
+            url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=EmployeeStateId&val03={3}&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass, "EmployeeState2001");
+            //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=EmployeeStateId&val03={3}&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass, "EmployeeState2001");
+        }
+        else
+        {
+            url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass);
+            //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=LastModifiedDate&val01={1}&col02=pass&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), pass);
+        }
+        string result = CallWebService(url);
+    }
+    public void UpdateHRM_Extend(string pass, string cert_date, string empno)
+    {
+        string url;
+        url = string.Format("http://10.129.1.153/hrws/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
+        //url = string.Format("http://10.129.1.153/hrws_test/Efintegration.asmx/UpdateEmployee?EmpCode={0}&col01=pass&val01={1}&col02=IntendTransformDate&val02={2}&col03=&val03=&col04=&val04=&col05=&val05=&col06=&val06=&col07=&val07=&col08=&val08=&col09=&val09=&col10=&val10=&col11=&val11=&col12=&val12=&col13=&val13=&col14=&val14=&col15=&val15=&col16=&val16=&col17=&val17=&col18=&val18=&col19=&val19=&col20=&val20=", empno, pass, cert_date);
+        string result = CallWebService(url);
+    }
     public string ReportToPreSigner(Form061Data formData)
     {
         var reporttopresigner = "";
@@ -181,5 +177,67 @@ public class FRM061Service
                 reporttopresigner = stationDSigners[i - 1];
         }
         return reporttopresigner;
+    }
+    private string CallWebService(string url)
+    {
+        //呼叫WebService的REQUEST
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+
+        request.Method = "GET";
+        request.Accept = "application/json";
+
+        HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+        StreamReader reader = new StreamReader(response.GetResponseStream());
+        string output = reader.ReadToEnd();
+
+        DataSet resultDataSet = ConvertXmlToDataSet(output);
+        string result = "";
+        DataTable dataTable = new DataTable();
+        if (resultDataSet.Tables.Count != 0)
+        {
+            DataTable resultDataTable = resultDataSet.Tables[0];
+            if (resultDataTable.Rows.Count == 2)
+            {
+                if (resultDataTable.Rows[0][0].ToString().Equals("Y"))
+                {
+                    result = resultDataTable.Rows[0][0].ToString();
+                }
+                else
+                {
+                    result = "N";
+                }
+            }
+        }
+
+        reader.Close();
+        response.Close();
+
+        return result;
+    }
+    private DataSet ConvertXmlToDataSet(string xmlString)
+    {
+        DataSet ds = new DataSet();
+
+        try
+        {
+            XmlDocument dom = new XmlDocument();
+            dom.LoadXml(xmlString);
+
+            XmlReader xmlreader = XmlReader.Create(new System.IO.StringReader(dom.InnerXml));
+            ds.ReadXml(xmlreader);
+        }
+        catch (Exception ex)
+        {
+        }
+        return ds;
+    }
+    public List<string> GetCocodeUseHRM()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select Cocode from FRM061_R4";
+            return ee.Query<string>(sql, null).ToList();
+            //return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
+        }
     }
 }
