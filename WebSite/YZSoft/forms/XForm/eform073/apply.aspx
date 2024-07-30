@@ -63,7 +63,7 @@
         lblProductName.XDataBind = lblProductName.GetBPMBindingString(d1Table);
         lblProductPrice.XDataBind = lblProductPrice.GetBPMBindingString(d1Table);
         txtPurchasetAmount.XDataBind = txtPurchasetAmount.GetBPMBindingString(d1Table);
-        lblPurchasetTotal.XDataBind = lblPurchasetTotal.GetBPMBindingString(d1Table);
+        hidPurchasetTotal.XDataBind = hidPurchasetTotal.GetBPMBindingString(d1Table);
        // hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
 
         //單頭資料初始
@@ -156,7 +156,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?2024433232233"></script>
+    <script src="../../scripts/eForm/eform073.js?20240730"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -291,7 +291,7 @@
                                  <td class="TBborder col-2 align-middle">
                                     
                                           <aspxform:XLabel ID="lblPurchasetTotal" name="PurchasetTotal" runat="server"></aspxform:XLabel>
-                                   
+                                   <aspxform:XTextBox ID="hidPurchasetTotal" name="hidPurchasetTotal" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                  </td>
                             </tr>
                         </tbody>

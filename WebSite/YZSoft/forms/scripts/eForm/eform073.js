@@ -78,18 +78,6 @@ function validationD1(data) {
 }
 
 
-function formatInputDate(date) {
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
-
-    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
-}
-function GetFormatDate(val, stre, el) {
-    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
-    return false;
-}
-
 function ApplyShowUI() {
     debugger;
     if ($("#hidEffectDate input").val() == "") {
@@ -185,7 +173,8 @@ function CalItemCost(val, str, el) {
     var ProductPrice = $("div[name=ProductPrice] span");//單價
     var PurchasetAmount = $("div[name=PurchasetAmount] input");//數量
     var PurchasetTotal = $("div[name=PurchasetTotal] span");//金額
-    
+    var HidPurchasetTotal = $("div[name=hidPurchasetTotal] input");//金額
+
     var rows = ProductPrice.length;
     var Total = numeral(0);
     var SalarySupportTotal = numeral(0);
@@ -207,6 +196,7 @@ function CalItemCost(val, str, el) {
         var PurchasetAmountValue = Number(PurchasetAmount.eq(i).val());
         var ProductPriceValue = Number(ProductPrice.eq(i).text());
         PurchasetTotal.eq(i).text((ProductPriceValue * PurchasetAmountValue).toString());
+        HidPurchasetTotal.eq(i).val(PurchasetTotal.eq(i).text());
         Total.add(Number(PurchasetTotal.eq(i).text()));
     }
     PurchaseTotalAmount.text(Total.value());
@@ -227,8 +217,9 @@ function ApplyHandle(tempData,data) {
     }
     return true;
 }
-function ApproveHandle(tempData) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApproveHandle', tempData['FormData']);
+function ApproveHandle(CoCode, FormInstID) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApproveHandle&CoCode=' + CoCode +'&FormInstID=' + FormInstID);
     if (resultData.UpdateDestination == "") {
         return false;
     }

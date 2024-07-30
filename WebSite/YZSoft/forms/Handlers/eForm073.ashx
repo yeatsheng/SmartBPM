@@ -67,9 +67,11 @@ public class eForm073 : YZServiceHandler
     public object ApproveHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form073Data>();
+
+        var CoCode = yzReq.GetString("CoCode");
+        var FormInstID = yzReq.GetString("FormInstID");
         var result = new FRM073DestinationUser();
-        result.UpdateDestination=_frmSrv.UpdateDataStation(formData);
+        result.UpdateDestination=_frmSrv.UpdateDataStation(CoCode,FormInstID);
 
         return result;
     }

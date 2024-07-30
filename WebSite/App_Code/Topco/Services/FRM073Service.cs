@@ -231,7 +231,7 @@ public class FRM073Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public string UpdateDataStation(Form073Data formData)
+    public string UpdateDataStation(string CoCode,string FormInstID)
     {
         DateTime now = DateTime.Now;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -239,7 +239,7 @@ public class FRM073Service
             try
             {               
                 ee.BeginTransaction();
-                var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FORMINSTID = formData.APP_EFORM_COMMON.FormInstID };
+                var sqlParams = new { CoCode = CoCode, FORMINSTID = FormInstID };
                 ee.Execute(string.Format(@"UPDATE TWF_TRANS SET STATUS = 'D' WHERE  FORMCOCODE = :CoCode AND FORMINSTID = :FORMINSTID AND STATUS <> 'D'"), sqlParams);
                 ee.Commit();
                 return "true";
@@ -247,7 +247,7 @@ public class FRM073Service
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("資料異動處置失敗,{0},{1}", FormInstID, ex.ToString()));
                 return string.Empty;
             }
         }
