@@ -709,62 +709,62 @@ function atcSalesValueChange(e, row, text) {
     }
 }
 //區塊2
-function ContractDemandChange(val, str, el) {
-    debugger;
-    $("#DemandFarther1").addClass("d-none");
-    $("#DemandFarther2").addClass("d-none");
-    $("#txtContractDemandRemark input").val('');
-    for (var i = 1; i <= 3; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            if (i == 1) {
-                $("input[name='rdoContractDemandOption2']").prop('checked', false);
-                $("input[name='rdoContractDemandOption3']").prop('checked', false);
-                $("#DemandFarther1").removeClass("d-none");
-                $("#lblContractDemandRemark1").removeClass("d-none");
-                $("#lblContractDemandRemark2").addClass("d-none");
-                $("#hidContractDemand input").val('1');
-            }
-            if (i == 2) {
-                $("input[name='rdoContractDemandOption1']").prop('checked', false);
-                $("input[name='rdoContractDemandOption3']").prop('checked', false);
-                $("#DemandFarther1").removeClass("d-none");
-                $("#DemandFarther2").removeClass("d-none");
-                $("#lblContractDemandRemark1").removeClass("d-none");
-                $("#lblContractDemandRemark2").addClass("d-none");
-                $("#hidContractDemand input").val('2');
-            }
-            if (i == 3) {
-                $("input[name='rdoContractDemandOption1']").prop('checked', false);
-                $("input[name='rdoContractDemandOption2']").prop('checked', false);
-                $("#DemandFarther1").removeClass("d-none");
-                $("#lblContractDemandRemark1").addClass("d-none");
-                $("#lblContractDemandRemark2").removeClass("d-none");
-                $("#hidContractDemand input").val('3');
-            }
-            break;
-        }
-    }
-}
-function SupplierCSRChange(val, str, el) {
-    debugger;
-    $("#CSRFarther1").addClass("d-none");
-    $("#CSRFarther2").addClass("d-none");
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            if (i == 1) {
-                $("input[name='rdoSupplierCSR2']").prop('checked', false);
-                $("#CSRFarther1").removeClass("d-none");
-                $("#hidSupplierCSR input").val('1');               
-            }
-            if (i == 2) {
-                $("input[name='rdoSupplierCSR1']").prop('checked', false);
-                $("#CSRFarther2").removeClass("d-none");
-                $("#hidSupplierCSR input").val('2');
-            }
-            break;
-        }
-    }
-}
+//function ContractDemandChange(val, str, el) {
+//    debugger;
+//    $("#DemandFarther1").addClass("d-none");
+//    $("#DemandFarther2").addClass("d-none");
+//    $("#txtContractDemandRemark input").val('');
+//    for (var i = 1; i <= 3; i++) {
+//        if (val.indexOf(i.toString()) >= 0) {
+//            if (i == 1) {
+//                $("input[name='rdoContractDemandOption2']").prop('checked', false);
+//                $("input[name='rdoContractDemandOption3']").prop('checked', false);
+//                $("#DemandFarther1").removeClass("d-none");
+//                $("#lblContractDemandRemark1").removeClass("d-none");
+//                $("#lblContractDemandRemark2").addClass("d-none");
+//                $("#hidContractDemand input").val('1');
+//            }
+//            if (i == 2) {
+//                $("input[name='rdoContractDemandOption1']").prop('checked', false);
+//                $("input[name='rdoContractDemandOption3']").prop('checked', false);
+//                $("#DemandFarther1").removeClass("d-none");
+//                $("#DemandFarther2").removeClass("d-none");
+//                $("#lblContractDemandRemark1").removeClass("d-none");
+//                $("#lblContractDemandRemark2").addClass("d-none");
+//                $("#hidContractDemand input").val('2');
+//            }
+//            if (i == 3) {
+//                $("input[name='rdoContractDemandOption1']").prop('checked', false);
+//                $("input[name='rdoContractDemandOption2']").prop('checked', false);
+//                $("#DemandFarther1").removeClass("d-none");
+//                $("#lblContractDemandRemark1").addClass("d-none");
+//                $("#lblContractDemandRemark2").removeClass("d-none");
+//                $("#hidContractDemand input").val('3');
+//            }
+//            break;
+//        }
+//    }
+//}
+//function SupplierCSRChange(val, str, el) {
+//    debugger;
+//    $("#CSRFarther1").addClass("d-none");
+//    $("#CSRFarther2").addClass("d-none");
+//    for (var i = 1; i <= 2; i++) {
+//        if (val.indexOf(i.toString()) >= 0) {
+//            if (i == 1) {
+//                $("input[name='rdoSupplierCSR2']").prop('checked', false);
+//                $("#CSRFarther1").removeClass("d-none");
+//                $("#hidSupplierCSR input").val('1');               
+//            }
+//            if (i == 2) {
+//                $("input[name='rdoSupplierCSR1']").prop('checked', false);
+//                $("#CSRFarther2").removeClass("d-none");
+//                $("#hidSupplierCSR input").val('2');
+//            }
+//            break;
+//        }
+//    }
+//}
 
 
 

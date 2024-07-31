@@ -62,13 +62,20 @@
         //lblContractDemandRemark1.InnerText = PageLangs.Get("eform175_illustrate", "合約性質說明");
         //lblContractDemandRemark2.InnerText = PageLangs.Get("eform175_illustrate", "原因說明");
         //lblContractDemandRemark3.InnerText = PageLangs.Get("eform175_illustrate", "(合約性質 e.g. 採購合約、代理合約、保密協定NDA、合作備忘錄MOU、誠信交易聲明書)");
-        lblSupplierCSRTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商『企業社會責任CSR』相關策略導入");
-        rdoSupplierCSR1.Text = PageLangs.Get("eform175_ApplyType1", "是");
-        rdoSupplierCSR2.Text = PageLangs.Get("eform175_ApplyType2", "否");
-        lblCSRfarther1.InnerText = PageLangs.Get("eform175_ApplyType1", "請提供");
-        lblCSRfarther2.InnerText = PageLangs.Get("eform175_ApplyType1", "(網址，或相關訊息於附加檔案中新增)");
-        lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "請回簽『企業社會責任宣言』(CSR宣言簽回並於附加檔案中新增)");
-        lblCSRfarther4.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言 下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
+        lblESGTitle1.InnerText = PageLangs.Get("eform175_ApplyType1", "ESG永續作業");
+        lblESGTitle2.InnerText = PageLangs.Get("eform175_ApplyType1", "擇一提供即可");
+        chkESGItem1.InnerText = PageLangs.Get("eform175_ApplyType1", "公開永續報告書，網址");
+        chkESGItem2.InnerText = PageLangs.Get("eform175_ApplyType1", "導入企業社會責任，網址");
+        chkESGItem3.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言回簽");
+        lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
+
+        //lblSupplierCSRTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商『企業社會責任CSR』相關策略導入");
+        //rdoSupplierCSR1.Text = PageLangs.Get("eform175_ApplyType1", "是");
+        //rdoSupplierCSR2.Text = PageLangs.Get("eform175_ApplyType2", "否");
+        //lblCSRfarther1.InnerText = PageLangs.Get("eform175_ApplyType1", "請提供");
+        //lblCSRfarther2.InnerText = PageLangs.Get("eform175_ApplyType1", "(網址，或相關訊息於附加檔案中新增)");
+        //lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "請回簽『企業社會責任宣言』(CSR宣言簽回並於附加檔案中新增)");
+
         #endregion
         #region 階段3(品管中心)
         lblTitle3.InnerText = PageLangs.Get("eform175_Purpose", "階段3(品管中心)");
@@ -84,25 +91,40 @@
         #endregion
         #region 階段5(品管中心)
         lblTitle5.InnerText = PageLangs.Get("eform175_Purpose", "階段5(品管中心)");
-        lblInfoOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "資訊通知");
-        rdoInfoOption1.Text = PageLangs.Get("eform175_ApplyType1", "無");
-        rdoInfoOption2.Text = PageLangs.Get("eform175_ApplyType2", "評估資訊通知相關單位");
+        lblEvalResultsTitle.InnerText = PageLangs.Get("eform175_illustrate", "評鑑結果及說明");
+        lblESGTextTitle.InnerText = PageLangs.Get("eform175_illustrate", "ESG文件");
+        rdoESGText1.Text = PageLangs.Get("eform175_ApplyType1", "永續報告書");
+        rdoESGText2.Text = PageLangs.Get("eform175_ApplyType2", "導入CSR");
+        rdoESGText3.Text = PageLangs.Get("eform175_ApplyType1", "CSR宣言回簽");
+        rdoESGText4.Text = PageLangs.Get("eform175_ApplyType2", "後補");
+        rdoESGText5.Text = PageLangs.Get("eform175_ApplyType1", "不提供 ");
+        lblVerificationTextTitle.InnerText = PageLangs.Get("eform175_illustrate", "驗證文件");
+        rdoVerificationText1.Text = PageLangs.Get("eform175_ApplyType2", "ISO9001/IATF 16949");
+        rdoVerificationText2.Text = PageLangs.Get("eform175_ApplyType2", "ISO14001");
+        rdoVerificationText3.Text = PageLangs.Get("eform175_ApplyType2", "ISO45001");
+        rdoVerificationText4.Text = PageLangs.Get("eform175_ApplyType2", "其他說明");
+        lblBusinessTypeTitle.InnerText = PageLangs.Get("eform175_illustrate", "營業型態");
+        rdoBusinessType1.Text = PageLangs.Get("eform175_ApplyType2", "製造商");
+        rdoBusinessType2.Text = PageLangs.Get("eform175_ApplyType2", "代理商");
+        rdoBusinessType3.Text = PageLangs.Get("eform175_ApplyType2", "貿易商/經銷商");
+        rdoBusinessType4.Text = PageLangs.Get("eform175_ApplyType2", "其他說明");
+        lblAdditionalRemarkTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充說明");
         #endregion
         #region 階段6(品管中心)
-        lblTitle6.InnerText = PageLangs.Get("eform175_Purpose", "階段6(品管中心)");
-        lblTitle6_1.InnerText = PageLangs.Get("eform175_Purpose", "評鑑結果及說明");
-        lblEvalRecommendTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估建議");
-        lblAuditNeedTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核需求");
-        rdoAuditNeed1.Text = PageLangs.Get("eform175_ApplyType1", "有");
-        rdoAuditNeed2.Text = PageLangs.Get("eform175_ApplyType2", "無");
-        lblAuditMethodTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核方式");
-        rdoAuditMethod1.Text = PageLangs.Get("eform175_ApplyType1", "文件稽核");
-        rdoAuditMethod2.Text = PageLangs.Get("eform175_ApplyType2", "實地稽核");
-        lblAuditIntervalTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核期間");
-        rdoAuditInterval1.Text = PageLangs.Get("eform175_ApplyType1", "每季");
-        rdoAuditInterval2.Text = PageLangs.Get("eform175_ApplyType2", "半年");
-        rdoAuditInterval3.Text = PageLangs.Get("eform175_ApplyType1", "一年");
-        rdoAuditInterval4.Text = PageLangs.Get("eform175_ApplyType2", "不定期稽核");
+        //lblTitle6.InnerText = PageLangs.Get("eform175_Purpose", "階段6(品管中心)");
+        //lblTitle6_1.InnerText = PageLangs.Get("eform175_Purpose", "評鑑結果及說明");
+        //lblEvalRecommendTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估建議");
+        //lblAuditNeedTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核需求");
+        //rdoAuditNeed1.Text = PageLangs.Get("eform175_ApplyType1", "有");
+        //rdoAuditNeed2.Text = PageLangs.Get("eform175_ApplyType2", "無");
+        //lblAuditMethodTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核方式");
+        //rdoAuditMethod1.Text = PageLangs.Get("eform175_ApplyType1", "文件稽核");
+        //rdoAuditMethod2.Text = PageLangs.Get("eform175_ApplyType2", "實地稽核");
+        //lblAuditIntervalTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核期間");
+        //rdoAuditInterval1.Text = PageLangs.Get("eform175_ApplyType1", "每季");
+        //rdoAuditInterval2.Text = PageLangs.Get("eform175_ApplyType2", "半年");
+        //rdoAuditInterval3.Text = PageLangs.Get("eform175_ApplyType1", "一年");
+        //rdoAuditInterval4.Text = PageLangs.Get("eform175_ApplyType2", "不定期稽核");
         #endregion
 
         ////資料綁定
@@ -170,10 +192,10 @@
         //hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
         //txtContractDemandRemark.XDataBind = txtContractDemandRemark.GetBPMBindingString(masterTable);
         //--供應商『企業社會責任CSR』相關策略導入
-        rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
-        rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
-        hidSupplierCSR.XDataBind= hidSupplierCSR.GetBPMBindingString(masterTable);
-        txtSupplierCSRRemark.XDataBind= txtSupplierCSRRemark.GetBPMBindingString(masterTable);
+        //rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
+        //rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
+        //hidSupplierCSR.XDataBind= hidSupplierCSR.GetBPMBindingString(masterTable);
+        //txtSupplierCSRRemark.XDataBind= txtSupplierCSRRemark.GetBPMBindingString(masterTable);
         #endregion
 
         ////偵測動作
@@ -196,8 +218,8 @@
         //hidContractDemandOption2.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption2.XDataBind);
         //hidContractDemandOption3.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption3.XDataBind);
         //--供應商『企業社會責任CSR』相關策略導入
-        hidSupplierCSR1.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR1.XDataBind);
-        hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
+        // hidSupplierCSR1.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR1.XDataBind);
+        // hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
         #endregion
 
         ChkBind(srv);//補充評估文件資料綁定
@@ -242,7 +264,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?2024404453445351445444454242322323334333454554754334444147"></script>
+    <script src="../../scripts/eForm/eform175.js?20244044"></script>
 
     <style>
         .radio-group {
@@ -495,33 +517,26 @@
                            <label id="lblESGTitle2" runat="server" class="font-red"/>
                            </div>
                        </div>
-                       <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                       <div class="col-10 ContentB BrText AlignL">
+                           <div class="col-12 tr-box AlignL">                                 
+                                 <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1"/>
+                                 <label for="chkESG1" id="chkESGItem1" runat="server"></label>
+                                    <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                            </div>
+                            <div class="col-12 tr-box AlignL">                                 
+                               <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                               <label for="chkESG2" id="chkESGItem2" runat="server"></label>
+                                <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                          </div>
+                            <div class="col-12 tr-box AlignL">                                 
+                               <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                               <label for="chkESG3" id="chkESGItem3" runat="server"></label><br />
+                          </div>
+                            <div id="CSRFarther3"  class="col-12 tr-box AlignL">
+                               <label id="lblCSRfarther3" runat="server" class="font-red"/>
+                         </div>
                        </div>
                         </div>
-                   <%-- <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <span class="font-red"></span>
-                            <label id="lblSupplierCSRTitle" runat="server" />
-                        </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                             <div class="col-12 tr-box">
-                                  <aspxform:XRadioButton ID="rdoSupplierCSR1" runat="server" />&nbsp;
-                                  <aspxform:XRadioButton ID="rdoSupplierCSR2" runat="server" />                             
-                             </div>
-                             <div id="CSRFarther1" class="col-12 tr-box AlignL d-none">                                
-                                      <label id="lblCSRfarther1" runat="server" />&nbsp;&nbsp;
-                                     <aspxform:XTextBox ID="txtSupplierCSRRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />&nbsp;
-                                      <label id="lblCSRfarther2" runat="server" />
-                               </div>
-                                 <div id="CSRFarther2"  class="col-12 tr-box AlignL d-none">
-                                     <label id="lblCSRfarther3" runat="server" />                                 
-                                </div>
-                                <div id="CSRFarther3"  class="col-12 tr-box AlignL">
-                                      <label id="lblCSRfarther4" runat="server" class="font-red"/>
-                                </div>
-                        </div>
-                    </div>--%>
 
                       <!-- 階段3 -->
                     <div class="row TBborder mt-4">
@@ -566,7 +581,8 @@
                             <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
                         </div>
                     </div>
-                      <!-- 階段4 -->
+
+                    <!-- 階段4 -->
                      <div class="row TBborder mt-4">
                          <div class="col-12 Title bg-gray">
                              <label id="lblTitle4" runat="server" />
@@ -589,68 +605,47 @@
                          </div>
                      </div>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblInfoOptionTitle" runat="server" />
+                       
 
-                        </div>
-                        <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoInfoOption1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                            <aspxform:XRadioButton ID="rdoInfoOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
-                      <!-- 階段6 -->
-                    <div class="row TBborder mt-4">
-                        <div class="col-12 Title bg-gray">
-                            <label id="lblTitle6" runat="server" />
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-12 Title bg-gray">
-                            <label id="lblTitle6_1" runat="server" />
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblEvalRecommendTitle" runat="server" />
+                         <div class="row TBborder">
+                                 <div class="col-2 Title bg-gray">
+                                     <label id="lblEvalResultsTitle" runat="server" />
 
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEvalRecommend" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblAuditNeedTitle" runat="server" />
+                                 </div>
+                                  <div class="col-10 ContentB BrText AlignL">
+                                      <div class="col-12 tr-box AlignL"> 
+                                              <label id="lblESGTextTitle" runat="server" />：
+                                            <aspxform:XRadioButton ID="rdoESGText1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                       </div>
+                                       <div class="col-12 tr-box AlignL">
+                                              <label id="lblVerificationTextTitle" runat="server" />：
+                                            <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                       </div>
+                                        <div class="col-12 tr-box AlignL">
+                                             <label id="lblBusinessTypeTitle" runat="server" />：
+                                           <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                      </div>
+                                        <div class="col-12 tr-box AlignL">
+                                               <label id="lblAdditionalRemarkTitle" runat="server" />：
+                                                <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                                        </div>
+                                 </div>
 
-                        </div>
-                        <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoAuditNeed1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                             <aspxform:XRadioButton ID="rdoAuditNeed2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                         <div class="col-2 Title bg-gray">
-                             <label id="lblAuditMethodTitle" runat="server" />
 
-                         </div>
-                         <div class="col-10 ContentB align-items-center">
-                             <aspxform:XRadioButton ID="rdoAuditMethod1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                             <aspxform:XRadioButton ID="rdoAuditMethod2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                         </div>
+
+                    </div>
                      </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblAuditIntervalTitle" runat="server" />
-
-                        </div>
-                        <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoAuditInterval1" runat="server"  DisableExpress="Global.StepName == '開始'" />&nbsp;
-                            <aspxform:XRadioButton ID="rdoAuditInterval2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                            <aspxform:XRadioButton ID="rdoAuditInterval3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                            <aspxform:XRadioButton ID="rdoAuditInterval4" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
-
+                    
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -662,11 +657,7 @@
                     <aspxform:XTextBox ID="hidTradeOnceOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidTradeOnceOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                   
-                    
-                     <aspxform:XTextBox ID="hidSupplierCSR" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidSupplierCSR1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidSupplierCSR2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                  
                      <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidEvalCate3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
