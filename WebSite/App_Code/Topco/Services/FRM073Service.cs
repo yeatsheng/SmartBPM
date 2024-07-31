@@ -56,7 +56,7 @@ public class FRM073Service
             var sqlType = string.Format(@"SELECT DATA_TYPE FROM TWF_BUGT_TYPE  WHERE YY = :ym AND COCODE =:cocode AND BUGT_TYPE = 'A' AND DATA_TYPE LIKE 'D%' ORDER BY DATA_TYPE");
             var sqlTypeParams = new { cocode = cocode, ym = DateTime.Now.ToString("yyyy") };
             dtType=ff.ExecuteDataTable(sqlType, sqlTypeParams);
-            //string Data_Type = "";
+
             if(dtType.Rows.Count > 0)
             {
                 var TypeTemp = "";

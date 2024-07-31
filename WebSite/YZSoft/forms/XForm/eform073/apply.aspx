@@ -64,7 +64,6 @@
         lblProductPrice.XDataBind = lblProductPrice.GetBPMBindingString(d1Table);
         txtPurchasetAmount.XDataBind = txtPurchasetAmount.GetBPMBindingString(d1Table);
         hidPurchasetTotal.XDataBind = hidPurchasetTotal.GetBPMBindingString(d1Table);
-       // hid2PurchasetAmount.XDataBind = hid2PurchasetAmount.GetBPMBindingString(d1Table);
 
         //單頭資料初始
         if (formData==null)
@@ -156,7 +155,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?20240730"></script>
+    <script src="../../scripts/eForm/eform073.js?20240731"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -338,12 +337,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            return applyDoTransaction(data,0);
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data,1);
+            return applyDoTransaction(data);
 		}
         TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件 

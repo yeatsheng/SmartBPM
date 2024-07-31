@@ -1,47 +1,15 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
-function applyDoTransaction(data,state) {
-    debugger;
+function applyDoTransaction(data) {
 
     if (!validationD1(data)) return false;
 
-    TOPCO.tempData = data;
-    if (state == 0) {
-        return true;
-    }
-    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=DoTransaction', data['FormData']);
-
-    if (resultData == null) {
-        return false;
-    }
-
-    //將要寫入的資料補充進去
-    for (let i = 0; i < Object.keys(resultData).length; i++) {
-        var key = Object.keys(resultData)[i];
-        var val = resultData[key];
-        if (val != null) {
-            TOPCO.setFormValue('FRM073', key, val);
-        }
-    }
+    TOPCO.tempData = data;   
 
     return true;
 }
 function approveDoTransaction(data) {
 
     TOPCO.tempData = data;
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=DoTransaction', data['FormData']);
-
-    if (resultData == null) {
-        return false;
-    }
-    //將要寫入的資料補充進去
-    for (let i = 0; i < Object.keys(resultData).length; i++) {
-        var key = Object.keys(resultData)[i];
-        var val = resultData[key];
-        if (val != null) {
-            TOPCO.setFormValue('FRM073', key, val);
-        }
-    }
 
     return true;
 }
@@ -79,7 +47,7 @@ function validationD1(data) {
 
 
 function ApplyShowUI() {
-    debugger;
+
     if ($("#hidEffectDate input").val() == "") {
         $("#hidEffectDate input").val($("#lblEffectDateTemp span")[0].innerText);
     }
@@ -100,7 +68,7 @@ function ApplyShowUI() {
 }
 
 function ApproveShowUI() {
-    debugger;
+
     $("#lblEffectDateTemp span")[0].innerText = $("#hidEffectDate input").val();
 
     var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
@@ -116,7 +84,6 @@ function ApproveShowUI() {
 }
 
 function Data_TypeValueChange(val, e, target) {
-    debugger;
     var PurchaseTotalAmount = $("#lblPurchaseTotalAmount span");//總購買金額
     var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
     var SalarySupport = $("#lblSalarySupport span");//薪資扣款金額
@@ -143,7 +110,6 @@ function Data_TypeValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').text();
 }
 function InitData_Type() {
-    debugger;
     if (agent.FormTablesByName['FRM073_D1'].Rows.length <= 0) {
         let ProductInfo = {
             cocode: $("#uceFormHeader_hidCoCode input").val(),
@@ -164,8 +130,6 @@ function InitData_Type() {
    
 }
 function CalItemCost(val, str, el) {
-    debugger;
-    
     var PurchaseTotalAmount = $("#lblPurchaseTotalAmount span");//總購買金額
     var SubsidySupport = $("#lblSubsidySupport span");//福利金補助金額
     var AmountRemain = $("#lblAmountRemain span");//年度剩餘額度
@@ -209,7 +173,6 @@ function CalItemCost(val, str, el) {
     SalarySupport.text(SalarySupportTotal.value());
 }
 function ApplyHandle(tempData,data) {
-    debugger;
     tempData['FormData'].APP_EFORM_COMMON.FormInstID = data.SN;
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApplyHandle', tempData['FormData']);
     if (resultData.SetDestination == "") {
@@ -218,7 +181,6 @@ function ApplyHandle(tempData,data) {
     return true;
 }
 function ApproveHandle(CoCode, FormInstID) {
-    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm073.ashx?method=ApproveHandle&CoCode=' + CoCode +'&FormInstID=' + FormInstID);
     if (resultData.UpdateDestination == "") {
         return false;
