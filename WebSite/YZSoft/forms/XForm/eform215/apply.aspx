@@ -504,9 +504,9 @@
                     D1Error1Value: '<%= PageLangs.Get("eform215_validate_D1Error1Value", "請新增需申請的兒童資料！") %>',
 
                 };
-                $('#txtYM input').val(moment().format('YYYYMM'));
 
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) {
+                    $('#txtYM input').val(moment().format('YYYYMM'));
                     agent.findGridFromTableName('', 'FRM215_D1').clearBlocks();//清除BPM預設一筆空白問題
                 }
                 setValueDetail()

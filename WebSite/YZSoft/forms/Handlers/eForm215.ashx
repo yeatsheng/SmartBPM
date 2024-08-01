@@ -57,7 +57,7 @@ public class eForm215 : YZServiceHandler
     }
 
     #region UI Data
-     
+
     /// <summary>
     ///  FINISH關卡更新資料處理
     /// </summary>
@@ -122,8 +122,8 @@ public class eForm215 : YZServiceHandler
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form215Data>();
-        //var result = _frmSrv.GetWS(formData, LoginUser);
-        var result = _frmSrv.GetSubTotalData1(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
+        //var result = _frmSrv.GetWS3(formData, LoginUser);
+        var result = _frmSrv.GetSubTotalData1(formData, LoginUser, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
         return result;
 
     }

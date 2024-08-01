@@ -198,12 +198,12 @@ function validationByAddD1Row(data) {
 function FinishHandle(d, topcoData) {
     if (['H', 'H01', 'A'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {//2024 test
         //var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
-        var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetWS1', topcoData['FormData']);
+        var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetWS', topcoData['FormData']);
         console.log(data);
-        if (data.length == 0) return false;
-        if (data[0] == "N") {
-            alert(data[1]); return false;
-        }
+        //if (data.length == 0) return false;
+        //if (data[0] == "N") {
+        //    alert(data[1]); return false;
+        //}
     }
      
     //return data.checkType;
