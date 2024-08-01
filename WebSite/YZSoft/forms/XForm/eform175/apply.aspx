@@ -67,7 +67,7 @@
         chkESGItem1.InnerText = PageLangs.Get("eform175_ApplyType1", "公開永續報告書，網址");
         chkESGItem2.InnerText = PageLangs.Get("eform175_ApplyType1", "導入企業社會責任，網址");
         chkESGItem3.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言回簽");
-        lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
+        lblESGfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
 
         //lblSupplierCSRTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商『企業社會責任CSR』相關策略導入");
         //rdoSupplierCSR1.Text = PageLangs.Get("eform175_ApplyType1", "是");
@@ -162,6 +162,8 @@
         atcSalesEmpno.XDataBindValue = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpno");
         hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
         hidSalesDeptName.XDataBind = hidSalesDeptName.GetBPMBindingString(masterTable);
+
+        hidSalesEmpName.XDataBind = hidSalesEmpName.GetBPMBindingString(masterTable);
         #endregion
         #region 階段2
         //--供應商名稱
@@ -185,6 +187,8 @@
         txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
         //--交易流程
         txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
+         //--ESG永續作業
+         hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
         //--合約需求
         //rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
         //rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
@@ -264,7 +268,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20244044"></script>
+    <script src="../../scripts/eForm/eform175.js?20243434234333022322434"></script>
 
     <style>
         .radio-group {
@@ -533,11 +537,12 @@
                                <label for="chkESG3" id="chkESGItem3" runat="server"></label><br />
                           </div>
                             <div id="CSRFarther3"  class="col-12 tr-box AlignL">
-                               <label id="lblCSRfarther3" runat="server" class="font-red"/>
+                               <label id="lblESGfarther3" runat="server" class="font-red"/>
                          </div>
+                            <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                        </div>
                         </div>
-
+                    
                       <!-- 階段3 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
@@ -637,7 +642,7 @@
                                       </div>
                                         <div class="col-12 tr-box AlignL">
                                                <label id="lblAdditionalRemarkTitle" runat="server" />：
-                                                <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                                                <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
                                         </div>
                                  </div>
 
@@ -646,6 +651,7 @@
                     </div>
                      </div>
                     
+                    <aspxform:XTextBox ID="hidSalesEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -696,6 +702,7 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApplyShowUI();
             TOPCO.lockRejectForm();
         });
             validateMsg = {
@@ -715,8 +722,8 @@
                 NoProductFeatureValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品特性為必填！") %>',
                 NoTargetCustomersValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
                 NoTradingPatternValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","交易流程為必填！") %>',
-                NoContractDemandValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","合約需求為必填！") %>',
-                NoSupplierCSRValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商『企業社會責任CSR』相關策略導入為必填！") %>',
+               
+                NoESGValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","ESG永續作業擇一提供即可為必填！") %>',
          };
         </script>
     </form>
