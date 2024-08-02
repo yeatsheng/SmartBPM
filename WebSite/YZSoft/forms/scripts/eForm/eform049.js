@@ -68,10 +68,10 @@ function applyDoTransaction(data) {
 
                 var titleFolioAll = "";
                 var titleFolio = valueText["titleFolioText"];
-                TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
                 var ChangeEmpNameVal = frm049['ChangeEmpName'];
                 var OutCocodeNameVal = frm049['OutCocodeName'];
-                titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal ;
+                titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal;
+                TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
 
                 setValue();
             } catch (e) {
