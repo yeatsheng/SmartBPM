@@ -86,7 +86,7 @@ public class WSHelperV2
         catch (Exception ex)
         {
             type = false;
-            _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+            _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "GetSoapXMLV11", ex.ToString()));
         }
         return type;
     }
@@ -117,7 +117,7 @@ public class WSHelperV2
         catch (Exception ex)
         {
             type = false;
-            _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+            _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "GetSoapXMLV12", ex.ToString()));
         }
 
         return type;
@@ -171,18 +171,19 @@ public class WSHelperV2
                     {
                         //主要解析資料區塊
                         Dictionary<string, object> rootDic = new Dictionary<string, object>();
-                        ParseNode(resultNode, rootDic);
+                        type = ParseNode(resultNode, rootDic);
+                        if (!type) return false;
                         json = JsonConvert.SerializeObject(rootDic);
+                        type = true;
                         //主要解析資料區塊 End
                     }
                 }
             }
-            type = true;
         }
         catch (Exception ex)
         {
             type = false;
-            _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+            _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "ParseSOAPToJsonV11", ex.ToString()));
         }
 
         return type;
@@ -201,9 +202,7 @@ public class WSHelperV2
         json = string.Empty;
         try
         {
-            //result1 2024 test 測試
-          var  result1 = @"
-<?xml version=""1.0"" encoding=""utf-8""?>
+            result = @"<?xml version=""1.0"" encoding=""utf-8""?>
 <soap:Envelope xmlns:soap=""http://www.w3.org/2003/05/soap-envelope""
     xmlns:xsi=""http://www.w3.org/2001/XMLSchema-instance""
     xmlns:xsd=""http://www.w3.org/2001/XMLSchema"">
@@ -211,8 +210,35 @@ public class WSHelperV2
         <GetEmployeeDataResponse xmlns=""http://tempuri.org/"">
             <GetEmployeeDataResult>
                 <string>Y</string>
-                <string>&lt;Root&gt;&gt;&gt;&gt;
+                <string>&lt;Root&gt;
                     &lt;EmployeeData&gt;
+                    &lt;EmployeeId&gt;7188dc3f-30c7-4130-810c-9eeeec420b7d&lt;/EmployeeId&gt;
+                    &lt;EmployeeCode&gt;04930&lt;/EmployeeCode&gt;
+                    &lt;EmployeeName&gt;陳藝中&lt;/EmployeeName&gt;
+                    &lt;AgentId&gt;7d0613b0-a5a8-4afa-83da-ac8a153173d3&lt;/AgentId&gt;
+                    &lt;AgentCode&gt;04077&lt;/AgentCode&gt;
+                    &lt;AgentName&gt;林羽&lt;/AgentName&gt;
+                    &lt;DepartmentCode&gt;AXX00253&lt;/DepartmentCode&gt;
+                    &lt;DepartmentName&gt;專案系統部&lt;/DepartmentName&gt;
+                    &lt;CorporationId&gt;86aabe22-f9a8-479c-8276-c33cb071dcd1&lt;/CorporationId&gt;
+                    &lt;CorporationCode&gt;AXX&lt;/CorporationCode&gt;
+                    &lt;CorporationName&gt;崇越科技&lt;/CorporationName&gt;
+                    &lt;EmploymentDate&gt;2023/05/02&lt;/EmploymentDate&gt;
+                    &lt;SeniorityBeginDate&gt;2023/05/02&lt;/SeniorityBeginDate&gt;
+                    &lt;JobCode&gt;045&lt;/JobCode&gt;
+                    &lt;JobTitle&gt;工程師&lt;/JobTitle&gt;
+                    &lt;CostTypeId&gt;10302728bfe8ceb2e41cf81285ec805bae1f0&lt;/CostTypeId&gt;
+                    &lt;CostTypeName&gt;2:管理費用&lt;/CostTypeName&gt;
+                    &lt;adm_rank&gt;9&lt;/adm_rank&gt;
+                    &lt;EmployeeStateId&gt;EmployeeState2001&lt;/EmployeeStateId&gt;
+                    &lt;EmployeeStateTypeId&gt;EmployeeStateType_002&lt;/EmployeeStateTypeId&gt;
+                    &lt;Email&gt;astor.chen@topco-global.com&lt;/Email&gt;
+                    &lt;VerificationCodeSendMode&gt;1&lt;/VerificationCodeSendMode&gt;
+                    &lt;MobilePhone&gt;0918150590&lt;/MobilePhone&gt;
+                    &lt;Grade&gt;03&lt;/Grade&gt;
+                    &lt;IsSend&gt;false&lt;/IsSend&gt;
+                    &lt;/EmployeeData&gt;
+    &lt;EmployeeData&gt;
                     &lt;EmployeeId&gt;7188dc3f-30c7-4130-810c-9eeeec420b7d&lt;/EmployeeId&gt;
                     &lt;EmployeeCode&gt;04930&lt;/EmployeeCode&gt;
                     &lt;EmployeeName&gt;陳藝中&lt;/EmployeeName&gt;
@@ -243,9 +269,7 @@ public class WSHelperV2
             </GetEmployeeDataResult>
         </GetEmployeeDataResponse>
     </soap:Body>
-</soap:Envelope>
-";
-
+</soap:Envelope>";
             XmlDocument doc = new XmlDocument();
             doc.LoadXml(result);
 
@@ -275,7 +299,7 @@ public class WSHelperV2
         catch (Exception ex)
         {
             type = false;
-            _logSrv.Log(LogLevel.Warning, string.Format("{0}{1}{2}", FORM_Name, "：", ex.ToString()));
+            _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "ParseSOAPToJsonV12", ex.ToString()));
         }
 
         return type;

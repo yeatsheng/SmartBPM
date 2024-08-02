@@ -200,12 +200,18 @@ function FinishHandle(d, topcoData) {
         //var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
         var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetWS', topcoData['FormData']);
         console.log(data);
+        if (data == null) return false;
+        var dataCount = $.map(data, function (item) { return item['Code'] == 'Y' }).length;
+        if (dataCount > 0) {
+
+        }
+
         //if (data.length == 0) return false;
         //if (data[0] == "N") {
         //    alert(data[1]); return false;
         //}
     }
-     
+
     //return data.checkType;
     return false;//2024 test
 }
