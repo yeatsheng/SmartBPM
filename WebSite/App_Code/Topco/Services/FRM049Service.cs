@@ -38,65 +38,65 @@ public class FRM049Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationB(Form049Data formData, UserInfoModel loginUser)
-    {
-        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); // 集董
-        var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"); // 執行長
-        var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"); // 董事長
-
-        var nextUsers = GetB_Data(formData);
-        var Bdata = nextUsers.Split(';').ToList();
-        List<string> stationDSigners = GetD_Data(formData, loginUser).Split(';').ToList();
-        var gotoCList = new List<string> { ceo, chairman, groupChairman };
-
-        // 檢查是否有簽核者在 gotoCList 中，將其移至 DestinationUserD，並從 Bdata 中移除
-        List<string> destinationUserD = Bdata.Where(user => gotoCList.Contains(user)).ToList();
-        Bdata = Bdata.Except(destinationUserD).ToList();
-
-        // 將移入部門的會簽人員排除
-        List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
-        Bdata = Bdata.Except(stationCSigners).ToList();
-
-        // 如果 stationDSigners 中的第一位簽核者是 groupChairman，且 Cdata 中沒有任何簽核者，將 Bdata 的最後一位簽核者移到階層主管簽核
-        if (!stationCSigners.Any() && stationDSigners[0].Contains(groupChairman))
-        {
-            if (Bdata.Any())
-            {
-                Bdata.RemoveAt(Bdata.Count - 1);
-            }
-        }
-
-        // 將集董放置為最後一位簽核者
-        if (stationDSigners.Contains(groupChairman))
-        {
-            stationDSigners.Remove(groupChairman);
-            stationDSigners.Add(groupChairman);
-        }
-
-        // 最後更新 nextUsers
-        nextUsers = string.Join(";", Bdata);
-
-        return nextUsers;
-    }
-
-
-
-
     //public string GetAllUsersInStationB(Form049Data formData, UserInfoModel loginUser)
     //{
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); // 集董
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"); // 執行長
+    //    var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"); // 董事長
+
     //    var nextUsers = GetB_Data(formData);
     //    var Bdata = nextUsers.Split(';').ToList();
-    //    var Cdata = nextUsers.Split(';').ToList();
     //    List<string> stationDSigners = GetD_Data(formData, loginUser).Split(';').ToList();
-    //    //移入部門關卡無簽核人，階層主管第一位簽核人是集董，則將移出部門關卡最後一位簽核人移至階層主管關卡簽核
-    //    if (!Cdata.Any() && stationDSigners[0].Contains(groupChairman))
+    //    var gotoCList = new List<string> { ceo, chairman, groupChairman };
+
+    //    // 檢查是否有簽核者在 gotoCList 中，將其移至 DestinationUserD，並從 Bdata 中移除
+    //    List<string> destinationUserD = Bdata.Where(user => gotoCList.Contains(user)).ToList();
+    //    Bdata = Bdata.Except(destinationUserD).ToList();
+
+    //    // 將移入部門的會簽人員排除
+    //    List<string> stationCSigners = GetC_Data(formData).Split(';').ToList();
+    //    Bdata = Bdata.Except(stationCSigners).ToList();
+
+    //    // 如果 stationDSigners 中的第一位簽核者是 groupChairman，且 Cdata 中沒有任何簽核者，將 Bdata 的最後一位簽核者移到階層主管簽核
+    //    if (!stationCSigners.Any() && stationDSigners[0].Contains(groupChairman))
     //    {
-    //        List<string> filtered = Bdata.Take(Bdata.Count() - 1).ToList();
-    //        nextUsers = string.Join(";", filtered);
+    //        if (Bdata.Any())
+    //        {
+    //            Bdata.RemoveAt(Bdata.Count - 1);
+    //        }
     //    }
+
+    //    // 將集董放置為最後一位簽核者
+    //    if (stationDSigners.Contains(groupChairman))
+    //    {
+    //        stationDSigners.Remove(groupChairman);
+    //        stationDSigners.Add(groupChairman);
+    //    }
+
+    //    // 最後更新 nextUsers
+    //    nextUsers = string.Join(";", Bdata);
+
     //    return nextUsers;
     //}
+
+
+
+
+    public string GetAllUsersInStationB(Form049Data formData, UserInfoModel loginUser)
+    {
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var nextUsers = GetB_Data(formData);
+        var Bdata = nextUsers.Split(';').ToList();
+        var Cdata = nextUsers.Split(';').ToList();
+        List<string> stationDSigners = GetD_Data(formData, loginUser).Split(';').ToList();
+        //移入部門關卡無簽核人，階層主管第一位簽核人是集董，則將移出部門關卡最後一位簽核人移至階層主管關卡簽核
+        if (!Cdata.Any() && stationDSigners[0].Contains(groupChairman))
+        {
+            List<string> filtered = Bdata.Take(Bdata.Count() - 1).ToList();
+            nextUsers = string.Join(";", filtered);
+        }
+        return nextUsers;
+    }
 
 
     /// <summary>
@@ -207,9 +207,14 @@ public class FRM049Service
             Cdata.Remove(ceo);
             stationDSigners.Insert(0, ceo);
         }
-
+        //STEP D1：「是否需要經集團董事長簽核」勾選需要 且 表單公司別非下述公司(J07(安永生技)、J10(安永生活)、
+        //L(康寶生醫)、J15(鼎越)、J16(廬醫山)、J17(安永樂活)、H(建越)、H01(建越台中)、P(嘉益能源))
         if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
         {
+            //STEP D2：申請人送單時，取得所有階層主管節點的簽核人員將值存入主表的{ DestinationUserD }
+            stationDSigners.Add(chairman);
+
+            //若有崇越董事長(公司別固定為A，簽核角色：Chairman)和集董，則移除崇越董事長和集董
             if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
             {
                 stationDSigners.Remove(chairman);
@@ -217,6 +222,33 @@ public class FRM049Service
                 stationDSigners.Add(chairman);
             }
         }
+        else //STEP D1的ELSE
+        {
+            //配合測試案例9(1)、(2)
+            if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+            {
+                // 將 groupChairman 加入到 stationDSigners
+                stationDSigners.Add(groupChairman);
+            }
+            else
+            {
+                if (IsNeedGroupChairmanApproval(formData)) {
+                    stationDSigners.Remove(groupChairman);
+                }
+                
+                //if (!excludedCompanies.Contains(formData.FRM049.NewCocode))
+                //{
+                //    stationDSigners.Remove(groupChairman);
+                //}
+            }
+
+
+        }
+
+        //if(!IsNeedGroupChairmanApproval(formData)) //STEP D1的ELSE
+        //{
+        //    stationDSigners.Remove(groupChairman);
+        //}
 
         if (stationDSigners.Contains(groupChairman))
         {
@@ -231,12 +263,12 @@ public class FRM049Service
             }
         }
 
-        // 將集董放置為最後一位簽核者
-        if (stationDSigners.Contains(groupChairman))
-        {
-            stationDSigners.Remove(groupChairman);
-            stationDSigners.Add(groupChairman);
-        }
+        //// 將集董放置為最後一位簽核者
+        //if (stationDSigners.Contains(groupChairman))
+        //{
+        //    stationDSigners.Remove(groupChairman);
+        //    stationDSigners.Add(groupChairman);
+        //}
         nextUsers = string.Join(";", stationDSigners);
 
         return nextUsers;
@@ -244,9 +276,20 @@ public class FRM049Service
 
     private bool IsNeedGroupChairmanApproval(Form049Data formData)
     {
-        // 根據您的需求來實現具體的判斷邏輯
-        // 假設有一個方法可以檢查某些條件來判斷是否需要經集團董事長簽核
-        return true; // 或根據具體條件返回 true 或 false
+        var val = formData.FRM049.IsReportToChairman;
+
+        // 根据IsReportToChairman的值来进行判断
+        if (val.HasValue)
+        {
+            // 如果IsReportToChairman有值，返回相应的布尔值
+            return val.Value;
+        }
+        else
+        {
+            // 如果IsReportToChairman为null，假设不需要集团董事长签核
+            return false;
+        }
+
     }
 
 
@@ -566,8 +609,11 @@ public class FRM049Service
                 nextUser = string.Empty;
             }
         }
+
+     
         if (string.IsNullOrEmpty(nextUser))
         {
+            //為什麼加入0003? appendUserId=>supers-1改成3
             List<string> foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, "supers-1",formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno, appendUserId).Split(';').ToList();
             nextUser = string.Join(";", foodchainuser.Where(x => !stationCSigners.Contains(x)));
             nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, nextUser, masterChairman, groupChairman);
