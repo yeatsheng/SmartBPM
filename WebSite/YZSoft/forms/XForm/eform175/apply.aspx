@@ -110,22 +110,7 @@
         rdoBusinessType4.Text = PageLangs.Get("eform175_ApplyType2", "其他說明");
         lblAdditionalRemarkTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充說明");
         #endregion
-        #region 階段6(品管中心)
-        //lblTitle6.InnerText = PageLangs.Get("eform175_Purpose", "階段6(品管中心)");
-        //lblTitle6_1.InnerText = PageLangs.Get("eform175_Purpose", "評鑑結果及說明");
-        //lblEvalRecommendTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估建議");
-        //lblAuditNeedTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核需求");
-        //rdoAuditNeed1.Text = PageLangs.Get("eform175_ApplyType1", "有");
-        //rdoAuditNeed2.Text = PageLangs.Get("eform175_ApplyType2", "無");
-        //lblAuditMethodTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核方式");
-        //rdoAuditMethod1.Text = PageLangs.Get("eform175_ApplyType1", "文件稽核");
-        //rdoAuditMethod2.Text = PageLangs.Get("eform175_ApplyType2", "實地稽核");
-        //lblAuditIntervalTitle.InnerText = PageLangs.Get("eform175_illustrate", "稽核期間");
-        //rdoAuditInterval1.Text = PageLangs.Get("eform175_ApplyType1", "每季");
-        //rdoAuditInterval2.Text = PageLangs.Get("eform175_ApplyType2", "半年");
-        //rdoAuditInterval3.Text = PageLangs.Get("eform175_ApplyType1", "一年");
-        //rdoAuditInterval4.Text = PageLangs.Get("eform175_ApplyType2", "不定期稽核");
-        #endregion
+       
 
         ////資料綁定
         #region 階段1(發起人)
@@ -189,17 +174,6 @@
         txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
          //--ESG永續作業
          hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
-        //--合約需求
-        //rdoContractDemandOption1.XDataBind = rdoContractDemandOption1.GetBPMBindingString(masterTable);
-        //rdoContractDemandOption2.XDataBind = rdoContractDemandOption2.GetBPMBindingString(masterTable);
-        //rdoContractDemandOption3.XDataBind = rdoContractDemandOption3.GetBPMBindingString(masterTable);
-        //hidContractDemand.XDataBind = hidContractDemand.GetBPMBindingString(masterTable);
-        //txtContractDemandRemark.XDataBind = txtContractDemandRemark.GetBPMBindingString(masterTable);
-        //--供應商『企業社會責任CSR』相關策略導入
-        //rdoSupplierCSR1.XDataBind = rdoSupplierCSR1.GetBPMBindingString(masterTable);
-        //rdoSupplierCSR2.XDataBind = rdoSupplierCSR2.GetBPMBindingString(masterTable);
-        //hidSupplierCSR.XDataBind= hidSupplierCSR.GetBPMBindingString(masterTable);
-        //txtSupplierCSRRemark.XDataBind= txtSupplierCSRRemark.GetBPMBindingString(masterTable);
         #endregion
 
         ////偵測動作
@@ -268,7 +242,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20243434234333022322434"></script>
+    <script src="../../scripts/eForm/eform175.js?202434342343333023323322434"></script>
 
     <style>
         .radio-group {
@@ -377,6 +351,7 @@
 
                         </div>
                         <div class="col-10 ContentB">
+                             <aspxform:XTextBox ID="hidSalesEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             <div class="col-3 text-left" style="padding-top:5px;padding-left: 0px">
                                 <cc1:AutoComplete ID="atcSalesEmpno" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,deptabbv" OnClientSelectedValueChanged="atcSalesValueChange">
                                     <Columns>
@@ -515,8 +490,9 @@
 
                     <div class="row TBborder">
                       <div class="col-2 Title bg-gray justify-content-start">
-                           <span class="font-red"></span>
+                           
                            <div>
+                               <span class="font-red"></span>
                            <label id="lblESGTitle1" runat="server" />
                            <label id="lblESGTitle2" runat="server" class="font-red"/>
                            </div>
@@ -631,14 +607,16 @@
                                             <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
                                             <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
                                             <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
                                        </div>
                                         <div class="col-12 tr-box AlignL">
                                              <label id="lblBusinessTypeTitle" runat="server" />：
                                            <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
                                            <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
                                            <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                           <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
                                       </div>
                                         <div class="col-12 tr-box AlignL">
                                                <label id="lblAdditionalRemarkTitle" runat="server" />：
@@ -651,7 +629,7 @@
                     </div>
                      </div>
                     
-                    <aspxform:XTextBox ID="hidSalesEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                   
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

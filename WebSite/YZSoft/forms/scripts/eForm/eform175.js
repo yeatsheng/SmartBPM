@@ -544,6 +544,9 @@ function ShowStage4(Case) {
     }
 }
 function ShowStage5(Case) {
+    $("div[name='Stage5_2']").hide();
+    $("div[name='Stage5_1']").find('input').attr('disabled', false);
+    $("div[name='Stage5_1']").find('textarea').attr('disabled', false);
     if (Case == 'L') {
    
     }
@@ -676,8 +679,8 @@ function atcSalesValueChange(e, row, text) {
             $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
             $("label[id=lblTargetCustomersTitle]").prev().text('*');
             $("label[id=lblTradingPatternTitle]").prev().text('*');
-            $("label[id=lblContractDemandTitle]").prev().text('*');
-            $("label[id=lblSupplierCSRTitle]").prev().text('*');
+            $("label[id=lblESGTitle1]").prev().text('*');
+
 
             $("#txtSupplierName").find('input').attr('disabled', false);
             $("#txtSupplierCapital").find('input').attr('disabled', false);
@@ -706,8 +709,8 @@ function atcSalesValueChange(e, row, text) {
             $("label[id=lblManufacturerName1Title]").parent().prev().text('');
             $("label[id=lblTargetCustomersTitle]").prev().text('');
             $("label[id=lblTradingPatternTitle]").prev().text('');
-            $("label[id=lblContractDemandTitle]").prev().text('');
-            $("label[id=lblSupplierCSRTitle]").prev().text('');
+            $("label[id=lblESGTitle1]").prev().text('');
+
 
             //第二區塊唯讀
             $("#txtSupplierName").find('input').attr('disabled', true);
@@ -817,6 +820,12 @@ function ApplyShowUI() {
     else if ($("#hidTradePatternOption").find('input').val() == "2") {
         $("input[name='rdoTradePatternOption2']").prop('checked', true);
     }
+    if ($("#hidTradeOnceOption").find('input').val() == "N") {
+        $("input[name='rdoTradeOnceOption1']").prop('checked', true);
+    }
+    else if ($("#hidTradeOnceOption").find('input').val() == "Y") {
+        $("input[name='rdoTradeOnceOption2']").prop('checked', true);
+    }
     var ESG = $("#hidESGIDText").find('input').val();
     if (ESG != "") {
         var ESGTextArray = ESG.split(';');
@@ -844,8 +853,7 @@ function ApplyShowUI() {
         $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
         $("label[id=lblTargetCustomersTitle]").prev().text('*');
         $("label[id=lblTradingPatternTitle]").prev().text('*');
-        $("label[id=lblContractDemandTitle]").prev().text('*');
-        $("label[id=lblSupplierCSRTitle]").prev().text('*');
+        $("label[id=lblESGTitle1]").prev().text('*');
     }
 }
 
