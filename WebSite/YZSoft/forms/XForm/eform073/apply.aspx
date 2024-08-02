@@ -155,7 +155,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform073.js?20240731"></script>
+    <script src="../../scripts/eForm/eform073.js?20240802"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -284,7 +284,7 @@
                                 </td>
                                  <td class="TBborder col-1 align-middle">
                                     
-                                          <aspxform:XTextBox ID="txtPurchasetAmount" name="PurchasetAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" ></aspxform:XTextBox>
+                                          <aspxform:XTextBox ID="txtPurchasetAmount" name="PurchasetAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                           <aspxform:XTextBox ID="hid2PurchasetAmount" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                  </td>
                                  <td class="TBborder col-2 align-middle">

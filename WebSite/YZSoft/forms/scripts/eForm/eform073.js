@@ -31,7 +31,7 @@ function validationD1(data) {
     }
 
     for (var i = 0; i < frm073_D1.length; i++) {
-        if (frm073_D1[i].PurchasetAmount != '' || frm073_D1[i].PurchasetAmount.trim().length > 0) {
+        if (frm073_D1[i].PurchasetAmount != '' && frm073_D1[i].PurchasetAmount.trim().length > 0 && Number(frm073_D1[i].PurchasetAmount)>0) {
             result = true;
             break;
         }
@@ -149,10 +149,16 @@ function CalItemCost(val, str, el) {
             PurchasetTotal.eq(i).text('0');
         }
         else {
+            if (PurchasetAmount.eq(i).val().indexOf('.') >= 0) {
+                PurchasetAmount.eq(i).val('');
+                PurchasetTotal.eq(i).text('0');
+                return;
+            }
             let realval = Number(PurchasetAmount.eq(i).val());
             if (isNaN(realval) == true || realval < 0) {
                 alert(validateMsg['NoNumPurchasetAmountValue'] + '\n');
-                PurchasetAmount.eq(i).val('0');
+                PurchasetAmount.eq(i).val('');
+                PurchasetTotal.eq(i).text('0');
                 return;
             }
         }
