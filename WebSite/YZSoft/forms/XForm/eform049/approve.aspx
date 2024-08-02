@@ -101,7 +101,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js"></script>
+    <script src="../../scripts/eForm/eform049.js?202408020001"></script>
 </head>
 <body>
     <form runat="server">
@@ -298,7 +298,12 @@
                 /*$("#Need").removeClass("yz-xform-field-checkradio-item-wrap");*/
                 $("#Need label").addClass("text-danger fw-bolder");
             }
-        });        
+        }); 
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform049_titleFolioText", "職務異動簽呈 - ")%>',
+
+        };   
     </script>
+
 </body>
 </html>

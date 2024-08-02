@@ -65,6 +65,14 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM049', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 TOPCO.setFormValue('FRM049', 'ReportToPreSigner', data.ReportToPreSigner);
                 TOPCO.setFormValue('FRM049', 'HasReportToBtn', data.HasReportToBtn);
+
+                var titleFolioAll = "";
+                var titleFolio = valueText["titleFolioText"];
+                TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+                var ChangeEmpNameVal = frm049['ChangeEmpName'];
+                var OutCocodeNameVal = frm049['OutCocodeName'];
+                titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal ;
+
                 setValue();
             } catch (e) {
                 return false;
