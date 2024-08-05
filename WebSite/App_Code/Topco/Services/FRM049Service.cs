@@ -205,10 +205,13 @@ public class FRM049Service
                 nextUsers = nextUsers.TrimEnd(';');
             }
         }
-
-        nextUsers = string.Join(";", stationDSigners);
+        // 去除重複並重新組合
+        var uniqueUsers = new HashSet<string>(stationDSigners);
+        nextUsers = string.Join(";", uniqueUsers);
 
         return nextUsers;
+        //nextUsers = string.Join(";", stationDSigners);
+        //return nextUsers;
     }
 
     private bool IsNeedGroupChairmanApproval(Form049Data formData)
