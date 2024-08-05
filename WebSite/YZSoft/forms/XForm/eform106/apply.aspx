@@ -1010,7 +1010,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240715001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240722001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
@@ -3283,6 +3283,7 @@
             //};
 
             TOPCO.FnsReady.push(function (data) {//表單pageload載入後事件
+                debugger;
                 ////CodeReview調整js (document).ready移到這
                 //草稿
                 var did = $("#hfTempDataDid").val();
@@ -3325,11 +3326,22 @@
                         $('#divSelectCoSign').show();
                         $('#ucSelectCoSign').show();
                         //$('#ucSelectCoSign').prop('readonly', false);
+
+                        // 動態添加CSS規則，隱藏附加檔案刪除鈕
+                        var style = document.createElement('style');
+                        style.innerHTML = `
+                                .yz-xform-field-attachments-item .del {
+                                    position: absolute;
+                                    cursor: pointer;
+                                    opacity: 0;
+                                }
+                            `;
+                        document.head.appendChild(style);
                     }
                 }
 
                 //表單pageload載入後事件
-                debugger;
+                
                 var tid = $("#hfDataTid").val();
                 var bpStation = $("#hfBpStation").val();
                 if (tid != "" && tid != undefined) {
