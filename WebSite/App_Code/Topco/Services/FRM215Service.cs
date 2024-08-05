@@ -12,27 +12,8 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Extends;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
-using System.Net;
-using System.Text;
-using System.Xml;
-using ZXing;
-using BPM.Client.ESB;
-using System.Web.Services;
-using System.Web.Services.Protocols;
-using System.Security.Cryptography.X509Certificates;
-using System.Runtime.Remoting;
-using System.Xml.Serialization;
 using System.Web.UI.WebControls;
-using MailKit.Net.Smtp;
-using System.Web.Script.Serialization;
-using BPM;
-using System.IdentityModel.Tokens;
-using System.Xml.Linq;
-using System.Security.Policy;
-using Org.BouncyCastle.Asn1.Pkcs;
-using Topco.WebUserControls.MultiAutoComplete;
 using Newtonsoft.Json.Linq;
-using MySqlX.XDevAPI.Common;
 
 /// <summary>
 /// FRM215Service 的摘要描述
@@ -387,26 +368,10 @@ public class FRM215Service
 
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
 
-            WSHelperV2 wSHelperV2 = new WSHelperV2();
-
+            WebServiceHelper wsHelper = new WebServiceHelper();
+            int i = 0;//2024 test
             foreach (DataRow row in dtResult.Rows)
             {
-                #region
-                //-依HRM Web Service，
-                //AddSalaryVarItem(
-                //string[表單公司別，CoCode],
-                //string[工號，EmpNo],
-                //string[計薪年月，YM],
-                //"EFORM215",
-                //[表單單號，FormInstID],
-                //[加總小計，SubTotal]
-                //)，公司別需3碼, 不足後補XX, 例: 公司別為“H”更改為“HXX”，逐一呼叫
-                #endregion
-
-                //動態WebService寫法
-                //object[] args = { row["CoCode"].ToString().PadRight(3, 'X'), row["EmpNo"].ToString(), row["YM"].ToString(), "EFORM215", row["FormInstID"].ToString(), row["SubTotal"] };
-                //objResult = WebServiceHelper.InvokeWebService(Url, "Efintegration", "AddSalaryVarItem", args);
-
                 string postdata = string.Empty;
                 var inputData = new GetEmployeeData
                 {
@@ -427,23 +392,21 @@ public class FRM215Service
 
                 #region 呼叫SOAP
                 _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(呼叫)", JsonConvert.SerializeObject(inputData)));
-
-                bool postdataType = wSHelperV2.GetSoapXMLV12(inputData, out postdata);//產生呼叫的SOAP格式資料
-
+                bool postdataType = wsHelper.GetSoapXMLV12(inputData, out postdata);//產生呼叫的SOAP格式資料
                 if (!postdataType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetSoapXMLV12", "SOAP格式產生失敗!!")); return false; }
 
                 //呼叫postAPI取得WebService的回傳XML資料
                 var postAPIResult = string.Empty;
                 _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(呼叫XML)", postdata));
-                var postapi = _commonSrv.PostAPIT(loginUser.UserID, loginUser.UserPwd, Url, postdata, out postAPIResult, true);//PostAPI呼叫Service
+                var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, Url, postdata, out postAPIResult);//PostAPI呼叫Service
                 if (!postapi) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "PostAPIT", "PostAPI呼叫失敗!!")); return false; }
-
 
                 //取得回傳資料解析為JSON
                 string jsonResult = string.Empty;//XML轉換為JSON資料
-                bool jsonType = wSHelperV2.ParseSOAPToJsonV12(postAPIResult, out jsonResult);
+                bool jsonType = wsHelper.ParseSoapToJsonV12(postAPIResult, out jsonResult);
                 _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(接收)", jsonResult));
-                if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "ParseSOAPToJsonV12", "Response轉JSON解析失敗!!")); return false; }//SetResultFormat(null, "N", null); }
+                if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "ParseSOAPToJsonV12", "Response轉JSON解析失敗!!")); return false; }
+
                 #endregion
 
                 #region 組合成指定格式
@@ -453,8 +416,16 @@ public class FRM215Service
                 JArray jArray = JArray.Parse(JO["string"].ToString());
                 if (jArray.Count < 2) return false;
 
-                list.Add(SetResultFormat(row["ItemDocSeq"].ToString(), jArray[0].ToString(), jArray[1]));  //轉換成使用格式
+                if (i == 2 || i == 3)//測試前端JS測試程式碼
+                {
+                    list.Add(SetResultFormat(row["ItemDocSeq"].ToString(), "N", jArray[1]));  //轉換成使用格式 //測試前端JS測試程式碼
+                }
+                else
+                {
+                    list.Add(SetResultFormat(row["ItemDocSeq"].ToString(), jArray[0].ToString(), jArray[1]));  //轉換成使用格式
+                }
 
+                i++;//2024 test
                 #endregion
             }
         }
@@ -463,17 +434,17 @@ public class FRM215Service
     }
 
     /// <summary>
-    ///轉換成使用格式
+    ///轉換成前端JS資料格式
     /// </summary>
     /// <param name="ItemNo"></param>
     /// <param name="Code"></param>
     /// <param name="Msg"></param>
     /// <returns></returns>
-    private Dictionary<string, object> SetResultFormat(string ItemNo, string Code, JToken jArray)
+    private Dictionary<string, object> SetResultFormat(string ItemNo, string Status, JToken jArray)
     {
         Dictionary<string, object> dicData = new Dictionary<string, object>();
         dicData.Add("ItemDocSeq", ItemNo);
-        dicData.Add("Code", Code);
+        dicData.Add("Status", Status);
         if (jArray.Type == JTokenType.Object)
         {
             dicData.Add("MSG", JsonConvert.DeserializeObject(jArray.ToString()));
@@ -486,41 +457,6 @@ public class FRM215Service
     }
 
     #endregion
-
-
-    public object GetWS3(Form215Data formData, UserInfoModel loginUser)
-    {
-        var url = "http://10.129.1.153/hrws_test/efIntegration.asmx";
-        var json = string.Empty;
-        var aa = new GetEmployeeData
-        {
-            pEmployeeCode = "04930"
-        };
-
-        WSHelperV2 wSHelperV2 = new WSHelperV2();
-        string postdata = string.Empty;
-        bool postdataType = false;
-        postdataType = wSHelperV2.GetSoapXMLV12(aa, out postdata);//產生呼叫的SOAP格式資料
-        if (postdataType)
-        {
-            var result = "";
-            var postapi = _commonSrv.PostAPIT(loginUser.UserID, loginUser.UserPwd, url, postdata, out result, true);
-            if (postapi)
-            {
-                bool jsonType = false;
-                jsonType = wSHelperV2.ParseSOAPToJsonV12(result, out result);
-                if (jsonType)
-                {
-                    json = result;
-                }
-            }
-        }
-
-        object[] args = { "04930" };
-        //var json = WebServiceHelper.InvokeWebService("http://10.129.1.153/Hrws_Test/Efintegration.Asmx", "Efintegration", "GetEmployeeData", args);
-
-        return json;
-    }
 
 
 

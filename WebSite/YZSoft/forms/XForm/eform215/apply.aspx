@@ -502,7 +502,7 @@
                     lblIsPreMonthTitleValue: '<%= PageLangs.Get("eform215_validate_lblIsPreMonthTitleValue", "是否為補上月為必填！") %>',
 
                     D1Error1Value: '<%= PageLangs.Get("eform215_validate_D1Error1Value", "請新增需申請的兒童資料！") %>',
-
+                    FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',
                 };
 
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) {

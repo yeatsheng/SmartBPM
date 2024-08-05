@@ -372,7 +372,7 @@
                     lblIsPreMonthTitleValue: '<%= PageLangs.Get("eform215_validate_lblIsPreMonthTitleValue", "是否為補上月為必填！") %>',
 
                     D1Error1Value: '<%= PageLangs.Get("eform215_validate_D1Error1Value", "請新增需申請的兒童資料！") %>',
-
+                    FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',
                 };
             });
             TOPCO.FnAfterPost = function (data) {
@@ -381,6 +381,7 @@
                 if (agent.StepName.split('-')[0] === 'A') {//2024 test
                     var dResult = FinishHandle(data, TOPCO.tempData);
                     return dResult;
+                    //return false;//2024 test
                 }
             };
             TOPCO.FnAfterRecedeApply = function (data) {

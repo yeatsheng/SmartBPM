@@ -57,19 +57,7 @@ public class eForm215 : YZServiceHandler
     }
 
     #region UI Data
-
-    /// <summary>
-    ///  FINISH關卡更新資料處理
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object FinishHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form215Data>();
-        DataTable dt = _frmSrv.GetSubTotalData(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
-        return dt;
-    }
+ 
     //autoComplete呼叫serivce重新取得來源資料
     public void initAtcChildName(HttpContext context)
     {
@@ -95,6 +83,7 @@ public class eForm215 : YZServiceHandler
         dt = _frmSrv.GetChildAllwanceData(ChildAllwanceModel.CoCode, ChildAllwanceModel.CurrentYear, ChildAllwanceModel.CurrentMonth);
         return dt;
     }
+
     /// <summary>
     /// 取得原公司離職日SQL語法
     /// </summary>
@@ -111,13 +100,12 @@ public class eForm215 : YZServiceHandler
         return dt;
     }
 
-    #endregion
-
-
-
-    #region WebServiceTest
-
-    public object GetWS(HttpContext context)
+    /// <summary>
+    ///  FINISH關卡更新資料處理
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object FinishHandle(HttpContext context)
     {
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
@@ -125,9 +113,6 @@ public class eForm215 : YZServiceHandler
         //var result = _frmSrv.GetWS3(formData, LoginUser);
         var result = _frmSrv.GetSubTotalData1(formData, LoginUser, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
         return result;
-
     }
-
-    #endregion
-
+    #endregion 
 }
