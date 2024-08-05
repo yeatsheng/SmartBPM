@@ -242,7 +242,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?202434342343333023323322434"></script>
+    <script src="../../scripts/eForm/eform175.js?2024343423433330233223322434"></script>
 
     <style>
         .radio-group {
@@ -489,79 +489,160 @@
                     </div>
 
                     <div class="row TBborder">
-                      <div class="col-2 Title bg-gray justify-content-start">
-                           
-                           <div>
-                               <span class="font-red"></span>
-                           <label id="lblESGTitle1" runat="server" />
-                           <label id="lblESGTitle2" runat="server" class="font-red"/>
-                           </div>
-                       </div>
-                       <div class="col-10 ContentB BrText AlignL">
-                           <div class="col-12 tr-box AlignL">                                 
-                                 <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1"/>
-                                 <label for="chkESG1" id="chkESGItem1" runat="server"></label>
+                 <div class="col-2 Title bg-gray justify-content-start">
+
+                     <div>
+                         <span class="font-red" name="Stage2_Star"></span>
+                         <label id="lblESGTitle1" runat="server" />
+                         <label id="lblESGTitle2" runat="server" class="font-red" />
+                     </div>
+                 </div>
+                   <div class="col-10">
+                   <div class="table-responsive">
+                       <table class="table table-borderless"> 
+             
+                           <tbody>
+                           <tr class="bg-white">
+                               <td>
+                                    <div class="col-12 tr-box AlignL">
+                                    <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                                    <label for="chkESG1" id="chkESGItem1" runat="server"></label>
                                     <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                            </div>
-                            <div class="col-12 tr-box AlignL">                                 
-                               <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
-                               <label for="chkESG2" id="chkESGItem2" runat="server"></label>
-                                <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                          </div>
-                            <div class="col-12 tr-box AlignL">                                 
-                               <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
-                               <label for="chkESG3" id="chkESGItem3" runat="server"></label><br />
-                          </div>
-                            <div id="CSRFarther3"  class="col-12 tr-box AlignL">
-                               <label id="lblESGfarther3" runat="server" class="font-red"/>
-                         </div>
-                            <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                       </div>
-                        </div>
+                                     </div>
+                               </td>
+                           </tr>
+                          <tr class="bg-white">
+                              <td>
+                                   <div class="col-12 tr-box AlignL">
+                                    <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                                    <label for="chkESG2" id="chkESGItem2" runat="server"></label>
+                                    <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                    </div>
+                              </td>
+                          </tr>
+                          <tr class="bg-white">
+                              <td>
+                                   <div class="col-12 tr-box AlignL">
+                                    <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                                      <label for="chkESG3" id="chkESGItem3" runat="server"></label>
+                                      <br />
+                                   </div>
+                              </td>
+                          </tr>
+                          <tr class="bg-white">
+                              <td>
+                                   <div class="col-12 tr-box AlignL">
+                                   <label id="lblESGfarther3" runat="server" class="font-red" />
+                                   </div>
+                              </td>
+                          </tr>
+                           </tbody>
+                       </table>
+                <%-- <div class="col-10 ContentB BrText AlignL">
+                     <div class="col-12 tr-box AlignL">
+                         <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                         <label for="chkESG1" id="chkESGItem1" runat="server"></label>
+                         <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                     </div>
+                     <div class="col-12 tr-box AlignL">
+                         <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                         <label for="chkESG2" id="chkESGItem2" runat="server"></label>
+                         <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                     </div>
+                     <div class="col-12 tr-box AlignL">
+                         <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                         <label for="chkESG3" id="chkESGItem3" runat="server"></label>
+                         <br />
+                     </div>
+                     <div id="CSRFarther3" class="col-12 tr-box AlignL">
+                         <label id="lblESGfarther3" runat="server" class="font-red" />
+                     </div>
+                     <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                 </div>--%>
+             </div>
+                   <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                   </div>
+             </div>
                     
                       <!-- 階段3 -->
-                    <div class="row TBborder mt-4">
-                        <div class="col-12 Title bg-gray">
-                            <label id="lblTitle3" runat="server" />
-                        </div>
-                    </div>
+                        <div class="row TBborder mt-4">
+         <div class="col-12 Title bg-gray">
+             <label id="lblTitle3" runat="server" />
+         </div>
+     </div>
+     <div class="row TBborder">
+         <div class="col-2 Title bg-gray">
+              <span class="font-red" name="Stage3_Star"></span>
+             <label id="lblEvalMemoTitle" runat="server" />
 
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblEvalMemoTitle" runat="server" />
+         </div>
+             <div class="col-10 ContentB">
+     <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  DisableExpress="Global.StepName == '開始'"/>
+ </div>
+     </div>
+     <div class="row TBborder">
+         <div class="col-2 Title bg-gray">
+             <span class="font-red" name="Stage3_Star"></span>
+             <label id="lblDocIDsTitle" runat="server" />
+         </div>
+         <div class="col-10 ContentB BrText AlignL">
 
-                        </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblDocIDsTitle" runat="server" />
-                        </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <asp:Repeater ID="rptDocIDsItem" runat="server">
-                                <ItemTemplate>
-                                     <div class="col-12 tr-box AlignL">                                 
-                                         <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
-                                         <label for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label><br />
+              <table  class="table table-borderless">
+                  <tbody>
+                      <asp:Repeater ID="rptDocIDsItem" runat="server">
+                         <ItemTemplate>
+                             <tr class="bg-white">
+                                 <td>
+                                    <div class="col-12 tr-box AlignL">
+                                     <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
+                                     <label style="text-align:left;word-wrap: break-word;flex: 1;" for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
                                     </div>
-                                </ItemTemplate>
-                            </asp:Repeater>
-                            <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                        </div>
-                    </div>
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">
-                            <label id="lblEvalOptionTitle" runat="server" />
+                                 </td>
+                             </tr>
+                         </ItemTemplate>
+                     </asp:Repeater>
+                                      </tbody>
+              </table>
 
-                        </div>
-                        <div class="col-10 ContentB align-items-center">
-                            <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                            <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                        </div>
-                    </div>
+
+
+
+           <%--  <asp:Repeater ID="rptDocIDsItem" runat="server">
+                 <ItemTemplate>
+                     <div class="col-12 tr-box AlignL">
+                         <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
+                         <label for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label><br />
+                     </div>
+                 </ItemTemplate>
+             </asp:Repeater>--%>
+             <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+             <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+         </div>
+     </div>
+     <div class="row TBborder">
+         <div class="col-2 Title bg-gray">
+             <span class="font-red" name="Stage3_Star"></span>
+             <label id="lblEvalOptionTitle" runat="server" />
+
+         </div>
+         <div class="col-10">
+              <div class="table-responsive">
+                  <table class="table table-borderless">         
+                      <tbody>
+                          <tr class="bg-white">
+                              <td>
+                                   <div class="col-12 tr-box AlignL">
+                                  <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                  <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
+                                    </div>
+                              </td>
+                          </tr>
+                      </tbody>
+                  </table>
+             </div>
+        </div>
+       
+     </div>
 
                     <!-- 階段4 -->
                      <div class="row TBborder mt-4">
@@ -580,7 +661,92 @@
                     </div>
 
                       <!-- 階段5 -->
-                     <div class="row TBborder mt-4">
+               <div class="row TBborder mt-4">
+                   <div class="col-12 Title bg-gray">
+                       <label id="lblTitle5" runat="server" />
+                   </div>
+               </div>
+              
+
+
+                   <div class="row TBborder">
+                       <div class="col-2 Title bg-gray">
+                           <label id="lblEvalResultsTitle" runat="server" />
+
+                       </div>
+                       <div class="col-10">
+
+                           <div class="table-responsive">
+                               <table class="table table-bordered"> 
+                                  
+                                   <tbody>
+                                   <tr class="bg-white">
+                                       <td>
+                                           <div class="col-12 tr-box AlignL">
+                                            <label id="lblESGTextTitle" runat="server" />
+                                            ：
+                                            <aspxform:XRadioButton ID="rdoESGText1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server" DisableExpress="Global.StepName == '開始'"/>
+                                               </div>
+                                       </td>
+                                      
+                                   </tr>
+                                   <tr class="bg-white">
+                                       <td>
+                                           <div class="col-12 tr-box AlignL">
+                                           <label id="lblVerificationTextTitle" runat="server"/>
+                                           ：
+                                           <aspxform:XRadioButton ID="rdoVerificationText1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                               <div>
+                                                   <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
+                                               </div>
+                                           
+                                           </div>
+                                       </td>
+                                     
+                                   </tr>
+                                    <tr class="bg-white">
+                                        <td>
+                                            <div class="col-12 tr-box AlignL">
+                                             <label id="lblBusinessTypeTitle" runat="server" />
+                                                ：
+                                               <aspxform:XRadioButton ID="rdoBusinessType1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                                                <div>
+                                                    <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
+                                                </div>                                                 
+                                             </div>
+                                        </td>
+   
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td>
+                                            <div class="col-12 tr-box AlignL">
+                                             <label id="lblAdditionalRemarkTitle" runat="server" />
+                                                    ：
+                                                    
+                                                     <div class="w-75">  
+                                                     <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
+                                                     </div>
+                                            </div>
+                                        </td>
+   
+                                    </tr>
+                                   </tbody>
+                               </table>
+                           </div>
+
+                       </div>
+                    </div>
+                    <%-- <div class="row TBborder mt-4">
                          <div class="col-12 Title bg-gray">
                              <label id="lblTitle5" runat="server" />
                          </div>
@@ -627,7 +793,7 @@
 
 
                     </div>
-                     </div>
+                     </div>--%>
                     
                    
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

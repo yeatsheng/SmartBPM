@@ -63,20 +63,7 @@
         chkESGItem2.InnerText = PageLangs.Get("eform175_ApplyType1", "導入企業社會責任，網址");
         chkESGItem3.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言回簽");
         lblESGfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
-        //lblContractDemandTitle.InnerText = PageLangs.Get("eform175_illustrate", "合約需求");
-        //rdoContractDemandOption1.Text = PageLangs.Get("eform095_ApplyType1", "已簽約");
-        //rdoContractDemandOption2.Text = PageLangs.Get("eform095_ApplyType2", "需簽約, 合約簽訂進行中");
-        //rdoContractDemandOption3.Text = PageLangs.Get("eform095_ApplyType2", "無需簽約");
-        //lblContractDemandRemark1.InnerText = PageLangs.Get("eform175_illustrate", "合約性質說明");
-        //lblContractDemandRemark2.InnerText = PageLangs.Get("eform175_illustrate", "原因說明");
-        //lblContractDemandRemark3.InnerText = PageLangs.Get("eform175_illustrate", "(合約性質 e.g. 採購合約、代理合約、保密協定NDA、合作備忘錄MOU、誠信交易聲明書)");
-        //lblSupplierCSRTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商『企業社會責任CSR』相關策略導入");
-        //rdoSupplierCSR1.Text = PageLangs.Get("eform175_ApplyType1", "是");
-        //rdoSupplierCSR2.Text = PageLangs.Get("eform175_ApplyType2", "否");
-        //lblCSRfarther1.InnerText = PageLangs.Get("eform175_ApplyType1", "請提供");
-        //lblCSRfarther2.InnerText = PageLangs.Get("eform175_ApplyType1", "(網址，或相關訊息於附加檔案中新增)");
-        //lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "請回簽『企業社會責任宣言』(CSR宣言簽回並於附加檔案中新增)");
-        //lblCSRfarther4.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言 下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
+
         #endregion
         #region 階段3(品管中心)
         lblTitle3.InnerText = PageLangs.Get("eform175_Purpose", "階段3(品管中心)");
@@ -118,15 +105,13 @@
         ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
         txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
         txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
-        ddlEvalCate.Items.Add(new ListItem("",""));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
-        //ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "交易模式由佣金轉現品"),"4"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
-        //ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
-        //lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");
+        ddlEvalCate.Items.Add(new ListItem("", ""));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"), "1"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"), "2"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"), "3"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"), "5"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"), "6"));
+
 
         //--產品開發現況
         hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
@@ -236,7 +221,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20240445445351445434147"></script>
+     <script src="../../scripts/eForm/eform175.js?202332333324037"></script>
 </head>
 <body>
     <form runat="server">
@@ -372,7 +357,7 @@
                         </div>
                         <div class="col-4 ContentB" name="Stage2_1">
                             
-                            <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name"> <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
+                            <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name">
                                   <Columns>
                                       <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
                                       <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
@@ -498,7 +483,48 @@
                                 <label id="lblESGTitle2" runat="server" class="font-red" />
                             </div>
                         </div>
-                        <div class="col-10 ContentB BrText AlignL">
+                          <div class="col-10">
+                          <div class="table-responsive">
+                              <table class="table table-borderless"> 
+             
+                                  <tbody>
+                                  <tr class="bg-white">
+                                      <td>
+                                           <div class="col-12 tr-box AlignL">
+                                           <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                                           <label for="chkESG1" id="chkESGItem1" runat="server"></label>
+                                           <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                            </div>
+                                      </td>
+                                  </tr>
+                                 <tr class="bg-white">
+                                     <td>
+                                          <div class="col-12 tr-box AlignL">
+                                           <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                                           <label for="chkESG2" id="chkESGItem2" runat="server"></label>
+                                           <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                           </div>
+                                     </td>
+                                 </tr>
+                                 <tr class="bg-white">
+                                     <td>
+                                          <div class="col-12 tr-box AlignL">
+                                           <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                                             <label for="chkESG3" id="chkESGItem3" runat="server"></label>
+                                             <br />
+                                          </div>
+                                     </td>
+                                 </tr>
+                                 <tr class="bg-white">
+                                     <td>
+                                          <div class="col-12 tr-box AlignL">
+                                          <label id="lblESGfarther3" runat="server" class="font-red" />
+                                          </div>
+                                     </td>
+                                 </tr>
+                                  </tbody>
+                              </table>
+                       <%-- <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
                                 <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
                                 <label for="chkESG1" id="chkESGItem1" runat="server"></label>
@@ -518,9 +544,11 @@
                                 <label id="lblESGfarther3" runat="server" class="font-red" />
                             </div>
                             <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                        </div>
+                        </div>--%>
                     </div>
-                   
+                          <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                          </div>
+                    </div>
                     <%--階段3--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
@@ -546,14 +574,43 @@
                             <label id="lblDocIDsTitle" runat="server" />
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
-                            <asp:Repeater ID="rptDocIDsItem" runat="server">
+
+                             <table  class="table table-borderless">
+                                 <tbody>
+                                     <asp:Repeater ID="rptDocIDsItem" runat="server">
+                                        <ItemTemplate>
+                                            <tr class="bg-white">
+                                                <td>
+                                                   <div class="col-12 tr-box AlignL">
+                                                    <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
+                                                    <label style="text-align:left;word-wrap: break-word;flex: 1;" for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
+                                                   </div>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                    <%--<tr class="bg-white">
+                                        <td>
+                                           <div class="col-12 tr-box AlignL">
+                                            <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
+                                            <label for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
+                                           </div>
+                                        </td>
+                                    </tr>--%>
+                                </tbody>
+                             </table>
+
+
+
+
+                          <%--  <asp:Repeater ID="rptDocIDsItem" runat="server">
                                 <ItemTemplate>
                                     <div class="col-12 tr-box AlignL">
                                         <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
                                         <label for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label><br />
                                     </div>
                                 </ItemTemplate>
-                            </asp:Repeater>
+                            </asp:Repeater>--%>
                             <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
@@ -564,10 +621,26 @@
                             <label id="lblEvalOptionTitle" runat="server" />
 
                         </div>
-                        <div class="col-10 ContentB align-items-center">
+                        <div class="col-10">
+                             <div class="table-responsive">
+                                 <table class="table table-borderless">         
+                                     <tbody>
+                                         <tr class="bg-white">
+                                             <td>
+                                                  <div class="col-12 tr-box AlignL">
+                                                 <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  />
+                                                   </div>
+                                             </td>
+                                         </tr>
+                                     </tbody>
+                                 </table>
+                            </div>
+                       </div>
+                      <%--  <div class="col-10 ContentB align-items-center">
                             <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />&nbsp;
                             <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  />
-                        </div>
+                        </div>--%>
                     </div>
                     <%--階段4--%>
                     <div class="row TBborder mt-4">
@@ -594,7 +667,7 @@
                             <label id="lblTitle5" runat="server" />
                         </div>
                     </div>
-                    <div class="row TBborder">
+                   
 
 
                         <div class="row TBborder">
@@ -602,33 +675,111 @@
                                 <label id="lblEvalResultsTitle" runat="server" />
 
                             </div>
-                            <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-10">
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered"> 
+                                       
+                                        <tbody>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                 <label id="lblESGTextTitle" runat="server" />
+                                                 ：
+                                                 <aspxform:XRadioButton ID="rdoESGText1" runat="server"/>&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoESGText2" runat="server"/>&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoESGText3" runat="server"/>&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>
+                                                    </div>
+                                            </td>
+                                           
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                <label id="lblVerificationTextTitle" runat="server"/>
+                                                ：
+                                                <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
+                                                <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
+                                                <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
+                                                <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
+                                                    <div>
+                                                        <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                    </div>
+                                                
+                                                </div>
+                                            </td>
+                                          
+                                        </tr>
+                                         <tr class="bg-white">
+                                             <td>
+                                                 <div class="col-12 tr-box AlignL">
+                                                  <label id="lblBusinessTypeTitle" runat="server" />
+                                                     ：
+                                                    <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"/>&nbsp;
+                                                    <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"/>&nbsp;
+                                                    <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"/>&nbsp;
+                                                    <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"/>&nbsp;
+                                                     <div>
+                                                         <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                     </div>                                                 
+                                                  </div>
+                                             </td>
+   
+                                         </tr>
+                                         <tr class="bg-white">
+                                             <td>
+                                                 <div class="col-12 tr-box AlignL">
+                                                  <label id="lblAdditionalRemarkTitle" runat="server" />
+                                                         ：
+                                                           <div name="Stage5_2">
+                                                             <aspxform:XLabel ID="lblAdditionalRemark" runat="server"></aspxform:XLabel>
+                                                           </div>
+                                                          <div  name="Stage5_1" class="w-75">  
+                                                          <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
+                                                          </div>
+                                                 </div>
+                                             </td>
+   
+                                         </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <%--<div class="col-10 ContentB BrText AlignL">
                                 <div class="col-12 tr-box AlignL">
                                     <label id="lblESGTextTitle" runat="server" />
                                     ：
-                        <aspxform:XRadioButton ID="rdoESGText1" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoESGText2" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoESGText3" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>
+                                    <aspxform:XRadioButton ID="rdoESGText1" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoESGText2" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoESGText3" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>
                                 </div>
                                 <div class="col-12 tr-box AlignL">
                                     <label id="lblVerificationTextTitle" runat="server"/>
                                     ：
-                        <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
-                        <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
-                         <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                                    <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
+                                    <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
+                                    <div>
+                                         <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                    </div>                      
                                 </div>
                                 <div class="col-12 tr-box AlignL">
                                     <label id="lblBusinessTypeTitle" runat="server" />
                                     ：
-                       <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"/>&nbsp;
-                       <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"/>&nbsp;
-                       <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"/>&nbsp;
-                       <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"/>&nbsp;
-                       <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" "/>
+                                   <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"/>&nbsp;
+                                   <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"/>&nbsp;
+                                   <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"/>&nbsp;
+                                   <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"/>&nbsp;
+                                    <div>
+                                        <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                    </div>
+                                    
                                 </div>
                                 <div class="col-12 tr-box AlignL">
                                     <label id="lblAdditionalRemarkTitle" runat="server" />
@@ -640,11 +791,8 @@
                                      <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
                                      </div>
                                 </div>
-                            </div>
+                            </div>--%>
 
-
-
-                        </div>
                     </div>
 
 
@@ -689,7 +837,7 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
-            validateMsg = {
+           validateMsg = {
                NoSupplierNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
                NoSupplierCountryValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
                NoSupplierCapitalValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","資本額為必填！") %>',
@@ -700,8 +848,11 @@
                NoProductFeatureValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品特性為必填！") %>',
                NoTargetCustomersValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
                NoTradingPatternValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","交易流程為必填！") %>',
-               NoContractDemandValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","合約需求為必填！") %>',
-               NoSupplierCSRValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商『企業社會責任CSR』相關策略導入為必填！") %>',
+               NoESGValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","ESG永續作業擇一提供即可為必填！") %>',
+
+               NoEvalMemoValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","評估說明為必填！") %>',
+               NoDocIDsValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","補充評估文件為必填！") %>',
+               NoEvalOptionValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","業務單位補充作業為必填！") %>',
            };
         </script>
     </form>
