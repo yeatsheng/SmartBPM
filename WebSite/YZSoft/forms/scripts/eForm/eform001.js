@@ -15,12 +15,30 @@ document.addEventListener("DOMContentLoaded", function () {
     var links = document.querySelectorAll("a");
     links.forEach(function (link) {
         var href = link.getAttribute("href");
-        if (href && href.includes("/NoAuthCommonApi")) {
-            href = href.replace("/NoAuthCommonApi", "");
+        if (href) {
+            if (href.includes("/NoAuthCommonApi")) {
+                href = href.replace("/NoAuthCommonApi", "");
+            }
+            if (href.includes("WebERP2/tap1-64/")) {
+                href = href.replace("WebERP2/tap1-64/", "");
+            }
             link.setAttribute("href", href);
         }
     });
 });
+
+//document.addEventListener("DOMContentLoaded", function () {
+//    var links = document.querySelectorAll("a");
+//    links.forEach(function (link) {
+//        var href = link.getAttribute("href");
+//        if (href && href.includes("/NoAuthCommonApi")) {
+//            href = href.replace("/NoAuthCommonApi", "");
+//            link.setAttribute("href", href);
+//        }
+//    });
+
+//    //stage出現=> WebERP2/tap1-64/
+//});
 function DoTransaction(data) {
     TOPCO.tempData = data;
 
