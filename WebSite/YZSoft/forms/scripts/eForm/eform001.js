@@ -11,49 +11,49 @@ $(document).ready(function () {
     }
 });
 //移除附加表單URL出現/NoAuthCommonApi
-document.addEventListener("DOMContentLoaded", function () {
-    // 取得頁面中所有的<a>標籤
-    var links = document.querySelectorAll("a");
-
-    // 對每個<a>標籤進行處理
-    links.forEach(function (link) {
-        // 取得<a>標籤的href屬性值
-        var href = link.getAttribute("href");
-
-        // 如果href屬性存在
-        if (href) {
-            // 找到"eForm/HR/"開始的位置
-            var start = href.indexOf("eForm/HR/");
-            // 找到"global.com/"結束的位置，加上"global.com/"的長度
-            var end = href.indexOf("global.com/") + "global.com/".length;
-
-            // 如果同時找到了start和end的位置
-            if (start !== -1 && end !== -1) {
-                // 提取從"eForm/HR/"到"global.com/"之間的部分
-                href = href.substring(start, end);
-                // 將新的href值設置回<a>標籤
-                link.setAttribute("href", href);
-            }
-        }
-    });
-});
-
-
 //document.addEventListener("DOMContentLoaded", function () {
+//    // 取得頁面中所有的<a>標籤
 //    var links = document.querySelectorAll("a");
+
+//    // 對每個<a>標籤進行處理
 //    links.forEach(function (link) {
+//        // 取得<a>標籤的href屬性值
 //        var href = link.getAttribute("href");
+
+//        // 如果href屬性存在
 //        if (href) {
-//            if (href.includes("/NoAuthCommonApi")) {
-//                href = href.replace("/NoAuthCommonApi", "");
+//            // 找到"eForm/HR/"開始的位置
+//            var start = href.indexOf("eForm/HR/");
+//            // 找到"global.com/"結束的位置，加上"global.com/"的長度
+//            var end = href.indexOf("global.com/") + "global.com/".length;
+
+//            // 如果同時找到了start和end的位置
+//            if (start !== -1 && end !== -1) {
+//                // 提取從"eForm/HR/"到"global.com/"之間的部分
+//                href = href.substring(start, end);
+//                // 將新的href值設置回<a>標籤
+//                link.setAttribute("href", href);
 //            }
-//            if (href.includes("WebERP2/tap1-64/")) {
-//                href = href.replace("WebERP2/tap1-64/", "");
-//            }
-//            link.setAttribute("href", href);
 //        }
 //    });
 //});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    var links = document.querySelectorAll("a");
+    links.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (href) {
+            if (href.includes("/NoAuthCommonApi")) {
+                href = href.replace("/NoAuthCommonApi", "");
+            }
+            if (href.includes("WebERP2/tap1-64/")) {
+                href = href.replace("WebERP2/tap1-64/", "");
+            }
+            link.setAttribute("href", href);
+        }
+    });
+});
 
 //document.addEventListener("DOMContentLoaded", function () {
 //    var links = document.querySelectorAll("a");
