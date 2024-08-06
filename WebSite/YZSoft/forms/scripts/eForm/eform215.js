@@ -8,6 +8,8 @@ function applyDoTransaction(data, action) {
     //將要寫入的資料補充進去
     if ([''].some(value => $('#hidBpStation').val() == value)) {
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#hidFormName').val() + '-' + frm215['YM'] + ' ' + data['FormData']['APP_EFORM_COMMON'].CoAbbv);
+        var msg = Proj_Name + ':' + '計算有效天數' + ':' + JSON.stringify(logData);
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
 
     if (!validation(data)) return false
@@ -401,8 +403,7 @@ function setValueDetail() {
                 Total += subTotal;
             }
         }
-        var msg = Proj_Name + ':' + '計算有效天數' + ':' + JSON.stringify(logData);
-        TOPCO.log(TOPCO.LogLevel.Information, msg);
+   
     }
     $('#hidTotal input').val(Total);
     $('#lblTotalInto span').text(formatNum(Total));
