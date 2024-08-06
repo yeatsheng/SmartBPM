@@ -48,11 +48,11 @@ public class WebServiceHelper
         _logSrv = new LogService();
         _commonSrv = new CommonService();
     }
-
     static WebServiceHelper()
     {
         logService = new LogService();
     }
+
     #region WebService SOAP 呼叫
     /// <summary>
     /// 呼叫 WebService 
@@ -257,7 +257,7 @@ public class WebServiceHelper
                 string decodedInnerText = System.Net.WebUtility.HtmlDecode(childNode.InnerText);//解決解碼<>問題
                 object value;
 
-                if (childNode.HasChildNodes && childNode.FirstChild.NodeType == XmlNodeType.Element)//判斷是否<有子資料<item>
+                if (childNode.HasChildNodes && childNode.FirstChild.NodeType == XmlNodeType.Element)//判斷是否有子資料<item>
                 {
                     var childDictionary = new Dictionary<string, object>();
                     ParseNode(childNode, childDictionary);

@@ -195,23 +195,21 @@ function validationByAddD1Row(data) {
 
 }
 
-//FINISH-薪資負責人，送件後
-//	若表單公司別為H或H01，將明細BY員工的小計加總後，逐一寫入HRM
+//FINISH-資料更新
 function FinishHandle(d, topcoData) {
     var type = false;
     try {
-        if (['H', 'H01', 'A'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {//2024 test
+        if (['H', 'H01'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) { 
             var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
-            console.log(data);
-            var msg = Proj_Name + ':' + 'FinishHandle(測試JS接收資料)' + ':' + JSON.stringify(data);
-            TOPCO.log(TOPCO.LogLevel.Information, msg);
+            //var msg = Proj_Name + ':' + 'FinishHandle(測試JS接收資料)' + ':' + JSON.stringify(data);
+            //TOPCO.log(TOPCO.LogLevel.Information, msg);
             if (data == null) return false;//其他錯誤回傳null
-            var OKdataCount = data.filter(function (item) { return item['Status'] == 'Y' }).length; //正常為Y
-            var NGdataCount = data.filter(function (item) { return item['Status'] == 'N' }).length; //正常為N
+            var OKdataCount = data.filter(function (item) { return item['Status'] == 'Y' }).length;
+            var NGdataCount = data.filter(function (item) { return item['Status'] == 'N' }).length;
 
             if (OKdataCount > 0 && NGdataCount == 0) type = true;
             if (NGdataCount > 0) {//顯示錯誤訊息
-                var NGList = data.filter(function (item) { return item['Status'] == 'N' }).map(function (item) { return item['ItemDocSeq'] + ':' + item.MSG['EmployeeData']['EmployeeName'] + validateMsg['FinishError1Value'] })
+                var NGList = data.filter(function (item) { return item['Status'] == 'N' }).map(function (item) { return item['EmpNo'] + ':' + item.MSG + validateMsg['FinishError1Value'] })
                 alert(NGList.join('\n'));
                 type = false;
             }
@@ -221,8 +219,6 @@ function FinishHandle(d, topcoData) {
         var msg = Proj_Name + ':' + 'FinishHandle' + ':' + e.toString();
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
-
-    console.log('result:' + type);
     return type;
 }
 
@@ -317,7 +313,7 @@ function formatInputDate(date) {
 //填入明細表資料
 function setValueDetail() {
     var Total = 0;//合計
-    logData = [];//2024 test
+    logData = [];
     var $YM = $('#txtYM input').val();
     if ($YM.toString() == '') { alert(validateMsg['txtYMValue'] + '\n'); return false; }
     else if (isNaN($YM)) { alert(validateMsg['txtAllowanceError2Value'] + '\n'); return false; }
@@ -336,7 +332,6 @@ function setValueDetail() {
     agent.findGridFromTableName('', 'FRM215_D1').clearBlocks();
 
     if (dbData != null && dbData.length > 0) {
-        console.log(dbData);
         for (var i = 0; i < dbData.length; i++) {
             var resultEffectDays = 0;
 
@@ -347,40 +342,33 @@ function setValueDetail() {
             var EmpNo = dbData[i].EmpNo;
             var Allowance = dbData[i].Allowance;//建議補助金額 
 
+            var $QuitDate = moment.utc(QuitDate);//離職日
+            var $HireDate = moment.utc(HireDate);//到職日期
+
             //計算當月在職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[在職，quitdate = 空白]
             if (IsPreMonth == 'N' && estatus == '1' && QuitDate == '') {
                 resultEffectDays = GetEffectDaysByWorking(dbData[i], $YM, ChildBirthday, FilingDate, AllowanceDate);
-                console.log(dbData[i]);//2024 test 
             }
             //計算當月離職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[離職日，quitdate]> 當月1號
-            else if (IsPreMonth == 'N' && estatus == '1' && QuitDate > $NowMonth01) {
+            else if (IsPreMonth == 'N' && estatus == '1' && $QuitDate > $NowMonth01) {
                 resultEffectDays = GetEffectDaysByResign(dbData[i], $YM, ChildBirthday, QuitDate);
-                console.log(dbData[i]);//2024 test
             }
             //計算當月轉調新公司：
             //若[計算當月，IsPreMonth = N]且[虛擬，estatus = 3]且[在職，quitdate = 空白]
             //且[當月轉調調出(即到職日已變新公司到職日)，到職日期，hiredate]>= 當月1號
-            else if (IsPreMonth == 'N' && estatus == '3' && QuitDate == '' && HireDate >= $NowMonth01) {
+            else if (IsPreMonth == 'N' && estatus == '3' && QuitDate == '' && $HireDate >= $NowMonth01) {
                 var result = GetEffectDaysByTranspose(dbData[i], $YM, EmpNo);
                 if (result != null) {
                     resultEffectDays = result.resultDay;
                     dbData[i].QuitDate = result.QuitDate;
-                    console.log(dbData[i]);//2024 test
                 }
             }
             //補算上月：若[計算當月，IsPreMonth = Y]且[正職，estatus = 1]且[在職，quitdate = 空白]
             else if (IsPreMonth == 'Y' && estatus == '1' && QuitDate == '') {
                 resultEffectDays = GetEffectDaysByCompensate(dbData[i], $YM, ChildBirthday, FilingDate, AllowanceDate);
-                console.log(dbData[i]);//2024 test
             } else {
                 resultEffectDays = GetEffectDaysByOther(dbData[i]);
-                console.log(dbData[i]);//2024 test
             }
-            console.log('resultEffectDays:' + resultEffectDays)//2024 test
-            console.log('-------------------------------------' + '[' + (i + 1) + ']' + '-------------------------------------');//2024 test
-
-
-            //console.log('test_計算小計和合計');//2024 test
 
             var subTotal = GetSubTotal(resultEffectDays, Allowance);//取得計算後小計
 
@@ -412,12 +400,9 @@ function setValueDetail() {
                 $(targetID).find('#lblSubTotalInfo span').text(formatNum(subTotal));
                 Total += subTotal;
             }
-            //console.log('test_計算小計和合計End');//2024 test
         }
-        //2024 test
-        var msg = Proj_Name + ':' + '計算有效天數' + ':' + JSON.stringify(logData);//2024 test
-        TOPCO.log(TOPCO.LogLevel.Information, msg);//2024 test
-        //2024 test end
+        var msg = Proj_Name + ':' + '計算有效天數' + ':' + JSON.stringify(logData);
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
     $('#hidTotal input').val(Total);
     $('#lblTotalInto span').text(formatNum(Total));
@@ -555,7 +540,7 @@ function GetSubTotal(effectDays, allowance) {
     return subTotal;
 }
 
-//	計算當月在職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[在職，quitdate = 空白]
+//	計算當月在職： 
 function GetEffectDaysByWorking(dbData, queryYM, childBirthday, filingDate, allowanceDate) {
     var conditionName = '';
     var $FilingDate = moment.utc(filingDate);//歸檔日
@@ -569,58 +554,44 @@ function GetEffectDaysByWorking(dbData, queryYM, childBirthday, filingDate, allo
 
     var resultDay = 0;//計算後的有效天數
 
-    //-	當月滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 >= 當月1號 且[兒童出生年月，ChildBirthday]+ 6年 < 下月1號
+    //-	當月滿6歲： 
     if ($ChildBirthdayAdd6Year >= $NowMonth01 && $ChildBirthdayAdd6Year < $NextMonth01) {
-        //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
-        //	例：2016 / 4 / 3出生，2022 / 4 / 3滿6歲 => 2022年4月有效天數 = 3 - 1=2
-        conditionName = '計算當月在職-當月滿6歲';//console.log('[a1]計算當月在職-當月滿6歲');
+        conditionName = '計算當月在職-當月滿6歲';
         resultDay = moment.utc($ChildBirthday).date() - 1;
     }
-    //-	已滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 < 當月1號
+    //-	已滿6歲： 
     else if ($ChildBirthdayAdd6Year < $NowMonth01) {
-        //	有效天數：0
-        conditionName = '計算當月在職-已滿6歲';//console.log('[a1]計算當月在職-已滿6歲');
+        conditionName = '計算當月在職-已滿6歲';
         resultDay = 0;
     }
-    //-	當月出生：若[兒童出生年月，ChildBirthday]>= 當月1號
+    //-	當月出生： 
     else if ($ChildBirthday >= $NowMonth01) {
-        //	有效天數：30 - [兒童出生年月，ChildBirthday]的日期 + 1
-        //	例：2022 /04 / 10出生 => 有效天數 = 30 - 10 + 1=21
-        conditionName = '計算當月在職-當月出生';//console.log('[a1]計算當月在職-當月出生');
+        conditionName = '計算當月在職-當月出生';
         resultDay = 30 - moment.utc($ChildBirthday).date() + 1;
     }
-    //-	追溯起算日：若[歸檔日，FilingDate]>= 當月1號 且[津貼起算日，AllowanceDate]>= [兒童出生年月，ChildBirthday]
+    //-	追溯起算日： 
     else if ($FilingDate >= $NowMonth01 && $AllowanceDate >= $ChildBirthday) {
-        //	有效天數：津貼起算日按月計算天數，有效總月數 * 30 + 有效總天數
-        //	有效總月數：((([歸檔日，FilingDate]的年份 - [津貼起算日，AllowanceDate]的年份)* 12) +[歸檔日，FilingDate]的月份 - [津貼起算日，AllowanceDate]的月份)
         var totalMonth = (((moment.utc($FilingDate).year() - moment.utc($AllowanceDate).year()) * 12) + moment.utc($FilingDate).month() - moment.utc($AllowanceDate).month());
-        //	津貼起算的有效總天數：30 - [津貼起算日，AllowanceDate]的日期 + 1
         var allowanceDay = 30 - moment.utc($AllowanceDate).date() + 1;
-        //	例：4 / 14歸檔，津貼起算日2 / 10 => 有效天數 = 21天(2月) + 30天(3月) + 30天(4月) = 81
-        conditionName = '計算當月在職-追溯起算日';//console.log('[a1]計算當月在職-追溯起算日');
+        conditionName = '計算當月在職-追溯起算日';
         resultDay = totalMonth * 30 + allowanceDay;
     }
     else {
-        conditionName = '計算當月在職-其他';//console.log('[a1]計算當月在職-其他');
+        conditionName = '計算當月在職-其他';
         resultDay = 30;
     }
-    //2024 test
     var parseDate = {};
-    //parseDate['$FilingDate'] = $FilingDate.format();//歸檔日
-    //parseDate['$AllowanceDate'] = $AllowanceDate.format();//津貼起算日
-    //parseDate['$ChildBirthday'] = $ChildBirthday.format();//兒童生日
     parseDate['$ChildBirthdayAdd6Year'] = $ChildBirthdayAdd6Year.format();//兒童生日+6年
     parseDate['$NowMonth01'] = $NowMonth01.format();//查詢月1號
     parseDate['$NextMonth01'] = $NextMonth01.format();//查詢下月1號
+    SetLog(conditionName, dbData, queryYM, childBirthday, '', filingDate, allowanceDate, parseDate, resultDay);
 
-    SetLog(conditionName, dbData, queryYM, childBirthday, '', filingDate, allowanceDate, parseDate, resultDay);//2024 test
-    //2024 test end
     return resultDay;
 }
 
-//	計算當月離職：若[計算當月，IsPreMonth = N]且[正職，estatus = 1]且[離職日，quitdate]> 當月1號
+//	計算當月離職： 
 function GetEffectDaysByResign(dbData, queryYM, childBirthday, quitDate) {
-    var conditionName = '';
+    var conditionName = '計算當月離職';
     var resultDay = 0;
     var $QuitDate = moment.utc(quitDate);//離職日期
     var $ChildBirthday = moment.utc(childBirthday);//兒童生日
@@ -632,50 +603,43 @@ function GetEffectDaysByResign(dbData, queryYM, childBirthday, quitDate) {
 
     var d = [];
     var quitdate = '';
+    var condition1;
+    var condition2;
+    var condition3;
     //- 離職日的有效天數：
-    //	有效天數：[離職日，quitdate]的日期
-    var a1 = moment.utc($QuitDate).date();
-    d.push(a1);
-    console.log('[a2]計算當月離職-離職日的有效天數' + a1);//conditionName = '計算當月離職-離職日的有效天數';
+    condition1 = moment.utc($QuitDate).date();
+    d.push(condition1);
 
-    //- 當月出生：若[兒童出生年月，ChildBirthday]>= 當月1號
+    //- 當月出生： 
     if ($ChildBirthday >= $NowMonth01) {
-        //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
-        var a2 = moment.utc($ChildBirthday).date() - 1;
-        d.push(a2);
-        conditionName = '計算當月離職-離職日的有效天數';//console.log('[a2]計算當月離職-當月出生' + a2);
+        condition2 = moment.utc($ChildBirthday).date() - 1;
+        d.push(condition2);
     }
 
-    //- 當月滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 >= 當月1號 且[兒童出生年月，ChildBirthday]+ 6年 < 下月1號
+    //- 當月滿6歲： 
     if ($ChildBirthdayAdd6Year >= $NowMonth01 && $ChildBirthdayAdd6Year < $NextMonth01) {
-        //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
-        var a3 = moment.utc($ChildBirthday).date() - 1;
-        d.push(a3);
-        conditionName = '計算當月離職-當月滿6歲';//console.log('[a2]計算當月離職-當月滿6歲' + a3);
+        condition3 = moment.utc($ChildBirthday).date() - 1;
+        d.push(condition3);
     }
-    //    上述3種有效天數取最小
-    //    例：2022 /04 / 10離職，兒童4 / 5滿6歲，則有效天數 = 4
 
-    resultDay = Math.min(...d);//array比較方式
-    //2024 test
+    resultDay = Math.min(...d);//取最小天數
+
     var parseDate = {};
     parseDate['$QuitDate'] = $QuitDate;//離職日期
     parseDate['$ChildBirthdayAdd6Year'] = $ChildBirthdayAdd6Year.format();//兒童生日+6年
     parseDate['$NowMonth01'] = $NowMonth01.format();//查詢月1號
     parseDate['$NextMonth01'] = $NextMonth01.format();//查詢下月1號
+    if (condition1 != null) parseDate['condition1'] = condition1;//離職日
+    if (condition2 != null) parseDate['condition2'] = condition2;//當月出生
+    if (condition3 != null) parseDate['condition3'] = condition3;//當月滿6歲
+    SetLog(conditionName, dbData, queryYM, childBirthday, quitDate, '', '', parseDate, resultDay);
 
-    SetLog(conditionName, dbData, queryYM, childBirthday, quitDate, '', '', parseDate, resultDay);//2024 test
-    //2024 test end
     return resultDay;
 }
 
-//	計算當月轉調新公司：若[計算當月，IsPreMonth = N]且[虛擬，estatus = 3]且[在職，quitdate = 空白]
-//且[當月轉調調出(即到職日已變新公司到職日)，到職日期，hiredate]>= 當月1號
+//	計算當月轉調新公司： 
 function GetEffectDaysByTranspose(dbData, queryYM, empNo) {
-    //-	原公司離職日：取得原公司離職日SQL語法
-    //	有效天數：[原公司離職日，valdate]的日期
-    //	例：2022 / 4 / 10崇越離職，4 / 11建越到職。則崇越有效天數 = 10；建越有效天數30 - 11 + 1=20
-    //        - 更新此筆資料的[離職日，quitdate]，改顯示[原公司離職日，valdate]
+    //-	原公司離職日： 
     var conditionName = '';
     try {
         var Proj_Name = 'FRM215';
@@ -685,32 +649,27 @@ function GetEffectDaysByTranspose(dbData, queryYM, empNo) {
             EmpNo: empNo,
             CurrentMonth01: $NowMonth01
         };
-        //var AtcPostData = {//2024 test
-        //    CoCode: 'A',
-        //    EmpNo: '10710',
-        //    CurrentMonth01: '20120907'
-        //};
+        var resultDay = 0;
         var result = TOPCO.ajax('../../Handlers/eForm215.ashx?method=GetPreQuitDateData', AtcPostData);
         var ValDate = '';
-        if (result != null && result.length > 0) ValDate = result[0].VALDATE;
-        var resultDay = moment.utc(ValDate).date();
-        //2024 test
+        if (result != null && result.length > 0) {
+            ValDate = result[0].VALDATE;
+            resultDay = moment.utc(ValDate).date();
+        }
         var parseDate = {};
+        parseDate['ValDate'] = ValDate;//原公司離職日
         parseDate['$NowMonth01'] = $NowMonth01.format();//查詢月1號
+        SetLog(conditionName, dbData, queryYM, '', '', '', '', parseDate, resultDay);
 
-        SetLog(conditionName, dbData, queryYM, childBirthday, '', '', '', parseDate, resultDay);//2024 test
-        //2024 test end
-        conditionName = '計算當月轉調新公司-計算當月轉調新公司6歲';//console.log('[a3]計算當月轉調新公司-計算當月轉調新公司');
+        conditionName = '計算當月轉調新公司-計算當月轉調新公司6歲';
         return { resultDay: resultDay, QuitDate: ValDate };
-
-
     } catch (e) {
         var msg = Proj_Name + ':' + 'initAtcChildNameSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
 }
 
-//	補算上月：若[計算當月，IsPreMonth = Y]且[正職，estatus = 1]且[在職，quitdate = 空白]
+//	補算上月： 
 function GetEffectDaysByCompensate(dbData, queryYM, childBirthday, filingDate, allowanceDate) {
     var conditionName = '';
     var $FilingDate = moment.utc(filingDate);//歸檔日
@@ -724,61 +683,50 @@ function GetEffectDaysByCompensate(dbData, queryYM, childBirthday, filingDate, a
 
     var resultDay = 0;//計算後的有效天數
 
-    //-	上月滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 >= 上月1號 且[兒童出生年月，ChildBirthday]+ 6年 < 當月1號
+    //-	上月滿6歲： 
     if ($ChildBirthdayAdd6Year >= $PreMonth01 && $ChildBirthdayAdd6Year < $NowMonth01) {
-        //	有效天數：[兒童出生年月，ChildBirthday]的日期 - 1
-        //	例：2022 / 3 / 25歸檔，3 / 28滿6歲，則4月補算3月份 => 有效天數 = 28 - 1=27
-        conditionName = '補算上月-上月滿6歲';//console.log('[a4]補算上月-上月滿6歲');
+        conditionName = '補算上月-上月滿6歲';
         resultDay = moment.utc($ChildBirthday).date() - 1;
     }
-    //    - 已滿6歲：若[兒童出生年月，ChildBirthday]+ 6年 < 上月1號
+    //    - 已滿6歲： 
     else if ($ChildBirthdayAdd6Year < $PreMonth01) {
-        //	有效天數：0
-        conditionName = '補算上月-已滿6歲';//console.log('[a4]補算上月-已滿6歲');
+        conditionName = '補算上月-已滿6歲';
         resultDay = 0;
     }
-    //    - 上月出生：若[兒童出生年月，ChildBirthday]>= 上月1號
+    //    - 上月出生： 
     else if ($ChildBirthday >= $PreMonth01) {
-        //	有效天數：30 - [兒童出生年月，ChildBirthday]的日期 + 1
-        //	例：2022 /03 / 10出生，3 / 25歸檔，4月補算3月份 => 有效天數 = 30 - 10 + 1=21
-        conditionName = '補算上月-上月出生';//console.log('[a4]補算上月-上月出生');
+        conditionName = '補算上月-上月出生';
         resultDay = 30 - moment.utc($ChildBirthday).date() + 1;
     }
-    //    - 追溯起算日：若[歸檔日，FilingDate]>= 上月1號 且[津貼起算日，AllowanceDate]>= [兒童出生年月，ChildBirthday]
+    //    - 追溯起算日： 
     else if ($FilingDate >= $PreMonth01 && $AllowanceDate >= $ChildBirthday) {
-        //	有效天數：津貼起算日按月計算天數，有效總月數 * 30 + 有效總天數
-        //	有效總月數：((([歸檔日，FilingDate]的年份 - [津貼起算日，AllowanceDate]的年份)* 12) +[歸檔日，FilingDate]的月份 - [津貼起算日，AllowanceDate]的月份)
         var totalMonth = (((moment.utc($FilingDate).year() - moment.utc($AllowanceDate).year()) * 12) + moment.utc($FilingDate).month() - moment.utc($AllowanceDate).month());
-        //	津貼起算的有效總天數：30 - [津貼起算日，AllowanceDate]的日期 + 1
         var allowanceDay = 30 - moment.utc($AllowanceDate).date() + 1;
-        //	例：3 / 25歸檔，津貼起算日2 / 10 => 有效天數 = 21天(2月) + 30天(3月) = 51
-        conditionName = '補算上月-追溯起算日';//console.log('[a4]補算上月-追溯起算日');
+        conditionName = '補算上月-追溯起算日';
         resultDay = totalMonth * 30 + allowanceDay;
     }
     //    - 其他：
     else {
-        //	有效天數：30
-        conditionName = '補算上月-其他';//console.log('[a4]補算上月-其他');
+        conditionName = '補算上月-其他';
         resultDay = 30;
     }
-    //2024 test
     var parseDate = {};
     parseDate['$ChildBirthdayAdd6Year'] = $ChildBirthdayAdd6Year.format();//兒童生日+6年
     parseDate['$NowMonth01'] = $NowMonth01.format();//查詢月1號
     parseDate['$PreMonth01'] = $PreMonth01.format();//查詢上月1號
+    SetLog(conditionName, dbData, queryYM, childBirthday, '', filingDate, allowanceDate, parseDate, resultDay);
 
-    SetLog(conditionName, dbData, queryYM, childBirthday, '', filingDate, allowanceDate, parseDate, resultDay);//2024 test
-    //2024 test end
     return resultDay;
 }
 
-//	其他：有效天數：0
+//	其他： 
 function GetEffectDaysByOther(dbData) {
     var conditionName = '';
-    conditionName = '其他-其他';//console.log('[a5]其他-其他');
+    conditionName = '其他-其他';
     var resultDay = 0;//計算後的有效天數
     var parseDate = {};
-    SetLog(conditionName, dbData, '', '', '', '', '', parseDate, resultDay);//2024 test
+    SetLog(conditionName, dbData, '', '', '', '', '', parseDate, resultDay);
+
     return resultDay;
 }
 
@@ -788,6 +736,7 @@ function SetLog(funName, dbData, queryYM, childBirthday, quitDate, filingDate, a
     var inputDate = {};
     if (queryYM != '') inputDate['YM'] = queryYM;
     if (childBirthday != '') inputDate['ChildBirthday'] = childBirthday;
+    if (quitDate != '') inputDate['QuitDate'] = quitDate;
     if (filingDate != '') inputDate['FilingDate'] = filingDate;
     if (allowanceDate != '') inputDate['AllowanceDate'] = allowanceDate;
 
@@ -797,6 +746,5 @@ function SetLog(funName, dbData, queryYM, childBirthday, quitDate, filingDate, a
     if (Object.keys(inputDate).length > 0) resultData['inputDate'] = inputDate;
     if (Object.keys(parseDate).length > 0) resultData['parseDate'] = parseDate;
     resultData['resultDay'] = resultDay;
-    console.log(resultData);
     logData.push(resultData);
 }

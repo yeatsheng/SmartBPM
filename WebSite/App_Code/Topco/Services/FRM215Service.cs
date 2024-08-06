@@ -359,73 +359,58 @@ public class FRM215Service
             };
 
             var sql = string.Format(@"
-                select a.CoCode, a.FormInstID,ItemDocSeq, b.YM, a.EmpNo, sum(SubTotal) as SubTotal 
+                select a.CoCode, a.FormInstID, b.YM, a.EmpNo, sum(SubTotal) as SubTotal 
                 from FRM215_D1 a
                 inner join FRM215 b on b.TaskID = a.TaskID
                 where a.CoCode = @CoCode and a.FormInstID = @FormInstID 
-                group by a.CoCode, a.FormInstID,ItemDocSeq, b.YM, a.EmpNo
+                group by a.CoCode, a.FormInstID, b.YM, a.EmpNo
                 ");
 
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
 
             WebServiceHelper wsHelper = new WebServiceHelper();
-            int i = 0;//2024 test
             foreach (DataRow row in dtResult.Rows)
             {
                 string postdata = string.Empty;
-                var inputData = new GetEmployeeData
+
+                var inputData = new AddSalaryVarItem//class需與呼叫的WebService的function一樣
                 {
-                    pEmployeeCode = row["EmpNo"].ToString()   //"04930"
+                    pCocode = row["CoCode"].ToString().PadRight(3, 'X'),
+                    pEmpCode = row["EmpNo"].ToString(),
+                    pYM = row["YM"].ToString(),
+                    pDoc_type = "EFORM215",
+                    pDpc_no = row["FormInstID"].ToString(),
+                    pKeyValue = row["SubTotal"].ToString()
                 };
 
-                #region bak
-                //var inputData = new AddSalaryVarItem
-                //{
-                //    pCocode = row["CoCode"].ToString().PadRight(3, 'X'),
-                //    pEmpCode = row["EmpNo"].ToString(),
-                //    pYM = row["YM"].ToString(),
-                //    pDoc_type = "EFORM215",
-                //    pDpc_no = row["FormInstID"].ToString(),
-                //    pKeyValue = row["SubTotal"].ToString()
-                //};
-                #endregion
-
                 #region 呼叫SOAP
-                _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(呼叫)", JsonConvert.SerializeObject(inputData)));
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(呼叫XML資料)", JsonConvert.SerializeObject(inputData)));
                 bool postdataType = wsHelper.GetSoapXMLV12(inputData, out postdata);//產生呼叫的SOAP格式資料
                 if (!postdataType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetSoapXMLV12", "SOAP格式產生失敗!!")); return false; }
 
                 //呼叫postAPI取得WebService的回傳XML資料
                 var postAPIResult = string.Empty;
-                _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(呼叫XML)", postdata));
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(產生呼叫XML)", postdata));
                 var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, Url, postdata, out postAPIResult);//PostAPI呼叫Service
-                if (!postapi) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "PostAPIT", "PostAPI呼叫失敗!!")); return false; }
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(接收PostAPI資料)", postAPIResult));
+                if (!postapi) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "PostAPI", "PostAPI呼叫失敗!!")); return false; }
 
                 //取得回傳資料解析為JSON
                 string jsonResult = string.Empty;//XML轉換為JSON資料
                 bool jsonType = wsHelper.ParseSoapToJsonV12(postAPIResult, out jsonResult);
-                _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetEmployeeData(接收)", jsonResult));
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(XML轉JSON資料)", jsonResult));
                 if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "ParseSOAPToJsonV12", "Response轉JSON解析失敗!!")); return false; }
 
                 #endregion
 
-                #region 組合成指定格式
-                //解析回傳資料是否正確
+                #region 組合成自訂的前端JS資料格式
                 JObject JO = JObject.Parse(jsonResult);
                 if (JO == null && !JO.ContainsKey("string")) return false;
                 JArray jArray = JArray.Parse(JO["string"].ToString());
                 if (jArray.Count < 2) return false;
 
-                if (i == 2 || i == 3)//測試前端JS測試程式碼
-                {
-                    list.Add(SetResultFormat(row["ItemDocSeq"].ToString(), "N", jArray[1]));  //轉換成使用格式 //測試前端JS測試程式碼
-                }
-                else
-                {
-                    list.Add(SetResultFormat(row["ItemDocSeq"].ToString(), jArray[0].ToString(), jArray[1]));  //轉換成使用格式
-                }
+                list.Add(SetResultFormat(row["EmpNo"].ToString(), jArray[0].ToString(), jArray[1]));  //轉換成使用格式
 
-                i++;//2024 test
                 #endregion
             }
         }
@@ -434,16 +419,16 @@ public class FRM215Service
     }
 
     /// <summary>
-    ///轉換成前端JS資料格式
+    ///轉換成自訂的前端JS資料格式
     /// </summary>
-    /// <param name="ItemNo"></param>
-    /// <param name="Code"></param>
+    /// <param name="EmpNo"></param>
+    /// <param name="Status"></param>
     /// <param name="Msg"></param>
     /// <returns></returns>
-    private Dictionary<string, object> SetResultFormat(string ItemNo, string Status, JToken jArray)
+    private Dictionary<string, object> SetResultFormat(string EmpNo, string Status, JToken jArray)
     {
         Dictionary<string, object> dicData = new Dictionary<string, object>();
-        dicData.Add("ItemDocSeq", ItemNo);
+        dicData.Add("EmpNo", EmpNo);
         dicData.Add("Status", Status);
         if (jArray.Type == JTokenType.Object)
         {
