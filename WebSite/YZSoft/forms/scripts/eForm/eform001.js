@@ -28,34 +28,42 @@ $(document).ready(function () {
 
 
 
+//document.addEventListener("DOMContentLoaded", function () {
+//    var links = document.querySelectorAll("a");
+//    links.forEach(function (link) {
+//        var href = link.getAttribute("href");
+//        if (href) {
+//            if (href.includes("/NoAuthCommonApi")) {
+//                href = href.replace("/NoAuthCommonApi", "");
+//            }
+//            if (href.includes("WebERP2/tap1-64/")) {
+//                href = href.replace("WebERP2/tap1-64/", "");
+//            }
+//            link.setAttribute("href", href);
+//        }
+//    });
+//});
+
 document.addEventListener("DOMContentLoaded", function () {
-    var links = document.querySelectorAll("a");
+    debugger;
+    var links = document.querySelectorAll("a.yz-xform-field-hyperlink");
     links.forEach(function (link) {
         var href = link.getAttribute("href");
         if (href) {
-            if (href.includes("/NoAuthCommonApi")) {
-                href = href.replace("/NoAuthCommonApi", "");
-            }
-            if (href.includes("WebERP2/tap1-64/")) {
-                href = href.replace("WebERP2/tap1-64/", "");
-            }
+            // 使用正則表達式去掉 "topco-global.com/" 和 "eForm/HR/" 之間的部分
+            href = href.replace(/(https:\/\/portal\.topco-global\.com\/)[^\/]+\/(eForm\/HR\/)/, '$1$2');
+
+            // 獲取連結文本内容作为 FormInstSN
+            var formInstSN = link.textContent.trim(); // 假设链接文本是 FormInstSN
+
+            // 生成新的 href 值，保持原有的查詢参数
+            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
             link.setAttribute("href", href);
         }
     });
 });
 
-//document.addEventListener("DOMContentLoaded", function () {
-//    var links = document.querySelectorAll("a");
-//    links.forEach(function (link) {
-//        var href = link.getAttribute("href");
-//        if (href && href.includes("/NoAuthCommonApi")) {
-//            href = href.replace("/NoAuthCommonApi", "");
-//            link.setAttribute("href", href);
-//        }
-//    });
 
-//    //stage出現=> WebERP2/tap1-64/
-//});
 function DoTransaction(data) {
     TOPCO.tempData = data;
 
