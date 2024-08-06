@@ -11,52 +11,36 @@ $(document).ready(function () {
     }
 });
 //移除附加表單URL出現/NoAuthCommonApi
-//document.addEventListener("DOMContentLoaded", function () {
-//    var links = document.querySelectorAll("a");
-//    links.forEach(function (link) {
-//        var href = link.getAttribute("href");
-//        if (href) {
-//            var start = href.indexOf("eForm/HR/");
-//            var end = href.indexOf("global.com/") + "global.com/".length;
-//            if (start !== -1 && end !== -1 && end <= start) {
-//                href = href.substring(end, start + "eForm/HR/".length);
-//                link.setAttribute("href", href);
-//            }
-//        }
-//    });
-//});
-
-
-
-//document.addEventListener("DOMContentLoaded", function () {
-//    var links = document.querySelectorAll("a");
-//    links.forEach(function (link) {
-//        var href = link.getAttribute("href");
-//        if (href) {
-//            if (href.includes("/NoAuthCommonApi")) {
-//                href = href.replace("/NoAuthCommonApi", "");
-//            }
-//            if (href.includes("WebERP2/tap1-64/")) {
-//                href = href.replace("WebERP2/tap1-64/", "");
-//            }
-//            link.setAttribute("href", href);
-//        }
-//    });
-//});
-
 document.addEventListener("DOMContentLoaded", function () {
-    var links = document.querySelectorAll("a.yz-xform-field-hyperlink"); // 选择具有特定类名的链接
+    var links = document.querySelectorAll("a");
     links.forEach(function (link) {
         var href = link.getAttribute("href");
         if (href) {
-            //去掉 "eForm/HR/" 之前的部分，除非包含 "portal.topco-global.com"
-            href = href.replace(/^(?!https:\/\/portal\.topco-global\.com).*?(eForm\/HR\/)/, '$1');
-            var formInstSN = link.textContent.trim();
-            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
+            if (href.includes("/NoAuthCommonApi")) {
+                href = href.replace("/NoAuthCommonApi", "");
+            }
+            if (href.includes("WebERP2/tap1-64/")) {
+                href = href.replace("WebERP2/tap1-64/", "");
+            }
             link.setAttribute("href", href);
         }
     });
 });
+
+////ERR
+//document.addEventListener("DOMContentLoaded", function () {
+//    var links = document.querySelectorAll("a.yz-xform-field-hyperlink"); // 选择具有特定类名的链接
+//    links.forEach(function (link) {
+//        var href = link.getAttribute("href");
+//        if (href) {
+//            //去掉 "eForm/HR/" 之前的部分，除非包含 "portal.topco-global.com"
+//            href = href.replace(/^(?!https:\/\/portal\.topco-global\.com).*?(eForm\/HR\/)/, '$1');
+//            var formInstSN = link.textContent.trim();
+//            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
+//            link.setAttribute("href", href);
+//        }
+//    });
+//});
 
 
 
