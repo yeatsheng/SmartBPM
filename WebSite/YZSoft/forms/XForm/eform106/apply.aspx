@@ -1013,7 +1013,7 @@
     <script src="../../scripts/eForm/eform106.js?20240722001"></script>
 
  
-    <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
+    <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612002">
 
 </head>
 <body>
@@ -1287,7 +1287,8 @@
                             <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true" Style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             <div class="row">
                                 <div class="col-auto">
-                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                    <%--<input type="text" class="form-control w-50 BPMelementA" id="exampleFormControlInput1" placeholder="">--%>
+                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" style="width: 500px;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
 
                                 </div>
                             </div>

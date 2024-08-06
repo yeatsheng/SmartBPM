@@ -1494,7 +1494,7 @@
                             <aspxform:XTextBox ID="hidContractTarget" runat="server" Enabled="false" HiddenInput="true" Style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             <div class="row">
                                 <div class="col-auto">
-                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" Enabled="false" BorderColor="1" BorderWidth="1" ></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" style="width: 500px;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" Enabled="false" BorderColor="1" BorderWidth="1" ></aspxform:XTextBox>
 
                                 </div>
                             </div>
