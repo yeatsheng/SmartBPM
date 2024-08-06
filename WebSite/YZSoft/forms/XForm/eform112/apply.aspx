@@ -320,7 +320,7 @@
                 noToLocation: '<%= PageLangs.Get("eform112_validate_noToLocation","請選擇收信人所在地") %>',
                 checkrblMailSource: '<%= PageLangs.Get("eform112_validate_checkrblMailSource","郵件來源為內部，只能選擇公務車文件") %>',
                 checkrblMailSource2: '<%= PageLangs.Get("eform112_NOFromLocation","件數請填數值") %>',
-                rblMailSourceValue: '<%= PageLangs.Get("eform112_MailSource","請選擇郵件來源") %>',
+                rblMailSourceValue: '<%= PageLangs.Get("eform112_MailSourcevalue","請選擇郵件來源") %>',
             };
         });
     </script>
