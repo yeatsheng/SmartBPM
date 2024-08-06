@@ -384,13 +384,13 @@ public class FRM215Service
                 };
 
                 #region 呼叫SOAP
-                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(呼叫XML資料)", JsonConvert.SerializeObject(inputData)));
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(呼叫的參數)", JsonConvert.SerializeObject(inputData)));
                 bool postdataType = wsHelper.GetSoapXMLV12(inputData, out postdata);//產生呼叫的SOAP格式資料
-                if (!postdataType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetSoapXMLV12", "SOAP格式產生失敗!!")); return false; }
+                if (!postdataType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "GetSoapXMLV12", "參數轉XML格式產生失敗!!")); return false; }
 
                 //呼叫postAPI取得WebService的回傳XML資料
                 var postAPIResult = string.Empty;
-                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(產生呼叫XML)", postdata));
+                _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(參數轉XML格式)", postdata));
                 var postapi = _commonSrv.PostAPI(loginUser.UserID, loginUser.UserPwd, Url, postdata, out postAPIResult);//PostAPI呼叫Service
                 _logSrv.Log(LogLevel.Information, string.Format("{0}：{1}：{2}：", FORM_Name, "AddSalaryVarItem(接收PostAPI資料)", postAPIResult));
                 if (!postapi) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", FORM_Name, "PostAPI", "PostAPI呼叫失敗!!")); return false; }
