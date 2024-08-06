@@ -1218,7 +1218,7 @@
                                                     <asp:ListItem Value="6" id="rblOurSideIdentityId_6" type="radio" name="OurSideIdentityOptions" Text="其他"></asp:ListItem>
                                                 </aspxform:XRadioButtonList>
                                             </div>
-                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block; width: 200px;"></aspxform:XTextBox>
                                         </div>
 
                                     </div>
@@ -1353,7 +1353,7 @@
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
                                 <aspxform:XLabel ID="XLabel55" runat="server" Text="，未稅金額"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="margin-top: 20px; height: 25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x" />
-                                <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
+                                <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" style="width: 348px;" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
                                 <aspxform:XLabel ID="lblUploadQuotation_1A" runat="server" Style="color: #831E16" Text="（上傳報價單和訂單）"></aspxform:XLabel>
                             </div>
                         </div>

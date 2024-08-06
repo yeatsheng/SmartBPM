@@ -1437,7 +1437,7 @@
                                                     <asp:ListItem Value="6" id="rblOurSideIdentityId_6" type="radio" name="OurSideIdentityOptions" Text="其他"></asp:ListItem>
                                                 </aspxform:XRadioButtonList>
                                             </div>
-                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block; width: 200px;"></aspxform:XTextBox>
                                         </div>
 
                                     </div>
