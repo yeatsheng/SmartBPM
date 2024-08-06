@@ -70,8 +70,9 @@
         lblEvalMemoTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估說明");
         lblDocIDsTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充評估文件");
         lblEvalOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充作業");
-        rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType1", "無");
-        rdoEvalOption2.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
+        rdoEvalOption0.Text = PageLangs.Get("eform175_ApplyType1", "無");
+        rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
+        hidCoSignValue2.Value = PageLangs.Get("eform027_validate_ucSelectCoSign2Value", "品管中心會簽");
         #endregion
         #region 階段4(負責業務)
         lblTitle4.InnerText = PageLangs.Get("eform175_Purpose", "階段4(負責業務)");
@@ -167,7 +168,10 @@
         #region 階段3
         txtEvalMemo.XDataBind = txtEvalMemo.GetBPMBindingString(masterTable);
         uctEvalMemo.XDataBind = uctEvalMemo.GetBPMBindingString(masterTable);
-
+        hidDocIDs.XDataBind = hidDocIDs.GetBPMBindingString(masterTable);
+        rdoEvalOption0.XDataBind = rdoEvalOption0.GetBPMBindingString(masterTable);
+        rdoEvalOption1.XDataBind = rdoEvalOption1.GetBPMBindingString(masterTable);
+        hidEvalOption.XDataBind = hidEvalOption.GetBPMBindingString(masterTable);
         #endregion
         #region 階段4
         txtSupplementaryDoc.XDataBind = txtSupplementaryDoc.GetBPMBindingString(masterTable);
@@ -175,14 +179,22 @@
 
         #endregion
         //偵測動作
-        txtEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
-
+        #region 階段3(發起人)
+        //--業務單位補充作業
+        hidEvalOption0.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption0.XDataBind);
+        hidEvalOption1.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption1.XDataBind);
+        #endregion
         ChkBind(srv);//補充評估文件資料綁定
 
         hidBpStation.Value = GetBPstation();
-        if ( GetBPstation()=="B")
+        var Station = GetBPstation();
+        if (Station=="B")
         {
             CountryBind(srv);//所在地國家資料綁定autoComplete
+        }
+        if (Station!="A" && Station!="B" && Station!="C" && Station!="D")
+        {
+            ucSelectCoSign2.ReadOnly = true;
         }
         if (Request["pid"] == null)
         {
@@ -221,7 +233,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202332333324037"></script>
+     <script src="../../scripts/eForm/eform175.js?20233234334423233332243332442037"></script>
 </head>
 <body>
     <form runat="server">
@@ -491,7 +503,7 @@
                                   <tr class="bg-white">
                                       <td>
                                            <div class="col-12 tr-box AlignL">
-                                           <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                                           <input type="checkbox" id="chkESG1" name="chkESGItem" value="1" />
                                            <label for="chkESG1" id="chkESGItem1" runat="server"></label>
                                            <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
                                             </div>
@@ -500,7 +512,7 @@
                                  <tr class="bg-white">
                                      <td>
                                           <div class="col-12 tr-box AlignL">
-                                           <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                                           <input type="checkbox" id="chkESG2" name="chkESGItem" value="2" />
                                            <label for="chkESG2" id="chkESGItem2" runat="server"></label>
                                            <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
                                            </div>
@@ -509,7 +521,7 @@
                                  <tr class="bg-white">
                                      <td>
                                           <div class="col-12 tr-box AlignL">
-                                           <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                                           <input type="checkbox" id="chkESG3" name="chkESGItem" value="3" />
                                              <label for="chkESG3" id="chkESGItem3" runat="server"></label>
                                              <br />
                                           </div>
@@ -579,7 +591,7 @@
                                  <tbody>
                                      <asp:Repeater ID="rptDocIDsItem" runat="server">
                                         <ItemTemplate>
-                                            <tr class="bg-white">
+                                            <tr class="bg-white" name="DocIDsItem">
                                                 <td>
                                                    <div class="col-12 tr-box AlignL">
                                                     <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
@@ -589,6 +601,7 @@
                                             </tr>
                                         </ItemTemplate>
                                     </asp:Repeater>
+                                     <aspxform:XTextBox ID="hidDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                     <%--<tr class="bg-white">
                                         <td>
                                            <div class="col-12 tr-box AlignL">
@@ -611,8 +624,8 @@
                                     </div>
                                 </ItemTemplate>
                             </asp:Repeater>--%>
-                            <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                           <%-- <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>--%>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -628,9 +641,12 @@
                                          <tr class="bg-white">
                                              <td>
                                                   <div class="col-12 tr-box AlignL">
-                                                 <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />&nbsp;
-                                                 <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  />
+                                                 <aspxform:XRadioButton ID="rdoEvalOption0" runat="server"  />&nbsp;
+                                                 <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />
                                                    </div>
+                                                 <aspxform:XTextBox ID="hidEvalOption0" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                 <aspxform:XTextBox ID="hidEvalOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                 <aspxform:XTextBox ID="hidEvalOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                              </td>
                                          </tr>
                                      </tbody>
@@ -642,6 +658,8 @@
                             <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  />
                         </div>--%>
                     </div>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign2" runat="server" XDataBindTable="FRM175_D1" ReadOnly="false"></uc3:ucSelectCoSign>
+                    <input type="hidden" id="hidCoSignValue2" runat="server">
                     <%--階段4--%>
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">

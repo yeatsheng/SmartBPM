@@ -190,15 +190,7 @@
         hidTradeOnceOption1.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption1.XDataBind);
         hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind);
         #endregion
-        #region 階段2
-        ////--合約需求
-        //hidContractDemandOption1.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption1.XDataBind);
-        //hidContractDemandOption2.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption2.XDataBind);
-        //hidContractDemandOption3.Express = string.Format("javascript('ContractDemandChange',{0})", rdoContractDemandOption3.XDataBind);
-        //--供應商『企業社會責任CSR』相關策略導入
-        // hidSupplierCSR1.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR1.XDataBind);
-        // hidSupplierCSR2.Express = string.Format("javascript('SupplierCSRChange',{0})", rdoSupplierCSR2.XDataBind);
-        #endregion
+
 
         ChkBind(srv);//補充評估文件資料綁定
         Bind(srv);//負責業務資料綁定autoComplete

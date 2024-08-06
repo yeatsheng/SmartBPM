@@ -38,7 +38,7 @@ function approveDoTransaction(data) {
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null) {
-            TOPCO.setFormValue('frm175', key, val);
+            TOPCO.setFormValue('FRM175', key, val);
         }
     }
 
@@ -103,14 +103,10 @@ function validationApprove(data, bpStation) {
     var result = true;
     var msg = '';
     var frm175 = data['FormData']['FRM175'];
-    $("div[id=lblAssignEmpNoTitle]").removeClass('font-red');
-    $("div[id=lblEvalExpTitle]").removeClass('font-red');
-    $("div[id=lblDataSubmitExpTitle]").removeClass('font-red');
-    $("div[id=lblEvalResultExpTitle]").removeClass('font-red');
 
-    $("div[id=lblEvalMemoTitle]").removeClass('font-red');
-    $("div[id=lblDocIDsTitle]").removeClass('font-red');
-    $("div[id=lblEvalOptionTitle]").removeClass('font-red');
+    $("label[id=lblEvalMemoTitle]").removeClass('font-red');
+    $("label[id=lblDocIDsTitle]").removeClass('font-red');
+    $("label[id=lblEvalOptionTitle]").removeClass('font-red');
     if (bpStation == "B") { 
         SaveESG(data);
         if (!validationStage2(data)) {
@@ -119,23 +115,24 @@ function validationApprove(data, bpStation) {
     }
   
     if (bpStation == "D") {
+        SaveDocIDs(data);
         if (frm175['EvalMemo'] == '' || frm175['EvalMemo'].trim().length == 0) {
             msg += validateMsg['NoEvalMemoValue'] + '\n';
-            $("div[id=lblEvalMemoTitle]").addClass('font-red');
+            $("label[id=lblEvalMemoTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
         if (frm175['DocIDs'] == '' || frm175['DocIDs'].trim().length == 0) {
             msg += validateMsg['NoDocIDsValue'] + '\n';
-            $("div[id=lblDocIDsTitle]").addClass('font-red');
+            $("label[id=lblDocIDsTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
         if (frm175['EvalOption'] == '' || frm175['EvalOption'].trim().length == 0) {
             msg += validateMsg['NoEvalOptionValue'] + '\n';
-            $("div[id=lblEvalOptionTitle]").addClass('font-red');
+            $("label[id=lblEvalOptionTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -186,6 +183,26 @@ function SaveESG(data) {
        
     }
     frm175['ESGIDText'] = ESGText;
+}
+function SaveDocIDs(data) {
+    debugger;
+    var frm175 = data['FormData']['FRM175'];
+    var IDSArray = [];
+    var chkDocIDsItem = $("input[name='chkDocIDsItem']");
+    var DocIDsText = '';
+    for (var i = 0; i<chkDocIDsItem.length; i++) {
+        if (chkDocIDsItem[i].checked) {
+            IDSArray.push(chkDocIDsItem[i].value);
+        }
+    }
+    for (var i = 0; i < IDSArray.length; i++) {
+        DocIDsText += IDSArray[i];
+        if (i < IDSArray.length - 1) {
+            DocIDsText += ";";
+        }
+
+    }
+    frm175['DocIDs'] = DocIDsText;
 }
 function validationStage2(data) {
     var result = true;
@@ -444,6 +461,9 @@ function ShowStage1(Case) {
   
 }
 function ShowStage2(Case) {
+    if (Case < 'B') {
+        $("div[name='Stage2_2']").hide();
+    }
     if (Case == 'B') {
             $("span[name='Stage2_Star']").each(function () {
                 $(this).text($(this).text() + '*');
@@ -491,7 +511,8 @@ function ShowStage2(Case) {
             $("#divRecedeBack").hide();
         }      
         else {
-            $("input[name='chkDocIDsItem']").attr('disabled', true);
+            $("input[name='chkESGItem']").attr('disabled', true);
+
             $("label[id='chkESGItem1']").removeAttr('for');
             $("label[id='chkESGItem2']").removeAttr('for');
             $("label[id='chkESGItem3']").removeAttr('for');
@@ -579,6 +600,7 @@ function ShowStage2(Case) {
     ////////////////////}
 }
 function ShowStage3(Case) {
+    $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
     $("div[name='Stage3_2']").hide();
     $("div[name='Stage3_1']").find('input').attr('disabled', false);
     $("div[name='Stage3_1']").find('textarea').attr('disabled', false);
@@ -590,6 +612,7 @@ function ShowStage3(Case) {
         $("input[name='rdoEvalOption2']").next().removeAttr('for');
         $("input[name='rdoEvalOption2']").next().removeAttr('id');
         $("input[name='rdoEvalOption2']").attr('disabled', true);
+        $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
     }
     else if (Case == 'D') {
         $("span[name='Stage3_Star']").each(function () {
@@ -598,7 +621,55 @@ function ShowStage3(Case) {
         $("input[name='chkDocIDsItem']").attr('disabled', false);
     }
     else {
+        $("div[name='Stage3_1']").hide();
+        $("div[name='Stage3_2']").show();
+        var EvalOption = $("#hidEvalOption input").val();
+        $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
+        $("input[name='rdoEvalOption0']").next().removeAttr('for');
+        $("input[name='rdoEvalOption0']").next().removeAttr('id');
+        $("input[name='rdoEvalOption0']").attr('disabled', true);
+        $("input[name='rdoEvalOption1']").next().removeAttr('for');
+        $("input[name='rdoEvalOption1']").next().removeAttr('id');
+        $("input[name='rdoEvalOption1']").attr('disabled', true);
 
+
+
+        var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');//6 8 10
+      
+        var DocIDsItem = $("tr[name='DocIDsItem']");
+        
+        ////for (var i = 0; i < DocIDsItem.length;i++) {//6~10
+        ////    let state = false;
+        ////    for (var j = 0; j < DocIDsArray.length; j++) {
+        ////        if (DocIDsItem[i].children[0].children[0].children[0].value == DocIDsArray[j]) {
+        ////            state = true;
+        ////            break;
+        ////        }
+        ////    }
+        ////    if (!state) {
+        ////        DocIDsItem[i].remove();
+        ////    }
+            
+        ////        //if (DocIDsItem[i].find('input') == DocIDsArray[j]) {
+        ////        //    DocIDsItem.remove();
+        ////        //}
+        ////}
+        
+        //if (DocIDs != "") {
+        //    var ESGTextArray = DocIDs.split(';');
+        //    if (ESGTextArray[0] != "") {
+        //        $("#chkESG1")[0].checked = true;
+        //        $("#txtESGItem1").find('input').val(ESGTextArray[1]);
+        //    }
+        //    if (ESGTextArray[2] != "") {
+        //        $("#chkESG2")[0].checked = true;
+        //        $("#txtESGItem2").find('input').val(ESGTextArray[3]);
+        //    }
+        //    if (ESGTextArray[4] != "") {
+        //        $("#chkESG3")[0].checked = true;
+
+        //    }
+        //}
     }
 }
 function ShowStage4(Case) {
@@ -977,6 +1048,21 @@ function ApplyShowUI() {
     }
 }
 
+function EvalOptionChange(val, str, el) {
+    debugger;
+    for (var i = 1; i <= 2; i++) {
+        if (val.indexOf(i.toString()) >= 0) {
+            if (i == 1) {
+                $("input[name='rdoEvalOption2']").prop('checked', false);
+                $("#hidEvalOption input").val('0');      
+            }
+            if (i == 2) {
+                $("input[name='rdoEvalOption1']").prop('checked', false);
+                $("#hidEvalOption input").val('1');
+            }
+        }
+    }
+}
 function FinishHandle(tempData) {
     var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=FinishHandle', tempData['FormData']);
     if (resultData.DestinationFinish == "") {

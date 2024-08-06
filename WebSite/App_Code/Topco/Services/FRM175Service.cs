@@ -46,7 +46,7 @@ public class FRM175Service
     /// <returns></returns>
     public string GetAllUsersInStationK(Form175Data formData)
     {
-        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.FRM175_D1, false);
         List<string> Users = new List<string>();
         if (!string.IsNullOrEmpty(Cosign))
         {
