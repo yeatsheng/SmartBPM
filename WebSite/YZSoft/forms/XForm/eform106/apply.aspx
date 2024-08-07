@@ -1153,7 +1153,7 @@
                                         <asp:ListItem Text="正確" Value="1" />
                                         <asp:ListItem Text="關企共簽" Value="2" />
                                     </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 200px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: MAX-CONTENT; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
 
                             </div>
@@ -1609,7 +1609,7 @@
                                 <aspxform:XLabel ID="XLabel57" runat="server" Text="，方式" CssClass="lblPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtPerfBondProjectPeriodQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondProjectPeriodQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtPerfBondWarrantyQuota" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarrantyQuotaStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBond_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPerfBond_OtherDesc" runat="server" Style="width: MAX-CONTENT; height: 22px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtPerfBond_OtherDescStyle position-absolute top-0 start-0"></aspxform:XTextBox>
 
                                 <aspxform:XTextBox ID="hidPerfBondProjectPeriodId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkPerfBondProjectPeriod" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondProjectPeriodIdStyle position-absolute top-0 start-0" >
@@ -1617,7 +1617,7 @@
                                     <asp:ListItem Text="票據" Value="2" />
                                     <asp:ListItem Text="其他" Value="3" />
                                 </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="lblPerfBondProjectPeriod_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPerfBondProjectPeriod_OtherDesc" runat="server" Style="width: MAX-CONTENT; height: 22px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="lblPerfBondProjectPeriod_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
 
                                 <aspxform:XTextBox ID="hidPerfBondWarrantyId" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XCheckBoxList ID="chkPerfBondWarranty" runat="server" RepeatDirection="Horizontal" CssClass="chkPerfBondWarrantyIdStyle position-absolute top-0 start-0 ">
@@ -1625,7 +1625,7 @@
                                     <asp:ListItem Text="票據" Value="2" Enabled="false"/>
                                     <asp:ListItem Text="其他" Value="3" Enabled="false"/>
                                 </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtPerfBondWarranty_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Height="22px" CssClass="txtPerfBondWarranty_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPerfBondWarranty_OtherDesc" runat="server" Style="width: MAX-CONTENT; height: 22px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtPerfBondWarranty_OtherDescStyle position-absolute top-0 start-0 "></aspxform:XTextBox>
                             </div>
 
                         </div>
@@ -1702,19 +1702,19 @@
                                     <asp:ListItem Value="5" id="rblOurWorkContentId_5" type="radio" name="OurWorkContentIdOptions" Text="運動服務"></asp:ListItem>
                                     <asp:ListItem Value="6" id="rblOurWorkContentId_6" type="radio" name="OurWorkContentIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtOurWorkContentDeviceName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentDeviceNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurWorkContent_OtherDesc" runat="server" Style="width: 502px; height: 24px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurWorkContentDeviceName" runat="server" Style="width: 470px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentDeviceNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel38" runat="server" Text="(案場全名" CssClass="lblOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtOurWorkContentCaseFullName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurWorkContentCaseFullName" runat="server" Style="width: 459px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCaseFullNameStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel48" runat="server" Text="(設備名稱" CssClass="lblXLabel48Style position-absolute top-0 start-0"></aspxform:XLabel>
 
                                 <aspxform:XLabel ID="XLabel1" runat="server" Text="(容量" CssClass="lblOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtOurWorkContentCapacity" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentCapacityStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel30" runat="server" Text="廠址" CssClass="lblOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtOurWorkContentSite" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurWorkContentSite" runat="server" Style="width: 368px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurWorkContentSiteStyle position-absolute top-0 start-0"></aspxform:XTextBox>
                                
                                 <aspxform:XLabel ID="XLabel35" runat="server" Text="(對應處理廠" CssClass="lblCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="txtOurWorkContentCorTreatmentPlant" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XTextBox>                           
+                                <aspxform:XTextBox ID="txtOurWorkContentCorTreatmentPlant" runat="server" Style="width: 473px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtCorTreatmentPlantStyle position-absolute top-0 start-0"></aspxform:XTextBox>                           
                             
                                 <aspxform:XLabel ID="lblbrackets1" runat="server" text=")" CssClass="lblbrackets1Style position-absolute top-0 start-0"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblbrackets2" runat="server" text=")" CssClass="lblbrackets2Style position-absolute top-0 start-0"></aspxform:XLabel>
