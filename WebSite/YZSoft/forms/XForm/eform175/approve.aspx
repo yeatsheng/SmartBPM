@@ -178,12 +178,58 @@
         uctSupplementaryDoc.XDataBind = uctSupplementaryDoc.GetBPMBindingString(masterTable);
 
         #endregion
+         #region 階段5
+        //--ESG文件
+        rdoESGText1.XDataBind = rdoESGText1.GetBPMBindingString(masterTable);
+        rdoESGText2.XDataBind = rdoESGText2.GetBPMBindingString(masterTable);
+        rdoESGText3.XDataBind = rdoESGText3.GetBPMBindingString(masterTable);
+        rdoESGText4.XDataBind = rdoESGText4.GetBPMBindingString(masterTable);
+        rdoESGText5.XDataBind = rdoESGText5.GetBPMBindingString(masterTable);
+        hidESGFile.XDataBind = hidESGFile.GetBPMBindingString(masterTable);
+        //--驗證文件
+        rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
+        rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
+        rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
+        rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
+        hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
+        txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
+       // lblVerificationRemark.XDataBind = lblVerificationRemark.GetBPMBindingString(masterTable);
+        //--營業型態
+        rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
+        rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
+        rdoBusinessType3.XDataBind = rdoBusinessType3.GetBPMBindingString(masterTable);
+        rdoBusinessType4.XDataBind = rdoBusinessType4.GetBPMBindingString(masterTable);
+        hidBusinessType.XDataBind = hidBusinessType.GetBPMBindingString(masterTable);
+        txtBusinessTypeRemark.XDataBind = txtBusinessTypeRemark.GetBPMBindingString(masterTable);
+        //lblBusinessTypeRemark.XDataBind = lblBusinessTypeRemark.GetBPMBindingString(masterTable);
+        //--補充說明
+        txtAdditionalRemark.XDataBind = txtAdditionalRemark.GetBPMBindingString(masterTable);
+        #endregion
+        
         //偵測動作
-        #region 階段3(發起人)
+        #region 階段3
         //--業務單位補充作業
         hidEvalOption0.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption0.XDataBind);
         hidEvalOption1.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption1.XDataBind);
         #endregion
+         #region 階段5
+         //--評鑑結果及說明
+         hidESGText1.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText1.XDataBind);
+         hidESGText2.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText2.XDataBind);
+         hidESGText3.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText3.XDataBind);
+         hidESGText4.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText4.XDataBind);
+         hidESGText5.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText5.XDataBind);
+
+         hidVerificationText1.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText1.XDataBind);
+         hidVerificationText2.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText2.XDataBind);
+         hidVerificationText3.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText3.XDataBind);
+         hidVerificationText4.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText4.XDataBind);
+
+         hidBusinessType1.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType1.XDataBind);
+         hidBusinessType2.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType2.XDataBind);
+         hidBusinessType3.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType3.XDataBind);
+         hidBusinessType4.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType4.XDataBind);
+         #endregion
         ChkBind(srv);//補充評估文件資料綁定
 
         hidBpStation.Value = GetBPstation();
@@ -233,7 +279,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20233234334423233332243332442037"></script>
+     <script src="../../scripts/eForm/eform175.js?2023323434443353343334333333442037"></script>
 </head>
 <body>
     <form runat="server">
@@ -593,7 +639,7 @@
                                         <ItemTemplate>
                                             <tr class="bg-white" name="DocIDsItem">
                                                 <td>
-                                                   <div class="col-12 tr-box AlignL">
+                                                   <div class="col-12 tr-box AlignL" name="GroupItem">
                                                     <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
                                                     <label style="text-align:left;word-wrap: break-word;flex: 1;" for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
                                                    </div>
@@ -685,11 +731,9 @@
                             <label id="lblTitle5" runat="server" />
                         </div>
                     </div>
-                   
-
-
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
+                                <span class="font-red" name="Stage5_Star"></span>
                                 <label id="lblEvalResultsTitle" runat="server" />
 
                             </div>
@@ -710,6 +754,7 @@
                                                  <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
                                                  <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>
                                                     </div>
+                                                <aspxform:XTextBox ID="hidESGFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
                                            
                                         </tr>
@@ -722,11 +767,13 @@
                                                 <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
                                                 <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
                                                 <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
+                                                   
                                                     <div>
-                                                        <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                     </div>
                                                 
                                                 </div>
+                                                <aspxform:XTextBox ID="hidVerificationFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
                                           
                                         </tr>
@@ -739,10 +786,12 @@
                                                     <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"/>&nbsp;
                                                     <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"/>&nbsp;
                                                     <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"/>&nbsp;
+                                                     
                                                      <div>
-                                                         <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                         <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                      </div>                                                 
                                                   </div>
+                                                  <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                              </td>
    
                                          </tr>
@@ -750,11 +799,8 @@
                                              <td>
                                                  <div class="col-12 tr-box AlignL">
                                                   <label id="lblAdditionalRemarkTitle" runat="server" />
-                                                         ：
-                                                           <div name="Stage5_2">
-                                                             <aspxform:XLabel ID="lblAdditionalRemark" runat="server"></aspxform:XLabel>
-                                                           </div>
-                                                          <div  name="Stage5_1" class="w-75">  
+                                                         ：                       
+                                                          <div class="w-75">  
                                                           <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
                                                           </div>
                                                  </div>
@@ -813,6 +859,19 @@
 
                     </div>
 
+                    <aspxform:XTextBox ID="hidESGText1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidESGText2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidESGText3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidESGText4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidESGText5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidVerificationText1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidVerificationText2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidVerificationText3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidVerificationText4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidBusinessType1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidBusinessType2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidBusinessType3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidBusinessType4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                       <input type="hidden" id="hidBpStation" runat="server">
                     <div class="mt-4">
@@ -847,7 +906,11 @@
             ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件   
+            if (data.success === false) return false;
+            if (agent.StepName.split('-')[0] === 'FINISH') {
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
@@ -871,6 +934,7 @@
                NoEvalMemoValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","評估說明為必填！") %>',
                NoDocIDsValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","補充評估文件為必填！") %>',
                NoEvalOptionValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","業務單位補充作業為必填！") %>',
+               NoFileValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","評鑑結果及說明為必填！") %>',
            };
         </script>
     </form>

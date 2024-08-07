@@ -37,9 +37,9 @@ public class eForm175 : YZServiceHandler
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationCF(formData);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationCF(formData);
                 result.DestinationUserK = _frmSrv.GetAllUsersInStationK(formData);
-                result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
                 result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
                 result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.MailReceiver = _frmSrv.GetMailReceiver(formData);
                 break;
             case "A":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationCF(formData);
@@ -49,13 +49,9 @@ public class eForm175 : YZServiceHandler
                 break;
             case "E":
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationCF(formData);
-                break;
-             case "L":
-                 result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
-                 result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
-                 break;
+                break;         
              case "G":
-                 result.DestinationUserM = _frmSrv.GetAllUsersInStationM(formData);
+                 result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
                  break;
              case "N":
                  result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);

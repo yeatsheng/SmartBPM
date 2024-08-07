@@ -1,5 +1,5 @@
 ﻿function applyDoTransaction(data) {
-    debugger;
+
     SaveESG(data);
     if (!validation(data)) return false;
     TOPCO.tempData = data;
@@ -22,7 +22,7 @@
     return true;
 }
 function approveDoTransaction(data) {
-    debugger;
+
     var bpStation = $("#hidBpStation").val();
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
@@ -107,6 +107,9 @@ function validationApprove(data, bpStation) {
     $("label[id=lblEvalMemoTitle]").removeClass('font-red');
     $("label[id=lblDocIDsTitle]").removeClass('font-red');
     $("label[id=lblEvalOptionTitle]").removeClass('font-red');
+
+    $("label[id=lblEvalResultsTitle]").removeClass('font-red');
+    
     if (bpStation == "B") { 
         SaveESG(data);
         if (!validationStage2(data)) {
@@ -148,9 +151,23 @@ function validationApprove(data, bpStation) {
         }
     }
     if (bpStation == "G") {
-        if (frm175['EvalResultExp'] == '' || frm175['EvalResultExp'].trim().length == 0) {
-            msg += validateMsg['NoEvalResultExpValue'] + '\n';
-            $("div[id=lblEvalResultExpTitle]").addClass('font-red');
+        if (frm175['ESGFile'] == '' || frm175['ESGFile'].trim().length == 0) {
+            msg += validateMsg['NoFileValue'] + '\n';
+            $("label[id=lblEvalResultsTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
+        }
+        if (frm175['VerificationFile'] == '' || frm175['VerificationFile'].trim().length == 0) {
+            msg += validateMsg['NoFileValue'] + '\n';
+            $("label[id=lblEvalResultsTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
+        }
+        if (frm175['BusinessType'] == '' || frm175['BusinessType'].trim().length == 0) {
+            msg += validateMsg['NoFileValue'] + '\n';
+            $("label[id=lblEvalResultsTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -160,7 +177,7 @@ function validationApprove(data, bpStation) {
     return result;
 }
 function SaveESG(data) {
-    debugger;
+
     var frm175 = data['FormData']['FRM175'];
     var arr = ['','','','',''];
     var ESGText = "";
@@ -185,7 +202,7 @@ function SaveESG(data) {
     frm175['ESGIDText'] = ESGText;
 }
 function SaveDocIDs(data) {
-    debugger;
+
     var frm175 = data['FormData']['FRM175'];
     var IDSArray = [];
     var chkDocIDsItem = $("input[name='chkDocIDsItem']");
@@ -305,15 +322,64 @@ function validationStage2(data) {
     //}
     return result;
 }
+function ApplyShowUI() {
+
+    if ($("#hidProdDvptStatus").find('input').val() == "1") {
+        $("input[name='rdoProdDvptStatus1']").prop('checked', true);
+    }
+    else if ($("#hidProdDvptStatus").find('input').val() == "2") {
+        $("input[name='rdoProdDvptStatus2']").prop('checked', true);
+    }
+    if ($("#hidTradePatternOption").find('input').val() == "1") {
+        $("input[name='rdoTradePatternOption1']").prop('checked', true);
+    }
+    else if ($("#hidTradePatternOption").find('input').val() == "2") {
+        $("input[name='rdoTradePatternOption2']").prop('checked', true);
+    }
+    if ($("#hidTradeOnceOption").find('input').val() == "N") {
+        $("input[name='rdoTradeOnceOption1']").prop('checked', true);
+    }
+    else if ($("#hidTradeOnceOption").find('input').val() == "Y") {
+        $("input[name='rdoTradeOnceOption2']").prop('checked', true);
+        $("#TradeOnceFarther").removeClass("d-none");
+    }
+    var ESG = $("#hidESGIDText").find('input').val();
+    if (ESG != "") {
+        var ESGTextArray = ESG.split(';');
+        if (ESGTextArray[0] != "") {
+            $("#chkESG1")[0].checked = true;
+            $("#txtESGItem1").find('input').val(ESGTextArray[1]);
+        }
+        if (ESGTextArray[2] != "") {
+            $("#chkESG2")[0].checked = true;
+            $("#txtESGItem2").find('input').val(ESGTextArray[3]);
+        }
+        if (ESGTextArray[4] != "") {
+            $("#chkESG3")[0].checked = true;
+
+        }
+    }
+    if ($("#uceFormApplyInfoHR_lblApplyEmpName span")[0].innerText == $("#hidSalesEmpName input").val()) {
+        $("label[id=lblSupplierNameTitle]").prev().text('*');
+        $("label[id=lblSupplierCountryTitle]").prev().text('*');
+        $("label[id=lblSupplierCapitalTitle]").prev().text('*');
+        $("label[id=lblSupplierEmployeeNumberTitle]").prev().text('*');
+        $("label[id=lblProductNameTitle]").prev().text('*');
+        $("label[id=lblProductApplicationTitle]").prev().text('*');
+        $("label[id=lblProductFeatureTitle]").prev().text('*');
+        $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
+        $("label[id=lblTargetCustomersTitle]").prev().text('*');
+        $("label[id=lblTradingPatternTitle]").prev().text('*');
+        $("label[id=lblESGTitle1]").prev().text('*');
+    }
+}
 function ApproveShowUI() {
-    debugger;
+
     var bpStation = $("#hidBpStation").val();
     if (bpStation == 'A' || bpStation == 'C') {
         TOPCO.lockRejectForm();//全唯讀
     }
-    //else {
-    //    Lock175UI();//label 不移除for/id
-    //}
+   
     //階段1
     ShowStage1(bpStation);
     //階段2
@@ -324,92 +390,8 @@ function ApproveShowUI() {
     ShowStage4(bpStation);
     //階段5
     ShowStage5(bpStation);
-    //階段6
-    //ShowStage6(bpStation);
-    //var bpStation = $("#hidBpStation").val();
-    //var Station = ['C', 'D', 'E', 'G'];
-    //var StationC = "C";
-    //var StationD = "D";
-    //var StationE = "E";
-    //var StationG = "G";
-    //var ReturnState = "";
-    //if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
-    //    ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
-    //}
-
-    //if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
-    //    bpStation = "Z";
-    //}
-
-    //if (bpStation != StationC) {        
-    //    $("span[id=caseCstar]").hide();
-    //    if (ReturnState == '') {
-    //        $("#atcAssignEmpNo").hide();
-    //        if (bpStation < StationC) {//非退件及小於C關卡不顯示C關卡欄位
-    //            $("div[id=CaseC]").hide();
-    //        }
-    //    }
-    //    else {
-    //        $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態
-    //        $('#atcAssignEmpNo input').attr('disabled', true);
-    //    }
-    //}
-    //else {      
-    //        $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態   
-    //}
-
-    //if (bpStation != StationD) {       
-    //    $("span[id=caseDstar]").hide();
-    //    if (ReturnState == '') {
-    //        $("#txtEvalExp").hide();
-    //        if (bpStation < StationD) {//非退件及小於D關卡不顯示D關卡欄位
-    //            $("div[id=CaseD]").hide();
-    //        }
-    //    }
-    //    else {
-    //        $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-    //        $('#txtEvalExp textarea').attr('disabled', true);
-    //    }
-    //}
-    //else {
-    //    $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-    //}
-
-    //if (bpStation != StationE) {      
-    //    $("span[id=caseEstar]").hide();
-    //    if (ReturnState == '') {
-    //        $("#txtDataSubmitExp").hide();
-    //        if (bpStation < StationE) {//非退件及小於E關卡不顯示E關卡欄位
-    //            $("div[id=CaseE]").hide();
-    //        }
-    //    }
-    //    else {
-    //        $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-    //        $('#txtDataSubmitExp textarea').attr('disabled', true);
-    //    }
-    //}
-    //else {
-    //    $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-    //}
-
-    //if (bpStation != StationG) {       
-    //    $("span[id=caseGstar]").hide();
-    //    if (ReturnState == '') {
-    //        $("#txtEvalResultExp").hide();
-    //        if (bpStation < StationG) {//非退件及小於G關卡不顯示G關卡欄位
-    //            $("div[id=CaseG]").hide();
-    //        }
-    //    }
-    //    else {
-    //        $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
-    //        $('#txtEvalResultExp textarea').attr('disabled', true);
-    //    }
-    //}
-    //else {
-    //    $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
-    //}
+    
 }
-
 function ShowStage1(Case) {
     var bpStation = $("#hidBpStation").val();
     //評鑑類型
@@ -518,88 +500,11 @@ function ShowStage2(Case) {
             $("label[id='chkESGItem3']").removeAttr('for');
             $("#txtESGItem1 input").attr('disabled', true);
             $("#txtESGItem2 input").attr('disabled', true);
-        }
-       
+        }    
     }
-    ////////////////////if (Case == 'A' || Case == 'B') {
-    ////////////////////    if (Case == 'B') {
-    ////////////////////        $("span[name='Stage2_Star']").each(function () {
-    ////////////////////            $(this).text($(this).text() + '*');
-    ////////////////////        });
-    ////////////////////    }
-    ////////////////////    $("div[name='Stage2_2']").hide();
-    ////////////////////    $("div[name='Stage2_1']").find('input').attr('disabled', false);
-    ////////////////////    $("div[name='Stage2_1']").find('textarea').attr('disabled', false);
-
-
-
-
-    ////////////////////   // $("#lblSupplierName").addClass("d-none");
-    ////////////////////   // $("#lblSupplierCountry").addClass("d-none");
-    ////////////////////   // $("#lblSupplierCapital").addClass("d-none");
-    ////////////////////    //$("#lblSupplierEmployeeNumber").addClass("d-none");
-    ////////////////////    //$("#lblManufacturerName").addClass("d-none");
-    ////////////////////    //$("#lblProductName").addClass("d-none");
-    ////////////////////    //$("#lblProductApplication").addClass("d-none");
-    ////////////////////    //$("#lblProductFeature").addClass("d-none");
-    ////////////////////    //$("#lblTargetCustomers").addClass("d-none");
-    ////////////////////    //$("#uctTradingPattern_lblData").addClass("d-none");
-    ////////////////////    //$("#txtSupplierName input").attr('disabled', false);
-    ////////////////////    //$("#txtSupplierCapital input").attr('disabled', false);
-    ////////////////////    //$("#txtSupplierEmployeeNumber input").attr('disabled', false);
-    ////////////////////    //$("#txtManufacturerName input").attr('disabled', false);
-    ////////////////////    //$("#txtProductName input").attr('disabled', false);
-    ////////////////////    //$("#txtProductApplication input").attr('disabled', false);
-    ////////////////////    //$("#txtProductFeature input").attr('disabled', false);
-    ////////////////////    //$("#txtTargetCustomers input").attr('disabled', false);
-    ////////////////////    //$("#txtTradingPattern textarea").attr('disabled', false);
-    ////////////////////    //$("#txtContractDemandRemark input").attr('disabled', false);
-    ////////////////////    //$("#txtSupplierCSRRemark input").attr('disabled', false);
-    ////////////////////    $("input[name='rdoContractDemandOption1']").attr('disabled', false);
-    ////////////////////    $("input[name='rdoContractDemandOption2']").attr('disabled', false);
-    ////////////////////    $("input[name='rdoContractDemandOption3']").attr('disabled', false);
-    ////////////////////    $("input[name='rdoSupplierCSR1']").attr('disabled', false);
-    ////////////////////    $("input[name='rdoSupplierCSR2']").attr('disabled', false);
-    ////////////////////   // $("#atcSupplierCountry").find('input').attr('disabled', false);
-    ////////////////////}
-    ////////////////////else {
-    ////////////////////    $("#txtSupplierName").addClass("d-none");
-    ////////////////////    $("#atcSupplierCountry").addClass("d-none");
-    ////////////////////    $("#txtSupplierCapital").addClass("d-none");
-    ////////////////////    $("#txtSupplierEmployeeNumber").addClass("d-none");
-    ////////////////////    $("#txtManufacturerName").addClass("d-none");
-    ////////////////////    $("#txtProductName").addClass("d-none");
-    ////////////////////    $("#txtProductApplication").addClass("d-none");
-    ////////////////////    $("#txtProductFeature").addClass("d-none");
-    ////////////////////    $("#txtTargetCustomers").addClass("d-none");
-    ////////////////////    $("#txtTradingPattern").addClass("d-none");
-    ////////////////////    var ContractDemand = $("#hidContractDemand").val();
-    ////////////////////    $("input[name='rdoContractDemandOption'" + ContractDemand + "]").prop('checked', true);
-    ////////////////////    if (ContractDemand == '1') {
-    ////////////////////        $("#DemandFarther1").removeClass("d-none");
-    ////////////////////        $("#lblContractDemandRemark2").hide();
-    ////////////////////    }
-    ////////////////////    else if (ContractDemand == '2') {
-    ////////////////////        $("#DemandFarther1").removeClass("d-none");
-    ////////////////////        $("#lblContractDemandRemark2").hide();
-    ////////////////////    }
-    ////////////////////    else if (ContractDemand == '3') {
-    ////////////////////        $("#DemandFarther1").removeClass("d-none");
-    ////////////////////        $("#lblContractDemandRemark1").hide();
-    ////////////////////    }
-    ////////////////////    var SupplierCSR = $("#hidSupplierCSR").val();
-    ////////////////////    $("input[name='rdoContractDemandOption'" + ContractDemand + "]").prop('checked', true);
-    ////////////////////    if (SupplierCSR == '1') {
-    ////////////////////        $("#CSRFarther1").removeClass("d-none");
-
-    ////////////////////    }
-    ////////////////////    else if (SupplierCSR == '2') {
-    ////////////////////        $("#CSRFarther1").removeClass("d-none");
-
-    ////////////////////    }
-    ////////////////////}
 }
 function ShowStage3(Case) {
+   
     $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
     $("div[name='Stage3_2']").hide();
     $("div[name='Stage3_1']").find('input').attr('disabled', false);
@@ -633,43 +538,29 @@ function ShowStage3(Case) {
         $("input[name='rdoEvalOption1']").attr('disabled', true);
 
 
-
-        var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');//6 8 10
-      
         var DocIDsItem = $("tr[name='DocIDsItem']");
-        
-        ////for (var i = 0; i < DocIDsItem.length;i++) {//6~10
-        ////    let state = false;
-        ////    for (var j = 0; j < DocIDsArray.length; j++) {
-        ////        if (DocIDsItem[i].children[0].children[0].children[0].value == DocIDsArray[j]) {
-        ////            state = true;
-        ////            break;
-        ////        }
-        ////    }
-        ////    if (!state) {
-        ////        DocIDsItem[i].remove();
-        ////    }
-            
-        ////        //if (DocIDsItem[i].find('input') == DocIDsArray[j]) {
-        ////        //    DocIDsItem.remove();
-        ////        //}
-        ////}
-        
-        //if (DocIDs != "") {
-        //    var ESGTextArray = DocIDs.split(';');
-        //    if (ESGTextArray[0] != "") {
-        //        $("#chkESG1")[0].checked = true;
-        //        $("#txtESGItem1").find('input').val(ESGTextArray[1]);
-        //    }
-        //    if (ESGTextArray[2] != "") {
-        //        $("#chkESG2")[0].checked = true;
-        //        $("#txtESGItem2").find('input').val(ESGTextArray[3]);
-        //    }
-        //    if (ESGTextArray[4] != "") {
-        //        $("#chkESG3")[0].checked = true;
+        var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');
+        for (var j = 0; j < DocIDsItem.length; j++) {//勾選選取項目
+            for (var i = 0; i < DocIDsArray.length; i++) {
+                if (DocIDsItem.find('input')[j].value == DocIDsArray[i]) {
+                    DocIDsItem.find('input')[j].checked = true;
+                    break;
+                }
+            }
+        }
+        var DocIDsDelArray = [];
+        for (var j = 0; j < DocIDsItem.length; j++) {
+            $("div[name='GroupItem']")[j].insertBefore(document.createElement('li'), DocIDsItem.find('label')[j]);//新增小黑點
+            if (!DocIDsItem.find('input')[j].checked) {
+                DocIDsDelArray.push(j);//整理非選取項目
+                
+            }
+        }
+        for (var j = 0; j < DocIDsDelArray.length; j++) {//移除非選取項目
+            DocIDsItem[DocIDsDelArray[j]].remove();
+        }
+       $("input[name='chkDocIDsItem']").remove();//移除checkbox
 
-        //    }
-        //}
     }
 }
 function ShowStage4(Case) {
@@ -685,12 +576,23 @@ function ShowStage4(Case) {
         });
     }
     else {
-
+        $("div[name='Stage4_1']").hide();
+        $("div[name='Stage4_2']").show();
     }
 }
 function ShowStage5(Case) {
-   
-    if (Case < 'L') {
+    debugger;
+    $("#txtVerificationRemark").hide();
+    $("#txtBusinessTypeRemark").hide(); 
+    if (Case == 'G') {//編輯
+        $("span[name='Stage5_Star']").each(function () {
+            $(this).text($(this).text() + '*');
+        });
+
+    }
+    else if (Case < 'G' || Case == 'K') {//
+       
+
         $("input[name='rdoESGText1']").next().removeAttr('for');
         $("input[name='rdoESGText1']").next().removeAttr('id');
         $("input[name='rdoESGText1']").attr('disabled', true);
@@ -741,64 +643,40 @@ function ShowStage5(Case) {
         $("div[id='txtBusinessType4Caption']").find('input').attr('disabled', true);
     }
     else {
-        //$("input[name='rdoInfoOption1']").next().removeAttr('for');
-        //$("input[name='rdoInfoOption1']").next().removeAttr('id');
-        //$("input[name='rdoInfoOption1']").attr('disabled', true);
-        //$("input[name='rdoInfoOption2']").next().removeAttr('for');
-        //$("input[name='rdoInfoOption2']").next().removeAttr('id');
-        //$("input[name='rdoInfoOption2']").attr('disabled', true);
-    }
-}
-function ShowStage6(Case) {
-    if (Case == 'L') {
-
-    }
-    else {
-        $("input[name='rdoAuditNeed1']").next().removeAttr('for');
-        $("input[name='rdoAuditNeed1']").next().removeAttr('id');
-        $("input[name='rdoAuditNeed2']").next().removeAttr('for');
-        $("input[name='rdoAuditNeed2']").next().removeAttr('id');
-        $("input[name='rdoAuditMethod1']").next().removeAttr('for');
-        $("input[name='rdoAuditMethod1']").next().removeAttr('id');
-        $("input[name='rdoAuditMethod2']").next().removeAttr('for');
-        $("input[name='rdoAuditMethod2']").next().removeAttr('id');
-        $("input[name='rdoAuditInterval1']").next().removeAttr('for');
-        $("input[name='rdoAuditInterval1']").next().removeAttr('id');
-        $("input[name='rdoAuditInterval2']").next().removeAttr('for');
-        $("input[name='rdoAuditInterval2']").next().removeAttr('id');
-        $("input[name='rdoAuditInterval3']").next().removeAttr('for');
-        $("input[name='rdoAuditInterval3']").next().removeAttr('id');
-        $("input[name='rdoAuditInterval4']").next().removeAttr('for');
-        $("input[name='rdoAuditInterval4']").next().removeAttr('id');
+        $("input[name='rdoESGText" + $("#hidESGFile input").val() + "']").prop('checked', true);
+        $("input[name='rdoVerificationText" + $("#hidVerificationFile input").val() + "']").prop('checked', true);
+        $("input[name='rdoBusinessType" + $("#hidBusinessType input").val() + "']").prop('checked', true);
+        for (var i = 1; i <= 5; i++) {
+            $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('for');
+            $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('id');
+            $("input[name='rdoESGText" + i.toString() + "']").attr('disabled', true);
         }
+        for (var i = 1; i <= 4; i++) {
+            $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('for');
+            $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('id');
+            $("input[name='rdoVerificationText" + i.toString() + "']").attr('disabled', true);
+        }
+        for (var i = 1; i <= 4; i++) {
+            $("input[name='rdoBusinessType" + i.toString() + "']").next().removeAttr('for');
+            $("input[name='rdoBusinessType" + i.toString() + "']").next().removeAttr('id');
+            $("input[name='rdoBusinessType" + i.toString() + "']").attr('disabled', true);
+        }
+        if ($("#txtVerificationRemark input").val() != "") {
+            $("#txtVerificationRemark").show();
+           
+        }
+        if ($("#txtBusinessTypeRemark input").val() != "") {
+            $("#txtBusinessTypeRemark").show(); 
+        }
+    }
 }
-function Lock175UI() {
-    $('input').attr('disabled', true);
-    $('select').attr('disabled', true);
-    $('textarea').attr('disabled', true);
-    $('button').attr('disabled', true);
-    $('div.yz-xform-field-trigger-date').remove();
 
-    var $extraButtons = $('div.Btns');
-    $extraButtons.find('input').removeAttr('disabled');
-    $extraButtons.find('select').removeAttr('disabled');
-    $extraButtons.find('button').removeAttr('disabled');
-    var $actionButtons = $('div.action-buttons');
-    $actionButtons.find('input').removeAttr('disabled');
-    $actionButtons.find('select').removeAttr('disabled');
-    $actionButtons.find('button').removeAttr('disabled');
-    $('div[id*="_divComment"]').find('textarea').removeAttr('disabled');
-    $('div[id*="divRecedeBack"]').find('select').removeAttr('disabled');
-    $('div[id*="divRemind"]').find('input').removeAttr('disabled');
-
-    $('div.FBtn button').removeAttr('disabled');
-}
 //區塊1
 function EvalCateChange(val, str, el) {
     return $(el).parent().find('select option:selected').text();
 }
 function ProdDvptStatusChange(val, str, el) {
-    debugger;
+
     $("#hidProdDvptStatus input").val('');
     $("#hidProdDvptStatusName input").val('');
     for (var i = 1; i <= 2; i++) {
@@ -818,7 +696,7 @@ function ProdDvptStatusChange(val, str, el) {
 
 }
 function TradePatternOptionChange(val, str, el) {
-    debugger;
+
     $("#hidTradePatternOption input").val('');
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
@@ -836,7 +714,7 @@ function TradePatternOptionChange(val, str, el) {
 
 }
 function TradeOnceOptionChange(val, str, el) {
-    debugger;
+
     $("#TradeOnceText").addClass("d-none");
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
@@ -855,7 +733,7 @@ function TradeOnceOptionChange(val, str, el) {
     }
 }
 function atcSalesValueChange(e, row, text) {
-    debugger;
+
     if (row != null) {
         if (row.EMPNO == $("#uceFormApplyInfoHR_lblApplyEmpNo span").text()) {
             //第二區塊可編輯
@@ -939,117 +817,9 @@ function atcSalesValueChange(e, row, text) {
         $('#hidSalesDeptName input').val(row.DEPTABBV);
     }
 }
-//區塊2
-//function ContractDemandChange(val, str, el) {
-//    debugger;
-//    $("#DemandFarther1").addClass("d-none");
-//    $("#DemandFarther2").addClass("d-none");
-//    $("#txtContractDemandRemark input").val('');
-//    for (var i = 1; i <= 3; i++) {
-//        if (val.indexOf(i.toString()) >= 0) {
-//            if (i == 1) {
-//                $("input[name='rdoContractDemandOption2']").prop('checked', false);
-//                $("input[name='rdoContractDemandOption3']").prop('checked', false);
-//                $("#DemandFarther1").removeClass("d-none");
-//                $("#lblContractDemandRemark1").removeClass("d-none");
-//                $("#lblContractDemandRemark2").addClass("d-none");
-//                $("#hidContractDemand input").val('1');
-//            }
-//            if (i == 2) {
-//                $("input[name='rdoContractDemandOption1']").prop('checked', false);
-//                $("input[name='rdoContractDemandOption3']").prop('checked', false);
-//                $("#DemandFarther1").removeClass("d-none");
-//                $("#DemandFarther2").removeClass("d-none");
-//                $("#lblContractDemandRemark1").removeClass("d-none");
-//                $("#lblContractDemandRemark2").addClass("d-none");
-//                $("#hidContractDemand input").val('2');
-//            }
-//            if (i == 3) {
-//                $("input[name='rdoContractDemandOption1']").prop('checked', false);
-//                $("input[name='rdoContractDemandOption2']").prop('checked', false);
-//                $("#DemandFarther1").removeClass("d-none");
-//                $("#lblContractDemandRemark1").addClass("d-none");
-//                $("#lblContractDemandRemark2").removeClass("d-none");
-//                $("#hidContractDemand input").val('3');
-//            }
-//            break;
-//        }
-//    }
-//}
-//function SupplierCSRChange(val, str, el) {
-//    debugger;
-//    $("#CSRFarther1").addClass("d-none");
-//    $("#CSRFarther2").addClass("d-none");
-//    for (var i = 1; i <= 2; i++) {
-//        if (val.indexOf(i.toString()) >= 0) {
-//            if (i == 1) {
-//                $("input[name='rdoSupplierCSR2']").prop('checked', false);
-//                $("#CSRFarther1").removeClass("d-none");
-//                $("#hidSupplierCSR input").val('1');               
-//            }
-//            if (i == 2) {
-//                $("input[name='rdoSupplierCSR1']").prop('checked', false);
-//                $("#CSRFarther2").removeClass("d-none");
-//                $("#hidSupplierCSR input").val('2');
-//            }
-//            break;
-//        }
-//    }
-//}
-function ApplyShowUI() {
-    debugger;
-    if ($("#hidProdDvptStatus").find('input').val() == "1") {
-        $("input[name='rdoProdDvptStatus1']").prop('checked', true);
-    }
-    else if ($("#hidProdDvptStatus").find('input').val() == "2") {
-        $("input[name='rdoProdDvptStatus2']").prop('checked', true);
-    }
-    if ($("#hidTradePatternOption").find('input').val() == "1") {
-        $("input[name='rdoTradePatternOption1']").prop('checked', true);
-    }
-    else if ($("#hidTradePatternOption").find('input').val() == "2") {
-        $("input[name='rdoTradePatternOption2']").prop('checked', true);
-    }
-    if ($("#hidTradeOnceOption").find('input').val() == "N") {
-        $("input[name='rdoTradeOnceOption1']").prop('checked', true);
-    }
-    else if ($("#hidTradeOnceOption").find('input').val() == "Y") {
-        $("input[name='rdoTradeOnceOption2']").prop('checked', true);
-            $("#TradeOnceFarther").removeClass("d-none");
-    }
-    var ESG = $("#hidESGIDText").find('input').val();
-    if (ESG != "") {
-        var ESGTextArray = ESG.split(';');
-        if (ESGTextArray[0] != "") {
-            $("#chkESG1")[0].checked = true;
-            $("#txtESGItem1").find('input').val(ESGTextArray[1]);
-        }
-        if (ESGTextArray[2] != "") {
-            $("#chkESG2")[0].checked = true;
-            $("#txtESGItem2").find('input').val(ESGTextArray[3]);
-        }
-        if (ESGTextArray[4] != "") {
-            $("#chkESG3")[0].checked = true;
-
-        }
-    }
-    if ($("#uceFormApplyInfoHR_lblApplyEmpName span")[0].innerText == $("#hidSalesEmpName input").val()) {        
-        $("label[id=lblSupplierNameTitle]").prev().text('*');
-        $("label[id=lblSupplierCountryTitle]").prev().text('*');
-        $("label[id=lblSupplierCapitalTitle]").prev().text('*');
-        $("label[id=lblSupplierEmployeeNumberTitle]").prev().text('*');
-        $("label[id=lblProductNameTitle]").prev().text('*');
-        $("label[id=lblProductApplicationTitle]").prev().text('*');
-        $("label[id=lblProductFeatureTitle]").prev().text('*');
-        $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
-        $("label[id=lblTargetCustomersTitle]").prev().text('*');
-        $("label[id=lblTradingPatternTitle]").prev().text('*');
-        $("label[id=lblESGTitle1]").prev().text('*');
-    }
-}
-
+//區塊3
 function EvalOptionChange(val, str, el) {
-    debugger;
+
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
@@ -1063,8 +833,56 @@ function EvalOptionChange(val, str, el) {
         }
     }
 }
+//區塊5
+function ESGTextChange(val, str, el) {
+    debugger;
+    for (var i = 1; i <= 5; i++) {
+        $("input[name='rdoESGText" + i.toString() + "']").prop('checked', false);
+        if (val.indexOf(i.toString()) >= 0) {
+            $("input[name='rdoESGText" + i.toString() + "']").prop('checked', true);
+            $("#hidESGFile input").val(i.toString());         
+        }
+    }
+}
+function VerificationTextChange(val, str, el) {
+    debugger;
+    for (var i = 1; i <= 4; i++) {
+        $("input[name='rdoVerificationText" + i.toString() + "']").prop('checked', false);
+        if (val.indexOf(i.toString()) >= 0) {
+            $("input[name='rdoVerificationText" + i.toString() + "']").prop('checked', true);
+            $("#hidVerificationFile input").val(i.toString());
+            if (i != 4) {
+                $("#txtVerificationRemark input").val('');
+                $("#txtVerificationRemark").hide();
+            }
+            else {
+                $("#txtVerificationRemark").show();
+            }
+        }
+    }
+}
+
+function BusinessTypeChange(val, str, el) {
+    debugger;
+    debugger;
+    for (var i = 1; i <= 4; i++) {
+        $("input[name='rdoBusinessType" + i.toString() + "']").prop('checked', false);
+        if (val.indexOf(i.toString()) >= 0) {
+            $("input[name='rdoBusinessType" + i.toString() + "']").prop('checked', true);
+            $("#hidBusinessType input").val(i.toString());
+            if (i != 4) {
+                $("#txtBusinessTypeRemark input").val('');
+                $("#txtBusinessTypeRemark").hide();
+            }
+            else {
+                $("#txtBusinessTypeRemark").show();
+            }
+        }
+    }
+}
+
 function FinishHandle(tempData) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=FinishHandle', tempData['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm175.ashx?method=FinishHandle', tempData['FormData']);
     if (resultData.DestinationFinish == "") {
         return false;
     }

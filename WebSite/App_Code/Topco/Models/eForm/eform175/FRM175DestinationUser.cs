@@ -15,4 +15,5 @@ public class FRM175DestinationUser
     public string DestinationUserN { get; set; }
     public string DestinationUserH { get; set; }
     public string DestinationFinish { get; set; }
+    public string MailReceiver { get; set; }
 }

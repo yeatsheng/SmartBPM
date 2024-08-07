@@ -57,23 +57,6 @@ public class FRM175Service
         return nextUser;
     }
     /// <summary>
-    /// 取得M品管中心指定會簽的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationM(Form175Data formData)
-    {
-        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        List<string> Users = new List<string>();
-        if (!string.IsNullOrEmpty(Cosign))
-        {
-            Users = Cosign.Split(';').ToList();
-        }
-        var nextUser = string.Join(";", Users.ToArray());
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
-    }
-    /// <summary>
     /// 取得C/F-負責業務階層主管階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
@@ -127,28 +110,12 @@ public class FRM175Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    /// <summary>
-    /// 取得階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationJ(Form175Data formData)
-    {
-        var bpChainId = "supers-1";
-        string coCode = formData.APP_EFORM_COMMON.Cocode;
-        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-    }
+ 
 
     public string SetDataStationFinish(Form175Data formData)
     {
         DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
         {
             try
             {
@@ -158,11 +125,18 @@ public class FRM175Service
                 var dataNum = Convert.ToInt32(data);
                 if (dataNum == 0)
                 {
-                    var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
-                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
-                    var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FormInstID= formData.APP_EFORM_COMMON.FormInstID, EvalCate = formData.FRM175.EvalCate,
-                        SupplierName=formData.FRM175.SupplierName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"),
-                        ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID
+                    var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME,SALESEMPNO, XDATE, XTIME, ASPX_NAME,PRODDVPTSTATUS) 
+                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME,:PRODDVPTSTATUS)");
+                    var sqlParams = new {
+                        CoCode = formData.APP_EFORM_COMMON.Cocode,
+                        FormInstID= formData.APP_EFORM_COMMON.FormInstID,
+                        EvalCate = formData.FRM175.EvalCate,
+                        SupplierName=formData.FRM175.SupplierName,
+                        SALESEMPNO= formData.FRM175.SalesEmpno, 
+                        XDate = now.ToString("yyyyMMdd"), 
+                        XTime = now.ToString("HH:mm:ss"),
+                        ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID,
+                        PRODDVPTSTATUS= formData.FRM175.ProdDvptStatus
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
@@ -272,5 +246,28 @@ public class FRM175Service
             var result = ee.ExecuteScalar(sql, sqlParams);
             return result != null ? result.ToString() : string.Empty;
         }
+    }
+    /// <summary>
+    /// 取得核准通知人資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetMailReceiver(Form175Data formData)
+    {
+        List<string> Users = new List<string>();
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE Xstatus = 'Y' WHERE CoCode='{0}'", formData.APP_EFORM_COMMON.Cocode);
+            dt = ee.ExecuteDataTable(sql);
+        }
+        foreach (DataRow od in dt.Rows)
+        {
+            Users.Add(od["Empno"].ToString());
+        }
+        
+        var nextUser = string.Join(";", Users.ToArray());
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
     }
 }
