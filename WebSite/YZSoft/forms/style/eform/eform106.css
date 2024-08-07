@@ -330,7 +330,7 @@
 }
 
 .lblbrackets1Style { /*設備名稱括弧*/
-    margin-left: 313px;
+    margin-left: 684px;
     margin-top: -1px;
     padding: 0px;
     height: 22px;
@@ -344,7 +344,7 @@
 }
 
 .lblbrackets2Style { /*案場全名括弧*/
-    margin-left: 324px;
+    margin-left: 683px;
     margin-top: 22px;
     padding: 0px;
     height: 22px;
@@ -386,7 +386,7 @@
 }
 
 .lblbrackets3Style { /*場址後面括弧*/
-    margin-left: 410px;
+    margin-left: 683px;
     margin-top: 45px;
     padding: 0px;
     height: 22px;
@@ -400,7 +400,7 @@
 }
 
 .lblbrackets4Style { /*對應處理後面括弧*/
-    margin-left: 320px;
+    margin-left: 683px;
     margin-top: 67px;
     padding: 0px;
     height: 22px;
