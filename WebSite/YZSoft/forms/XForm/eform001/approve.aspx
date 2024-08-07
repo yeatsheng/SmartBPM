@@ -40,8 +40,16 @@
         var formData = GetFormData<Form001Data>();
         var FormUrl = formData.FRM001.FormUrl;
         var AttachList = formData.FRM001.AttachList;
-        XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
-        XHyperLink1.Text = AttachList;
+        if (string.IsNullOrEmpty(FormUrl))
+        {
+            XHyperLink1.Visible = false;
+        }
+        else
+        {
+            XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
+            XHyperLink1.Text = AttachList;
+            XHyperLink1.Visible = true;
+        }
 
     }
     /// <summary>
