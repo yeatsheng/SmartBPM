@@ -5104,32 +5104,63 @@ function TypeId4EValueChange(val, e, target) {
     return true;
 }
 function CreditBankGuarIdValueChange(val, e, target) {
+    debugger;
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());
     });
     $(target).find('input').val(selectedValues.join('; '));
 
-    if (val.includes("4")) {
+    var showOtherDesc = val.includes("4");
+    var showJointGuarantor = val.includes("1");
+
+    if (showOtherDesc) {
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
         $("#txtCreditBankGuar_OtherDesc").show();
+    } else {
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true).val('');
+        $("#txtCreditBankGuar_OtherDesc").hide();
     }
-    else if (val.includes("1"))
-    {
+
+    if (showJointGuarantor) {
         $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', false);
         $("#txtCreditBankGuar_JointGuarantor").show();
-    }
-    else {
-        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
-        $('#txtCreditBankGuar_OtherDesc input').val('');
-        $("#txtCreditBankGuar_OtherDesc").hide();
-        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true);
-        $('#txtCreditBankGuar_JointGuarantor input').val('');
+    } else {
+        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true).val('');
         $("#txtCreditBankGuar_JointGuarantor").hide();
     }
 
     return true;
 }
+
+//function CreditBankGuarIdValueChange(val, e, target) {
+//    debugger;
+//    var selectedValues = [];
+//    $(target).parent().find(':checked').each(function () {
+//        selectedValues.push($(this).next('label:first').html());
+//    });
+//    $(target).find('input').val(selectedValues.join('; '));
+
+//    if (val.includes("4")) {
+//        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
+//        $("#txtCreditBankGuar_OtherDesc").show();
+//    }
+//    else if (val.includes("1"))
+//    {
+//        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', false);
+//        $("#txtCreditBankGuar_JointGuarantor").show();
+//    }
+//    else {
+//        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+//        $('#txtCreditBankGuar_OtherDesc input').val('');
+//        $("#txtCreditBankGuar_OtherDesc").hide();
+//        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true);
+//        $('#txtCreditBankGuar_JointGuarantor input').val('');
+//        $("#txtCreditBankGuar_JointGuarantor").hide();
+//    }
+
+//    return true;
+//}
 //5a
 function TransPatternId5AValueChange(val, e, target) {
     if (val == "3") {
