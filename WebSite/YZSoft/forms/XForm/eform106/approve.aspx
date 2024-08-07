@@ -2478,7 +2478,7 @@
                                     <asp:ListItem Value="2B" id="rblNonOrderTypeId_2" type="radio" name="NonOrderTypeIdOptions" Text="產學合作"></asp:ListItem>
                                     <asp:ListItem Value="2C" id="rblNonOrderTypeId_3" type="radio" name="NonOrderTypeIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtNonOrder_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" ></aspxform:XTextBox>
                                 <aspxform:XLabel ID="XLabel58" runat="server" Text=" )"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidNonOrderType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -2539,7 +2539,7 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel31" runat="server" Enabled="false" Text="付款條件"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtInternalConsPaymentTerms" BorderWidth="1" BorderColor="#DCDCDC" runat="server" style="width: 600px;"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2623,7 +2623,7 @@
                                                         <asp:ListItem Value="4" id="rblIndustryUnivCoopIPRId_4" type="radio" name="IndustryUnivCoopIPRIdOptions" Text="其他約定方式"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
                                                 </div>
-                                                <aspxform:XTextBox ID="txtIndustryUnivCoopIPR_OtherDesc" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtIndustryUnivCoopIPRStyle position-absolute bottom-0 start-0 translate-middle-y "></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtIndustryUnivCoopIPR_OtherDesc" runat="server" style="width: 430px;" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtIndustryUnivCoopIPRStyle position-absolute bottom-0 start-0 translate-middle-y "></aspxform:XTextBox>
 
                                             </div>
 
