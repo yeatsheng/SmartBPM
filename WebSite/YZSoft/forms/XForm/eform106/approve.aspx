@@ -2836,8 +2836,8 @@
                                                         <asp:ListItem Text="無" Value="3" />
                                                         <asp:ListItem Text="其他" Value="4" />
                                                     </aspxform:XCheckBoxList>
-                                                    <aspxform:XTextBox ID="txtCreditBankGuar_JointGuarantor" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_CreditBankGuarStyle position-absolute top-0 start-0" Enabled="false"></aspxform:XTextBox>
-                                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_OtherDescStyle position-absolute top-0 start-0" Enabled="false"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCreditBankGuar_JointGuarantor" style="display: none; width: 400px; height:25px" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_CreditBankGuarStyle position-absolute top-0 start-0" Enabled="false"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCreditBankGuar_OtherDesc" style="display: none; width: 400px; height: 25px" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="txt4E_OtherDescStyle position-absolute top-0 start-0" Enabled="false"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
