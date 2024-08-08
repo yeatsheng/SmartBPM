@@ -64,39 +64,39 @@
         #endregion
         #region 階段3(品管中心)
         lblTitle3.InnerText = PageLangs.Get("eform175_Stage3", "階段3(品管中心)");
-        lblEvalMemoTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估說明");
-        lblDocIDsTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充評估文件");
-        lblEvalOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充作業");
-        rdoEvalOption0.Text = PageLangs.Get("eform175_ApplyType1", "無");
-        rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
-        hidCoSignValue2.Value = PageLangs.Get("eform175_illustrate", "品管中心會簽");
+        lblEvalMemoTitle.InnerText = PageLangs.Get("eform175_Eval_Memo", "評估說明");
+        lblDocIDsTitle.InnerText = PageLangs.Get("eform175_DocIDs", "補充評估文件");
+        lblEvalOptionTitle.InnerText = PageLangs.Get("eform175_EvalOption", "業務單位補充作業");
+        rdoEvalOption0.Text = PageLangs.Get("eform175_None", "無");
+        rdoEvalOption1.Text = PageLangs.Get("eform175_SupplementaryDocFarther", "請業務單位補充評估說明之要求及提供評估文件");
+        hidCoSignValue2.Value = PageLangs.Get("eform175_QCSelectCoSign", "品管中心會簽");
         #endregion
         #region 階段4(負責業務)
         lblTitle4.InnerText = PageLangs.Get("eform175_Stage4", "階段4(負責業務)");
-        lblSupplementaryDocTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充文件及說明");
+        lblSupplementaryDocTitle.InnerText = PageLangs.Get("eform175_Supplementary_Doc", "業務單位補充文件及說明");
         #endregion
         #region 階段5(品管中心)
         lblTitle5.InnerText = PageLangs.Get("eform175_Stage5", "階段5(品管中心)");
-        lblEvalResultsTitle.InnerText = PageLangs.Get("eform175_illustrate", "評鑑結果及說明");
-        lblESGTextTitle.InnerText = PageLangs.Get("eform175_illustrate", "ESG文件");
-        rdoESGText1.Text = PageLangs.Get("eform175_ApplyType1", "永續報告書");
-        rdoESGText2.Text = PageLangs.Get("eform175_ApplyType2", "導入CSR");
-        rdoESGText3.Text = PageLangs.Get("eform175_ApplyType1", "CSR宣言回簽");
-        rdoESGText4.Text = PageLangs.Get("eform175_ApplyType2", "後補");
-        rdoESGText5.Text = PageLangs.Get("eform175_ApplyType1", "不提供 ");
-        lblVerificationTextTitle.InnerText = PageLangs.Get("eform175_illustrate", "驗證文件");
-        rdoVerificationText1.Text = PageLangs.Get("eform175_ApplyType2", "ISO9001/IATF 16949");
-        rdoVerificationText2.Text = PageLangs.Get("eform175_ApplyType2", "ISO14001");
-        rdoVerificationText3.Text = PageLangs.Get("eform175_ApplyType2", "ISO45001");
-        rdoVerificationText4.Text = PageLangs.Get("eform175_ApplyType2", "其他說明");
-        lblBusinessTypeTitle.InnerText = PageLangs.Get("eform175_illustrate", "營業型態");
-        rdoBusinessType1.Text = PageLangs.Get("eform175_ApplyType2", "製造商");
-        rdoBusinessType2.Text = PageLangs.Get("eform175_ApplyType2", "代理商");
-        rdoBusinessType3.Text = PageLangs.Get("eform175_ApplyType2", "貿易商/經銷商");
-        rdoBusinessType4.Text = PageLangs.Get("eform175_ApplyType2", "其他說明");
-        lblAdditionalRemarkTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充說明");
+        lblEvalResultsTitle.InnerText = PageLangs.Get("eform175_EvaluationResults", "評鑑結果及說明");
+        lblESGTextTitle.InnerText = PageLangs.Get("eform175_ESGFile", "ESG文件");
+        rdoESGText1.Text = PageLangs.Get("eform175_ESGFile1", "永續報告書");
+        rdoESGText2.Text = PageLangs.Get("eform175_ESGFile2", "導入CSR");
+        rdoESGText3.Text = PageLangs.Get("eform175_ESGFile3", "CSR宣言回簽");
+        rdoESGText4.Text = PageLangs.Get("eform175_ESGFile4", "後補");
+        rdoESGText5.Text = PageLangs.Get("eform175_ESGFile5", "不提供 ");
+        lblVerificationTextTitle.InnerText = PageLangs.Get("eform175_VerificationFile", "驗證文件");
+        rdoVerificationText1.Text = PageLangs.Get("eform175_VerificationFile1", "ISO9001/IATF 16949");
+        rdoVerificationText2.Text = PageLangs.Get("eform175_VerificationFile2", "ISO14001");
+        rdoVerificationText3.Text = PageLangs.Get("eform175_VerificationFile3", "ISO45001");
+        rdoVerificationText4.Text = PageLangs.Get("eform175_OtherInstructions", "其他說明");
+        lblBusinessTypeTitle.InnerText = PageLangs.Get("eform175_BusinessType", "營業型態");
+        rdoBusinessType1.Text = PageLangs.Get("eform175_BusinessType1", "製造商");
+        rdoBusinessType2.Text = PageLangs.Get("eform175_BusinessType2", "代理商");
+        rdoBusinessType3.Text = PageLangs.Get("eform175_BusinessType3", "貿易商/經銷商");
+        rdoBusinessType4.Text = PageLangs.Get("eform175_OtherInstructions", "其他說明");
+        lblAdditionalRemarkTitle.InnerText = PageLangs.Get("eform175_AdditionalRemark", "補充說明");
         #endregion
-       
+
 
         ////資料綁定
         #region 階段1(發起人)
@@ -105,11 +105,11 @@
         txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
 
         ddlEvalCate.Items.Add(new ListItem("",""));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));    
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate1", "新供應商，導入新產品"),"1"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate2", "既有供應商，導入新產品"),"2"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate3", "既有產品類別，導入新供應商"),"3"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate5", "供應商停用後再重新啟用"),"5"));
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate6", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
 
         //--產品開發現況
         rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
@@ -155,8 +155,8 @@
         txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
         //--交易流程
         txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
-         //--ESG永續作業
-         hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
+        //--ESG永續作業
+        hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
         #endregion
 
         ////偵測動作
@@ -184,7 +184,12 @@
     /// </summary>
     private void ChkBind(FRM175Service srv)
     {
-        rptDocIDsItem.DataSource = srv.GetSupplementaryDoc(LoginUser.CoCode);
+        System.Data.DataTable DOC=  srv.GetSupplementaryDoc(LoginUser.CoCode);
+        for(int i=0;i<DOC.Rows.Count;i++)
+        {
+            DOC.Rows[i]["DocName"] = PageLangs.Get(string.Format("eform175_SupplementaryDoc_{0}", DOC.Rows[i]["DocID"]), DOC.Rows[i]["DocName"].ToString());
+        }
+        rptDocIDsItem.DataSource = DOC;
         rptDocIDsItem.DataBind();
     }
     /// <summary>
@@ -748,22 +753,23 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-                NoEvalCateValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","評鑑類型為必填！") %>',
-                NoProdDvptStatusValue: '<%= PageLangs.Get("eform175_validate_NoInternalLoginValue","產品開放現況為必填！") %>',
-                NoTradePatternOptionValue: '<%= PageLangs.Get("eform175_validate_NoNoticeDateValue","交易模式為必填！") %>',
-                NoTradeOnceOptionValue: '<%= PageLangs.Get("eform175_validate_txtTopic","一般性交易為必填！") %>',
-                NoSalesEmpnoValue: '<%= PageLangs.Get("eform175_validate_NoPlatNameValue","負責業務為必填！") %>',
-                NoSupplierNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
-                NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
-                NoSupplierCapitalValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","資本額為必填！") %>',
-                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商員工人數為必填！") %>',
-                NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
-                NoProductNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品名稱為必填！") %>',
-                NoProductApplicationValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品用途為必填！") %>',
-                NoProductFeatureValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品特性為必填！") %>',
-                NoTargetCustomersValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
-                NoTradingPatternValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","交易流程為必填！") %>',               
-                NoESGValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","ESG永續作業擇一提供即可為必填！") %>',
+                NoEvalCateValue: '<%= PageLangs.Get("eform175_validate_NoEvalCateValue","評鑑類型為必填！") %>',
+                NoProdDvptStatusValue: '<%= PageLangs.Get("eform175_validate_NoProdDvptStatusValue","產品開放現況為必填！") %>',
+                NoTradePatternOptionValue: '<%= PageLangs.Get("eform175_validate_NoTradePatternOptionValue","交易模式為必填！") %>',
+                NoTradeOnceOptionValue: '<%= PageLangs.Get("eform175_validate_NoTradeOnceOptionValue","一般性交易為必填！") %>',
+                NoSalesEmpnoValue: '<%= PageLangs.Get("eform175_validate_NoSalesEmpnoValue","負責業務為必填！") %>',
+
+                NoSupplierNameValue: '<%= PageLangs.Get("eform175_validate_NoSupplierNameValue","供應商名稱為必填！") %>',
+                NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>',
+                NoSupplierCapitalValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCapitalValue","資本額為必填！") %>',
+                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform175_validate_NoSupplierEmployeeNumberValue","供應商員工人數為必填！") %>',
+                NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoManufacturerNameValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
+                NoProductNameValue: '<%= PageLangs.Get("eform175_validate_NoProductNameValue","產品名稱為必填！") %>',
+                NoProductApplicationValue: '<%= PageLangs.Get("eform175_validate_NoProductApplicationValue","產品用途為必填！") %>',
+                NoProductFeatureValue: '<%= PageLangs.Get("eform175_validate_NoProductFeatureValue","產品特性為必填！") %>',
+                NoTargetCustomersValue: '<%= PageLangs.Get("eform175_validate_NoTargetCustomersValue","預定客戶為必填！") %>',
+                NoTradingPatternValue: '<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>',               
+                NoESGValue: '<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>',
          };
         </script>
     </form>
