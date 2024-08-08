@@ -107,7 +107,7 @@ function validationApprove(data, bpStation) {
     $("label[id=lblEvalMemoTitle]").removeClass('font-red');
     $("label[id=lblDocIDsTitle]").removeClass('font-red');
     $("label[id=lblEvalOptionTitle]").removeClass('font-red');
-
+    $("div[id=lblSupplementaryDocTitle]").removeClass('font-red');
     $("label[id=lblEvalResultsTitle]").removeClass('font-red');
     
     if (bpStation == "B") { 
@@ -142,9 +142,9 @@ function validationApprove(data, bpStation) {
         }
     }
     if (bpStation == "E") {
-        if (frm175['DataSubmitExp'] == '' || frm175['DataSubmitExp'].trim().length == 0) {
-            msg += validateMsg['NoDataSubmitExpValue'] + '\n';
-            $("div[id=lblDataSubmitExpTitle]").addClass('font-red');
+        if (frm175['SupplementaryDoc'] == '' || frm175['SupplementaryDoc'].trim().length == 0) {
+            msg += validateMsg['NoSupplementaryDocValue'] + '\n';
+            $("div[id=lblSupplementaryDocTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -337,10 +337,10 @@ function ApplyShowUI() {
         $("input[name='rdoTradePatternOption2']").prop('checked', true);
     }
     if ($("#hidTradeOnceOption").find('input').val() == "N") {
-        $("input[name='rdoTradeOnceOption1']").prop('checked', true);
+        $("input[name='rdoTradeOnceOptionN']").prop('checked', true);
     }
     else if ($("#hidTradeOnceOption").find('input').val() == "Y") {
-        $("input[name='rdoTradeOnceOption2']").prop('checked', true);
+        $("input[name='rdoTradeOnceOptionY']").prop('checked', true);
         $("#TradeOnceFarther").removeClass("d-none");
     }
     var ESG = $("#hidESGIDText").find('input').val();
@@ -372,6 +372,9 @@ function ApplyShowUI() {
         $("label[id=lblTradingPatternTitle]").prev().text('*');
         $("label[id=lblESGTitle1]").prev().text('*');
     }
+    $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
+    $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
+
 }
 function ApproveShowUI() {
 
@@ -511,12 +514,12 @@ function ShowStage3(Case) {
     $("div[name='Stage3_1']").find('textarea').attr('disabled', false);
     if (Case < 'D') {
         $("#txtEvalMemo").find('textarea').attr('disabled', true);     
+        $("input[name='rdoEvalOption0']").next().removeAttr('for');
+        $("input[name='rdoEvalOption0']").next().removeAttr('id');
+        $("input[name='rdoEvalOption0']").attr('disabled', true);
         $("input[name='rdoEvalOption1']").next().removeAttr('for');
         $("input[name='rdoEvalOption1']").next().removeAttr('id');
         $("input[name='rdoEvalOption1']").attr('disabled', true);
-        $("input[name='rdoEvalOption2']").next().removeAttr('for');
-        $("input[name='rdoEvalOption2']").next().removeAttr('id');
-        $("input[name='rdoEvalOption2']").attr('disabled', true);
         $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
     }
     else if (Case == 'D') {
@@ -714,22 +717,19 @@ function TradePatternOptionChange(val, str, el) {
 
 }
 function TradeOnceOptionChange(val, str, el) {
-
+    debugger;
     $("#TradeOnceText").addClass("d-none");
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            if (i == 1) {
-                $("input[name='rdoTradeOnceOption2']").prop('checked', false);
-                $("#hidTradeOnceOption input").val('N');
-                $("#TradeOnceFarther").addClass("d-none");
-                $("#txtTradeOnceText input").val('');
-            }
-            if (i == 2) {
-                $("input[name='rdoTradeOnceOption1']").prop('checked', false);
-                $("#hidTradeOnceOption input").val('Y');
-                $("#TradeOnceFarther").removeClass("d-none");
-            }
-        }
+    $("#TradeOnceFarther").addClass("d-none");
+    if (val.indexOf('N') >= 0) {
+        $("input[name='rdoTradeOnceOptionY']").prop('checked', false);
+        $("#hidTradeOnceOption input").val('N');
+        $("#TradeOnceFarther").addClass("d-none");
+        $("#txtTradeOnceText input").val('');
+    }
+    if (val.indexOf('Y') >= 0) {
+        $("input[name='rdoTradeOnceOptionN']").prop('checked', false);
+        $("#hidTradeOnceOption input").val('Y');
+        $("#TradeOnceFarther").removeClass("d-none");
     }
 }
 function atcSalesValueChange(e, row, text) {
@@ -823,11 +823,11 @@ function EvalOptionChange(val, str, el) {
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
-                $("input[name='rdoEvalOption2']").prop('checked', false);
+                $("input[name='rdoEvalOption1']").prop('checked', false);
                 $("#hidEvalOption input").val('0');      
             }
             if (i == 2) {
-                $("input[name='rdoEvalOption1']").prop('checked', false);
+                $("input[name='rdoEvalOption0']").prop('checked', false);
                 $("#hidEvalOption input").val('1');
             }
         }

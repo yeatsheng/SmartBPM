@@ -23,74 +23,60 @@
 
         //Title
         #region 階段1(發起人)
-        lblTitle1.InnerText = PageLangs.Get("eform175_Purpose", "階段1(發起人)");
-        lblCocodeTitle.InnerText = PageLangs.Get("eform175_illustrate", "申請評鑑公司");
+        lblTitle1.InnerText = PageLangs.Get("eform175_Stage1", "階段1(發起人)");
+        lblCocodeTitle.InnerText = PageLangs.Get("eform175_ApplyCompany", "申請評鑑公司");
         lblCocodeName.Text = CoAbbv;
-        lblEvalCateTitle.InnerText = PageLangs.Get("eform175_illustrate", "評鑑類型");
-        lblProdDvptStatusTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品開放現況");
-        lblTradePatternOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "交易模式");
-        lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "一般性交易");
-        lblSalesTitle.InnerText = PageLangs.Get("eform175_illustrate", "負責業務");
-        rdoProdDvptStatus1.Text = PageLangs.Get("eform095_ApplyType1", "送樣測試");
-        rdoProdDvptStatus2.Text = PageLangs.Get("eform095_ApplyType2", "驗證通過，正式交易");
-        rdoTradePatternOption1.Text = PageLangs.Get("eform095_ApplyType1", "現品");
-        rdoTradePatternOption2.Text = PageLangs.Get("eform095_ApplyType2", "佣金");
-        rdoTradeOnceOption1.Text = PageLangs.Get("eform095_ApplyType1", "否");
-        rdoTradeOnceOption2.Text = PageLangs.Get("eform095_ApplyType2", "是");
-        lblTradeOnceRemark.InnerText = PageLangs.Get("eform095_ApplyType1", "請說明");
+        lblEvalCateTitle.InnerText = PageLangs.Get("eform175_Eval_Cate", "評鑑類型");
+        lblProdDvptStatusTitle.InnerText = PageLangs.Get("eform175_ProdDvptStatus", "產品開放現況");
+        lblTradePatternOptionTitle.InnerText = PageLangs.Get("eform175_TradePatternOption", "交易模式");
+        lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_TradeOnceOption", "一般性交易");
+        lblSalesTitle.InnerText = PageLangs.Get("eform175_SalesEmpno", "負責業務");
+        rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試");
+        rdoProdDvptStatus2.Text = PageLangs.Get("eform175_VerificationPassed", "驗證通過，正式交易");
+        rdoTradePatternOption1.Text = PageLangs.Get("eform175_CurrentProduct", "現品");
+        rdoTradePatternOption2.Text = PageLangs.Get("eform175_Commission", "佣金");
+        rdoTradeOnceOptionN.Text = PageLangs.Get("eform175_No", "否");
+        rdoTradeOnceOptionY.Text = PageLangs.Get("eform175_Yes", "是");
+        lblTradeOnceRemark.Text = PageLangs.Get("eform175_Explain", "請說明：");
         #endregion
         #region 階段2(負責業務)
-        lblTitle2.InnerText = PageLangs.Get("eform175_Purpose", "階段2(負責業務)");
-        lblTitle2farther.InnerText = PageLangs.Get("eform175_Purpose", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. ESG作業擇一提供」");
-        lblTitle2_1.InnerText = PageLangs.Get("eform175_Purpose", "供應商資訊");
-        lblSupplierNameTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商名稱");
-        lblSupplierCountryTitle.InnerText = PageLangs.Get("eform175_illustrate", "所在地國家");
-        lblSupplierCapitalTitle.InnerText = PageLangs.Get("eform175_illustrate", "資本額");
-        lblSupplierEmployeeNumberTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商員工人數");
-        lblManufacturerName1Title.InnerText = PageLangs.Get("eform175_illustrate", "供應商若是代理商、經銷商。請填");
-        lblManufacturerName2Title.InnerText = PageLangs.Get("eform175_illustrate", "製造商名稱");
-        lblTitle2_2.InnerText = PageLangs.Get("eform175_Purpose", "產品資訊");
-        lblProductNameTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品名稱");
-        lblProductApplicationTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品用途");
-        lblProductFeatureTitle.InnerText = PageLangs.Get("eform175_illustrate", "產品特性");
-        lblTargetCustomersTitle.InnerText = PageLangs.Get("eform175_illustrate", "預定客戶");
-        lblTradingPatternTitle.InnerText = PageLangs.Get("eform175_illustrate", "交易流程");
-        // lblContractDemandTitle.InnerText = PageLangs.Get("eform175_illustrate", "合約需求");
-        //rdoContractDemandOption1.Text = PageLangs.Get("eform095_ApplyType1", "已簽約");
-        //rdoContractDemandOption2.Text = PageLangs.Get("eform095_ApplyType2", "需簽約, 合約簽訂進行中");
-        //rdoContractDemandOption3.Text = PageLangs.Get("eform095_ApplyType2", "無需簽約");
-        //lblContractDemandRemark1.InnerText = PageLangs.Get("eform175_illustrate", "合約性質說明");
-        //lblContractDemandRemark2.InnerText = PageLangs.Get("eform175_illustrate", "原因說明");
-        //lblContractDemandRemark3.InnerText = PageLangs.Get("eform175_illustrate", "(合約性質 e.g. 採購合約、代理合約、保密協定NDA、合作備忘錄MOU、誠信交易聲明書)");
-        lblESGTitle1.InnerText = PageLangs.Get("eform175_ApplyType1", "ESG永續作業");
-        lblESGTitle2.InnerText = PageLangs.Get("eform175_ApplyType1", "擇一提供即可");
-        chkESGItem1.InnerText = PageLangs.Get("eform175_ApplyType1", "公開永續報告書，網址");
-        chkESGItem2.InnerText = PageLangs.Get("eform175_ApplyType1", "導入企業社會責任，網址");
-        chkESGItem3.InnerText = PageLangs.Get("eform175_ApplyType1", "企業社會責任宣言回簽");
-        lblESGfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
-
-        //lblSupplierCSRTitle.InnerText = PageLangs.Get("eform175_illustrate", "供應商『企業社會責任CSR』相關策略導入");
-        //rdoSupplierCSR1.Text = PageLangs.Get("eform175_ApplyType1", "是");
-        //rdoSupplierCSR2.Text = PageLangs.Get("eform175_ApplyType2", "否");
-        //lblCSRfarther1.InnerText = PageLangs.Get("eform175_ApplyType1", "請提供");
-        //lblCSRfarther2.InnerText = PageLangs.Get("eform175_ApplyType1", "(網址，或相關訊息於附加檔案中新增)");
-        //lblCSRfarther3.InnerText = PageLangs.Get("eform175_ApplyType1", "請回簽『企業社會責任宣言』(CSR宣言簽回並於附加檔案中新增)");
-
+        lblTitle2.InnerText = PageLangs.Get("eform175_Stage2", "階段2(負責業務)");
+        lblTitle2farther.InnerText = PageLangs.Get("eform175_Stage2Farther", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. ESG作業擇一提供」");
+        lblTitle2_1.InnerText = PageLangs.Get("eform175_SupplierInformation", "供應商資訊");
+        lblSupplierNameTitle.InnerText = PageLangs.Get("eform175_Supplier_Name", "供應商名稱");
+        lblSupplierCountryTitle.InnerText = PageLangs.Get("eform175_SupplierCountryCode", "所在地國家");
+        lblSupplierCapitalTitle.InnerText = PageLangs.Get("eform175_Supplier_Capital", "資本額");
+        lblSupplierEmployeeNumberTitle.InnerText = PageLangs.Get("eform175_SupplierEmployeeNumber", "供應商員工人數");
+        lblManufacturerName1Title.InnerText = PageLangs.Get("eform175_ManufacturerName1", "供應商若是代理商、經銷商。請填");
+        lblManufacturerName2Title.InnerText = PageLangs.Get("eform175_ManufacturerName2", "製造商名稱");
+        lblTitle2_2.InnerText = PageLangs.Get("eform175_ProductInformation", "產品資訊");
+        lblProductNameTitle.InnerText = PageLangs.Get("eform175_Product_Name", "產品名稱");
+        lblProductApplicationTitle.InnerText = PageLangs.Get("eform175_Product_Application", "產品用途");
+        lblProductFeatureTitle.InnerText = PageLangs.Get("eform175_Product_Feature", "產品特性");
+        lblTargetCustomersTitle.InnerText = PageLangs.Get("eform175_Target_Customers", "預定客戶");
+        lblTradingPatternTitle.InnerText = PageLangs.Get("eform175_Trading_Pattern", "交易流程");
+        lblESGTitle1.InnerText = PageLangs.Get("eform175_ESGIDText1", "ESG永續作業");
+        lblESGTitle2.InnerText = PageLangs.Get("eform175_ESGIDText2", "擇一提供即可");
+        chkESGItem1.InnerText = PageLangs.Get("eform175_ SustainabilityReport", "公開永續報告書，網址");
+        chkESGItem2.InnerText = PageLangs.Get("eform175_CorporateResponsibility", "導入企業社會責任，網址");
+        chkESGItem3.InnerText = PageLangs.Get("eform175_CorporateDeclaration", "企業社會責任宣言回簽");
+        lblESGfarther3.InnerText = PageLangs.Get("eform175_DownloadStatement", "下載路徑「知識管理 > eKM > 可下載專區 > 崇越集團 > 企業社會責任宣言」");
         #endregion
         #region 階段3(品管中心)
-        lblTitle3.InnerText = PageLangs.Get("eform175_Purpose", "階段3(品管中心)");
+        lblTitle3.InnerText = PageLangs.Get("eform175_Stage3", "階段3(品管中心)");
         lblEvalMemoTitle.InnerText = PageLangs.Get("eform175_illustrate", "評估說明");
         lblDocIDsTitle.InnerText = PageLangs.Get("eform175_illustrate", "補充評估文件");
         lblEvalOptionTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充作業");
-        rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType1", "無");
-        rdoEvalOption2.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
+        rdoEvalOption0.Text = PageLangs.Get("eform175_ApplyType1", "無");
+        rdoEvalOption1.Text = PageLangs.Get("eform175_ApplyType2", "請業務單位補充評估說明之要求及提供評估文件");
+        hidCoSignValue2.Value = PageLangs.Get("eform175_illustrate", "品管中心會簽");
         #endregion
         #region 階段4(負責業務)
-        lblTitle4.InnerText = PageLangs.Get("eform175_Purpose", "階段4(負責業務)");
+        lblTitle4.InnerText = PageLangs.Get("eform175_Stage4", "階段4(負責業務)");
         lblSupplementaryDocTitle.InnerText = PageLangs.Get("eform175_illustrate", "業務單位補充文件及說明");
         #endregion
         #region 階段5(品管中心)
-        lblTitle5.InnerText = PageLangs.Get("eform175_Purpose", "階段5(品管中心)");
+        lblTitle5.InnerText = PageLangs.Get("eform175_Stage5", "階段5(品管中心)");
         lblEvalResultsTitle.InnerText = PageLangs.Get("eform175_illustrate", "評鑑結果及說明");
         lblESGTextTitle.InnerText = PageLangs.Get("eform175_illustrate", "ESG文件");
         rdoESGText1.Text = PageLangs.Get("eform175_ApplyType1", "永續報告書");
@@ -122,11 +108,8 @@
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "新供應商，導入新產品"),"1"));
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商，導入新產品"),"2"));
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有產品類別，導入新供應商"),"3"));
-        //ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "交易模式由佣金轉現品"),"4"));
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "供應商停用後再重新啟用"),"5"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
-        //ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "送樣測試再次評鑑"),"7"));
-        //lblEvalCateExplanation.Text = PageLangs.Get("eform175_ApplyType1", "(填入前次評鑑單號)");       
+        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_FormName", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));    
 
         //--產品開發現況
         rdoProdDvptStatus1.XDataBind = rdoProdDvptStatus1.GetBPMBindingString(masterTable);
@@ -138,8 +121,8 @@
         rdoTradePatternOption2.XDataBind = rdoTradePatternOption2.GetBPMBindingString(masterTable);
         hidTradePatternOption.XDataBind = hidTradePatternOption.GetBPMBindingString(masterTable);
         //--一次性交易
-        rdoTradeOnceOption1.XDataBind = rdoTradeOnceOption1.GetBPMBindingString(masterTable);
-        rdoTradeOnceOption2.XDataBind = rdoTradeOnceOption2.GetBPMBindingString(masterTable);
+        rdoTradeOnceOptionN.XDataBind = rdoTradeOnceOptionN.GetBPMBindingString(masterTable);
+        rdoTradeOnceOptionY.XDataBind = rdoTradeOnceOptionY.GetBPMBindingString(masterTable);
         hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
         txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
         //負責業務
@@ -187,8 +170,8 @@
         hidTradePatternOption1.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption1.XDataBind);
         hidTradePatternOption2.Express = string.Format("javascript('TradePatternOptionChange',{0})", rdoTradePatternOption2.XDataBind);
         //--一次性交易
-        hidTradeOnceOption1.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption1.XDataBind);
-        hidTradeOnceOption2.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOption2.XDataBind);
+        hidTradeOnceOptionN.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOptionN.XDataBind);
+        hidTradeOnceOptionY.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOptionY.XDataBind);
         #endregion
 
 
@@ -234,9 +217,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?2024343423433330233223322434"></script>
+    <script src="../../scripts/eForm/eform175.js?202434342834333302434334223322434"></script>
 
-    <style>
+  <%--  <style>
         .radio-group {
             display: flex;
             flex-direction: column;
@@ -258,19 +241,19 @@
             display: block;
             margin: 5px 0;
         }
-    </style>
+    </style>--%>
 </head>
 <body>
     <form runat="server">
         <div class="bpm-form" runat="server">
-            <HEADER class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
-            </HEADER>
-            <SECTION class="main-box">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                     <!-- 階段1 -->
+                    <!-- 階段1 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray">
                             <label id="lblTitle1" runat="server" />
@@ -293,8 +276,8 @@
                             <div class="w100-btn" style="margin: 1% 0 1% 0">
                                 <aspxform:XDropDownList ID="ddlEvalCate" runat="server" CssClass="w-100" />
                             </div>
-                             <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                           
+                            <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -304,7 +287,7 @@
 
                         </div>
                         <div class="col-10 ContentB align-items-center">
-                                <aspxform:XRadioButton ID="rdoProdDvptStatus1" runat="server" />&nbsp;
+                            <aspxform:XRadioButton ID="rdoProdDvptStatus1" runat="server" />&nbsp;
                                 <aspxform:XRadioButton ID="rdoProdDvptStatus2" runat="server" />
                         </div>
                     </div>
@@ -326,14 +309,14 @@
 
                         </div>
                         <div class="col-10 ContentB BrText">
-                             <div class="w100-btn" style="margin: 1% 0 1% 0">
-                            <aspxform:XRadioButton ID="rdoTradeOnceOption1" runat="server" />&nbsp;
-                            <aspxform:XRadioButton ID="rdoTradeOnceOption2" runat="server" />
-                                 </div>
-                             <div id="TradeOnceFarther" class="w100-btn d-none">
-                                    <label id="lblTradeOnceRemark" runat="server"/>&nbsp;：&nbsp;
-                                    <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  CssClass="w-75"   />
-                                 </div>
+                            <div class="w100-btn" style="margin: 1% 0 1% 0">
+                                <aspxform:XRadioButton ID="rdoTradeOnceOptionN" runat="server" />&nbsp;
+                            <aspxform:XRadioButton ID="rdoTradeOnceOptionY" runat="server" />
+                            </div>
+                            <div id="TradeOnceFarther" class="w100-btn d-none">
+                                <aspxform:XLabel ID="lblTradeOnceRemark" runat="server" ></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
+                            </div>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -343,26 +326,26 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                             <aspxform:XTextBox ID="hidSalesEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <div class="col-3 text-left" style="padding-top:5px;padding-left: 0px">
+                            <aspxform:XTextBox ID="hidSalesEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <div class="col-3 text-left" style="padding-top: 5px; padding-left: 0px">
                                 <cc1:AutoComplete ID="atcSalesEmpno" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,deptabbv" OnClientSelectedValueChanged="atcSalesValueChange">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
-                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
-                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
-                                     <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                     <aspxform:XTextBox ID="hidSalesDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSalesDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
-                      <!-- 階段2 -->
+                    <!-- 階段2 -->
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray BrText AlignL">
                             <label id="lblTitle2" runat="server" class="w-100" />
-                            <label id="lblTitle2farther" class="font-red w-100" runat="server"/>
+                            <label id="lblTitle2farther" class="font-red w-100" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -377,7 +360,7 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                             <aspxform:XTextBox ID="txtSupplierName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                            <aspxform:XTextBox ID="txtSupplierName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -387,13 +370,14 @@
 
                         </div>
                         <div class="col-4 ContentB">
-                             <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name"> <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
-                                  <Columns>
-                                      <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
-                                      <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
-                                  </Columns>
-                              </cc1:AutoComplete>
-                           
+                            <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name">
+                                <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
+                                <Columns>
+                                    <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
+                                    <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
+                                </Columns>
+                            </cc1:AutoComplete>
+
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span class="font-red"></span>
@@ -416,8 +400,8 @@
                         <div class="col-2 Title bg-gray justify-content-start">
                             <span class="font-red"></span>
                             <div>
-                            <label id="lblManufacturerName1Title" runat="server" />
-                            <label id="lblManufacturerName2Title" runat="server" class="font-red"/>
+                                <label id="lblManufacturerName1Title" runat="server" />
+                                <label id="lblManufacturerName2Title" runat="server" class="font-red" />
                             </div>
                         </div>
                         <div class="col-4 ContentB">
@@ -425,10 +409,10 @@
                         </div>
                     </div>
                     <div class="row TBborder">
-                          <div class="col-12 Title bg-gray">
-                              <label id="lblTitle2_2" runat="server" />
-                          </div>
-                      </div>
+                        <div class="col-12 Title bg-gray">
+                            <label id="lblTitle2_2" runat="server" />
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red"></span>
@@ -481,313 +465,234 @@
                     </div>
 
                     <div class="row TBborder">
-                 <div class="col-2 Title bg-gray justify-content-start">
+                        <div class="col-2 Title bg-gray justify-content-start">
 
-                     <div>
-                         <span class="font-red" name="Stage2_Star"></span>
-                         <label id="lblESGTitle1" runat="server" />
-                         <label id="lblESGTitle2" runat="server" class="font-red" />
-                     </div>
-                 </div>
-                   <div class="col-10">
-                   <div class="table-responsive">
-                       <table class="table table-borderless"> 
-             
-                           <tbody>
-                           <tr class="bg-white">
-                               <td>
-                                    <div class="col-12 tr-box AlignL">
-                                    <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
-                                    <label for="chkESG1" id="chkESGItem1" runat="server"></label>
-                                    <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                                     </div>
-                               </td>
-                           </tr>
-                          <tr class="bg-white">
-                              <td>
-                                   <div class="col-12 tr-box AlignL">
-                                    <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
-                                    <label for="chkESG2" id="chkESGItem2" runat="server"></label>
-                                    <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                                    </div>
-                              </td>
-                          </tr>
-                          <tr class="bg-white">
-                              <td>
-                                   <div class="col-12 tr-box AlignL">
-                                    <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
-                                      <label for="chkESG3" id="chkESGItem3" runat="server"></label>
-                                      <br />
-                                   </div>
-                              </td>
-                          </tr>
-                          <tr class="bg-white">
-                              <td>
-                                   <div class="col-12 tr-box AlignL">
-                                   <label id="lblESGfarther3" runat="server" class="font-red" />
-                                   </div>
-                              </td>
-                          </tr>
-                           </tbody>
-                       </table>
-                <%-- <div class="col-10 ContentB BrText AlignL">
-                     <div class="col-12 tr-box AlignL">
-                         <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
-                         <label for="chkESG1" id="chkESGItem1" runat="server"></label>
-                         <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                     </div>
-                     <div class="col-12 tr-box AlignL">
-                         <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
-                         <label for="chkESG2" id="chkESGItem2" runat="server"></label>
-                         <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
-                     </div>
-                     <div class="col-12 tr-box AlignL">
-                         <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
-                         <label for="chkESG3" id="chkESGItem3" runat="server"></label>
-                         <br />
-                     </div>
-                     <div id="CSRFarther3" class="col-12 tr-box AlignL">
-                         <label id="lblESGfarther3" runat="server" class="font-red" />
-                     </div>
-                     <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                 </div>--%>
-             </div>
-                   <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                   </div>
-             </div>
-                    
-                      <!-- 階段3 -->
-                        <div class="row TBborder mt-4">
-         <div class="col-12 Title bg-gray">
-             <label id="lblTitle3" runat="server" />
-         </div>
-     </div>
-     <div class="row TBborder">
-         <div class="col-2 Title bg-gray">
-              <span class="font-red" name="Stage3_Star"></span>
-             <label id="lblEvalMemoTitle" runat="server" />
+                            <div>
+                                <span class="font-red" name="Stage2_Star"></span>
+                                <label id="lblESGTitle1" runat="server" />
+                                <label id="lblESGTitle2" runat="server" class="font-red" />
+                            </div>
+                        </div>
+                        <div class="col-10">
+                            <div class="table-responsive">
+                                <table class="table table-borderless">
 
-         </div>
-             <div class="col-10 ContentB">
-     <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  DisableExpress="Global.StepName == '開始'"/>
- </div>
-     </div>
-     <div class="row TBborder">
-         <div class="col-2 Title bg-gray">
-             <span class="font-red" name="Stage3_Star"></span>
-             <label id="lblDocIDsTitle" runat="server" />
-         </div>
-         <div class="col-10 ContentB BrText AlignL">
+                                    <tbody>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                                                    <label for="chkESG1" id="chkESGItem1" runat="server"></label>
+                                                    <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                                                    <label for="chkESG2" id="chkESGItem2" runat="server"></label>
+                                                    <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <input type="checkbox" id="chkESG3" name="chkDocIDsItem" value="3" />
+                                                    <label for="chkESG3" id="chkESGItem3" runat="server"></label>
+                                                    <br />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <label id="lblESGfarther3" runat="server" class="font-red" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                    </div>
 
-              <table  class="table table-borderless">
-                  <tbody>
-                      <asp:Repeater ID="rptDocIDsItem" runat="server">
-                         <ItemTemplate>
-                             <tr class="bg-white">
-                                 <td>
-                                    <div class="col-12 tr-box AlignL">
-                                     <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
-                                     <label style="text-align:left;word-wrap: break-word;flex: 1;" for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
-                                    </div>
-                                 </td>
-                             </tr>
-                         </ItemTemplate>
-                     </asp:Repeater>
-                                      </tbody>
-              </table>
+                    <!-- 階段3 -->
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 Title bg-gray">
+                            <label id="lblTitle3" runat="server" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red" name="Stage3_Star"></span>
+                            <label id="lblEvalMemoTitle" runat="server" />
 
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtEvalMemo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" DisableExpress="Global.StepName == '開始'" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red" name="Stage3_Star"></span>
+                            <label id="lblDocIDsTitle" runat="server" />
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
 
+                            <table class="table table-borderless">
+                                <tbody>
+                                    <asp:Repeater ID="rptDocIDsItem" runat="server">
+                                        <ItemTemplate>
+                                            <tr class="bg-white">
+                                                <td>
+                                                    <div class="col-12 tr-box AlignL">
+                                                        <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
+                                                        <label style="text-align: left; word-wrap: break-word; flex: 1;" for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                </tbody>
+                            </table>
 
+                            <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red" name="Stage3_Star"></span>
+                            <label id="lblEvalOptionTitle" runat="server" />
 
-           <%--  <asp:Repeater ID="rptDocIDsItem" runat="server">
-                 <ItemTemplate>
-                     <div class="col-12 tr-box AlignL">
-                         <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
-                         <label for="chkDocIDs<%# Container.ItemIndex %>"><%#Eval("DocName")  %></label><br />
-                     </div>
-                 </ItemTemplate>
-             </asp:Repeater>--%>
-             <aspxform:XTextBox ID="txtDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-             <aspxform:XTextBox ID="txtDocIDsName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-         </div>
-     </div>
-     <div class="row TBborder">
-         <div class="col-2 Title bg-gray">
-             <span class="font-red" name="Stage3_Star"></span>
-             <label id="lblEvalOptionTitle" runat="server" />
+                        </div>
+                        <div class="col-10">
+                            <div class="table-responsive">
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <aspxform:XRadioButton ID="rdoEvalOption0" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                  <aspxform:XRadioButton ID="rdoEvalOption1" runat="server" DisableExpress="Global.StepName == '開始'" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-         </div>
-         <div class="col-10">
-              <div class="table-responsive">
-                  <table class="table table-borderless">         
-                      <tbody>
-                          <tr class="bg-white">
-                              <td>
-                                   <div class="col-12 tr-box AlignL">
-                                  <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                  <aspxform:XRadioButton ID="rdoEvalOption2" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                                    </div>
-                              </td>
-                          </tr>
-                      </tbody>
-                  </table>
-             </div>
-        </div>
-       
-     </div>
-
+                    </div>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign2" runat="server" XDataBindTable="FRM175_D1" ReadOnly="false"></uc3:ucSelectCoSign>
+                    <input type="hidden" id="hidCoSignValue2" runat="server">
                     <!-- 階段4 -->
-                     <div class="row TBborder mt-4">
-                         <div class="col-12 Title bg-gray">
-                             <label id="lblTitle4" runat="server" />
-                         </div>
-                     </div>
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 Title bg-gray">
+                            <label id="lblTitle4" runat="server" />
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <label id="lblSupplementaryDocTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6"  DisableExpress="Global.StepName == '開始'"/>
+                            <aspxform:XTextBox ID="txtSupplementaryDoc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine" Rows="6" DisableExpress="Global.StepName == '開始'" />
                         </div>
                     </div>
 
-                      <!-- 階段5 -->
-               <div class="row TBborder mt-4">
-                   <div class="col-12 Title bg-gray">
-                       <label id="lblTitle5" runat="server" />
-                   </div>
-               </div>
-              
+                    <!-- 階段5 -->
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 Title bg-gray">
+                            <label id="lblTitle5" runat="server" />
+                        </div>
+                    </div>
 
 
-                   <div class="row TBborder">
-                       <div class="col-2 Title bg-gray">
-                           <label id="lblEvalResultsTitle" runat="server" />
 
-                       </div>
-                       <div class="col-10">
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblEvalResultsTitle" runat="server" />
 
-                           <div class="table-responsive">
-                               <table class="table table-bordered"> 
-                                  
-                                   <tbody>
-                                   <tr class="bg-white">
-                                       <td>
-                                           <div class="col-12 tr-box AlignL">
-                                            <label id="lblESGTextTitle" runat="server" />
-                                            ：
-                                            <aspxform:XRadioButton ID="rdoESGText1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server" DisableExpress="Global.StepName == '開始'"/>
-                                               </div>
-                                       </td>
-                                      
-                                   </tr>
-                                   <tr class="bg-white">
-                                       <td>
-                                           <div class="col-12 tr-box AlignL">
-                                           <label id="lblVerificationTextTitle" runat="server"/>
-                                           ：
-                                           <aspxform:XRadioButton ID="rdoVerificationText1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+                        </div>
+                        <div class="col-10">
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+
+                                    <tbody>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <label id="lblESGTextTitle" runat="server" />
+                                                    ：
+                                            <aspxform:XRadioButton ID="rdoESGText1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server" DisableExpress="Global.StepName == '開始'" />
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <label id="lblVerificationTextTitle" runat="server" />
+                                                    ：
+                                           <aspxform:XRadioButton ID="rdoVerificationText1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                           <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <div>
-                                                   <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
+                                                   <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
                                                </div>
-                                           
-                                           </div>
-                                       </td>
-                                     
-                                   </tr>
-                                    <tr class="bg-white">
-                                        <td>
-                                            <div class="col-12 tr-box AlignL">
-                                             <label id="lblBusinessTypeTitle" runat="server" />
-                                                ：
-                                               <aspxform:XRadioButton ID="rdoBusinessType1" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                               <aspxform:XRadioButton ID="rdoBusinessType2" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                               <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                               <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'"/>&nbsp;
+
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <label id="lblBusinessTypeTitle" runat="server" />
+                                                    ：
+                                               <aspxform:XRadioButton ID="rdoBusinessType1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
+                                               <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                 <div>
-                                                    <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
-                                                </div>                                                 
-                                             </div>
-                                        </td>
-   
-                                    </tr>
-                                    <tr class="bg-white">
-                                        <td>
-                                            <div class="col-12 tr-box AlignL">
-                                             <label id="lblAdditionalRemarkTitle" runat="server" />
+                                                    <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
+                                                </div>
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td>
+                                                <div class="col-12 tr-box AlignL">
+                                                    <label id="lblAdditionalRemarkTitle" runat="server" />
                                                     ：
                                                     
-                                                     <div class="w-75">  
-                                                     <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'"/>
+                                                     <div class="w-75">
+                                                         <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
                                                      </div>
-                                            </div>
-                                        </td>
-   
-                                    </tr>
-                                   </tbody>
-                               </table>
-                           </div>
+                                                </div>
+                                            </td>
 
-                       </div>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
                     </div>
-                    <%-- <div class="row TBborder mt-4">
-                         <div class="col-12 Title bg-gray">
-                             <label id="lblTitle5" runat="server" />
-                         </div>
-                     </div>
-                    <div class="row TBborder">
-                       
-
-                         <div class="row TBborder">
-                                 <div class="col-2 Title bg-gray">
-                                     <label id="lblEvalResultsTitle" runat="server" />
-
-                                 </div>
-                                  <div class="col-10 ContentB BrText AlignL">
-                                      <div class="col-12 tr-box AlignL"> 
-                                              <label id="lblESGTextTitle" runat="server" />：
-                                            <aspxform:XRadioButton ID="rdoESGText1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server"  DisableExpress="Global.StepName == '開始'"/>
-                                       </div>
-                                       <div class="col-12 tr-box AlignL">
-                                              <label id="lblVerificationTextTitle" runat="server" />：
-                                            <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XTextBox ID="txtVerificationText4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
-                                       </div>
-                                        <div class="col-12 tr-box AlignL">
-                                             <label id="lblBusinessTypeTitle" runat="server" />：
-                                           <aspxform:XRadioButton ID="rdoBusinessType1" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoBusinessType2" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoBusinessType3" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                           <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"  DisableExpress="Global.StepName == '開始'"/>&nbsp;
-                                            <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
-                                      </div>
-                                        <div class="col-12 tr-box AlignL">
-                                               <label id="lblAdditionalRemarkTitle" runat="server" />：
-                                                <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/>
-                                        </div>
-                                 </div>
 
 
-
-                    </div>
-                     </div>--%>
-                    
-                   
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -796,20 +701,21 @@
                     <aspxform:XTextBox ID="hidTradePatternOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
-                    <aspxform:XTextBox ID="hidTradeOnceOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidTradeOnceOption2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                  
-                     <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate6" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                     <aspxform:XTextBox ID="hidEvalCate7" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradeOnceOptionN" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradeOnceOptionY" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                    <aspxform:XTextBox ID="hidEvalCate1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate6" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEvalCate7" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload1" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -818,9 +724,9 @@
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
                 </div>
-            </SECTION>
-            <FOOTER>
-            </FOOTER>
+            </section>
+            <footer>
+            </footer>
             <div>
             </div>
         </div>
@@ -842,24 +748,22 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-                NoEvalCateValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","評鑑類型為必填！") %>',
-                NoProdDvptStatusValue: '<%= PageLangs.Get("eform206_validate_NoInternalLoginValue","產品開放現況為必填！") %>',
-                NoTradePatternOptionValue: '<%= PageLangs.Get("eform206_validate_NoNoticeDateValue","交易模式為必填！") %>',
-                NoTradeOnceOptionValue: '<%= PageLangs.Get("eform005_validate_txtTopic","一般性交易為必填！") %>',
-                NoSalesEmpnoValue: '<%= PageLangs.Get("eform206_validate_NoPlatNameValue","負責業務為必填！") %>',
-
-                NoSupplierNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
-                NoSupplierCountryValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
-                NoSupplierCapitalValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","資本額為必填！") %>',
-                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商員工人數為必填！") %>',
-                NoManufacturerNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
-                NoProductNameValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品名稱為必填！") %>',
-                NoProductApplicationValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品用途為必填！") %>',
-                NoProductFeatureValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","產品特性為必填！") %>',
-                NoTargetCustomersValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
-                NoTradingPatternValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","交易流程為必填！") %>',
-               
-                NoESGValue: '<%= PageLangs.Get("eform206_validate_NoNoticeImportantValue","ESG永續作業擇一提供即可為必填！") %>',
+                NoEvalCateValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","評鑑類型為必填！") %>',
+                NoProdDvptStatusValue: '<%= PageLangs.Get("eform175_validate_NoInternalLoginValue","產品開放現況為必填！") %>',
+                NoTradePatternOptionValue: '<%= PageLangs.Get("eform175_validate_NoNoticeDateValue","交易模式為必填！") %>',
+                NoTradeOnceOptionValue: '<%= PageLangs.Get("eform175_validate_txtTopic","一般性交易為必填！") %>',
+                NoSalesEmpnoValue: '<%= PageLangs.Get("eform175_validate_NoPlatNameValue","負責業務為必填！") %>',
+                NoSupplierNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商名稱為必填！") %>',
+                NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","所在地國家為必填！") %>',
+                NoSupplierCapitalValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","資本額為必填！") %>',
+                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商員工人數為必填！") %>',
+                NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
+                NoProductNameValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品名稱為必填！") %>',
+                NoProductApplicationValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品用途為必填！") %>',
+                NoProductFeatureValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","產品特性為必填！") %>',
+                NoTargetCustomersValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","預定客戶為必填！") %>',
+                NoTradingPatternValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","交易流程為必填！") %>',               
+                NoESGValue: '<%= PageLangs.Get("eform175_validate_NoNoticeImportantValue","ESG永續作業擇一提供即可為必填！") %>',
          };
         </script>
     </form>
