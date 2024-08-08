@@ -110,7 +110,6 @@ function applyDoTransaction(data, idx) {
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
 
-    debugger;
     //可以加一個是退件在寫入一次欄位內人員
     var tid = $("#hfDataTid").val();//新發時候 tid==''
     if (tid != "" && tid != undefined) {
@@ -248,7 +247,7 @@ function applyDoTransaction(data, idx) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-    debugger;
+
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -367,7 +366,6 @@ function applyDoTransaction(data, idx) {
 function toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName) {
 
     // 錯誤 var tr33 = data.FormData.FRM106.ContractRequirementId;
-    debugger;
     var caseNumberElement = document.getElementById('CaseNumber');
     var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
     var secretTitle = "";
@@ -550,7 +548,7 @@ function approveDoTransaction(data,action) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-    debugger;
+
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -605,7 +603,6 @@ function approveDoTransaction(data,action) {
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
 
         //申請人非負責業務送單時將負責業務加入第一位會簽人員
-        debugger;
         //var applyEmpno = YZSoft.LoginUser.Account;
         if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
             var DestinationUserVal = frm106['SalesmanEmpNo'] + ";";
@@ -626,11 +623,10 @@ function approveDoTransaction(data,action) {
     //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
     var ContractRequirementId = frm106['ContractRequirementId'];
     if (ContractRequirementId == "1" || ContractRequirementId == "3") {
-        debugger;
         var space = "";
         TOPCO.setFormValue('FRM106', 'FilerNo', space);
         TOPCO.setFormValue('FRM106', 'FilerName', space);
-        debugger;
+
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
 
@@ -754,7 +750,6 @@ function validation(data) {
                 result = false;
             }
             else {//再來看是保密還是非保密
-                debugger;
                 if (frm106['ContractTypeId'] == 'NOTK') {
                     //if (frm106['ContractName'] == '') {
                     //    msg += (validateMsg['txtContractNameValue'] + '\n');
@@ -901,7 +896,7 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
+
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1103,7 +1098,6 @@ function validation(data) {
             if (frm106['OurWorkContentId'] != '4') {
                 //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                 if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                    debugger;
                     if (attachmentCount < 1) {//附件數量
                         msg += (validateMsg['alertMsgValue'] + '\n');
                         result = false;
@@ -1285,7 +1279,6 @@ function validation(data) {
                 }
             }
             if (frm106['TransPatternId2A'] == '3' || frm106['TransPatternId2A'] == '4') {
-                debugger;
                 if (frm106['ProcurementOrOEMDeliveryDateId'] == '') {
                     msg += (validateMsg['rblProcurementOrOEMDeliveryDateIdValue'] + '\n');
                     result = false;
@@ -1308,7 +1301,6 @@ function validation(data) {
                     result = false;
                 }
                 if (frm106['ProcurementOrOEMPriceItemId'] == '2') {
-                    debugger;
                     if (frm106['ProcurementOrOEMUntaxedAmount'] == '') {
                         msg += (validateMsg['txtProcurementOrOEMUntaxedAmount'] + '\n');
                         result = false;
@@ -1379,7 +1371,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1407,7 +1398,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1437,7 +1427,6 @@ function validation(data) {
                 if (frm106['NonOrderTypeId'] != '2C') {
                     //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                     if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                        debugger;
                         if (attachmentCount < 1) {//附件數量
                             msg += (validateMsg['alertMsgValue'] + '\n');
                             result = false;
@@ -1580,7 +1569,6 @@ function validation(data) {
             if (frm106['LeaseSubjectMatterId'] != '1') {
                 //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                 if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                    debugger;
                     if (attachmentCount < 1) {//附件數量
                         msg += (validateMsg['alertMsgValue'] + '\n');
                         result = false;
@@ -1674,7 +1662,6 @@ function validation(data) {
   
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1736,7 +1723,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1778,7 +1764,6 @@ function validation(data) {
             //}
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1801,7 +1786,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') { 
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1817,7 +1801,6 @@ function validation(data) {
 
 
 
-    debugger;
     var frm106d1row = '';
     for (var i = 0; i < 1000; i++) {
 
@@ -2646,6 +2629,17 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //    input.readOnly = true;
             //});
         }
+
+        //避免在草稿夾非保密合約合約名稱被清空
+        const radios = document.getElementsByName('rblContractTypeId');
+        let selectedValue = null;
+        // 遍歷所有的 radio button，找到被選中的那一個
+        for (const radio of radios) {
+            if (radio.checked) {
+                selectedValue = radio.value;
+                break;
+            }
+        }
         if (val == "1") {
             //草稿隱藏合約案號選項
             document.getElementById("atcFilerNo").style.display = "none";
@@ -2657,9 +2651,14 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();
 
+            
+
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
-                $('#txtContractName input').val('');
+                if (selectedValue != "NOTK") {
+                    $('#txtContractName input').val('');
+                }
+                
                 //$('#rblContractTypeId_1 input').prop('checked', false);
                 //$('#rblContractTypeId_2 input').prop('checked', false);
 
@@ -2692,7 +2691,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
 
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
-                $('#txtContractName input').val('');
+                if (selectedValue != "NOTK") {
+                    $('#txtContractName input').val('');
+                }
+
                 //$('#rblContractTypeId_1 input').prop('checked', false);
                 //$('#rblContractTypeId_2 input').prop('checked', false);
 
@@ -3440,7 +3442,7 @@ function ContractTypeIdValue(val, e, target) {
         $('#rblContractTargetId_4 input').prop('checked', false);
         $('#rblContractTargetId_5 input').prop('checked', false);
         $('#rblContractTargetId_6 input').prop('checked', false);
-
+        $("#div_ContractTarget").hide();
 
         document.getElementById("div_1A").style.display = "none";
         document.getElementById("div_1B").style.display = "none";

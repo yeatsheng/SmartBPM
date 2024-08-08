@@ -1010,7 +1010,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.js?20240807003"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240808001"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240806001">
@@ -3232,12 +3232,10 @@
 
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件
-                debugger;
                 return applyDoTransaction(data,0);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                debugger;
                 //送件前事件
                 var bpStation = $("#hfBpStation").val();
                 var tid = $("#hfDataTid").val();
@@ -3253,8 +3251,6 @@
                     toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName);
                 }
 
-
-                debugger;
                 //需求等於2重撈
                 var radios = document.getElementsByName('rblContractRequirementId');
                 var selectedRadio = null;
@@ -3284,13 +3280,12 @@
             //};
 
             TOPCO.FnsReady.push(function (data) {//表單pageload載入後事件
-                debugger;
                 ////CodeReview調整js (document).ready移到這
                 //草稿
                 var did = $("#hfTempDataDid").val();
                 if (did != "" && did != undefined) {
 
-                    $("#div_ContractTarget").show();
+                    //$("#div_ContractTarget").show();//標的區塊
                 }
                 //退件執行
                 var tid = $("#hfDataTid").val();
