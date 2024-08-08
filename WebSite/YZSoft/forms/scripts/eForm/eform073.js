@@ -55,14 +55,14 @@ function ApplyShowUI() {
         $("#lblEffectDateTemp span")[0].innerText = $("#hidEffectDate input").val();
     }
     var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
-    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + '>' + $("#hidNote2Link input").val() + '</a>');
+    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + ' target=_blank>' + $("#hidNote2Link input").val() + '</a>');
     var DeferNote3 = $("#lblDeferNote3")[0].innerText + '〔' + $("#hidNote3Link input").val() + '〕。';
-    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + '>' + $("#hidNote3Link input").val() + '</a>');
+    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + ' target=_blank>' + $("#hidNote3Link input").val() + '</a>');
     var DeferNote4 = $("#lblDeferNote4")[0].innerText + '〔' + $("#hidNote4Link input").val() +'〕。';
-    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + '>' + $("#hidNote4Link input").val()+ '</a>');
+    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + ' target=_blank>' + $("#hidNote4Link input").val()+ '</a>');
 
     var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
-    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
+    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + ' target=_blank>' + $("#hidNote5Link input").val() + '</a>');
 
     InitData_Type();
 }
@@ -72,14 +72,14 @@ function ApproveShowUI() {
     $("#lblEffectDateTemp span")[0].innerText = $("#hidEffectDate input").val();
 
     var DeferNote2 = $("#lblDeferNote2")[0].innerText + '〔' + $("#hidNote2Link input").val() + '〕。';
-    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + '>' + $("#hidNote2Link input").val() + '</a>');
+    $("#lblDeferNote2")[0].innerHTML = DeferNote2.replace($("#hidNote2Link input").val(), '<a href=' + $("#hidNote2Url input").val() + ' target=_blank>' + $("#hidNote2Link input").val() + '</a>');
     var DeferNote3 = $("#lblDeferNote3")[0].innerText + '〔' + $("#hidNote3Link input").val() + '〕。';
-    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + '>' + $("#hidNote3Link input").val() + '</a>');
+    $("#lblDeferNote3")[0].innerHTML = DeferNote3.replace($("#hidNote3Link input").val(), '<a href=' + $("#hidNote3Url input").val() + ' target=_blank>' + $("#hidNote3Link input").val() + '</a>');
     var DeferNote4 = $("#lblDeferNote4")[0].innerText + '〔' + $("#hidNote4Link input").val() + '〕。';
-    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + '>' + $("#hidNote4Link input").val() + '</a>');
+    $("#lblDeferNote4")[0].innerHTML = DeferNote4.replace($("#hidNote4Link input").val(), '<a href=' + $("#hidNote4Url input").val() + ' target=_blank>' + $("#hidNote4Link input").val() + '</a>');
 
     var DeferNote5 = $("#lblDeferNote5")[0].innerText + '〔' + $("#hidNote5Link input").val() + '〕。';
-    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + '>' + $("#hidNote5Link input").val() + '</a>');
+    $("#lblDeferNote5")[0].innerHTML = DeferNote5.replace($("#hidNote5Link input").val(), '<a href=' + $("#hidNote5Url input").val() + ' target=_blank>' + $("#hidNote5Link input").val() + '</a>');
    
 }
 
