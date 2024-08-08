@@ -125,8 +125,8 @@
         hidContractRequirement.HiddenExpress = string.Format("javascript('ContractRequirementIdApprove',{0})", rblContractRequirementId.XDataBind);
 
         hidOurSideIdentity.HiddenExpress = string.Format("javascript('OurSideIdentityIdValueChange',{0})", rblOurSideIdentityId.XDataBind);
-        hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
-        hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
+        //hidContractType.Express = string.Format("javascript('ContractTypeIdValueChange',{0})", rblContractTypeId.XDataBind);//文件
+        //hidContractType.HiddenExpress = string.Format("javascript('ContractTypeIdValue',{0})", rblContractTypeId.XDataBind);
         hidContractTarget.HiddenExpress = string.Format("javascript('ContractTargetIdValueChange',{0})", rblContractTargetId.XDataBind);
 
 
@@ -831,7 +831,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240807001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240807002"></script>
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240806001">
     <style>
         .gray-text {color: rgba(128, 128, 128, 0.5);} /*設定字體灰色*/
@@ -1377,7 +1377,7 @@
                                         <asp:ListItem Text="正確（沒點無法發出表單)" Value="1" />
                                         <asp:ListItem Text="關企共簽" Value="2" />
                                     </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" Enabled="false" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 200px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" Enabled="false" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 300px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
 
                             </div>
@@ -2744,7 +2744,7 @@
                                 <%=PageLangs.Get("EForm106_Deposit", "押金")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDeposit" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDeposit" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2754,7 +2754,7 @@
                                 <%=PageLangs.Get("EForm106_OtherFee", "物業、管理等其他費用")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherFee" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherFee" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2763,7 +2763,7 @@
                                 <%=PageLangs.Get("EForm106_LeaseDate", "租賃期間")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
                             </div>
                         </div>
 
@@ -3394,7 +3394,6 @@
         }
         TOPCO.FnsReady.push(function () {
             //atcSelectEmpnoOnChange();
-
         });
     </script>
   

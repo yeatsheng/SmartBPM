@@ -1010,7 +1010,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240807001"></script>
+    <script src="../../scripts/eForm/eform106.js?20240807003"></script>
 
  
     <link rel="stylesheet" href="../../style/eForm/eform106.css?20240806001">
@@ -1153,7 +1153,7 @@
                                         <asp:ListItem Text="正確" Value="1" />
                                         <asp:ListItem Text="關企共簽" Value="2" />
                                     </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: MAX-CONTENT; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 300px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
 
                             </div>
@@ -1382,7 +1382,7 @@
                                 </aspxform:XCheckBoxList>
                                 <aspxform:XLabel ID="XLabel52" runat=server text="起算點" Style="display: none; height: 25px" CssClass="XLabel521a1styl position-absolute top-2 start-0"></aspxform:XLabel>
 
-                                <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-2 start-0" Style="height: 20px"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurResponsibilities1A_OtherDesc" runat="server" Style="width: 348px; height: 20px" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurResponsibilities1A_OtherDescStyle position-absolute top-2 start-0" ></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="txtOurResponsibilitiesStartDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesStartDate1A position-absolute top-2 start-0" Style="height: 25px"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="dtpdash1a1" runat=server text=",期間" Style="display: none; height: 25px" CssClass="dtpdash1a1styl position-absolute top-2 start-0"></aspxform:XLabel>
                             <aspxform:XTextBox ID="txtOurResponsibilitiesEndDate1A" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="dtpOurResponsibilitiesEndDate1A position-absolute top-2 start-0" Style="height: 25px"></aspxform:XTextBox>
