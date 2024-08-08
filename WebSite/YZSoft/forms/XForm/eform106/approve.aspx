@@ -3394,6 +3394,7 @@
         }
         TOPCO.FnsReady.push(function () {
             //atcSelectEmpnoOnChange();
+            lockReadOnlyEnableFileUpload();
         });
     </script>
   
