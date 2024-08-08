@@ -178,7 +178,7 @@
             TOPCO.FnsReady.push(function () {
                 $('#Custom_Resend_XButton').hide();
                 //表單載入後事件
-            });
+            });            
         </script>
     </form>
 </body>
