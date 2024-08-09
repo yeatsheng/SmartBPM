@@ -374,7 +374,22 @@ function ApplyShowUI() {
     }
     $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
     $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
-
+    //預設 階段2唯讀
+    $("#txtSupplierName").find('input').attr('disabled', true);
+    $("#txtSupplierCapital").find('input').attr('disabled', true);
+    $("#txtSupplierEmployeeNumber").find('input').attr('disabled', true);
+    $("#txtManufacturerName").find('input').attr('disabled', true);
+    $("#atcSupplierCountry").find('input').attr('disabled', true);
+    $("#txtProductName").find('input').attr('disabled', true);
+    $("#txtProductApplication").find('input').attr('disabled', true);
+    $("#txtProductFeature").find('input').attr('disabled', true);
+    $("#txtTargetCustomers").find('input').attr('disabled', true);
+    $("#txtTradingPattern").find('textarea').attr('disabled', true);
+    $("#chkESG1").attr('disabled', true);
+    $("#chkESG2").attr('disabled', true);
+    $("#chkESG3").attr('disabled', true);
+    $("#txtESGItem1").find('input').attr('disabled', true);
+    $("#txtESGItem2").find('input').attr('disabled', true);
 }
 function ApproveShowUI() {
 
@@ -676,10 +691,11 @@ function ShowStage5(Case) {
 
 //區塊1
 function EvalCateChange(val, str, el) {
+    debugger;
     return $(el).parent().find('select option:selected').text();
 }
 function ProdDvptStatusChange(val, str, el) {
-
+    debugger;
     $("#hidProdDvptStatus input").val('');
     $("#hidProdDvptStatusName input").val('');
     for (var i = 1; i <= 2; i++) {
@@ -699,7 +715,7 @@ function ProdDvptStatusChange(val, str, el) {
 
 }
 function TradePatternOptionChange(val, str, el) {
-
+    debugger;
     $("#hidTradePatternOption input").val('');
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
@@ -733,7 +749,7 @@ function TradeOnceOptionChange(val, str, el) {
     }
 }
 function atcSalesValueChange(e, row, text) {
-
+    debugger;
     if (row != null) {
         if (row.EMPNO == $("#uceFormApplyInfoHR_lblApplyEmpNo span").text()) {
             //第二區塊可編輯
@@ -819,7 +835,7 @@ function atcSalesValueChange(e, row, text) {
 }
 //區塊3
 function EvalOptionChange(val, str, el) {
-
+    debugger;
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
@@ -863,7 +879,6 @@ function VerificationTextChange(val, str, el) {
 }
 
 function BusinessTypeChange(val, str, el) {
-    debugger;
     debugger;
     for (var i = 1; i <= 4; i++) {
         $("input[name='rdoBusinessType" + i.toString() + "']").prop('checked', false);

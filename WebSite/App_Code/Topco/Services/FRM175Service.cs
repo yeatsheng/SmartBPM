@@ -258,7 +258,7 @@ public class FRM175Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE Xstatus = 'Y' WHERE CoCode='{0}'", formData.APP_EFORM_COMMON.Cocode);
+            var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE XStatus = 'Y' and CoCode='{0}'", formData.APP_EFORM_COMMON.Cocode);
             dt = ee.ExecuteDataTable(sql);
         }
         foreach (DataRow od in dt.Rows)

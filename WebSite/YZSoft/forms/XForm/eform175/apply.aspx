@@ -174,7 +174,6 @@
         hidTradeOnceOptionY.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOptionY.XDataBind);
         #endregion
 
-
         ChkBind(srv);//補充評估文件資料綁定
         Bind(srv);//負責業務資料綁定autoComplete
         CountryBind(srv);//所在地國家資料綁定autoComplete
@@ -185,11 +184,18 @@
     private void ChkBind(FRM175Service srv)
     {
         System.Data.DataTable DOC=  srv.GetSupplementaryDoc(LoginUser.CoCode);
-        for(int i=0;i<DOC.Rows.Count;i++)
+        System.Data.DataTable DOC_Temp = new System.Data.DataTable();
+        DOC_Temp.Columns.Add("DocID");
+        DOC_Temp.Columns.Add("DocName");
+        System.Data.DataRow workRow;
+        for (int i = 0; i < DOC.Rows.Count; i++)
         {
-            DOC.Rows[i]["DocName"] = PageLangs.Get(string.Format("eform175_SupplementaryDoc_{0}", DOC.Rows[i]["DocID"]), DOC.Rows[i]["DocName"].ToString());
+            workRow = DOC_Temp.NewRow();
+            workRow["DocID"] = DOC.Rows[i]["DocID"];
+            workRow["DocName"] = PageLangs.Get(string.Format("eform175_SupplementaryDoc_{0}", DOC.Rows[i]["DocID"]), DOC.Rows[i]["DocName"].ToString());
+            DOC_Temp.Rows.Add(workRow);
         }
-        rptDocIDsItem.DataSource = DOC;
+        rptDocIDsItem.DataSource = DOC_Temp;
         rptDocIDsItem.DataBind();
     }
     /// <summary>
@@ -222,7 +228,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?202434342834333302434334223322434"></script>
+    <script src="../../scripts/eForm/eform175.js?2024343428343333024343134223322434"></script>
 
   <%--  <style>
         .radio-group {
@@ -653,9 +659,9 @@
                                            <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                            <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                               <div>
+                                              <%-- <div>
                                                    <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
-                                               </div>
+                                               </div>--%>
 
                                                 </div>
                                             </td>
@@ -670,9 +676,9 @@
                                                <aspxform:XRadioButton ID="rdoBusinessType2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                                <div>
+                                                <%--<div>
                                                     <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
-                                                </div>
+                                                </div>--%>
                                                 </div>
                                             </td>
 
@@ -719,9 +725,8 @@
                     <aspxform:XTextBox ID="hidEvalCate7" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload1" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ></uc3:ucSelectCoSign>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
