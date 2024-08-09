@@ -2944,6 +2944,12 @@ function ContractRequirementIdUSEReturn(val, e, target) {
 
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
+
+            // 20240809退件合約案號移到最前面
+            var divToMove = document.querySelector('.col-3');
+            var targetDiv = document.getElementById('div_title1');
+            targetDiv.parentNode.insertBefore(divToMove, targetDiv);
+
             //document.getElementById("div_title1").style.display = "none";
             //document.getElementById("CaseNumber").style.display = "none";
             //document.getElementById("lblContractUseTimes").style.display = "none";
@@ -2962,8 +2968,15 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             //}
 
         }
+        
     }
-    
+    else {
+        // 20240809簽核中合約案號移到最前面
+        var divToMove = document.querySelector('.col-3');
+        var targetDiv = document.getElementById('div_title1');
+        targetDiv.parentNode.insertBefore(divToMove, targetDiv);
+
+    }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
