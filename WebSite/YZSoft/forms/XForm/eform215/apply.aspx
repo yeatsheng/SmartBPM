@@ -37,6 +37,7 @@
 
         lblItemDocSeqTitle.Text = PageLangs.Get("eform215_lblItemDocSeqTitle", "序號");
         lblItemDocSeq.XDataBind = lblItemDocSeq.GetBPMBindingString(d1Table);
+        hidItemDocSeq.XDataBind = hidItemDocSeq.GetBPMBindingString(d1Table);
 
         lblEmpNoTitle.Text = PageLangs.Get("eform215_lblEmpNoTitle", "員工編號");
         lblEmpNo.XDataBind = lblEmpNo.GetBPMBindingString(d1Table);
@@ -88,6 +89,11 @@
 
         /// 自動完成-取得員工SQL語法
         string CoCode = LoginUser.CoCode;
+        var formData = GetFormData<Form027Data>();
+        if (formData != null)
+        {
+            CoCode = formData.APP_EFORM_COMMON.Cocode;
+        }
         atcEmpNoInfo.DataSource = srv.GetEmpNoData(CoCode);
         atcEmpNoInfo.DataBind();
         foreach (AutoCompleteColumn column in atcEmpNoInfo.Columns)
@@ -134,7 +140,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform215.js?20240806002"></script>
+    <script src="../../scripts/eForm/eform215.js?20240806003"></script>
 </head>
 <body>
     <form runat="server">
@@ -339,6 +345,7 @@
                                                     <%--序號--%>
                                                     <td class="p-0 text-center align-middle" style="width: 1px !important; margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblItemDocSeq" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidItemDocSeq" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <%--員工編號--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">

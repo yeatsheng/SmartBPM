@@ -382,6 +382,7 @@ function setValueDetail() {
 
                 var targetID = $($('tr[name=trD1]')[$trCount]);
                 $(targetID).find('#lblItemDocSeq span').text(($trCount + 1).toString().padStart(2, '0'));
+                $(targetID).find('#hidItemDocSeq input').val(($trCount + 1).toString().padStart(2, '0'));
                 $(targetID).find('#lblEmpNo span').text(dbData[i].EmpNo);
                 $(targetID).find('#lblEmpName span').text(dbData[i].EmpName);
                 $(targetID).find('#lblDeptNo span').text(dbData[i].DeptNo);
@@ -423,6 +424,7 @@ function addD1Row() {
 
         var targetID = $($('tr[name=trD1]')[$trCount]);
         $(targetID).find('#lblItemDocSeq span').text(($trCount + 1).toString().padStart(2, '0'));
+        $(targetID).find('#hidItemDocSeq input').val(($trCount + 1).toString().padStart(2, '0'));
         $(targetID).find('#lblEmpNo span').text($('#atcEmpNoInfo input').val());
         $(targetID).find('#lblEmpName span').text($('#lblEmpNameInfo span').text());
         $(targetID).find('#lblDeptNo span').text($('#lblDeptNoInfo span').text());
@@ -482,7 +484,8 @@ function delD1Row(obj) {
     var Total = 0;
     for (var i = 0; i < gonCount; i++) {
         var targetID = $($('tr[name=trD1]')[i]);
-        $(targetID).find('#lblItemDocSeq span').text((i + 1).toString().padStart(2, '0'));
+        $(targetID).find('#lblItemDocSeq span').text((i + 1).toString().padStart(2, '0')); 
+        $(targetID).find('#hidItemDocSeq input').val((i + 1).toString().padStart(2, '0')); 
         var $subTotal = $(targetID).find('#hidSubTotal input').val();
         if (!isNaN($subTotal)) Total += parseFloat($subTotal);
     }
