@@ -39,12 +39,12 @@ function validation(data) {
     var frm215_D1 = data['FormData']['FRM215_D1'];
     var $frm215_D1Count = frm215_D1.length;
 
-    $("div[id=lblYMTitle]").find('span').removeClass('font-red');
+    $("div[id=lblYMTitle]").removeClass('font-red');
 
     if ([''].some(value => $('#hidBpStation').val() == value) && frm215['YM'] == '') {//計薪年月為必填！
         msg += (validateMsg['txtYMValue'] + '\n');
         result = false;
-        $('#lblYMTitle .Title').addClass('font-red');
+        $('#lblYMTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if ([''].some(value => $('#hidBpStation').val() == value) && $frm215_D1Count == 0) {//請新增需申請的兒童資料！
@@ -201,7 +201,7 @@ function validationByAddD1Row(data) {
 function FinishHandle(d, topcoData) {
     var type = false;
     try {
-        if (['H', 'H01'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) { 
+        if (['H', 'H01'].some(value => topcoData['FormData']['APP_EFORM_COMMON'].Cocode == value)) {
             var data = TOPCO.ajax('../../Handlers/eForm215.ashx?method=FinishHandle', topcoData['FormData']);
             //var msg = Proj_Name + ':' + 'FinishHandle(測試JS接收資料)' + ':' + JSON.stringify(data);
             //TOPCO.log(TOPCO.LogLevel.Information, msg);
@@ -316,8 +316,9 @@ function formatInputDate(date) {
 function setValueDetail() {
     var Total = 0;//合計
     logData = [];
+    $("div[id=lblYMTitle]").removeClass('font-red');
     var $YM = $('#txtYM input').val();
-    if ($YM.toString() == '') { alert(validateMsg['txtYMValue'] + '\n'); return false; }
+    if ($YM.toString() == '') { $('#lblYMTitle').addClass('font-red'); alert(validateMsg['txtYMValue'] + '\n'); return false; }
     else if (isNaN($YM)) { alert(validateMsg['txtAllowanceError2Value'] + '\n'); return false; }
 
     var year = moment.utc($YM).year().toString();
@@ -404,7 +405,7 @@ function setValueDetail() {
                 Total += subTotal;
             }
         }
-   
+
     }
     $('#hidTotal input').val(Total);
     $('#lblTotalInto span').text(formatNum(Total));
@@ -484,8 +485,8 @@ function delD1Row(obj) {
     var Total = 0;
     for (var i = 0; i < gonCount; i++) {
         var targetID = $($('tr[name=trD1]')[i]);
-        $(targetID).find('#lblItemDocSeq span').text((i + 1).toString().padStart(2, '0')); 
-        $(targetID).find('#hidItemDocSeq input').val((i + 1).toString().padStart(2, '0')); 
+        $(targetID).find('#lblItemDocSeq span').text((i + 1).toString().padStart(2, '0'));
+        $(targetID).find('#hidItemDocSeq input').val((i + 1).toString().padStart(2, '0'));
         var $subTotal = $(targetID).find('#hidSubTotal input').val();
         if (!isNaN($subTotal)) Total += parseFloat($subTotal);
     }
