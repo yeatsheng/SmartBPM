@@ -464,7 +464,7 @@ function addD1Row() {
         $('#lblFilingDateInfo span').text('');
 
         $('#txtEffectDaysInfo input').val('');
-        $('#txtIsPreMonthInfo input').val('');
+        $('#txtIsPreMonthInfo input').val('N');
 
         $('#txtSubTotalInfo input').val('');
     }

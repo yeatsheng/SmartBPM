@@ -508,8 +508,8 @@
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) {
                     $('#txtYM input').val(moment().format('YYYYMM'));
                     agent.findGridFromTableName('', 'FRM215_D1').clearBlocks();//清除BPM預設一筆空白問題
+                    setValueDetail()
                 }
-                setValueDetail()
 
                 //檢核小計欄位
                 $('#txtSubTotalInfo input').on('blur', function () {
