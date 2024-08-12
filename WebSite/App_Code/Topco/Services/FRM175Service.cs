@@ -84,12 +84,12 @@ public class FRM175Service
     /// <returns></returns> 
     public string GetAllUsersInStationH(Form175Data formData)
     {
-        var bpChainId = "supers-4";
+        var bpChainId = "supers-3";
         string coCode = formData.APP_EFORM_COMMON.Cocode;
         string applyDeptNo = formData.FRM175.SalesDeptno;
         string applyEmpNo = formData.FRM175.SalesEmpno;
       
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo, applyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -126,7 +126,7 @@ public class FRM175Service
                 if (dataNum == 0)
                 {
                     var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME,SALESEMPNO, XDATE, XTIME, ASPX_NAME,PRODDVPTSTATUS) 
-                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME,:PRODDVPTSTATUS)");
+                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:SALESEMPNO,:XDate,:XTime,:ASPX_NAME,:PRODDVPTSTATUS)");
                     var sqlParams = new {
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
                         FormInstID= formData.APP_EFORM_COMMON.FormInstID,

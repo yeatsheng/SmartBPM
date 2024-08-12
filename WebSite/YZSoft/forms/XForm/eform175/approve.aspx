@@ -292,7 +292,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20233234344433533433343333333442037"></script>
+     <script src="../../scripts/eForm/eform175.js?2023323434443353334334333344334335353383443533353333442037"></script>
 </head>
 <body>
     <form runat="server">
@@ -679,6 +679,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red" name="Stage4_Star"></span>
                             <label id="lblSupplementaryDocTitle" runat="server" />
 
                         </div>
@@ -832,11 +833,16 @@
             }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
-			//退件給申請人事件  
+			//退件給申請人事件                    
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
+            TOPCO.FnBeforeRecede = function (data) {
+                //退件給申請人事件  
+                return RecedValidation(data);
+            };
+            
            validateMsg = {
                NoSupplierNameValue: '<%= PageLangs.Get("eform175_validate_NoSupplierNameValue","供應商名稱為必填！") %>',
                NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>',
@@ -855,6 +861,7 @@
                NoEvalOptionValue: '<%= PageLangs.Get("eform175_validate_NoEvalOptionValue","業務單位補充作業為必填！") %>',
                NoSupplementaryDocValue: '<%= PageLangs.Get("eform175_validate_NoSupplementaryDocValue","業務單位補充文件及說明為必填！") %>',
                NoFileValue: '<%= PageLangs.Get("eform175_validate_NoFileValue","評鑑結果及說明為必填！") %>',
+               NoCommentValue: '<%= PageLangs.Get("eform175_validate_NoCommentValue","意見為必填！") %>',
            };
         </script>
     </form>

@@ -228,31 +228,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?2024343428343333024343134223322434"></script>
-
-  <%--  <style>
-        .radio-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .radio-item {
-            display: flex;
-            align-items: center;
-        }
-        .input-group {
-            display: flex;
-            align-items: center;
-            margin-left: 10px;
-        }
-        .input-group label {
-            margin-right: 5px;
-        }
-         .checkbox-container {
-            display: block;
-            margin: 5px 0;
-        }
-    </style>--%>
+    <script src="../../scripts/eForm/eform175.js?20243434283433330243431344223322434"></script>
 </head>
 <body>
     <form runat="server">
