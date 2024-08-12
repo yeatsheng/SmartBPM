@@ -215,6 +215,8 @@ function FinishHandle(d, topcoData) {
                 alert(NGList.join('\n'));
                 type = false;
             }
+        } else {
+            type = true;
         }
     } catch (e) {
         type = false;
