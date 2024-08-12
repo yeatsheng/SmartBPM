@@ -985,7 +985,8 @@ function checkRepeatApply(d) {
     for (let i = 0; i < d.length; i++) {
         var checkCount = 0;
         for (let j = 0; j < d.length; j++) {
-            if (d[i].B2BUrl == d[j].B2BUrl && d[i].ChangeType == d[j].ChangeType) {
+            if (d[i].B2BUrl == d[j].B2BUrl && d[i].ChangeType == d[j].ChangeType
+                && d[i].AccountName == d[j].AccountName && d[i].SubAccountName == d[j].SubAccountName) {
                 checkCount++;
             }
         }
