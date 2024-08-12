@@ -2373,7 +2373,7 @@
                                             <div class="col-12 ContentA AlignL">
                                                 <div class="DownText">
                                                     <aspxform:XLabel ID="XLabel45" runat="server" Enabled="false" Text="授信額度"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCreditBankLineofCredit" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 620px;"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCreditBankLineofCredit" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 700px;"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
