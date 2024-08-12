@@ -26,6 +26,8 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "WebSite", ".", "{B0D50AE5-B
 		SlnRelativePath = "..\WebSite\"
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Topco.Utility", "..\..\Topco.Utility\Topco.Utility\Topco.Utility.csproj", "{4E8FD774-9247-46FE-8E47-8A1F3F331915}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,6 +38,10 @@ Global
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Release|Any CPU.ActiveCfg = Debug|Any CPU
 		{B0D50AE5-B0D0-49F1-AEAB-14D7168C62B7}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{4E8FD774-9247-46FE-8E47-8A1F3F331915}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E8FD774-9247-46FE-8E47-8A1F3F331915}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E8FD774-9247-46FE-8E47-8A1F3F331915}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E8FD774-9247-46FE-8E47-8A1F3F331915}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
