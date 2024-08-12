@@ -200,7 +200,7 @@ Ext.define('YZSoft.bpm.src.panel.ExtSearchItem', {
     onIndexChanged: function (index, total) {
         var me = this;
 
-        //最后一项
+        //最後一項
         //me.btnRemove.setDisabled(index == 0 && total <= 1);
         me.btnAdd.setVisible(index == total - 1);
         me.btnSearch.setVisible(index == total - 1);
