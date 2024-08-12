@@ -10,7 +10,7 @@
     <link href="css/jquery.fancybox.min.css" rel="stylesheet" type="text/css" />
     <link href="css/login.css" rel="stylesheet" type="text/css" />
     <asp:literal runat="server" id='_litLoginCss'></asp:literal>
-    <script src="js/jquery-3.2.1.min.js" type="text/javascript"></script>
+    <script src="js/jquery-3.6.4.min.js" type="text/javascript"></script>
     <script src="js/jquery.browser.min.js" type="text/javascript"></script>
     <script src="js/jquery.cookie.js" type="text/javascript"></script>
     <script src="js/jquery.fancybox.min.js" type="text/javascript"></script>
