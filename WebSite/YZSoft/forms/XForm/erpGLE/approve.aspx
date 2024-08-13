@@ -22,9 +22,10 @@
         lblPostingDate.XDataBind = lblPostingDate.GetBPMBindingString(mTb);
         lblDocumentNo.XDataBind = lblDocumentNo.GetBPMBindingString(mTb);
         lblDebitAmountTotal.XDataBind = lblDebitAmountTotal.GetBPMBindingString(mTb);
+        lblCreditAmountTotal.XDataBind = lblCreditAmountTotal.GetBPMBindingString(mTb);
 
         var d1Tb = "ERPGLE_D1";
-        tableD1.SetGridAttr(tableName: d1Tb);
+        tableD1.SetGridAttr(tableName: d1Tb,trCounts:2);
         xgdNO.XDataBind = xgdNO.GetBPMBindingString(d1Tb);
         lblGLAccountNo.XDataBind = lblGLAccountNo.GetBPMBindingString(d1Tb);
         lblGLAccountName.XDataBind = lblGLAccountName.GetBPMBindingString(d1Tb);
@@ -33,6 +34,8 @@
         lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Tb);
         lblAmountLCY.XDataBind = lblAmountLCY.GetBPMBindingString(d1Tb);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(d1Tb);
+
+        
     }
 
 </script>
@@ -95,13 +98,13 @@
                                 <%= PageLangs.Get("DebitAmountTotal","Debit Amount Total") %>
                             </div>
                             <div class="col-4 ContentB BrText">
-                                <aspxform:XLabel ID="lblDebitAmountTotal" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblDebitAmountTotal" runat="server" Format="type:currency;.0"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray">
                                 <%= PageLangs.Get("CreditAmountTotal","Credit Amount Total") %>
                             </div>
                             <div class="col-4 ContentB BrText">
-                                <aspxform:XLabel ID="lblCreditAmountTotal" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblCreditAmountTotal" runat="server" Format="type:currency;.0"></aspxform:XLabel>
                             </div>
                         </div>
                     </div>
@@ -134,11 +137,11 @@
                                 <td class="align-middle">
                                     <aspxform:XLabel ID="lblDCCurr" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td class="align-middle">
-                                    <aspxform:XLabel ID="lblAmount" runat="server"></aspxform:XLabel>
+                                <td class="align-middle text-right">
+                                    <aspxform:XLabel ID="lblAmount" runat="server" Format="type:currency;.0"></aspxform:XLabel>
                                 </td>
-                                <td class="align-middle">
-                                    <aspxform:XLabel ID="lblAmountLCY" runat="server"></aspxform:XLabel>
+                                <td class="align-middle text-right">
+                                    <aspxform:XLabel ID="lblAmountLCY" runat="server" Format="type:currency;.0"></aspxform:XLabel>
                                 </td>
                             </tr>
                             <tr>
