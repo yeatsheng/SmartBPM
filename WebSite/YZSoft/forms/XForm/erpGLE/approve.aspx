@@ -17,6 +17,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        uceFormHeader.FormName = "Payment Jounals";
         var mTb = "ERPGLE";
         lblApplicant.XDataBind = lblApplicant.GetBPMBindingString(mTb);
         lblPostingDate.XDataBind = lblPostingDate.GetBPMBindingString(mTb);
@@ -172,7 +173,8 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnAfterPost = function (data) {
-                if (TOPCO.getBPStation() == "FINISH") return sendSataus('Y');
+                debugger;
+                if (TOPCO.getBPStation().indexOf('FINISH') >= 0) return sendSataus('Y');
                 //送件提交後事件              
             };
             TOPCO.FnAfterRecedeApply = function (data) {
@@ -180,7 +182,7 @@
                 return sendSataus('R');
             };
             function sendSataus(s) {
-                var postData = { docNo: '', status: '' };
+                var postData = { docNo: agent['FormTablesByName']['ERPGLE']['Rows'][0]['DocumentNo'], status: s };
                 var data = TOPCO.ajax('../../Handlers/erpGLE.ashx?method=Terminal', postData);
                 try {
                     return data.isSuccess;

@@ -16,6 +16,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        uceFormHeader.FormName = "Payment Jounals";
         var mTb = "ERPGLE";
         lblApplicant.XDataBind = lblApplicant.GetBPMBindingString(mTb);
         lblPostingDate.XDataBind = lblPostingDate.GetBPMBindingString(mTb);
