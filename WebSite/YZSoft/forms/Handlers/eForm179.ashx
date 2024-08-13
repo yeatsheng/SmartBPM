@@ -43,36 +43,21 @@ public class eForm179 : YZServiceHandler
         switch (bpStation)
         {
             case "":
-                result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
-                result.MobileReceiver = _frmSrv.GetMobileReceiverData(result.MailReceiver);
+                result.CaseManager = _frmSrv.GetCaseManagerData(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "A":
-                result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
-                result.MobileReceiver = _frmSrv.GetMobileReceiverData(result.MailReceiver);
                 break;
             case "B":
+                if (formData.FRM179 != null && formData.FRM179.ComplainGrade == "1") result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
                 break;
             case "C":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 break;
             case "D":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                break;
-            case "I":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.MailReceiver = _frmSrv.GetComplainEmailData(formData);
                 break;
             case "E":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                break;
-            case "F":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                break;
-            case "G":
-                break;
-            case "H":
-                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "FINISH":
                 break;
@@ -115,22 +100,179 @@ public class eForm179 : YZServiceHandler
         return dt;
     }
 
-    /// <summary>
-    /// 退件資料處理
-    /// </summary>
-    /// <param name="context"></param>
-    /// <returns></returns>
-    public object RejectHandle(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<FRM179>();
-        var checkType = true;
-        if (formData != null && formData.CaseStatus == "3")
-        {
-            checkType = _frmSrv.updateCaseStatusByReject(formData.TaskID);
-        }
-        return new { checkType };
-    }
     #endregion
 
+    #region SendMail  
+    private object SendRemindEmail(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = GetFormData<Form179Data>();
+        var mailContent = GetEmailContent(formData);
+        try
+        {
+            string ComplainGradeName = PageLangs.Get(string.Format("eform179_Approve_Mail_ComplainGrade_{0}", formData.FRM179.ComplainGrade), formData.FRM179.ComplainGradeName);
+
+            var data = new Result
+            {
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = LoginUser.UserID,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm179Reminder",
+                    ExecDate = DateTime.Now,
+                    Receiver = formData.FRM179.MailReceiver,
+                    CcReceiver = "",
+                    Subject = string.Format("【{0}-{1}】{2}",
+                    PageLangs.Get("eform179_Approve_Mail__Subject1", "申訴通知"), ComplainGradeName, PageLangs.Get("eform179_Approve_Mail_Subject2", "安永客戶服務(客訴)紀錄表")),
+                    Body = mailContent.ToString()
+                })
+            };
+
+            if (data != null && data.success == true)
+            {
+                var type = _frmSrv.UpdateMailStatus(formData);
+                if (type) return new Result { success = true };
+            }
+            //其他例外
+            return new Result { success = false };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起安永客戶服務(客訴)紀錄表通知失敗：{0} {1}", formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+            return new Result { success = false };
+        }
+    }
+
+    /// <summary>
+    /// 產生Body
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    private StringBuilder GetEmailContent(Form179Data formData)
+    {
+        StringBuilder _sb = new StringBuilder();
+        _sb.AppendFormat("{0}<br /><br />", PageLangs.Get("eform179_Approve_Mail_1", "本郵件為電子表單系統自動通知，請勿回覆，謝謝"));
+        _sb.AppendFormat("{0}<br /><br />", PageLangs.Get("eform179_Approve_Mail_2", "長官您好！"));
+        _sb.AppendFormat("{0}<br />", PageLangs.Get("eform179_Approve_Mail_3", "通知您以下訊息："));
+        _sb.AppendFormat("<br />{0}({1}){2}", PageLangs.Get("eform179_Approve_Mail_CoCode", "公司別："), formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.CoAbbv);
+        _sb.AppendFormat("<br />{0}({1}){2}", PageLangs.Get("eform179_Approve_Mail_ApplyEmpNo", "申請人員："), formData.APP_EFORM_COMMON.ApplyEmpNo, formData.APP_EFORM_COMMON.ApplyEmpName);
+        _sb.AppendFormat("<br /><br />");
+
+
+        _sb.AppendFormat("<table style=\"width:100%;background-color: #cccccc;\" cellpadding=\"5\" cellspacing=\"1\">");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td colspan=\"2\" style=\"background-color: #f1f1f1; text-align: left; font-weight:bold;\">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CaseContent", "案件內容"));
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; width: 20%;\">{0}</td>", PageLangs.Get("eform179_Approve_Mail_QuestionTypeName", "問題分類"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; width: 80%;\">{0}</td>", formData.FRM179.QuestionTypeName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ComplainTypeName", "分類明細"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ComplainTypeName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_HandleManagerEmpNo", "權責單位主管"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} {1}</td>", formData.FRM179.HandleManagerEmpNo, formData.FRM179.HandleManagerEmpName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ComplainGradeName", "申訴等級"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">");
+        _sb.AppendFormat("    <span style=\"color:red;\">{0}</span>", formData.FRM179.ComplainGradeName);
+        _sb.AppendFormat("    </td>");
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CaseSourceName", "進案來源"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.CaseSourceName, formData.FRM179.SubCaseSource);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ChannelName", "購買通路"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.ChannelName, formData.FRM179.SubChannelName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CompanyName", "公司行號"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.CompanyName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CustomerName", "客戶姓名"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.CustomerName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CustomerGenderName", "客戶性別"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.CustomerGenderName);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("      <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ContactTitle", "聯絡方式"));
+        _sb.AppendFormat("      <td style=\"background-color: #ffffff; text-align: left; \">");
+        _sb.AppendFormat("        <table cellpadding=\"5\" cellspacing=\"1\" style=\"background-color: #cccccc; width: 99%;\">");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; width: 20%; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_Mobile", "手機"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.Mobile);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_Tel", "市話"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.Tel);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_Email", "Email"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.Email);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_Address", "地址"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.Address);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("        </table>");
+        _sb.AppendFormat("      </td>");
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_Qdesc", "問題說明"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>\r\n  </tr>", formData.FRM179.Qdesc);
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("      <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductTitle", "產品資料"));
+        _sb.AppendFormat("      <td style=\"background-color: #ffffff; text-align: left; \">");
+        _sb.AppendFormat("        <table cellpadding=\"5\" cellspacing=\"1\" style=\"background-color: #cccccc; width: 99%;\">");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; width: 20%; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductCuno", "料號/條碼"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left;width: 80%; \">{0}</td>", formData.FRM179.ProductCuno);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductName", "名稱"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ProductName);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductSpec", "規格"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ProductSpec);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductQty", "數量"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ProductQty);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("           <tr>");
+        _sb.AppendFormat("              <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ProductCompanyName", "廠商名稱"));
+        _sb.AppendFormat("              <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ProductCompanyName);
+        _sb.AppendFormat("           </tr>");
+        _sb.AppendFormat("        </table>");
+        _sb.AppendFormat("      </td>");
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CaseDateTime", "客訴時間"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", Convert.ToDateTime(formData.FRM179.CaseDateTime).ToString("yyyy/MM/dd hh:mm:ss"));
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("  <tr>");
+        _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ApplyDate", "進案日期"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy/MM/dd"));
+        _sb.AppendFormat("  </tr>");
+        _sb.AppendFormat("</table>");
+
+        return _sb;
+    }
+
+    #endregion
 }

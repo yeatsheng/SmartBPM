@@ -25,29 +25,41 @@ public class FRM179Service
         _logSrv = new LogService();
         _commonSrv = new CommonService();
     }
-    /// <summary>
-    /// 取得相關會簽人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationH(Form179Data formData)
-    {
 
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
-    }
     /// <summary>
-    /// 取得G-權責單位階層主管
+    /// 取得A-階層主管
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationG(Form179Data formData)
+    public string GetAllUsersInStationA(Form179Data formData)
     {
         BPMService bpmService = new BPMService();
         string DeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, formData.FRM179.HandleEmpNo);
 
-        var bpChainId = "supers-1";//supers-1 簽到執行長層級
+        var bpChainId = "supers-4";//supers-4 簽到副總經理層級
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        if (Users != null && formData.FRM179.CaseManager != null && Users.Last().Contains(formData.FRM179.CaseManager))
+        {
+            Users.Remove(formData.FRM179.CaseManager);
+        }
+
+        var nextUsers = string.Join(";", Users.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得E-權責單位階層主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationE(Form179Data formData)
+    {
+        BPMService bpmService = new BPMService();
+        string DeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, formData.FRM179.HandleEmpNo);
+
+        var bpChainId = "supers-4";//supers-4 簽到副總經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, DeptNo, formData.FRM179.HandleEmpNo).Split(';').ToList();
 
         var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.FRM179.HandleEmpNo);
@@ -63,35 +75,35 @@ public class FRM179Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-
     #region UI Data 
 
     /// <summary>
-    /// 判斷是否為客服人員SQL語法
+    /// 取得進案負責人工號SQL語法
     /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="applyEmpNo"></param>
+    /// <param name="formData"></param>
     /// <returns></returns>
-    public DataTable GetAYCSstaffData(string cocode, string applyEmpNo)
+    public string GetCaseManagerData(Form179Data formData)
     {
-        DataTable dtResult = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sqlParams = new
             {
-                CoCode = cocode,
-                ApplyEmpNo = applyEmpNo
+                CaseSource = formData.FRM179.CaseSource
             };
             var sql = string.Format(@"
-                select * from APP_BPROLE
-                where BPRoleID = 'AYCSstaff' and CoCode = @CoCode and MemberEmpNo = @ApplyEmpNo
+                SELECT CaseManager FROM FRM179_R4 
+                WHERE ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
+		                 AND CaseSource = @CaseSource
                                     ");
-            dtResult = ee.ExecuteDataTable(sql, sqlParams);
+            var result = ee.Query<string>(sql, sqlParams).FirstOrDefault();
+
+            if (string.IsNullOrEmpty(result)) return string.Empty;
+            return result;
         }
-
-        return dtResult;
     }
-
     /// <summary>
     /// 取得申訴通知收件人的SQL  
     /// </summary>
@@ -122,50 +134,6 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 取得收件人手機號碼的SQL  
-    /// </summary>
-    /// <param name="MailReceiver"></param>
-    /// <returns></returns>
-    public string GetMobileReceiverData(string MailReceiver)
-    {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            MailReceiver = MailReceiver.Replace(";", "','");
-            var sqlParams = new
-            {
-            };
-            var sql = string.Format(@"
-                select distinct empno,mobileno
-                from dcd003$master
-                where empno in ('@MailReceiver') 
-		                and quitdate is null and estatus <>'3' 
-		                and rtrim(mobileno) is not null
-                                    ");
-            sql = sql.Replace("@MailReceiver", MailReceiver);
-            var listMobile = ee.Query<MobileReceiver>(sql, null);
-            var qMobile = listMobile
-                .GroupBy(x => x.EMPNO)
-                .Select(item => item.First())
-                .ToList();
-
-            List<string> list = new List<string>();
-            if (qMobile != null && qMobile.Any())
-                foreach (var item in qMobile)
-                {
-                    if (Regex.IsMatch(item.MOBILENO, @"^[0]{1}\d{9}$"))
-                    {
-                        list.Add(item.MOBILENO);
-                    }
-                }
-            list = list.Distinct().ToList();
-            string result = string.Join(";", list);
-            if (string.IsNullOrEmpty(result)) return string.Empty;
-            return result;
-        }
-
-    }
-
-    /// <summary>
     /// 取得進案來源的SQL
     /// </summary>
     /// <returns></returns>
@@ -178,14 +146,13 @@ public class FRM179Service
             {
             };
             var sql = string.Format(@"
-                SELECT CaseSource, CaseSourceName, TitleKey
+                SELECT CaseSource, CaseSourceName, CaseManager, CaseManagerName, TitleKey
                 FROM FRM179_R4
                 WHERE ((StartDate IS NULL AND EndDate IS NULL)
-		                    OR (StartDate IS NULL AND GETDATE() < EndDate)
-		                    OR (EndDate IS NULL AND GETDATE() > StartDate)
-		                    OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
                 ORDER BY OrderNo
-
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
@@ -213,6 +180,7 @@ public class FRM179Service
 		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
                 ORDER BY OrderNo
+
                                     ");
             dtResult = ee.ExecuteDataTable(sql, sqlParams);
         }
@@ -345,26 +313,26 @@ public class FRM179Service
     }
 
     /// <summary>
-    /// 更新退件FRM179的案件狀態
+    /// 更新Mail寄送狀態SQL語法
     /// </summary>
-    /// <param name="complainGrade"></param>
     /// <returns></returns>
-    public Boolean updateCaseStatusByReject(int TaskID)
+    public bool UpdateMailStatus(Form179Data formData)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             ee.BeginTransaction();
             try
             {
+
                 var sqlParams = new
                 {
-                    TaskID = TaskID
+                    TaskID = formData.APP_EFORM_COMMON.TaskID
                 };
-                var sql = string.Format(@" 
-                  UPDATE [TOPCO_BPM].[dbo].[FRM179]
-                  SET CaseStatus='2'
-                  WHERE TaskID=@TaskID                                 
-                ");
+                var sql = string.Format(@"
+                    update [TOPCO_BPM].[dbo].[FRM179]
+                    set [HasApplySend]='Y'
+                    where TaskID=@TaskID
+                                    ");
                 ee.Query<string>(sql, sqlParams);
                 ee.Commit();
                 return true;
@@ -376,6 +344,7 @@ public class FRM179Service
                 return false;
             }
         }
+
     }
 
     #endregion

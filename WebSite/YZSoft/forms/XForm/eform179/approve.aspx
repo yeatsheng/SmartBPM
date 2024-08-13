@@ -28,7 +28,6 @@
         {
             CoCode = formData.APP_EFORM_COMMON.Cocode;
             HandleManagerEmpNo = formData.FRM179.HandleManagerEmpNo;
-            hidIsAYCSstaff.Value = formData.FRM179.IsAYCSstaff;
         }
 
 
@@ -92,13 +91,9 @@
         lblProductCompanyNameTitle.Text = PageLangs.Get("eform179_lblProductCompanyNameTitle", "廠商名稱");
         lblProductCompanyName.XDataBind = lblProductCompanyName.GetBPMBindingString(masterTable);
 
-        lblCaseDateTimeTitle.Text = PageLangs.Get("eform179_lblCaseDateTimeTitle", "受理時間");
+        lblCaseDateTimeTitle.Text = PageLangs.Get("eform179_lblCaseDateTimeTitle", "客訴時間");
         hidCaseDateTime.XDataBind = hidCaseDateTime.GetBPMBindingString(masterTable);
         lblCaseDateTime.HiddenExpress = string.Format("javascript('GetFormatDateByYYYYMMDDHHSS',{0})", hidCaseDateTime.XDataBind);
-
-        lblCaseStatusTitle.Text = PageLangs.Get("eform179_lblCaseStatusTitle", "案件狀況");
-        hidCaseStatus.XDataBind = hidCaseStatus.GetBPMBindingString(masterTable);
-        hidCaseStatusName.XDataBind = hidCaseStatusName.GetBPMBindingString(masterTable);
         #endregion
 
         #region 分案區塊
@@ -120,10 +115,9 @@
         lblComplainGradeTitle.Text = PageLangs.Get("eform179_lblComplainGradeTitle", "申訴等級");
         lblComplainGradeName.XDataBind = lblComplainGradeName.GetBPMBindingString(masterTable);
         ddlComplainGrade.XDataBind = ddlComplainGrade.GetBPMBindingString(masterTable);
-        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "1"), "第一級緊急事件"), "1"));
-        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "2"), "第二級緊急事件"), "2"));
-        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "3"), "第三級緊急事件"), "3"));
-        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "4"), "非緊急事件"), "4"));
+        ddlComplainGrade.Items.Insert(0, new ListItem("", ""));
+        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "4"), "一般事件"), "4"));
+        ddlComplainGrade.Items.Add(new ListItem(PageLangs.Get(string.Format("eform179_ddlComplainGrade_{0}", "1"), "緊急事件"), "1"));
         hidComplainGradeName.XDataBind = hidComplainGradeName.GetBPMBindingString(masterTable);
         hidComplainGradeName.HiddenExpress = string.Format("javascript('ComplainGradeValueChange',{0})", ddlComplainGrade.XDataBind);
 
@@ -150,7 +144,7 @@
 
         #region 處理區塊
         lblHandleTitle.Text = PageLangs.Get("eform179_lblHandleTitle", "處理");
-        lblHandleDaysTitle.Text = PageLangs.Get("eform179_lblHandleDaysTitle", "處理天數");
+        lblHandleDaysTitle.Text = PageLangs.Get("eform179_lblHandleDaysTitle", "預計處理天數");
         txtHandleDays.XDataBind = txtHandleDays.GetBPMBindingString(masterTable);
         if (Array.IndexOf(new string[] { "D" }, GetBPstation()) == -1)
         {
@@ -194,18 +188,10 @@
         uctPreventMemo.XDataBind = uctPreventMemo.GetBPMBindingString(masterTable);
         #endregion
 
-        if (Array.IndexOf(new string[] { "E" }, GetBPstation()) != -1)
-        {
-            ucSelectCoSign.ReadOnly = false;//E–客服人員：開啟可編輯 
-        }
-        if (Array.IndexOf(new string[] { "A", "F" }, GetBPstation()) != -1)
+
+        if (Array.IndexOf(new string[] { "D" }, GetBPstation()) != -1)
         {
             uceFormFileUpload.ReadOnly = false;//附加檔案 
-        }
-        //顯示瞭解按鈕
-        if (Array.IndexOf(new string[] { "H" }, GetBPstation()) != -1)
-        {
-            uceFormApply.HasUnderstand = true;
         }
 
         if (Request["tid"] != null)
@@ -320,7 +306,7 @@
                             <div class="col-2 Title bg-gray">
                                 <div class="row-auto">
                                     <aspxform:XLabel ID="lblContactTitle1" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                   <%-- <div class="row">
+                                    <%-- <div class="row">
                                         <aspxform:XLabel ID="lblContactTitle2" runat="server" CssClass="text-break"></aspxform:XLabel>
                                     </div>--%>
                                 </div>
@@ -451,38 +437,6 @@
                                 <aspxform:XTextBox ID="hidCaseDateTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
                         </div>
-                        <%--案件狀況--%>
-                        <div class="row TBborder " runat="server">
-                            <div class="col-2 Title bg-gray">
-                                <aspxform:XLabel ID="lblCaseStatusTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
-                            </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
-                                <div name="divL" class="col-12 tr-box AlignL pl-2 d-none">
-                                    <div class="form-check form-check-inline m-1 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="1" id="rblCaseStatus1" name="rblCaseStatus" onclick="CaseStatusValueChange(this)">
-                                        <label class="form-check-label" for="rblCaseStatus1" id="rblCaseStatus1Title">
-                                            <%= PageLangs.Get("eform179_rblCaseStatusValue1", "新進案") %>
-                                        </label>
-                                    </div>
-                                    <div class="form-check form-check-inline m-1 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="2" id="rblCaseStatus2" name="rblCaseStatus" onclick="CaseStatusValueChange(this)">
-                                        <label class="form-check-label" for="rblCaseStatus2" id="rblCaseStatus2Title">
-                                            <%= PageLangs.Get("eform179_rblCaseStatusValue2", "處理中") %>
-                                        </label>
-                                    </div>
-                                    <div class="form-check form-check-inline m-1 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="3" id="rblCaseStatus3" name="rblCaseStatus" onclick="CaseStatusValueChange(this)">
-                                        <label class="form-check-label" for="rblCaseStatus3" id="rblCaseStatus3Title">
-                                            <%= PageLangs.Get("eform179_rblCaseStatusValue3", "結案") %>
-                                        </label>
-                                    </div>
-                                </div>
-                                <aspxform:XLabel ID="lblCaseStatusNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="hidCaseStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidCaseStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            </div>
-                        </div>
-
 
                     </div>
 
@@ -498,7 +452,6 @@
                         <%--分類明細--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
-                                <span id="spanComplainType" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblComplainTypeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -623,7 +576,7 @@
                     <div id="divReply" class="mt-4 mb-4">
                         <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                <span id="spanReplyTitle" class="font-red">*</span>
+                                <%--<span id="spanReplyTitle" class="font-red">*</span>--%>
                                 <aspxform:XLabel ID="lblReplyTitle" runat="server" CssClass="text-break fw-bold"></aspxform:XLabel>
                             </div>
                         </div>
@@ -673,6 +626,7 @@
                         <%--結案說明--%>
                         <div class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
+                                <span id="spanClosedCaseMemoTitle" class="font-red">*</span>
                                 <aspxform:XLabel ID="lblClosedCaseMemoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
@@ -718,7 +672,6 @@
             <footer>
             </footer>
             <div>
-                <input type="hidden" id="hidIsAYCSstaff" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
             </div>
         </div>
@@ -758,24 +711,23 @@
 
                     atcHandleEmpNoNameValue: '<%= PageLangs.Get("eform179_validate_atcHandleEmpNoNameValue", "處理人員為必填！") %>',
 
-                    txtHandleDaysValue: '<%= PageLangs.Get("eform179_validate_txtHandleDaysValue", "處理天數為必填！") %>',
+                    txtHandleDaysValue: '<%= PageLangs.Get("eform179_validate_txtHandleDaysValue", "預計處理天數為必填！") %>',
                     txtHandleDescValue: '<%= PageLangs.Get("eform179_validate_txtHandleDescValue", "處理說明為必填！") %>',
                     txtCauseAnalysisValue: '<%= PageLangs.Get("eform179_validate_txtCauseAnalysisValue", "原因分析為必填！") %>',
 
-                    rblSatisfactionValue: '<%= PageLangs.Get("eform179_validate_rblSatisfactionValue", "滿意度為必填！") %>',
                     txtClosedCaseMemoValue: '<%= PageLangs.Get("eform179_validate_txtClosedCaseMemoValue", "結案說明為必填！") %>',
 
                     txtPreventMemoValue: '<%= PageLangs.Get("eform179_validate_txtPreventMemoValue", "矯正預防措施為必填！") %>',
-                    HandleDaysValue: '<%= PageLangs.Get("eform179_validate_HandleDaysValue", "處理天數請填入數字！") %>',
+                    HandleDaysValue: '<%= PageLangs.Get("eform179_validate_HandleDaysValue", "預計處理天數請填入數字！") %>',
 
                     ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "請至少填寫一項！") %>',
-                    CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "受理時間不得晚於申請時間！") %>',
+                    CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>',
                     HandleManagerEmpNoValue: '<%= PageLangs.Get("eform179_validate_HandleManagerEmpNoValue", "目前無權責單位主管資料，請聯絡客服主管或表單管理員！") %>',
                 };
                 //檢核Qty欄位
                 $('#txtHandleDays input').on('blur', function () {
                     checkHandleDaysData();
-                }); 
+                });
                 init('approve');
             });
             //檔案刪除控制
@@ -783,19 +735,15 @@
                 TOPCO.showAllAttachDel(false);
             }
             TOPCO.FnAfterPost = function (data) {
-                //送件提交後事件              
+                //送件提交後事件     
+                if (data.success === false) return;
+                if (agent.StepName.split('-')[0] === 'B' ) {
+                    var dResult = FinishHandle(data, TOPCO.tempData);
+                    return dResult;
+                }
             };
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
-                if (data.success === false) return;
-                var dResult = false;
-                if (agent.FormTablesByName['APP_EFORM_COMMON'].Rows.length > 0) {
-                    if ((agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != null || agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID != "") &&
-                        (agent.FormTablesByName['FRM179'].Rows[0].CaseStatus != null || agent.FormTablesByName['FRM179'].Rows[0].CaseStatus != "")) {
-                        dResult = RejectHandle(agent.FormTablesByName['APP_EFORM_COMMON'].Rows[0].TaskID, agent.FormTablesByName['FRM179'].Rows[0].CaseStatus);
-                    }
-                }
-                return dResult;
             };
             TOPCO.FnAfterRecedeOther = function (data) {
                 //退件給非申請人事件

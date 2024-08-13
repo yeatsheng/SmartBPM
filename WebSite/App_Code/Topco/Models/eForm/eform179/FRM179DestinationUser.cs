@@ -3,9 +3,9 @@
 /// </summary>
 public class FRM179DestinationUser
 { 
+    public string CaseManager { get; set; }
     public string MailReceiver { get; set; }
-    public string MobileReceiver { get; set; }
-    public string DestinationUserH { get; set; }
-    public string DestinationUserG { get; set; }
+    public string DestinationUserA { get; set; }
+    public string DestinationUserE { get; set; }
     
 } 

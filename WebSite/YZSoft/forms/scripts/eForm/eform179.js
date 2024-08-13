@@ -7,7 +7,6 @@
 
     if ([''].some(value => $('#hidBpStation').val() == value)) {
         if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//首次發單、暫存
-            TOPCO.setFormValue('FRM179', 'IsAYCSstaff', $('#hidIsAYCSstaff').val());
             TOPCO.setFormValue('FRM179', 'HasApplySend', "N");
             TOPCO.setFormValue('FRM179', 'HasStationASend', "N");
 
@@ -18,8 +17,6 @@
             TOPCO.setFormValue('FRM179', 'CustomerGender', getRadioButtonValues('rblCustomerGender'));
             TOPCO.setFormValue('FRM179', 'CustomerGenderName', getRadioButtonTexts('rblCustomerGender'));
 
-            TOPCO.setFormValue('FRM179', 'CaseStatus', getRadioButtonValues('rblCaseStatus'));
-            TOPCO.setFormValue('FRM179', 'CaseStatusName', getRadioButtonTexts('rblCaseStatus'));
 
             var HH = $('#ddlHH option:selected').val();
             var MM = $('#ddlMM option:selected').val();
@@ -31,16 +28,12 @@
             }
 
         }
-        //發單、暫存、退件
-        TOPCO.setFormValue('FRM179', 'ComplainTypeName', $('#ddlComplainType').parent().find('select option:selected').text());
-        TOPCO.setFormValue('FRM179', 'HandleManagerEmpName', $('#ddlHandleManagerEmpNo').parent().find('select option:selected').text());
-        TOPCO.setFormValue('FRM179', 'ComplainGradeName', $('#ddlComplainGrade').parent().find('select option:selected').text());//避免客戶諮詢鎖定時無法觸發事件存入變數
 
-    } else if (['A'].some(value => $('#hidBpStation').val() == value)) {
-        TOPCO.setFormValue('FRM179', 'ComplainTypeName', $('#ddlComplainType').parent().find('select option:selected').text());
-        TOPCO.setFormValue('FRM179', 'HandleManagerEmpName', $('#ddlHandleManagerEmpNo').parent().find('select option:selected').text());
-        TOPCO.setFormValue('FRM179', 'ComplainGradeName', $('#ddlComplainGrade').parent().find('select option:selected').text());//避免客戶諮詢鎖定時無法觸發事件存入變數
-    } else if (['E'].some(value => $('#hidBpStation').val() == value)) {
+    } else if (['B'].some(value => $('#hidBpStation').val() == value)) {
+        TOPCO.setFormValue('FRM179', 'ComplainTypeName', $('#hidComplainTypeName input').val());
+        TOPCO.setFormValue('FRM179', 'HandleManagerEmpName', $('#hidHandleManagerEmpName input').val());
+        TOPCO.setFormValue('FRM179', 'ComplainGradeName', $('#hidComplainGradeName input').val());//避免客戶諮詢鎖定時無法觸發事件存入變數
+    } else if (['D'].some(value => $('#hidBpStation').val() == value)) {
         TOPCO.setFormValue('FRM179', 'Satisfaction', getRadioButtonValues('rblSatisfaction'));
         TOPCO.setFormValue('FRM179', 'SatisfactionName', getRadioButtonTexts('rblSatisfaction'));
     }
@@ -95,7 +88,6 @@ function validation(data) {
     $("div[id=lblHandleDescTitle]").find('span').removeClass('font-red');
     $("div[id=lblCauseAnalysisTitle]").find('span').removeClass('font-red');
 
-    $("div[id=lblSatisfactionTitle]").find('span').removeClass('font-red');
     $("div[id=lblClosedCaseMemoTitle]").find('span').removeClass('font-red');
 
     $("div[id=lblPreventMemoTitle]").find('span').removeClass('font-red');
@@ -123,19 +115,19 @@ function validation(data) {
         $("div[id=lblChannelTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['CustomerName'] == '') {//客戶姓名為必填！
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['CustomerName'] == '') {//客戶姓名為必填！ 
         msg += (validateMsg['txtCustomerNameTitleValue'] + '\n');
         result = false;
         $("div[id=lblCustomerNameTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['CustomerGender'] == '') {//客戶性別為必填！
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['CustomerGender'] == '') {//客戶性別為必填！ 
         msg += (validateMsg['rblCustomerGenderValue'] + '\n');
         result = false;
         $("div[id=lblCustomerGenderTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['Mobile'] == '' && frm179['Tel'] == '' && frm179['Email'] == '' && frm179['Address'] == '') {//聯絡方式為必填！
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['Mobile'] == '' && frm179['Tel'] == '' && frm179['Email'] == '' && frm179['Address'] == '') {//聯絡方式為必填！ 
         msg += (validateMsg['lblContactTitle1Value'] + '\n');
         result = false;
         $("div[id=lblContactTitle1]").find('span').addClass('font-red');
@@ -186,69 +178,33 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //分案
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'Y' && frm179['QuestionType'] == '1' && frm179['ComplainType'] == '') {//分類明細為必填！
+    } else if (['B'].some(value => $('#hidBpStation').val() == value) && frm179['ComplainType'] == '') {//分類明細為必填！
         msg += (validateMsg['lblComplainTypeTitleValue'] + '\n');
         result = false;
         $("div[id=lblComplainTypeTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (['A'].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'N' && frm179['QuestionType'] == '1' && frm179['ComplainType'] == '') {//分類明細為必填！
-        msg += (validateMsg['lblComplainTypeTitleValue'] + '\n');
-        result = false;
-        $("div[id=lblComplainTypeTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'Y' && frm179['QuestionType'] == '2' && frm179['ComplainType'] == '') {//分類明細為必填！
-        msg += (validateMsg['lblComplainTypeTitleValue'] + '\n');
-        result = false;
-        $("div[id=lblComplainTypeTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'Y' && frm179['QuestionType'] == '2' && frm179['HandleManagerEmpNo'] == '') {//權責單位主管為必填！
+    } else if (['B'].some(value => $('#hidBpStation').val() == value) && frm179['HandleManagerEmpNo'] == '') {//權責單位主管為必填！
         msg += (validateMsg['lblHandleManagerEmpNameValue'] + '\n');
         result = false;
         $("div[id=lblHandleManagerEmpNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'Y' && frm179['QuestionType'] == '2' && frm179['ComplainGrade'] == '') {//申訴等級為必填！
+    } else if (['B'].some(value => $('#hidBpStation').val() == value) && frm179['ComplainGrade'] == '') {//申訴等級為必填！
         msg += (validateMsg['lblComplainGradeNameValue'] + '\n');
         result = false;
         $("div[id=lblComplainGradeTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (['A'].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'N' && frm179['QuestionType'] == '2' && frm179['ComplainType'] == '') {//分類明細為必填！
-        msg += (validateMsg['lblComplainTypeTitleValue'] + '\n');
-        result = false;
-        $("div[id=lblComplainTypeTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (['A'].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'N' && frm179['QuestionType'] == '2' && frm179['HandleManagerEmpNo'] == '') {//權責單位主管為必填！
-        msg += (validateMsg['lblHandleManagerEmpNameValue'] + '\n');
-        result = false;
-        $("div[id=lblHandleManagerEmpNoTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (['A'].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'N' && frm179['QuestionType'] == '2' && frm179['ComplainGrade'] == '') {//申訴等級為必填！
-        msg += (validateMsg['lblComplainGradeNameValue'] + '\n');
-        result = false;
-        $("div[id=lblComplainGradeTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['IsAYCSstaff'] == 'Y' && frm179['QuestionType'] == '2' && frm179['HandleManagerEmpNo'] == '') {//目前無權責單位主管資料，請聯絡客服主管或表單管理員！
-        msg += (validateMsg['HandleManagerEmpNoValue'] + '\n');
-        result = false;
-        $("div[id=lblHandleManagerEmpNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //指派區塊
-    } else if (['C'].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['HandleEmpNo'] == '') {//處理人員為必填！
+    } else if (['C'].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['HandleEmpNo'] == '') {//處理人員為必填！ 
         msg += (validateMsg['atcHandleEmpNoNameValue'] + '\n');
         result = false;
         $("div[id=lblHandleEmpNoTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
         //處理區塊
-    } else if (['D'].some(value => $('#hidBpStation').val() == value) && frm179['HandleDays'] == '') {//處理天數為必填！
+    } else if (['D'].some(value => $('#hidBpStation').val() == value) && frm179['HandleDays'] == '') {//預計處理天數為必填！
         msg += (validateMsg['txtHandleDaysValue'] + '\n');
         result = false;
         $("div[id=lblHandleDaysTitle]").find('span').addClass('font-red');
@@ -267,13 +223,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
         //回覆與結案區塊
-    } else if (['E'].some(value => $('#hidBpStation').val() == value) && frm179['Satisfaction'] == '') {//滿意度為必填！
-        msg += (validateMsg['rblSatisfactionValue'] + '\n');
-        result = false;
-        $("div[id=lblSatisfactionTitle]").find('span').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (['E'].some(value => $('#hidBpStation').val() == value) && frm179['ClosedCaseMemo'] == '') {//結案說明為必填！
+    } else if (['D'].some(value => $('#hidBpStation').val() == value) && frm179['ClosedCaseMemo'] == '') {//結案說明為必填！
         msg += (validateMsg['txtClosedCaseMemoValue'] + '\n');
         result = false;
         $("div[id=lblClosedCaseMemoTitle]").find('span').addClass('font-red');
@@ -281,7 +231,7 @@ function validation(data) {
         return result;
 
         //矯正預防區塊
-    } else if (['F'].some(value => $('#hidBpStation').val() == value) && frm179['PreventMemo'] == '') {//結案說明為必填！
+    } else if (['D'].some(value => $('#hidBpStation').val() == value) && frm179['PreventMemo'] == '') {//結案說明為必填！
         msg += (validateMsg['txtPreventMemoValue'] + '\n');
         result = false;
         $("div[id=lblPreventMemoTitle]").find('span').addClass('font-red');
@@ -294,158 +244,30 @@ function validation(data) {
     return result;
 }
 
-//更新退件時，案件狀態
-function RejectHandle(taskID, caseStatus) {
-    var postData = {
-        TaskID: taskID,
-        CaseStatus: caseStatus
-    };
-    var data = TOPCO.ajax('../../Handlers/eForm179.ashx?method=RejectHandle', postData);
-    return data.checkType;
+function FinishHandle(d, topcoData) {
+    var type = false;
+    try {
+        if (topcoData['FormData']['FRM179']['QuestionType'] == '2' && topcoData['FormData']['FRM179']['ComplainGrade'] == '1') {
+            var data = TOPCO.ajax('../../Handlers/eForm179.ashx?method=SendRemindEmail', topcoData['FormData']);
+            if (data == null) return false;//其他錯誤回傳null
+            if (data.success != null && data.success == true) { type = true } 
+        }
+    } catch (e) {
+        type = false;
+        var msg = Proj_Name + ':' + 'FinishHandle' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return type;
+
 }
 
 //問題分類-radioButton--起單頁面控制
 function QuestionTypeValueChange(target) {
-    var IsCustomer = $('#hidIsAYCSstaff').val();
-
     var textQuestionType = $('input:radio[name^="rblQuestionType"]:checked').parent().text().trim();
     $('#hidQuestionTypeName').find('input').val(textQuestionType);
-
-    $('#ddlComplainType select').empty();
-    $('#ddlHandleManagerEmpNo select').empty();
-
-    var valQuestionType = getRadioButtonValues('rblQuestionType');
-    //問題分類區塊控制共用
-    $("#ddlComplainGrade select option[value='']").prop('selected', true)//申訴等級
-    QuestionTypeUIControl(valQuestionType, IsCustomer);
-
-    //更新權責主管欄位
-    if (IsCustomer == 'Y') {
-        //分類明細 
-        GetComplainTypeData(valQuestionType,);
-    }
 }
 
-//控制問題分類的-客訴諮詢、客訴申訴
-//起單、簽核共用
-function QuestionTypeUIControl(valQuestionType, IsCustomer) {
-    var aryComplainType = ['ddlComplainType', 'ddlHandleManagerEmpNo', 'ddlComplainGrade'];
-    var aryComplainTypeLabel = ['lblComplainTypeName', 'lblHandleManagerEmpName', 'lblComplainGradeName'];
 
-    //控制UI顯示 配合退件
-    if ([''].some(value => $('#hidBpStation').val() == value)) {
-        //起單頁面控制
-        if (valQuestionType == '1') {//	客戶諮詢
-            //隱藏必填
-            var aryCase = [];
-            $('#spanCustomerNameTitle').addClass('d-none');//客戶姓名
-            $('#spanCustomerGenderTitle').addClass('d-none');//客戶性別
-            $('#spanContactTitle').addClass('d-none');//聯絡方式
-            $('#lblContactTitle2').addClass('d-none');//聯絡方式(四擇一必填)
-
-            //控制分案區塊與案件狀態
-            if (IsCustomer == 'N') { ////一般人員：
-                initRadioButtonValue('1', 'rblCaseStatus', true);//“案件狀況”選取“新進案”
-                //隱藏分案區塊，關閉編輯
-                $('#ddlComplainType').find('select').prop('disabled', true);//分類明細
-                $('#ddlHandleManagerEmpNo').find('select').prop('disabled', true);//權責單位主管
-                $('#ddlComplainGrade').find('select').prop('disabled', true);//申訴等級
-                idHide(aryComplainType);
-
-                //分案區塊-唯讀模式
-                idShow(aryComplainTypeLabel);
-                $('#spanComplain').addClass('d-none');
-                $('#spanComplainType').addClass('d-none');
-            } else {////客服人員：
-                initRadioButtonValue('3', 'rblCaseStatus', true);//“案件狀況”選取“結案”
-                //顯示分案區塊，開啟編輯
-                $('#ddlComplainType').find('select').prop('disabled', false);//分類明細
-                $('#ddlHandleManagerEmpNo').find('select').prop('disabled', false);//權責單位主管
-                //	申訴等級：選取“非緊急事件(4)”並設定為唯讀
-                $('#ddlComplainGrade').find('select').prop('disabled', true);//申訴等級
-                $("#ddlComplainGrade select option[value='4']").prop('selected', true)//申訴等級
-                idShow(aryComplainType);
-
-                //分案區塊-編輯模式
-                idHide(aryComplainTypeLabel);
-                $('#spanComplain').addClass('d-none');
-                $('#spanComplainType').removeClass('d-none');
-            }
-        } else if (valQuestionType == '2') {//	客戶申訴
-            //顯示必填
-            $('#spanCustomerNameTitle').removeClass('d-none');//客戶姓名
-            $('#spanCustomerGenderTitle').removeClass('d-none');//客戶性別
-            $('#spanContactTitle').removeClass('d-none');//聯絡方式
-            $('#lblContactTitle2').removeClass('d-none');//聯絡方式(四擇一必填)
-            initRadioButtonValue('1', 'rblCaseStatus', true);//案件狀況-新進件
-
-            //控制分案區塊與案件狀態
-            if (IsCustomer == 'N') {////一般人員：
-                //隱藏分案區塊，關閉編輯
-                $('#ddlComplainType').find('select').prop('disabled', true);//分類明細
-                $('#ddlHandleManagerEmpNo').find('select').prop('disabled', true);//權責單位主管
-                $('#ddlComplainGrade').find('select').prop('disabled', true);//申訴等級
-                idHide(aryComplainType);
-
-                //分案區塊-唯讀模式
-                idShow(aryComplainTypeLabel);
-                $('#spanComplain').addClass('d-none');
-                $('#spanComplainType').addClass('d-none');
-            } else {////客服人員：
-
-                //顯示分案區塊，開啟編輯
-                $('#ddlComplainType').find('select').prop('disabled', false);//分類明細
-                $('#ddlHandleManagerEmpNo').find('select').prop('disabled', false);//權責單位主管
-                $('#ddlComplainGrade').find('select').prop('disabled', false);//申訴等級
-                idShow(aryComplainType);
-
-                //分案區塊-編輯模式
-                idHide(aryComplainTypeLabel);
-                $('#spanComplain').removeClass('d-none');
-                $('#spanComplainType').addClass('d-none');
-            }
-        }
-    } else if (['A'].some(value => $('#hidBpStation').val() == value)) {
-        if (valQuestionType == '1') {//	客戶諮詢
-            initRadioButtonValue('3', 'rblCaseStatus', true);//“案件狀況”選取“結案” 
-            //顯示分案區塊，開啟編輯
-            $('#ddlComplainType').find('select').prop('disabled', false);//分類明細
-            $('#ddlHandleManagerEmpNo').find('select').prop('disabled', false);//權責單位主管
-            $('#ddlComplainGrade').find('select').prop('disabled', true);//申訴等級
-            idShow(aryComplainType);
-
-            //	申訴等級：選取“非緊急事件(4)”並設定為唯讀
-            $("#ddlComplainGrade select").prop('disabled', true);//申訴等級
-            $("#ddlComplainGrade select option[value='4']").prop('selected', true)//申訴等級
-
-            //分案區塊-編輯模式
-            idHide(aryComplainTypeLabel);
-            $('#spanComplain').removeClass('d-none');
-            $('#spanComplainType').addClass('d-none');
-        }
-    }
-
-    //控制大區塊顯示UI，不限制起單、A關卡
-    if (valQuestionType == '1') {//	客戶諮詢
-        //隱藏
-        $('#divDelegation').addClass('d-none');//	指派	
-        $('#divHandle').addClass('d-none');//	處理
-        $('#divReply').addClass('d-none');//	回覆與結案
-        $('#divPrevent').addClass('d-none');//	矯正預防
-        $('#lblContactTitle2').addClass('d-none');//(四擇一必填)
-    } else if (valQuestionType == '2') {//	客戶申訴
-        //顯示
-        $('#divDelegation').removeClass('d-none');//	指派
-        $('#divHandle').removeClass('d-none');//	處理
-        $('#divReply').removeClass('d-none');//	回覆與結案
-        $('#divPrevent').removeClass('d-none');//	矯正預防
-        $('#lblContactTitle2').removeClass('d-none');//(四擇一必填)
-    }
-
-
-}
-
-//取得分類明細
 function GetComplainTypeData(valQuestionType) {
     TOPCO.showLoading(true);
     var postComplainData = {
@@ -504,20 +326,15 @@ function ChannelValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-//案件狀況-radioButton
-function CaseStatusValueChange(target) {
-    var text = $('input:radio[name^="rblCaseStatus"]:checked').parent().text().trim();
-    $('#hidCaseStatusName').find('input').val(text);
-}
+
 //分類明細-下拉選單
 function ComplainTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     //取得權責單位主管
     var valQuestionType = '';
     var valComplainType = $('#ddlComplainType option:selected').val();
-    if ([''].some(value => $('#hidBpStation').val() == value) && getRadioButtonValues('rblQuestionType') != '') {
-        valQuestionType = getRadioButtonValues('rblQuestionType');
-    } else if (['A'].some(value => $('#hidBpStation').val() == value)) {
+
+    if (['B'].some(value => $('#hidBpStation').val() == value)) {
         valQuestionType = $('#hidQuestionType input').val();
     }
     getHandleManagerEmpNoData(valQuestionType, valComplainType);
@@ -608,21 +425,19 @@ function getRadioButtonTexts(name, val) {
 
 //初始化
 function init(type) {
-    var IsCustomer = $('#hidIsAYCSstaff').val();
     var valQuestionType = '';
     var ComplainType = '';
-    var HandleManagerEmpNo = '';
 
     var disabledType = true;//預設全鎖定
-    var disabledType_E = true;
+    var disabledType_D = true;
     //控制RadioButton-退件鎖定
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
     }
-    else if (['E'].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖
-        disabledType_E = false;
+    else if (['D'].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖
+        disabledType_D = false;
     }
-  
+
     //載入表單資料
     if (agent.FormTablesByName['FRM179'].Rows.length > 0) {
         //取得受理時間
@@ -639,7 +454,7 @@ function init(type) {
             $('#lblDaysTitle').removeClass('d-none');
         }
         //控制緊急度顏色
-        if (agent.FormTablesByName['FRM179'].Rows[0].ComplainGrade != null && agent.FormTablesByName['FRM179'].Rows[0].ComplainGrade != '4') {
+        if (agent.FormTablesByName['FRM179'].Rows[0].ComplainGrade != null && agent.FormTablesByName['FRM179'].Rows[0].ComplainGrade == '1') {
             $('#lblComplainGradeName').addClass('font-red');
         }
         //取得客戶諮詢、客戶申訴
@@ -654,52 +469,32 @@ function init(type) {
         if (agent.FormTablesByName['FRM179'].Rows[0].HandleManagerEmpNo != null) {
             HandleManagerEmpNo = agent.FormTablesByName['FRM179'].Rows[0].HandleManagerEmpNo
         }
-
-        //初始化-分案區塊控制(起單、暫存)
-        QuestionTypeUIControl(valQuestionType, IsCustomer);
-
         initRadioButtonValue(agent.FormTablesByName['FRM179'].Rows[0].QuestionType, 'rblQuestionType', disabledType);
         initRadioButtonValue(agent.FormTablesByName['FRM179'].Rows[0].CustomerGender, 'rblCustomerGender', disabledType);
-        initRadioButtonValue(agent.FormTablesByName['FRM179'].Rows[0].CaseStatus, 'rblCaseStatus', true);
-        initRadioButtonValue(agent.FormTablesByName['FRM179'].Rows[0].Satisfaction, 'rblSatisfaction', disabledType_E);
+        initRadioButtonValue(agent.FormTablesByName['FRM179'].Rows[0].Satisfaction, 'rblSatisfaction', disabledType_D);
     }
-
-    //控制案件狀態
-    //客戶諮詢 -判斷A關卡之後的案件狀態
-    if (valQuestionType == '1' && ['A'].some(value => $('#hidBpStation').val() == value)) {
-        initRadioButtonValue('3', 'rblCaseStatus', true);//案件狀況
-        //客戶申訴
-    } else if (valQuestionType == '2' && ['A', 'B', 'C', 'D', 'I'].some(value => $('#hidBpStation').val() == value)) {
-        initRadioButtonValue('2', 'rblCaseStatus', true);//案件狀況
-
-    } else if (valQuestionType == '2' && ['E', 'F', 'H', 'G', 'FINISH'].some(value => $('#hidBpStation').val() == value)) {
-        initRadioButtonValue('3', 'rblCaseStatus', true);//案件狀況
-    }
-    $('#hidCaseStatusName input').val(getRadioButtonTexts('rblCaseStatus'));
-    $('#lblCaseStatusNameInfo span').text(getRadioButtonTexts('rblCaseStatus'));
 
 
     //A-分案區塊
     //分類明細 
-    var aryComplainType = ['ddlComplainType', 'ddlHandleManagerEmpNo', 'ddlComplainGrade', 'spanComplainType', 'spanComplain'];
+    var aryComplainType = ['ddlComplainType', 'ddlHandleManagerEmpNo', 'ddlComplainGrade', 'spanComplain'];
     var aryComplainTypeLabel = ['lblComplainTypeName', 'lblHandleManagerEmpName', 'lblComplainGradeName'];
-    if (([''].some(value => $('#hidBpStation').val() == value) && IsCustomer == 'Y' && valQuestionType != '' ) || //暫存(客服人員)、退件
-        (['A'].some(value => $('#hidBpStation').val() == value)) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//A關卡 
+    if (['B'].some(value => $('#hidBpStation').val() == value)) {
         //初始化分類明細
         GetComplainTypeData(valQuestionType);
         $("#ddlComplainType select option[value='" + ComplainType + "']").prop('selected', true);
-        //初始化權責單位主管
-        if (ComplainType != '') {
-            var valComplainType = $('#ddlComplainType option:selected').val();
-            getHandleManagerEmpNoData(valQuestionType, valComplainType);
-            $("#ddlHandleManagerEmpNo select option[value='" + HandleManagerEmpNo + "']").prop('selected', true);
-        }
+        var valComplainType = $('#ddlComplainType option:selected').val();
+        getHandleManagerEmpNoData(valQuestionType, valComplainType);
+        $("#ddlHandleManagerEmpNo select option[value='" + HandleManagerEmpNo + "']").prop('selected', true);
+        idShow(aryComplainType);
+        idHide(aryComplainTypeLabel);
     } else {
         idHide(aryComplainType);
         $("#ddlComplainGrade select").prop('disabled', true);
         idShow(aryComplainTypeLabel);
     }
 
+    //指派區塊
     var aryHandleEmpNoTextBox = ['atcHandleEmpNo', 'spanDelegation'];
     var aryHandleEmpNameLabel = ['lblHandleEmpName'];
     if (['C'].some(value => $('#hidBpStation').val() == value)) {
@@ -726,10 +521,10 @@ function init(type) {
         $('div[id^="uctCaseRemarks"]').removeClass('d-none');
         idShow(aryHandleLabel);
     }
-    //E-回覆與結案區塊
-    var aryReplyRadioButton = ['divSatisfaction', 'txtClosedCaseMemo', 'spanReplyTitle'];
+    //D-回覆與結案區塊
+    var aryReplyRadioButton = ['divSatisfaction', 'txtClosedCaseMemo', 'spanClosedCaseMemoTitle'];
     var aryReplyLabel = ['lblSatisfactionName'];
-    if (['E'].some(value => $('#hidBpStation').val() == value)) {
+    if (['D'].some(value => $('#hidBpStation').val() == value)) {
         $('input[name^="rblSatisfaction"]').removeClass('d-none');
         $('label[id^="rblSatisfaction"]').removeClass('d-none');
         idShow(aryReplyRadioButton);
@@ -744,10 +539,10 @@ function init(type) {
         $('div[id^="uctClosedCaseMemo"]').removeClass('d-none');
         idShow(aryReplyLabel);
     }
-    //F-矯正預防區塊
+    //D-矯正預防區塊
     var aryPreventTextBox = ['txtPreventMemo', 'spanPreventTitle'];
     var aryPreventLabel = ['uctPreventMemo'];
-    if (['F'].some(value => $('#hidBpStation').val() == value)) {
+    if (['D'].some(value => $('#hidBpStation').val() == value)) {
         idShow(aryPreventTextBox);
 
         $('div[id^="uctPreventMemo"]').addClass('d-none');
