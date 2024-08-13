@@ -89,7 +89,8 @@ public class FRM175Service
         string applyDeptNo = formData.FRM175.SalesDeptno;
         string applyEmpNo = formData.FRM175.SalesEmpno;
       
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo, applyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
+        nextUsers = applyEmpNo + ";"+ nextUsers;
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
