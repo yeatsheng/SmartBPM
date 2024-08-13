@@ -330,7 +330,7 @@ public class FRM179Service
                 };
                 var sql = string.Format(@"
                     update [TOPCO_BPM].[dbo].[FRM179]
-                    set [HasApplySend]='Y'
+                    set [HasSend]='Y'
                     where TaskID=@TaskID
                                     ");
                 ee.Query<string>(sql, sqlParams);

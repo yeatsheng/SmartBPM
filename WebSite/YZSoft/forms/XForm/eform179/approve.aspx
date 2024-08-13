@@ -221,7 +221,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240624002"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813001"></script>
 </head>
 <body>
     <form runat="server">
@@ -737,7 +737,7 @@
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件     
                 if (data.success === false) return;
-                if (agent.StepName.split('-')[0] === 'B' ) {
+                if (agent.StepName.split('-')[0] === 'B') {
                     var dResult = FinishHandle(data, TOPCO.tempData);
                     return dResult;
                 }
