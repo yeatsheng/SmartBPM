@@ -25,7 +25,7 @@ public class YZAuthHelper
             //網站維護模式
             if (String.Compare(System.Web.Configuration.WebConfigurationManager.AppSettings["ShowMaintenancePage"], "true", true) == 0)
                 return false;
-
+            
             HttpContext context = HttpContext.Current;
 
             var tamSrv = new TAMService(context);
@@ -33,11 +33,17 @@ public class YZAuthHelper
             var token = tamSrv.LoginUser.UserID;
             if (!String.IsNullOrEmpty(token))       //檢測驗證訊息
             {
-                string uid = token;               //解密token或使用token到認證中心認證讀取uid
-                YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
-                return true;
-            }
+                string uid = token;
+                BPMConnection cn = new BPMConnection();
+                cn.WebOpenAnonymous();
+                string regularAccount = null;
+                if (!BPM.Client.User.IsAccountExist(cn, uid, ref regularAccount))
+                    YZAuthHelper.SetAuthCookie(uid);  //設置Cookie
+                else
+                    YZAuthHelper.SetAuthCookie(regularAccount);  //設置Cookie
 
+
+            }
             //2.檢查Windows認證
             if (context.User.Identity.IsAuthenticated)
                 return true;
@@ -46,19 +52,11 @@ public class YZAuthHelper
             HttpCookie authCookie = context.Request.Cookies[FormsAuthentication.FormsCookieName];
             if (authCookie != null)
             {
-                try
-                {
-                    FormsAuthenticationTicket ticket = FormsAuthentication.Decrypt(authCookie.Value);
-                    FormsIdentity identity = new FormsIdentity(ticket);
-                    if (identity.IsAuthenticated)
-                        return true;
-                }
-                catch
-                {
-                    return false;
-                }
+                FormsAuthenticationTicket ticket = FormsAuthentication.Decrypt(authCookie.Value);
+                FormsIdentity identity = new FormsIdentity(ticket);
+                if (identity.IsAuthenticated)
+                    return true;
             }
-
             return false;
         }
     }
@@ -87,20 +85,19 @@ public class YZAuthHelper
             if (authCookie == null)
                 authCookie = context.Request.Cookies[FormsAuthentication.FormsCookieName];
 
-            //從Cookie中提取用號訊息
-            if (authCookie != null && !String.IsNullOrEmpty(authCookie.Value))
-            {
-                try
+                //從Cookie中提取用號訊息
+                if (authCookie != null && !String.IsNullOrEmpty(authCookie.Value))
                 {
-                    FormsAuthenticationTicket ticket = FormsAuthentication.Decrypt(authCookie.Value);
-                    return ticket.Name;
+                    try
+                    {
+                        FormsAuthenticationTicket ticket = FormsAuthentication.Decrypt(authCookie.Value);
+                        return ticket.Name;
+                    }
+                    catch
+                    {
+                        return String.Empty;
+                    }
                 }
-                catch
-                {
-                    return String.Empty;
-                }
-            }
-
             //2.從Windows認證讀取登錄用戶
             if (context.User.Identity.IsAuthenticated)
                 return context.User.Identity.Name;
@@ -190,8 +187,10 @@ public class YZAuthHelper
     {
         HttpContext context = HttpContext.Current;
         HttpCookie cookie = new HttpCookie("yz-lcid", lcid.ToString());
+        cookie.SameSite = SameSiteMode.Strict;
         cookie.Expires = DateTime.Now + TimeSpan.FromDays(365);
         cookie.HttpOnly = true;
+        cookie.Secure = true;
         context.Response.SetCookie(cookie);
     }
 
@@ -279,6 +278,15 @@ public class YZAuthHelper
     {
         HttpCookie cookie = new HttpCookie(key, value);
         cookie.HttpOnly = true;
+        try
+        {
+            if (ConfigurationManager.AppSettings["SSLEnable"].ToString().ToLower() == "true")
+            {
+                cookie.SameSite = SameSiteMode.Strict;
+                cookie.Secure = true;
+            }
+        }
+        catch { }
         response.SetCookie(cookie);
     }
 
