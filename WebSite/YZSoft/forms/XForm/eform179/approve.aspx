@@ -724,7 +724,6 @@
 
                     ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "請至少填寫一項！") %>',
                     CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>',
-                    HandleManagerEmpNoValue: '<%= PageLangs.Get("eform179_validate_HandleManagerEmpNoValue", "目前無權責單位主管資料，請聯絡客服主管或表單管理員！") %>',
                 };
                 //檢核Qty欄位
                 $('#txtHandleDays input').on('blur', function () {
