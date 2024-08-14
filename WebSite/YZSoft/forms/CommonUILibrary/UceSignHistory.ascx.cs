@@ -33,6 +33,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                     case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject',s.RecedeFromStep
                 from BPMDB.dbo.BPMInstProcSteps s
                 where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa' and (s.SelAction is null or CHARINDEX('sys',s.SelAction) = 0 or CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart;sysDirectSend;sysDelete') > 0)
+                    and (s.HandlerAccount is null or s.HandlerAccount in (s.ExtRecipient,s.OwnerAccount,null))
             ),
              t as (
                 select s.*,ow.DisplayName as 'SignName',ow.Account as 'SignAccount'
