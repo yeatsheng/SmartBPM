@@ -1,0 +1,197 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+using Oracle.ManagedDataAccess.Client;
+
+/// <summary>
+/// FRM014Service 的摘要描述
+/// </summary>
+public class FRM014Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private const string FORM_ID = "014";
+
+    public FRM014Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+    }
+
+    public DataTable GetDeptData(string cocode)//需求部門
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sqlParams = new { CoCode = cocode };
+            var sql = string.Format(@"
+                          select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno, a.g_deptno,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+                                      else nvl(to_char(c.deptno), '') end) || ' ' ||
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+                                      else nvl(to_char(c.deptabbv), '') end) || ' ' || a.deptno || ' ' || a.deptabbv as newFiled,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+                                      else nvl(to_char(c.deptno), '') end) as GroupNo,
+                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+                                      else nvl(to_char(c.deptabbv), '') end) as GroupName
+                         from dcd002$master a
+                         inner join dcd003$master b on a.cocode = b.cocode and a.leader = b.EMPNO
+                         inner join dcd001$master d on a.cocode = d.cocode 
+                         left join 
+                         (
+                            select deptno, deptabbv from dcd002$master
+                            where dept_level  = '1' and status = '1' and cocode = :CoCode
+                         ) c on substr(c.deptno, 1, 2) = substr(a.g_deptno, 1, 2)
+                         where a.cocode = :CoCode and a.status = '1' and a.deptno <> '00000'   
+                         order by a.g_deptno");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+
+        return dt;
+    }
+
+    //內部職稱
+    public DataTable GetLocation(string cocode,string duty_type)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        select dutyno,rank || '-' || dutyname as dutyname ,decode(duty_type,'1','A','2','B','3','C','4','D','5','E','') as duty_type,rank,duty_step 
+ from dcd004 
+ where cocode='{0}' and ducode='O' and isactive='1' 
+ and decode(duty_type,'1','A','2','B','3','C','4','D','5','E','')='{1}' 
+order by duty_type,dutyno 
+
+");
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    //取得內部職稱
+    public DataTable GetDutyScript(string cocode, string duty_type)
+    {
+        var sql = @"
+        SELECT dutyno,
+               rank || '-' || dutyname AS dutyname,
+               DECODE(duty_type, '1', 'A', '2', 'B', '3', 'C', '4', 'D', '5', 'E', '') AS duty_type,
+               rank,
+               duty_step
+        FROM dcd004
+        WHERE cocode = :cocode
+          AND ducode = 'O'
+          AND isactive = '1'
+          AND DECODE(duty_type, '1', 'A', '2', 'B', '3', 'C', '4', 'D', '5', 'E', '') = :duty_type
+        ORDER BY duty_type, dutyno";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var sqlParams = new[]
+            {
+            new OracleParameter("cocode", OracleDbType.Varchar2) { Value = cocode },
+            new OracleParameter("duty_type", OracleDbType.Varchar2) { Value = duty_type }
+        };
+
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+
+
+
+    //綁定委託人員資料
+    public DataTable GetDelegate()
+    {
+        var sql = @"
+            select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno　
+              from dcd003$master d003　
+              inner join dcd002$master d002 on d002.status ='1'　
+              and d002.cocode = d003.cocode and d002.deptno = d003.deptno 　where d003.cocode in ('A','E','H','K','M','J07','L','J10','J09') 
+       and estatus in ('1','2') 
+       and quitdate is null　
+       and d003.adm_rank > 3 
+       order by d003.cocode,d003.deptno,d003.empno
+
+        ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    //綁定值星主管資料
+    public DataTable GetOD(string empno)
+    {
+        var sql = string.Format(@"
+                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
+from dcd003$master d003　
+            inner join dcd002$master d002 on d002.status ='1'　
+            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
+          where d003.cocode in ('A','E','H','K','M','J07','L','J10','J09') 
+				 and estatus = '1'　
+                 and dclass in ('05','06','07','08') 
+				 and quitdate is null 
+				 and empno <> '{0}'
+               order by d003.cocode,d003.deptno,d003.empno
+", empno);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+
+    /// <summary>
+    /// 取得所有會簽人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationH(Form012Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+    }
+
+    /// <summary>
+    /// 取得姓名(工號)資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public DataTable BindEmployee(string cocode, string empno = "")
+    {
+        var str = !string.IsNullOrEmpty(empno) ? " AND E.EMPNO=:EMPNO " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT E.COCODE,E.EMPNO,E.EMPNAMEC,E.EMPNAMEC||'('||E.EMPNO||')' EMPLOYEE, E.DEPTNO, D.DEPTABBV, E.LEADER, E.DUTYSCRIPT, E.DCLASS, 
+                                    E.JOB_TYPE FROM DCD003$MASTER E, DCD002$MASTER D 
+                                    WHERE E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
+                                    AND E.DEPTNO NOT LIKE '*%' AND E.QUITDATE IS NULL AND E.ESTATUS <> '3' AND 
+                                    E.EMPNO NOT IN ('00002','00003') 
+                                    AND E.EMPNO NOT LIKE '?%' AND E.EMPNO NOT LIKE '*%' AND E.EMPNO NOT LIKE '#%' 
+                                    AND E.EMPNO NOT LIKE '!%' AND E.EMPNO NOT LIKE '*%' 
+                                    AND E.COCODE=:COCODE" + str + "ORDER BY E.DEPTNO, E.EMPNO");
+            var sqlParams = new { COCODE = cocode, EMPNO = empno };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+
+}
