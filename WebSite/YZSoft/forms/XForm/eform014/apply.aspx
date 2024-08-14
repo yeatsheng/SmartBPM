@@ -53,7 +53,6 @@
         chkAttributeItem8.Text = PageLangs.Get("EForm014_AttributeItem8", "團隊領導");
         chkAttributeItem9.Text = PageLangs.Get("EForm014_AttributeItem9", "應變反應");
         chkAttributeItem10.Text = PageLangs.Get("EForm014_AttributeItem10", "危機處理");
-
         //工作管理
         chkAttributeItem11.Text = PageLangs.Get("EForm014_AttributeItem1", "時間管理");
         //工作態度
@@ -72,6 +71,10 @@
         chkAttributeItem22.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
         chkAttributeItem23.Text = PageLangs.Get("EForm014_AttributeItem1", "心理健康");
 
+        chkSupervisorExpYears.Text = PageLangs.Get("EForm014_SupervisorExpYears", "需要帶人主管經驗，約");
+        XLabel1.Text = PageLangs.Get("EForm014_year", "年");
+         XLabel8.Text = PageLangs.Get("EForm014_year", "年");
+
         var formData = GetFormData<Form014Data>();
         if (formData != null)
         {
@@ -80,6 +83,7 @@
 
         ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
+        txtLeaveEmpName.XDataBind = txtLeaveEmpName.GetBPMBindingString(masterTable);//遞補離職同仁
         rblItem1Id.XDataBind = rblItem1Id.GetBPMBindingString(masterTable);
         txtJobAddress.XDataBind = txtJobAddress.GetBPMBindingString(masterTable);//工作地點
         txtAgeS.XDataBind = txtAgeS.GetBPMBindingString(masterTable);
@@ -90,10 +94,14 @@
         dtpCT_EDate.XDataBind = dtpCT_EDate.GetBPMBindingString(masterTable);
         ddlSex.XDataBind = ddlSex.GetBPMBindingString(masterTable);
         txtExperience.XDataBind = txtExperience.GetBPMBindingString(masterTable);
+        txtExperienceNotes.XDataBind = txtExperienceNotes.GetBPMBindingString(masterTable);//相關工作經驗說明
+        chkSupervisorExpYears.XDataBind = chkSupervisorExpYears.GetBPMBindingString(masterTable);
+        txtSeniority.XDataBind = txtSeniority.GetBPMBindingString(masterTable);//帶人經驗年資
+
+        txtAbility.XDataBind = txtAbility.GetBPMBindingString(masterTable);
         txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(masterTable);//工作內容
         txtOtherScript.XDataBind = txtOtherScript.GetBPMBindingString(masterTable);//其他條件
-        ddlWorkDate.XDataBind = ddlWorkDate.GetBPMBindingString(masterTable);//希望上班日
-        
+        ddlWorkDate.XDataBind = ddlWorkDate.GetBPMBindingString(masterTable);//希望上班日     
         chkEducation1.XDataBind = chkEducation1.GetBPMBindingString(masterTable);//教育程度Education/EducationName
         chkEducation2.XDataBind = chkEducation2.GetBPMBindingString(masterTable);
         chkEducation3.XDataBind = chkEducation3.GetBPMBindingString(masterTable);
@@ -235,7 +243,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm014_CheckItemTitle", "需求部門")%>
+                                <%=PageLangs.Get("EForm014_Dept", "需求部門")%>
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcDept" TextField="newFiled" ValueField="deptno"
@@ -257,7 +265,7 @@
                         </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "對外職務名稱	")%>
+                            <%=PageLangs.Get("EForm014_ExtDutyScript", "對外職務名稱	")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                             <aspxform:XTextBox ID="txtExtDutyScript" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -265,7 +273,7 @@
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "內部職稱")%>
+                            <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                              <cc1:AutoComplete ID="atcDutyScript" TextField="dutyname" ValueField="dutyname" runat="server" SearchField="dutyno,dutyname">
@@ -274,7 +282,7 @@
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "需求人數")%>
+                            <%=PageLangs.Get("EForm014_NeedQty", "需求人數")%>
                         </div>
                          <div class="col-10 ContentB">
                              <aspxform:XTextBox ID="txtNeedQty" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
@@ -283,7 +291,7 @@
                                     <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="XTextBox1" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                             <div Style="display: none">
                                    <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
             </div>
@@ -292,7 +300,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_Delegate", "工作地點")%>                           
+                            <%=PageLangs.Get("EForm014_JobAddress", "工作地點")%>                           
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtJobAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -300,7 +308,7 @@
                    
                         <div class="col-2 Title bg-gray">	
                             <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm014_OD", "年齡")%>                          
+                            <%=PageLangs.Get("EForm014_Age", "年齡")%>                          
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtAgeS" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>~
@@ -337,11 +345,9 @@
                             </aspxform:XDropDownList>
                         </div>
                     </div>
-
-
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "相關工作經驗	")%>
+                            <%=PageLangs.Get("EForm014_Item2", "相關工作經驗	")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                              <div class="col-12 tr-box">
@@ -353,16 +359,25 @@
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
                              <div class="col-12 tr-box AlignL">
-                                 <%=PageLangs.Get("EForm014_CheckItemTitle", "相關工作經驗說明：")%>
-                             <aspxform:XTextBox ID="XTextBox9" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                                 </div>
-
+                                 <%=PageLangs.Get("EForm014_ExperienceNotes", "相關工作經驗說明：")%>
+                             <aspxform:XTextBox ID="txtExperienceNotes" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                             <aspxform:XCheckBox ID="chkSupervisorExpYears" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+    <aspxform:XTextBox ID="txtSeniority" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
+                                 <aspxform:XLabel ID="XLabel8" runat="server" Text="年"></aspxform:XLabel>   
+                             </div>
                          </div>
                      </div>
-
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "工作內容")%>
+                            <%=PageLangs.Get("EForm014_Ability", "相關能力要求")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                           <aspxform:XTextBox ID="txtAbility" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">                          
+                            <%=PageLangs.Get("EForm014_JobScript", "工作內容")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtJobScript" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -370,7 +385,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "其他條件")%>
+                            <%=PageLangs.Get("EForm014_OtherScript", "其他條件")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtOtherScript" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -378,7 +393,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "希望上班日")%>
+                            <%=PageLangs.Get("EForm014_WorkDate", "希望上班日")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <div class="col-10 ContentA AlignL">
@@ -396,7 +411,7 @@
                     </br>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "教育程度")%>
+                            <%=PageLangs.Get("EForm014_chkEducation", "教育程度")%>
                         </div>
                     <div class="col-10 ContentB BrText AlignL">
                         <div class="col-12 tr-box AlignL">
@@ -412,7 +427,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "科系")%>
+                            <%=PageLangs.Get("EForm014_MajorNo", "科系")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 ContentB">
@@ -431,7 +446,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "語言能力")%>
+                            <%=PageLangs.Get("EForm014_Langu", "語言能力")%>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-4 ContentB ">
@@ -460,9 +475,9 @@
                     </div>
                   
 
-           <div class="row TBborder">
+               <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "證照需求")%>
+                            <%=PageLangs.Get("EForm014_Certificate", "證照需求")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtCertificate" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -470,7 +485,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
-                            <%=PageLangs.Get("EForm014_remark", "電腦技能")%>
+                            <%=PageLangs.Get("EForm014_ComputeSkill", "電腦技能")%>
                         </div>
                         <div class="col-10 ContentB">
                            <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -478,11 +493,10 @@
                     </div>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle1", "是否接受身心障礙者？")%>
+                            <%=PageLangs.Get("EForm014_CheckItemTitle3", "是否接受身心障礙者？")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 ContentB">
-                                <aspxform:XTextBox ID="hidCarportType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblItem3" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="Y" id="rblItem3_1" name="MailTypeOptions" Text="是" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="N" id="rblItem3_2" name="MailTypeOptions" Text="否" ></asp:ListItem>
@@ -499,12 +513,10 @@
                         </div>
                     </div>
 
-
-                    <h2 class="SubTitle">期望特質描述（依所需特質優先順位勾選3-5項）</h2>
-                    
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm014_AttributeTitle", "期望特質描述（依所需特質優先順位勾選3-5項）")%></h2>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "思維能力")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemA", "思維能力")%>
                         </div>
                     <div class="col-10 ContentB BrText AlignL">
                         <div class="col-12 tr-box AlignL">
@@ -520,7 +532,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "變局管理")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemB", "變局管理")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -532,7 +544,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作管理")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemC", "工作管理")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -542,7 +554,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作態度")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemD", "工作態度")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -552,13 +564,12 @@
                                 <aspxform:XCheckBox ID="chkAttributeItem15" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
                                 <aspxform:XCheckBox ID="chkAttributeItem16" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
                                 <aspxform:XCheckBox ID="chkAttributeItem17" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-
                             </div>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作態度")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemE", "人際互動")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
@@ -570,7 +581,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_CheckItemTitle", "調適能力")%>
+                            <%=PageLangs.Get("EForm014_CheckAttributeItemF", "調適能力")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 tr-box AlignL">
