@@ -29,12 +29,12 @@
         chkEducation5.Text = PageLangs.Get("EForm014_chkEducation5", "碩士");
         chkEducation6.Text = PageLangs.Get("EForm014_chkEducation6", "博士");
 
-        chkchkReport1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
-        chkchkReport2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
-        chkchkReport3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
-        chkchkReport4.Text = PageLangs.Get("EForm014_ckReport4", "腦性麻痺");
-        chkchkReport5.Text = PageLangs.Get("EForm014_ckReport4", "器障");
-        chkchkReport6.Text = PageLangs.Get("EForm014_ckReport4", "顏面傷殘");
+        chkDefectiveItem1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
+        chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
+        chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
+        chkDefectiveItem4.Text = PageLangs.Get("EForm014_ckReport4", "腦性麻痺");
+        chkDefectiveItem5.Text = PageLangs.Get("EForm014_ckReport4", "器障");
+        chkDefectiveItem6.Text = PageLangs.Get("EForm014_ckReport4", "顏面傷殘");
 
         XLabel4.Text= PageLangs.Get("EForm106_lblLang1", "順位一");
         XLabel2.Text= PageLangs.Get("EForm106_lblLang2", "順位二");
@@ -42,6 +42,35 @@
         XLabel5.Text= PageLangs.Get("EForm106_lblLang4", "英文");
         XLabel6.Text= PageLangs.Get("EForm106_lblLang5", "日文");
         XLabel7.Text= PageLangs.Get("EForm106_lblLang6", "其他");
+        chkAttributeItem1.Text = PageLangs.Get("EForm014_AttributeItem1", "創新求變");
+        chkAttributeItem2.Text = PageLangs.Get("EForm014_AttributeItem2", "市場敏感");
+        chkAttributeItem3.Text = PageLangs.Get("EForm014_AttributeItem3", "策略思考");
+        chkAttributeItem4.Text = PageLangs.Get("EForm014_AttributeItem4", "創新求變");
+        chkAttributeItem5.Text = PageLangs.Get("EForm014_AttributeItem5", "計畫組織");
+        chkAttributeItem6.Text = PageLangs.Get("EForm014_AttributeItem6", "分析判斷");
+        chkAttributeItem7.Text = PageLangs.Get("EForm014_AttributeItem7", "邏輯推理");
+        //變局管理
+        chkAttributeItem8.Text = PageLangs.Get("EForm014_AttributeItem8", "團隊領導");
+        chkAttributeItem9.Text = PageLangs.Get("EForm014_AttributeItem9", "應變反應");
+        chkAttributeItem10.Text = PageLangs.Get("EForm014_AttributeItem10", "危機處理");
+
+        //工作管理
+        chkAttributeItem11.Text = PageLangs.Get("EForm014_AttributeItem1", "時間管理");
+        //工作態度
+        chkAttributeItem12.Text = PageLangs.Get("EForm014_AttributeItem1", "專業學習");
+        chkAttributeItem13.Text = PageLangs.Get("EForm014_AttributeItem1", "主動積極");
+        chkAttributeItem14.Text = PageLangs.Get("EForm014_AttributeItem1", "吃苦耐勞");
+        chkAttributeItem15.Text = PageLangs.Get("EForm014_AttributeItem1", "負責任");
+        chkAttributeItem16.Text = PageLangs.Get("EForm014_AttributeItem1", "遵守約定");
+        chkAttributeItem17.Text = PageLangs.Get("EForm014_AttributeItem1", "誠信正直");
+        //人際互動
+        chkAttributeItem18.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
+        chkAttributeItem19.Text = PageLangs.Get("EForm014_AttributeItem1", "團隊精神");
+        chkAttributeItem20.Text = PageLangs.Get("EForm014_AttributeItem1", "人際關係");
+        //調適能力
+        chkAttributeItem21.Text = PageLangs.Get("EForm014_AttributeItem1", "情緒穩定");
+        chkAttributeItem22.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
+        chkAttributeItem23.Text = PageLangs.Get("EForm014_AttributeItem1", "心理健康");
 
         var formData = GetFormData<Form014Data>();
         if (formData != null)
@@ -59,9 +88,58 @@
         hidEmpTypeID.XDataBind = hidEmpTypeID.GetBPMBindingString(masterTable);
         dtpCT_SDate.XDataBind = dtpCT_SDate.GetBPMBindingString(masterTable);
         dtpCT_EDate.XDataBind = dtpCT_EDate.GetBPMBindingString(masterTable);
+        ddlSex.XDataBind = ddlSex.GetBPMBindingString(masterTable);
+        txtExperience.XDataBind = txtExperience.GetBPMBindingString(masterTable);
+        txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(masterTable);//工作內容
+        txtOtherScript.XDataBind = txtOtherScript.GetBPMBindingString(masterTable);//其他條件
+        ddlWorkDate.XDataBind = ddlWorkDate.GetBPMBindingString(masterTable);//希望上班日
+        
+        chkEducation1.XDataBind = chkEducation1.GetBPMBindingString(masterTable);//教育程度Education/EducationName
+        chkEducation2.XDataBind = chkEducation2.GetBPMBindingString(masterTable);
+        chkEducation3.XDataBind = chkEducation3.GetBPMBindingString(masterTable);
+        chkEducation4.XDataBind = chkEducation4.GetBPMBindingString(masterTable);
+        chkEducation5.XDataBind = chkEducation5.GetBPMBindingString(masterTable);
+        chkEducation6.XDataBind = chkEducation6.GetBPMBindingString(masterTable);
+        ddlMajorNo1.XDataBind = ddlMajorNo1.GetBPMBindingString(masterTable);//科系
+        ddlMajorNo2.XDataBind = ddlMajorNo2.GetBPMBindingString(masterTable);
+        ddlMajorNo3.XDataBind = ddlMajorNo3.GetBPMBindingString(masterTable);
+        ddlEnglish.XDataBind = ddlEnglish.GetBPMBindingString(masterTable);//英文
+        ddlJapanese.XDataBind = ddlJapanese.GetBPMBindingString(masterTable);
+        ddlOthers.XDataBind = ddlOthers.GetBPMBindingString(masterTable);
+        txtCertificate.XDataBind = txtCertificate.GetBPMBindingString(masterTable);//證照需求
+        txtComputeSkill.XDataBind = txtComputeSkill.GetBPMBindingString(masterTable);//電腦技能
+        rblItem3.XDataBind = rblItem3.GetBPMBindingString(masterTable);//是否接受身心障礙者
+        chkDefectiveItem1.XDataBind = chkDefectiveItem1.GetBPMBindingString(masterTable);
+        chkDefectiveItem2.XDataBind = chkDefectiveItem2.GetBPMBindingString(masterTable);
+        chkDefectiveItem3.XDataBind = chkDefectiveItem3.GetBPMBindingString(masterTable);
+        chkDefectiveItem4.XDataBind = chkDefectiveItem4.GetBPMBindingString(masterTable);
+        chkDefectiveItem5.XDataBind = chkDefectiveItem5.GetBPMBindingString(masterTable);
+        chkDefectiveItem6.XDataBind = chkDefectiveItem6.GetBPMBindingString(masterTable);
+        //思維能力
+        chkAttributeItem1.XDataBind = chkAttributeItem1.GetBPMBindingString(masterTable);
+        chkAttributeItem2.XDataBind = chkAttributeItem2.GetBPMBindingString(masterTable);
+        chkAttributeItem3.XDataBind = chkAttributeItem3.GetBPMBindingString(masterTable);
+        chkAttributeItem4.XDataBind = chkAttributeItem4.GetBPMBindingString(masterTable);
+        chkAttributeItem5.XDataBind = chkAttributeItem5.GetBPMBindingString(masterTable);
+        chkAttributeItem6.XDataBind = chkAttributeItem6.GetBPMBindingString(masterTable);
+        chkAttributeItem7.XDataBind = chkAttributeItem7.GetBPMBindingString(masterTable);
+        chkAttributeItem8.XDataBind = chkAttributeItem8.GetBPMBindingString(masterTable);
+        chkAttributeItem9.XDataBind = chkAttributeItem9.GetBPMBindingString(masterTable);
+        chkAttributeItem10.XDataBind = chkAttributeItem10.GetBPMBindingString(masterTable);
+        chkAttributeItem11.XDataBind = chkAttributeItem11.GetBPMBindingString(masterTable);
 
-
-
+        chkAttributeItem12.XDataBind = chkAttributeItem12.GetBPMBindingString(masterTable);
+        chkAttributeItem13.XDataBind = chkAttributeItem13.GetBPMBindingString(masterTable);
+        chkAttributeItem14.XDataBind = chkAttributeItem14.GetBPMBindingString(masterTable);
+        chkAttributeItem15.XDataBind = chkAttributeItem15.GetBPMBindingString(masterTable);
+        chkAttributeItem16.XDataBind = chkAttributeItem16.GetBPMBindingString(masterTable);
+        chkAttributeItem17.XDataBind = chkAttributeItem17.GetBPMBindingString(masterTable);
+        chkAttributeItem18.XDataBind = chkAttributeItem18.GetBPMBindingString(masterTable);
+        chkAttributeItem19.XDataBind = chkAttributeItem19.GetBPMBindingString(masterTable);
+        chkAttributeItem20.XDataBind = chkAttributeItem20.GetBPMBindingString(masterTable);
+        chkAttributeItem21.XDataBind = chkAttributeItem21.GetBPMBindingString(masterTable);
+        chkAttributeItem22.XDataBind = chkAttributeItem22.GetBPMBindingString(masterTable);
+        chkAttributeItem23.XDataBind = chkAttributeItem23.GetBPMBindingString(masterTable);
 
         atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
@@ -69,20 +147,11 @@
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
 
 
-        chkEducation1.XDataBind = chkEducation1.GetBPMBindingString(masterTable);
-        chkEducation2.XDataBind = chkEducation2.GetBPMBindingString(masterTable);
-        chkEducation3.XDataBind = chkEducation3.GetBPMBindingString(masterTable);
-        chkEducation4.XDataBind = chkEducation4.GetBPMBindingString(masterTable);
-        chkEducation5.XDataBind = chkEducation5.GetBPMBindingString(masterTable);
-        chkEducation6.XDataBind = chkEducation6.GetBPMBindingString(masterTable);
-
-        chkchkReport1.XDataBind = chkchkReport1.GetBPMBindingString(masterTable);
-        chkchkReport2.XDataBind = chkchkReport2.GetBPMBindingString(masterTable);
-        chkchkReport3.XDataBind = chkchkReport3.GetBPMBindingString(masterTable);
-        chkchkReport4.XDataBind = chkchkReport4.GetBPMBindingString(masterTable);
+        
 
         
-        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);//備註
+        
+
 
         Bind(srv);
     }
@@ -240,7 +309,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_Delegate", "人員性質")%>
+                            <%=PageLangs.Get("EForm014_EmpType", "人員性質")%>
                         </div>
                         <div class="col-4 ContentB BrText AlignL">
                                 <div class="col-12 tr-box">
@@ -258,7 +327,7 @@
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <span class="TableText font-red">*</span>
-                            <%=PageLangs.Get("EForm014_OD", "性別")%>                          
+                            <%=PageLangs.Get("EForm014_Sex", "性別")%>                          
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDropDownList ID="ddlSex" runat="server">
@@ -280,7 +349,7 @@
                                     <asp:ListItem Value="1" id="rblItem2_1" type="radio" name="Item2IdOptions" Text="無經驗可"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblItem2_2" type="radio" name="Item2IdOptions" Text="需相關經驗"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="XTextBox7" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-50"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtExperience" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-50"></aspxform:XTextBox>
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
                              <div class="col-12 tr-box AlignL">
@@ -296,7 +365,7 @@
                             <%=PageLangs.Get("EForm014_remark", "工作內容")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                           <aspxform:XTextBox ID="txtJobScript" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -304,7 +373,7 @@
                             <%=PageLangs.Get("EForm014_remark", "其他條件")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="XTextBox2" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                           <aspxform:XTextBox ID="txtOtherScript" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -313,13 +382,12 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <div class="col-10 ContentA AlignL">
-                            <aspxform:XDropDownList ID="XDropDownList1" runat="server">
-                                <asp:ListItem Value="0" Text=""></asp:ListItem>
-                                <asp:ListItem Value="A" Text="不限"></asp:ListItem>
-                                <asp:ListItem Value="B" Text="即時"></asp:ListItem>
-                                <asp:ListItem Value="C" Text="兩周內"></asp:ListItem>
-                                <asp:ListItem Value="D" Text="一個月內"></asp:ListItem>
-                                <asp:ListItem Value="E" Text="可年後上班"></asp:ListItem>
+                            <aspxform:XDropDownList ID="ddlWorkDate" runat="server">
+                                <asp:ListItem Value="1" Text="不限"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="即時"></asp:ListItem>
+                                <asp:ListItem Value="3" Text="兩周內"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="一個月內"></asp:ListItem>
+                                <asp:ListItem Value="5" Text="可年後上班"></asp:ListItem>
                             </aspxform:XDropDownList>
                         </div>
                         </div>
@@ -330,17 +398,17 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm014_CheckItemTitle", "教育程度")%>
                         </div>
-                        <div class="col-10 ContentB BrText AlignL">
-                            <div class="col-12 tr-box AlignL">
-                                <aspxform:XCheckBox ID="chkEducation1" runat="server" class="form-check-input" type="checkbox" checkedValue="7" />
-                                <aspxform:XCheckBox ID="chkEducation2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkEducation3" runat="server" type="checkbox" checkedValue="2" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkEducation4" runat="server" type="checkbox" checkedValue="6" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkEducation5" runat="server" type="checkbox" checkedValue="3" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkEducation6" runat="server" type="checkbox" checkedValue="4" class="form-check-input" />
+                    <div class="col-10 ContentB BrText AlignL">
+                        <div class="col-12 tr-box AlignL">
+                            <aspxform:XCheckBox ID="chkEducation1" runat="server" class="form-check-input" type="checkbox" checkedValue="7" />
+                            <aspxform:XCheckBox ID="chkEducation2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkEducation3" runat="server" type="checkbox" checkedValue="2" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkEducation4" runat="server" type="checkbox" checkedValue="6" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkEducation5" runat="server" type="checkbox" checkedValue="3" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkEducation6" runat="server" type="checkbox" checkedValue="4" class="form-check-input" />
 
-                            </div>
                         </div>
+                    </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
@@ -354,9 +422,9 @@
 
                         </div>
                             <div class="col-12 ContentB ">
-                            <aspxform:XDropDownList ID="ddlAnnounceRangeClassValue" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="XDropDownList3" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="XDropDownList4" runat="server"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo1" runat="server"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo2" runat="server"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo3" runat="server"></aspxform:XDropDownList>
                         </div>
                             </div>
                         
@@ -368,7 +436,7 @@
                         <div class="col-10 ContentB">
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="英文"></aspxform:XLabel>
-                                    <aspxform:XDropDownList ID="XDropDownList8" runat="server">
+                                    <aspxform:XDropDownList ID="ddlEnglish" runat="server">
                                         <asp:ListItem Value="4" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="1" Text="精通"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="中等"></asp:ListItem>
@@ -377,7 +445,7 @@
                             </div>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel6" runat="server" Text="日文"></aspxform:XLabel>
-                            <aspxform:XDropDownList ID="XDropDownList5" runat="server">
+                            <aspxform:XDropDownList ID="ddlJapanese" runat="server">
                                         <asp:ListItem Value="4" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="1" Text="精通"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="中等"></asp:ListItem>
@@ -386,7 +454,7 @@
                                 </div>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel7" runat="server" Text="其他"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="XTextBox11" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="ddlOthers" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
                                 </div>
                         </div>
                     </div>
@@ -397,7 +465,7 @@
                             <%=PageLangs.Get("EForm014_remark", "證照需求")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="XTextBox8" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                           <aspxform:XTextBox ID="txtCertificate" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -405,7 +473,7 @@
                             <%=PageLangs.Get("EForm014_remark", "電腦技能")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="XTextBox10" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                           <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder" >
@@ -415,24 +483,103 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 ContentB">
                                 <aspxform:XTextBox ID="hidCarportType" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XRadioButtonList ID="rblCarportType" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y" id="rblCarportType_1" name="MailTypeOptions" Text="是" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="N" id="rblCarportType_2" name="MailTypeOptions" Text="否" ></asp:ListItem>
+                                <aspxform:XRadioButtonList ID="rblItem3" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="Y" id="rblItem3_1" name="MailTypeOptions" Text="是" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="N" id="rblItem3_2" name="MailTypeOptions" Text="否" ></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 </div>
                             <div class="col-12 ContentB">
-                                <aspxform:XCheckBox ID="chkchkReport1" runat="server" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkchkReport2" runat="server" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkchkReport3" runat="server" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkchkReport4" runat="server" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkchkReport5" runat="server" checkedValue="1" class="form-check-input" />
-                                <aspxform:XCheckBox ID="chkchkReport6" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem1" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem2" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem3" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem4" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem5" runat="server" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkDefectiveItem6" runat="server" checkedValue="1" class="form-check-input" />
                             </div>
                         </div>
                     </div>
 
+
+                    <h2 class="SubTitle">期望特質描述（依所需特質優先順位勾選3-5項）</h2>
                     
-                   
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "思維能力")%>
+                        </div>
+                    <div class="col-10 ContentB BrText AlignL">
+                        <div class="col-12 tr-box AlignL">
+                            <aspxform:XCheckBox ID="chkAttributeItem1" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+                            <aspxform:XCheckBox ID="chkAttributeItem2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkAttributeItem3" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkAttributeItem4" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkAttributeItem5" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkAttributeItem6" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            <aspxform:XCheckBox ID="chkAttributeItem7" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                        </div>
+                    </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "變局管理")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkAttributeItem8" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+                                <aspxform:XCheckBox ID="chkAttributeItem9" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem10" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作管理")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkAttributeItem11" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作態度")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkAttributeItem12" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem13" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem14" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem15" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem16" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem17" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "工作態度")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkAttributeItem18" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem19" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem20" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm014_CheckItemTitle", "調適能力")%>
+                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 tr-box AlignL">
+                                <aspxform:XCheckBox ID="chkAttributeItem21" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem22" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                                <aspxform:XCheckBox ID="chkAttributeItem23" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
+                            </div>
+                        </div>
+                    </div>
                     <br />
 
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
