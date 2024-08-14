@@ -74,7 +74,7 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <div class="row TBborder">
+                    <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <label  ID="lblTopicTitle" runat="server"/>
                         </div>
