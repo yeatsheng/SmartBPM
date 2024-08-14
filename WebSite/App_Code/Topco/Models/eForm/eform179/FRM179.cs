@@ -11,6 +11,7 @@
     public string ComplainGrade { get; set; }
     public string ComplainGradeName { get; set; }
     public string MailReceiver { get; set; }
+    public string HasSend { get; set; }
 
 
     public string QuestionTypeName { get; set; }

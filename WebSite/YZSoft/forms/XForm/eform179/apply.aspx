@@ -20,6 +20,7 @@
         var masterTable = "FRM179";
         var srv = new FRM179Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform179_FormName", "安永客戶服務(客訴)紀錄表");
+        hidHasSend.XDataBind = hidHasSend.GetBPMBindingString(masterTable);
 
 
         #region 進案
@@ -200,7 +201,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813001"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813003"></script>
 </head>
 <body>
     <form runat="server">
@@ -632,6 +633,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <aspxform:XTextBox ID="hidHasSend" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>

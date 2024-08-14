@@ -1,4 +1,5 @@
-﻿function applyDoTransaction(data, action) {
+﻿var Proj_Name='FRM179'
+function applyDoTransaction(data, action) {
     var frm179 = data['FormData']['FRM179'];
 
     TOPCO.tempData = data;
@@ -7,8 +8,7 @@
 
     if ([''].some(value => $('#hidBpStation').val() == value)) {
         if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//首次發單、暫存
-            TOPCO.setFormValue('FRM179', 'HasApplySend', "N");
-            TOPCO.setFormValue('FRM179', 'HasStationASend', "N");
+            TOPCO.setFormValue('FRM179', 'HasSend', "N");
 
             //取得radioButton  
             TOPCO.setFormValue('FRM179', 'QuestionType', getRadioButtonValues('rblQuestionType'));
@@ -247,10 +247,12 @@ function validation(data) {
 function FinishHandle(d, topcoData) {
     var type = false;
     try {
-        if (topcoData['FormData']['FRM179']['QuestionType'] == '2' && topcoData['FormData']['FRM179']['ComplainGrade'] == '1') {
+        if (topcoData['FormData']['FRM179']['QuestionType'] == '2' && topcoData['FormData']['FRM179']['ComplainGrade'] == '1' && topcoData['FormData']['FRM179']['HasSend'] == 'N') {
             var data = TOPCO.ajax('../../Handlers/eForm179.ashx?method=SendRemindEmail', topcoData['FormData']);
             if (data == null) return false;//其他錯誤回傳null
-            if (data.success != null && data.success == true) { type = true } 
+            if (data.success != null && data.success == true) { type = true }
+        } else {
+            type = true;
         }
     } catch (e) {
         type = false;

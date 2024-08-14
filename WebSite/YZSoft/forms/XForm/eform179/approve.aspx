@@ -29,7 +29,8 @@
             CoCode = formData.APP_EFORM_COMMON.Cocode;
             HandleManagerEmpNo = formData.FRM179.HandleManagerEmpNo;
         }
-
+        hidHasSend.XDataBind = hidHasSend.GetBPMBindingString(masterTable);
+        
 
         #region 進案
         lblCaseTitle.Text = PageLangs.Get("eform179_lblCaseTitle", "進案");
@@ -221,7 +222,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813001"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813003"></script>
 </head>
 <body>
     <form runat="server">
@@ -660,7 +661,7 @@
 
 
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>--%>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
@@ -673,6 +674,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <aspxform:XTextBox ID="hidHasSend" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
