@@ -130,7 +130,7 @@ new stage publish:
   when: manual    
   script:    
     - echo "==================================== process dll build ===================================="        
-    - Robocopy "Topco.Process\\bin\\Debug\\*" "$env:TARGET_PATH\\Server\\UserDll" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "Topco.Process\\bin\\Debug\\" "$env:TARGET_PATH\\Server\\UserDll" /E /MOVE /MT:8 /IS /IT
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
@@ -145,12 +145,12 @@ new stage publish:
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Robocopy "WebSite\\App_Code\\*" "$env:TARGET_PATH\\WebSite\\App_Code" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\App_GlobalResources\\*" "$env:TARGET_PATH\\WebSite\\App_GlobalResources" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\bpm\\*" "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\forms\\*" "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\core\\Scripts\\*" "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\Bin\\*" "$env:TARGET_PATH\\WebSite\\Bin" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\App_Code\\" "$env:TARGET_PATH\\WebSite\\App_Code" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\App_GlobalResources\\" "$env:TARGET_PATH\\WebSite\\App_GlobalResources" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\YZSoft\\bpm\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\YZSoft\\forms\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\YZSoft\\core\\Scripts\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" /E /MOVE /MT:8 /IS /IT
+    - Robocopy "WebSite\\Bin\\" "$env:TARGET_PATH\\WebSite\\Bin" /E /MOVE /MT:8 /IS /IT
     - IISReset /START  
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
