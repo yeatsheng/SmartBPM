@@ -292,7 +292,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202332343444335333433433334433324335643533834443533353333442037"></script>
+     <script src="../../scripts/eForm/eform175.js?20233234344433"></script>
 </head>
 <body>
     <form runat="server">
@@ -838,8 +838,8 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
-            TOPCO.FnBeforeRecede = function (data) {
-                //退件給申請人事件  
+        TOPCO.FnBeforeRecede = function (data) {
+                //退件前觸發事件
                 return RecedValidation(data);
             };
             

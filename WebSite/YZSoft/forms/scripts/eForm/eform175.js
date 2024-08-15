@@ -49,6 +49,7 @@ function approveDoTransaction(data) {
 function RecedValidation(data) {
     debugger;
     var msg = '';
+    var bpStation = $("#hidBpStation").val();  
     $("#uceFormComment_divComment div").removeClass('font-red');
     if ($("#uceFormComment_txtComment").val() == "") {
         msg += validateMsg['NoCommentValue'] + '\n';
@@ -56,7 +57,9 @@ function RecedValidation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-
+    if (bpStation == 'I') {//退到H階層主管關卡第一位
+        $("#uceFormApply_Custom_RecedeBack_XDropDownList").find('select')[0].selectedIndex = 0;
+    }
     return true;
 }
 function validation(data) {
@@ -409,6 +412,7 @@ function ApproveShowUI() {
     if (bpStation == 'C' || bpStation == 'D' || bpStation == 'F' || bpStation == 'G' || bpStation == 'I') {
         $("#divRecedeBack").hide();
     }  
+   
     //品管中心會簽Title 載入
     $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
 
@@ -589,7 +593,7 @@ function ShowStage4(Case) {
     $("div[name='Stage4_2']").hide();
     $("div[name='Stage4_1']").find('input').attr('disabled', false);
     $("div[name='Stage4_1']").find('textarea').attr('disabled', false);
-    if ((Case < 'E' || Case == 'K') && Case != '' && Case != 'FINISH') {
+    if (Case < 'E' && Case != '' && Case != 'FINISH') {
         $("#txtSupplementaryDoc").find('textarea').attr('disabled', true);
     }
     else if (Case == 'E') {
