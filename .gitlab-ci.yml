@@ -132,9 +132,9 @@ new stage publish:
     - echo "==================================== process dll build ===================================="        
     - powershell -Command "Robocopy 'Topco.Process\\bin\\Debug\\' '$env:TARGET_PATH\\Server\\UserDll' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse -ErrorAction SilentlyContinue
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse -ErrorAction SilentlyContinue
-    - - powershell -Command "Robocopy 'Server\\' '$env:TARGET_PATH\\Server' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse
+    - powershell -Command "Robocopy 'Server\\' '$env:TARGET_PATH\\Server' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force  
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
@@ -143,7 +143,7 @@ new stage publish:
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - echo "==================================== website deploy ===================================="
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -Force -Recurse
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
     - powershell -Command "Robocopy 'WebSite\\App_Code\\' '$env:TARGET_PATH\\WebSite\\App_Code' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - powershell -Command "Robocopy 'WebSite\\App_GlobalResources\\' '$env:TARGET_PATH\\WebSite\\App_GlobalResources' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
