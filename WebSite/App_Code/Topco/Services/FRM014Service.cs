@@ -58,10 +58,24 @@ public class FRM014Service
         return dt;
     }
 
-    //內部職稱
-    public DataTable GetLocation(string cocode,string duty_type)
+    //取得內部職稱資料清單:公司別(T、Z)SQL
+    public DataTable GetR2TYPE(string cocode)//改成取得A、B..
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select DutyName from FRM014_R2 where cocode = '{0}'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    //取得內部職稱資料清單:公司別非(T、Z)SQL
+    public DataTable GetUseJobTypeToDutytype(string cocode,string duty_type)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
         {
             var sql = string.Format(@"
                         select dutyno,rank || '-' || dutyname as dutyname ,decode(duty_type,'1','A','2','B','3','C','4','D','5','E','') as duty_type,rank,duty_step 
@@ -70,7 +84,7 @@ public class FRM014Service
  and decode(duty_type,'1','A','2','B','3','C','4','D','5','E','')='{1}' 
 order by duty_type,dutyno 
 
-");
+", cocode, duty_type);
 
             return ee.ExecuteDataTable(sql);
 
@@ -105,8 +119,32 @@ order by duty_type,dutyno
         }
     }
 
+    //public DataTable GetR1TYPE(string cocode)//科系
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var sql = string.Format(@"
+    //                            select MajorName from FRM014_R1 where CoCode  = '{0}' and Status ='A' order by OrderSq
+    //    ", cocode);
+
+    //        return ee.ExecuteDataTable(sql);
+
+    //    }
+
+    //}
+    public DataTable GetR1TYPE(string Cocode)
+    {
+        var sql = string.Format(@"
+                        SELECT MajorNo,MajorName FROM FRM014_R1
+                    WHERE CoCode  = '{0}' AND Status ='A' order by OrderSq
+", Cocode);
 
 
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
 
     //綁定委託人員資料
     public DataTable GetDelegate()

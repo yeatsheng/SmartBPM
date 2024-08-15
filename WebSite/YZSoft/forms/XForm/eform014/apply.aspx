@@ -20,22 +20,24 @@
         var formName = PageLangs.Get("eform014_FormName", "新進員工僱用");
         Title = formName;
         uceFormHeader.FormName = formName;
+
+        var cocode = LoginUser.CoCode;
         // 多國語處理
         //InitializeLang();
+        #region lbl欄位多國語
+
         chkEducation1.Text = PageLangs.Get("EForm014_chkEducation1", "專科以下");
         chkEducation2.Text = PageLangs.Get("EForm014_chkEducation2", "專科");
         chkEducation3.Text = PageLangs.Get("EForm014_chkEducation3", "私立大學");
         chkEducation4.Text = PageLangs.Get("EForm014_chkEducation4", "公立大學");
         chkEducation5.Text = PageLangs.Get("EForm014_chkEducation5", "碩士");
         chkEducation6.Text = PageLangs.Get("EForm014_chkEducation6", "博士");
-
         chkDefectiveItem1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
         chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
         chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
         chkDefectiveItem4.Text = PageLangs.Get("EForm014_ckReport4", "腦性麻痺");
         chkDefectiveItem5.Text = PageLangs.Get("EForm014_ckReport4", "器障");
         chkDefectiveItem6.Text = PageLangs.Get("EForm014_ckReport4", "顏面傷殘");
-
         XLabel4.Text= PageLangs.Get("EForm106_lblLang1", "順位一");
         XLabel2.Text= PageLangs.Get("EForm106_lblLang2", "順位二");
         XLabel3.Text= PageLangs.Get("EForm106_lblLang3", "順位三");
@@ -70,10 +72,12 @@
         chkAttributeItem21.Text = PageLangs.Get("EForm014_AttributeItem1", "情緒穩定");
         chkAttributeItem22.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
         chkAttributeItem23.Text = PageLangs.Get("EForm014_AttributeItem1", "心理健康");
-
         chkSupervisorExpYears.Text = PageLangs.Get("EForm014_SupervisorExpYears", "需要帶人主管經驗，約");
         XLabel1.Text = PageLangs.Get("EForm014_year", "年");
-         XLabel8.Text = PageLangs.Get("EForm014_year", "年");
+        XLabel9.Text = PageLangs.Get("EForm014_ExperienceNotes", "相關工作經驗說明：");
+        XLabel8.Text = PageLangs.Get("EForm014_year", "年");
+        #endregion
+
 
         var formData = GetFormData<Form014Data>();
         if (formData != null)
@@ -81,6 +85,7 @@
 
         }
 
+        #region BPM綁定主表資料欄位
         ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
         txtLeaveEmpName.XDataBind = txtLeaveEmpName.GetBPMBindingString(masterTable);//遞補離職同仁
@@ -90,6 +95,7 @@
         txtAgeE.XDataBind = txtAgeE.GetBPMBindingString(masterTable);
         rblEmpType.XDataBind = rblEmpType.GetBPMBindingString(masterTable);//正式、約聘
         hidEmpTypeID.XDataBind = hidEmpTypeID.GetBPMBindingString(masterTable);
+        rblItem2.XDataBind = rblItem2.GetBPMBindingString(masterTable);
         dtpCT_SDate.XDataBind = dtpCT_SDate.GetBPMBindingString(masterTable);
         dtpCT_EDate.XDataBind = dtpCT_EDate.GetBPMBindingString(masterTable);
         ddlSex.XDataBind = ddlSex.GetBPMBindingString(masterTable);
@@ -154,12 +160,13 @@
 
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
 
-
-        
-
-        
-        
-
+        #endregion
+        ddlJobType.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+        rblItem1Id.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1Id.XDataBind);
+        hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
+        rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
+        rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
+        //hidDutyScript.HiddenExpress = string.Format("javascript('Category1214',{0})", ddlDutyScriptId.XDataBind);
 
         Bind(srv);
     }
@@ -171,10 +178,33 @@
 
         atcDept.DataSource = srv.GetDeptData(LoginUser.CoCode);
         atcDept.DataBind();
-
+        ddlMajorNo1.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlMajorNo1.DataBind();
+        ddlMajorNo2.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlMajorNo2.DataBind();
+        ddlMajorNo3.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlMajorNo3.DataBind();
+        ddlMajorNo1.Items.Insert(0, new ListItem("", ""));
+        ddlMajorNo2.Items.Insert(0, new ListItem("", ""));
+        ddlMajorNo3.Items.Insert(0, new ListItem("", ""));
+        
         //string val = "A"; // 職務類別值可能是ABCD...
-        //atcDutyScript.DataSource = srv.GetDutyScript(LoginUser.CoCode, val); // 使用返回的 DataTable
-        //atcDutyScript.DataBind();
+        if (LoginUser.CoCode == "T" || LoginUser.CoCode == "Z")
+        {
+            //atcDutyScript.DataSource = srv.GetR2TYPE(LoginUser.CoCode); // 使用返回的 DataTable
+            //atcDutyScript.DataBind();
+            ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
+            ddlDutyNo.DataBind();
+            ddlDutyNo.Items.Insert(0, new ListItem("", ""));
+        }
+        else {
+
+            //ddlDutyNo.DataSource = srv.GetUseJobTypeToDutytype(LoginUser.CoCode, "B");
+            //ddlDutyNo.DataBind();
+
+
+        }
+
 
 
 
@@ -194,7 +224,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240813001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240815001"></script>
 </head>
 <body>
     <form runat="server">
@@ -276,8 +306,8 @@
                             <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
-                             <cc1:AutoComplete ID="atcDutyScript" TextField="dutyname" ValueField="dutyname" runat="server" SearchField="dutyno,dutyname">
-                                </cc1:AutoComplete>
+                             <aspxform:XDropDownList ID="ddlDutyNo" runat="server" onchange="ddlDutyNoChange(this)" DataTextField="DutyName" DataValueField="DutyName"></aspxform:XDropDownList>
+                                  <aspxform:XTextBox ID="hidDutyScript" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                          </div>
                      </div>
                     <div class="row TBborder">
@@ -288,7 +318,7 @@
                              <aspxform:XTextBox ID="txtNeedQty" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                  <aspxform:XLabel ID="XLabel31" runat="server" Text="人"></aspxform:XLabel>        
                              <aspxform:XRadioButtonList ID="rblItem1Id" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺"></asp:ListItem>
+                                    <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                              <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
@@ -329,7 +359,7 @@
                                 </div>
                                 <div class="col-12 tr-box AlignL">
                                     <aspxform:XDateTimePicker ID="dtpCT_SDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                            <div class="symbol">&nbsp;~&nbsp;</div>
+                                    <aspxform:XLabel ID="lblDatesymbol" runat="server" Text="~"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dtpCT_EDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                   </div>
                         </div>
@@ -351,19 +381,19 @@
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                              <div class="col-12 tr-box">
-                             <aspxform:XRadioButtonList ID="rblItem2Id" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="1" id="rblItem2_1" type="radio" name="Item2IdOptions" Text="無經驗可"></asp:ListItem>
+                             <aspxform:XRadioButtonList ID="rblItem2" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Value="1" id="rblItem2_1" type="radio" name="Item2IdOptions" Text="無經驗可" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblItem2_2" type="radio" name="Item2IdOptions" Text="需相關經驗"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                              <aspxform:XTextBox ID="txtExperience" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-50"></aspxform:XTextBox>
                             <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
                              <div class="col-12 tr-box AlignL">
-                                 <%=PageLangs.Get("EForm014_ExperienceNotes", "相關工作經驗說明：")%>
+                                 <aspxform:XLabel ID="XLabel9" runat="server" Text="相關工作經驗說明："></aspxform:XLabel>
                              <aspxform:XTextBox ID="txtExperienceNotes" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                             <aspxform:XCheckBox ID="chkSupervisorExpYears" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
+    <aspxform:XCheckBox ID="chkSupervisorExpYears" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
     <aspxform:XTextBox ID="txtSeniority" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
-                                 <aspxform:XLabel ID="XLabel8" runat="server" Text="年"></aspxform:XLabel>   
+    <aspxform:XLabel ID="XLabel8" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
                          </div>
                      </div>
@@ -437,9 +467,9 @@
 
                         </div>
                             <div class="col-12 ContentB ">
-                            <aspxform:XDropDownList ID="ddlMajorNo1" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="ddlMajorNo2" runat="server"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="ddlMajorNo3" runat="server"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo1" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo2" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlMajorNo3" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
                         </div>
                             </div>
                         
@@ -498,8 +528,8 @@
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 ContentB">
                                 <aspxform:XRadioButtonList ID="rblItem3" runat="server" RepeatDirection="Horizontal">
-                                    <asp:ListItem Value="Y" id="rblItem3_1" name="MailTypeOptions" Text="是" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="N" id="rblItem3_2" name="MailTypeOptions" Text="否" ></asp:ListItem>
+                                    <asp:ListItem Value="1" id="rblItem3_1" name="MailTypeOptions" Text="是" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblItem3_2" name="MailTypeOptions" Text="否" ></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 </div>
                             <div class="col-12 ContentB">

@@ -2,5 +2,7 @@
 {
     
     public string DestinationUserA { get; set; }
+    public string DestinationUserD { get; set; }
+    public string DestinationUserE { get; set; }
 
 }
