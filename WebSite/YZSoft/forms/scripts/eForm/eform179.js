@@ -75,7 +75,8 @@ function validation(data) {
     $("div[id=lblComplainTypeTitle]").find('span').removeClass('font-red');
     $("div[id=lblHandleManagerEmpNoTitle]").find('span').removeClass('font-red');
     $("div[id=lblComplainGradeTitle]").find('span').removeClass('font-red');
-
+    
+    $("div[id=lblProductTitle]").find('span').removeClass('font-red');
     $("div[id=lblProductCunoTitle1]").find('span').removeClass('font-red');
     $("div[id=lblProductCunoTitle2]").find('span').removeClass('font-red');
     $("div[id=lblProductNameTitle]").find('span').removeClass('font-red');
@@ -140,6 +141,12 @@ function validation(data) {
         $("div[id=lblQdescTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['ProductCuno'] == '' && frm179['ProductName'] == '' && frm179['ProductSpec'] == '' && frm179['ProductQty'] == '' && frm179['ProductCompanyName'] == '') {//產品資料為必填！
+        msg += (validateMsg['lblProductTitleValue'] + '\n');
+        result = false;
+        $("div[id=lblProductTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
     } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['ProductCuno'] == '') {//料號/條碼(擇一填寫)為必填！
         msg += (validateMsg['txtProductCunoValue'] + '\n');
         result = false;
@@ -171,7 +178,7 @@ function validation(data) {
         $("div[id=lblProductCompanyNameTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if ([''].some(value => $('#hidBpStation').val() == value) && ApplyDate.getTime() > CaseDateTime.getTime()) {//受理時間不得晚於申請時間！
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && ApplyDate.getTime() < CaseDateTime.getTime()) {//受理時間不得晚於申請時間！
         msg += (validateMsg['CaseDateTimeErrValue'] + '\n');
         result = false;
         $("div[id=lblCaseDateTimeTitle]").find('span').addClass('font-red');

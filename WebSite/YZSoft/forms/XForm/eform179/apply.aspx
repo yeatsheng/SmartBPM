@@ -201,7 +201,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813003"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813004"></script>
 </head>
 <body>
     <form runat="server">
@@ -670,6 +670,7 @@
                     lblHandleManagerEmpNameValue: '<%= PageLangs.Get("eform179_validate_lblHandleManagerEmpNameValue", "權責單位主管為必填！") %>',
                     lblComplainGradeNameValue: '<%= PageLangs.Get("eform179_validate_lblComplainGradeNameValue", "申訴等級為必填！") %>',
 
+                    lblProductTitleValue: '<%= PageLangs.Get("eform179_validate_lblProductTitleValue", "產品資料為必填！") %>',
                     txtProductCunoValue: '<%= PageLangs.Get("eform179_validate_txtProductCunoValue", "料號/條碼(擇一填寫)為必填！") %>',
                     txtProductNameValue: '<%= PageLangs.Get("eform179_validate_txtProductNameValue", "名稱為必填！") %>',
                     txtProductSpecValue: '<%= PageLangs.Get("eform179_validate_txtProductSpecValue", "規格為必填！") %>',
@@ -690,6 +691,7 @@
 
                     ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "請至少填寫一項！") %>',
                     CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>', 
+
                 };
 
                 var nowVal = formatInputDate(new Date());
