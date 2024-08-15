@@ -848,7 +848,7 @@
                NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>',
                NoSupplierCapitalValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCapitalValue","資本額為必填！") %>',
                NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform175_validate_NoSupplierEmployeeNumberValue","供應商員工人數為必填！") %>',
-               NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoManufacturerNameValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
+               NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoManufacturerValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
                NoProductNameValue: '<%= PageLangs.Get("eform175_validate_NoProductNameValue","產品名稱為必填！") %>',
                NoProductApplicationValue: '<%= PageLangs.Get("eform175_validate_NoProductApplicationValue","產品用途為必填！") %>',
                NoProductFeatureValue: '<%= PageLangs.Get("eform175_validate_NoProductFeatureValue","產品特性為必填！") %>',
