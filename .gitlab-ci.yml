@@ -134,7 +134,7 @@ new stage publish:
     - echo "==================================== process deploy ===================================="
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
     - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Robocopy "Server\\*" "$env:TARGET_PATH\\Server" /E /MOVE /MT:8 /IS /IT
+    - - powershell -Command "Robocopy 'Server\\' '$env:TARGET_PATH\\Server' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force  
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
@@ -145,12 +145,12 @@ new stage publish:
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Robocopy "WebSite\\App_Code\\" "$env:TARGET_PATH\\WebSite\\App_Code" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\App_GlobalResources\\" "$env:TARGET_PATH\\WebSite\\App_GlobalResources" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\bpm\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\forms\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\YZSoft\\core\\Scripts\\" "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" /E /MOVE /MT:8 /IS /IT
-    - Robocopy "WebSite\\Bin\\" "$env:TARGET_PATH\\WebSite\\Bin" /E /MOVE /MT:8 /IS /IT
+    - powershell -Command "Robocopy 'WebSite\\App_Code\\' '$env:TARGET_PATH\\WebSite\\App_Code' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - powershell -Command "Robocopy 'WebSite\\App_GlobalResources\\' '$env:TARGET_PATH\\WebSite\\App_GlobalResources' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - powershell -Command "Robocopy 'WebSite\\YZSoft\\bpm\\' '$env:TARGET_PATH\\WebSite\\YZSoft\\bpm' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - powershell -Command "Robocopy 'WebSite\\YZSoft\\forms\\' '$env:TARGET_PATH\\WebSite\\YZSoft\\forms' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - powershell -Command "Robocopy 'WebSite\\YZSoft\\core\\Scripts\\' '$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - powershell -Command "Robocopy 'WebSite\\Bin\\' '$env:TARGET_PATH\\WebSite\\Bin' /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - IISReset /START  
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
 
