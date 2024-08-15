@@ -42,26 +42,15 @@ public class eForm014 : YZServiceHandler
 
     public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
     {
+
         var yzReq = new YZRequest(context);
-        var cacheName = yzReq.GetString("cacheName", "");
-        var val = yzReq.GetString("newcocode");
-            var cocode = "A";
+        var formData = yzReq.GetFromPostData<Form014Data>(); // 假設你需要Form014Data
+        var CoCode = yzReq.GetString("CoCode"); // 取得CoCode參數
+        var cacheName = yzReq.GetString("cacheName", ""); // 可選的cacheName參數
+        var val = yzReq.GetString("newcocode"); // 取得newcocode參數
 
-        return _frmSrv.GetUseJobTypeToDutytype(cocode,val);
+        return _frmSrv.GetUseJobTypeToDutytype(CoCode, val); // 調用服務以根據CoCode和val獲取數據
     }
-
-    //使用049
-    //public object DoTransaction(HttpContext context)
-    //{
-
-
-
-
-    //}
-
-
-
-
 
 
 

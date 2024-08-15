@@ -9,11 +9,67 @@ $(document).ready(function () {
 function applyDoTransaction(data) {
 
     TOPCO.tempData = data;
+    var bpStation = $("#hidBpStation").val();
+
+
 
     if (!validation(data)) return false;
 
     return true;
 }
+
+function toggleJobTypeOptions(condition) {
+    // 獲取<select>元素，使用其id或class
+    var ddlJobType = document.getElementById('ext-element-15');
+    var options = ddlJobType.options;
+
+    // 遍歷所有<option>並根據條件控制顯示/隱藏
+    for (var i = 0; i < options.length; i++) {
+        var value = options[i].value;
+
+        if (condition !== "T") {
+            // 情況1: 顯示Value等於A, B, C, D, E的選項，其餘選項不顯示
+            if (["A", "B", "C", "D", "E"].includes(value)) {
+                options[i].style.display = "block";
+            } else {
+                options[i].style.display = "none";
+            }
+        } else if (condition ==="T") {
+            // 情況2: 隱藏Value等於A, B, C, D, E的選項
+            if (["A", "B", "C", "D", "E"].includes(value)) {
+                options[i].style.display = "none";
+            } else {
+                options[i].style.display = "block";
+            }
+        }
+    }
+}
+
+
+//function toggleJobTypeOptions(condition) {
+//    var ddlJobType = document.getElementById('<%= ddlJobType.ClientID %>');
+//    var options = ddlJobType.options;
+
+//    for (var i = 0; i < options.length; i++) {
+//        var value = options[i].value;
+
+//        if (condition !== "T") {
+//            // 情況1: 顯示Value等於A, B, C, D, E的選項，其餘選項不顯示
+//            if (["A", "B", "C", "D", "E"].includes(value)) {
+//                options[i].style.display = "block";
+//            } else {
+//                options[i].style.display = "none";
+//            }
+//        } else if (condition === "T") {
+//            // 情況2: 隱藏Value等於A, B, C, D, E的選項
+//            if (["A", "B", "C", "D", "E"].includes(value)) {
+//                options[i].style.display = "none";
+//            } else {
+//                options[i].style.display = "block";
+//            }
+//        }
+//    }
+//}
 
 function JobTypeChange(val, e, target) { //職務類別
     debugger;
@@ -21,32 +77,8 @@ function JobTypeChange(val, e, target) { //職務類別
     if (JobTypeChangeVal == '') return;
 
 
-    
-
-    ////使用需求值(1、2)重新撈取案件類別  GetCategoryIDR1DTValueCache
-    let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal);
-    //$('#ddlCategoryId select').empty();
-    ////ddlCategoryId.append($('<option>').val('').text(''));
-    //// 在ddlCategoryId的select元素中插入一個空的選項
-    //$('#ddlCategoryId select').append($('<option>').val('').text(''));
-    ////$('#ddlCategoryId select').empty().append($('<option>').val('').text(''));
-
-
-    //const englishToChineseMapping = {
-    //    'A': '實體輔銷',
-    //    'B': '數位輔銷',
-    //    'C': '商品包裝',
-    //    'D': '其他',
-    //    'E': '拍攝/錄影',
-    //    'F': '後製'
-    //};
-
-    //for (var i = 0; i < options.length; i++) {
-    //    const chineseText = englishToChineseMapping[options[i].Category] || options[i].Category;
-    //    $('#ddlCategoryId select').append($('<option>').val(options[i].CategoryId).text(chineseText));
-    //}
-
-
+    var LoginUserCocode = $("#hfLoginUserCocode").val();
+    let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal + '&CoCode=' + LoginUserCocode);
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return false;

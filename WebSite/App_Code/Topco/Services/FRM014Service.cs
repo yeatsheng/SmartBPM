@@ -146,49 +146,8 @@ order by duty_type,dutyno
         }
     }
 
-    //綁定委託人員資料
-    public DataTable GetDelegate()
-    {
-        var sql = @"
-            select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno　
-              from dcd003$master d003　
-              inner join dcd002$master d002 on d002.status ='1'　
-              and d002.cocode = d003.cocode and d002.deptno = d003.deptno 　where d003.cocode in ('A','E','H','K','M','J07','L','J10','J09') 
-       and estatus in ('1','2') 
-       and quitdate is null　
-       and d003.adm_rank > 3 
-       order by d003.cocode,d003.deptno,d003.empno
+    //095
 
-        ";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            return ee.ExecuteDataTable(sql);
-        }
-    }
-
-    //綁定值星主管資料
-    public DataTable GetOD(string empno)
-    {
-        var sql = string.Format(@"
-                        select d002.deptabbv,d002.deptno,d003.empnamec,d003.empno  
-from dcd003$master d003　
-            inner join dcd002$master d002 on d002.status ='1'　
-            and d002.cocode = d003.cocode and d002.deptno = d003.deptno　
-          where d003.cocode in ('A','E','H','K','M','J07','L','J10','J09') 
-				 and estatus = '1'　
-                 and dclass in ('05','06','07','08') 
-				 and quitdate is null 
-				 and empno <> '{0}'
-               order by d003.cocode,d003.deptno,d003.empno
-", empno);
-
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            return ee.ExecuteDataTable(sql);
-        }
-    }
 
 
     /// <summary>

@@ -20,8 +20,13 @@
         var formName = PageLangs.Get("eform014_FormName", "新進員工僱用");
         Title = formName;
         uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+       
+        hfBpStation.Value = bpStation;
+  
 
         var cocode = LoginUser.CoCode;
+        hfLoginUserCocode.Value = cocode;
         // 多國語處理
         //InitializeLang();
         #region lbl欄位多國語
@@ -191,8 +196,7 @@
         //string val = "A"; // 職務類別值可能是ABCD...
         if (LoginUser.CoCode == "T" || LoginUser.CoCode == "Z")
         {
-            //atcDutyScript.DataSource = srv.GetR2TYPE(LoginUser.CoCode); // 使用返回的 DataTable
-            //atcDutyScript.DataBind();
+
             ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
             ddlDutyNo.DataBind();
             ddlDutyNo.Items.Insert(0, new ListItem("", ""));
@@ -636,6 +640,22 @@
             </section>
             <footer>
             </footer>
+
+            <div>
+                <input type="hidden" id="hfLoginUserCocode" runat="server">
+                <input type="hidden" id="hfJsonFormData" runat="server">
+                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfFolio" runat="server">
+            </div>
+
+            <div>
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server">
+            </div>
+
             <div>
             </div>
         </div>
@@ -649,8 +669,12 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
+            TOPCO.FnsReady.push(function () {
+                debugger;
 			//表單載入後事件
+            var bpStation = $("#hfBpStation").val();
+            var LoginUserCocode = $("#hfLoginUserCocode").val();
+                toggleJobTypeOptions(LoginUserCocode);
         });
     </script>
     </form>
