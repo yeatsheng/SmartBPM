@@ -22,41 +22,112 @@ public class FRM014Service
         _procSrv = new ProcessService();
     }
 
-    public DataTable GetDeptData(string cocode)//需求部門
+    //public DataTable GetDeptData(string cocode)//需求部門
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sqlParams = new { CoCode = cocode };
+    //        var sql = string.Format(@"
+    //                      select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno, a.g_deptno,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+    //                                  else nvl(to_char(c.deptno), '') end) || ' ' ||
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+    //                                  else nvl(to_char(c.deptabbv), '') end) || ' ' || a.deptno || ' ' || a.deptabbv as newFiled,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+    //                                  else nvl(to_char(c.deptno), '') end) as GroupNo,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+    //                                  else nvl(to_char(c.deptabbv), '') end) as GroupName
+    //                     from dcd002$master a
+    //                     inner join dcd003$master b on a.cocode = b.cocode and a.leader = b.EMPNO
+    //                     inner join dcd001$master d on a.cocode = d.cocode 
+    //                     left join 
+    //                     (
+    //                        select deptno, deptabbv from dcd002$master
+    //                        where dept_level  = '1' and status = '1' and cocode = :CoCode
+    //                     ) c on substr(c.deptno, 1, 2) = substr(a.g_deptno, 1, 2)
+    //                     where a.cocode = :CoCode and a.status = '1' and a.deptno <> '00000'   
+    //                     order by a.g_deptno");
+    //        dt = ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+
+    //    return dt;
+    //}
+
+
+
+    //public DataTable GetDeptData(string cocode)
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sqlParams = new { CoCode = cocode };
+    //        var sqla = @"
+    //        select deptno, deptabbv, 
+    //               deptno || ' ' || deptabbv as CombinedField
+    //        from dcd002$master
+    //        where cocode = :CoCode and status = '1'
+    //        order by deptno";
+    //        dt = ee.ExecuteDataTable(sqla, sqlParams);
+    //    }
+    //    return dt;
+    //}
+
+
+    /// <summary>
+    /// 取得需求部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable GetDeptData(string cocode)
     {
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sqlParams = new { CoCode = cocode };
-            var sql = string.Format(@"
-                          select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno, a.g_deptno,
-                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
-                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
-                                      else nvl(to_char(c.deptno), '') end) || ' ' ||
-                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
-                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
-                                      else nvl(to_char(c.deptabbv), '') end) || ' ' || a.deptno || ' ' || a.deptabbv as newFiled,
-                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
-                                      when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
-                                      else nvl(to_char(c.deptno), '') end) as GroupNo,
-                                  (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
-                                      when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
-                                      else nvl(to_char(c.deptabbv), '') end) as GroupName
-                         from dcd002$master a
-                         inner join dcd003$master b on a.cocode = b.cocode and a.leader = b.EMPNO
-                         inner join dcd001$master d on a.cocode = d.cocode 
-                         left join 
-                         (
-                            select deptno, deptabbv from dcd002$master
-                            where dept_level  = '1' and status = '1' and cocode = :CoCode
-                         ) c on substr(c.deptno, 1, 2) = substr(a.g_deptno, 1, 2)
-                         where a.cocode = :CoCode and a.status = '1' and a.deptno <> '00000'   
-                         order by a.g_deptno");
-            dt = ee.ExecuteDataTable(sql, sqlParams);
+            string sqla;
+
+            // 檢查是否符合指定公司別
+            if (new[] { "M", "H", "K", "P", "L", "R" }.Contains(cocode))
+            {
+                // 使用指定的部門號碼進行查詢
+                var deptnos = new[] { "06100", "06200", "06300", "06400", "06500", "06600" };
+
+                foreach (var deptno in deptnos)
+                {
+                    sqla = @"
+                select :DeptNo deptno, b.coabbv as deptabbv, 
+                       :DeptNo || ' ' || b.coabbv as CombinedField, 
+                       b.coabbv as deptnamec 
+                from dcd002$master a 
+                inner join dcd001$master b on a.cocode = b.cocode 
+                where a.cocode = :CoCode and rownum = 1";
+
+                    var sqlParams = new { DeptNo = deptno, CoCode = cocode };
+                    Console.WriteLine("Executing SQL: " + sqla); // 輸出查詢語句以檢查
+                    DataTable tempDt = ee.ExecuteDataTable(sqla, sqlParams);
+                    dt.Merge(tempDt);
+                }
+            }
+            else
+            {
+                // 如果不符合指定公司別，使用常規查詢
+                sqla = @"
+                select deptno, deptabbv, 
+                       deptno || ' ' || deptabbv as CombinedField
+                from dcd002$master
+                where cocode = :CoCode and status = '1'
+                order by deptno";
+                dt = ee.ExecuteDataTable(sqla, new { CoCode = cocode });
+            }
         }
 
         return dt;
     }
+
 
     //取得內部職稱資料清單:公司別(T、Z)SQL
     public DataTable GetR2TYPE(string cocode)//改成取得A、B..

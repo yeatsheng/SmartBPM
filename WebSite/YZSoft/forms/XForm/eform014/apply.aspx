@@ -228,7 +228,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240815001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240815002"></script>
 </head>
 <body>
     <form runat="server">
@@ -280,14 +280,12 @@
                                 <%=PageLangs.Get("EForm014_Dept", "需求部門")%>
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
-                                <cc1:AutoComplete ID="atcDept" TextField="newFiled" ValueField="deptno"
+                                <cc1:AutoComplete ID="atcDept" TextField="CombinedField" ValueField="deptno"
                                     runat="server" SearchField="deptno,deptabbv,leader,leadername">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="cocode" HorizontalAlign="Center" Width="100px" Title="公司別" />
                                         <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="120px" Title="部門編號" />
                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px" Title="部門名稱" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="leader" HorizontalAlign="Center" Width="100px" Title="主管工號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="leadername" HorizontalAlign="Center" Width="100px" Title="主管名稱" />
+
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -547,8 +545,10 @@
                         </div>
                     </div>
 
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm014_AttributeTitle", "期望特質描述（依所需特質優先順位勾選3-5項）")%></h2>
-                    <div class="row TBborder">
+                    <div class="table-responsive" id="div_TraitsTZcocode" style="display: none;">
+                        <h2 class="SubTitle"><%=PageLangs.Get("EForm014_AttributeTitle", "期望特質描述（依所需特質優先順位勾選3-5項）")%></h2>
+
+                                            <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm014_CheckAttributeItemA", "思維能力")%>
                         </div>
@@ -625,6 +625,10 @@
                             </div>
                         </div>
                     </div>
+                        </div>
+
+
+
                     <br />
 
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
@@ -669,12 +673,18 @@
 			//送件前事件
 		}
 		
-            TOPCO.FnsReady.push(function () {
-                debugger;
-			//表單載入後事件
-            var bpStation = $("#hfBpStation").val();
-            var LoginUserCocode = $("#hfLoginUserCocode").val();
-                toggleJobTypeOptions(LoginUserCocode);
+        TOPCO.FnsReady.push(function () {
+            debugger;
+		//表單載入後事件
+        var bpStation = $("#hfBpStation").val();
+        var LoginUserCocode = $("#hfLoginUserCocode").val();
+            toggleJobTypeOptions(LoginUserCocode);
+            if (LoginUserCocode == "T" || LoginUserCocode == "Z") {
+                $("#div_TraitsTZcocode").show();
+
+            }
+            
+
         });
     </script>
     </form>
