@@ -292,7 +292,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20233234344433"></script>
+     <script src="../../scripts/eForm/eform175.js?202332344344433"></script>
 </head>
 <body>
     <form runat="server">
@@ -588,7 +588,7 @@
                                  <tr class="bg-white">
                                      <td>
                                           <div class="col-12 tr-box AlignL">
-                                          <label id="lblESGfarther3" runat="server" class="font-red" />
+                                          <label id="lblESGfarther3" runat="server" class="TableText font-red" />
                                           </div>
                                      </td>
                                  </tr>
@@ -844,24 +844,23 @@
             };
             
            validateMsg = {
-               NoSupplierNameValue: '<%= PageLangs.Get("eform175_validate_NoSupplierNameValue","供應商名稱為必填！") %>',
-               NoSupplierCountryValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>',
-               NoSupplierCapitalValue: '<%= PageLangs.Get("eform175_validate_NoSupplierCapitalValue","資本額為必填！") %>',
-               NoSupplierEmployeeNumberValue: '<%= PageLangs.Get("eform175_validate_NoSupplierEmployeeNumberValue","供應商員工人數為必填！") %>',
-               NoManufacturerNameValue: '<%= PageLangs.Get("eform175_validate_NoManufacturerValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>',
-               NoProductNameValue: '<%= PageLangs.Get("eform175_validate_NoProductNameValue","產品名稱為必填！") %>',
-               NoProductApplicationValue: '<%= PageLangs.Get("eform175_validate_NoProductApplicationValue","產品用途為必填！") %>',
-               NoProductFeatureValue: '<%= PageLangs.Get("eform175_validate_NoProductFeatureValue","產品特性為必填！") %>',
-               NoTargetCustomersValue: '<%= PageLangs.Get("eform175_validate_NoTargetCustomersValue","預定客戶為必填！") %>',
-               NoTradingPatternValue: '<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>',               
-               NoESGValue: '<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>',
-
-               NoEvalMemoValue: '<%= PageLangs.Get("eform175_validate_NoEvalMemoValue","評估說明為必填！") %>',
-               NoDocIDsValue: '<%= PageLangs.Get("eform175_validate_NoDocIDsValue","補充評估文件為必填！") %>',
-               NoEvalOptionValue: '<%= PageLangs.Get("eform175_validate_NoEvalOptionValue","業務單位補充作業為必填！") %>',
-               NoSupplementaryDocValue: '<%= PageLangs.Get("eform175_validate_NoSupplementaryDocValue","業務單位補充文件及說明為必填！") %>',
-               NoFileValue: '<%= PageLangs.Get("eform175_validate_NoFileValue","評鑑結果及說明為必填！") %>',
-               NoCommentValue: '<%= PageLangs.Get("eform175_validate_NoCommentValue","意見為必填！") %>',
+               NoSupplierNameValue: "<%= PageLangs.Get("eform175_validate_NoSupplierNameValue","供應商名稱為必填！") %>",
+               NoSupplierCountryValue: "<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>",
+               NoSupplierCapitalValue: "<%= PageLangs.Get("eform175_validate_NoSupplierCapitalValue","資本額為必填！") %>",
+               NoSupplierEmployeeNumberValue: "<%= PageLangs.Get("eform175_validate_NoSupplierEmployeeNumberValue","供應商員工人數為必填！") %>",
+               NoManufacturerNameValue: "<%= PageLangs.Get("eform175_validate_NoManufacturerValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>",
+               NoProductNameValue: "<%= PageLangs.Get("eform175_validate_NoProductNameValue","產品名稱為必填！") %>",
+               NoProductApplicationValue: "<%= PageLangs.Get("eform175_validate_NoProductApplicationValue","產品用途為必填！") %>",
+               NoProductFeatureValue: "<%= PageLangs.Get("eform175_validate_NoProductFeatureValue","產品特性為必填！") %>",
+               NoTargetCustomersValue: "<%= PageLangs.Get("eform175_validate_NoTargetCustomersValue","預定客戶為必填！") %>",
+               NoTradingPatternValue: "<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>",               
+               NoESGValue: "<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>",
+               NoEvalMemoValue: "<%= PageLangs.Get("eform175_validate_NoEvalMemoValue","評估說明為必填！") %>",
+               NoDocIDsValue: "<%= PageLangs.Get("eform175_validate_NoDocIDsValue","補充評估文件為必填！") %>",
+               NoEvalOptionValue: "<%= PageLangs.Get("eform175_validate_NoEvalOptionValue","業務單位補充作業為必填！") %>",
+               NoSupplementaryDocValue: "<%= PageLangs.Get("eform175_validate_NoSupplementaryDocValue","業務單位補充文件及說明為必填！") %>",
+               NoFileValue: "<%= PageLangs.Get("eform175_validate_NoFileValue","評鑑結果及說明為必填！") %>",
+               NoCommentValue: "<%= PageLangs.Get("eform175_validate_NoCommentValue","意見為必填！") %>",
            };
         </script>
     </form>
