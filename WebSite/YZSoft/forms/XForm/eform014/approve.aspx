@@ -31,12 +31,12 @@
         //InitializeLang();
         #region lbl欄位多國語
 
-        chkEducation1.Text = PageLangs.Get("EForm014_chkEducation1", "專科以下");
-        chkEducation2.Text = PageLangs.Get("EForm014_chkEducation2", "專科");
-        chkEducation3.Text = PageLangs.Get("EForm014_chkEducation3", "私立大學");
-        chkEducation4.Text = PageLangs.Get("EForm014_chkEducation4", "公立大學");
-        chkEducation5.Text = PageLangs.Get("EForm014_chkEducation5", "碩士");
-        chkEducation6.Text = PageLangs.Get("EForm014_chkEducation6", "博士");
+        //chkEducation1.Text = PageLangs.Get("EForm014_chkEducation1", "專科以下");
+        //chkEducation2.Text = PageLangs.Get("EForm014_chkEducation2", "專科");
+        //chkEducation3.Text = PageLangs.Get("EForm014_chkEducation3", "私立大學");
+        //chkEducation4.Text = PageLangs.Get("EForm014_chkEducation4", "公立大學");
+        //chkEducation5.Text = PageLangs.Get("EForm014_chkEducation5", "碩士");
+        //chkEducation6.Text = PageLangs.Get("EForm014_chkEducation6", "博士");
         chkDefectiveItem1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
         chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
         chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
@@ -114,12 +114,9 @@
         txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(masterTable);//工作內容
         txtOtherScript.XDataBind = txtOtherScript.GetBPMBindingString(masterTable);//其他條件
         ddlWorkDate.XDataBind = ddlWorkDate.GetBPMBindingString(masterTable);//希望上班日     
-        chkEducation1.XDataBind = chkEducation1.GetBPMBindingString(masterTable);//教育程度Education/EducationName
-        chkEducation2.XDataBind = chkEducation2.GetBPMBindingString(masterTable);
-        chkEducation3.XDataBind = chkEducation3.GetBPMBindingString(masterTable);
-        chkEducation4.XDataBind = chkEducation4.GetBPMBindingString(masterTable);
-        chkEducation5.XDataBind = chkEducation5.GetBPMBindingString(masterTable);
-        chkEducation6.XDataBind = chkEducation6.GetBPMBindingString(masterTable);
+        chkEducation.XDataBind = chkEducation.GetBPMBindingString(masterTable);
+        hidEducationName.XDataBind = hidEducationName.GetBPMBindingString(masterTable);//教育程度Education/EducationName
+
         ddlMajorNo1.XDataBind = ddlMajorNo1.GetBPMBindingString(masterTable);//科系
         ddlMajorNo2.XDataBind = ddlMajorNo2.GetBPMBindingString(masterTable);
         ddlMajorNo3.XDataBind = ddlMajorNo3.GetBPMBindingString(masterTable);
@@ -455,15 +452,17 @@
                             <%=PageLangs.Get("EForm014_chkEducation", "教育程度")%>
                         </div>
                     <div class="col-10 ContentB BrText AlignL">
-                        <div class="col-12 tr-box AlignL">
-                            <aspxform:XCheckBox ID="chkEducation1" runat="server" class="form-check-input" type="checkbox" checkedValue="7" />
-                            <aspxform:XCheckBox ID="chkEducation2" runat="server" type="checkbox" checkedValue="1" class="form-check-input" />
-                            <aspxform:XCheckBox ID="chkEducation3" runat="server" type="checkbox" checkedValue="2" class="form-check-input" />
-                            <aspxform:XCheckBox ID="chkEducation4" runat="server" type="checkbox" checkedValue="6" class="form-check-input" />
-                            <aspxform:XCheckBox ID="chkEducation5" runat="server" type="checkbox" checkedValue="3" class="form-check-input" />
-                            <aspxform:XCheckBox ID="chkEducation6" runat="server" type="checkbox" checkedValue="4" class="form-check-input" />
-
-                        </div>
+                        <div class="col-10 ContentB BrText AlignL">
+                        <aspxform:XTextBox ID="hidEducationName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XCheckBoxList ID="chkEducation" runat="server" RepeatDirection="Horizontal">
+                                    <asp:ListItem Text="專科以下" Value="7" />
+                                    <asp:ListItem Text="專科" Value="1" />
+                                    <asp:ListItem Text="私立大學" Value="2" />
+                                    <asp:ListItem Text="公立大學" Value="6" />
+                                    <asp:ListItem Text="碩士" Value="3" />
+                                    <asp:ListItem Text="博士" Value="4" />
+                                </aspxform:XCheckBoxList>
+                    </div>
                     </div>
                     </div>
                     <div class="row TBborder">

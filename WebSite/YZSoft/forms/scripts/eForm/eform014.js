@@ -174,6 +174,25 @@ function Item3Change(val, e, target) {
         });
     }
 }
+function EducationChange(val, e, target) {
+    //if (val.includes("2")) {
+    //    $('#txtOurSideItemDesc input').attr('disabled', false);
+    //}
+    //else {
+    //    $('#txtOurSideItemDesc input').attr('disabled', true);
+    //    $('#txtOurSideItemDesc input').val('');//清空
+    //}
+
+
+    var selectedValues = [];
+    $(target).parent().find(':checked').each(function () {
+        selectedValues.push($(this).next('label:first').html());
+    });
+    $(target).find('input').val(selectedValues.join('; '));
+    return true;
+}
+
+
 function MajorName1Change(val, e, target) {
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
