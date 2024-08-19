@@ -191,7 +191,7 @@ public class YZAuthHelper
         cookie.Expires = DateTime.Now + TimeSpan.FromDays(365);
         cookie.HttpOnly = true;
         cookie.Secure = true;
-        context.Response.SetCookie(cookie);
+        context.Response.SetCookie(cookie);        
     }
 
     public static string BPMLogoutType

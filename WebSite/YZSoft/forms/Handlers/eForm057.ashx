@@ -35,7 +35,7 @@ public class eForm057 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form057Data>();
         var cocode = formData.FRM057.CoCode;
-        var updateResult = new UpdateResult();
+        var updateResult = new eform057UpdateResult();
         var formStatus = formData.FRM057.DestinationUserA.Split(';').Last() == LoginUser.UserID ? "P" : "N";
         //更新到考核資料表dmb005
         using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
@@ -78,7 +78,7 @@ public class eForm057 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form057Data>();
         var cocode = formData.FRM057.CoCode;
-        var updateResult = new UpdateResult();
+        var updateResult = new eform057UpdateResult();
         //更新到考核資料表dmb005
         using (var ee = _frmSrv.GetExecutionEngineByCococde(cocode))
         {
@@ -138,7 +138,7 @@ public class eForm057 : YZServiceHandler
 
     }
 }
-public class UpdateResult
+class eform057UpdateResult
 {
     public bool updateDMB005Result { get; set; }
     public bool updateFiledFormStatusResult { get; set; }

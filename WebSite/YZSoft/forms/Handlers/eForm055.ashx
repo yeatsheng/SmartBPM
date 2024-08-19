@@ -136,7 +136,7 @@ public class eForm055 : YZServiceHandler
 
     }
 }
-public class UpdateResult
+class UpdateResult
 {
     public bool updateDMB005Result { get; set; }
     public bool updateFiledFormStatusResult { get; set; }
