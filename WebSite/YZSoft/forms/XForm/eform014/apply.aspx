@@ -27,16 +27,19 @@
 
         var cocode = LoginUser.CoCode;
         hfLoginUserCocode.Value = cocode;
+        if (cocode == "T" || cocode == "Z")
+        {
+            chkEducation.Visible = false;
+            ddlEducation.Visible = true;
+        }
+        else { 
+            chkEducation.Visible = true;
+            ddlEducation.Visible = false;
+        }
         // 多國語處理
         //InitializeLang();
         #region lbl欄位多國語
 
-        //chkEducation1.Text = PageLangs.Get("EForm014_chkEducation1", "專科以下");
-        //chkEducation2.Text = PageLangs.Get("EForm014_chkEducation2", "專科");
-        //chkEducation3.Text = PageLangs.Get("EForm014_chkEducation3", "私立大學");
-        //chkEducation4.Text = PageLangs.Get("EForm014_chkEducation4", "公立大學");
-        //chkEducation5.Text = PageLangs.Get("EForm014_chkEducation5", "碩士");
-        //chkEducation6.Text = PageLangs.Get("EForm014_chkEducation6", "博士");
         chkDefectiveItem1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
         chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
         chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
@@ -92,6 +95,7 @@
 
         #region BPM綁定主表資料欄位
         ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
+        hidJobTypeName.XDataBind = hidJobTypeName.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
         txtLeaveEmpName.XDataBind = txtLeaveEmpName.GetBPMBindingString(masterTable);//遞補離職同仁
         rblItem1Id.XDataBind = rblItem1Id.GetBPMBindingString(masterTable);
@@ -113,22 +117,22 @@
         txtJobScript.XDataBind = txtJobScript.GetBPMBindingString(masterTable);//工作內容
         txtOtherScript.XDataBind = txtOtherScript.GetBPMBindingString(masterTable);//其他條件
         ddlWorkDate.XDataBind = ddlWorkDate.GetBPMBindingString(masterTable);//希望上班日
+        hidWorkDateName.XDataBind = hidWorkDateName.GetBPMBindingString(masterTable);
         chkEducation.XDataBind = chkEducation.GetBPMBindingString(masterTable);
+        ddlEducation.XDataBind = ddlEducation.GetBPMBindingString(masterTable);
         hidEducationName.XDataBind = hidEducationName.GetBPMBindingString(masterTable);
-        //chkEducation1.XDataBind = chkEducation1.GetBPMBindingString(masterTable);//教育程度Education/EducationName
-        //chkEducation2.XDataBind = chkEducation2.GetBPMBindingString(masterTable);
-        //chkEducation3.XDataBind = chkEducation3.GetBPMBindingString(masterTable);
-        //chkEducation4.XDataBind = chkEducation4.GetBPMBindingString(masterTable);
-        //chkEducation5.XDataBind = chkEducation5.GetBPMBindingString(masterTable);
-        //chkEducation6.XDataBind = chkEducation6.GetBPMBindingString(masterTable);
+        ddlEducation.XDataBind = ddlEducation.GetBPMBindingString(masterTable);
+
         ddlMajorNo1.XDataBind = ddlMajorNo1.GetBPMBindingString(masterTable);//科系
         ddlMajorNo2.XDataBind = ddlMajorNo2.GetBPMBindingString(masterTable);
         ddlMajorNo3.XDataBind = ddlMajorNo3.GetBPMBindingString(masterTable);
         hidMajorName1.XDataBind = hidMajorName1.GetBPMBindingString(masterTable);
         hidMajorName2.XDataBind = hidMajorName2.GetBPMBindingString(masterTable);
         hidMajorName3.XDataBind = hidMajorName3.GetBPMBindingString(masterTable);
-        ddlEnglish.XDataBind = ddlEnglish.GetBPMBindingString(masterTable);//英文
-        ddlJapanese.XDataBind = ddlJapanese.GetBPMBindingString(masterTable);
+        ddlEnglishID.XDataBind = ddlEnglishID.GetBPMBindingString(masterTable);//英文
+        hidEnglish.XDataBind = hidEnglish.GetBPMBindingString(masterTable);
+        ddlJapaneseID.XDataBind = ddlJapaneseID.GetBPMBindingString(masterTable);
+        hidJapanese.XDataBind = hidJapanese.GetBPMBindingString(masterTable);
         ddlOthers.XDataBind = ddlOthers.GetBPMBindingString(masterTable);
         txtCertificate.XDataBind = txtCertificate.GetBPMBindingString(masterTable);//證照需求
         txtComputeSkill.XDataBind = txtComputeSkill.GetBPMBindingString(masterTable);//電腦技能
@@ -171,18 +175,20 @@
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
 
         #endregion
-        ddlJobType.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+        hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
         rblItem1Id.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1Id.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
+        hidWorkDateName.HiddenExpress = string.Format("javascript('ddlWorkDateChange',{0})", ddlWorkDate.XDataBind);
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
         //hidDutyScript.HiddenExpress = string.Format("javascript('Category1214',{0})", ddlDutyScriptId.XDataBind);
         hidEducationName.HiddenExpress = string.Format("javascript('EducationChange',{0})", chkEducation.XDataBind);
+        hidEducationName.HiddenExpress = string.Format("javascript('ddlEducationChange',{0})", ddlEducation.XDataBind);
         hidMajorName1.HiddenExpress = string.Format("javascript('MajorName1Change',{0})", ddlMajorNo1.XDataBind);
         hidMajorName2.HiddenExpress = string.Format("javascript('MajorName2Change',{0})", ddlMajorNo2.XDataBind);
         hidMajorName3.HiddenExpress = string.Format("javascript('MajorName3Change',{0})", ddlMajorNo3.XDataBind);
-
-
+        hidEnglish.HiddenExpress = string.Format("javascript('ddlEnglishIDChange',{0})", ddlEnglishID.XDataBind);
+        hidJapanese.HiddenExpress = string.Format("javascript('ddlJapaneseIDChange',{0})", ddlJapaneseID.XDataBind);
         Bind(srv);
     }
     /// <summary>
@@ -238,7 +244,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240817001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240817004"></script>
 </head>
 <body>
     <form runat="server">
@@ -266,6 +272,7 @@
                             <%=PageLangs.Get("EForm014_JobType", "職務類別")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
+                            
                             <aspxform:XDropDownList ID="ddlJobType" runat="server">
                                 <asp:ListItem Value="0" Text=""></asp:ListItem>
                                 <asp:ListItem Value="A" Text="A.管理類"></asp:ListItem>
@@ -281,6 +288,7 @@
                                 <asp:ListItem Value="05" Text="管理職"></asp:ListItem>
                                 <asp:ListItem Value="06" Text="關係企業"></asp:ListItem>
                             </aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidJobTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                      </div>
                      
@@ -439,6 +447,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <div class="col-10 ContentA AlignL">
+                                <aspxform:XTextBox ID="hidWorkDateName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XDropDownList ID="ddlWorkDate" runat="server">
                                 <asp:ListItem Value="1" Text="不限"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="即時"></asp:ListItem>
@@ -465,6 +474,13 @@
                                     <asp:ListItem Text="碩士" Value="3" />
                                     <asp:ListItem Text="博士" Value="4" />
                                 </aspxform:XCheckBoxList>
+                        <aspxform:XDropDownList ID="ddlEducation" runat="server" CssClass="w-100">
+                                        <asp:ListItem Value="1" Text="研究所"></asp:ListItem>
+                                        <asp:ListItem Value="2" Text="大學"></asp:ListItem>
+                                        <asp:ListItem Value="3" Text="專科"></asp:ListItem>
+                                        <asp:ListItem Value="4" Text="高中職"></asp:ListItem>
+                                        <asp:ListItem Value="5" Text="不拘"></asp:ListItem>
+                                  </aspxform:XDropDownList>
                     </div>
                     </div>
                     <div class="row TBborder">
@@ -496,7 +512,8 @@
                         <div class="col-10 ContentB">
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="英文"></aspxform:XLabel>
-                                    <aspxform:XDropDownList ID="ddlEnglish" runat="server">
+                                <aspxform:XTextBox ID="hidEnglish" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XDropDownList ID="ddlEnglishID" runat="server">
                                         <asp:ListItem Value="4" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="1" Text="精通"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="中等"></asp:ListItem>
@@ -505,7 +522,8 @@
                             </div>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel6" runat="server" Text="日文"></aspxform:XLabel>
-                            <aspxform:XDropDownList ID="ddlJapanese" runat="server">
+                                <aspxform:XTextBox ID="hidJapanese" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlJapaneseID" runat="server">
                                         <asp:ListItem Value="4" Text="不需要"></asp:ListItem>
                                         <asp:ListItem Value="1" Text="精通"></asp:ListItem>
                                         <asp:ListItem Value="2" Text="中等"></asp:ListItem>

@@ -92,8 +92,8 @@ function JobTypeChange(val, e, target) { //職務類別
     var LoginUserCocode = $("#hfLoginUserCocode").val();
     let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal + '&CoCode=' + LoginUserCocode);
 
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return false;
+    $(target).find('input').val($('#ddlJobType select option:selected').text());
+    return true;
 }
 
 function Item1IdChange(val, e, target) {
@@ -191,21 +191,43 @@ function EducationChange(val, e, target) {
     $(target).find('input').val(selectedValues.join('; '));
     return true;
 }
+function ddlEducationChange(val, e, target) {
 
+    $(target).find('input').val($('#ddlEducation select option:selected').text());
+    return true;
+}
+
+function ddlWorkDateChange(val, e, target) {
+
+    $(target).find('input').val($('#ddlWorkDate select option:selected').text());
+    return true;
+}
 
 function MajorName1Change(val, e, target) {
 
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    $(target).find('input').val($('#ddlMajorNo1 select option:selected').text());
     return true;
 }
 function MajorName2Change(val, e, target) {
 
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    //$(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    $(target).find('input').val($('#ddlMajorNo2 select option:selected').text());
     return true;
 }
 function MajorName3Change(val, e, target) {
 
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    $(target).find('input').val($('#ddlMajorNo3 select option:selected').text());
+    return true;
+}
+function ddlEnglishIDChange(val, e, target) {
+
+    $(target).find('input').val($('#ddlEnglishID select option:selected').text());
+    return true;
+}
+function ddlJapaneseIDChange(val, e, target) {
+
+    $(target).find('input').val($('#ddlJapaneseID select option:selected').text());
     return true;
 }
 function validation(data) { //必填欄位控卡
