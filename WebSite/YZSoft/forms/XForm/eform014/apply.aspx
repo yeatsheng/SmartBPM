@@ -98,7 +98,7 @@
         hidJobTypeName.XDataBind = hidJobTypeName.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
         txtLeaveEmpName.XDataBind = txtLeaveEmpName.GetBPMBindingString(masterTable);//遞補離職同仁
-        rblItem1Id.XDataBind = rblItem1Id.GetBPMBindingString(masterTable);
+        rblItem1.XDataBind = rblItem1.GetBPMBindingString(masterTable);
         txtJobAddress.XDataBind = txtJobAddress.GetBPMBindingString(masterTable);//工作地點
         txtAgeS.XDataBind = txtAgeS.GetBPMBindingString(masterTable);
         txtAgeE.XDataBind = txtAgeE.GetBPMBindingString(masterTable);
@@ -169,14 +169,16 @@
         chkAttributeItem22.XDataBind = chkAttributeItem22.GetBPMBindingString(masterTable);
         chkAttributeItem23.XDataBind = chkAttributeItem23.GetBPMBindingString(masterTable);
 
-        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
+        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
-
+        ddlDutyNo.XDataBind = ddlDutyNo.GetBPMBindingString(masterTable);
+        hidDutyScript.XDataBind = hidDutyScript.GetBPMBindingString(masterTable);
         #endregion
         hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
-        rblItem1Id.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1Id.XDataBind);
+        hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
+        rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
         hidWorkDateName.HiddenExpress = string.Format("javascript('ddlWorkDateChange',{0})", ddlWorkDate.XDataBind);
@@ -326,7 +328,7 @@
                             <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
-                             <aspxform:XDropDownList ID="ddlDutyNo" runat="server" onchange="ddlDutyNoChange(this)" DataTextField="DutyName" DataValueField="DutyName"></aspxform:XDropDownList>
+                             <aspxform:XDropDownList ID="ddlDutyNo" runat="server" DataTextField="DutyName" DataValueField="DutyName"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidDutyScript" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                          </div>
                      </div>
@@ -337,7 +339,7 @@
                          <div class="col-10 ContentB">
                              <aspxform:XTextBox ID="txtNeedQty" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
                                  <aspxform:XLabel ID="XLabel31" runat="server" Text="人"></aspxform:XLabel>        
-                             <aspxform:XRadioButtonList ID="rblItem1Id" runat="server" RepeatDirection="Horizontal">
+                             <aspxform:XRadioButtonList ID="rblItem1" runat="server" RepeatDirection="Horizontal">
                                     <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>

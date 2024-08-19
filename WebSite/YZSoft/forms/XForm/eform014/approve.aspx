@@ -100,7 +100,7 @@
         //ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
         txtLeaveEmpName.XDataBind = txtLeaveEmpName.GetBPMBindingString(masterTable);//遞補離職同仁
-        rblItem1Id.XDataBind = rblItem1Id.GetBPMBindingString(masterTable);
+        rblItem1.XDataBind = rblItem1.GetBPMBindingString(masterTable);
         lblJobAddress.XDataBind = lblJobAddress.GetBPMBindingString(masterTable);//工作地點
         lblAgeS.XDataBind = lblAgeS.GetBPMBindingString(masterTable);
         lblAgeE.XDataBind = lblAgeE.GetBPMBindingString(masterTable);
@@ -129,7 +129,7 @@
         lblMajorName3.XDataBind = lblMajorName3.GetBPMBindingString(masterTable);
         lblEnglish.XDataBind = lblEnglish.GetBPMBindingString(masterTable);//英文
         lblJapanese.XDataBind = lblJapanese.GetBPMBindingString(masterTable);
-        ddlOthers.XDataBind = ddlOthers.GetBPMBindingString(masterTable);
+        lblOthers.XDataBind = lblOthers.GetBPMBindingString(masterTable);
         uctCertificate.XDataBind = uctCertificate.GetBPMBindingString(masterTable);//證照需求
         uctComputeSkill.XDataBind = uctComputeSkill.GetBPMBindingString(masterTable);//電腦技能
         rblItem3.XDataBind = rblItem3.GetBPMBindingString(masterTable);//是否接受身心障礙者
@@ -165,14 +165,15 @@
         chkAttributeItem22.XDataBind = chkAttributeItem22.GetBPMBindingString(masterTable);
         chkAttributeItem23.XDataBind = chkAttributeItem23.GetBPMBindingString(masterTable);
 
-        atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
-        atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
+        //atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
+        //atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
+        lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
 
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
 
         #endregion
-        rblItem1Id.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1Id.XDataBind);
+        rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
@@ -186,8 +187,8 @@
     private void Bind(FRM014Service srv)
     {
 
-        atcDept.DataSource = srv.GetDeptData(LoginUser.CoCode);
-        atcDept.DataBind();
+        //atcDept.DataSource = srv.GetDeptData(LoginUser.CoCode);
+        //atcDept.DataBind();
         //ddlMajorNo1.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
         //ddlMajorNo1.DataBind();
         //ddlMajorNo2.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
@@ -270,14 +271,9 @@
                                 <%=PageLangs.Get("EForm014_Dept", "需求部門")%>
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
-                                <cc1:AutoComplete ID="atcDept" TextField="CombinedField" ValueField="deptno"
-                                    runat="server" SearchField="deptno,deptabbv,leader,leadername" Enabled="false">
-                                    <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="120px" Title="部門編號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px" Title="部門名稱" />
+                                <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
 
-                                    </Columns>
-                                </cc1:AutoComplete>
+
                                 <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -308,11 +304,11 @@
                          <div class="col-10 ContentB">
                              <aspxform:XTextBox ID="txtNeedQty" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
                                  <aspxform:XLabel ID="XLabel31" runat="server" Text="人"></aspxform:XLabel>        
-                             <aspxform:XRadioButtonList ID="rblItem1Id" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                             <aspxform:XRadioButtonList ID="rblItem1" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                     <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
                             <div Style="display: none">
                                    <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
             </div>
@@ -372,8 +368,10 @@
                                     <asp:ListItem Value="1" id="rblItem2_1" type="radio" name="Item2IdOptions" Text="無經驗可" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblItem2_2" type="radio" name="Item2IdOptions" Text="需相關經驗"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="txtExperience" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-50" Enabled="false"></aspxform:XTextBox>
-                            <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
+                                 <%--<aspxform:XLabel ID="lblExperience" runat="server"></aspxform:XLabel>--%>
+
+                            <aspxform:XLabel ID="txtExperience" runat="server" ></aspxform:XLabel>
+                                 <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
                              <div class="col-12 tr-box AlignL">
                                  <aspxform:XLabel ID="XLabel9" runat="server" Text="相關工作經驗說明："></aspxform:XLabel>
@@ -480,7 +478,7 @@
                                 </div>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel7" runat="server" Text="其他"></aspxform:XLabel>
-                                <aspxform:XTextBox ID="ddlOthers" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblOthers" runat="server" ></aspxform:XLabel>
                                 </div>
                         </div>
                     </div>
