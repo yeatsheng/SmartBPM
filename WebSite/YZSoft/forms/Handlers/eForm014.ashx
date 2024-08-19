@@ -39,7 +39,25 @@ public class eForm014 : YZServiceHandler
         _frmSrv = new FRM014Service(_dbSrv);
         _processSrv = new ProcessService();
     }
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form014Data>();
+        //var hiredate = formData.FRM147.HireDate;
 
+        return new RespData
+        {
+            success = true,
+            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+            DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
+        };
+    }
+    class RespData
+    {
+        public bool success { get; set; }
+        public string DestinationUserA { get; set; }
+        public string DestinationUserE { get; set; }
+    }
     public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
     {
 

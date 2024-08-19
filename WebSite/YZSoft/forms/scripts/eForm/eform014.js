@@ -8,13 +8,24 @@ $(document).ready(function () {
 
 
 function applyDoTransaction(data) {
-
+    debugger;
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
 
 
 
     if (!validation(data)) return false;
+
+    //塞資料
+    var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
+    var frm014 = data['FormData']['FRM014'];
+    //TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
+    //TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
+    TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
+    var Marketing = "Marketing_ContactPerson";
+    var Photography = "Photography_ContactPerson";
+
+
 
     return true;
 }
@@ -163,47 +174,91 @@ function Item3Change(val, e, target) {
         });
     }
 }
-function ddlDutyNoChange(obj) {
+function MajorName1Change(val, e, target) {
 
-    //var grid = agent.findGridFromTableName('', 'FRM147_D1');//取得BPM明細物件
-    //var $btn = $(obj);//取得所點選的物件
-    //var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
-
-    //// 獲取點選行的 ddlCategoryID 的值
-    //var ddlCategoryId = $btn.parent().parent().find('[id$="ddlCategoryId"] select').val();
-
-    //// 做一些處理，例如根據 ddlCategoryId 重新撈取 ddlRequiredType 的資料
-    //if (ddlCategoryId) {
-    //    // 使用 AJAX 或其他方式重新撈取 ddlRequiredType 的資料
-    //    let options = TOPCO.ajax('../../Handlers/eForm147.ashx?method=GetFormNeedIdValCache&&newcocode=' + ddlCategoryId);
-
-    //    // 更新 ddlRequiredType 的選項
-    //    var ddlRequiredTypeId = $btn.parent().parent().find('[id$="ddlRequiredTypeId"] select');
-    //    ddlRequiredTypeId.empty();
-    //    ddlRequiredTypeId.append($('<option>').val('').text(''));
-    //    for (var i = 0; i < options.length; i++) {
-    //        ddlRequiredTypeId.append($('<option>').val(options[i].RequiredTypeId).text(options[i].RequiredName));
-    //    }
-    //}
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
 }
+function MajorName2Change(val, e, target) {
 
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+function MajorName3Change(val, e, target) {
 
-
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
 function validation(data) { //必填欄位控卡
     var msg = '';
     var frm014 = data['FormData']['FRM014'];
 
-    if (frm014['DutyDate'] == '') { 
-        msg += (validateMsg['dtpDutyDateValue'] + '\n');
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
+    var cocodeVal = APP_EFORM_COMMON.Cocode;
+
+    if (frm014['JobType'] == '0') {
+        msg += (validateMsg['ddlJobTypeValue'] + '\n');
         result = false;
     }
-    if (frm014['DutyArea'] == '0') { //value是0 ，未選區域
-        msg += (validateMsg['ddlDutyAreaValue'] + '\n');
+    if (frm014['Dept'] == '0') {
+        msg += (validateMsg['atcDeptValue'] + '\n');
         result = false;
     }
-    if (frm014['ODEmpNo'] == '') { //值星主管
-        msg += (validateMsg['atcODValue'] + '\n');
+    if (frm014['ExtDutyScript'] == '') {
+        msg += (validateMsg['txtExtDutyScriptValue'] + '\n');
         result = false;
+    }
+    if (frm014['DutyNo'] == '') {
+        msg += (validateMsg['ddlDutyNoValue'] + '\n');
+        result = false;
+    }
+    if (frm014['NeedQty'] == '') {
+        msg += (validateMsg['txtNeedQtyValue'] + '\n');
+        result = false;
+    }
+    if (frm014['Item1Id'] == '') {
+        msg += (validateMsg['rblItem1IdValue'] + '\n');
+        result = false;
+    }
+    if (frm014['JobAddress'] == '') {
+        msg += (validateMsg['txtJobAddressValue'] + '\n');
+        result = false;
+    }
+    if (frm014['JobScript'] == '') {
+        msg += (validateMsg['txtJobScriptValue'] + '\n');
+        result = false;
+    }
+    if (frm014['Item3'] == '') {
+        msg += (validateMsg['rblItem3Value'] + '\n');
+        result = false;
+    }
+
+    debugger;
+    if (cocodeVal == "T" || cocodeVal == "Z") {
+        var checkboxIds = [
+            frm014['AttributeItem1'], frm014['AttributeItem2'], frm014['AttributeItem3'], frm014['AttributeItem4'],
+            frm014['AttributeItem5'], frm014['AttributeItem6'], frm014['AttributeItem7'],
+            frm014['AttributeItem8'], frm014['AttributeItem9'], frm014['AttributeItem10'], frm014['AttributeItem11'],
+            frm014['AttributeItem12'], frm014['AttributeItem13'], frm014['AttributeItem14'], frm014['AttributeItem15'],
+            frm014['AttributeItem16'], frm014['AttributeItem17'], frm014['AttributeItem18'], frm014['AttributeItem19'],
+            frm014['AttributeItem20'], frm014['AttributeItem21'], frm014['AttributeItem22'], frm014['AttributeItem23'],
+
+        ];
+        var oneChecked = false;
+
+        // 檢查是否至少有一個 checkbox 的值為 1
+        for (var i = 0; i < checkboxIds.length; i++) {
+            if (checkboxIds[i] == 1) {
+                oneChecked = true;
+                break;
+            }
+        }
+
+        // 如果沒有選中任何一個，設定結果為 false 並顯示錯誤訊息
+        if (!oneChecked) {
+            msg += (validateMsg['chkAttributeItemValue'] + '\n');
+            result = false;
+        }
     }
     
 
@@ -211,7 +266,7 @@ function validation(data) { //必填欄位控卡
 
     return msg == '';
 
-   
+
 }
 
 function setValue() {//寫入db

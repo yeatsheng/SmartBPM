@@ -220,7 +220,38 @@ order by duty_type,dutyno
     //095
 
 
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form014Data formData)
+    {
+        var bpChainId = "supers-6";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
 
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+    /// <summary>
+    /// 取得高階主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationE(Form014Data formData)
+    {
+        var bpChainId = "supers-6";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
     /// <summary>
     /// 取得所有會簽人員資料
     /// </summary>
@@ -228,7 +259,7 @@ order by duty_type,dutyno
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationH(Form012Data formData)
+    public string GetAllUsersInStationD(Form014Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
 

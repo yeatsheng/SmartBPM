@@ -122,6 +122,9 @@
         ddlMajorNo1.XDataBind = ddlMajorNo1.GetBPMBindingString(masterTable);//科系
         ddlMajorNo2.XDataBind = ddlMajorNo2.GetBPMBindingString(masterTable);
         ddlMajorNo3.XDataBind = ddlMajorNo3.GetBPMBindingString(masterTable);
+        hidMajorName1.XDataBind = hidMajorName1.GetBPMBindingString(masterTable);
+        hidMajorName2.XDataBind = hidMajorName2.GetBPMBindingString(masterTable);
+        hidMajorName3.XDataBind = hidMajorName3.GetBPMBindingString(masterTable);
         ddlEnglish.XDataBind = ddlEnglish.GetBPMBindingString(masterTable);//英文
         ddlJapanese.XDataBind = ddlJapanese.GetBPMBindingString(masterTable);
         ddlOthers.XDataBind = ddlOthers.GetBPMBindingString(masterTable);
@@ -172,6 +175,10 @@
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
         //hidDutyScript.HiddenExpress = string.Format("javascript('Category1214',{0})", ddlDutyScriptId.XDataBind);
+        hidMajorName1.HiddenExpress = string.Format("javascript('MajorName1Change',{0})", ddlMajorNo1.XDataBind);
+        hidMajorName2.HiddenExpress = string.Format("javascript('MajorName2Change',{0})", ddlMajorNo2.XDataBind);
+        hidMajorName3.HiddenExpress = string.Format("javascript('MajorName3Change',{0})", ddlMajorNo3.XDataBind);
+
 
         Bind(srv);
     }
@@ -228,7 +235,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240815002"></script>
+    <script src="../../scripts/eForm/eform014.js?20240816001"></script>
 </head>
 <body>
     <form runat="server">
@@ -470,9 +477,12 @@
                         </div>
                             <div class="col-12 ContentB ">
                             <aspxform:XDropDownList ID="ddlMajorNo1" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="ddlMajorNo2" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
-                            <aspxform:XDropDownList ID="ddlMajorNo3" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
-                        </div>
+                            <aspxform:XTextBox ID="hidMajorName1" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                <aspxform:XDropDownList ID="ddlMajorNo2" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidMajorName2" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                <aspxform:XDropDownList ID="ddlMajorNo3" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                        <aspxform:XTextBox ID="hidMajorName3" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                            </div>
                             </div>
                         
                     </div>
@@ -667,10 +677,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data)
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data)
 		}
 		
         TOPCO.FnsReady.push(function () {
@@ -684,9 +696,24 @@
 
             }
             
-
         });
+		validateMsg = {
+                ddlJobTypeValue: '<%= PageLangs.Get("eform014_JobTypeValue","職務類別必填") %>',
+            atcDeptValue: '<%= PageLangs.Get("eform014_DeptValue","需求部門必填") %>',
+            txtExtDutyScriptValue: '<%= PageLangs.Get("eform014_ExtDutyScriptValue","對外職務名稱必填") %>',
+            ddlDutyNoValue: '<%= PageLangs.Get("eform014_DutyNoValue","內部職稱必填") %>',
+            txtNeedQtyValue: '<%= PageLangs.Get("eform014_NeedQtyValue","需求人數必填") %>',
+            rblItem1IdValue: '<%= PageLangs.Get("eform014_Item1IdValue"," 請選擇新增職缺或遞補離職同仁") %>',
+            txtJobAddressValue: '<%= PageLangs.Get("eform014_JobAddressValue","工作地點必填") %>',
+            txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
+            rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
+
+            chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
+
+                
+        };
     </script>
     </form>
 </body>
 </html>
+
