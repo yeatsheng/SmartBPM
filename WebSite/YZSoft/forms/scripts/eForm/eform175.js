@@ -400,7 +400,37 @@ function ApplyShowUI() {
     }
     $('#divCoSign_ucSelectCoSign2').parent().parent().find('div.Title').text($('#hidCoSignValue2').val());
     $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
-  
+
+    //補充評估文件 載入勾選
+    var DocIDsItem = $("tr[name='DocIDsItem']");
+    var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');
+    if (DocIDsArray != "") {
+        for (var j = 0; j < DocIDsItem.length; j++) {//勾選選取項目
+            for (var i = 0; i < DocIDsArray.length; i++) {
+                if (DocIDsItem.find('input')[j].value == DocIDsArray[i]) {
+                    DocIDsItem.find('input')[j].checked = true;
+                    break;
+                }
+            }
+        }
+    }
+    var EvalOption = $("#hidEvalOption input").val();
+    if (EvalOption != "") {
+        $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
+    }
+
+    var ESGFile = $("#hidESGFile input").val();
+    if (ESGFile != "") {
+        $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
+    }
+    var VerificationFile = $("#hidVerificationFile input").val();
+    if (VerificationFile != "") {
+        $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
+    }
+    var BusinessType = $("#hidBusinessType input").val();
+    if (BusinessType != "") {
+        $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
+    }
 }
 function ApproveShowUI() {
     debugger;
@@ -531,30 +561,29 @@ function ShowStage3(Case) {
         $("input[name='rdoEvalOption1']").attr('disabled', true);
         $('#divCoSign_ucSelectCoSign2').find('textarea').attr('disabled', true);
     }
+    //業務單位補充作業 載入勾選
+    var EvalOption = $("#hidEvalOption input").val();
+    if (EvalOption != "") {
+        $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
+    }
+
+    //補充評估文件 載入勾選
+    var DocIDsItem = $("tr[name='DocIDsItem']");
+    var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');
+    if (DocIDsArray != "") {
+        for (var j = 0; j < DocIDsItem.length; j++) {//勾選選取項目
+            for (var i = 0; i < DocIDsArray.length; i++) {
+                if (DocIDsItem.find('input')[j].value == DocIDsArray[i]) {
+                    DocIDsItem.find('input')[j].checked = true;
+                    break;
+                }
+            }
+        }
+    }
     if (Case < 'D' && Case != '') {
         $("div[name='Stage3_2']").hide(); 
     }
     else {// >=D
-        //業務單位補充作業 載入勾選
-        var EvalOption = $("#hidEvalOption input").val();
-        if (EvalOption != "") {
-            $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
-        }    
-       
-        //補充評估文件 載入勾選
-        var DocIDsItem = $("tr[name='DocIDsItem']");
-        var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');
-        if (DocIDsArray != "") {
-            for (var j = 0; j < DocIDsItem.length; j++) {//勾選選取項目
-                for (var i = 0; i < DocIDsArray.length; i++) {
-                    if (DocIDsItem.find('input')[j].value == DocIDsArray[i]) {
-                        DocIDsItem.find('input')[j].checked = true;
-                        break;
-                    }
-                }
-            }
-        }
-
         if (Case == 'D') {
 
             $("span[name='Stage3_Star']").each(function () {
@@ -673,15 +702,15 @@ function ShowStage5(Case) {
 
             var ESGFile = $("#hidESGFile input").val();
             if (ESGFile != "") {
-                $("input[name='rdoEvalOption" + ESGFile + "']").prop('checked', true);
+                $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
             }
             var VerificationFile = $("#hidVerificationFile input").val();
             if (VerificationFile != "") {
-                $("input[name='rdoEvalOption" + VerificationFile + "']").prop('checked', true);
+                $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
             }
             var BusinessType = $("#hidBusinessType input").val();
             if (BusinessType != "") {
-                $("input[name='rdoEvalOption" + BusinessType + "']").prop('checked', true);
+                $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
             }
         }
         else {
@@ -766,6 +795,7 @@ function TradePatternOptionChange(val, str, el) {
 }
 function TradeOnceOptionChange(val, str, el) {
     debugger;
+    $("#hidTradeOnceOption input").val('');
     $("#TradeOnceText").addClass("d-none");
     $("#TradeOnceFarther").addClass("d-none");
     if (val.indexOf('N') >= 0) {
@@ -868,7 +898,9 @@ function atcSalesValueChange(e, row, text) {
 //區塊3
 function EvalOptionChange(val, str, el) {
     debugger;
-   
+    if (val == '') {
+        $("#hidEvalOption input").val('');
+    }
     for (var i = 0; i < 2; i++) {
         if (val.indexOf(i.toString()) >= 0) { 
             $("input[name='rdoEvalOption" + ((i + 1) % 2).toString() + "']").prop('checked', false);
@@ -879,6 +911,8 @@ function EvalOptionChange(val, str, el) {
 //區塊5
 function ESGTextChange(val, str, el) {
     debugger;
+    $("#hidESGFile input").val('');
+    
     for (var i = 1; i <= 5; i++) {
         $("input[name='rdoESGText" + i.toString() + "']").prop('checked', false);
         if (val.indexOf(i.toString()) >= 0) {
@@ -889,8 +923,10 @@ function ESGTextChange(val, str, el) {
 }
 function VerificationTextChange(val, str, el) {
     debugger;
+    
     if (val == "") {
         $("#txtVerificationRemark").hide();
+        $("#hidVerificationFile input").val('');
         return;
     }
     for (var i = 1; i <= 4; i++) {
@@ -911,8 +947,10 @@ function VerificationTextChange(val, str, el) {
 
 function BusinessTypeChange(val, str, el) {
     debugger;
+    
     if (val == "") {
         $("#txtBusinessTypeRemark").hide();
+       $("#hidBusinessType input").val('');
         return;
     }
     for (var i = 1; i <= 4; i++) {

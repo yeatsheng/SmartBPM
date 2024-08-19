@@ -158,7 +158,45 @@
         //--ESG永續作業
         hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
         #endregion
+        #region 階段3
+        txtEvalMemo.XDataBind = txtEvalMemo.GetBPMBindingString(masterTable);
+        
+        hidDocIDs.XDataBind = hidDocIDs.GetBPMBindingString(masterTable);
+        rdoEvalOption0.XDataBind = rdoEvalOption0.GetBPMBindingString(masterTable);
+        rdoEvalOption1.XDataBind = rdoEvalOption1.GetBPMBindingString(masterTable);
+        hidEvalOption.XDataBind = hidEvalOption.GetBPMBindingString(masterTable);
+        #endregion
+        #region 階段4
+        txtSupplementaryDoc.XDataBind = txtSupplementaryDoc.GetBPMBindingString(masterTable);
 
+        #endregion
+        #region 階段5
+        //--ESG文件
+        rdoESGText1.XDataBind = rdoESGText1.GetBPMBindingString(masterTable);
+        rdoESGText2.XDataBind = rdoESGText2.GetBPMBindingString(masterTable);
+        rdoESGText3.XDataBind = rdoESGText3.GetBPMBindingString(masterTable);
+        rdoESGText4.XDataBind = rdoESGText4.GetBPMBindingString(masterTable);
+        rdoESGText5.XDataBind = rdoESGText5.GetBPMBindingString(masterTable);
+        hidESGFile.XDataBind = hidESGFile.GetBPMBindingString(masterTable);
+        //--驗證文件
+        rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
+        rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
+        rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
+        rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
+        hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
+        txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
+        // lblVerificationRemark.XDataBind = lblVerificationRemark.GetBPMBindingString(masterTable);
+        //--營業型態
+        rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
+        rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
+        rdoBusinessType3.XDataBind = rdoBusinessType3.GetBPMBindingString(masterTable);
+        rdoBusinessType4.XDataBind = rdoBusinessType4.GetBPMBindingString(masterTable);
+        hidBusinessType.XDataBind = hidBusinessType.GetBPMBindingString(masterTable);
+        txtBusinessTypeRemark.XDataBind = txtBusinessTypeRemark.GetBPMBindingString(masterTable);
+        //lblBusinessTypeRemark.XDataBind = lblBusinessTypeRemark.GetBPMBindingString(masterTable);
+        //--補充說明
+        txtAdditionalRemark.XDataBind = txtAdditionalRemark.GetBPMBindingString(masterTable);
+        #endregion
         ////偵測動作
         #region 階段1(發起人)
         //--評鑑類型
@@ -228,7 +266,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20243343"></script>
+    <script src="../../scripts/eForm/eform175.js?20244334333343"></script>
 </head>
 <body>
     <form runat="server">
@@ -533,7 +571,7 @@
                                 <tbody>
                                     <asp:Repeater ID="rptDocIDsItem" runat="server">
                                         <ItemTemplate>
-                                            <tr class="bg-white">
+                                            <tr class="bg-white" name="DocIDsItem">
                                                 <td>
                                                     <div class="col-12 tr-box AlignL">
                                                         <input type="checkbox" id="chkDocIDs<%# Container.ItemIndex %>" name="chkDocIDsItem" value="<%#Eval("DocID") %>" disabled />
@@ -543,6 +581,7 @@
                                             </tr>
                                         </ItemTemplate>
                                     </asp:Repeater>
+                                     <aspxform:XTextBox ID="hidDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox> 
                                 </tbody>
                             </table>
 
@@ -564,7 +603,8 @@
                                             <td>
                                                 <div class="col-12 tr-box AlignL">
                                                     <aspxform:XRadioButton ID="rdoEvalOption0" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                  <aspxform:XRadioButton ID="rdoEvalOption1" runat="server" DisableExpress="Global.StepName == '開始'" />
+                                                    <aspxform:XRadioButton ID="rdoEvalOption1" runat="server" DisableExpress="Global.StepName == '開始'" />
+                                                     <aspxform:XTextBox ID="hidEvalOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                                 </div>
                                             </td>
                                         </tr>
@@ -623,6 +663,7 @@
                                             <aspxform:XRadioButton ID="rdoESGText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                             <aspxform:XRadioButton ID="rdoESGText5" runat="server" DisableExpress="Global.StepName == '開始'" />
                                                 </div>
+                                                 <aspxform:XTextBox ID="hidESGFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
 
                                         </tr>
@@ -635,11 +676,12 @@
                                            <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                            <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                              <%-- <div>
-                                                   <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
-                                               </div>--%>
+                                              <div>
+                                                    <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                </div>
 
                                                 </div>
+                                                 <aspxform:XTextBox ID="hidVerificationFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
 
                                         </tr>
@@ -652,10 +694,11 @@
                                                <aspxform:XRadioButton ID="rdoBusinessType2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                                <%--<div>
-                                                    <aspxform:XTextBox ID="txtBusinessType4Caption" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" DisableExpress="Global.StepName == '開始'" />
-                                                </div>--%>
+                                                <div>
+                                                     <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                 </div> 
                                                 </div>
+                                                 <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
 
                                         </tr>
@@ -680,7 +723,7 @@
                     </div>
 
 
-                    <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" ></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatusName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -731,7 +774,6 @@
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
             ApplyShowUI();
-            TOPCO.lockRejectForm();
         });
             validateMsg = {
                 NoEvalCateValue: "<%= PageLangs.Get("eform175_validate_NoEvalCateValue","評鑑類型為必填！") %>",

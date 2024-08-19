@@ -166,7 +166,7 @@
         }
         uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
         #endregion
-        
+
         #region 階段3
         txtEvalMemo.XDataBind = txtEvalMemo.GetBPMBindingString(masterTable);
         uctEvalMemo.XDataBind = uctEvalMemo.GetBPMBindingString(masterTable);
@@ -211,26 +211,32 @@
         //偵測動作
         #region 階段3
         //--業務單位補充作業
-        hidEvalOption0.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption0.XDataBind);
-        hidEvalOption1.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption1.XDataBind);
+        if (Station == "D")
+        {
+            hidEvalOption0.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption0.XDataBind);
+            hidEvalOption1.Express = string.Format("javascript('EvalOptionChange',{0})", rdoEvalOption1.XDataBind);
+        }
         #endregion
         #region 階段5
         //--評鑑結果及說明
-        hidESGText1.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText1.XDataBind);
-        hidESGText2.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText2.XDataBind);
-        hidESGText3.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText3.XDataBind);
-        hidESGText4.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText4.XDataBind);
-        hidESGText5.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText5.XDataBind);
+        if (Station == "G")
+        {
+            hidESGText1.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText1.XDataBind);
+            hidESGText2.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText2.XDataBind);
+            hidESGText3.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText3.XDataBind);
+            hidESGText4.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText4.XDataBind);
+            hidESGText5.Express = string.Format("javascript('ESGTextChange',{0})", rdoESGText5.XDataBind);
 
-        hidVerificationText1.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText1.XDataBind);
-        hidVerificationText2.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText2.XDataBind);
-        hidVerificationText3.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText3.XDataBind);
-        hidVerificationText4.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText4.XDataBind);
+            hidVerificationText1.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText1.XDataBind);
+            hidVerificationText2.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText2.XDataBind);
+            hidVerificationText3.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText3.XDataBind);
+            hidVerificationText4.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText4.XDataBind);
 
-        hidBusinessType1.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType1.XDataBind);
-        hidBusinessType2.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType2.XDataBind);
-        hidBusinessType3.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType3.XDataBind);
-        hidBusinessType4.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType4.XDataBind);
+            hidBusinessType1.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType1.XDataBind);
+            hidBusinessType2.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType2.XDataBind);
+            hidBusinessType3.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType3.XDataBind);
+            hidBusinessType4.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType4.XDataBind);
+        }
         #endregion
         ChkBind(srv);//補充評估文件資料綁定
 
@@ -292,7 +298,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202332344344433"></script>
+     <script src="../../scripts/eForm/eform175.js?20233234426344334344433"></script>
 </head>
 <body>
     <form runat="server">
