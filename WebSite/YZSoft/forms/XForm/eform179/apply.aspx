@@ -201,7 +201,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813004"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813005"></script>
 </head>
 <body>
     <form runat="server">
@@ -689,7 +689,7 @@
                     txtPreventMemoValue: '<%= PageLangs.Get("eform179_validate_txtPreventMemoValue", "矯正預防措施為必填！") %>',
                     HandleDaysValue: '<%= PageLangs.Get("eform179_validate_HandleDaysValue", "預計處理天數請填入數字！") %>', 
 
-                    ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "請至少填寫一項！") %>',
+                    ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "聯絡方式請至少填寫一項！") %>',
                     CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>', 
 
                 };

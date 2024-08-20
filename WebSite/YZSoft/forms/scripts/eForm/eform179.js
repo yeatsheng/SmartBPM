@@ -129,7 +129,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
     } else if ([''].some(value => $('#hidBpStation').val() == value) && frm179['QuestionType'] == '2' && frm179['Mobile'] == '' && frm179['Tel'] == '' && frm179['Email'] == '' && frm179['Address'] == '') {//聯絡方式為必填！ 
-        msg += (validateMsg['lblContactTitle1Value'] + '\n');
+        msg += (validateMsg['ContactValue'] + '\n');
         result = false;
         $("div[id=lblContactTitle1]").find('span').addClass('font-red');
         $("div[id=lblContactTitle2]").find('span').addClass('font-red');
