@@ -266,7 +266,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20244334333343"></script>
+    <script src="../../scripts/eForm/eform175.js?20240820"></script>
 </head>
 <body>
     <form runat="server">
@@ -677,7 +677,7 @@
                                            <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                            <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                               <div>
-                                                    <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                    <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" />
                                                 </div>
 
                                                 </div>
@@ -695,7 +695,7 @@
                                                <aspxform:XRadioButton ID="rdoBusinessType3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                <aspxform:XRadioButton ID="rdoBusinessType4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
                                                 <div>
-                                                     <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                     <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none"/>
                                                  </div> 
                                                 </div>
                                                  <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

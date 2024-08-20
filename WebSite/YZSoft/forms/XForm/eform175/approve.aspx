@@ -105,7 +105,6 @@
         //--評鑑類型
         ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
         txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
-        txtEvalCateFormId.XDataBind = txtEvalCateFormId.GetBPMBindingString(masterTable);
         ddlEvalCate.Items.Add(new ListItem("", ""));
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate1", "新供應商，導入新產品"),"1"));
         ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate2", "既有供應商，導入新產品"),"2"));
@@ -127,43 +126,42 @@
         hidSalesEmpno.XDataBind = hidSalesEmpno.GetBPMBindingString(masterTable);
         hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
         #endregion
-        if (Station != "A")
-        {
-            #region 階段2
-            //--供應商名稱
-            txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
-            lblSupplierName.XDataBind = lblSupplierName.GetBPMBindingString(masterTable);
-            //--所在地國家
-            atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
-            atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
-            lblSupplierCountry.XDataBind = lblSupplierCountry.GetBPMBindingString(masterTable);
-            //--資本額
-            txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
-            lblSupplierCapital.XDataBind = lblSupplierCapital.GetBPMBindingString(masterTable);
-            //--供應商員工人數
-            txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
-            lblSupplierEmployeeNumber.XDataBind = lblSupplierEmployeeNumber.GetBPMBindingString(masterTable);
-            //--供應商若是代理商、經銷商的製造商名稱
-            txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
-            lblManufacturerName.XDataBind = lblManufacturerName.GetBPMBindingString(masterTable);
-            //--產品名稱
-            txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
-            lblProductName.XDataBind = lblProductName.GetBPMBindingString(masterTable);
-            //--產品用途
-            txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
-            lblProductApplication.XDataBind = lblProductApplication.GetBPMBindingString(masterTable);
-            //--產品特性
-            txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
-            lblProductFeature.XDataBind = lblProductFeature.GetBPMBindingString(masterTable);
-            //--產品特性
-            txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
-            lblTargetCustomers.XDataBind = lblTargetCustomers.GetBPMBindingString(masterTable);
-            //--交易流程
-            txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
-            //uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
-            //--ESG永續作業
-            hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
-        }
+       
+        #region 階段2
+        //--供應商名稱
+        txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
+        lblSupplierName.XDataBind = lblSupplierName.GetBPMBindingString(masterTable);
+        //--所在地國家
+        atcSupplierCountry.XDataBindText = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountry");
+        atcSupplierCountry.XDataBindValue = atcSupplierCountry.GetBPMBindingString(tableName: masterTable, colName: "SupplierCountryCode");
+        lblSupplierCountry.XDataBind = lblSupplierCountry.GetBPMBindingString(masterTable);
+        //--資本額
+        txtSupplierCapital.XDataBind = txtSupplierCapital.GetBPMBindingString(masterTable);
+        lblSupplierCapital.XDataBind = lblSupplierCapital.GetBPMBindingString(masterTable);
+        //--供應商員工人數
+        txtSupplierEmployeeNumber.XDataBind = txtSupplierEmployeeNumber.GetBPMBindingString(masterTable);
+        lblSupplierEmployeeNumber.XDataBind = lblSupplierEmployeeNumber.GetBPMBindingString(masterTable);
+        //--供應商若是代理商、經銷商的製造商名稱
+        txtManufacturerName.XDataBind = txtManufacturerName.GetBPMBindingString(masterTable);
+        lblManufacturerName.XDataBind = lblManufacturerName.GetBPMBindingString(masterTable);
+        //--產品名稱
+        txtProductName.XDataBind = txtProductName.GetBPMBindingString(masterTable);
+        lblProductName.XDataBind = lblProductName.GetBPMBindingString(masterTable);
+        //--產品用途
+        txtProductApplication.XDataBind = txtProductApplication.GetBPMBindingString(masterTable);
+        lblProductApplication.XDataBind = lblProductApplication.GetBPMBindingString(masterTable);
+        //--產品特性
+        txtProductFeature.XDataBind = txtProductFeature.GetBPMBindingString(masterTable);
+        lblProductFeature.XDataBind = lblProductFeature.GetBPMBindingString(masterTable);
+        //--產品特性
+        txtTargetCustomers.XDataBind = txtTargetCustomers.GetBPMBindingString(masterTable);
+        lblTargetCustomers.XDataBind = lblTargetCustomers.GetBPMBindingString(masterTable);
+        //--交易流程
+        txtTradingPattern.XDataBind = txtTradingPattern.GetBPMBindingString(masterTable);
+        //uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
+        //--ESG永續作業
+        hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
+        
         uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
         #endregion
 
@@ -195,7 +193,6 @@
         rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
         hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
         txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
-        // lblVerificationRemark.XDataBind = lblVerificationRemark.GetBPMBindingString(masterTable);
         //--營業型態
         rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
         rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
@@ -203,7 +200,6 @@
         rdoBusinessType4.XDataBind = rdoBusinessType4.GetBPMBindingString(masterTable);
         hidBusinessType.XDataBind = hidBusinessType.GetBPMBindingString(masterTable);
         txtBusinessTypeRemark.XDataBind = txtBusinessTypeRemark.GetBPMBindingString(masterTable);
-        //lblBusinessTypeRemark.XDataBind = lblBusinessTypeRemark.GetBPMBindingString(masterTable);
         //--補充說明
         txtAdditionalRemark.XDataBind = txtAdditionalRemark.GetBPMBindingString(masterTable);
         #endregion
@@ -298,7 +294,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20233234426344334344433"></script>
+     <script src="../../scripts/eForm/eform175.js?20240820"></script>
 </head>
 <body>
     <form runat="server">
@@ -333,10 +329,7 @@
                                 <aspxform:XDropDownList ID="ddlEvalCate" runat="server" CssClass="w-100" />
                             </div>
                             <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <div id="EvalCateFarther" class="w100-btn d-none">
-                                <aspxform:XTextBox ID="txtEvalCateFormId" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-25" />&nbsp;
-             <aspxform:XLabel ID="lblEvalCateExplanation" runat="server"></aspxform:XLabel>
-                            </div>
+                           
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -349,7 +342,7 @@
                              <aspxform:XRadioButton ID="rdoProdDvptStatus2" runat="server" />
                         </div>
                          
-                          <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                         
 
                     </div>
                     <div class="row TBborder">
@@ -362,7 +355,7 @@
                             <aspxform:XRadioButton ID="rdoTradePatternOption2" runat="server" />
                         </div>
                           
-                           <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                           
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -380,7 +373,7 @@
                             </div>
 
                               
-                                <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -392,8 +385,7 @@
                             <aspxform:XLabel ID="lblSalesEmpName" runat="server"></aspxform:XLabel>
                             
                         </div>
-                        <aspxform:XTextBox ID="hidSalesEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                         <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        
                     </div>
                     <%--階段2--%>
                     <div class="row TBborder mt-4">
@@ -601,7 +593,7 @@
                                   </tbody>
                               </table>                     
                     </div>
-                          <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        
                           </div>
                     </div>
                     <%--階段3--%>
@@ -644,7 +636,7 @@
                                             </tr>
                                         </ItemTemplate>
                                     </asp:Repeater>
-                                     <aspxform:XTextBox ID="hidDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>                                  
+                                                                   
                                 </tbody>
                              </table>
                         </div>
@@ -665,9 +657,7 @@
                                                  <aspxform:XRadioButton ID="rdoEvalOption0" runat="server"  />&nbsp;
                                                  <aspxform:XRadioButton ID="rdoEvalOption1" runat="server"  />
                                                    </div>
-                                                 <aspxform:XTextBox ID="hidEvalOption0" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                                 <aspxform:XTextBox ID="hidEvalOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                                 <aspxform:XTextBox ID="hidEvalOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                               
                                              </td>
                                          </tr>
                                      </tbody>
@@ -726,7 +716,7 @@
                                                  <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
                                                  <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>
                                                     </div>
-                                                <aspxform:XTextBox ID="hidESGFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                
                                             </td>
                                            
                                         </tr>
@@ -741,11 +731,11 @@
                                                 <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
                                                    
                                                     <div>
-                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" />
                                                     </div>
                                                 
                                                 </div>
-                                                <aspxform:XTextBox ID="hidVerificationFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                               
                                             </td>
                                           
                                         </tr>
@@ -760,10 +750,10 @@
                                                     <aspxform:XRadioButton ID="rdoBusinessType4" runat="server"/>&nbsp;
                                                      
                                                      <div>
-                                                         <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                         <aspxform:XTextBox ID="txtBusinessTypeRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" />
                                                      </div>                                                 
                                                   </div>
-                                                  <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                                 
                                              </td>
    
                                          </tr>
@@ -773,7 +763,7 @@
                                                   <label id="lblAdditionalRemarkTitle" runat="server" />
                                                          ：                       
                                                           <div class="w-75">  
-                                                          <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
+                                                          <aspxform:XTextBox ID="txtAdditionalRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                           </div>
                                                  </div>
                                              </td>
@@ -784,7 +774,20 @@
                                 </div>
                             </div>                          
                     </div>
+                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradePatternOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidTradeOnceOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidSalesEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidSalesDeptno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidDocIDs" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>   
+                      <aspxform:XTextBox ID="hidEvalOption0" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                      <aspxform:XTextBox ID="hidEvalOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                      <aspxform:XTextBox ID="hidEvalOption" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidESGFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidVerificationFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
+                      <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidESGText1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidESGText2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidESGText3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
