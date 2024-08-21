@@ -83,7 +83,7 @@
             IPR_ID = formData.FRM167.IPR_ID;
             hidIPR_ID.Text = IPR_ID;
         }
-        var DB165 = srv.GetAttach(CoCode, FormInstID);
+        var DB165 = srv.GetAttach(CoCode, FormInstID, IPR_ID);
         if (DB165.Rows.Count > 0)
         {
 
@@ -96,21 +96,20 @@
             lblMaintenYear.Text = DB165.Rows[0]["PT_MaintainYear"].ToString();
 
         }
-          var Patent165 = srv.GetPatent(CoCode, IPR_ID);
-             if (Patent165.Rows.Count > 0)
-             {
-                 ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
-                 if(ucFileDownload.Fileid=="")
-                 {
-                     Patentdx2.Style["display"] = "block";
-                     lblPatent.NavigateUrl = "/eForm/Common/getUploadFile.aspx?cocode=" + CoCode + "&Category=PT&IPR_ID=" + IPR_ID + "&FileType=PT_Manual";
-                     lblPatent.Text = Patent165.Rows[0]["FileName"].ToString();
-                 }
-                 else
-                 {
-                     Patentdx1.Style["display"] = "block";
-                 }
-             }
+        var Patent165 = srv.GetPatent(CoCode, IPR_ID);
+        if (Patent165.Rows.Count > 0)
+        {
+            ucFileDownload.Fileid= Patent165.Rows[0]["PT_ManualFileID"].ToString();
+            if(ucFileDownload.Fileid=="")
+            {
+                Patentdx2.Style["display"] = "block";
+                hidPatentName.Text = Patent165.Rows[0]["FileName"].ToString();
+            }
+            else
+            {
+                Patentdx1.Style["display"] = "block";
+            }
+        }
         if (GetBPstation().Equals("A"))
         {
             hidReplyOption1.Express = string.Format("javascript('ReplyOptionChange',{0})", rdoReplyOption1.XDataBind);
@@ -146,7 +145,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform167.js?20240606"></script>
+    <script src="../../scripts/eForm/eform167.js?20240704"></script>
 </head>
 <body>
     <form runat="server">
@@ -247,7 +246,7 @@
                                         <uc3:ucFileDownload ID="ucFileDownload" runat="server"></uc3:ucFileDownload>
                                             </div>
                                         <div id="Patentdx2"  runat="server" style="display:none" >
-                                        <aspxform:XHyperLink ID="lblPatent" runat="server" href="" Target="_blank"></aspxform:XHyperLink>
+                                         <a ID="lblPatent" runat="server" Target="_blank" href="#"></a>
                                             </div>
                                 </td>
                             </tr>
@@ -410,6 +409,7 @@
 
 
                     </div>
+                     <aspxform:XTextBox ID="hidPatentName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidPT_ApplyEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidIPR_ID" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidAttachFRM165CoCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

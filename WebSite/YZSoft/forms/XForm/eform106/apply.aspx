@@ -16,6 +16,7 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        IsContractForm = true;
         var masterTable = "FRM106";
         var d1Table = "FRM106_D1";
         var srv = new FRM106Service(_dbSrv);
@@ -24,12 +25,12 @@
         {
             hfDataTid.Value = tid;
             if (!string.IsNullOrEmpty(pid))
-            { 
+            {
                 hfDataPid.Value = pid;
             }
             hfBpStation.Value = GetBPstation();
         }
-        
+
         lblALERTtitle.Text = PageLangs.Get("EForm106_ALERTtitle", "提醒：表單填寫問題請洽法務室");
 
         var formName = PageLangs.Get("eform106_FormName", "合約撰擬及審閱單");
@@ -543,7 +544,8 @@
         {
             hfTempDataDid.Value = Request["did"].ToString();
             //div_ContractTarget.Style["display"] = "block";
-
+            var ContractRequirementId = formData.FRM106.ContractRequirementId;
+            PageInit(srv);//開啟草稿夾未顯示已選案號，重撈
         }
 
 
@@ -575,7 +577,7 @@
 
         if (bpStation.Equals("") && Request["tid"] == null)//新發單並且非退件
         {
-
+            
             var extnoVal = srv.GetExtNo(LoginUser.UserID,LoginUser.CoCode);
             txtSalesmanExtNo.Text = extnoVal;
 
@@ -584,7 +586,7 @@
             rblContractRequirementId.Enabled = true;
             //ucSelectCoSign.Visible = false;
             //ucSelectCoSign.ReadOnly = false;
-            
+
 
             if (Request["tid"] != null) // 發單人退件要在bpstation=空的地方
             {
@@ -1008,10 +1010,10 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform106.min.js?20240624005"></script>
+    <script src="../../scripts/eForm/eform106.min.js?20240807001"></script>
 
  
-    <link rel="stylesheet" href="../../style/eForm/eform106.css?20240612001">
+    <link rel="stylesheet" href="../../style/eForm/eform106.css?20240806001">
 
 </head>
 <body>
@@ -1151,7 +1153,7 @@
                                         <asp:ListItem Text="正確" Value="1" />
                                         <asp:ListItem Text="關企共簽" Value="2" />
                                     </aspxform:XCheckBoxList>
-                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 90px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="txtOurSideItemDesc" runat="server" CssClass="txtOurSideItemStyle top-0 start-0 " Style="width: 200px; height: 25px" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
 
                             </div>
@@ -1216,7 +1218,7 @@
                                                     <asp:ListItem Value="6" id="rblOurSideIdentityId_6" type="radio" name="OurSideIdentityOptions" Text="其他"></asp:ListItem>
                                                 </aspxform:XRadioButtonList>
                                             </div>
-                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="txtOurSideIdentity_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtOurSideIdentityStyle position-absolute top-0 start-0 " Style="display: block; width: 200px;"></aspxform:XTextBox>
                                         </div>
 
                                     </div>
@@ -1260,7 +1262,7 @@
                                 <asp:ListItem Value="NOTK" id="rblContractTypeId_2" type="radio" name="ContractTypeIdOptions" Text="非保密合約，請填寫完整正確合約名稱"></asp:ListItem>
                             </aspxform:XRadioButtonList>
 
-                            <aspxform:XTextBox ID="txtContractName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtContractName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -1285,7 +1287,8 @@
                             <aspxform:XTextBox ID="hidContractTarget" runat="server" HiddenInput="true" Style="visibility: hidden;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             <div class="row">
                                 <div class="col-auto">
-                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                    <%--<input type="text" class="form-control w-50 BPMelementA" id="exampleFormControlInput1" placeholder="">--%>
+                                    <aspxform:XTextBox ID="txtContractTarget_OtherDesc" style="width: 500px;" CssClass="txtStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
 
                                 </div>
                             </div>
@@ -1311,7 +1314,7 @@
                                     <asp:ListItem Value="3" id="rblTransPatternId1A_3" type="radio" name="TransPatternId1AOptions" Text="代工"></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblTransPatternId1A_4" type="radio" name="TransPatternId1AOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtTransPattern1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtTransPattern1A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1350,7 +1353,7 @@
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPriceDeliveryDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="margin-top: 20px; height: 25px" />
                                 <aspxform:XLabel ID="XLabel55" runat="server" Text="，未稅金額"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtDeliveryDateAndPriceExtaxPrice" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Style="margin-top: 20px; height: 25px" CssClass="txteliveryDateAndPriceExStyle  bottom-0 start-0 translate-middle-x" />
-                                <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
+                                <aspxform:XTextBox ID="txtDeliveryDateAndPrice_OtherDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Height="22px" style="width: 348px;" CssClass="txtDeliveryDateAndPrice_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x" />
                                 <aspxform:XLabel ID="lblUploadQuotation_1A" runat="server" Style="color: #831E16" Text="（上傳報價單和訂單）"></aspxform:XLabel>
                             </div>
                         </div>
@@ -1411,7 +1414,7 @@
                                     <asp:ListItem Value="Y" id="rblIsHasCustomerUsePeriod_Y" type="radio" name="IsHasCustomerUsePeriodOptions" Text="有，交貨後"></asp:ListItem>
                                     
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtCustomerUsePeriodAfterDeliveryDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1536,7 +1539,7 @@
                                 <%=PageLangs.Get("EForm106_ExtaxTotalPrice", "「未稅」總價")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtExtaxTotalPrice1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtExtaxTotalPrice1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1553,7 +1556,7 @@
                                     <asp:ListItem Value="3" id="rblPricingModelId_3" type="radio" name="PricingModelIdOptions" Text="實際發包成本＋管理利潤"></asp:ListItem>
                                     <asp:ListItem Value="4" id="rblPricingModelId_4" type="radio" name="PricingModelIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtPricingModel_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtPricingModel_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1729,7 +1732,7 @@
                             <div class="col-10 ContentA AlignL">
                                 <%--<aspxform:XDateTimePicker ID="dtpStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />~
                                 <aspxform:XDateTimePicker ID="dtpEndDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
-                                <aspxform:XTextBox ID="txtStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtStartDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 <%--<aspxform:XTextBox ID="txtEndDate1C" runat="server" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>--%>
 
                             </div>
@@ -1795,7 +1798,7 @@
                                     <asp:ListItem Value="5" id="rblTransPatternId2A_5" type="radio" name="TransPatternId2AOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
 
-                                <aspxform:XTextBox ID="txtTransPattern2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtTransPattern2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -1818,7 +1821,7 @@
                                     <asp:ListItem Value="N" id="IsProductOriginalFactoryOrMfr_N" type="radio" name="IsProductOriginalFactoryOrMfrOptions" Text="非簽約對象"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl11_2A" runat="server"></aspxform:XLabel></br>
-                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1834,7 +1837,7 @@
                                     <asp:ListItem Text="訂單" Value="2" />
                                     <asp:ListItem Text="其他" Value="3" />
                                 </aspxform:XCheckBoxList>
-                                <aspxform:XTextBox ID="txtQualityBasis2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtQualityBasis2A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -1863,7 +1866,7 @@
                                                         <asp:ListItem Text="日本" Value="6" />
                                                         <asp:ListItem Text="其他" Value="7" />
                                                     </aspxform:XCheckBoxList>
-                                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtSpotDistributionAuthArea_OtherDesc" runat="server"  BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -1972,7 +1975,7 @@
                                                         <asp:ListItem Text="其他" Value="7" />
                                                     </aspxform:XCheckBoxList>
                                                     <aspxform:XTextBox ID="hidCommAgencyAuthorizedArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                    <aspxform:XTextBox ID="txtCommAgencyAuthorizedArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyAuthorizedArea_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2011,7 +2014,7 @@
                                                         <asp:ListItem Value="N" id="rblIsCommAgencyOperateCompetitiveProd_N" type="radio" name="IsCommAgencyOperateCompetitiveProdOptions" Text="不可"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
                                                     <aspxform:XLabel ID="XLabel18" runat="server" Text="，請說明同意受限 原因"></aspxform:XLabel>
-                                                    <aspxform:XTextBox ID="txtCommAgencyOperateCompetitiveProdDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtCommAgencyOperateCompetitiveProdDesc" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-100"></aspxform:XTextBox>
                                                     <aspxform:XTextBox ID="hidIsCommAgencyOperateCompetitiveProd" runat="server" HiddenInput="true" Style="visibility: hidden;"></aspxform:XTextBox>
                                                 </div>
                                             </div>
@@ -2141,7 +2144,7 @@
                                                         <asp:ListItem Value="1" id="rblProcurementOrOEMPriceItemId_1" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="長期合約，依各訂單"></asp:ListItem>
                                                         <asp:ListItem Value="2" id="rblProcurementOrOEMPriceItemId_2" type="radio" name="ProcurementOrOEMPriceItemIdOptions" Text="單次交易合約「未稅」金額"></asp:ListItem>
                                                     </aspxform:XRadioButtonList>
-                                                    <aspxform:XTextBox ID="txtProcurementOrOEMUntaxedAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                    <aspxform:XTextBox ID="txtProcurementOrOEMUntaxedAmount" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                 </div>
                                             </div>
                                         </div>
@@ -2498,8 +2501,8 @@
                                     <asp:ListItem Value="3" id="rblLeaseSubjectMatterId_3" type="radio" name="LeaseSubjectMatterIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XTextBox ID="hidLeaseSubjectMatterId" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtLeaseSubjectMatterAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtLeaseSubjectMatterAddressStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtLeaseSubjectMatter_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="txtLeaseSubjectMatter_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtLeaseSubjectMatterAddress" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 390px" CssClass="txtLeaseSubjectMatterAddressStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtLeaseSubjectMatter_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 390px" CssClass="txtLeaseSubjectMatter_OtherDescStyle position-absolute bottom-0 start-0 translate-middle-x"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder" id="div_3DLeasePurpose" style="display: none;">
@@ -2516,7 +2519,7 @@
                                     <asp:ListItem Value="4" id="rblLeasePurposeId_4" type="radio" name="LeasePurposeIdOptions" Text="門市"></asp:ListItem>
                                     <asp:ListItem Value="5" id="rblLeasePurposeId_5" type="radio" name="LeasePurposeIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtLeasePurpose_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtLeasePurpose_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2560,7 +2563,7 @@
                                 <%=PageLangs.Get("EForm106_Deposit", "押金")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDeposit" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDeposit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2570,7 +2573,7 @@
                                 <%=PageLangs.Get("EForm106_OtherFee", "物業、管理等其他費用")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtOtherFee" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOtherFee" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2579,7 +2582,7 @@
                                 <%=PageLangs.Get("EForm106_LeaseDate", "租賃期間")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtLeaseStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
                             </div>
                         </div>
 
@@ -2747,7 +2750,7 @@
                                     <asp:ListItem Value="2" id="rblTransPatternId5A_2" type="radio" name="TransPatternId5AOptions" Text="寄賣"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblTransPatternId5A_3" type="radio" name="TransPatternId5AOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtTransPattern5A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtTransPattern5A_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                         <div class="row TBborder">
@@ -2795,7 +2798,7 @@
                                     <asp:ListItem Value="2" id="rblOurInvoiceObjectId_2" type="radio" name="OurInvoiceObjectIdOptions" Text="消費者"></asp:ListItem>
                                     <asp:ListItem Value="3" id="rblOurInvoiceObjectId_3" type="radio" name="OurInvoiceObjectIdOptions" Text="其他"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtOurInvoiceObject_OtherDesc" CssClass="txtOurInvoiceObjectStyle position-absolute bottom-0 start-0 translate-middle-x" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtOurInvoiceObject_OtherDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2877,7 +2880,7 @@
                                     <asp:ListItem Value="N" id="rblIsProvidedToThirdParty_N" type="radio" name="IsProvidedToThirdPartyOptions" Text="否"></asp:ListItem>
                                     <asp:ListItem Value="Y" id="rblIsProvidedToThirdParty_Y" type="radio" name="IsProvidedToThirdPartyOptions" Text="是"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                                <aspxform:XTextBox ID="txtProvidedToThirdParty" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtProvidedToThirdParty" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -2887,7 +2890,7 @@
                                 <%=PageLangs.Get("EForm106_ConfidentialityPeriod", "保密期")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtConfidentialityPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XTextBox ID="txtConfidentialityPeriodStartDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"/>
                             </div>
                         </div>
 
@@ -2952,7 +2955,7 @@
                         <!-- 各表單內容 -->
                         <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" HasOption="true"></uc3:ucSelectCoSign>--%>
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" IsShowUploadTime="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                         <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
@@ -3239,7 +3242,7 @@
                 var bpStation = $("#hfBpStation").val();
                 var tid = $("#hfDataTid").val();
                 var ContractRequirementId = data.FormData.FRM106.ContractRequirementId;
-                
+
                 //formdata在關卡b handlers抓無ContractRequirementId值
                 if (bpStation == "B" && ContractRequirementId == "2") {
                     var Title = data.FormData.FRM106.ContractName;
@@ -3281,6 +3284,7 @@
             //};
 
             TOPCO.FnsReady.push(function (data) {//表單pageload載入後事件
+                debugger;
                 ////CodeReview調整js (document).ready移到這
                 //草稿
                 var did = $("#hfTempDataDid").val();
@@ -3312,6 +3316,9 @@
                 else {
                     $('#divSelectCoSign').show();
                     $('#ucSelectCoSign').show();
+                    //不可在新發單執行單號取會簽
+                    getCosignUsers();
+
                 }
                 //退件在申請人關卡
                 if (tid != "" && tid != undefined) {
@@ -3320,11 +3327,22 @@
                         $('#divSelectCoSign').show();
                         $('#ucSelectCoSign').show();
                         //$('#ucSelectCoSign').prop('readonly', false);
+
+                        // 動態添加CSS規則，隱藏附加檔案刪除鈕
+                        var style = document.createElement('style');
+                        style.innerHTML = `
+                                .yz-xform-field-attachments-item .del {
+                                    position: absolute;
+                                    cursor: pointer;
+                                    opacity: 0;
+                                }
+                            `;
+                        document.head.appendChild(style);
                     }
                 }
 
                 //表單pageload載入後事件
-                debugger;
+                
                 var tid = $("#hfDataTid").val();
                 var bpStation = $("#hfBpStation").val();
                 if (tid != "" && tid != undefined) {
@@ -3335,8 +3353,21 @@
                 //TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 $('#uceFormApplyInfoHR1_ddlPriority select').attr('disabled', true);
 
+                //需求等於2在執行
+                var radios = document.getElementsByName('rblContractRequirementId');
+                var selectedRadio = null;
+                for (var i = 0; i < radios.length; i++) {
+                    if (radios[i].checked) {
+                        selectedRadio = radios[i];
+                        break;
+                    }
+                }
+                if (selectedRadio.value == "2") {
+                    //新增判斷需求等於2在執行
+                    atcSelectEmpnoOnChange();
+                }
+                
 
-                atcSelectEmpnoOnChange();
                 //debugger;
                 ////需求等於2重撈
                 //var radios = document.getElementsByName('rblContractRequirementId');
@@ -3352,9 +3383,11 @@
                 //    fillCosignUsers();//抓會簽
                 //}
 
-                
+
                 //TOPCO.allowFormReadForm();//禁止/開放開啟附加表單
-                getCosignUsers();//取得當前會簽人員資料
+
+                //監控通知錯誤不可在新發單執行
+                //getCosignUsers();//取得當前會簽人員資料
 
             });
         </script>

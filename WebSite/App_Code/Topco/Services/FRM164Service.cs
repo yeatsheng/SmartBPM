@@ -72,7 +72,7 @@ public class FRM164Service
         {
             var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
             var sql = string.Format(@"
-                            with BPM as (
+                           with BPM as (
                             SELECT i.Cocode,i.FormInstID, i.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,i.ApplyCaseNo,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl
                             FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
                             inner join [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
@@ -80,18 +80,16 @@ public class FRM164Service
                             WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
                             ),
                             K2 as (
-                            SELECT i.Cocode,i.FormInstID, i.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,i.ApplyCaseNo,ItemClient+'?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+i.CoCode as FormUrl
+                            SELECT i.Cocode,i.FormInstID, i.FormInstID + ' ' + ApplyEmpName + '::' + Folio as FormName,ApplyEmpNo,ApplyEmpName, i.NationName, i.TM_Name, i.TM_Color, i.TM_ProductName,i.ApplyCaseNo,'/eForm/HR/eForm/eform163_approve.aspx?FormStatus=FILED&FormInstSN='+i.FormInstID+'&cocode='+i.CoCode as FormUrl
                             FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
-                            inner join [TOPCO_EFORM].[dbo].APP_EFORM_HISTORY h
-                            on i.CoCode=h.CoCode and i.FormInstID=h.eFormInstID
-                            inner join [TOPCO_EFORM].[dbo].FRM163 m
-                            on h.CoCode=m.CoCode and h.eFormInstID=m.FormInstID 
-                            WHERE eFormAction = N'START'  and i.Cocode = @CoCode  and i.FormInstID = @FormInstID
+                            left join [TOPCO_EFORM].[dbo].FRM163 m
+                            on i.CoCode=m.CoCode and i.FormInstID=m.FormInstID 
+                            WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
                             )
                             select * from BPM
                             union
                             select * from K2
-                            order by FormInstID desc
+                            order by FormInstID desc,ApplyEmpNo desc
                             ");
             dt = ee.ExecuteDataTable(sql,sqlParams);
         }
