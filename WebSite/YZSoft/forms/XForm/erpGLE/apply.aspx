@@ -136,7 +136,7 @@
                                     <aspxform:XLabel ID="lblDCCurr" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="align-middle text-right">
-                                    <aspxform:XLabel ID="lblAmount" runat="server" Format="type:currency;.0"></aspxform:XLabel>
+                                    <aspxform:XLabel ID="lblAmount" runat="server" Format="type:currency;.2"></aspxform:XLabel>
                                 </td>
                                 <td class="align-middle text-right">
                                     <aspxform:XLabel ID="lblAmountLCY" runat="server" Format="type:currency;.0"></aspxform:XLabel>
