@@ -57,32 +57,6 @@ function toggleJobTypeOptions(condition) {
     }
 }
 
-
-//function toggleJobTypeOptions(condition) {
-//    var ddlJobType = document.getElementById('<%= ddlJobType.ClientID %>');
-//    var options = ddlJobType.options;
-
-//    for (var i = 0; i < options.length; i++) {
-//        var value = options[i].value;
-
-//        if (condition !== "T") {
-//            // 情況1: 顯示Value等於A, B, C, D, E的選項，其餘選項不顯示
-//            if (["A", "B", "C", "D", "E"].includes(value)) {
-//                options[i].style.display = "block";
-//            } else {
-//                options[i].style.display = "none";
-//            }
-//        } else if (condition === "T") {
-//            // 情況2: 隱藏Value等於A, B, C, D, E的選項
-//            if (["A", "B", "C", "D", "E"].includes(value)) {
-//                options[i].style.display = "none";
-//            } else {
-//                options[i].style.display = "block";
-//            }
-//        }
-//    }
-//}
-
 function JobTypeChange(val, e, target) { //職務類別
     debugger;
     let JobTypeChangeVal = val;
@@ -111,6 +85,7 @@ function Item1IdChange(val, e, target) {
         $('#txtLeaveEmpName input').val('');
     }
 } 
+
 function EmpTypeIDChange(val, e, target) {
     if (val == "2") {
         $('#dtpCT_SDate input').attr('disabled', false);
@@ -177,6 +152,21 @@ function Item3Change(val, e, target) {
         });
     }
 }
+function lblSexChange(val) {
+    debugger;
+    var target = document.getElementById("lblSex");
+
+    if (val == "0") {
+        target.innerText = "男";
+    } else if (val == "1") {
+        target.innerText = "女";
+    } else if (val == "2") {
+        target.innerText = "不拘";
+    } else {
+        target.innerText = "";
+    }
+}
+
 function EducationChange(val, e, target) {
     //if (val.includes("2")) {
     //    $('#txtOurSideItemDesc input').attr('disabled', false);

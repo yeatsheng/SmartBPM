@@ -191,6 +191,8 @@
         hidMajorName3.HiddenExpress = string.Format("javascript('MajorName3Change',{0})", ddlMajorNo3.XDataBind);
         hidEnglish.HiddenExpress = string.Format("javascript('ddlEnglishIDChange',{0})", ddlEnglishID.XDataBind);
         hidJapanese.HiddenExpress = string.Format("javascript('ddlJapaneseIDChange',{0})", ddlJapaneseID.XDataBind);
+
+
         Bind(srv);
     }
     /// <summary>

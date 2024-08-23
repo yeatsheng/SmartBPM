@@ -177,9 +177,9 @@
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
+        lblSex.HiddenExpress = string.Format("javascript('lblSexChange',{0})", lblSex.XDataBind);
 
-
-        Bind(srv);
+        //Bind(srv);
     }
     /// <summary>
     /// 資料繫結
@@ -187,36 +187,7 @@
     private void Bind(FRM014Service srv)
     {
 
-        //atcDept.DataSource = srv.GetDeptData(LoginUser.CoCode);
-        //atcDept.DataBind();
-        //ddlMajorNo1.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
-        //ddlMajorNo1.DataBind();
-        //ddlMajorNo2.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
-        //ddlMajorNo2.DataBind();
-        //ddlMajorNo3.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
-        //ddlMajorNo3.DataBind();
-        //ddlMajorNo1.Items.Insert(0, new ListItem("", ""));
-        //ddlMajorNo2.Items.Insert(0, new ListItem("", ""));
-        //ddlMajorNo3.Items.Insert(0, new ListItem("", ""));
-
-        //if (LoginUser.CoCode == "T" || LoginUser.CoCode == "Z")
-        //{
-
-        //    ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
-        //    ddlDutyNo.DataBind();
-        //    ddlDutyNo.Items.Insert(0, new ListItem("", ""));
-        //}
-        //else {
-
-        //    //ddlDutyNo.DataSource = srv.GetUseJobTypeToDutytype(LoginUser.CoCode, "B");
-        //    //ddlDutyNo.DataBind();
-
-
-        //}
-
-
-
-
+       
     }
 
 </script>
@@ -233,7 +204,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240815009"></script>
+    <script src="../../scripts/eForm/eform014.js?20240822002"></script>
 </head>
 <body>
     <form runat="server">
