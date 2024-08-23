@@ -1663,7 +1663,7 @@
                                     <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1B_Y" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="是"></asp:ListItem>                  
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl4_1B" runat="server"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 70%"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl5_1B" runat="server"></aspxform:XLabel></br>
                             </div>
                         </div>
@@ -1821,7 +1821,7 @@
                                     <asp:ListItem Value="N" id="IsProductOriginalFactoryOrMfr_N" type="radio" name="IsProductOriginalFactoryOrMfrOptions" Text="非簽約對象"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl11_2A" runat="server"></aspxform:XLabel></br>
-                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtProductOriginalFactoryOrMfr" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 60%"></aspxform:XTextBox>
                             </div>
                         </div>
 

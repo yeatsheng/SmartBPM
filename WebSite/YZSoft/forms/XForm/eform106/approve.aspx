@@ -1868,7 +1868,7 @@
                                     <asp:ListItem Value="Y" id="rblIsSetLimitofOurTotalLiability1B_Y" type="radio" name="IsSetLimitofOurTotalLiability1BOptions" Text="是"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
                                 <aspxform:XLabel ID="lblTitl4_1B" runat="server" Enabled="false"></aspxform:XLabel></br>
-                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtLimitofOurTotalLiabilityDesc1B" runat="server" Enabled="false" BorderColor="#DCDCDC" BorderWidth="1" Style="width: 70%"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblTitl5_1B" runat="server" Enabled="false"></aspxform:XLabel></br>
                             </div>
                         </div>
