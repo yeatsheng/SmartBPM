@@ -36,7 +36,12 @@
         lblAmountLCY.XDataBind = lblAmountLCY.GetBPMBindingString(d1Tb);
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(d1Tb);
 
-        
+        var bpStation = GetBPstation();
+        var isEnableCtl = bpStation == "S";
+
+        ucSelectCoSign.ReadOnly = !isEnableCtl;
+        uceFormFileUpload.ReadOnly = !isEnableCtl;
+        ucUsereFormHistory.ReadOnly = !isEnableCtl;
     }
 
 </script>
@@ -156,9 +161,9 @@
                         </tbody>
                     </table>
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
