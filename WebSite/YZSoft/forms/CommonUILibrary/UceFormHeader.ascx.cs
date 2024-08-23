@@ -75,6 +75,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js_init", js);
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js", "../../scripts/eForm/CommonUILibrary/uceFormHeader.min.js?20240418001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js", "../../scripts/eForm/CommonUILibrary/uceFormHeader.min.js?20240823");
     }
 }

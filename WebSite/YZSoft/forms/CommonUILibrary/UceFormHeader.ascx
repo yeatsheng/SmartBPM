@@ -6,7 +6,7 @@
         <asp:Label ID="lblFolio" runat="server"></asp:Label></h1>
 </hgroup>
 <div class="logo-box">
-    <img id="imgLogo" src="~/YZSoft/forms/images/eForm/form_logo_a.GIF" runat="server" />
+    <img id="imgLogo" src="~/YZSoft/forms/images/eForm/form_logo_a.GIF" runat="server" onerror="logoOnError(this);" />
 </div>
 <aspxform:XTextBox ID="hidFolio" runat="server" HiddenInput="true"></aspxform:XTextBox>
 <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
