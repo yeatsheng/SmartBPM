@@ -18,9 +18,7 @@
     {
         uceFormHeader.FormName = "Payment Jounals";
         var mTb = "ERPGLE";
-        lblApplicant.XDataBind = lblApplicant.GetBPMBindingString(mTb);
         lblPostingDate.XDataBind = lblPostingDate.GetBPMBindingString(mTb);
-        lblDocumentNo.XDataBind = lblDocumentNo.GetBPMBindingString(mTb);
         lblDebitAmountTotal.XDataBind = lblDebitAmountTotal.GetBPMBindingString(mTb);
         lblCreditAmountTotal.XDataBind = lblCreditAmountTotal.GetBPMBindingString(mTb);
 
@@ -71,24 +69,10 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%= PageLangs.Get("Applicant","Applicant") %>
-                            </div>
-                            <div class="col-10 ContentB BrText">
-                                <aspxform:XLabel ID="lblApplicant" runat="server"></aspxform:XLabel>
-                            </div>
-                        </div>
-                        <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
                                 <%= PageLangs.Get("PostingDate","Posting Date") %>
                             </div>
                             <div class="col-4 ContentB BrText">
                                 <aspxform:XLabel ID="lblPostingDate" runat="server"></aspxform:XLabel>
-                            </div>
-                            <div class="col-2 Title bg-gray">
-                                <%= PageLangs.Get("DocumentNo","Document No.") %>
-                            </div>
-                            <div class="col-4 ContentB BrText">
-                                <aspxform:XLabel ID="lblDocumentNo" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
                         <div class="row TBborder">
