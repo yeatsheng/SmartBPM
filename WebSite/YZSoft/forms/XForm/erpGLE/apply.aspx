@@ -16,8 +16,8 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        uceFormHeader.FormName = "Payment Jounals";
         var mTb = "ERPGLE";
+        uceFormHeader.FormName = PageLangs.Get("ERPGLE_PaymentJournals", "Payment Journals");
         lblPostingDate.XDataBind = lblPostingDate.GetBPMBindingString(mTb);
         lblDebitAmountTotal.XDataBind = lblDebitAmountTotal.GetBPMBindingString(mTb);
         lblCreditAmountTotal.XDataBind = lblCreditAmountTotal.GetBPMBindingString(mTb);
@@ -63,13 +63,13 @@
                         <div class="row TBborder">
                             <div class="col-12 bg-gray">
                                 <span class="Title bg-gray">
-                                    <%= PageLangs.Get("JEI","Journal Entry Information") %>
+                                    <%= PageLangs.Get("ERPGLE_JournalEntryInformation","傳票分錄資訊") %>
                                 </span>
                             </div>
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%= PageLangs.Get("PostingDate","Posting Date") %>
+                                <%= PageLangs.Get("ERPGLE_PostingDate","傳票日期") %>
                             </div>
                             <div class="col-4 ContentB BrText">
                                 <aspxform:XLabel ID="lblPostingDate" runat="server"></aspxform:XLabel>
@@ -77,13 +77,13 @@
                         </div>
                         <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
-                                <%= PageLangs.Get("DebitAmountTotal","Debit Amount Total") %>
+                                <%= PageLangs.Get("ERPGLE_DebitAmountTotal","借方合計金額") %>
                             </div>
                             <div class="col-4 ContentB BrText">
                                 <aspxform:XLabel ID="lblDebitAmountTotal" runat="server" Format="type:currency;.0"></aspxform:XLabel>
                             </div>
                             <div class="col-2 Title bg-gray">
-                                <%= PageLangs.Get("CreditAmountTotal","Credit Amount Total") %>
+                                <%= PageLangs.Get("ERPGLE_CreditAmountTotal","貸方合計金額") %>
                             </div>
                             <div class="col-4 ContentB BrText">
                                 <aspxform:XLabel ID="lblCreditAmountTotal" runat="server" Format="type:currency;.0"></aspxform:XLabel>
@@ -93,13 +93,13 @@
                     <table class="table table-bordered mb-3" id="tableD1" runat="server">
                         <thead>
                             <tr class="bg-gray">
-                                <th scope="col"><%=PageLangs.Get("NO", "NO.")%></th>
-                                <th scope="col"><%=PageLangs.Get("GLAccountNo", "G/L Account No.")%></th>
-                                <th scope="col"><%=PageLangs.Get("GLAccountName", "G/L Account Name")%></th>
-                                <th scope="col"><%=PageLangs.Get("Customer", "Customer/Vendor")%></th>
-                                <th scope="col"><%=PageLangs.Get("DCCurr", "D/C & Curr")%></th>
-                                <th scope="col"><%=PageLangs.Get("Amount", "Amount")%></th>
-                                <th scope="col"><%=PageLangs.Get("AmountLCY", "Amount(LCY)")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_NO", "項次")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_GLAccountNo", "科目編號")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_GLAccountName", "科目名稱")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_CustomerAndVendor", "客戶/廠商")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_DCCurr", "借/貸&幣別")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_Amount", "原幣金額")%></th>
+                                <th scope="col"><%=PageLangs.Get("ERPGLE_AmountLCY", "本幣金額")%></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -128,7 +128,7 @@
                             </tr>
                             <tr>
                                 <td class="align-middle bg-gray">
-                                    <%= PageLangs.Get("Description","Description") %>
+                                    <%= PageLangs.Get("ERPGLE_Description","傳票摘要") %>
                                 </td>
                                 <td class="align-middle" colspan="6">
                                     <uc3:ucHtmlText ID="uctDescription" runat="server" />
@@ -137,7 +137,7 @@
                         </tbody>
                     </table>
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" Visible="false"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
