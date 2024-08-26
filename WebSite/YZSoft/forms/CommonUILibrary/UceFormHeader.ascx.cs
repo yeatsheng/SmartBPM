@@ -58,6 +58,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
         js += string.Format("UceFormHeader['$imgLogo'] = $('#{0}');", imgLogo.ClientID);
         js += string.Format("UceFormHeader['pureFormName'] = '{0}';", FormName);
         js += string.Format("UceFormHeader['LoginUserCoCode'] = '{0}';", LoginUser.CoCode);
+        js += string.Format("UceFormHeader['imgSrcSource'] = '{0}';", string.Format("{0}{1}SharedFile?Type=logo/eform&FileId=", _config.GetSetting("PreSiteURL"), _config.GetSetting("CommonAPI")));
         js += string.Format("YZSoft.LoginUser.DeptNo = '{0}';", LoginUser.UserDeptNo);
         js += string.Format("YZSoft.LoginUser.Lang = '{0}';", LoginUser.Language);
         js += string.Format("TOPCO.API_URL = '{0}';", CommonAPIURL);
@@ -81,6 +82,6 @@ public partial class YZSoft_forms_CommonUILibrary_UceFormHeader : BaseUserContro
             Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js_init", js);
 
         if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js"))
-            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js", "../../scripts/eForm/CommonUILibrary/uceFormHeader.min.js?20240823001");
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UceFormHeader_js", "../../scripts/eForm/CommonUILibrary/uceFormHeader.min.js?20240826001");
     }
 }
