@@ -48,7 +48,7 @@
         {
             uceFormApply.HasUnderstand = true;
         }
-        if (LoginUser.UserID.Equals(groupChairman))
+        if (Request["pid"] != null && LoginUser.UserID.Equals(groupChairman))
         {
             uceFormApply.HasUnderstand = true;
             uceFormApply.HasApprove = false;
