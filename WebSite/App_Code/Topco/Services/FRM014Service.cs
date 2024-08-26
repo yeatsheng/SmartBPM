@@ -228,30 +228,58 @@ order by duty_type,dutyno
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form014Data formData)
     {
-        var bpChainId = "supers-6";
-        var appendUserId = "";
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var bpChainId = "supers-0";
+        var gotoEList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
+        };
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
+        //if (formData.APP_EFORM_COMMON.Cocode != "M"
+        //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        if (gotoEList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
+        }
+
         return nextUsers;
     }
     /// <summary>
-    /// 取得高階主管的簽核資訊
+    /// 取得所有高階主管簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationE(Form014Data formData)
     {
-        var bpChainId = "supers-6";
-        var appendUserId = "";
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
+
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+        var signUsers = new List<string>();
+
+        // 如果nextUsers中包含這三個簽核人員，就把他們加到signUsers中
+        if (nextUsers.Contains(ceo)) signUsers.Add(ceo);
+        if (nextUsers.Contains(chairman)) signUsers.Add(chairman);
+        if (nextUsers.Contains(groupChairman)) signUsers.Add(groupChairman);
+
+        var nextUser = string.Join(";", signUsers);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
     }
+
     /// <summary>
     /// 取得所有會簽人員資料
     /// </summary>

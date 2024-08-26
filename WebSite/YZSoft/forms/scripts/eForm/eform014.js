@@ -22,8 +22,8 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
-    var Marketing = "Marketing_ContactPerson";
-    var Photography = "Photography_ContactPerson";
+    TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
+    TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
 
 
 

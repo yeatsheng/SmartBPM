@@ -43,21 +43,31 @@ public class eForm014 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form014Data>();
-        //var hiredate = formData.FRM147.HireDate;
+        var result = new FRM014DestinationUser();
+        var bpStation = GetBPstation();
 
-        return new RespData
+        switch (bpStation)
         {
-            success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
-        };
+            case "D":
+            case "A":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                break;
+            case "E":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                break;
+
+            default:
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                break;
+        }
+
+        return result;
     }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string DestinationUserE { get; set; }
-    }
+    
     public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
     {
 
