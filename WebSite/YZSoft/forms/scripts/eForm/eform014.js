@@ -56,7 +56,14 @@ function toggleJobTypeOptions(condition) {
         }
     }
 }
+function JobTypeChangeForTZ(val, e, target) { //職務類別
+    debugger;
+    let JobTypeChangeVal = val;
+    if (JobTypeChangeVal == '') return;
 
+    $(target).find('input').val($('#ddlJobType select option:selected').text());
+    return true;
+}
 function JobTypeChange(val, e, target) { //職務類別
     debugger;
     let JobTypeChangeVal = val;
@@ -66,10 +73,29 @@ function JobTypeChange(val, e, target) { //職務類別
     var LoginUserCocode = $("#hfLoginUserCocode").val();
     let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal + '&CoCode=' + LoginUserCocode);
 
+
+    // 清除現有選項
+    $('#ext-element-25').empty();
+
+    // 將新的選項添加到 <select> 元素中
+    if (options && options.length > 0) {
+        options.forEach(function (option) {
+            // 確保 DUTYNO 和 DUTYNAME 存在
+            if (option.DUTYNO && option.DUTYNAME) {
+                $('#ext-element-25').append('<option value="' + option.DUTYNO + '">' + option.DUTYNAME + '</option>');
+            }
+        });
+    }
+
+
+
+
     $(target).find('input').val($('#ddlJobType select option:selected').text());
     return true;
 }
 function ddlDutyNoChange(val, e, target) {
+    debugger;
+    var te123 = val;
     $(target).find('input').val($('#ddlDutyNo select option:selected').text());
     return true;
 }
@@ -110,34 +136,68 @@ function EmpTypeIDChange(val, e, target) {
 }
 
 function Item2Change(val, e, target) {
-    if (val == "2") {
-        $('#txtExperience input').attr('disabled', false);
-        document.getElementById("txtExperience").style.display = "block";
-        document.getElementById("XLabel1").style.display = "block";
-        document.getElementById("txtExperienceNotes").style.display = "block";
-        document.getElementById("txtExperience").style.display = "block";
-        document.getElementById("XLabel9").style.display = "block";
+    //加上非TZ再控制開合
+    var LoginUserCocode = $("#hfLoginUserCocode").val();
+    if (!(LoginUserCocode == "T" || LoginUserCocode == "Z")) {
+        if (val == "2") {
+            $('#txtExperience input').attr('disabled', false);
+            document.getElementById("txtExperience").style.display = "block";
+            document.getElementById("XLabel1").style.display = "block";
+            //document.getElementById("txtExperienceNotes").style.display = "block";
+            //document.getElementById("txtExperience").style.display = "block";
+            //document.getElementById("XLabel9").style.display = "block";
 
-        document.getElementById("txtSeniority").style.display = "block";
-        document.getElementById("XLabel8").style.display = "block";
-        document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "block";
+            //document.getElementById("txtSeniority").style.display = "block";
+            //document.getElementById("XLabel8").style.display = "block";
+            //document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "block";
+            $("#div_Experience").show();
+            
+        }
+        else {
+            $('#txtExperience input').attr('disabled', true);
+            document.getElementById("txtExperience").style.display = "none";
+            document.getElementById("XLabel1").style.display = "none";
+            //document.getElementById("txtExperienceNotes").style.display = "none";
+            //document.getElementById("txtExperience").style.display = "none";
+            //document.getElementById("XLabel9").style.display = "none";
+            //$('#txtExperience input').val('');
+            //$('#txtExperienceNotes input').val('');
+            //document.getElementById("txtSeniority").style.display = "none";
+            //$('#txtSeniority input').val('');
+            //document.getElementById("XLabel8").style.display = "none";
+            //// 隱藏 SupervisorExpYears checkbox span 元素
+            //document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "none";
 
+            $("#div_Experience").hide();
+        }
     }
-    else {
-        $('#txtExperience input').attr('disabled', true);
-        document.getElementById("txtExperience").style.display = "none";
-        document.getElementById("XLabel1").style.display = "none";
-        document.getElementById("txtExperienceNotes").style.display = "none";
-        document.getElementById("txtExperience").style.display = "none";
-        document.getElementById("XLabel9").style.display = "none";
-        $('#txtExperience input').val('');
-        $('#txtExperienceNotes input').val('');
-        document.getElementById("txtSeniority").style.display = "none";
-        $('#txtSeniority input').val('');
-        document.getElementById("XLabel8").style.display = "none";
-        // 隱藏 SupervisorExpYears checkbox span 元素
-        document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "none";
+
+    else
+    {
+        $("#div_Experience").hide();
+        if (val == "2") {
+            $('#txtExperience input').attr('disabled', false);
+            document.getElementById("txtExperience").style.display = "block";
+            //document.getElementById("XLabel1").style.display = "block";
+            $("#XLabel1").show();
+        }
+        else {
+            $('#txtExperience input').attr('disabled', true);
+            document.getElementById("txtExperience").style.display = "none";
+            document.getElementById("XLabel1").style.display = "none";
+        }
+        
+        //document.getElementById("txtExperienceNotes").style.display = "none";
+        //document.getElementById("XLabel9").style.display = "none";
+        //$('#txtExperience input').val('');
+        //$('#txtExperienceNotes input').val('');
+        //document.getElementById("txtSeniority").style.display = "none";
+        //$('#txtSeniority input').val('');
+        //document.getElementById("XLabel8").style.display = "none";
+        //// 隱藏 SupervisorExpYears checkbox span 元素
+        //document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "none";
     }
+    
 }
 function Item3Change(val, e, target) {
     if (val == "2") {
@@ -233,10 +293,10 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['txtExtDutyScriptValue'] + '\n');
         result = false;
     }
-    if (frm014['DutyNo'] == '') {
-        msg += (validateMsg['ddlDutyNoValue'] + '\n');
-        result = false;
-    }
+    //if (frm014['DutyNo'] == '') {
+    //    msg += (validateMsg['ddlDutyNoValue'] + '\n');
+    //    result = false;
+    //}
     if (frm014['NeedQty'] == '') {
         msg += (validateMsg['txtNeedQtyValue'] + '\n');
         result = false;

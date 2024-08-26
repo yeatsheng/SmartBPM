@@ -32,7 +32,7 @@
             chkEducation.Visible = false;
             ddlEducation.Visible = true;
         }
-        else { 
+        else {
             chkEducation.Visible = true;
             ddlEducation.Visible = false;
         }
@@ -176,7 +176,17 @@
         ddlDutyNo.XDataBind = ddlDutyNo.GetBPMBindingString(masterTable);
         hidDutyScript.XDataBind = hidDutyScript.GetBPMBindingString(masterTable);
         #endregion
-        hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+
+        if (cocode == "T" || cocode == "Z")
+        {
+            hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChangeForTZ',{0})", ddlJobType.XDataBind);
+            
+        }
+        else 
+        { 
+            hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+        }
+
         hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
@@ -248,7 +258,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240817004"></script>
+    <script src="../../scripts/eForm/eform014.js?20240822005"></script>
 </head>
 <body>
     <form runat="server">
@@ -330,7 +340,7 @@
                             <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
-                             <aspxform:XDropDownList ID="ddlDutyNo" runat="server" DataTextField="DutyName" DataValueField="DutyName"></aspxform:XDropDownList>
+                             <aspxform:XDropDownList ID="ddlDutyNo" runat="server" DataTextField="DUTYNAME" DataValueField="DUTYNO"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidDutyScript" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                          </div>
                      </div>
@@ -345,7 +355,7 @@
                                     <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-100"></aspxform:XTextBox>
                             <div Style="display: none">
                                    <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
             </div>
@@ -409,16 +419,19 @@
                                     <asp:ListItem Value="1" id="rblItem2_1" type="radio" name="Item2IdOptions" Text="無經驗可" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblItem2_2" type="radio" name="Item2IdOptions" Text="需相關經驗"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="txtExperience" BorderWidth="1" BorderColor="#DCDCDC" runat="server" CssClass="w-50"></aspxform:XTextBox>
-                            <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
+                                 <aspxform:XTextBox ID="txtExperience" BorderWidth="1" BorderColor="#DCDCDC" runat="server" ></aspxform:XTextBox>
+                                 <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel> 
                              </div>
-                             <div class="col-12 tr-box AlignL">
+                               
+                             <div class="col-12 tr-box AlignL" id="div_Experience" runat="server" style="display: none;">
                                  <aspxform:XLabel ID="XLabel9" runat="server" Text="相關工作經驗說明："></aspxform:XLabel>
                              <aspxform:XTextBox ID="txtExperienceNotes" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
     <aspxform:XCheckBox ID="chkSupervisorExpYears" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
     <aspxform:XTextBox ID="txtSeniority" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
     <aspxform:XLabel ID="XLabel8" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
+
+                             
                          </div>
                      </div>
                     <div class="row TBborder">

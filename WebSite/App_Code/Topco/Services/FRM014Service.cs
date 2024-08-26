@@ -135,7 +135,7 @@ public class FRM014Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select DutyName from FRM014_R2 where cocode = '{0}'
+                                select* from FRM014_R2 where cocode = '{0}'
         ", cocode);
 
             return ee.ExecuteDataTable(sql);

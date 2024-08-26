@@ -279,7 +279,7 @@
                                     <asp:ListItem Value="1" id="Item1_1" type="radio" name="Item1IdOptions" Text="新增職缺" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="Item1_2" type="radio" name="Item1IdOptions" Text="遞補離職同仁"></asp:ListItem>
                                 </aspxform:XRadioButtonList>
-                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtLeaveEmpName" BorderWidth="1" BorderColor="#DCDCDC" runat="server" Enabled="false" CssClass="w-100"></aspxform:XTextBox>
                             <div Style="display: none">
                                    <aspxform:XTextBox ID="hidFormNeed" runat="server" HiddenInput="true" display="none"></aspxform:XTextBox>
             </div>
@@ -344,7 +344,7 @@
                             <aspxform:XLabel ID="txtExperience" runat="server" ></aspxform:XLabel>
                                  <aspxform:XLabel ID="XLabel1" runat="server" Text="年"></aspxform:XLabel>   
                              </div>
-                             <div class="col-12 tr-box AlignL">
+                             <div class="col-12 tr-box AlignL" id="div_Experience" runat="server" style="display: none;">
                                  <aspxform:XLabel ID="XLabel9" runat="server" Text="相關工作經驗說明："></aspxform:XLabel>
       
                              <aspxform:XTextBox ID="txtExperienceNotes" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
