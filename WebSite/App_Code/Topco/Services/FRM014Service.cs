@@ -228,13 +228,57 @@ order by duty_type,dutyno
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form014Data formData)
     {
-        var bpChainId = "supers-0";
+        var bpChainId = "";
+
+        //var bpChainId = "supers-0";
         var gotoEList = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
         };
+
+        //var Grade = formData.APP_EFORM_COMMON.Dclass;
+        var valGrade = formData.FRM014.DutyScript;
+        var Grade = valGrade.Substring(0, 2);
+        int gradeValue;
+        if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+        {
+            bpChainId = "supers-0";//董事長
+        }
+        else {
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18")) {
+            //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-3";//總經理
+            }
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        {
+            bpChainId = "supers-0";
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23")) {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 5)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-1";//執行長級
+            }
+        }
+        
 
         ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
         //if (formData.APP_EFORM_COMMON.Cocode != "M"
@@ -260,7 +304,53 @@ order by duty_type,dutyno
     /// <returns></returns> 
     public string GetAllUsersInStationE(Form014Data formData)
     {
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var bpChainId = "";
+        //var Grade = formData.APP_EFORM_COMMON.Dclass;
+        var valGrade = formData.FRM014.DutyScript;
+        var Grade = valGrade.Substring(0, 2);
+
+        int gradeValue;
+        if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+        {
+            bpChainId = "supers-0";//董事長
+        }
+        else
+        {
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18"))
+        {
+            //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
+            bpChainId = "supers-3";//總經理
+        }
+        
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-3";//總經理
+            }
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        {
+            bpChainId = "supers-0";
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 5)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-1";//執行長級
+            }
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
         var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
@@ -273,8 +363,45 @@ order by duty_type,dutyno
         if (nextUsers.Contains(ceo)) signUsers.Add(ceo);
         if (nextUsers.Contains(chairman)) signUsers.Add(chairman);
         if (nextUsers.Contains(groupChairman)) signUsers.Add(groupChairman);
-
-        var nextUser = string.Join(";", signUsers);
+        //預設公司別內部職等大於6職等+董事長
+        if (gradeValue >= 5)
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)=>1. 集董不簽核(A-031.19.76)20240430 賴董於20240417代理集團董事長一職
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G")) {
+            signUsers.Remove(groupChairman);
+        }
+        // 在J10公司且生活職等大於等於5的情況下，將董事長加入簽核列表
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10") && gradeValue >= 5)
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        //生技、樂活(J07、J17)+董事長
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        //光宇工程(J23)+董事長
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23") && gradeValue >= 5)
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        // 排除重複的簽核人員，並返回結果
+        var nextUser = string.Join(";", signUsers.Distinct());
+        //var nextUser = string.Join(";", signUsers);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
