@@ -276,11 +276,30 @@ function ddlJapaneseIDChange(val, e, target) {
 }
 
 function ddlComputeSelectChange(val, e, target) {
-    $('#txtComputeSkill').find('textarea').val($('#ddlComputeSelect select option:selected').text());
-    $('#ddlComputeSelect select').prop('selectedIndex', -1); // 或者選取第一個預設選項
+    debugger;
+    var selectedText = $('#ddlComputeSelect select option:selected').text();
+    var selectedValue = $('#ddlComputeSelect select').val();
 
-    //$(target).find('input').val($('#ddlComputeSelect select option:selected').text());
-    //return true;
+    // 仅当选择的值不为空且不是“請選擇...”时，追加内容到 textarea
+    if (selectedValue && selectedValue !== "") {
+        var textarea = $('#txtComputeSkill').find('textarea');
+        var currentContent = textarea.val();
+
+        // 如果 textarea 中已有内容，则在内容末尾添加换行符
+        if (currentContent) {
+            textarea.val(currentContent + "\n" + selectedText);
+        } else {
+            textarea.val(selectedText);
+        }
+        // 清空 ddlComputeSelect 的选取值
+        $('#ddlComputeSelect select').prop('selectedIndex', -1);
+    }
+
+
+    
+
+    //$('#txtComputeSkill').find('textarea').val($('#ddlComputeSelect select option:selected').text());
+    //$('#ddlComputeSelect select').prop('selectedIndex', -1); // 或者選取第一個預設選項
 
 }
 

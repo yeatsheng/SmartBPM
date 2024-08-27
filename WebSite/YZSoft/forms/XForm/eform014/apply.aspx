@@ -237,7 +237,8 @@
             //電腦技能
             ddlComputeSelect.DataSource = srv.GetR3TYPE(LoginUser.CoCode);
             ddlComputeSelect.DataBind();
-            ddlComputeSelect.Items.Insert(0, new ListItem("", ""));
+            ddlComputeSelect.Items.Insert(0, new ListItem("請選擇...", ""));
+
             //ddlDutyNo.DataSource = srv.GetUseJobTypeToDutytype(LoginUser.CoCode, "B");
             //ddlDutyNo.DataBind();
 
