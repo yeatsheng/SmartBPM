@@ -79,6 +79,84 @@ public class FRM014Service
 
 
     /// <summary>
+    /// 取得招募人員
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable GetOD(string cocode, string empno)
+    {
+        string sql = "";
+        if (cocode == "H")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            string H_HRAssist = _procSrv.GetBPRoleUser("H", "HR_Assist2");
+            string HRList = "'" + H_HRAssist + "'";
+            if (DateTime.Compare(DateTime.Now, Convert.ToDateTime("2021/09/01")) >= 0)
+            {
+                HRList = "'" + H_HRAssist + "','02050'";
+            }
+
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = 'A' 
+            and quitdate is null 
+            and estatus <> '3' 
+            and empno in ({0}) 
+            order by empno", HRList);
+        }
+        else if (cocode == "X" || cocode == "J23" || cocode == "J23")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = '{0}'  
+            and quitdate is null
+            and empno = '{1}'", cocode, empno);
+        }
+        else if (cocode == "J25")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = '{0}'  
+            and quitdate is null
+            and empno = '{1}' or empno = '{2}'", cocode, empno, HR_Assist);
+            
+        }
+        else
+        {
+            string OOODOHRAssist = _procSrv.GetBPRoleUser("A", "000D0_HRAssist");
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            string H_HRAssist = _procSrv.GetBPRoleUser("H", "HR_Assist2");
+            string HRList = "'" + H_HRAssist + "'";
+            if (DateTime.Compare(DateTime.Now, Convert.ToDateTime("2021/09/01")) >= 0)
+            {
+                HRList = "'" + H_HRAssist + "','02050'";
+            }
+
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from (select cocode, empno, empnamec, empnamee from dcd003$master 
+where cocode='A' and quitdate is null and estatus <> '3' 
+and deptno in ('00230','00231','00232','00233') and empno not in '{0}'
+  union
+select cocode, empno, empnamec, empnamee from dcd003$master where cocode = 'A' and empno = '{1}' and quitdate is null and estatus <> '3')
+order by empno
+", empno, OOODOHRAssist);
+
+        }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+
+    /// <summary>
     /// 取得需求部門資訊
     /// </summary>
     /// <param name="cocode"></param>

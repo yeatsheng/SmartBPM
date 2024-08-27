@@ -345,7 +345,20 @@ function validation(data) { //必填欄位控卡
             result = false;
         }
     }
-    
+
+    var bpStation = $("#hfBpStation").val();
+    if (bpStation == 'B') {
+        if (frm014['OD'] == '') {
+            msg += (validateMsg['atcODValue'] + '\n');
+            result = false;
+        }
+    }
+    if (bpStation == 'C') {
+        if (frm014['YearQty'] == '') {
+            msg += (validateMsg['txtYearQtyValue'] + '\n');
+            result = false;
+        }
+    }
 
     if (msg != '') alert(msg);
 

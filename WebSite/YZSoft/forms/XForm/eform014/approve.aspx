@@ -42,7 +42,7 @@
         // 多國語處理
         //InitializeLang();
         #region lbl欄位多國語
-
+        XLabel10.Text = PageLangs.Get("EForm014_YearQty", "單位年度提報之預算人數");
         chkDefectiveItem1.Text = PageLangs.Get("EForm014_ckReport1", "肢障");
         chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
         chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
@@ -89,6 +89,12 @@
         XLabel8.Text = PageLangs.Get("EForm014_year", "年");
         #endregion
 
+        //if (bpStation == "B") { 
+        //    div_ATCEmpno.Visible = true;
+        //}
+        //if (bpStation == "C") { 
+        //    div_h2.Visible = true;
+        //}
 
         if (formData != null)
         {
@@ -96,6 +102,8 @@
         }
 
         #region BPM綁定主表資料欄位
+        txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
+        //ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
         //ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
@@ -172,6 +180,11 @@
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
 
+        atcOD.XDataBindText = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpName");
+        atcOD.XDataBindValue = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpNo");
+        atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+
         #endregion
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
@@ -179,15 +192,17 @@
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
         lblSex.HiddenExpress = string.Format("javascript('lblSexChange',{0})", lblSex.XDataBind);
 
-        //Bind(srv);
+        Bind(srv);
     }
     /// <summary>
     /// 資料繫結
     /// </summary>
     private void Bind(FRM014Service srv)
     {
-
-       
+        //var yzReq = new YZRequest(context);
+        //var formData = yzReq.GetFromPostData<Form014Data>();
+        atcOD.DataSource = srv.GetOD(LoginUser.CoCode, LoginUser.UserID);
+        atcOD.DataBind();
     }
 
 </script>
@@ -204,7 +219,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240826001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240826002"></script>
 </head>
 <body>
     <form runat="server">
@@ -226,6 +241,31 @@
                         <aspxform:XCheckBox ID="XCheckBox8" runat="server" />
                         </div>
 
+                    <div class="SubTitle" id="div_h2" style="display: none; vertical-align: bottom; padding-left: 25px;">
+                        <aspxform:XLabel ID="XLabel10" runat="server" Text="單位年度提報之預算人數" ></aspxform:XLabel>
+                    <aspxform:XTextBox ID="txtYearQty" runat="server" BorderColor="#DCDCDC" Style="width: 30px; height: 25px; border-width: 1px; text-align: left;" BorderWidth="1"></aspxform:XTextBox>
+
+                        </div>
+                        
+                    
+                   
+                    <div class="row TBborder" id="div_ATCEmpno" style="display: none;">
+                        <div class="col-2 Title bg-gray">
+                      <%=PageLangs.Get("EForm012_OD", "招募人員")%> 
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
+                            </cc1:AutoComplete>
+                        </div>
+                   
+                        <div class="col-2 Title bg-gray">	
+
+                     
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+
+                        </div>
+                    </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">	
                             <span class="font-red">*</span>
@@ -635,6 +675,17 @@
             else {
                 $("#div_TraitsTZcocode").hide();
             }
+
+            debugger;
+            var bpStation = $("#hfBpStation").val();
+            if (bpStation == "B") {
+                $("#div_ATCEmpno").show();
+                
+            }
+            if (bpStation == "C") {
+                $("#div_h2").show();
+            }
+            
               
         });
 		TOPCO.FnAfterPost = function (data) {
@@ -658,8 +709,8 @@
                 txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
                 rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
                 chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
-
-
+                atcODValue: '<%= PageLangs.Get("eform014_ODValue","招募人員必填") %>',
+                txtYearQtyValue: '<%= PageLangs.Get("eform014_YearQtyValue","單位年度提報之預算人數必填") %>',
 };
         </script>
     </form>
