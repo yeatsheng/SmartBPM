@@ -136,6 +136,7 @@
         ddlOthers.XDataBind = ddlOthers.GetBPMBindingString(masterTable);
         txtCertificate.XDataBind = txtCertificate.GetBPMBindingString(masterTable);//證照需求
         txtComputeSkill.XDataBind = txtComputeSkill.GetBPMBindingString(masterTable);//電腦技能
+        ddlComputeSelect.XDataBind = ddlComputeSelect.GetBPMBindingString(masterTable);
         rblItem3.XDataBind = rblItem3.GetBPMBindingString(masterTable);//是否接受身心障礙者
         chkDefectiveItem1.XDataBind = chkDefectiveItem1.GetBPMBindingString(masterTable);
         chkDefectiveItem2.XDataBind = chkDefectiveItem2.GetBPMBindingString(masterTable);
@@ -201,7 +202,7 @@
         hidMajorName3.HiddenExpress = string.Format("javascript('MajorName3Change',{0})", ddlMajorNo3.XDataBind);
         hidEnglish.HiddenExpress = string.Format("javascript('ddlEnglishIDChange',{0})", ddlEnglishID.XDataBind);
         hidJapanese.HiddenExpress = string.Format("javascript('ddlJapaneseIDChange',{0})", ddlJapaneseID.XDataBind);
-
+        ddlComputeSelect.HiddenExpress = string.Format("javascript('ddlComputeSelectChange',{0})", ddlComputeSelect.XDataBind);
 
         Bind(srv);
     }
@@ -233,6 +234,10 @@
         }
         else {
 
+            //電腦技能
+            ddlComputeSelect.DataSource = srv.GetR3TYPE(LoginUser.CoCode);
+            ddlComputeSelect.DataBind();
+            ddlComputeSelect.Items.Insert(0, new ListItem("", ""));
             //ddlDutyNo.DataSource = srv.GetUseJobTypeToDutytype(LoginUser.CoCode, "B");
             //ddlDutyNo.DataBind();
 
@@ -243,6 +248,8 @@
 
 
     }
+
+    
 
 </script>
 <!DOCTYPE html>
@@ -258,7 +265,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240826001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240826003"></script>
 </head>
 <body>
     <form runat="server">
@@ -568,8 +575,10 @@
                             <%=PageLangs.Get("EForm014_ComputeSkill", "電腦技能")%>
                         </div>
                         <div class="col-10 ContentB">
-                           <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        </div>
+                            <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            </div>
+                        <aspxform:XDropDownList ID="ddlComputeSelect" runat="server" DataTextField="ComputerSkill" DataValueField="ComputerSkill" ></aspxform:XDropDownList>
+
                     </div>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
@@ -731,7 +740,13 @@
             toggleJobTypeOptions(LoginUserCocode);
             if (LoginUserCocode == "T" || LoginUserCocode == "Z") {
                 $("#div_TraitsTZcocode").show();
+                $("#ddlComputeSelect").hide();
 
+            }
+            else
+            {
+
+                $("#ddlComputeSelect").show();
             }
             
         });

@@ -240,6 +240,19 @@ order by duty_type,dutyno
         }
 
     }
+    public DataTable GetR3TYPE(string cocode)//取得電腦技能
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select ComputerSkill from FRM014_R3 where cocode = '{0}'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
     //取得內部職稱
     public DataTable GetDutyScript(string cocode, string duty_type)
     {

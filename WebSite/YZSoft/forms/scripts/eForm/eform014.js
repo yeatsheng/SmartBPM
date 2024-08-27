@@ -274,6 +274,16 @@ function ddlJapaneseIDChange(val, e, target) {
     $(target).find('input').val($('#ddlJapaneseID select option:selected').text());
     return true;
 }
+
+function ddlComputeSelectChange(val, e, target) {
+    $('#txtComputeSkill').find('textarea').val($('#ddlComputeSelect select option:selected').text());
+    $('#ddlComputeSelect select').prop('selectedIndex', -1); // 或者選取第一個預設選項
+
+    //$(target).find('input').val($('#ddlComputeSelect select option:selected').text());
+    //return true;
+
+}
+
 function validation(data) { //必填欄位控卡
     var msg = '';
     var frm014 = data['FormData']['FRM014'];
