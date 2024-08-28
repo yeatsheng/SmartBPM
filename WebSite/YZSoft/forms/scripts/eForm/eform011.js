@@ -14,6 +14,28 @@
         frm011['EMail'] = $('#lblEMail span').text();
         frm011['DutyScriptE'] = $('#lblDutyScriptE span').text();
         frm011['DeptNameE'] = $('#lblDeptNameE span').text();
+        //取得radioButton 來源表單
+        frm011['IsPrintQRCode'] = getCheckBoxValues('rblIsPrintQRCode');
+        //將要寫入的資料補充進去
+        if (frm011['IsPrintQRCode'] == 'Y') {
+            var targetUrl = $('#hidPreSiteURL').val();
+            var PrintValue = data['FormData']['FRM011']['PrintValue'];
+            var DutyScriptC = data['FormData']['FRM011']['DutyScriptC'];
+            var DutyScriptE = data['FormData']['FRM011']['DutyScriptE'];
+            var EmpNameC = data['FormData']['FRM011']['EmpNameC'];
+            var EmpNameE = data['FormData']['FRM011']['EmpNameE'];
+
+            var PostDataC = GetQRCodeFormatData(data, DutyScriptC, EmpNameC);
+            var APIResultDataC = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataC);
+            frm011['QRCodeC'] = APIResultDataC;
+
+            if (PrintValue == '1') {
+                var PostDataE = GetQRCodeFormatData(data, DutyScriptE, EmpNameE);
+                var APIResultDataE = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataE);
+                frm011['QRCodeE'] = APIResultDataE;
+            }
+        }
+
     }
 
     TOPCO.tempData = data;
@@ -48,7 +70,7 @@
     return true;
 }
 function validation(data) {
-    var msg = '';  
+    var msg = '';
     var frm011 = data['FormData']['FRM011'];
 
     $("div[id=lblCompanyAddressCTitle]").find('span').removeClass('font-red');
@@ -94,7 +116,7 @@ function validation(data) {
                 return false;
             }
         }
-    }    
+    }
 
     if (msg != '') alert(msg);
 
@@ -144,5 +166,109 @@ function ShowUserData() {
         error: function (jqXHR, textStatus, errorThrown) {
         }
     });
+
 }
 
+
+//初始化RadioButton
+function initRadioButton() {
+    var disabledType = true;//預設全鎖定
+    //退件鎖定
+    if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
+        disabledType = false;
+    } else if ($('#hidIsBatchHandler input').val() == 'true') {//初次在批次發單(發起人)-解鎖
+        disabledType = false;
+    } else if ([''].some(value => $('#hidBpStation').val() == value) && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退回開始關卡
+        disabledType = true;
+    }
+
+    initRadioButtonValue('N', 'rblIsPrintQRCode', false); //預設值為N
+    if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
+        initRadioButtonValue(agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode, 'rblIsPrintQRCode', disabledType);
+    }
+}
+
+//取得RadioButton的Value
+function initRadioButtonValue(data, name, disabledType) {
+    if (data != undefined || data == '') {
+        $("input:radio[name^='" + name + "'][value='" + data + "']").prop('checked', true).css('opacity', '1');
+    }
+    $("input:radio[name^='" + name + "']").prop('disabled', disabledType);
+}
+
+//取得CheckBox的共用value值
+function getCheckBoxValues(name) {
+    var checkboxValues = $("input[name=" + name + "]:checked").map(function () {
+        return this.value;
+    }).get();
+    return checkboxValues.join(',');
+}
+//取得QRCode_vCard資料格式
+function GetQRCodeFormatData(data, DutyScript, EmpName) {
+    var Mobilephone = data['FormData']['FRM011']['Mobilephone'];
+    var EMail = data['FormData']['FRM011']['EMail'];
+    var CoAbbv = data['FormData']['APP_EFORM_COMMON']['CoAbbv'];
+
+    var PostData = {
+        "Telephones": [
+            {
+                "Type": 6,
+                "Number": Mobilephone
+            }
+        ],
+        "Emails": [
+            {
+                "Type": 5,
+                "EmailAddress": EMail
+            }
+        ],
+        "Organization": CoAbbv,
+        "Title": DutyScript,
+        "FormattedName": EmpName,
+        "FileName": "QRCode"
+    };
+
+    return PostData;
+}
+
+///呼叫API共用JS
+function getAPIData(url, APIPostData) {
+    try {
+        APIResultData = null;
+        var async = false;
+        $.ajax({
+            type: 'POST',
+            url: url,
+            async: async,
+            contentType: 'application/json',
+            data: JSON.stringify(APIPostData),
+            success: function (result) {
+                try {
+                    if (result == null) {
+                        var msgResult = data.ResponseNa;
+                        var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + msgResult;
+                        TOPCO.log(TOPCO.LogLevel.Information, msg);
+                        return;
+                    }
+                    APIResultData = result;
+                } catch (e) {
+                    APIResultData = null;
+                    var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + e.ErrorMessage + '\r\n' + e.stack;
+                    TOPCO.log(TOPCO.LogLevel.Information, msg);
+                    return;
+                }
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                APIResultData = null;
+                var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + textStatus + '\r\n' + errorThrown;
+                TOPCO.log(TOPCO.LogLevel.Information, msg);
+                return;
+            }
+        });
+    } catch (ex) {
+        APIResultData = null;
+        var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + ex.ErrorMessage + '\r\n' + ex.stack;
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
+    }
+    return APIResultData;
+}

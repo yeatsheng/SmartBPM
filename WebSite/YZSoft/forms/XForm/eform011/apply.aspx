@@ -52,6 +52,10 @@
         txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
         hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
         hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
+        
+        hidIsPrintQRCode.XDataBind = hidIsPrintQRCode.GetBPMBindingString(masterTable);
+        hidQRCodeC.XDataBind = hidQRCodeC.GetBPMBindingString(masterTable);
+        hidQRCodeE.XDataBind = hidQRCodeE.GetBPMBindingString(masterTable);
 
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
         {
@@ -66,7 +70,8 @@
         }
 
         hidTempData.Value = formData != null ? formData.FRM011.PrintText : "";
-
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        hidPreSiteURL.Value = preSiteURL;
         Bind(srv);
     }
     /// <summary>
@@ -163,6 +168,33 @@
                             </aspxform:XDropDownList>
                             <aspxform:XLabel ID="lblPrintQtyTip" runat="server" CssClass="font-red w-100"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidPrintQtyTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                      <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm011_IsPrintQRCodeTitle", "印製QRCode")%>
+                        </div>
+                        <div class="col-10 ContentB">
+
+                            <div name="divL" class="col-12 tr-box AlignL pl-2">
+                                <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                    <input class="form-check-input" type="radio" value="Y" id="rblIsPrintQRCodeY" name="rblIsPrintQRCode">
+                                    <label class="form-check-label" for="rblIsPrintQRCodeY" id="rblIsPrintQRCodeYTitle">
+                                        <%= PageLangs.Get("eform011_rblIsPrintQRCodeValueY", "是") %>
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline m-1 d-flex align-items-center">
+                                    <input class="form-check-input" type="radio" value="N" id="rblIsPrintQRCodeN" name="rblIsPrintQRCode">
+                                    <label class="form-check-label" for="rblIsPrintQRCodeN" id="rblIsPrintQRCodeNTitle" >
+                                        <%= PageLangs.Get("eform011_rblIsPrintQRCodeN", "否") %>
+                                    </label>
+                                </div>
+                                <aspxform:XTextBox ID="hidIsPrintQRCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidQRCodeC" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidQRCodeE" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            </div>
+
                         </div>
                     </div>
                     <div class="row TBborder mt-4">
@@ -322,6 +354,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidTempData" runat="server">
+                <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
@@ -342,6 +375,7 @@
             else if ($('#hidIsBatchHandler input').val() == 'true') {
                 $('#Custom_Approve_XButton').removeClass('d-none');
             }
+            initRadioButton();
         });
             validateMsg = {
                 atcCompanyAddressCValue: '<%= PageLangs.Get("eform011_validate_atcCompanyAddressC","中文地址為必填！") %>',
@@ -349,6 +383,7 @@
                 atcCompanyFaxValue: '<%= PageLangs.Get("eform011_validate_CompanyFax","傳真為必填！") %>',
                 txtEmpNameEValue: '<%= PageLangs.Get("eform011_validate_EmpNameE","英文姓名為必填！") %>',
                 atcCompanyAddressEValue: '<%= PageLangs.Get("eform011_validate_CompanyAddressE","英文地址為必填！") %>',
+                rblIsPrintQRCodeValue: '<%= PageLangs.Get("eform011_validate_rblIsPrintQRCodeValue","印製QRCode為必填！") %>',
             };
 
         </script>
