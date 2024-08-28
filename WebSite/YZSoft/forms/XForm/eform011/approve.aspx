@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -45,10 +46,10 @@
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         hidPreSiteURL.Value = preSiteURL;
 
-        lblIsPrintQRCode.Text =PageLangs.Get("eform011_rblIsPrintQRCodeN", "否");
+        lblIsPrintQRCode.Text = PageLangs.Get("eform011_rblIsPrintQRCodeN", "否");
         if (formData != null && formData.FRM011.IsPrintQRCode == "Y")
         {
-            lblIsPrintQRCode.Text =PageLangs.Get("eform011_rblIsPrintQRCodeValueY", "是");
+            lblIsPrintQRCode.Text = PageLangs.Get("eform011_rblIsPrintQRCodeValueY", "是");
         }
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
@@ -83,11 +84,11 @@
     <form runat="server">
         <div class="bpm-form" runat="server">
             <header class="header">
-                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_PrintValue", "印製版本")%>
@@ -108,23 +109,23 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_IsPrintQRCodeTitle", "印製QRCode")%>
                         </div>
-                        <div class="col-10 ContentB"> 
-                             <aspxform:XLabel ID="lblIsPrintQRCode" runat="server"></aspxform:XLabel>
-                             <aspxform:XTextBox ID="hidQRCodeC" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidQRCodeE" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblIsPrintQRCode" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidQRCodeC" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidQRCodeE" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div id="divQRCode" class="row TBborder d-none">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_QRCodeCTitle", "中文QRCode")%>
                         </div>
-                        <div class="col-4 ContentB">
+                        <div id="divQRCodeC" class="col-4 ContentB">
                             <img id="imgQRCodeC" src="" style="width: 2cm; height: 2cm;"></img>
                         </div>
-                        <div class="col-2 Title bg-gray">
+                        <div id="divQRCodeETitle" class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_QRCodeETitle", "英文QRCode")%>
                         </div>
-                        <div class="col-4 ContentB">
+                        <div id="divQRCodeE" class="col-4 ContentB">
                             <img id="imgQRCodeE" src="" style="width: 2cm; height: 2cm;"></img>
                         </div>
                     </div>
@@ -183,7 +184,7 @@
                             <%=PageLangs.Get("EForm011_CompanyFax", "傳真")%>
                         </div>
                         <div class="col-4 ContentB">
-                           <aspxform:XLabel ID="lblCompanyFax" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblCompanyFax" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -230,7 +231,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblCompanyAddressE" runat="server"></aspxform:XLabel>
                             </div>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -267,29 +268,36 @@
                 <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-		}
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data);
+            }
 
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
-		
-		TOPCO.FnsReady.push(function () {
-            //表單載入後事件
-            if (['FINISH'].some(value => $('#hidBpStation').val() == value)) {
-                if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
-                    if (agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode == 'Y') {
-                        $('#divQRCode').removeClass('d-none');
-                        var targetUrl = $('#hidPreSiteURL').val();
-                        $('#imgQRCodeC').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeC);
-                        $('#imgQRCodeE').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeE);
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                //表單載入後事件
+                if (['FINISH'].some(value => $('#hidBpStation').val() == value)) {
+                    if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
+                        if (agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode == 'Y') {
+                            $('#divQRCode').removeClass('d-none');
+                            var targetUrl = $('#hidPreSiteURL').val();
+                            $('#imgQRCodeC').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeC);
+                            $('#imgQRCodeE').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeE);
+
+                            if (agent.FormTablesByName['FRM011'].Rows[0].PrintValue == '2') {
+                                $('#divQRCodeC').removeClass('col-4').addClass('col-10');
+                                $('#divQRCodeETitle').addClass('d-none');
+                                $('#divQRCodeE').addClass('d-none');
+                            }
+
+                        }
                     }
                 }
-            }
-        });
+            });
         </script>
     </form>
 </body>

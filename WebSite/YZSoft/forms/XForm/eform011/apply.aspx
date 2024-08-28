@@ -52,7 +52,8 @@
         txtEmpNameE.HiddenExpress = string.Format("javascript('showEng',{0})", ddlPrintValue.XDataBind);
         hidPrintText.Express = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
         hidPrintText.HiddenExpress = string.Format("javascript('PrintValueChange',{0})", ddlPrintValue.XDataBind);
-        
+
+        IsPrintQRCodeTitle.Text = PageLangs.Get("EForm011_IsPrintQRCodeTitle", "印製QRCode");
         hidIsPrintQRCode.XDataBind = hidIsPrintQRCode.GetBPMBindingString(masterTable);
         hidQRCodeC.XDataBind = hidQRCodeC.GetBPMBindingString(masterTable);
         hidQRCodeE.XDataBind = hidQRCodeE.GetBPMBindingString(masterTable);
@@ -173,7 +174,7 @@
                       <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm011_IsPrintQRCodeTitle", "印製QRCode")%>
+                            <aspxform:XLabel ID="IsPrintQRCodeTitle" runat="server"></aspxform:XLabel> 
                         </div>
                         <div class="col-10 ContentB">
 
