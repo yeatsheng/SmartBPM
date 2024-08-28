@@ -78,7 +78,16 @@ function validation(data) {
     $("div[id=lblCompanyFaxTitle]").find('span').removeClass('font-red');
     $("div[id=lblEmpNameETitle]").find('span').removeClass('font-red');
     $("div[id=lblCompanyAddressETitle]").find('span').removeClass('font-red');
+    $("div[id=IsPrintQRCodeTitle]").find('span').removeClass('font-red');
+    
     if ($('#hidBpStation').val() == '') {
+        if (frm011['IsPrintQRCode'] == '' || frm011['IsPrintQRCode'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
+            msg += (validateMsg['rblIsPrintQRCodeValue'] + '\n');
+            result = false;
+            $("div[id=IsPrintQRCodeTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm011['CompanyAddressC'] == '' || frm011['CompanyAddressC'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['atcCompanyAddressCValue'] + '\n');
             result = false;
