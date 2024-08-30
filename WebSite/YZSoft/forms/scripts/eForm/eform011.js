@@ -1,4 +1,5 @@
-﻿function applyDoTransaction(data) {
+﻿var Proj_Name = 'FRM011';
+function applyDoTransaction(data, buildQRCodeType) {
     var frm011 = data['FormData']['FRM011'];
     frm011['CompanyAddressC'] = $('#atcCompanyAddressC input').val();
     frm011['CompanyTelephone'] = $('#atcCompanyTelephone input').val();
@@ -14,33 +15,51 @@
         frm011['EMail'] = $('#lblEMail span').text();
         frm011['DutyScriptE'] = $('#lblDutyScriptE span').text();
         frm011['DeptNameE'] = $('#lblDeptNameE span').text();
-        //取得radioButton 來源表單
-        frm011['IsPrintQRCode'] = getCheckBoxValues('rblIsPrintQRCode');
-        //將要寫入的資料補充進去
-        if (frm011['IsPrintQRCode'] == 'Y') {
-            var targetUrl = $('#hidPreSiteURL').val();
-            var PrintValue = data['FormData']['FRM011']['PrintValue'];
-            var DutyScriptC = data['FormData']['FRM011']['DutyScriptC'];
-            var DutyScriptE = data['FormData']['FRM011']['DutyScriptE'];
-            var EmpNameC = data['FormData']['FRM011']['EmpNameC'];
-            var EmpNameE = data['FormData']['FRM011']['EmpNameE'];
-
-            var PostDataC = GetQRCodeFormatData(data, DutyScriptC, EmpNameC);
-            var APIResultDataC = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataC);
-            frm011['QRCodeC'] = APIResultDataC;
-
-            if (PrintValue == '1') {
-                var PostDataE = GetQRCodeFormatData(data, DutyScriptE, EmpNameE);
-                var APIResultDataE = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataE);
-                frm011['QRCodeE'] = APIResultDataE;
-            }
-        }
-
     }
 
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
+
+    if ($('#hidBpStation').val() == '') {
+
+        var CoAbbvC = $('#hidCoabbvC input').val();
+        var CoAbbvE = $('#hidCoabbvE input').val();
+        frm011['IsPrintQRCode'] = getCheckBoxValues('rblIsPrintQRCode');
+
+        if ($('#hidIsBatchHandler input').val() != 'true') {//批次過了發起人關卡,則不重新生成
+            buildQRCodeType = false;
+        } else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//手動發單-退件
+            buildQRCodeType = false;
+        }
+
+        if (frm011['IsPrintQRCode'] == 'Y') {
+            if (buildQRCodeType) {
+                var targetUrl = $('#hidPreSiteURL').val();
+                var PrintValue = data['FormData']['FRM011']['PrintValue'];
+                var DutyScriptC = data['FormData']['FRM011']['DutyScriptC'];
+                var DutyScriptE = data['FormData']['FRM011']['DutyScriptE'];
+                var EmpNameC = data['FormData']['FRM011']['EmpNameC'];
+                var EmpNameE = data['FormData']['FRM011']['EmpNameE'];
+                var FileNameC = data['FormData']['FRM011']['EmpNameC'] + '_中文QRCode';
+                var FileNameE = data['FormData']['FRM011']['EmpNameC'] + '_英文QRCode';
+
+                var PostDataC = GetQRCodeFormatData(data, CoAbbvC, DutyScriptC, EmpNameC, FileNameC);
+                var APIResultDataC = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataC);
+                frm011['QRCodeC'] = APIResultDataC;
+
+                if (PrintValue == '1') {
+                    var PostDataE = GetQRCodeFormatData(data, CoAbbvE, DutyScriptE, EmpNameE, FileNameE);
+                    var APIResultDataE = getAPIData(targetUrl + '/CommonApi/QRCode/SrcLink/vCard?', PostDataE);
+                    frm011['QRCodeE'] = APIResultDataE;
+                }
+            }
+        }
+        else {
+            frm011['QRCodeC'] = '';
+            frm011['QRCodeE'] = '';
+        }
+    }
 
     TOPCO.showLoading();
     $.ajax({
@@ -79,7 +98,7 @@ function validation(data) {
     $("div[id=lblEmpNameETitle]").find('span').removeClass('font-red');
     $("div[id=lblCompanyAddressETitle]").find('span').removeClass('font-red');
     $("div[id=IsPrintQRCodeTitle]").find('span').removeClass('font-red');
-    
+
     if ($('#hidBpStation').val() == '') {
         if (frm011['IsPrintQRCode'] == '' || frm011['IsPrintQRCode'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['rblIsPrintQRCodeValue'] + '\n');
@@ -213,10 +232,9 @@ function getCheckBoxValues(name) {
     return checkboxValues.join(',');
 }
 //取得QRCode_vCard資料格式
-function GetQRCodeFormatData(data, DutyScript, EmpName) {
+function GetQRCodeFormatData(data, CoAbbv, DutyScript, EmpName, FileName) {
     var Mobilephone = data['FormData']['FRM011']['Mobilephone'];
     var EMail = data['FormData']['FRM011']['EMail'];
-    var CoAbbv = data['FormData']['APP_EFORM_COMMON']['CoAbbv'];
 
     var PostData = {
         "Telephones": [
@@ -234,7 +252,7 @@ function GetQRCodeFormatData(data, DutyScript, EmpName) {
         "Organization": CoAbbv,
         "Title": DutyScript,
         "FormattedName": EmpName,
-        "FileName": "QRCode"
+        "FileName": FileName
     };
 
     return PostData;
@@ -252,20 +270,7 @@ function getAPIData(url, APIPostData) {
             contentType: 'application/json',
             data: JSON.stringify(APIPostData),
             success: function (result) {
-                try {
-                    if (result == null) {
-                        var msgResult = data.ResponseNa;
-                        var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + msgResult;
-                        TOPCO.log(TOPCO.LogLevel.Information, msg);
-                        return;
-                    }
-                    APIResultData = result;
-                } catch (e) {
-                    APIResultData = null;
-                    var msg = Proj_Name + ': ' + 'GetQRCodeQRCodevCard' + ': ' + e.ErrorMessage + '\r\n' + e.stack;
-                    TOPCO.log(TOPCO.LogLevel.Information, msg);
-                    return;
-                }
+                APIResultData = result;
             },
             error: function (jqXHR, textStatus, errorThrown) {
                 APIResultData = null;
@@ -281,3 +286,4 @@ function getAPIData(url, APIPostData) {
     }
     return APIResultData;
 }
+

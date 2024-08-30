@@ -78,7 +78,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform011.js"></script>
+    <script src="../../scripts/eForm/eform011.js?20240829002"></script>
 </head>
 <body>
     <form runat="server">
@@ -120,13 +120,17 @@
                             <%=PageLangs.Get("EForm011_QRCodeCTitle", "中文QRCode")%>
                         </div>
                         <div id="divQRCodeC" class="col-4 ContentB">
-                            <img id="imgQRCodeC" src="" style="width: 2cm; height: 2cm;"></img>
+                            <a id="aQRCodeC">
+                                <img id="imgQRCodeC"></img>
+                            </a>
                         </div>
                         <div id="divQRCodeETitle" class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm011_QRCodeETitle", "英文QRCode")%>
                         </div>
                         <div id="divQRCodeE" class="col-4 ContentB">
-                            <img id="imgQRCodeE" src="" style="width: 2cm; height: 2cm;"></img>
+                            <a id="aQRCodeE">
+                                <img id="imgQRCodeE"></img>
+                            </a>
                         </div>
                     </div>
                     <div class="row TBborder mt-4">
@@ -271,30 +275,30 @@
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
-                return applyDoTransaction(data);
+                return applyDoTransaction(data, false);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
-                return applyDoTransaction(data);
+                return applyDoTransaction(data, false);
             }
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                if (['FINISH'].some(value => $('#hidBpStation').val() == value)) {
-                    if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
-                        if (agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode == 'Y') {
-                            $('#divQRCode').removeClass('d-none');
-                            var targetUrl = $('#hidPreSiteURL').val();
-                            $('#imgQRCodeC').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeC);
-                            $('#imgQRCodeE').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeE);
+                if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
+                    if (agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode == 'Y') {
+                        $('#divQRCode').removeClass('d-none');
+                        var targetUrl = $('#hidPreSiteURL').val();
+                        $('#imgQRCodeC').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeC);
+                        $('#aQRCodeC').attr('href', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeC);
+                        $('#imgQRCodeE').attr('src', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeE);
+                        $('#aQRCodeE').attr('href', targetUrl + agent.FormTablesByName['FRM011'].Rows[0].QRCodeE);
 
-                            if (agent.FormTablesByName['FRM011'].Rows[0].PrintValue == '2') {
-                                $('#divQRCodeC').removeClass('col-4').addClass('col-10');
-                                $('#divQRCodeETitle').addClass('d-none');
-                                $('#divQRCodeE').addClass('d-none');
-                            }
-
+                        if (agent.FormTablesByName['FRM011'].Rows[0].PrintValue == '2') {
+                            $('#divQRCodeC').removeClass('col-4').addClass('col-10');
+                            $('#divQRCodeETitle').addClass('d-none');
+                            $('#divQRCodeE').addClass('d-none');
                         }
+
                     }
                 }
             });

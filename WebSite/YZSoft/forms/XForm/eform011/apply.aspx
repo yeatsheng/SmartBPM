@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
@@ -88,6 +89,11 @@
         atcCompanyFax.DataBind();
         atcCompanyAddressE.DataSource = srv.GetCompanyAddress(LoginUser.CoCode);
         atcCompanyAddressE.DataBind();
+
+        var listCoabbv = srv.GetCoabbv(LoginUser.CoCode);
+        hidCoabbvC.Text = listCoabbv.Select(x => x.COABBV).FirstOrDefault() ?? "";
+        hidCoabbvE.Text = listCoabbv.Select(x => x.COABBVE).FirstOrDefault() ?? "";
+
     }
     /// <summary>
     /// 初始化多語系
@@ -135,7 +141,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform011.js"></script>
+    <script src="../../scripts/eForm/eform011.js?20240829002"></script>
 </head>
 <body>
     <form runat="server">
@@ -171,10 +177,10 @@
                             <aspxform:XTextBox ID="hidPrintQtyTipTitleKey" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
-                      <div class="row TBborder">
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="IsPrintQRCodeTitle" runat="server"></aspxform:XLabel> 
+                            <aspxform:XLabel ID="IsPrintQRCodeTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
 
@@ -187,13 +193,15 @@
                                 </div>
                                 <div class="form-check form-check-inline m-1 d-flex align-items-center">
                                     <input class="form-check-input" type="radio" value="N" id="rblIsPrintQRCodeN" name="rblIsPrintQRCode">
-                                    <label class="form-check-label" for="rblIsPrintQRCodeN" id="rblIsPrintQRCodeNTitle" >
+                                    <label class="form-check-label" for="rblIsPrintQRCodeN" id="rblIsPrintQRCodeNTitle">
                                         <%= PageLangs.Get("eform011_rblIsPrintQRCodeN", "否") %>
                                     </label>
                                 </div>
                                 <aspxform:XTextBox ID="hidIsPrintQRCode" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidQRCodeC" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidQRCodeE" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCoabbvC" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCoabbvE" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                             </div>
 
                         </div>
@@ -321,7 +329,7 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -358,26 +366,26 @@
                 <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
-        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
-		TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
-		}
-
-		TOPCO.FnBeforeSubmit = function (data) {
-            return applyDoTransaction(data);
-		}
-		
-        TOPCO.FnsReady.push(function () {
-            if ($('#hidTempData').val() == '' || $('#hidTempData').val() == undefined)
-                    ShowUserData();
-            if ($('#hidIsBatchHandler input').val() != 'true')
-                TOPCO.lockRejectForm();
-            else if ($('#hidIsBatchHandler input').val() == 'true') {
-                $('#Custom_Approve_XButton').removeClass('d-none');
+            TOPCO.FnBeforeDraft = function (data) {
+                return applyDoTransaction(data, false);
             }
-            initRadioButton();
-        });
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                return applyDoTransaction(data, true);
+            }
+
+            TOPCO.FnsReady.push(function () {
+                if ($('#hidTempData').val() == '' || $('#hidTempData').val() == undefined)
+                    ShowUserData();
+                if ($('#hidIsBatchHandler input').val() != 'true')
+                    TOPCO.lockRejectForm();
+                else if ($('#hidIsBatchHandler input').val() == 'true') {
+                    $('#Custom_Approve_XButton').removeClass('d-none');
+                }
+                initRadioButton();
+            });
             validateMsg = {
                 atcCompanyAddressCValue: '<%= PageLangs.Get("eform011_validate_atcCompanyAddressC","中文地址為必填！") %>',
                 atcCompanyTelephoneValue: '<%= PageLangs.Get("eform011_validate_CompanyTelephone","公司電話為必填！") %>',
