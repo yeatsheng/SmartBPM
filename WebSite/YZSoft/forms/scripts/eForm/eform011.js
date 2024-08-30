@@ -15,6 +15,7 @@ function applyDoTransaction(data, buildQRCodeType) {
         frm011['EMail'] = $('#lblEMail span').text();
         frm011['DutyScriptE'] = $('#lblDutyScriptE span').text();
         frm011['DeptNameE'] = $('#lblDeptNameE span').text();
+        frm011['IsPrintQRCode'] = getCheckBoxValues('rblIsPrintQRCode');
     }
 
     TOPCO.tempData = data;
@@ -25,9 +26,8 @@ function applyDoTransaction(data, buildQRCodeType) {
 
         var CoAbbvC = $('#hidCoabbvC input').val();
         var CoAbbvE = $('#hidCoabbvE input').val();
-        frm011['IsPrintQRCode'] = getCheckBoxValues('rblIsPrintQRCode');
 
-        if ($('#hidIsBatchHandler input').val() != 'true') {//批次過了發起人關卡,則不重新生成
+        if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && $('#hidIsBatchHandler input').val() != 'true') {//批次過了發起人關卡,則不重新生成
             buildQRCodeType = false;
         } else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//手動發單-退件
             buildQRCodeType = false;
