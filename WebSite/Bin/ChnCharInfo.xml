@@ -6,7 +6,7 @@
     <members>
         <member name="T:Microsoft.International.Converters.PinYinConverter.ChineseChar">
             <summary>
-            封裝了簡體中文的讀音和筆畫等基本訊息。
+            封裝了中文的讀音和筆畫等基本訊息。
             </summary>
             <example>
               以下代碼演示了返回給出字符的筆劃數。
@@ -21,7 +21,7 @@
             </summary>
             <param name="ch">指定的漢字字符。</param>
           <exception cref="T:System.NotSupportedException">
-            字符不在簡體中文擴展字符集中。
+            字符不在中文擴展字符集中。
           </exception>
             <remarks>
             請參閱<see cref="T:Microsoft.International.Converters.PinYinConverter.ChineseChar"/>來查看使用ChineseChar的實例。
