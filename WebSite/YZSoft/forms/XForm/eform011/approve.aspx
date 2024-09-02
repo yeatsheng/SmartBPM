@@ -284,7 +284,7 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                if (agent.FormTablesByName['FRM011'].Rows.length > 0) {
+                if (agent.FormTablesByName['FRM011'].Rows.length > 0 && ['', 'FINISH'].some(value => $('#hidBpStation').val() == value)) {
                     if (agent.FormTablesByName['FRM011'].Rows[0].IsPrintQRCode == 'Y') {
                         $('#divQRCode').removeClass('d-none');
                         var targetUrl = $('#hidPreSiteURL').val();
