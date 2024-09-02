@@ -24,7 +24,7 @@
 }
 
 .txtStyle { /*標的使用text*/
-    margin-left: 130px;
+    margin-left: 330px;
     padding: 0px;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .txtDeliveryDateAndPrice_OtherDescStyle {
-    margin-left: 130px;
+    margin-left: 264px;
     margin-bottom: 4px;
 }
 
@@ -423,7 +423,7 @@
 
 .txtLeaseSubjectMatterAddressStyle { /*3d租賃標的物：地址text*/
     border-width: 200px;
-    margin-left: 190px;
+    margin-left: 341px;
     margin-bottom: 47px;
     padding: 0px;
     height: 25px;
@@ -431,7 +431,7 @@
 }
 
 .txtLeaseSubjectMatter_OtherDescStyle { /*3d其他text*/
-    margin-left: 120px;
+    margin-left: 275px;
     margin-bottom: 8px;
     padding: 0px;
     height: 25px;

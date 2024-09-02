@@ -190,7 +190,7 @@ Ext.define('YZSoft.forms.field.TextBox', {
             if (v !== rv)
                 me.setRawValue(v);
 
-            me.agent.fireEvent('inputChange', me);     //輸入框按鍵不釋放，移走光標或用鼠標操作Paste
+            me.agent.fireEvent('inputChange', me);     //輸入框按鍵不釋放，移走光標或用滑鼠操作Paste
         }
     }
 });
