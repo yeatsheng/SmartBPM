@@ -141,10 +141,10 @@ public class eForm112 : YZServiceHandler
         var Empno = yz.GetString("EmpNo");
 
         var EMPNAMEC = yz.GetString("EMPNAMEC");
-        var RespData = new RespData();
+        var RespData = new eform112RespData();
 
         var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
-        return new RespData
+        return new eform112RespData
         {
             success = true,
             EMPNAMEC = UserInfo_dt.Rows[0]["EMPNAMEC"].ToString(),
@@ -162,7 +162,7 @@ public class eForm112 : YZServiceHandler
     }
 }
 
-class RespData
+class eform112RespData
 {
     public bool success { get; set; }
     public string cocode { get; set; }

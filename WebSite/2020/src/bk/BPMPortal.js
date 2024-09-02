@@ -1013,7 +1013,7 @@ Ext.define('2020.src.BPMPortal', {
 
                 ///***輸入-多頁-屬性***/
                 //Ext.create('YZSoft.app.filesystem.FolderDlg', {
-                //    title: Ext.String.format('文件夾 - {0}', 'U盤'),
+                //    title: Ext.String.format('文件夾 - {0}', '隨身碟'),
                 //    autoShow: true,
                 //    folderid: 203
                 //});
