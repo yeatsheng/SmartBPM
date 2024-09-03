@@ -38,9 +38,16 @@ TOPCO.FnsReady.push(function () {
     $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
+    debugger;
+    var bpStation = $("#hfBpStation").val();
     var frm049 = data['FormData']['FRM049'];
     frm049['NewLeaderEmpno'] = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
 
+    frm049['ChangeEmpno'] = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Value"] input').val();
+    var ChangeEmpNameVal = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Text"] input').val();
+    frm049['OutCocode'] = $('#atcOutCocode_xtxt_Value input').val();
+    var OutCocodeNameVal = $('#atcOutCocode_xtxt_Text input').val();
+    var ChangeEmpCocodeVal = $('#atcChangeEmpCocode_xtxt_Text input').val(); 
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -66,12 +73,21 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM049', 'ReportToPreSigner', data.ReportToPreSigner);
                 TOPCO.setFormValue('FRM049', 'HasReportToBtn', data.HasReportToBtn);
 
-                var titleFolioAll = "";
-                var titleFolio = valueText["titleFolioText"];
-                var ChangeEmpNameVal = frm049['ChangeEmpName'];
-                var OutCocodeNameVal = frm049['OutCocodeName'];
-                titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal;
-                TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+                if (bpStation == "") {
+                    var titleFolioAll = "";
+                    var titleFolio = valueText["titleFolioText"];
+                    titleFolioAll = titleFolio + ChangeEmpCocodeVal + ChangeEmpNameVal;
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+                }
+                else {
+                    var titleFolioAll = "";
+                    var titleFolio = valueText["titleFolioText"];
+                    var ChangeEmpNameVal = frm049['ChangeEmpName'];
+                    var OutCocodeNameVal = frm049['OutCocodeName'];
+                    titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal;
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+                }
+                
 
                 setValue();
             } catch (e) {

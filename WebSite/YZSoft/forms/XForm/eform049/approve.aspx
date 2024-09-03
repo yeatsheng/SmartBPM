@@ -57,8 +57,10 @@
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (formData.FRM049.HasReportToBtn == "true" && GetBPstation() == "D" && LoginUser.UserID.Equals(formData.FRM049.ReportToPreSigner))
         {
-            uceFormApply.HasReportTo = true;
+            uceFormApply.HasReportTo = false;
         }
+
+
         //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
         if (GetBPstation() == "G" && LoginUser.UserID.Equals(groupChairman))
         {
@@ -101,7 +103,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js?202408020001"></script>
+    <script src="../../scripts/eForm/eform049.js?202409020001"></script>
 </head>
 <body>
     <form runat="server">
