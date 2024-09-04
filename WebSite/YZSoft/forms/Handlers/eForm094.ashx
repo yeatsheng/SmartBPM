@@ -30,58 +30,6 @@ public class eForm094 : YZServiceHandler
         _frmSrv = new FRM094Service(_dbSrv);
     }
 
-    //public object DoTransaction(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form094Data>();
-    //    var result = new FRM094DestinationUser();
-    //    var bpStation = GetBPstation();
-    //    //var val11 = formData.FRM094.AnnounceRangeValue;//是null
-    //    //var val22 = formData.FRM094.AnnounceRange;
-    //    switch (bpStation)
-    //    {
-    //        case "":
-    //            result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-    //            result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-    //            result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-    //            break;
-
-    //        case "Finish":
-    //            break;
-    //        default:
-    //            result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-    //            result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-    //            result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-    //            break;
-    //    }
-
-    //    result.MailTo = _frmSrv.GetMailToAddrs(formData);
-    //    //var toCNTAnnounce = new List<string> { "01", "03" };
-    //    //var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
-    //    //var cntid = -1;
-
-    //    //if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))//AnnounceRangeValue是unll
-    //    //    _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
-
-    //    //if (toNewCheck.Any(x => x == formData.FRM094.AnnounceRange))
-    //    //    _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
-
-    //    if (bpStation == "B")
-    //    {
-    //        var toCNTAnnounce = new List<string> { "01", "03" };
-    //        var toNewCheck = new List<string> { "EIP 公告", "兩者皆是" };
-    //        var cntid = -1;
-
-    //        if (toCNTAnnounce.Any(x => x == formData.FRM094.AnnounceRangeValue))//AnnounceRangeValue是unll
-    //            _frmSrv.SaveToCNTAnnounce(formData, LoginUser, out cntid);
-
-    //    }
-
-    //    return result;
-    //}
-
-
-    //原始
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -100,11 +48,10 @@ public class eForm094 : YZServiceHandler
             case "C":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
-            //case "B":
-            //case "Finish":
-            //    break;
+            case "B":
+            case "Finish":
+                break;
             default:
-                    //新增DEFAULT寫入，前面程式寫法在關卡簽核完會清空欄位
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
@@ -113,7 +60,7 @@ public class eForm094 : YZServiceHandler
 
         result.MailTo = _frmSrv.GetMailToAddrs(formData);
 
-        if (bpStation == "B")
+        if (bpStation != "")//
         {
             var toCNTAnnounce = new List<string> { "01", "03" };
             var cntid = -1;

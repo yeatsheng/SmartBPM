@@ -28,6 +28,7 @@
 
         //公告範圍
         lblAnnounceRange.XDataBind = lblAnnounceRange.GetBPMBindingString(masterTable);
+        hidAnnounceRangeValue.XDataBind = hidAnnounceRangeValue.GetBPMBindingString(masterTable);
         //申請類型
         lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
         lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
@@ -115,6 +116,7 @@
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidAnnounceRangeValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
