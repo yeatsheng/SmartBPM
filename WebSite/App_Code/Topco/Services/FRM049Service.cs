@@ -203,14 +203,22 @@ public class FRM049Service
             }
         }
 
-        // 確保其他成員在 ceo 之前的順序
+        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
         stationDSigners = stationDSigners.OrderBy(x =>
         {
+            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
             if (x == ceo) return 2;
             if (x == supers0NO6) return 3;
             if (x == chairman) return 4;
             return 1; // 其他成員
         }).ToList();
+        // 再次確認 groupChairman 在最後
+        if (stationDSigners.Contains(groupChairman))
+        {
+            stationDSigners.Remove(groupChairman);
+            stationDSigners.Add(groupChairman);
+        }
+
 
         // 確保無重複並組合成字串
         nextUsers = string.Join(";", stationDSigners.Distinct());
