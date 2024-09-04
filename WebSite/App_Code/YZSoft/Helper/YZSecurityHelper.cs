@@ -19,6 +19,8 @@ using Org.BouncyCastle.Pkcs;
 using BPM;
 using BPM.Client;
 using BPM.Client.Security;
+using System.IO;
+using System.Text;
 
 /// <summary>
 /// YZSecurityHelper 的摘要說明
@@ -286,4 +288,75 @@ public class YZSecurityHelper
         byte[] serializedPublicBytes = publicKeyInfo.ToAsn1Object().GetDerEncoded();
         return Convert.ToBase64String(serializedPublicBytes);
     }
+
+    /// <summary>
+    /// 字串加密(非對稱式)
+    /// </summary>
+    /// <param name="Source">加密前字串</param>
+    /// <param name="CryptoKey">加密金鑰</param>
+    /// <returns>加密後字串</returns>
+    public static string aesEncryptBase64(string SourceStr)
+    {
+        string encrypt = "";
+        try
+        {
+            AesCryptoServiceProvider aes = new AesCryptoServiceProvider();
+            MD5CryptoServiceProvider md5 = new MD5CryptoServiceProvider();
+            SHA256CryptoServiceProvider sha256 = new SHA256CryptoServiceProvider();
+            byte[] key = sha256.ComputeHash(Encoding.ASCII.GetBytes(SecurityKey));
+            byte[] iv = md5.ComputeHash(Encoding.ASCII.GetBytes(SecurityKey));
+            aes.Key = key;
+            aes.IV = iv;
+
+            byte[] dataByteArray = Encoding.ASCII.GetBytes(SourceStr);
+            using (MemoryStream ms = new MemoryStream())
+            using (CryptoStream cs = new CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write))
+            {
+                cs.Write(dataByteArray, 0, dataByteArray.Length);
+                cs.FlushFinalBlock();
+                encrypt = Convert.ToBase64String(ms.ToArray());
+            }
+        }
+        catch (Exception e)
+        {
+        }
+        return encrypt;
+    }
+
+    /// <summary>
+    /// 字串解密(非對稱式)
+    /// </summary>
+    /// <param name="Source">解密前字串</param>
+    /// <param name="CryptoKey">解密金鑰</param>
+    /// <returns>解密後字串</returns>
+    public static string aesDecryptBase64(string SourceStr)
+    {
+        string decrypt = "";
+        try
+        {
+            AesCryptoServiceProvider aes = new AesCryptoServiceProvider();
+            MD5CryptoServiceProvider md5 = new MD5CryptoServiceProvider();
+            SHA256CryptoServiceProvider sha256 = new SHA256CryptoServiceProvider();
+            byte[] key = sha256.ComputeHash(Encoding.ASCII.GetBytes(SecurityKey));
+            byte[] iv = md5.ComputeHash(Encoding.ASCII.GetBytes(SecurityKey));
+            aes.Key = key;
+            aes.IV = iv;
+
+            byte[] dataByteArray = Convert.FromBase64String(SourceStr);
+            using (MemoryStream ms = new MemoryStream())
+            {
+                using (CryptoStream cs = new CryptoStream(ms, aes.CreateDecryptor(), CryptoStreamMode.Write))
+                {
+                    cs.Write(dataByteArray, 0, dataByteArray.Length);
+                    cs.FlushFinalBlock();
+                    decrypt = Encoding.ASCII.GetString(ms.ToArray());
+                }
+            }
+        }
+        catch (Exception e)
+        {
+        }
+        return decrypt;
+    }
+
 }

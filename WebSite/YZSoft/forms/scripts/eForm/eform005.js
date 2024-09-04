@@ -21,13 +21,13 @@
     }
 
     if ($('#hidBpStation').val() == '') {
-        var arrA = resultData.DestinationUserA.split(';'); //取階層主管轉陣列
-        var result = $(cosignusers).filter(arrA).toArray() //取會簽人員和階層主管的交集，有交集就是重複
-        //會簽人員為階層主管
-        if (cosignusers.length > 0 && resultData.DestinationUserA != null && result.length > 0) {
-            alert(validateMsg['CosignUserIndexOfValue']);
-            return false;
-        }
+        //var arrA = resultData.DestinationUserA.split(';'); //取階層主管轉陣列
+        //var result = $(cosignusers).filter(arrA).toArray() //取會簽人員和階層主管的交集，有交集就是重複
+        ////會簽人員為階層主管
+        //if (cosignusers.length > 0 && resultData.DestinationUserA != null && result.length > 0) {
+        //    alert(validateMsg['CosignUserIndexOfValue']);
+        //    return false;
+        //}
         //若類別選擇"組織異動(3)"或"職務授權及代理人辦法(4)"時，無上傳附加檔案
         if ((frm005['ApplyType'] == '3' || frm005['ApplyType'] == '4') && files.length == 0) {
             alert(validateMsg['ApplyType_' + frm005['ApplyType'] + '']);

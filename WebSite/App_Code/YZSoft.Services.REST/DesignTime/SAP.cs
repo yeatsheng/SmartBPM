@@ -37,7 +37,7 @@ namespace YZSoft.Services.REST.DesignTime
                 {
                     cn.Open();
 
-                    //清除緩存，不然BAPI改了得到的還是舊的結構
+                    //清除快取，不然BAPI改了得到的還是舊的結構
                     //cn.Prd.Repository.ClearAllMetadata(); 這裡暫時不加
                     IRfcFunction rfc = cn.Prd.Repository.CreateFunction("RFC_FUNCTION_SEARCH_WITHGROUP");
                     rfc.SetValue("FUNCNAME", filter);
@@ -79,7 +79,7 @@ namespace YZSoft.Services.REST.DesignTime
             {
                 cn.Open();
                 
-                //清除緩存，不然BAPI改了得到的還是舊的結構
+                //清除快取，不然BAPI改了得到的還是舊的結構
                 cn.Prd.Repository.ClearAllMetadata();
                 IRfcFunction rfc = cn.Prd.Repository.CreateFunction(bapiName);
 
@@ -107,7 +107,7 @@ namespace YZSoft.Services.REST.DesignTime
             {
                 cn.Open();
 
-                //清除緩存，不然BAPI改了得到的還是舊的結構
+                //清除快取，不然BAPI改了得到的還是舊的結構
                 cn.Prd.Repository.ClearAllMetadata();
                 IRfcFunction rfc = cn.Prd.Repository.CreateFunction(bapiName);
 
