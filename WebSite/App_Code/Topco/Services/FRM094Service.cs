@@ -203,17 +203,31 @@ public class FRM094Service
     /// <returns></returns>
     public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
     {
-        var sql = @"
-            INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
-            VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
-            select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
-        ";
+        cntid = -1;
+
+        var sqlInsert = @"
+        INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType, CateId, Cocode, Deptno, Suser, Sequence, Subject, Abstract, Description, Url, FormInstId, PublishedDate, ExpiredDate, XUser, XUserName, XDatetime, Status, Guoup)
+        VALUES(@AnnounceType, @CateId, @Cocode, @Deptno, @Suser, @Sequence, @Subject, @Abstract, @Description, @Url, @FormInstId, @PublishedDate, @ExpiredDate, @XUser, @XUserName, @XDatetime, @Status, @Guoup);
+    ";
+
+        var sqlGetCntId = @"
+        SELECT MAX(CntId) 
+        FROM TOPCO.dbo.CNT_ANNOUNCE
+        WHERE FormInstId = @FormInstId;
+    ";
+
+        var sqlUpdateFRM094D1 = @"
+        UPDATE FRM094_D1
+        SET CntId = @CntId
+        WHERE FormInstId = @FormInstId;
+    ";
+
         var sqlParams = new
         {
             AnnounceType = formData.FRM094.EIPAnnounceClassValue,
             CateId = formData.FRM094.EIPAnnounceDeptValue,
             Cocode = formData.APP_EFORM_COMMON.Cocode,
-            Deptno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
             Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
             Sequence = 0,
             Subject = formData.FRM094.EIPAnnounceTopic,
@@ -230,19 +244,35 @@ public class FRM094Service
             Guoup = formData.FRM094.EIPAnnounceCocodeList,
         };
 
-        cntid = -1;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             ee.BeginTransaction();
 
-            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+            // 執行插入操作
+            ee.Execute(sqlInsert, sqlParams);
 
+            // 取得插入後的 CntId，並將返回的 object 轉換為 int
+            object result = ee.ExecuteScalar(sqlGetCntId, new { FormInstId = formData.APP_EFORM_COMMON.FormInstID });
+            int id; // 先宣告變數
+            if (result != null && int.TryParse(result.ToString(), out id))
+            {
+                cntid = id; // 使用先前宣告的變數
+            }
+
+            // 更新 FRM094_D1 的 CntId
+            ee.Execute(sqlUpdateFRM094D1, new { CntId = cntid, FormInstId = formData.APP_EFORM_COMMON.FormInstID });
+
+            // 如果有需要插入 CNT_ANNOUNCE_PERMISSION 表
             if (formData.FRM094_D1.Any())
             {
-                sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+                var sqlInsertPermission = @"
+                INSERT INTO [TOPCO].[dbo].[CNT_ANNOUNCE_PERMISSION]([CntId], [ExcludeCoCode], [ExcludeDeptNo]) 
+                VALUES(@CntId, @ExcludeCoCode, @ExcludeDeptNo);
+            ";
+
                 foreach (var d1 in formData.FRM094_D1)
                 {
-                    ee.Execute(sql, new
+                    ee.Execute(sqlInsertPermission, new
                     {
                         CntId = cntid,
                         ExcludeCoCode = d1.CoCode,
@@ -255,6 +285,67 @@ public class FRM094Service
         }
         return true;
     }
+
+
+
+
+    //public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
+    //{
+    //    var sql = @"
+    //        INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
+    //        VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
+    //        select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
+    //    ";
+    //    var sqlParams = new
+    //    {
+    //        AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+    //        CateId = formData.FRM094.EIPAnnounceDeptValue,
+    //        Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //        Deptno = formData.APP_EFORM_COMMON.Cocode,
+    //        Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
+    //        Sequence = 0,
+    //        Subject = formData.FRM094.EIPAnnounceTopic,
+    //        Abstract = string.Empty,
+    //        Description = ProcessContent(formData.FRM094.EIPAnnounceContent),
+    //        Url = formData.FRM094.EIPAnnounceLinkURL,
+    //        FormInstId = formData.APP_EFORM_COMMON.FormInstID,
+    //        PublishedDate = formData.FRM094.EIPAnnounceDateS,
+    //        ExpiredDate = formData.FRM094.EIPAnnounceDateE,
+    //        XUser = loginUser.UserID,
+    //        XUserName = loginUser.UserName,
+    //        XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+    //        Status = 0,
+    //        Guoup = formData.FRM094.EIPAnnounceCocodeList,
+    //    };
+
+    //    cntid = -1;
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        ee.BeginTransaction();
+
+    //        int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+
+    //        if (formData.FRM094_D1.Any())
+    //        {
+    //            sql = "INSERT INTO [TOPCO].[dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+    //            foreach (var d1 in formData.FRM094_D1)
+    //            {
+    //                ee.Execute(sql, new
+    //                {
+    //                    CntId = cntid,
+    //                    ExcludeCoCode = d1.CoCode,
+    //                    ExcludeDeptNo = d1.ExcludeDeptNo,
+    //                });
+    //            }
+    //        }
+
+    //        ee.Commit();
+    //    }
+    //    return true;
+    //}
+
+
+
     /// <summary>
     /// 取得寄信對象(逗號隔開)
     /// </summary>
