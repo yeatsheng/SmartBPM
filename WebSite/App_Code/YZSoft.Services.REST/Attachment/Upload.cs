@@ -25,7 +25,7 @@ namespace YZSoft.Services.REST.Attachment
     {
         public virtual object SaveAttachment(HttpContext context, HttpPostedFile file, string fileName, long fileSize, string fileExt)
         {
-            //華為手機，fileExt格式 .png?112714368714
+            //手機，fileExt格式 .png?112714368714
             if (!String.IsNullOrEmpty(fileExt))
             {
                 int index = fileExt.IndexOf('?');
