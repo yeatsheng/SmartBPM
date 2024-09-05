@@ -140,9 +140,9 @@ public class FRM049Service
         var supers0NO6 = "00006";
 
 
-        // 檢查 cocodeVal 是否等於 "A"，如果是則將 chairman 加入 nextUsers
-        var cocodeVal = loginUser.CoCode;
-        if (cocodeVal == "A" && !nextUsers.Contains(chairman))
+        // 檢查異動後公司別是否等於 "A"，如果是則將 chairman 加入 nextUsers
+        var NewCocodeVal = formData.FRM049.NewCocode;
+        if (NewCocodeVal == "A" && !nextUsers.Contains(chairman))
         {
             nextUsers += ";" + chairman;
         }
