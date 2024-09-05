@@ -122,6 +122,7 @@ function rangeValueChange(val, e, target) {
 
     var $divMail = $('#divMail');
     var $divEIP = $('#divEIP');
+    var $divExcludeDept = $('#divExcludeDept');
 
     $divMail.hide();
     $divEIP.hide();
@@ -132,16 +133,23 @@ function rangeValueChange(val, e, target) {
             $('#libEIPAnnounceCocodes select option').show();
             $('#libEIPAnnounceCocodeList select option').remove();
             $divMail.find('input').val('');
+            $divExcludeDept.show();
             break;
         case "02":
             $divMail.show();
             $('#libEmailAnnounceCocodes select option').show();
             $('#libEmailAnnounceCocodeList select option').remove();
             $divEIP.find('input').val('');
+            $divExcludeDept.hide();
+            agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
+            
+            //$('#atcExcludeDept_txt_Text').val('');
+
             break;
         case "03":
             $divMail.show();
             $divEIP.show();
+            $divExcludeDept.show();
             break;
         default:
     }
@@ -222,6 +230,7 @@ function tempExcludeDept(e, row, val) {
 }
 
 function excludeDeptChange() {
+    debugger;
     if (tempExcludeDeptRow === undefined) return;
 
     var cocode = tempExcludeDeptRow['COCODE'];
@@ -233,8 +242,8 @@ function excludeDeptChange() {
     var index = grid.Blocks.length - 1;
 
     grid.appendBlock(0);
-    index++;
 
+    index++;
     grid.Blocks[index].Eles[1].setValue(cocode);
     grid.Blocks[index].Eles[2].setValue(coabbv);
     grid.Blocks[index].Eles[3].setValue(deptno);
@@ -254,6 +263,16 @@ function removeD1(obj) {
 function doTransaction(data) {
   
     TOPCO.tempData = data;
+
+    //提示訊息
+    var result = windowsconfrim(data);
+    if (result) {
+        checkType = confirm(validateMsg['Notice2Value']);
+        if (!checkType) return false;
+
+    } else {
+
+    }
 
     if (!validation(data)) return false;
     debugger;
@@ -294,4 +313,49 @@ function EIPAnnounceDeptValueChange(val) {
         ddl.disabled = false;  // 啟用選擇
     }
     
+}
+
+function windowsconfrim(data) {
+    debugger;
+    var frm094 = data['FormData']['FRM094'];
+
+    function buildAlertMessage() {
+        var msgAlert = '';
+
+
+        var SDate = frm094['EIPAnnounceDateS'];
+        var EDate = frm094['EIPAnnounceDateE'];
+
+        var SdateOnly = SDate.substring(0, 10);
+        var EdateOnly = EDate.substring(0, 10);
+
+        if (frm094['EIPAnnounceDateS'] != "" && frm094['EIPAnnounceDateE'] != "") {
+            msgAlert += (validateMsg['Notice2Value'] + SdateOnly + EdateOnly + '\n');
+        }
+
+        
+  
+
+        //for (var i = 0; i < frm147d1row; i++) {
+        //    var frm147D1 = data['FormData']['FRM147_D1'][i];
+        //    debugger;
+        //    if (frm147['FormNeedId'] == '1' && frm147D1['RequiredTypeId'] == 'A5') {
+        //        msgAlert += (validateMsg['Notice2Value'] + '\n');
+        //    }
+        //}
+        return msgAlert;
+    }
+    var msgAlert = buildAlertMessage();
+    // 显示警告框
+    //window.alert(msgAlert);
+    // 返回 true，表示继续执行后续逻辑
+
+    if (msgAlert != "") {
+        return true;
+    }
+    else {
+        return false;
+    }
+
+
 }

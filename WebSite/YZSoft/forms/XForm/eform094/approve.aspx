@@ -39,6 +39,8 @@
         hidEIPAnnounceDeptValue.XDataBind = hidEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
         //公告類別
         lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
+        hidEIPAnnounceClassValue.XDataBind = hidEIPAnnounceClassValue.GetBPMBindingString(masterTable);
+        
         //公告公司別
         hidEIPAnnounceCocodeList.XDataBind = hidEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
         hidEIPAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEIPAnnounceCocodeList.XDataBind);
@@ -171,6 +173,7 @@
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidEIPAnnounceClassValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 

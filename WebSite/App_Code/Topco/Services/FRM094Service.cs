@@ -44,7 +44,7 @@ public class FRM094Service
     /// <returns></returns>    
     public string GetAllUsersInStationA(Form094Data formData)
     {
-        var bpChainId = "supers-3";
+        var bpChainId = "supers-1";
         var gotoCList = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
@@ -224,7 +224,7 @@ public class FRM094Service
 
         var sqlParams = new
         {
-            AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+            AnnounceType = formData.FRM094.EIPAnnounceClassValue,//approve要XDataBind
             CateId = formData.FRM094.EIPAnnounceDeptValue,
             Cocode = formData.APP_EFORM_COMMON.Cocode,
             Deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
@@ -275,7 +275,7 @@ public class FRM094Service
                     ee.Execute(sqlInsertPermission, new
                     {
                         CntId = cntid,
-                        ExcludeCoCode = d1.CoCode,
+                        ExcludeCoCode = d1.ExcludeCoCode,
                         ExcludeDeptNo = d1.ExcludeDeptNo,
                     });
                 }
@@ -356,7 +356,8 @@ public class FRM094Service
         var sql = "select GroupEmails from FRM094_R4 where cocode = @cocode and CHARINDEX(EmailID,@mailIds) > 0";
         var sqlParams = new
         {
-            cocode = formData.APP_EFORM_COMMON.Cocode,
+            //cocode = formData.APP_EFORM_COMMON.Cocode,
+            cocode = "*",
             mailIds = formData.FRM094.EmailAnnounceCocodeList
         };
 

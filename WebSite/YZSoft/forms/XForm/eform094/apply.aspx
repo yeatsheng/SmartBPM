@@ -132,7 +132,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20240730001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240730002"></script>
 </head>
 <body>
     <form runat="server">
@@ -279,8 +279,8 @@
                             <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
                     </div>
-                    <div class="row TBborder mb-4">
-                        <div class="col-2 Title bg-light-gray">
+                    <div class="row TBborder mb-4" id="divExcludeDept">
+                        <div class="col-2 Title bg-light-gray" >
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>
                         <div class="col-10 ContentB">
@@ -370,6 +370,7 @@
                 txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
                 dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
                 dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+                Notice2Value: '<%= PageLangs.Get("eform094_Notice2Value","公告期限") %>',
                 //AttachFilesValue: '<%= PageLangs.Get("eform094_AttachFilesValue","「必須檢附書面簽呈Scan檔或附加簽呈表單！」") %>',
             };
 
