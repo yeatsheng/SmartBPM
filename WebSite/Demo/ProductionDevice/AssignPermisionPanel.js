@@ -17,7 +17,7 @@ Ext.define('Demo.ProductionDevice.AssignPermisionPanel', {
         var me = this,
             cfg;
 
-        //調試時顯示模組的權限
+        //除錯時顯示模組的權限
         //alert(Ext.encode(config.perm));
         me.store = Ext.create('Ext.data.JsonStore', {
             remoteSort: true,
