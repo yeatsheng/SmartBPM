@@ -267,12 +267,29 @@ function doTransaction(data) {
     //提示訊息
     var result = windowsconfrim(data);
     if (result) {
-        checkType = confirm(validateMsg['Notice2Value']);
+
+        var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
+        var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
+   
+        // 使用警告訊息內容進行確認提示
+        var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
+        var checkType = confirm(msgAlert);
+
+        // 如果使用者選擇「取消」，則返回 false，停止後續動作
         if (!checkType) return false;
-
     } else {
-
+        // 這裡可以加入當 result 為 false 時的其他邏輯處理
     }
+
+    //if (result) {
+    //    //checkType = confirm(validateMsg['Notice2Value']);
+    //    checkType = confirm(msgAlert);
+        
+    //    if (!checkType) return false;
+
+    //} else {
+
+    //}
 
     if (!validation(data)) return false;
     debugger;
@@ -330,19 +347,14 @@ function windowsconfrim(data) {
         var EdateOnly = EDate.substring(0, 10);
 
         if (frm094['EIPAnnounceDateS'] != "" && frm094['EIPAnnounceDateE'] != "") {
-            msgAlert += (validateMsg['Notice2Value'] + SdateOnly + EdateOnly + '\n');
+            //msgAlert += (validateMsg['Notice2Value'] + SdateOnly + EdateOnly + '\n');
+
+            msgAlert += (validateMsg['Notice2Value'] + " 開始日期: " + SdateOnly + " 結束日期: " + EdateOnly + '\n');
+
+            //msgAlert += ("測試" + " 開始日期: " + SdateOnly + " 結束日期: " + EdateOnly + '\n');
+
         }
 
-        
-  
-
-        //for (var i = 0; i < frm147d1row; i++) {
-        //    var frm147D1 = data['FormData']['FRM147_D1'][i];
-        //    debugger;
-        //    if (frm147['FormNeedId'] == '1' && frm147D1['RequiredTypeId'] == 'A5') {
-        //        msgAlert += (validateMsg['Notice2Value'] + '\n');
-        //    }
-        //}
         return msgAlert;
     }
     var msgAlert = buildAlertMessage();
