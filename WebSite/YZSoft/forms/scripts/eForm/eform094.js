@@ -264,33 +264,26 @@ function doTransaction(data) {
   
     TOPCO.tempData = data;
 
-    //提示訊息
-    var result = windowsconfrim(data);
-    if (result) {
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == "") {
+        //提示訊息
+        var result = windowsconfrim(data);
+        if (result) {
 
-        var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
-        var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
-   
-        // 使用警告訊息內容進行確認提示
-        var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
-        var checkType = confirm(msgAlert);
+            var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
+            var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
 
-        // 如果使用者選擇「取消」，則返回 false，停止後續動作
-        if (!checkType) return false;
-    } else {
-        // 這裡可以加入當 result 為 false 時的其他邏輯處理
+            // 使用警告訊息內容進行確認提示
+            var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
+            var checkType = confirm(msgAlert);
+
+            // 如果使用者選擇「取消」，則返回 false，停止後續動作
+            if (!checkType) return false;
+        } else {
+            // 這裡可以加入當 result 為 false 時的其他邏輯處理
+        }
     }
-
-    //if (result) {
-    //    //checkType = confirm(validateMsg['Notice2Value']);
-    //    checkType = confirm(msgAlert);
-        
-    //    if (!checkType) return false;
-
-    //} else {
-
-    //}
-
+    
     if (!validation(data)) return false;
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);

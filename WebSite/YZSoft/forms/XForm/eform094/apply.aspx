@@ -22,11 +22,12 @@
 
         var srv = new FRM094Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
-
+        var bpStation = GetBPstation();
+        hidBpStation.Value = GetBPstation();
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
             #region 公告範圍
-            if (LoginUser.CoCode == "J23") ddlAnnounceRangeValue.Enabled = false;//電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，公告範圍預設EIP公告，不開放修改
+            if (LoginUser.CoCode == "J23" || LoginUser.CoCode.StartsWith("T")) ddlAnnounceRangeValue.Enabled = false;//電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，公告範圍預設EIP公告，不開放修改
 
             ddlAnnounceRangeValue.XDataBind = ddlAnnounceRangeValue.GetBPMBindingString(masterTable);
             hidAnnounceRange.XDataBind = hidAnnounceRange.GetBPMBindingString(masterTable);
@@ -132,7 +133,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20240730002"></script>
+    <script src="../../scripts/eForm/eform094.js?20240906001"></script>
 </head>
 <body>
     <form runat="server">
@@ -345,6 +346,9 @@
             </section>
             <footer>
             </footer>
+            <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
             <div>
             </div>
         </div>

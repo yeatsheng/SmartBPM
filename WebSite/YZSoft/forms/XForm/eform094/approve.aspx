@@ -20,6 +20,7 @@
         var masterTable = "FRM094";
         var d1Table = "FRM094_D1";
         var bpStation = GetBPstation();
+        hidBpStation.Value = GetBPstation();
         var srv = new FRM094Service(_dbSrv);
 
         divPreviewMail.Visible = bpStation == "B";
@@ -99,7 +100,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240906001"></script>
 </head>
 <body>
     <form runat="server">
@@ -269,6 +270,9 @@
             </section>
             <footer>
             </footer>
+            <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
             <div>
             </div>
         </div>
