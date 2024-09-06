@@ -1,8 +1,8 @@
 ﻿$.getScript('/BPM/YZSoft/forms/scripts/eForm/Numeral.js');
-function applyDoTransaction(data) {
+function applyDoTransaction(data,index) {
 
     if (!validationD1(data)) return false;
-
+    if (index) { RemoveD1NaN(data) };//送件才進行
     TOPCO.tempData = data;   
 
     return true;
@@ -13,7 +13,14 @@ function approveDoTransaction(data) {
 
     return true;
 }
-
+function RemoveD1NaN(data) {
+    var frm073_D1 = data['FormData']['FRM073_D1'];
+    for (let i = frm073_D1.length - 1; i >= 0; i--) {
+        if (Number(frm073_D1[i].PurchasetTotal) <= 0) {
+            frm073_D1.splice(i, 1);
+        }
+    }
+}
 function validationD1(data) {
     var result = false;
     var msg = '';
