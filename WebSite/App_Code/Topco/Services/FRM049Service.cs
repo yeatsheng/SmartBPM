@@ -697,7 +697,9 @@ public class FRM049Service
         }
         else
         {
-            HRman = sHRadmin1;
+            //HRman = sHRadmin1;
+            // 使用 "+" 號或 string.Concat 來組合 sHRadmin 和 sHRadmin1
+            HRman = sHRadmin1 + ";" + sHRadmin;
         }
         if(loginUser.UserID.Equals(sHRadmin1) && !sHRadmin1.Equals(sHRadmin))
         {
