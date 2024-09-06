@@ -139,10 +139,10 @@ public class FRM049Service
         var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
         var supers0NO6 = "00006";
 
-
+        var loginCocodeVal = formData.APP_EFORM_COMMON.Cocode;
         // 檢查異動後公司別是否等於 "A"，如果是則將 chairman 加入 nextUsers
         var NewCocodeVal = formData.FRM049.NewCocode;
-        if (NewCocodeVal == "A" && !nextUsers.Contains(chairman))
+        if ((loginCocodeVal == "A" || NewCocodeVal == "A") && !nextUsers.Contains(chairman))
         {
             nextUsers += ";" + chairman;
         }
