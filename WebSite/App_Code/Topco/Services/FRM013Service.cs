@@ -48,7 +48,7 @@ public class FRM013Service
         var originalChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//所屬公司董事長      
         var appendUserId = "";
         
-        if (formData.APP_EFORM_COMMON.Cocode == "J23")
+        if (formData.APP_EFORM_COMMON.Cocode != "A")//公司別非崇越，階層主管(B)關卡一律簽至董事長
         {
             bpChainId = "supers-0";
             appendUserId += originalChairman + ";";
