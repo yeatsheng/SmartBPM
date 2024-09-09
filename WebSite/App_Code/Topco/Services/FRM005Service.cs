@@ -163,6 +163,8 @@ public class FRM005Service
         else
         {
             nextUsersList = new List<string>() { hradmin1, hradmin };
+            nextUsersList = nextUsersList.Distinct().ToList();
+            nextUsersList.RemoveAll(x => string.IsNullOrEmpty(x));
         }
         var nextUsers = string.Join(";", nextUsersList.ToArray());
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
