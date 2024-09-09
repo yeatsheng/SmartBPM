@@ -102,7 +102,7 @@
         lblProductCompanyNameTitle.Text = PageLangs.Get("eform179_lblProductCompanyNameTitle", "廠商名稱");
         txtProductCompanyName.XDataBind = txtProductCompanyName.GetBPMBindingString(masterTable);
 
-        lblCaseDateTimeTitle.Text = PageLangs.Get("eform179_lblCaseDateTimeTitle", "客訴時間"); 
+        lblCaseDateTimeTitle.Text = PageLangs.Get("eform179_lblCaseDateTimeTitle", "客訴時間");
         dtpCaseDateTime.XDataBind = dtpCaseDateTime.GetBPMBindingString(masterTable);
 
         #endregion
@@ -251,11 +251,11 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCaseSourceTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
-                                <aspxform:XDropDownList ID="ddlCaseSource" runat="server" CssClass="w-25 mr-3">
+                            <div class="col-10 ContentB tr-box d-flex bd-highlight">
+                                <aspxform:XDropDownList ID="ddlCaseSource" runat="server" CssClass="w-25 mr-2 flex-grow-1 bd-highlight">
                                 </aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="txtSubCaseSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2 flex-grow-1 bd-highlight"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidCaseSourceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubCaseSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblSubCaseSourceTitle" runat="server" ForeColor="Blue" CssClass="w-auto text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -265,11 +265,11 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblChannelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
-                                <aspxform:XDropDownList ID="ddlChannel" runat="server" CssClass="w-25 mr-3">
+                            <div class="col-10 ContentB tr-box d-flex bd-highlight">
+                                <aspxform:XDropDownList ID="ddlChannel" runat="server" CssClass="w-25 mr-2 flex-grow-1 bd-highlight">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubChannelName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSubChannelName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2 flex-grow-1 bd-highlight"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblSubChannelNameTitle" runat="server" ForeColor="Blue" CssClass="w-auto text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -451,7 +451,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCaseDateTimeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB tr-box">
                                 <aspxform:XDateTimePicker ID="dtpCaseDateTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto" />
                                 <aspxform:XDropDownList ID="ddlHH" runat="server" CssClass="w-auto ml-2 mr-2">
                                 </aspxform:XDropDownList>
@@ -460,7 +460,7 @@
                                 </aspxform:XDropDownList>
                             </div>
                         </div>
-                      
+
                     </div>
 
                     <%--分案區塊--%>
@@ -680,17 +680,17 @@
 
                     atcHandleEmpNoNameValue: '<%= PageLangs.Get("eform179_validate_atcHandleEmpNoNameValue", "處理人員為必填！") %>',
 
-                    txtHandleDaysValue: '<%= PageLangs.Get("eform179_validate_txtHandleDaysValue", "預計處理天數為必填！") %>', 
+                    txtHandleDaysValue: '<%= PageLangs.Get("eform179_validate_txtHandleDaysValue", "預計處理天數為必填！") %>',
                     txtHandleDescValue: '<%= PageLangs.Get("eform179_validate_txtHandleDescValue", "處理說明為必填！") %>',
                     txtCauseAnalysisValue: '<%= PageLangs.Get("eform179_validate_txtCauseAnalysisValue", "原因分析為必填！") %>',
-                     
+
                     txtClosedCaseMemoValue: '<%= PageLangs.Get("eform179_validate_txtClosedCaseMemoValue", "結案說明為必填！") %>',
 
                     txtPreventMemoValue: '<%= PageLangs.Get("eform179_validate_txtPreventMemoValue", "矯正預防措施為必填！") %>',
-                    HandleDaysValue: '<%= PageLangs.Get("eform179_validate_HandleDaysValue", "預計處理天數請填入數字！") %>', 
+                    HandleDaysValue: '<%= PageLangs.Get("eform179_validate_HandleDaysValue", "預計處理天數請填入數字！") %>',
 
                     ContactValue: '<%= PageLangs.Get("eform179_validate_ContactValue", "聯絡方式請至少填寫一項！") %>',
-                    CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>', 
+                    CaseDateTimeErrValue: '<%= PageLangs.Get("eform179_validate_CaseDateTimeErrValue", "客訴時間不得晚於申請時間！") %>',
 
                 };
 
