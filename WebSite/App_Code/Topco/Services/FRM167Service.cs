@@ -61,12 +61,12 @@ public class FRM167Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetAttach(string cocode,string forminstid)
+    public DataTable GetAttach(string cocode,string forminstid,string ipr_id)
     {
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sqlParams = new { CoCode = cocode, FormInstID = forminstid };
+            var sqlParams = new { CoCode = cocode, FormInstID = forminstid, IPR_ID = ipr_id };
             var sql = string.Format(@"
                       with BPM as (
                             SELECT i.Cocode,i.FormInstID,ApplyEmpNo,ApplyEmpName, i.NationName, i.PT_Name, i.PT_Inventor, i.PT_Owner,i.PT_MaintainYear,RegisterNo,i.ApplyCaseNo
@@ -80,12 +80,12 @@ public class FRM167Service
                             FROM [TOPCO_CONTRACT].[dbo].IPR_MAIN  i
                             left join [TOPCO_EFORM].[dbo].FRM165 m
                             on i.CoCode=m.CoCode and i.FormInstID=m.FormInstID 
-                            WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID
+                            WHERE i.Cocode = @CoCode  and i.FormInstID = @FormInstID and i.IPR_ID=@IPR_ID
                             )
                             select * from BPM
                             union
                             select * from K2
-                            order by FormInstID desc
+                            order by FormInstID desc,ApplyEmpNo desc 
                         ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }

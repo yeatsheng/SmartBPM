@@ -10656,4 +10656,7 @@
   <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
     <value>例外が発生しました。もう一度お試しください</value>
   </data>
+  <data name="All_Ajax_HttpFail_Msg_1" xml:space="preserve">
+    <value>ネットワーク接続に失敗しました。ネットワークの状態が正常であることを確認してから再試行してください。</value>
+  </data>
 </root>

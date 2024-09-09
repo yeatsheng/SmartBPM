@@ -110,7 +110,6 @@ function applyDoTransaction(data, idx) {
     TOPCO.setFormValue('FRM106', 'DestinationUserL', resultData.DestinationUserL);
 
 
-    debugger;
     //可以加一個是退件在寫入一次欄位內人員
     var tid = $("#hfDataTid").val();//新發時候 tid==''
     if (tid != "" && tid != undefined) {
@@ -248,7 +247,7 @@ function applyDoTransaction(data, idx) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-    debugger;
+
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -367,7 +366,6 @@ function applyDoTransaction(data, idx) {
 function toDOupdateCONTRACT(Title, CoCode, LegalTaker, LegalTakerName) {
 
     // 錯誤 var tr33 = data.FormData.FRM106.ContractRequirementId;
-    debugger;
     var caseNumberElement = document.getElementById('CaseNumber');
     var caseNumberValue = caseNumberElement.textContent || caseNumberElement.innerText;
     var secretTitle = "";
@@ -550,7 +548,7 @@ function approveDoTransaction(data,action) {
             TOPCO.setFormValue('FRM106', "OurInvoiceObject", OurInvoiceObject);
         }
     }
-    debugger;
+
     /*var titleFolio = "合約撰擬及審閱單 - ";*/
     var titleFolio = valueText["titleFolioText"];
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -605,7 +603,6 @@ function approveDoTransaction(data,action) {
         TOPCO.setFormValue('FRM106', 'ContractUseTimes', targetNumber);//這種方式要pageload有databind才能存
 
         //申請人非負責業務送單時將負責業務加入第一位會簽人員
-        debugger;
         //var applyEmpno = YZSoft.LoginUser.Account;
         if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
             var DestinationUserVal = frm106['SalesmanEmpNo'] + ";";
@@ -626,11 +623,10 @@ function approveDoTransaction(data,action) {
     //1207新增-需求等於[新約]1、[不接續前一案號]3不儲存立案人
     var ContractRequirementId = frm106['ContractRequirementId'];
     if (ContractRequirementId == "1" || ContractRequirementId == "3") {
-        debugger;
         var space = "";
         TOPCO.setFormValue('FRM106', 'FilerNo', space);
         TOPCO.setFormValue('FRM106', 'FilerName', space);
-        debugger;
+
         const lblContractUseTimes = document.getElementById('lblContractUseTimes');
 
 
@@ -718,9 +714,9 @@ function validation(data) {
 
 
     }
-
-
-    if (frm106['SalesmanEmpNo'] == '') {
+    //動作：需求等於2選擇合約案號後，將合約案號及負責業務刪除重新選擇導致負責業務沒有抓取到值
+    var salesmanTxtValue = $('#atcSalesman_txt_Text').val();
+    if (frm106['SalesmanEmpNo'] == '' && salesmanTxtValue == "") {
         msg += (validateMsg['atcSalesmanEmpNoValue'] + '\n');
         result = false;
     }
@@ -754,7 +750,6 @@ function validation(data) {
                 result = false;
             }
             else {//再來看是保密還是非保密
-                debugger;
                 if (frm106['ContractTypeId'] == 'NOTK') {
                     //if (frm106['ContractName'] == '') {
                     //    msg += (validateMsg['txtContractNameValue'] + '\n');
@@ -901,7 +896,7 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
+
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1103,7 +1098,6 @@ function validation(data) {
             if (frm106['OurWorkContentId'] != '4') {
                 //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                 if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                    debugger;
                     if (attachmentCount < 1) {//附件數量
                         msg += (validateMsg['alertMsgValue'] + '\n');
                         result = false;
@@ -1285,7 +1279,6 @@ function validation(data) {
                 }
             }
             if (frm106['TransPatternId2A'] == '3' || frm106['TransPatternId2A'] == '4') {
-                debugger;
                 if (frm106['ProcurementOrOEMDeliveryDateId'] == '') {
                     msg += (validateMsg['rblProcurementOrOEMDeliveryDateIdValue'] + '\n');
                     result = false;
@@ -1308,7 +1301,6 @@ function validation(data) {
                     result = false;
                 }
                 if (frm106['ProcurementOrOEMPriceItemId'] == '2') {
-                    debugger;
                     if (frm106['ProcurementOrOEMUntaxedAmount'] == '') {
                         msg += (validateMsg['txtProcurementOrOEMUntaxedAmount'] + '\n');
                         result = false;
@@ -1379,7 +1371,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1407,7 +1398,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1437,7 +1427,6 @@ function validation(data) {
                 if (frm106['NonOrderTypeId'] != '2C') {
                     //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                     if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                        debugger;
                         if (attachmentCount < 1) {//附件數量
                             msg += (validateMsg['alertMsgValue'] + '\n');
                             result = false;
@@ -1580,7 +1569,6 @@ function validation(data) {
             if (frm106['LeaseSubjectMatterId'] != '1') {
                 //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
                 if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                    debugger;
                     if (attachmentCount < 1) {//附件數量
                         msg += (validateMsg['alertMsgValue'] + '\n');
                         result = false;
@@ -1674,7 +1662,6 @@ function validation(data) {
   
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1736,7 +1723,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1778,7 +1764,6 @@ function validation(data) {
             //}
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') {
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1801,7 +1786,6 @@ function validation(data) {
             }
             //20240402新增需求選項=2、3且沒有其他附件控卡時，控卡請上傳原約
             if (frm106['ContractRequirementId'] == '2' || frm106['ContractRequirementId'] == '3') { 
-                debugger;
                 if (attachmentCount < 1) {//附件數量
                     msg += (validateMsg['alertMsgValue'] + '\n');
                     result = false;
@@ -1817,7 +1801,6 @@ function validation(data) {
 
 
 
-    debugger;
     var frm106d1row = '';
     for (var i = 0; i < 1000; i++) {
 
@@ -2595,12 +2578,11 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             document.getElementById("div_title2").style.display = "block";
             $('#CaseNumber input').attr('disabled', false);
             document.getElementById("CaseNumber").style.display = "block";
+
+
             //debugger;
             ////document.getElementById("CaseNumber").innerHTML = $('#atcContractCode_txt_Text').val();
             //document.getElementById("CaseNumber").innerHTML = $('#atcContractCode_txt_Value').val();
-
-            //var val123 = $('#atcContractCode_txt_Value').val();
-            //var val333 = $('#atcFilerNo_txt_Text').val();
 
             document.getElementById("div_atcContractCode").style.display = "block";
             document.getElementById("atcContractCode").style.display = "block";
@@ -2642,19 +2624,41 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
 
-            //選擇需求2後將負責業務控制唯獨
-            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
-                input.readOnly = true;
-            });
+            ////選擇需求2後將負責業務控制唯獨
+            //document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+            //    input.readOnly = true;
+            //});
+        }
+
+        //避免在草稿夾非保密合約合約名稱被清空
+        const radios = document.getElementsByName('rblContractTypeId');
+        let selectedValue = null;
+        // 遍歷所有的 radio button，找到被選中的那一個
+        for (const radio of radios) {
+            if (radio.checked) {
+                selectedValue = radio.value;
+                break;
+            }
         }
         if (val == "1") {
+            //草稿隱藏合約案號選項
+            document.getElementById("atcFilerNo").style.display = "none";
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("CaseNumber").style.display = "none";
+            document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
 
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();
 
+            
+
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
-                $('#txtContractName input').val('');
+                if (selectedValue != "NOTK") {
+                    $('#txtContractName input').val('');
+                }
+                
                 //$('#rblContractTypeId_1 input').prop('checked', false);
                 //$('#rblContractTypeId_2 input').prop('checked', false);
 
@@ -2668,19 +2672,29 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             //選擇新約、不接續案號隱藏標的
             $("#div_ContractTarget").hide();
 
-            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
-            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
-                input.readOnly = false;
-            });
+            ////選擇需求2後將負責業務控制唯獨，這裡控制可使用
+            //document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+            //    input.readOnly = false;
+            //});
+
         }
         if (val == "3") {
+            //草稿隱藏合約案號選項
+            document.getElementById("atcFilerNo").style.display = "none";
+            document.getElementById("div_title1").style.display = "none";
+            document.getElementById("CaseNumber").style.display = "none";
+            document.getElementById("atcContractCode").style.display = "none";
+            document.getElementById("lblContractUseTimes").style.display = "none";
 
             $("#lblContractUseTimes").hide();
             $("#CaseNumber").hide();
 
             if (FormInstID == "" || FormInstID == null) {//新增判斷FormInstID空代表新發單，不含退件
                 $('#atcContractCode input').val('');
-                $('#txtContractName input').val('');
+                if (selectedValue != "NOTK") {
+                    $('#txtContractName input').val('');
+                }
+
                 //$('#rblContractTypeId_1 input').prop('checked', false);
                 //$('#rblContractTypeId_2 input').prop('checked', false);
 
@@ -2699,10 +2713,10 @@ function ContractRequirementIdValueNewChange(val, e, target) { //需求
             msgConfirm += (validateMsg['alertMsgValue'] + '\n');
             result = window.confirm(msgConfirm);
 
-            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
-            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
-                input.readOnly = false;
-            });
+            ////選擇需求2後將負責業務控制唯獨，這裡控制可使用
+            //document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+            //    input.readOnly = false;
+            //});
         }
     }
     else if (bpStation != '') {//只開啟次數顯示通常發生在b關卡後
@@ -2800,10 +2814,13 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             //非保密合約把16 + K隱藏
             document.getElementById("div_16k").style.display = "none";
 
-            //選擇需求2後將負責業務控制唯獨
-            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
-                input.readOnly = true;
-            });
+            ////選擇需求2後將負責業務控制唯獨
+            //document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+            //    input.readOnly = true;
+            //});
+            //再將負責業務清空原先需等於1時所選值
+            document.getElementById('atcSalesman_txt_Text').value = '';
+            document.getElementById('atcSalesman_txt_Value').value = '';
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
             document.getElementById("atcFilerNo").style.display = "none";
@@ -2811,10 +2828,10 @@ function ContractRequirementIdValue(val, e, target) {//需求載入時
             document.getElementById("CaseNumber").style.display = "none";
             document.getElementById("atcContractCode").style.display = "none";
             document.getElementById("lblContractUseTimes").style.display = "none";
-            //選擇需求2後將負責業務控制唯獨，這裡控制可使用
-            document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
-                input.readOnly = false;
-            });
+            ////選擇需求2後將負責業務控制唯獨，這裡控制可使用
+            //document.querySelectorAll('#atcSalesman input[type="text"]').forEach(function (input) {
+            //    input.readOnly = false;
+            //});
 
         }
     }
@@ -2927,6 +2944,12 @@ function ContractRequirementIdUSEReturn(val, e, target) {
 
         }
         if (val == "1" || val == "3") {//新約 移除需求3 加回來
+
+            // 20240809退件合約案號移到最前面
+            var divToMove = document.querySelector('.col-3');
+            var targetDiv = document.getElementById('div_title1');
+            targetDiv.parentNode.insertBefore(divToMove, targetDiv);
+
             //document.getElementById("div_title1").style.display = "none";
             //document.getElementById("CaseNumber").style.display = "none";
             //document.getElementById("lblContractUseTimes").style.display = "none";
@@ -2945,8 +2968,15 @@ function ContractRequirementIdUSEReturn(val, e, target) {
             //}
 
         }
+        
     }
-    
+    else {
+        // 20240809簽核中合約案號移到最前面
+        var divToMove = document.querySelector('.col-3');
+        var targetDiv = document.getElementById('div_title1');
+        targetDiv.parentNode.insertBefore(divToMove, targetDiv);
+
+    }
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
@@ -3425,7 +3455,7 @@ function ContractTypeIdValue(val, e, target) {
         $('#rblContractTargetId_4 input').prop('checked', false);
         $('#rblContractTargetId_5 input').prop('checked', false);
         $('#rblContractTargetId_6 input').prop('checked', false);
-
+        $("#div_ContractTarget").hide();
 
         document.getElementById("div_1A").style.display = "none";
         document.getElementById("div_1B").style.display = "none";
@@ -5089,32 +5119,63 @@ function TypeId4EValueChange(val, e, target) {
     return true;
 }
 function CreditBankGuarIdValueChange(val, e, target) {
+    debugger;
     var selectedValues = [];
     $(target).parent().find(':checked').each(function () {
         selectedValues.push($(this).next('label:first').html());
     });
     $(target).find('input').val(selectedValues.join('; '));
 
-    if (val.includes("4")) {
+    var showOtherDesc = val.includes("4");
+    var showJointGuarantor = val.includes("1");
+
+    if (showOtherDesc) {
         $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
         $("#txtCreditBankGuar_OtherDesc").show();
+    } else {
+        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true).val('');
+        $("#txtCreditBankGuar_OtherDesc").hide();
     }
-    else if (val.includes("1"))
-    {
+
+    if (showJointGuarantor) {
         $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', false);
         $("#txtCreditBankGuar_JointGuarantor").show();
-    }
-    else {
-        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
-        $('#txtCreditBankGuar_OtherDesc input').val('');
-        $("#txtCreditBankGuar_OtherDesc").hide();
-        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true);
-        $('#txtCreditBankGuar_JointGuarantor input').val('');
+    } else {
+        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true).val('');
         $("#txtCreditBankGuar_JointGuarantor").hide();
     }
 
     return true;
 }
+
+//function CreditBankGuarIdValueChange(val, e, target) {
+//    debugger;
+//    var selectedValues = [];
+//    $(target).parent().find(':checked').each(function () {
+//        selectedValues.push($(this).next('label:first').html());
+//    });
+//    $(target).find('input').val(selectedValues.join('; '));
+
+//    if (val.includes("4")) {
+//        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', false);
+//        $("#txtCreditBankGuar_OtherDesc").show();
+//    }
+//    else if (val.includes("1"))
+//    {
+//        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', false);
+//        $("#txtCreditBankGuar_JointGuarantor").show();
+//    }
+//    else {
+//        $('#txtCreditBankGuar_OtherDesc input').attr('disabled', true);
+//        $('#txtCreditBankGuar_OtherDesc input').val('');
+//        $("#txtCreditBankGuar_OtherDesc").hide();
+//        $('#txtCreditBankGuar_JointGuarantor input').attr('disabled', true);
+//        $('#txtCreditBankGuar_JointGuarantor input').val('');
+//        $("#txtCreditBankGuar_JointGuarantor").hide();
+//    }
+
+//    return true;
+//}
 //5a
 function TransPatternId5AValueChange(val, e, target) {
     if (val == "3") {
@@ -5206,22 +5267,58 @@ function atcSalesmanValue(data) { //atcSalesman
     var cosign = data.FormData.APP_EFORM_COSIGN;
     var frm106 = data['FormData']['FRM106'];
     for (var i = 0; i < cosign.length; i++) {
-        if (cosign[i].CosignUser == frm106['SalesmanEmpNo'].toString()) {
+        if (cosign[i].CosignUser == tempSalesmanEmpNo) {
             return;
         }
+        //if (cosign[i].CosignUser == frm106['SalesmanEmpNo'].toString()) {
+        //    return;
+        //}
     }
-    if (frm106['SalesmanEmpNo'] != '') {
-        //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
-        if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) { 
+    //if (frm106['SalesmanEmpNo'] != '') {
+    //    //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+    //    if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+    //        let newData = {
+    //            CosignUser: frm106['SalesmanEmpNo'],
+    //            CosignUserName: frm106['SalesmanEmpName'],
+    //            RelationRowGuid: '',
+    //            RowPrimaryKeys: ''
+    //        };
+    //        data.FormData.APP_EFORM_COSIGN.push(newData);
+    //    }
+
+    //}
+
+    if (frm106['ContractRequirementId'] == "2") {//防止先選擇負責業務後再選取需求等於2，案號帶來的負責業務蓋不過去
+        var tempSalesmanEmpNo = $('#hidSalesmanEmpno input').val();//來源是需求等於2選擇案號後暫存
+        var tempSalesmanEmpName = $('#hidSalesmanEmpName input').val();
+        var loginuser = YZSoft.LoginUser.Account;
+        if (tempSalesmanEmpNo != ""  && loginuser != tempSalesmanEmpNo) {
+            //加上負責業務與申請人不相等才新增負責業務到會簽
             let newData = {
-                CosignUser: frm106['SalesmanEmpNo'],
-                CosignUserName: frm106['SalesmanEmpName'],
+                CosignUser: tempSalesmanEmpNo,
+                CosignUserName: tempSalesmanEmpName,
                 RelationRowGuid: '',
                 RowPrimaryKeys: ''
             };
             data.FormData.APP_EFORM_COSIGN.push(newData);
         }
-        
+
+
+    }
+    else {
+        if (frm106['SalesmanEmpNo'] != '') {
+            //申請人跟負責業務不同寫入負責業務到APP_EFORM_COSIGN
+            if (YZSoft.LoginUser.Account != frm106['SalesmanEmpNo']) {
+                let newData = {
+                    CosignUser: frm106['SalesmanEmpNo'],
+                    CosignUserName: frm106['SalesmanEmpName'],
+                    RelationRowGuid: '',
+                    RowPrimaryKeys: ''
+                };
+                data.FormData.APP_EFORM_COSIGN.push(newData);
+            }
+
+        }
     }
 
     ////需求等於2重撈 20240621取消重撈，塞值在撈取案號時發生
@@ -5265,6 +5362,10 @@ function atcSalesmanEmpNoOnChange(e, row, text) {
         valueText["errorSalesmanEmpNoOnChangeValue"];
         return;
     }
+    //暫存在欄位
+    $('#hidSalesmanEmpno input').val(row.EMPNO);
+    $('#hidSalesmanEmpName input').val(row.EMPNAMEC);
+
     var ext_no = row.EXT_NO;
     var empno = row.EMPNO;
     var deptno = row.DEPTNO;
@@ -5391,6 +5492,7 @@ function atcContractCodeOnChange(e, row, text) {
     //$('#atcSalesman input').val(SALESMANEMPNAME);//塞到atc，但這樣的寫法會讓SalesmanEmpNo儲存中文值
     $('#atcSalesman_txt_Text').val(SALESMANEMPNAME);
 
+
     $('#txtSalesmanEmpNo input').val(SALESMANEMPNO);
     $('#atcSalesmanEmpNo input').val(SALESMANEMPNO);
 
@@ -5450,6 +5552,12 @@ function atcContractCodeOnChange(e, row, text) {
     //單號變動顯示使用次數
     document.getElementById("lblContractUseTimes").style.display = "block";
 
+    //// 一併更新 atcSalesmanEmpNoOnChange負責業務
+    //var salesmanRow = {
+    //    EMPNO: row.SALESMANEMPNO,
+    //    EMPNAMEC: row.SALESMANEMPNAME
+    //};
+    //atcSalesmanEmpNoOnChange(e, salesmanRow, text);
 }
 
 function ajaxCallback(response) {
@@ -5528,12 +5636,55 @@ function fillCosignUsers() {
 
     var resultVal = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldFormInstIDVal&ContractCodeVal=' + ContractCodeVal);//案號取單號
     var result = TOPCO.ajax('../../Handlers/eForm106.ashx?method=GetDBOldCosignUsers&FormInstIDValue=' + resultVal.FormInstIDValue);//單號取會簽
-    var cosignUsers = result.cosignusers;
-    if (!cosignUsers) {
-        return; // 終止函數執行
+    //var cosignUsers = result.cosignusers
+
+
+    //新選負責業務跟舊的會簽人員都寫入
+    var cosignUsers = result.cosignusers ? result.cosignusers.split(';') : [];
+    var newUser = $('#hidSalesmanEmpno input').val();
+
+    if (cosignUsers.length === 0 && (!newUser || newUser.trim() === '')) {
+        return;
     }
+
+    // 如果newUser有值，將其放在cosignUsers的第一位
+    if (newUser && newUser.trim() !== '') {
+        cosignUsers = [newUser].concat(cosignUsers.filter(user => user !== newUser));
+    }
+    //最後如果名單中有申請人須將申請人移除
+    var loginuser = YZSoft.LoginUser.Account;
+    // 移除包含 loginuser 的項
+    cosignUsers = cosignUsers.filter(user => user !== loginuser);
+
+    // 去除重複項
+    cosignUsers = [...new Set(cosignUsers)];
+
+    // 拼接成字符串
+    cosignUsers = cosignUsers.join(';');
+    cosignUsers = cosignUsers.replace(/;+/g, ';').replace(/^;|;$/g, '');
+
     TOPCO.appendCosignUsers(cosignUsers);
     TOPCO.setFormValue('FRM106', 'DestinationUserA', cosignUsers);
+
+
+    //第二種
+    ////如果有新選負責業務則只寫進新選的負責業務
+    //var cosignUsers = result.cosignusers ? result.cosignusers.split(';') : [];
+    //var newUser = $('#hidSalesmanEmpno input').val();
+    //// 如果newUser有值，直接使用newUser
+    //if (newUser && newUser.trim() !== '') {
+    //    cosignUsers = [newUser]; // 直接使用newUser蓋cosignUsers
+    //} else if (cosignUsers.length === 0) {
+    //    return; // 如果cosignUsers和newUser空或null，终止
+    //}
+    //// 拼接成字符串並移除多餘的分号
+    //cosignUsers = [...new Set(cosignUsers)].join(';');
+    //// 移除多余的分号
+    //cosignUsers = cosignUsers.replace(/;+/g, ';').replace(/^;|;$/g, '');
+    //TOPCO.appendCosignUsers(cosignUsers);
+    //TOPCO.setFormValue('FRM106', 'DestinationUserA', cosignUsers);
+
+
     
 }
 

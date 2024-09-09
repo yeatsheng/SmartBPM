@@ -10659,4 +10659,7 @@
   <data name="APPLY_FAIL_CUST_ERRORMESSAGE" xml:space="preserve">
     <value>發生例外狀況，請重新操作</value>
   </data>
+  <data name="All_Ajax_HttpFail_Msg_1" xml:space="preserve">
+    <value>網路連線失敗，請確認您的網路狀況正常後再重新操作</value>
+  </data>
 </root>
