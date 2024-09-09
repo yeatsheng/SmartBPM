@@ -147,6 +147,8 @@ namespace YZSoft.Services.REST.core
 
         public virtual void SetLanguage(HttpContext context)
         {
+            if (!context.Request.HttpMethod.Equals("POST"))
+                throw new Exception("ErrorHttpMethod");
             YZRequest request = new YZRequest(context);
             int lcid = request.GetInt32("lcid");
             YZAuthHelper.SetLangPersistent(lcid);

@@ -30,20 +30,38 @@ public class eForm207 : YZServiceHandler
         _frmSrv = new FRM207Service(_dbSrv);
     }
 
-    public void DoTransaction(HttpContext context)
+    public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form207Data>();
         var ym = Convert.ToDateTime(formData.FRM207.Year + "/" + formData.FRM207.Month + "/01");
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+        var result = new FRM207DestinationUser();
+        var bpStation = GetBPstation();
+        switch (bpStation)
         {
-            ee.BeginTransaction();
-
-            DeleteForecast(ee, formData.FRM207.CoCode, formData.FRM207.DeptNo, new List<string> { ym.ToString("yyyyMM"), ym.AddMonths(1).ToString("yyyyMM"), ym.AddMonths(2).ToString("yyyyMM") });
-            InsertForecast(ee, formData);
-
-            ee.Commit();
+            default:
+            case "A":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationA(formData);
+                break;
+            case "B":
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+                {
+                    ee.BeginTransaction();
+                    try
+                    {
+                        InsertForecast(ee, formData);
+                        ee.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        _logSrv.Log(LogLevel.Information, ex, string.Format("業績預估表單儲存失敗：{0}", ex));
+                        ee.Rollback();
+                    }
+                }
+                break;
         }
+
+        return result;
     }
     private void DeleteForecast(IExecutionEngine ee, string cocode, string deptno, List<string> ym)
     {
@@ -62,7 +80,12 @@ public class eForm207 : YZServiceHandler
         {
             var header = formData.FRM207;
             FCT_ORG fctOrg = GetOrgSetting(header.CoCode, header.DeptNo);
-            var sql = @"insert into TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 values (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @DivName, @DeptNo, @DeptName, @LeaderNo, @LeaderName, @ProductNo, @ProductName, @Year, @Month, @RevEsti, @GrossEsti, @XUser, @XUserName, GETDATE())";
+            var sql = @"MERGE INTO TOPCO_WARROOM.dbo.MEA_FORECAST_EFORM207 t
+USING (select @CoCode as CoCode, @GroupNo as GroupNo, @DivNo as DivNo, @DeptNo as DeptNo, @ProductNo as ProductNo, @Year as Year, @Month as Month) s 
+ON t.CoCode = s.CoCode and t.GroupNo = s.GroupNo and t.DivNo = s.DivNo and t.DeptNo = s.Deptno and t.ProductNo = s.ProductNo and t.Year = s.Year and t.Month = s.Month 
+WHEN MATCHED THEN UPDATE SET t.FormInstID = @FormInstID, t.RevEsti = @RevEsti, t.GrossEsti = @GrossEsti, t.XUser = @XUser, t.XUserName = @XUserName, t.XDatetime = GETDATE() 
+WHEN NOT MATCHED THEN INSERT (CoCode, CoName, FormInstID, DocSeq, GroupNo, GroupName, DivNo, DivName, DeptNo, DeptName, LeaderNo, LeaderName, ProductNo, ProductName, Year, Month, RevEsti, GrossEsti, XUser, XUserName, XDatetime)
+VALUES (@CoCode, @CoName, @FormInstID, @DocSeq, @GroupNo, @GroupName, @DivNo, @DivName, @DeptNo, @DeptName, @LeaderNo, @LeaderName, @ProductNo, @ProductName, @Year, @Month, @RevEsti, @GrossEsti, @XUser, @XUserName, GETDATE());";
             var sqlParams = new
             {
                 CoCode = header.CoCode,
@@ -86,6 +109,7 @@ public class eForm207 : YZServiceHandler
                 XUser = header.LeaderNo,
                 XUserName = header.LeaderName
             };
+            _logSrv.Log(LogLevel.Information, string.Format("SQL = {0}, Params = {1}", sql, sqlParams));
             ee.Execute(sql, sqlParams);
             idx++;
         }

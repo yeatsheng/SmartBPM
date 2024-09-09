@@ -160,7 +160,7 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
                 dr["LeftRevThisEsti"] = dr["LeftRevLastesti"];
                 dr["LeftGrossThisEsti"] = dr["LeftGrossLastesti"];
                 dr["LeftRevRate"] = Convert.ToDouble(dr["LeftRevBG"]) > 0 && Convert.ToDouble(dr["LeftRevLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftRevLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
-                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftRevBG"]) * 100).ToString("F0") + "%" : "-";
+                dr["LeftGrossRate"] = Convert.ToDouble(dr["LeftGrossBG"]) > 0 && Convert.ToDouble(dr["LeftGrossLastesti"]) > 0 ? (Convert.ToDouble(dr["LeftGrossLastesti"]) / Convert.ToDouble(dr["LeftGrossBG"]) * 100).ToString("F0") + "%" : "-";
             }
 
             idx = 0;
@@ -207,16 +207,45 @@ select a.YM, a.RevBG, a.ProfitBG, b.ExpBudget from budget_rev_profit_dept a left
         }
         return dt;
     }
-    public string GetCurrencyByCocode(string cocode)
+    public string GetCurrencyByCocode(string cocode, string lang)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = "select CurrName from TOPCO_WARROOM.dbo.FCT_COMPANY where cocode = @cocode";
+            var colCurrName = "CurrName";
+            switch (lang)
+            {
+                case "zh_CN":
+                    colCurrName = "CurrName_SC";
+                    break;
+                case "en_US":
+                    colCurrName = "CurrName_EN";
+                    break;
+                case "ja_JP":
+                    colCurrName = "CurrName_JP";
+                    break;
+                case "zh_TW":
+                default:
+                    break;
+            }
+            var sql = "select " + colCurrName + " from TOPCO_WARROOM.dbo.FCT_COMPANY where cocode = @cocode";
             var sqlParams = new
             {
                 cocode = cocode
             };
             return Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
+        }
+    }
+    public string GetMonthFormatByLanguage(DateTime dt, string lang)
+    {
+        switch (lang)
+        {
+            case "zh_CN":
+            case "zh_TW":
+                return dt.ToString("yyyy年MM月");
+            case "en_US":
+            case "ja_JP":
+            default:
+                return dt.ToString("yyyy/MM");
         }
     }
 }

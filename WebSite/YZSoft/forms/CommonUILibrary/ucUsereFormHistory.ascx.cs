@@ -7,11 +7,13 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
 using Topco.WebUserControls.AutoComplete;
 
 public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserControl
 {
     private const string BindTable = "APP_EFORM_COMMON";
+    private readonly SharedService _shareSrv;
 
     public string EasyFlowURL
     {
@@ -28,12 +30,35 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             return new SharedService().GetEasyFlowSuperHashId(LoginUser.UserID);
         }
     }
+    /// <summary>
+    /// 選項切換綁定JS事件
+    /// </summary>
 
     public string OnClientSelectedValueChanged { get; set; }
+    /// <summary>
+    /// 是否顯示附加表單的附件連結
+    /// </summary>
+    public bool IsShowOptionFiles { get; set; }
+    /// <summary>
+    /// 是否夾帶附加表單的附件做為表單附件
+    /// </summary>
+    public bool IsAttachOptionFiles { get; set; }
+    /// <summary>
+    /// 附加表單的附件顯示後的JS事件呼叫的function
+    /// </summary>
+    public string AfterShowUpFiles { get; set; }
+
+    public YZSoft_forms_CommonUILibrary_ucUsereFormHistory()
+    {
+        _shareSrv = new SharedService();
+    }
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
         InitControl();
+        RegisterClientScript();
+        _logSrv.Log(LogLevel.Information, string.Format("結束 Page_Load:{0} {1}", ControlName, tid));
     }
 
     private void InitControl()
@@ -51,122 +76,12 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
             atcAttachForm.Visible = false;
 
             linkAttach.Visible = true;
-            linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
             return;
         }
 
         if (Colorable) atcAttachForm.BackColor = Color.LightGoldenrodYellow;
         atcAttachForm.Enabled = true;
-        BindingData();
-    }
-
-    private void BindingData()
-    {
-        var extraBPMSQL = string.Empty;
-        var extraK2SQL = string.Empty;
-        var extraEFSQL = string.Empty;
-        var dt = new DataTable();
-
-        if (AssignForms != null && AssignForms.Any())
-        {
-            var formatData = AssignForms.Select(x => string.Format("'{0}'", x));
-            extraBPMSQL += string.Format(" and e.DocType in ({0})", string.Join(",", formatData));
-            extraK2SQL += string.Format(" and DocID in ({0})", string.Join(",", formatData));
-            extraEFSQL += string.Format(" and resdd001 in ({0})", string.Join(",", formatData));
-        }
-
-        var sql = string.Empty;
-
-        try
-        {
-            #region BPM & K2
-            sql = string.Format(@"
-            with BPM_BASE as (
-	            SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
-	            FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
-	            inner join BPMInstTasks t on t.TaskID = e.TaskID
-	            WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
-            ),
-            BPM_STEP as (
-	            select s.TaskID,max(s.StepID) as StepID
-	            from BPM_BASE
-	            inner join BPMInstProcSteps s on BPM_BASE.TaskID = s.TaskID
-	            group by s.TaskID
-            ),
-            BPM as (
-	            select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
-	            from BPM_BASE
-	            inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
-            ),
-            K2 as (
-	            SELECT CoCode,eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime,ItemClient + '?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as 'ItemClient'
-	            FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-	            WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser {1}
-            )
-            select * from BPM
-            union
-            select * from K2
-        ", extraBPMSQL, extraK2SQL);
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-            {
-                dt = ee.ExecuteDataTable(sql, new
-                {
-                    Cocode = LoginUser.CoCode,
-                    SUser = LoginUser.UserID
-                });
-            }
-            #endregion
-
-            #region EF
-            sql = string.Format(@"
-                with A as (
-	                SELECT DISTINCT 
-                        replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak1.resak015 else resda.resda065 END,1,3),'XX','') as cocode,
-		                resdd001 DocID,
-		                CASE WHEN substring(resdd001, 1, 3) = 'TEI' THEN resda031 ELSE resda031 END eFormInstFolio,
-		                resdd002 eFormInstID,
-		                replace(replace(replace(replace(replace(replace(resdd001,'TEI',''),'_ODMHXX1','H'),'_ODMHXX','H'),'_ODM1','J'),'_ODM','J'),'ODM','')+'.'+SUBSTRING(resdd.CREATE_DATE,3,2)+'.'+SUBSTRING(resdd002,len(resdd002)-7,8) as formatEFormInstID,
-		                resdd003 flowNo,
-		                resdd004 branchNo,
-		                resdd005 serialNo,
-		                resdd006 ApproveNo,
-                        resak1.resak002 AS SUserName,
-		                Convert(DateTime, resda015) SDateTime
-	                FROM resdd AS resdd with(nolock)    
-	                INNER JOIN resda AS resda ON resdd001 = resda001 AND resdd002 = resda002
-	                LEFT JOIN resak AS resak1 ON resda016 = resak1.resak001
-	                WHERE (resak1.resak001 = @USERID) AND (resda021 IN ('2','3','4')) 
-                )
-                SELECT 
-                cocode as CoCode,formatEFormInstID AS 'FormInstID' ,CONVERT(varchar(20), max(SDateTime), 120)+' '+max(SUserName)+'::'+max(A.eFormInstFolio) AS 'Folio' ,
-                max(SDateTime) AS 'SDateTime','/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+max(A.DocID)+'&SheetNo='+eFormInstID as 'ItemClient'
-                FROM A
-                where LEN(isnull(formatEFormInstID,'')) > 0 AND A.cocode = @Cocode
-                GROUP BY A.DocID,A.eFormInstID,A.formatEFormInstID,cocode  
-            ", extraEFSQL);
-            using (var ee = _dbSrv.CreateExecutionEngine("EasyFlowConnString"))
-            {
-                var dtEF = ee.ExecuteDataTable(sql, new
-                {
-                    Cocode = LoginUser.CoCode,
-                    USERID = LoginUser.UserID
-                });
-
-                dt.Columns["FormInstID"].MaxLength = 200;
-                dt.Columns["ItemClient"].MaxLength = 500;
-                dt.Merge(dtEF);
-            }
-            #endregion
-        }
-        catch (Exception ex)
-        {
-            _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
-        }
-
-        var dv = dt.DefaultView;
-        dv.Sort = "SDateTime DESC";
-
-        atcAttachForm.DataSource = dv.ToTable();
+        atcAttachForm.DataSource = _shareSrv.GetFormHistoryList(LoginUser.CoCode, LoginUser.UserID, AssignForms);
     }
 
     public bool Colorable { get; set; }
@@ -176,6 +91,30 @@ public partial class YZSoft_forms_CommonUILibrary_ucUsereFormHistory : BaseUserC
     /// 指定單別
     /// </summary>
     public IEnumerable<string> AssignForms { get; set; }
+    private void RegisterClientScript()
+    {
+        var js = string.Empty;
+        js += "<script type=\"text/javascript\">";
+        js += "TOPCO.FnsReady.push(function () {";
+        js += string.Format("isShowOptionFiles = '{0}'.toLowerCase() == 'true';", IsShowOptionFiles);
+        js += string.Format("isAttachOptionFiles = '{0}'.toLowerCase() == 'true';", IsAttachOptionFiles);
+        js += "ucUsereFormHistory = {};";
+        js += string.Format("ucUsereFormHistory.$ucUsereFormHistory = $('#{0} input');", hidAttachFormUrl.ClientID);
+        js += string.Format("ucUsereFormHistory.OnClientSelectedValueChanged = '{0}';", OnClientSelectedValueChanged);
+        js += string.Format("ucUsereFormHistory.EasyFlowURL = '{0}';", EasyFlowURL);
+        js += string.Format("ucUsereFormHistory.UserID = '{0}';", LoginUser.UserID);
+        js += string.Format("ucUsereFormHistory.EasyFlowId = '{0}';", EasyFlowId);
+        js += string.Format("ucUsereFormHistory.AfterShowUpFiles = '{0}';", AfterShowUpFiles);
+        js += string.Format("setAttachLink($('#{0}'));", linkAttach.ClientID);
+        js += "});";
+        js += "</script>";
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init"))
+            Page.ClientScript.RegisterClientScriptBlock(this.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js_init", js.ToString());
+
+        if (!Page.ClientScript.IsClientScriptIncludeRegistered(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js"))
+            Page.ClientScript.RegisterClientScriptInclude(this.Page.GetType(), "YZSoft_forms_CommonUILibrary_UcUsereFormHistory_js", "../../scripts/eForm/CommonUILibrary/ucUsereFormHistory.min.js?20240730");
+    }
 }
 
 class AttachInfo

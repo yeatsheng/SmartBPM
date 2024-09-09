@@ -39,7 +39,7 @@
         var d1Table = "FRM210_D1";
         var srv = new FRM210Service(_dbSrv);
 
-        uceFormHeader.FormName = PageLangs.Get("eform210_FormName", "當月業績預估表單");
+        uceFormHeader.FormName = PageLangs.Get("eform210_FormName", "當月當月業績預估表單");
 
         txtYear.XDataBind = txtYear.GetBPMBindingString(masterTable);
         txtMonth.XDataBind = txtMonth.GetBPMBindingString(masterTable);
@@ -71,14 +71,14 @@
         var nowDT = Convert.ToDateTime(nowYear + "/" + nowMonth + "/01");
         txtYear.Text = nowYear.ToString("0000");
         txtMonth.Text = nowMonth;
-        leftMonth = nowDT.ToString("yyyy年MM月");
+        leftMonth = srv.GetMonthFormatByLanguage(nowDT, LoginUser.Language);
         var ym = nowDT.ToString("yyyyMM");
 
         var cocode = formData.FRM210.CoCode;
         var deptno = formData.FRM210.DeptNo;
         var deptname = formData.FRM210.DeptName;
 
-        currency = srv.GetCurrencyByCocode(cocode);
+        currency = srv.GetCurrencyByCocode(cocode, LoginUser.Language);
 
         System.Data.DataTable dt = srv.GetMainItemByDept(cocode, ym, deptno, deptname);
         var lastestis = srv.GetLastEstimate(cocode, deptno, ym);
@@ -220,7 +220,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform210.js?20221116001"></script>
+    <script src="../../scripts/eForm/eform210.js?20231027001"></script>
     <script src="../../scripts/numeral.min.js"></script>
 </head>
 <body>
@@ -235,15 +235,15 @@
 
                     <div class="row TBborder mt-4" id="divMainProduct">
                         <%--標題--%>
-                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_label_MainitemEstimate", "主要產品預估") %></div>
-                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform210_label_Unit", "單位") %>:<%= PageLangs.Get("eform210_Currency", currency) %><%= PageLangs.Get("eform210_label_Thousand_unit", "千元") %></div>
+                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform207_Main_Product_Forecast", "主要產品預估") %></div>
+                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform207_Unit", "單位") %>: <%= currency %><%= PageLangs.Get("eform207_Thousand_dollar", "千元") %></div>
                         <%--年月--%>
-                        <div class="col-6 Title bg-light-gray">產品名</div>
+                        <div class="col-6 Title bg-light-gray"><%= PageLangs.Get("eform207_Product_Name", "產品名") %></div>
                         <div class="col-6 bg-light-gray">
                             <div class="row">
                                 <div class="col-12"><%=(leftMonth) %></div>
-                                <div class="col-6">營收</div>
-                                <div class="col-6">毛利</div>
+                                <div class="col-6"><%= PageLangs.Get("eform207_Revenue", "營收") %></div>
+                                <div class="col-6"><%= PageLangs.Get("eform207_Profit", "毛利") %></div>
                             </div>
                         </div>
                         <%--格式--%>
@@ -253,10 +253,10 @@
                                 <div class="col-3 Title bg-light-gray" name="<%#Eval("ProdGroup") %>"><%#Eval("ProdGroupName") %></div>
                                 <div class="col-3 Title">
                                     <div class="row">
-                                        <div class="col-12">目標</div>
-                                        <div class="col-12">上次預估</div>
-                                        <div class="col-12">本次預估</div>
-                                        <div class="col-12">達成率</div>
+                                        <div class="col-12"><%= PageLangs.Get("eform207_Target", "目標") %></div>
+                                        <div class="col-12"><%= PageLangs.Get("eform207_Last_forecast", "上次預估") %></div>
+                                        <div class="col-12"><%= PageLangs.Get("eform207_This_forecast", "本次預估") %></div>
+                                        <div class="col-12"><%= PageLangs.Get("eform207_Achievement_rate", "達成率") %></div>
                                     </div>
                                 </div>
                                 <div class="col-3 ContentB">
@@ -286,21 +286,21 @@
                     </div>
                     <div class="row TBborder mt-4" id="divDeptEsti">
                         <%--標題--%>
-                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_label_DeptEstimate","部門本月預估") %></div>
-                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform210_label_Unit", "單位") %>:<%= PageLangs.Get("eform210_Currency", currency) %><%= PageLangs.Get("eform210_label_Thousand_unit", "千元") %></div>
+                        <div class="col-10 Title bg-gray"><%= PageLangs.Get("eform210_Dept_forecast","部門本月預估") %></div>
+                        <div class="col-2 Title bg-gray"><%= PageLangs.Get("eform207_Unit", "單位") %>: <%= PageLangs.Get("eform207_Currency", currency) %><%= PageLangs.Get("eform207_Thousand_dollar", "千元") %></div>
                         <%--年月--%>
                         <div class="col-6 Title bg-light-gray">
                             <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-6 Title bg-light-gray"><%=(leftMonth) %></div>
                         <%--部門營業費用--%>
-                        <div class="col-3 Title bg-light-gray" name="DEPTCOST">部門營業費用</div>
+                        <div class="col-3 Title bg-light-gray" name="DEPTCOST"><%= PageLangs.Get("eform207_Dept_expenses", "部門營業費用") %></div>
                         <div class="col-3 Title">
                             <div class="row">
-                                <div class="col-12">目標</div>
-                                <div class="col-12">上次預估</div>
-                                <div class="col-12">本次預估</div>
-                                <div class="col-12">預估使用率</div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Target", "目標") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Last_forecast", "上次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_This_forecast", "本次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Use_rate_forecast", "預估使用率") %></div>
                             </div>
                         </div>
                         <div class="col-6 Title">
@@ -317,13 +317,13 @@
                             </div>
                         </div>
                         <%--部門營業收入--%>
-                        <div class="col-3 Title bg-light-gray" name="DEPTREV">部門營業收入</div>
+                        <div class="col-3 Title bg-light-gray" name="DEPTREV"><%= PageLangs.Get("eform207_Dept_revenue", "部門營業收入") %></div>
                         <div class="col-3 Title">
                             <div class="row">
-                                <div class="col-12">目標</div>
-                                <div class="col-12">上次預估</div>
-                                <div class="col-12">本次預估</div>
-                                <div class="col-12">達成率</div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Target", "目標") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Last_forecast", "上次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_This_forecast", "本次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Achievement_rate", "達成率") %></div>
                             </div>
                         </div>
                         <div class="col-6 Title">
@@ -339,13 +339,13 @@
                             </div>
                         </div>
                         <%--部門營業利益--%>
-                        <div class="col-3 Title bg-light-gray" name="DEPTPROFIT">部門營業利益</div>
+                        <div class="col-3 Title bg-light-gray" name="DEPTPROFIT"><%= PageLangs.Get("eform207_Dept_profit", "部門營業利益") %></div>
                         <div class="col-3 Title">
                             <div class="row">
-                                <div class="col-12">目標</div>
-                                <div class="col-12">上次預估</div>
-                                <div class="col-12">本次預估</div>
-                                <div class="col-12">達成率</div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Target", "目標") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Last_forecast", "上次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_This_forecast", "本次預估") %></div>
+                                <div class="col-12"><%= PageLangs.Get("eform207_Achievement_rate", "達成率") %></div>
                             </div>
                         </div>
                         <div class="col-6 Title">
@@ -363,7 +363,7 @@
                     </div>
                     <div class="row TBborder mt-4" id="divRemark" style="margin-bottom: 1rem;">
                         <div class="col-2 Title bg-light-gray">
-                            <%= PageLangs.Get("eform210_label_Remark", "說明欄") %>
+                            <%= PageLangs.Get("eform207_Remark", "說明欄") %>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" TextMode="MultiLine"></aspxform:XTextBox>
@@ -457,6 +457,9 @@
                 fillD1Table();
                 fillD1TableByDeptInfo();
             });
+            Common = {
+                FormTitle: '<%= PageLangs.Get("eform210_FormName", "當月業績預估表單") %>'
+            };
         </script>
     </form>
 </body>

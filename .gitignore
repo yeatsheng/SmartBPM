@@ -8,4 +8,8 @@ Topco.Process/.vs/
 *.nupkg
 *.xdt
 *.pdb
+*.bak
 WebSite/packages/
+.vs/
+Topco.Process/bin/Release/
+ChangeFiles.txt

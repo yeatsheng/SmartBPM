@@ -2352,6 +2352,9 @@ Ext.define('YZSoft.XForm.Agent', {
             catch (err) {
                 var errorMessage = Ext.isString(err) ? err : err.msg || err.message;
 
+                TOPCO.log(TOPCO.LogLevel.Warning, (errorMessage + '\n' + err.stack));
+
+                errorMessage = '執行期間出錯，請再試一次';
                 Ext.log({
                     msg: errorMessage,
                     level: 'error',
@@ -2366,6 +2369,8 @@ Ext.define('YZSoft.XForm.Agent', {
                         errorMessage: errorMessage
                     }
                 }), '*');
+
+                TOPCO.showLoading(false);
             }
         }
         else if (params.method == 'fire') {
@@ -3075,6 +3080,8 @@ YZSoft.TOPCO.PREFIX = "";
 YZSoft.TOPCO.Custom_initComplete = false;
 YZSoft.TOPCO.Custom_init = function () {
 
+    if (window.frameElement === null || window.frameElement === undefined) return;
+
     var namePrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "$";
     var idPrefix = YZSoft.TOPCO.PREFIX == "" ? "" : YZSoft.TOPCO.PREFIX + "_";
 
@@ -3146,11 +3153,14 @@ YZSoft.TOPCO.Custom_init = function () {
 
         if (isReject) {
             if (YZSoft.TOPCO.Custom_Resend_XButton !== undefined) YZSoft.TOPCO.Custom_Resend_XButton.classList.remove('d-none');
-            if (YZSoft.TOPCO.btnDelete !== undefined) YZSoft.TOPCO.btnDelete.classList.remove('d-none');
         }
         else {
             if (YZSoft.TOPCO.Custom_Agree_XButton !== undefined) YZSoft.TOPCO.Custom_Agree_XButton.classList.remove('d-none');
         }
+
+        if (YZSoft.TOPCO.btnDelete !== undefined
+            && (window.frameElement.containerPanel.ownerCt.ownerCt.menuDelete.disabled === false || window.frameElement.containerPanel.ownerCt.ownerCt.menuAbort.disabled === false))
+            YZSoft.TOPCO.btnDelete.classList.remove('d-none');
 
         if (YZSoft.TOPCO.Custom_PostButtonList_XDropDownList !== undefined) YZSoft.TOPCO.Custom_PostButtonList_XDropDownList.classList.remove('d-none');
         if (YZSoft.TOPCO.Custom_Print_XButton !== undefined) YZSoft.TOPCO.Custom_Print_XButton.style.display = '';
@@ -3163,7 +3173,7 @@ YZSoft.TOPCO.Custom_init = function () {
         // 退回某節點選單
         if (this.HiddenReBackRestartUI && YZSoft.TOPCO.Custom_RecedeBack_XDropDownList !== undefined) {
             YZSoft.TOPCO.RecedeBackButtonList_init(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList);
-            
+
             if ($(YZSoft.TOPCO.Custom_RecedeBack_XDropDownList).find('select option').length > 0)
                 $('#divRecedeBack').removeClass('d-none');
         }
@@ -3283,7 +3293,7 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
         async: false,
         params: {
             stepid: YZSoft.TOPCO.params.pid,
-            method: 'GetRecedeBackSteps'
+            method: 'GetCustomRecedeBackSteps'
         },
         success: function (action) {
 
@@ -3293,23 +3303,58 @@ YZSoft.TOPCO.RecedeBackButtonList_init = function (Custom_RecedeBack_XDropDownLi
                 langData = TOPCO.ajax(apiUrl);
             }
 
+            isBreak = false;
+
             Ext.each(action.result.children, function (data, index, countriesItSelf) {
                 if (data) {
+                    if (data.OwnerAccount === undefined || countriesItSelf === undefined) return;
 
                     //批次發單申請人同收件人，不顯示第一關選項
-                    if (index === 0 && data.AgentAccount == 'sa' && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+                    if (index === 0 && data.AgentAccount == 'sa' && countriesItSelf[index + 1] !== undefined && data.OwnerAccount == countriesItSelf[index + 1].OwnerAccount) return;
+
+                    if (isBreak === true) return;
+
+                    var procStep = '關卡';
+                    var returnToApplicant = '退回發起人';
+                    var appendText = '加簽';
 
                     //進行關卡選項內容多語化置換
-                    if (langData !== undefined && langData[data.NodeName] !== undefined) {
-                        data.NodeName = langData[data.NodeName];
-                    }                    
-                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(data.NodeName + ' - ' + data.OwnerDisplayName, data.StepID);
+                    try {
+                        if (langData !== null && langData !== undefined && langData[data.NodeName] !== undefined) {
+                            data.NodeName = langData[data.NodeName];
+                            procStep = langData[procStep];
+                            returnToApplicant = langData[returnToApplicant];
+                            appendText = langData[appendText];
+                        }
+                    } catch (e) {
+                        TOPCO.log(TOPCO.LogLevel.Information, e.stack);
+                    }
+
+                    if (data.NodeName.indexOf('開始') >= 0) {
+                        data.NodeName = returnToApplicant;
+                        isBreak = true;
+                    }
+
+                    var procInfo = procStep + '：' + data.NodeName;
+                    var optionText = data.OwnerDisplayName + '(' + procInfo + ')';
+
+                    if (data.IsConsignStep === true) optionText = data.RecipientDisplayName + '(' + procInfo + ') - ' + appendText;
+
+                    if ($(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find("option:contains('" + optionText + "')").length > 0) return;
+
+                    var newOp = agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).createOption(optionText, data.StepID);
                     agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).addOption(newOp);
                 }
             });
+
+            $(agent.tryGetChechedEle(Custom_RecedeBack_XDropDownList).dom).find('option:last').prop("selected", true);
+
+            if (typeof (TOPCO.FnAfterRecedeBackOptions) === 'function') TOPCO.FnAfterRecedeBackOptions();       
         },
         failure: function (action) {
-            YZSoft.alert(action.result.errorMessage);
+            TOPCO.log(TOPCO.LogLevel.Warning, action.result.errorMessage);
+            errorMessage = '執行期間出錯，請再試一次';
+            YZSoft.alert(errorMessage);
         }
     });
 
@@ -3444,6 +3489,16 @@ YZSoft.TOPCO.Custom_RecedeRestart_Function = function (btn_ele) {
                         start: 0
                     },
                     success: function (action) {
+                        if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && TOPCO.FnAfterRecedeApply(action) === false) {
+                            try {
+                                TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
+                                throw e;
+                            }
+                            throw new Error('退件後異動資料異常，流程回朔');
+                        }
 
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeRestart');
@@ -3521,6 +3576,28 @@ YZSoft.TOPCO.Custom_RecedeBack_Function = function (btn_ele) {
                         start: 0
                     },
                     success: function (action) {
+
+                        if (action.result.success && TOPCO.FnAfterRecedeApply !== undefined && action.result.tosteps.indexOf('開始') >= 0 && TOPCO.FnAfterRecedeApply(action) === false) {
+                            try {
+                                TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
+                                throw e;
+                            }
+                            throw new Error('退件後異動資料異常，流程回朔');
+                        }
+
+                        if (action.result.success && TOPCO.FnAfterRecedeOther !== undefined && action.result.tosteps.indexOf('開始') < 0 && TOPCO.FnAfterRecedeOther(action) === false) {
+                            try {
+                                TOPCO.stepRollBack();
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔:${action.result}`);
+                            } catch (e) {
+                                TOPCO.log(TOPCO.LogLevel.Warning, `退件後異動資料異常，流程回朔失敗:${action.result} ${JSON.stringify(e)}`);
+                                throw e;
+                            }
+                            throw new Error('退件後異動資料異常，流程回朔');
+                        }
 
                         if (YZSoft.TOPCO.HiddenPostResultMessage) {
                             me.fireEventExt('modified', 'RecedeBack');

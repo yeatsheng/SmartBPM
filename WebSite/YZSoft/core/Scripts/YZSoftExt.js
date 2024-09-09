@@ -884,13 +884,20 @@ Ext.define('YZSoft.Enum', {
                 break;
             case 'native':
                 var errmsg = Ext.String.format(RS.$('All_JSErr_Msg'), this.msg, this.url, this.line);
-                //YZSoft.alert(errmsg);有的時候顯不出來，比如在流程庫界面加一句錯誤的代碼
+                var altErrmsg = RS.$('All_JSErr_Msg_Cust');
+
+                //置換JS錯誤訊息提示內容
+                var $topco = typeof (TOPCO) === 'undefined' ? window.TOPCO : TOPCO;
+                $topco.log($topco.LogLevel.Warning, Ext.String.format('替換訊息:{0}\n系統訊息:{1}', altErrmsg, errmsg));
+                errmsg = altErrmsg;
+
                 alert(errmsg);
+
                 break;
             default:
                 Ext.Msg.show({
                     title: this.title || RS.$('All_MsgTitle_Error'),
-                    msg: YZSoft.HttpUtility.htmlEncode(this.msg,true),
+                    msg: YZSoft.HttpUtility.htmlEncode(this.msg, true),
                     buttons: Ext.Msg.OK,
                     icon: Ext.Msg.ERROR
                 });
@@ -1637,10 +1644,37 @@ Ext.define('YZSoft.Ajax', {
 
                 fail = function (action) {
                     wait.onFailure(me, function () {
-                        if (config.failure)
-                            config.failure.call(config.scope || config, action);
-                        else
+
+                        var matchMethod = ['RecedeBack', 'ReturnToInitiator', 'Post'];//特定對象需要屏蔽的錯誤訊息
+                        var iframe = document.getElementsByTagName('iframe')[0];
+                        var window = iframe === undefined ? this : iframe.contentWindow;
+                        if (window.YZSoft.TOPCO.HiddenPostResultMessage === true && (matchMethod.indexOf(config.params.method) >= 0 || matchMethod.indexOf(config.params.Method) >= 0)) {
+                            window.TOPCO.gotoInBox();
+                            return;
+                        }
+
+                        if (config.failure) config.failure.call(config.scope || config, action);
+
+                        //AP錯誤訊息在後端已經完成置換，這邊不需要再額外做處理
+                        if (typeof (action.result['errorType']) === 'string' && action.result['errorType'] != '') {
                             YZSoft.alert(action.result.errorMessage);
+                            return;
+                        }
+
+                        Ext.Ajax.request({
+                            method: 'Post',
+                            disableCaching: true,
+                            url: YZSoft.$url('YZSoft/forms/Handlers/Shared.ashx'),
+                            params: {
+                                method: 'SendLog'
+                            },
+                            jsonData: {
+                                Level: 'Warning',
+                                Message: Ext.String.format('替換訊息:{0}\n系統訊息:{1}', '同系統訊息', action.result.errorMessage),
+                            }
+                        });
+
+                        YZSoft.alert(action.result.errorMessage);
                     });
                 };
 
@@ -1688,8 +1722,23 @@ Ext.define('YZSoft.Ajax', {
                     if (config.requestend)
                         config.requestend.call(config.scope || config);
 
+                    var altErrorMessage = RS.$('All_Ajax_HttpFail_Msg_1');
                     errorMessage = Ext.String.format(RS.$('All_Ajax_HttpFail_Msg'), config.url) + (response.status == 404 ? response.statusText : (response.responseText || ''));
 
+                    Ext.Ajax.request({
+                        method: 'Post',
+                        disableCaching: true,
+                        url: YZSoft.$url('YZSoft/forms/Handlers/Shared.ashx'),
+                        params: {
+                            method: 'SendLog'
+                        },
+                        jsonData: {
+                            Level: 'Warning',
+                            Message: Ext.String.format('替換訊息:{0}\n系統訊息:{1}', altErrorMessage, errorMessage),
+                        }
+                    });
+
+                    errorMessage = altErrorMessage;
                     if (config.exception) {
                         YZSoft.alert(errorMessage, function () {
                             action = {
@@ -3324,7 +3373,7 @@ Ext.define('YZSoft.override.form.field.TextArea', {
 
 /*
 config
-clicksToEdit 3:模式3，目前行選中，鼠標單擊後在規定時間內未發生雙擊啟動編輯
+clicksToEdit 3:模式3，目前行選中，滑鼠單擊後在規定時間內未發生雙擊啟動編輯
              false:不啟用點擊編輯
 editDelay - 編輯延時,預設350
 events:
@@ -4042,7 +4091,7 @@ Ext.define('YZSoft.override.data.reader.Reader', {
     }
 });
 
-//preventHideWhenMouseOnTip 在tip上行動鼠標時，不隱藏tip
+//preventHideWhenMouseOnTip 在tip上行動滑鼠時，不隱藏tip
 Ext.define('YZSoft.override.tip.ToolTip', {
     override: 'Ext.tip.ToolTip',
     preventHideWhenMouseOnTip: false,

@@ -1,0 +1,42 @@
+public class FRM061
+{
+    public string TaskID { get; set; }
+    public string CoCode { get; set; }
+    public string FormInstID { get; set; }
+    public string NewCocode { get; set; }
+    public string NewCoName { get; set; }
+    public string NewEmpNo { get; set; }
+    public string NewEmpName { get; set; }
+    public string NewHireDate { get; set; }
+    public string NewDeptNo { get; set; }
+    public string NewDeptName { get; set; }
+    public string NewDutyScript { get; set; }
+    public string NewDegree { get; set; }
+    public string NewDegreeName { get; set; }
+    public string NewDClass { get; set; }
+    public string AScore { get; set; }
+    public string Att_Start { get; set; }
+    public string Att_End { get; set; }
+    public string Late_Times { get; set; }
+    public string Late_Score { get; set; }
+    public string Sick_Times { get; set; }
+    public string Sick_Score { get; set; }
+    public string Personal_Times { get; set; }
+    public string Personal_Score { get; set; }
+    public string Absence_Times { get; set; }
+    public string Absence_Score { get; set; }
+    public string BScore { get; set; }
+    public string Total { get; set; }
+    public string Comment { get; set; }
+    public string Result { get; set; }
+    public string Month { get; set; }
+    public string ExtendDate { get; set; }
+    public string ModifySalary { get; set; }
+    public string HR_Result { get; set; }
+    public string HR_ExtendDate { get; set; }
+    public string HR_ExtendComment { get; set; }
+    public string NeedToEduTraining { get; set; }
+    public string DestinationUserD { get; set; }
+    public string XUserD { get; set; }
+    public string IsManager { get; set; }
+}

@@ -58,7 +58,7 @@ Ext.application({
                     modules: modules
                 });
 
-                //流程圖調試
+                //流程圖除錯
                 //YZSoft.pnlMain = Ext.create('YZSoft.bpa.DesignerPanel', {
                 //    "border": false,
                 //    "closable":

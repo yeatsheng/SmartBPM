@@ -281,7 +281,7 @@ Ext.define('YZSoft.src.ux.ImageViewer', {
 
         e.stopEvent();
 
-        //返回：< 0 鼠標向下滾了
+        //返回：< 0 滑鼠向下滾了
         delta = (event.wheelDelta) ? event.wheelDelta / 120 : -(event.detail || 0) / 3;
 
         if (me.scale < 100)

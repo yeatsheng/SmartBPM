@@ -33,6 +33,8 @@
             item.Attributes["ExpDateTitleKey"] = dataTable.Rows[i]["ExpDateTitleKey"].ToString();
             item.Attributes["MaxExpMonths"] = dataTable.Rows[i]["MaxExpMonths"].ToString();
             item.Attributes["ExpDateRequired"] = dataTable.Rows[i]["ExpDateRequired"].ToString();
+            string text = string.Format("{0}{1}", "EForm029_ExpNote", dataTable.Rows[i]["SystemId"].ToString());
+            item.Attributes["ExpDateTitleText"] = PageLangs.Get(text, "");
         }
         ddlSystemId.Items.Insert(0, new ListItem("", ""));
 
@@ -58,6 +60,7 @@
             hfIsReject.Value = "Y";
         }
         hfTempData.Value = GetJsonFormData<Form029Data>();
+        hfIsAccounttingDept.Value = srv.IsAccountingDept(LoginUser.CoCode, LoginUser.UserDeptNo, LoginUser.UserID) ? "Y" : "N";
 
         // 多國語處理
         InitializeLang();
@@ -146,7 +149,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <asp:DropDownList CssClass="form-select" ID="ddlSystemId" runat="server" DataTextField="SystemName" DataValueField="SystemId"
-                                onchange="changeSystemId();">
+                                onchange="changeSystemId(false);">
                             </asp:DropDownList>
                             <p class="TableText font-red" style="margin-top: 9px;"><%=PageLangs.Get("EForm029_AddNew", "注意:系統名稱為檔案系統權限時, 如果要申請跨部門權限,請會簽相關部門主管")%></p>
                         </div>
@@ -249,7 +252,7 @@
                             <%=PageLangs.Get("EForm029_Exp", "使用期限")%>
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <div class="col-10 tr-box">
+                            <div class="col-12 tr-box">
                                 <div class="DateElement">
                                     <span class="datepicker-toggle">
                                         <span class="datepicker-toggle-button"></span>
@@ -265,14 +268,14 @@
                                     </span>
                                 </div>
                                 &nbsp;
-                                <input type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnThreeMonth" id="btnThreeMonth" runat="server" onclick="setExpDate(3);"
                                     value="三個月" />
                                 &nbsp;
-                                <input type="button" name="btnHalfYear" id="btnHalfYear" runat="server" onclick="setExpDate(6);" value="半年" />
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnHalfYear" id="btnHalfYear" runat="server" onclick="setExpDate(6);" value="半年" />
                                 &nbsp;
-                                <input type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
+                                <input class="pt-1 pb-1 pl-3 pr-3 mt-1" type="button" name="btnOneYear" id="btnOneYear" runat="server" onclick="setExpDate(12);" value="一年" />
                             </div>
-                            <p id="pExpDataTip" class="TableText font-red"><%=PageLangs.Get("EForm029_ExpNote", "注意：VPN帳號權限最長六個月，最短不限制。")%></p>
+                            <p id="pExpDataTip" class="TableText font-red mt-2"></p>
                         </div>
                     </div>
 
@@ -365,7 +368,8 @@
                 <input type="hidden" id="hfTempData" runat="server">
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
-                <input type="hidden" id="hfIsReject" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server" value = "N">
+                <input type="hidden" id="hfIsAccounttingDept" runat="server" value = "N">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -390,10 +394,12 @@
                 requiredInput: '<%=PageLangs.Get("EForm_Msg_RequiredInput", "{0} : 必要輸入值欄位") %>',
                 virustotalAlert1: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert1", "請選取Virustotal初步判定結果。") %>',
                 virustotalAlert2: '<%=PageLangs.Get("EForm_Msg_VirustotalAlert2", "請附件提供Virustotal初步判定結果圖檔。") %>',
-                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>'
+                scanAlert: '<%=PageLangs.Get("EForm029_Msg_ScanAlert", "掃描例外與掃描例外清單(檔案)請擇一填寫。") %>',
+                overCopyEndDate: '<%=PageLangs.Get("EForm029_Msg_OverCopyEndDate", "資料複製作業期間的開始日期不得大於結束日期！") %>',
+                overMaxCopyDate: '<%=PageLangs.Get("EForm029_Msg_OverCopyRange", "資料複製作業期間最多開放一年！") %>'
             };
         });
     </script>
-    <script src="../../scripts/eForm/eForm029.js"></script>
+    <script src="../../scripts/eForm/eForm029.js?20231101"></script>
 </body>
 </html>

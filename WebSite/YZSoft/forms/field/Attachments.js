@@ -179,12 +179,12 @@ Ext.define('YZSoft.forms.field.Attachments', {
             div, cls;
 
         var html = '<div uploadid="{0}" fileid="{1}" class="{2}">' +
-                    '<a href="javascript:void(0)" class="link" style="background-image: url({3})">' +
-                        '<span class="flag"></span>{4}<span class="size">- {5}</span>' +
-                    '</a>' +
-                    '<b></b>' +
-                    '<span class="del yz-xform-field-notprint"></span>' +
-                    '<div>';
+            '<a href="javascript:void(0)" class="link" style="background-image: url({3})">' +
+            '<span class="flag"></span>{4}<span class="size">- {5}</span>' +
+            '</a>' +
+            '<b></b>' +
+            '<span class="del yz-xform-field-notprint"></span>' +
+            '<div>';
 
         switch (file.state) {
             case 'queued':
@@ -308,7 +308,20 @@ Ext.define('YZSoft.forms.field.Attachments', {
             _dc: +new Date()
         });
 
-        YZSoft.src.ux.File.download(me.downloadCfg.url, params);
+        if (itemInfo.fileid.indexOf('^') < 0) {
+            YZSoft.src.ux.File.download(me.downloadCfg.url, params);
+            return;
+        }
+
+        var matchCrlId = me.dom.id.split('_')[0] + '_' + agent.urlParams['tid'];
+        var data = JSON.parse(localStorage.getItem(matchCrlId));
+        var dataMatch = data.filter(d => d.fileid == itemInfo.fileid);
+        
+        if (dataMatch.length > 0) {
+            var url = dataMatch[0].url;
+            if (url.indexOf('http') < 0) url = location.origin + url;
+            window.open(url);
+        }
     },
 
     getValue: function () {
@@ -336,6 +349,19 @@ Ext.define('YZSoft.forms.field.Attachments', {
                     me.addAttachItem(file);
                 });
                 me.updateValue();
+
+                var matchCrlId = me.dom.id.split('_')[0];
+                var lsKey = matchCrlId + '_' + agent.urlParams['tid'];
+
+                localStorage.setItem(lsKey, JSON.stringify(action.result.files));
+
+                if (TOPCO.HandlerUploadDelBtn !== undefined && TOPCO.HandlerUploadDelBtn[matchCrlId] !== undefined) TOPCO.HandlerUploadDelBtn[matchCrlId](action.result.files, me.dom);
+
+                if (TOPCO.ShowUploaderInfo === undefined || TOPCO.ShowUploaderInfo[matchCrlId] === undefined) return;
+
+                TOPCO.ShowUploaderInfo[matchCrlId](action.result.files, me.dom);
+
+                if (typeof (TOPCO.AfterReady[matchCrlId]) === 'function') TOPCO.AfterReady[matchCrlId]();
             },
             failure: function (action) {
                 me.updateValue();

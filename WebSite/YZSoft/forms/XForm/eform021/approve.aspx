@@ -23,16 +23,16 @@
         var srv = new FRM021Service(_dbSrv);
         var _procSrv = new ProcessService();
         var formData = GetFormData<Form021Data>();
-        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         uceFormHeader.FormName = PageLangs.Get("eform021_FormName", "證明文件");
         lblReturnDateTitle.Text = PageLangs.Get("eform021_lblReturnDateTitle", "預計歸還日期");
         lblLendDateTitle.Text = PageLangs.Get("EForm021_LendDate", "借出日期");
         lblRealReturnDateTitle.Text = PageLangs.Get("EForm021_RealReturnDate", "歸還日期");
+        chkNeedSeal.Text = PageLangs.Get("EForm021_IsNeedSeal", "需要用印");
 
         uctApproveType.CoCode = formData.APP_EFORM_COMMON.Cocode;
         uctApproveType.DeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        uctApproveType.EmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        if (!uctApproveType.HasApproveType())
+        if (!uctApproveType.IsActive)
         {
             thContent.Visible = false;
         }
@@ -42,6 +42,8 @@
         rblDocClass.XDataBind = rblDocClass.GetBPMBindingString(d1Table);
         lblDocName.XDataBind = lblDocName.GetBPMBindingString(d1Table);
         hidDocNo.XDataBind = hidDocNo.GetBPMBindingString(d1Table);
+        hidDocType.XDataBind = hidDocType.GetBPMBindingString(d1Table);
+        hidIsPersonal.XDataBind = hidIsPersonal.GetBPMBindingString(d1Table);
         lblFormatName.XDataBind = lblFormatName.GetBPMBindingString(d1Table);
         lblQty.XDataBind = lblQty.GetBPMBindingString(d1Table);
         hidNeedDate.XDataBind = hidNeedDate.GetBPMBindingString(d1Table);
@@ -70,7 +72,7 @@
 
         hidGroupChairman.Value = groupChairman;
         //在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        if (GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
+        if (FormSetting.IsShowReportTo && GetBPstation().Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -80,6 +82,9 @@
         lblLendDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidLendDate.XDataBind);
         hidRealReturnDate.XDataBind = hidRealReturnDate.GetBPMBindingString(d1Table);
         lblRealReturnDate.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRealReturnDate.XDataBind);
+        hidNeedSeal.XDataBind = hidNeedSeal.GetBPMBindingString(masterTable);
+        chkNeedSeal.HiddenExpress = string.Format("javascript('NeedSealLoad',{0})", hidNeedSeal.XDataBind);
+
 
         if (Request["tid"] != null)
         {
@@ -98,6 +103,17 @@
         {
             listItem.Text = PageLangs.Get(string.Format("eform021_DocClass_{0}", listItem.Value), listItem.Text);
         }
+
+        if (string.IsNullOrEmpty(formData.FRM021.IsShowSeal) || !formData.FRM021.IsShowSeal.Equals("Y"))
+        {
+            thShowSeal.Visible = false;
+        }
+
+        if (!thContent.Visible && !thShowSeal.Visible)
+        {
+            thGno.Visible = false;
+        }
+        hidGroupForm.XDataBind = hidGroupForm.GetBPMBindingString(masterTable);
     }
 
 </script>
@@ -114,10 +130,10 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform021.js"></script>
+    <script src="../../scripts/eForm/eform021.js?20230725001"></script>
     <style>
-        .RowStyle{
-            margin-top:100px;
+        .RowStyle {
+            margin-top: 100px;
         }
     </style>
 </head>
@@ -131,13 +147,14 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="C"></uc3:uceFormApplyInfoHR>
                     <div class="row TBborder mt-4">
+                        <aspxform:XTextBox ID="hidGroupForm" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                     <table class="table table-bordered" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
-                                <th class="TBborder d-none" style="width:100px;" id="thGno" runat="server"></th>
-                                <th class="pt-0 pl-0 pb-0 pr-0" id="thContent" runat="server">
-                                    <div class="row TBborder">
+                                <th class="TBborder d-none" style="width: 100px;" id="thGno" runat="server"></th>
+                                <th class="pt-0 pl-0 pb-0 pr-0">
+                                    <div class="row TBborder" id="thContent" runat="server">
                                         <div class="col-2 Title bg-gray">
                                             <%=PageLangs.Get("EForm021_ApproveType", "簽核類別")%>
                                         </div>
@@ -145,13 +162,24 @@
                                             <uc3:ucApproveType ID="uctApproveType" runat="server" ReadOnly="true" />
                                         </div>
                                     </div>
+                                    <div class="row TBborder" id="thShowSeal" runat="server">
+                                        <div class="col-2 Title bg-gray">
+                                            <%=PageLangs.Get("EForm021_NeedSeal", "用印需求")%>
+                                        </div>
+                                        <div class="col-10 ContentB tr-box AlignL pl-3">
+                                            <aspxform:XCheckBox ID="chkNeedSeal" runat="server" Enabled="false" />
+                                            <aspxform:XTextBox ID="hidNeedSeal" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                        </div>
+                                    </div>
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="TBborder bg-yellow d-none" style="width:100px;">
-                                    <div class="Title RowStyle"><aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div></td>
+                                <td class="TBborder bg-yellow d-none" style="width: 100px;">
+                                    <div class="Title RowStyle">
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></div>
+                                </td>
                                 <td class="pt-0 pl-0 pb-0 pr-0">
                                     <div id="divDocClass" class="row TBborder" runat="server" visible="false">
                                         <div class="col-2 Title bg-gray">
@@ -169,6 +197,8 @@
                                         <div class="col-10 ContentB">
                                             <aspxform:XLabel ID="lblDocName" runat="server"></aspxform:XLabel>
                                             <aspxform:XTextBox ID="hidDocNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidDocType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                            <aspxform:XTextBox ID="hidIsPersonal" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                         </div>
                                     </div>
                                     <div class="row TBborder">
@@ -267,6 +297,7 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                var frm021 = agent.FormTablesByName.FRM021.Rows[0];
                 var rows = agent.FormTablesByName['FRM021_D1'].Rows;
                 var count = rows.length;
                 for (var i = 0; i < count; i++) {
@@ -288,7 +319,7 @@
                     for (var i = 0; i < count; i++) {
                         $("div[id=gnoD1]").eq(i).parent().parent().removeClass('d-none');
                     }
-                    if ($('#hidApproveType').val() != '') {
+                    if ($('#hidApproveType').val() != '' || frm021["IsShowSeal"] == "Y") {
                         $('#thGno').removeClass('d-none');
                     }
                 }
