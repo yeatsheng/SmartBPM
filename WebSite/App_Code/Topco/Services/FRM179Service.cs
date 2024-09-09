@@ -31,7 +31,7 @@ public class FRM179Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationA(Form179Data formData)
+    public string GetAllUsersInStationA(Form179Data formData,string CaseManager)
     {
         BPMService bpmService = new BPMService();
         string DeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, formData.FRM179.HandleEmpNo);
@@ -39,9 +39,9 @@ public class FRM179Service
         var bpChainId = "supers-4";//supers-4 簽到副總經理層級
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
 
-        if (Users != null && formData.FRM179.CaseManager != null && Users.Last().Contains(formData.FRM179.CaseManager))
+        if (Users != null && !string.IsNullOrEmpty(CaseManager) && Users.Last().Contains(CaseManager))
         {
-            Users.Remove(formData.FRM179.CaseManager);
+            Users.Remove(CaseManager);
         }
 
         var nextUsers = string.Join(";", Users.ToArray());
@@ -96,7 +96,7 @@ public class FRM179Service
 		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-		                 AND CaseSource = @CaseSource
+		              --   AND CaseSource = @CaseSource
                                     ");
             var result = ee.Query<string>(sql, sqlParams).FirstOrDefault();
 

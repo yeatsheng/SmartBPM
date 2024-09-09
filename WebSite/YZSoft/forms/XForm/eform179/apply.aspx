@@ -201,7 +201,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813005"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813006"></script>
 </head>
 <body>
     <form runat="server">
@@ -251,11 +251,11 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCaseSourceTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
-                                <aspxform:XDropDownList ID="ddlCaseSource" runat="server" CssClass="w-25">
+                            <div class="col-10 ContentB tr-box">
+                                <aspxform:XDropDownList ID="ddlCaseSource" runat="server" CssClass="w-25 mr-3">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidCaseSourceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubCaseSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto ml-3 mr-2"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSubCaseSource" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblSubCaseSourceTitle" runat="server" ForeColor="Blue" CssClass="w-auto text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -265,11 +265,11 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblChannelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlChannel" runat="server" CssClass="w-25">
+                            <div class="col-10 ContentB tr-box">
+                                <aspxform:XDropDownList ID="ddlChannel" runat="server" CssClass="w-25 mr-3">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="txtSubChannelName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto ml-3 mr-2"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSubChannelName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mr-2"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblSubChannelNameTitle" runat="server" ForeColor="Blue" CssClass="w-auto text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -278,7 +278,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCompanyNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtCompanyName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -288,7 +288,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCustomerNameTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtCustomerName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -378,7 +378,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblQdescTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="txtQdesc" runat="server" Rows="8" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -451,11 +451,11 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCaseDateTimeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XDateTimePicker ID="dtpCaseDateTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto" />
                                 <aspxform:XDropDownList ID="ddlHH" runat="server" CssClass="w-auto ml-2 mr-2">
                                 </aspxform:XDropDownList>
-                                <div>：</div>
+                                <div class="d-flex align-items-center">：</div>
                                 <aspxform:XDropDownList ID="ddlMM" runat="server" CssClass="w-auto ml-2 mr-2">
                                 </aspxform:XDropDownList>
                             </div>
@@ -621,7 +621,7 @@
 
 
                     <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <%--<uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>--%>

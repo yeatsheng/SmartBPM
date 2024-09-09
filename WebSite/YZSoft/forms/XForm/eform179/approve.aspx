@@ -222,7 +222,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform179.js?20240813005"></script>
+    <script src="../../scripts/eForm/eform179.js?20240813006"></script>
 </head>
 <body>
     <form runat="server">
@@ -257,7 +257,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCaseSourceTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblCaseSourceNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidCaseSourceName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidSubCaseSource" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -268,7 +268,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblChannelTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblChannelNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidSubChannelName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -455,7 +455,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblComplainTypeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlComplainType" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidComplainTypeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -467,7 +467,7 @@
                             <div class="col-2 Title bg-gray ">
                                 <aspxform:XLabel ID="lblHandleManagerEmpNoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlHandleManagerEmpNo" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidHandleManagerEmpName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -479,7 +479,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblComplainGradeTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XDropDownList ID="ddlComplainGrade" runat="server" CssClass="w-50">
                                 </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidComplainGradeName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -503,7 +503,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblHandleEmpNoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <cc1:AutoComplete ID="atcHandleEmpNo" TextField="EMPNAMEC" ValueField="EMPNO"
                                     runat="server" SearchField="EMPNO,EMPNAMEC ">
                                     <Columns>
@@ -531,7 +531,7 @@
                                 <span id="spanHandleDaysTitle" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblHandleDaysTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB d-flex align-items-center">
+                            <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblHandleDays" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="txtHandleDays" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblDaysTitle" runat="server" CssClass="text-break d-none"></aspxform:XLabel>
