@@ -23,4 +23,8 @@ public class FormSettingModel
         get { return isHintByPracticeCoCode; }
         set { isHintByPracticeCoCode = value; }
     }
+    /// <summary>
+    /// 表單設定是否允許顯示上呈按鈕
+    /// </summary>
+    public bool IsShowReportTo { get; set; }
 }

@@ -16,5 +16,53 @@
     "inputFiles": [
       "YZSoft/forms/style/eform/style.css"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormComment.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormComment.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApply.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApply.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormHeader.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormApplyInfoHR.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormFileUpload.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/uceFormFileUpload.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/CommonUILibrary/ucUsereFormHistory.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/CommonUILibrary/ucUsereFormHistory.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform036.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform036.js"
+	]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform106.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform106.js"
+    ]
   }
 ]

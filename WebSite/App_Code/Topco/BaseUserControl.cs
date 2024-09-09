@@ -8,6 +8,7 @@ using Topco.Utility.Services;
 using Topco.Utility.Services.Common;
 using Org.BouncyCastle.Asn1.Ocsp;
 using System.Windows.Forms;
+using System.Collections;
 
 /// <summary>
 /// BaseUserControl 的摘要描述
@@ -27,6 +28,7 @@ public class BaseUserControl : System.Web.UI.UserControl
     /// 流程編號
     /// </summary>
     public int tid { get; set; }
+    public int pid { get; set; }
     public string CoCode { get; set; }
 
     public string ControlName
@@ -104,6 +106,7 @@ public class BaseUserControl : System.Web.UI.UserControl
 
         var request = new YZRequest(Context);
         tid = request.GetInt32("tid", -1);
+        pid = request.GetInt32("pid", -1);
         CoCode = request.GetString("cocode", string.Empty);
         ProcessName = _bpmSrv.GetProcessName(tid);
 
@@ -118,22 +121,28 @@ public class BaseUserControl : System.Web.UI.UserControl
 
     private void SetLoginUser()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        var cocode = _tamSrv.LoginUser.CoCode;
+        var userid = _tamSrv.LoginUser.UserID;
+        var lang = _tamSrv.LoginUser.Language;
+
+        if (!string.IsNullOrEmpty(CoCode) && CoCode != cocode) cocode = CoCode;
+
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("{0}-{1}", cocode, userid);
+
+        if (cache.Get(cacheKey) == null)
         {
-            if (!_tamSrv.IsAuthenticated(ee)) return;
-
-            if (string.IsNullOrEmpty(CoCode) || CoCode == _tamSrv.LoginUser.CoCode)
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                _loginUserVM = _tamSrv.LoginUser;
-                return;
+                var cacheData = _tamSrv.GetUserProfile(ee, cocode, userid);
+                if (cacheData != null)
+                    cache.Insert(cacheKey, cacheData, null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
             }
-
-            _loginUserVM = _tamSrv.GetUserProfile(ee, CoCode, _tamSrv.LoginUser.UserID);
-
-            if (_loginUserVM.CoCode != CoCode) _loginUserVM.CoCode = CoCode;
-
-            return;
         }
+
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if(string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
     }
 
     private void SetPageLangs()
@@ -150,7 +159,7 @@ public class BaseUserControl : System.Web.UI.UserControl
         var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 
         if (PageLangs == null) PageLangs = new Dictionary<string, string>();

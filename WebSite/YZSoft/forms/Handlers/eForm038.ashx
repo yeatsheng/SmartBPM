@@ -42,7 +42,7 @@ public class eForm038 : YZServiceHandler
         var bpStation = GetBPstation();
         var cocode = formData.FRM038.Cocode;
         result.BpStation = bpStation;
-        var updateResult = new UpdateResult();
+        var updateResult = new eform038UpdateResult();
 
         return result;
     }
@@ -54,7 +54,7 @@ public class eForm038 : YZServiceHandler
         var bpStation = GetBPstation();
         var cocode = formData.FRM038.Cocode;
         result.BpStation = bpStation;
-        var updateResult = new UpdateResult();
+        var updateResult = new eform038UpdateResult();
 
         //送出
         //1. 存入dbg611 dbg612(先刪除後新增)
@@ -238,7 +238,7 @@ public class eForm038 : YZServiceHandler
                 empno = empno,
                 deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 serino = formData.APP_EFORM_COMMON.FormInstID,
-                status = "N",
+                status = "P",
                 xuser = empno,
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
                 xtime = DateTime.Now.ToString("HH:mm:ss")
@@ -339,7 +339,7 @@ public class eForm038 : YZServiceHandler
     }
 }
 
-public class UpdateResult
+class eform038UpdateResult
 {
     public bool updateDBGResult { get; set; }
     public bool updateFiledFormStatusResult { get; set; }

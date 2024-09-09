@@ -13,14 +13,12 @@ using Topco.Utility.Services.Common;
 
 public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserControl
 {
-    public Dictionary<string, string> ChtLangDic { get; set; }
     /// <summary>
     /// 退件關卡
     /// </summary>
     public string RecedeStep { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
-        SetLangs();
         SetSigns();
     }
 
@@ -28,25 +26,30 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
     {
         var sql = @"
             set transaction isolation level snapshot;
-            with t as (
-	            select ow.DisplayName as 'SignName',
-		            case when s.SelAction is null then '處理中' when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then '退件' when s.SelAction = 'sysDirectSend' then '直送' when s.SelAction ='sysDelete' then '刪除' when CHARINDEX('sys',s.SelAction) = 0 then s.SelAction else null end as 'SelAction',
-		            CONVERT(char(16),s.FinishAt,120) as 'FinishAt',s.Comments,s.RisedConsignID,s.BelongConsignID,ROW_NUMBER() OVER(ORDER BY isnull(s.FinishAt,getdate())) as 'rid',s.TaskID,s.NodeName,s.AgentAccount,s.ConsignOwnerAccount,ow.Account as 'SignAccount',s.StepID,s.OwnerAccount,
-		            case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject',s.RecedeFromStep
-	            from BPMDB.dbo.BPMInstProcSteps s
-	            left join BPMDB.dbo.BPMSysUsers ow on ow.Account = ISNULL(s.ConsignOwnerAccount,ISNULL(s.AgentAccount,s.OwnerAccount))
-	            where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa'
+            with s as (
+                select case when s.SelAction is null then '處理中' when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then '退件' when s.SelAction = 'sysDirectSend' then '直送' when s.SelAction ='sysDelete' then '刪除' when CHARINDEX('sys',s.SelAction) = 0 then s.SelAction else null end as 'SelAction',
+                    CONVERT(char(19),s.FinishAt,120) as 'FinishAt',s.Comments,s.RisedConsignID,s.BelongConsignID,ROW_NUMBER() OVER(ORDER BY isnull(s.FinishAt,getdate())) as 'rid',s.TaskID,s.NodeName,
+	                case when s.ConsignOwnerAccount is not null then s.AgentAccount when s.HandlerAccount is null then s.AgentAccount when s.HandlerAccount = s.AgentAccount then s.AgentAccount else null end as 'AgentAccount',s.ConsignOwnerAccount,s.StepID,s.OwnerAccount,
+                    case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' else 'N' end as 'IsReject',s.RecedeFromStep
+                from BPMDB.dbo.BPMInstProcSteps s
+                where taskid=@TaskID and HumanStep = 1 and ISNULL(s.HandlerAccount,'') <> 'sa' and (s.SelAction is null or CHARINDEX('sys',s.SelAction) = 0 or CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart;sysDirectSend;sysDelete') > 0)
+                    and (s.HandlerAccount is null or s.HandlerAccount in (s.ExtRecipient,s.OwnerAccount,null))
+            ),
+             t as (
+                select s.*,ow.DisplayName as 'SignName',ow.Account as 'SignAccount'
+                from s
+                left join BPMDB.dbo.BPMSysUsers ow on ow.Account = ISNULL(s.ConsignOwnerAccount,ISNULL(s.AgentAccount,s.OwnerAccount))
             ),
             p as (
-	            select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
-	            from t
+                select t.*, CASE WHEN DATEDIFF(SECOND, LAG(FinishAt) OVER (PARTITION BY t.SignAccount ORDER BY isnull(t.FinishAt,getdate())), FinishAt) <= 5 THEN 'Y' ELSE 'N' end as 'IsPass'
+                from t
             )
             select t.SignName, case when t.AgentAccount is not null and t.ConsignOwnerAccount is null then '(&代理&:&'+ori.DisplayName+'&)' when LEN(ISNULL(t.BelongConsignID,'')) > 0 then '加簽& by &'+ct.SignName else null end as 'ExtraSignName',
-	            case when t.SelAction='送件' and t.rid = (select count(*) as 'total' from t) then '歸檔' when t.SelAction = '送件' and p.IsPass = 'Y' then '跳關' when t.SelAction = '送件' and t.rid > 1 and t.NodeName <> '開始' then '同意' else t.SelAction end as 'SelAction',case when t.RisedConsignID is null then null else '(&加簽&)' end as 'ExtraSelAction',
-	            t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent',t.RecedeFromStep,t.StepID
+                case when t.SelAction='送件' and t.rid = (select count(*) as 'total' from t) then '歸檔' when t.SelAction = '送件' and p.IsPass = 'Y' then '跳關' when t.SelAction = '送件' and t.rid > 1 and t.NodeName <> '開始' then '同意' else t.SelAction end as 'SelAction',case when t.RisedConsignID is null then null else '(&加簽&)' end as 'ExtraSelAction',
+                t.FinishAt,t.Comments,t.IsReject,t.rid,t.NodeName,case when t.SignAccount = t.AgentAccount and t.ConsignOwnerAccount is null then 'Y' else 'N' end as 'IsAgent',t.RecedeFromStep,t.StepID
             from t
             inner join BPMDB.dbo.BPMInstTasks tk on tk.TaskID = t.TaskID
-            left join t as ct on t.BelongConsignID = ct.RisedConsignID
+            left join (select distinct t.SignName,t.RisedConsignID from t) as ct on t.BelongConsignID = ct.RisedConsignID
             left join BPMDB.dbo.BPMSysUsers ori on ori.Account = t.OwnerAccount
             left join p on t.StepID = p.StepID
             where LEN(ISNULL(t.SelAction,'')) > 0 and ((tk.State = 'Deleted' and t.FinishAt is not null) or tk.State <> 'Deleted')
@@ -60,15 +63,32 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                 var data = ee.Query<SignHistoryVM>(sql, sqlParams);
 
                 var runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && !string.IsNullOrEmpty(x.RecedeFromStep));
-                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;
+                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;//抓取退件的關卡(指定退件人)
+
+                //抓取退件的關卡(退回申請人)
+                if (string.IsNullOrEmpty(RecedeStep))
+                {
+                    runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && x.NodeName == "開始");
+                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y")) RecedeStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y").NodeName;
+                }
 
                 foreach (var item in data)
                 {
+                    item.SelAction = PageLangs.Get(item.SelActionTitleKey, item.SelAction);
+
                     if (!string.IsNullOrEmpty(item.ExtraSignName))
-                        item.ExtraSignName = string.Join("", item.ExtraSignName.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                    {
+                        var extraSignName = string.Join("&", item.ExtraSignNameTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                        if (item.ExtraSignNameTitleKey != extraSignName) item.ExtraSignName = extraSignName;
+                        item.ExtraSignName = string.Join("", item.ExtraSignName.Split('&'));
+                    }
 
                     if (!string.IsNullOrEmpty(item.ExtraSelAction))
-                        item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&').Select(x => ChtLangDic.Get(x, x)));
+                    {
+                        var extraSelAction = string.Join("&", item.ExtraSelActionTitleKey.Split('&').Select(x => PageLangs.Get(x, x)));
+                        if (item.ExtraSelActionTitleKey != extraSelAction) item.ExtraSelAction = extraSelAction;
+                        item.ExtraSelAction = string.Join("", item.ExtraSelAction.Split('&'));
+                    }
                 }
 
                 if (!data.Any())
@@ -86,26 +106,5 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
             _logSrv.Log(Topco.Utility.Services.LogLevel.Information,
                 ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
         }
-    }
-
-    private void SetLangs()
-    {
-        if (LoginUser.Language == "zh_TW") return;//繁體語系吃預設文字
-
-        var cache = HttpRuntime.Cache;
-        var query = new LangQueryModel
-        {
-            ProjName = "BPM",
-            PageName = ControlName,
-            Lang = LoginUser.Language,
-            OutType = OutTypeEnum.keyByCht
-        };
-        var cacheKey = string.Format("{0}-{1}-{2}", query.ProjName, query.PageName, query.Lang);
-
-        if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
-        ChtLangDic = cache.Get(cacheKey) as Dictionary<string, string>;
-
-        if (ChtLangDic == null) ChtLangDic = new Dictionary<string, string>();
     }
 }

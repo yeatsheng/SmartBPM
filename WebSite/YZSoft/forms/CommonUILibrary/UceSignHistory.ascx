@@ -44,7 +44,7 @@
                                 <div><%# DataBinder.Eval(Container.DataItem, "ExtraSelAction") %></div>
                             </td>
                             <td class="DateCell"><%# DataBinder.Eval(Container.DataItem, "FormatFinishAt") %></td>
-                            <td class="CommentsCell"><%# DataBinder.Eval(Container.DataItem, "Comments") %></td>
+                            <td class="CommentsCell"><%# DataBinder.Eval(Container.DataItem, "HtmlEncodeComments") %></td>
                         </tr>
                     </ItemTemplate>
                 </asp:Repeater>

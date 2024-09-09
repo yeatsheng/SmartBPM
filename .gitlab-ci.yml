@@ -7,7 +7,7 @@ variables:
   NUGET_PATH: "C:\\Tools\\nuget.exe"
   MSBUILD_PATH: "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\MSBuild\\Current\\Bin\\msbuild.exe"
   NUGET_SOURCE: "topco"
-  TARGET_PATH: "C:\\Program Files (x86)\\Smartsoft\\SmartBPM.NET 6"
+  TARGET_PATH: "C:\\Program Files (x86)\\Smartsoft\\SmartBPM.NET 6"  
 
 dev publish:
   before_script: 
@@ -24,19 +24,8 @@ dev publish:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:      
     - echo "==================================== website deploy ===================================="    
-    - IISReset /STOP
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse        
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START
-    - echo "==================================== process deploy ===================================="  
-    - Remove-Item -Path "Server\\Process" -Recurse -Force
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+    - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"    
   
 uat publish:
   before_script: 
@@ -53,21 +42,10 @@ uat publish:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:        
     - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Include * | remove-Item -recurse        
-    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START
-    - echo "==================================== process deploy ===================================="  
-    - Remove-Item -Path "Server\\Process" -Recurse -Force
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force      
-    - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force        
+    - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"    
 
-
+# (Stage)整進整出的檔案覆蓋、IIS、AP重啟
 stage 10.129.1.92:
   before_script: 
     - chcp 65001
@@ -83,32 +61,32 @@ stage 10.129.1.92:
     URL: "http://microservice.topco-global.com:5010/v3/index.json" 
   when: manual    
   script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
-    - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
-    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Forc
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START
     - echo "==================================== process dll build ===================================="
     - cd Topco.Process
     - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
     - '& "$env:NUGET_PATH" restore'
     - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
     - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
+    - powershell -Command "Robocopy 'Topco.Process\\bin\\Release' '$env:TARGET_PATH\\Server\\UserDll' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse  
+    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - IISReset /STOP
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
+    - echo "==================================== website deploy ===================================="
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
+    - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - IISReset /START
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-    
+
+# (new Stage)整進整出的檔案覆蓋、IIS、AP重啟
 new stage publish:
   before_script: 
     - chcp 65001
@@ -124,27 +102,25 @@ new stage publish:
     URL: "http://10.129.10.65:5010/v3/index.json" 
   when: manual    
   script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
-    - echo "==================================== website deploy ===================================="
-    - IISReset /STOP
-    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
-    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START    
     - echo "==================================== process dll build ===================================="        
-    - Copy-Item -Path  "Topco.Process\\bin\\Debug\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
+    - powershell -Command "Robocopy 'Topco.Process\\bin\\Release' '$env:TARGET_PATH\\Server\\UserDll' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse
+    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force  
     - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
+    - IISReset /STOP
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
+    - echo "==================================== website deploy ===================================="
+    - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
+    - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"    
+    - IISReset /START  
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
-  
 
 10.129.1.83:
   before_script: 
@@ -160,29 +136,27 @@ new stage publish:
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
-  script:    
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force
-    - echo "==================================== website deploy ===================================="
+  script:        
+    - echo "==================================== process deploy ===================================="
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse    
+    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - echo "==================================== setting config ===================================="
     - IISReset /STOP   
+    - $CurrentPath = Get-Location
+    - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
+    - echo "==================================== website deploy ===================================="
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
-    - Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    - Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
-    - IISReset /START    
-    - echo "==================================== process dll build ===================================="
-    - cd Topco.Process
-    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
-    - '& "$env:NUGET_PATH" restore'
-    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
-    - cd ..
-    - Copy-Item -Path  "Topco.Process\\bin\\Release\\*" -Destination "$env:TARGET_PATH\\Server\\UserDll" -Recurse -Force
-    - echo "==================================== process deploy ===================================="
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\FormService" -Force -Recurse
-    - Remove-Item -Path "$env:TARGET_PATH\\Server\\\Process" -Force -Recurse    
-    - Copy-Item -Path "Server\\*" "$env:TARGET_PATH\\Server" -Recurse -Force   
-    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+    - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    #- Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
+    #- Copy-Item -Path  "WebSite\\App_GlobalResources\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_GlobalResources" -Recurse -Force
+    #- Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
+    #- Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
+    #- Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
+    #- Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
+    - IISReset /START        
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode

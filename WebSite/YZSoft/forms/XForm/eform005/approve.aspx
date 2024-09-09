@@ -72,7 +72,7 @@
         }
 
         //在集團董事長的前一個簽核者關卡，上呈集團董事長勾選不需要時，顯示上呈按鈕
-        if (bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM005.IsReportToChairman.Equals("N"))
+        if (FormSetting.IsShowReportTo && bpStation.Equals("A") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && formData.FRM005.IsReportToChairman.Equals("N"))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -110,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform005.js?20230725001"></script>
+    <script src="../../scripts/eForm/eform005.js?20240829001"></script>
 </head>
 <body>
     <form runat="server">

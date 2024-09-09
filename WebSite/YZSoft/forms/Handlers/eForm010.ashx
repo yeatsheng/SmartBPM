@@ -46,7 +46,7 @@ public class eForm010 : YZServiceHandler
             case "D":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData,LoginUser);
                 break;
-            case "P":                
+            case "P":
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
 
                 break;
@@ -190,22 +190,14 @@ public class eForm010 : YZServiceHandler
         var FormInstID = context.Request.QueryString["FormInstID"];
         var ContractCode = context.Request.QueryString["ContractCode"];
 
-        DataTable BPMlatestContractDT =_frmSrv.CheckBPMlatestContract(coCode,FormInstID,ContractCode);
-
-        DataTable K2latestContractDT =_frmSrv.CheckK2latestContract(coCode,FormInstID,ContractCode);
-
+        DataTable latestContractDT =_frmSrv.ChecklatestContract(coCode,FormInstID,ContractCode);   
         DataTable EFlatestContractDT =_frmSrv.CheckEFlatestContract(coCode,FormInstID,ContractCode);
 
         string tResult = "";
 
-        if (BPMlatestContractDT.Rows.Count > 0)
+        if (latestContractDT.Rows.Count > 0)
         {
-            tResult = BPMlatestContractDT.Rows[0]["FormInstID"].ToString().Trim();
-        }
-
-        if (K2latestContractDT.Rows.Count > 0)
-        {
-            tResult = K2latestContractDT.Rows[0]["FormInstID"].ToString().Trim();
+            tResult = latestContractDT.Rows[0]["FormInstID"].ToString().Trim();
         }
 
         if (EFlatestContractDT.Rows.Count > 0)
@@ -251,6 +243,10 @@ public class eForm010 : YZServiceHandler
             tResult = EFLegalSalesDT.Rows[0]["LSID"].ToString().Trim();
         }
 
+        bool checkEmpQuit = _processSrv.IsEmployeeQuit("A",tResult);//固定帶A公司避免其他公司無法務虛擬工號問題
+
+        if(checkEmpQuit==true){tResult = "";}
+
         return tResult;
     }
 
@@ -287,6 +283,10 @@ public class eForm010 : YZServiceHandler
         {
             tResult = EFSalesDT.Rows[0]["SalesID"].ToString().Trim();
         }
+
+        bool checkEmpQuit = _processSrv.IsEmployeeQuit(coCode,tResult);
+
+        if(checkEmpQuit==true){tResult = "";}
 
         return tResult;
     }

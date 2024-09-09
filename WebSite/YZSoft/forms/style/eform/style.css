@@ -1076,16 +1076,16 @@ body {
     border-radius: 0.25em;
 }
 
-input#ext-28 {
+/*input#ext-28 {
     border-radius: 6px;
     -webkit-box-shadow: none;
     box-shadow: none;
     border: 1px solid #ddd;
     padding: 6px;
     width: 16%;
-    font-size: 14px;
-    background: #e2e2e2;
-}
+    font-size: 14px;*/
+    /*background: #e2e2e2;*/
+/*}
 
     input#ext-28:hover {
         opacity: 0.8;
@@ -1104,7 +1104,7 @@ input#ext-28 {
         background-color: #000;
         left: 4px;
         font-size: 24px;
-    }
+    }*/
 
 .yz-xform-field-content-wrap2 {
     font-size: 16px;
@@ -1945,6 +1945,16 @@ input[type=date]::-webkit-clear-button {
 @media print {
     body {
         -webkit-print-color-adjust: exact;
+        margin: 0;
+    }
+
+    .time-box {
+        display: none !important;
+    }
+
+    .bpm-form {
+        margin: 0 auto !important;
+        padding-top: 0.5cm;
     }
 
     #divSignHistory table TR.HeaderRow {
@@ -1981,6 +1991,7 @@ input[type=date]::-webkit-clear-button {
 
     @page {
         size: A4 portrait;
+        margin: 1cm 0;
     }
 }
 

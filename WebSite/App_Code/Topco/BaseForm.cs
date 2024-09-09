@@ -1,4 +1,5 @@
 ﻿using BPM;
+using BPM.Client;
 using iTextSharp.text.pdf.parser;
 using Newtonsoft.Json;
 using System;
@@ -31,6 +32,8 @@ public class BaseForm : System.Web.UI.Page
     public readonly IEncryptService _encrySrv;
     public readonly IWAMService _wamSrv;
     public readonly BPMService _bpmSrv;
+    public readonly SettingService _settingSrv;
+    public readonly YZRequest _yzReq;
 
     private Dictionary<string, string> _pageLangs;
     private Dictionary<string, string> _commonLangs;
@@ -97,11 +100,10 @@ public class BaseForm : System.Web.UI.Page
             if (_loginUserVM == null) SetLoginUser();
 
             if (_loginUserVM == null)
-            {
-                var request = new YZRequest(Context);
-                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", request.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
+            {                
+                _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：reqCoCode={0},empno={1}", _yzReq.GetString("cocode", string.Empty), _tamSrv.LoginUser.UserID));
                 _logSrv.Log(LogLevel.Information, string.Format("LoginUser is null：CoCode={0},empno={1}", _tamSrv.LoginUser.CoCode, _tamSrv.LoginUser.UserID));
-                throw new Exception(string.Format("查無您({0})在該公司({1})的人事資料", _tamSrv.LoginUser.UserID, request.GetString("cocode", _tamSrv.LoginUser.CoCode)));
+                throw new Exception(string.Format("查無您({0})在該公司({1})的人事資料", _tamSrv.LoginUser.UserID, _yzReq.GetString("cocode", _tamSrv.LoginUser.CoCode)));
             }
 
             return _loginUserVM;
@@ -189,9 +191,15 @@ public class BaseForm : System.Web.UI.Page
             _erpFormInstID = value;
         }
     }
+    /// <summary>
+    /// 表單共用設定檔
+    /// </summary>
+    public FormSettingModel FormSetting { get; set; }
 
     public BaseForm()
     {
+        BeginTime = DateTime.Now;//開始處理時間紀錄
+
         _tamSrv = new TAMService(Context);
         _dbSrv = new DbService();
         _logSrv = new LogService();
@@ -201,14 +209,16 @@ public class BaseForm : System.Web.UI.Page
         _wamSrv = new WAMService(Context);
         _bpmSrv = new BPMService(_dbSrv);
         _commonLangs = new Dictionary<string, string>();
-
-        SetPageLangs();
+        _settingSrv = new SettingService(Context);
+        _yzReq = new YZRequest(Context);        
 
         PermissionMsg = _commonLangs.Get("PermissionMsg", "您沒有該表單的使用權限");
 
-        var yzReq = new YZRequest(Context);
-        var erpSn = yzReq.GetString("FormInstSN", string.Empty);
+        did = _yzReq.GetString("did", string.Empty);
+        pid = _yzReq.GetString("pid", string.Empty);
+        tid = _yzReq.GetString("tid", string.Empty);
 
+        var erpSn = _yzReq.GetString("FormInstSN", string.Empty);
         if (!string.IsNullOrEmpty(erpSn) && erpSn.Count(x => x == '.') == 2)
         {
             var spiltSn = erpSn.Split('.');
@@ -216,6 +226,9 @@ public class BaseForm : System.Web.UI.Page
             erpFormInstID = spiltSn.LastOrDefault();
             erpDocType = spiltSn[1];
         }
+        FormSetting = _settingSrv.GetFormSetting(PageName);
+
+        SetPageLangs();
     }
 
     protected override void OnPreRenderComplete(EventArgs e)
@@ -300,60 +313,38 @@ public class BaseForm : System.Web.UI.Page
 
         _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm OnPreRenderComplete:{0}", tid));
     }
-
-    protected override void OnPreInit(EventArgs e)
-    {
-        BeginTime = DateTime.Now;//開始處理時間紀錄
-
-        var yz = new YZRequest(Context);
-
-        did = yz.GetString("did", string.Empty);
-        pid = yz.GetString("pid", string.Empty);
-        tid = yz.GetString("tid", string.Empty);
-    }
-
     private void SetLoginUser()
     {
         _logSrv.Log(LogLevel.Information, string.Format("開始 BaseForm SetLoginUser:{0}", tid));
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+
+        var cocode = _tamSrv.LoginUser.CoCode;
+        var userid = _tamSrv.LoginUser.UserID;        
+        var reqCoCode = _yzReq.GetString("cocode", string.Empty);
+        var lang = _tamSrv.LoginUser.Language;
+
+        if (!string.IsNullOrEmpty(reqCoCode)) cocode = reqCoCode;
+        if (!string.IsNullOrEmpty(did))
         {
-            if (!_tamSrv.IsAuthenticated(ee)) return;
-
-            if (_tamSrv.LoginUser == null)
-            {
-                throw new Exception("查無人事資料");
-            }
-
-            var request = new YZRequest(Context);
-            var reqCoCode = request.GetString("cocode", string.Empty);
-
-            did = request.GetString("did", string.Empty);
-            if (!string.IsNullOrEmpty(did))
-            {
-                var baseFormData = GetFormData<BaseFormData>();
-                if (baseFormData.APP_EFORM_COMMON.Cocode == _tamSrv.LoginUser.CoCode)
-                {
-                    _loginUserVM = _tamSrv.LoginUser;
-                    return;
-                }
-
-                _loginUserVM = _tamSrv.GetUserProfile(ee, baseFormData.APP_EFORM_COMMON.Cocode, _tamSrv.LoginUser.UserID);
-                return;
-            }
-
-            if (string.IsNullOrEmpty(reqCoCode) || reqCoCode == _tamSrv.LoginUser.CoCode)
-            {
-                _loginUserVM = _tamSrv.LoginUser;
-                return;
-            }
-
-            _loginUserVM = _tamSrv.GetUserProfile(ee, reqCoCode, _tamSrv.LoginUser.UserID);
-
-            if (_loginUserVM.CoCode != reqCoCode) _loginUserVM.CoCode = reqCoCode;
-
-            _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
-            return;
+            var baseFormData = GetFormData<BaseFormData>();
+            cocode = baseFormData.APP_EFORM_COMMON.Cocode;
         }
+
+        var cache = HttpRuntime.Cache;
+        var cacheKey = string.Format("{0}-{1}", cocode, userid);
+        if (cache.Get(cacheKey) == null)
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var cacheData = _tamSrv.GetUserProfile(ee, cocode, userid);
+                if (cacheData != null)
+                    cache.Insert(cacheKey, cacheData, null, DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
+            }
+        }
+
+        _loginUserVM = cache.Get(cacheKey) as UserInfoModel ?? new UserInfoModel();
+        if (string.IsNullOrEmpty(_loginUserVM.CoCode)) _loginUserVM.CoCode = cocode;
+        _loginUserVM.Language = lang;
+        _logSrv.Log(LogLevel.Information, string.Format("結束 BaseForm SetLoginUser:{0}", tid));
     }
     /// <summary>
     /// 是否顯示表單送件後彈跳訊息
@@ -416,7 +407,7 @@ public class BaseForm : System.Web.UI.Page
         var cache = HttpRuntime.Cache;
 
         if (cache.Get(cacheKey) == null)
-            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration);
+            cache.Insert(cacheKey, _commSrv.GetLangText(LoginUser.UserID, LoginUser.UserPwd, query), null, System.DateTime.Now.AddMinutes(30), System.Web.Caching.Cache.NoSlidingExpiration);
 
         PageLangs = cache.Get(cacheKey) as Dictionary<string, string>;
 

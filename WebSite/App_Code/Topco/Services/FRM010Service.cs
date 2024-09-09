@@ -546,7 +546,9 @@ public class FRM010Service
         }
     }
 
-    public DataTable CheckBPMlatestContract(string cocode, string AttachForm, string ContractCode)
+
+
+    public DataTable ChecklatestContract(string cocode, string AttachForm, string ContractCode)
     {
         if (!BPMTableExists("FRM106"))
         {
@@ -555,31 +557,20 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                        select TOP 1 FRM106.FormInstID as FormInstID FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON
-                        where 1=1
-                        and FRM106.TaskID = BPMInstTasks.TaskID
-                        and FRM106.TaskID =　APP_EFORM_COMMON.TaskID
-                        and BPMInstTasks.State <>'Deleted'
-                        and FRM106.CoCode ='{0}'
-                        and FRM106.ContractCode ='{2}'
-                        ORDER BY APP_EFORM_COMMON.ApplyDate DESC
-                                     ", cocode, AttachForm, ContractCode);
-            return ee.ExecuteDataTable(sql);
-        }
-    }
-
-    public DataTable CheckK2latestContract(string cocode, string AttachForm, string ContractCode)
-    {
-        
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sql = string.Format(@"
-                        select TOP 1 FORMINSTID as FormInstID FROM FRM106
-                        where 1=1
-                        and FRM106.Status ='FILED'                     
-                        and FRM106.CoCode ='{0}'            
-                        and FRM106.ContractCode ='{2}'
-                        ORDER BY SDateTime DESC
+                        select TOP 1* from (
+                                 SELECT  FRM106.FormInstID,SDateTime FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON 
+                                 WHERE 1=1 
+                                 AND FRM106.TaskID=BPMInstTasks.TaskID 
+                                 AND FRM106.TaskID=APP_EFORM_COMMON.TaskID 
+                                 AND BPMInstTasks.State <>'Deleted' 
+                                 AND FRM106.CoCode='{0}' 
+                                 AND FRM106.ContractCode='{2}'
+                                 union all
+                         SELECT  FORMINSTID,SDateTime FROM TOPCO_EFORM.dbo.FRM106 
+                                 WHERE Status='FILED' AND CoCode='{0}' AND ContractCode='{2}'
+                                  )a
+                             where 1=1
+                            ORDER BY SDateTime DESC
                                      ", cocode, AttachForm, ContractCode);
             return ee.ExecuteDataTable(sql);
         }
@@ -662,7 +653,9 @@ public class FRM010Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"
-                        select assignuser as LSID from odmga106 where (cocode ='HXX' or cocode ='H01') and  odmga106002 ='{1}' 
+                        select assignuser as LSID from odmga106,resak where (odmga106.cocode ='HXX' or odmga106.cocode ='H01') 
+                                                               and odmga106.assignuser = resak.resak001　and (resak.resak898 IS NULL OR resak.resak898 = '' OR resak.resak898 > CONVERT(varchar(12) , getdate(), 112)) 
+                                                               and  odmga106002 ='{1}' 
                                      ", cocode, FormInstID);
             return ee.ExecuteDataTable(sql);
         }
