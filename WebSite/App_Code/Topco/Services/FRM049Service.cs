@@ -1080,59 +1080,80 @@ public class FRM049Service
     public string GetReceiver(Form049Data formData)
     {
         var receiver = "";
-        if(!formData.FRM049.OutCocode.Equals(formData.FRM049.NewCocode))
+
+        // 預設：異動前公司別的薪資主管 + 異動後公司別的薪資主管
+        receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin") + "," +
+                   _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+
+        // 條件：異動前公司別或異動後公司別為 A，且異動前職等或異動後職等 < 7
+        bool isCocodeA = formData.FRM049.OutCocode.Equals("A") || formData.FRM049.NewCocode.Equals("A");
+        bool isDClassLessThan7 = Convert.ToInt32(formData.FRM049.OutDClass) < 7 || Convert.ToInt32(formData.FRM049.NewDClass) < 7;
+
+        if (isCocodeA && isDClassLessThan7)
         {
-            if(formData.FRM049.OutCocode.Equals("A"))
-            {
-                if(Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-                {
-                    receiver= _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-            }
-            if(formData.FRM049.NewCocode.Equals("A"))
-            {
-                if (Convert.ToInt32(formData.FRM049.NewDClass) < 7)
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-            }
+            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary") + "," +
+                       _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
         }
-        else
-        {
-            if (formData.FRM049.OutCocode.Equals("A"))
-            {
-                if (Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-            }
-        }
+
         return receiver;
     }
+
+    //public string GetReceiver(Form049Data formData)
+    //{
+    //    var receiver = "";
+    //    if(!formData.FRM049.OutCocode.Equals(formData.FRM049.NewCocode))
+    //    {
+    //        if(formData.FRM049.OutCocode.Equals("A"))
+    //        {
+    //            if(Convert.ToInt32(formData.FRM049.OutDClass) < 7)
+    //            {
+    //                receiver= _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
+    //            }
+    //            else
+    //            {
+    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+    //            }
+    //        }
+    //        else
+    //        {
+    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+    //        }
+    //        if(formData.FRM049.NewCocode.Equals("A"))
+    //        {
+    //            if (Convert.ToInt32(formData.FRM049.NewDClass) < 7)
+    //            {
+    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
+    //            }
+    //            else
+    //            {
+    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+    //            }
+    //        }
+    //        else
+    //        {
+    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+    //        }
+    //    }
+    //    else
+    //    {
+    //        if (formData.FRM049.OutCocode.Equals("A"))
+    //        {
+    //            if (Convert.ToInt32(formData.FRM049.OutDClass) < 7)
+    //            {
+    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
+    //            }
+    //            else
+    //            {
+    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+    //            }
+    //        }
+    //        else
+    //        {
+    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
+    //        }
+    //    }
+    //    return receiver;
+    //}
     /// <summary>
     /// 取得公司別資料
     /// </summary>
