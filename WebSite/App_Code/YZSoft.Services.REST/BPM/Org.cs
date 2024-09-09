@@ -8,6 +8,8 @@ using Newtonsoft.Json.Linq;
 using BPM;
 using BPM.Client;
 using BPM.Client.Security;
+using System.Linq;
+using NPOI.SS.Formula.Functions;
 
 namespace YZSoft.Services.REST.BPM
 {
@@ -18,7 +20,7 @@ namespace YZSoft.Services.REST.BPM
             YZRequest request = new YZRequest(context);
             string path = request.GetString("node", null);
             string srcoupath = request.GetString("srcoupath", null);
-            GetRootOUsType getRootOUsType = request.GetEnum<GetRootOUsType>("getRootOUsType",GetRootOUsType.All);
+            GetRootOUsType getRootOUsType = request.GetEnum<GetRootOUsType>("getRootOUsType", GetRootOUsType.All);
 
             if (YZStringHelper.EquName(path, "root"))
                 path = null;
@@ -188,7 +190,7 @@ namespace YZSoft.Services.REST.BPM
         public virtual object SearchUser(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string keyword = request.GetString("kwd",null);
+            string keyword = request.GetString("kwd", null);
             bool includeDisabledUser = request.GetBool("includeDisabledUser", false);
 
             //將資料轉化為Json集合
@@ -203,19 +205,24 @@ namespace YZSoft.Services.REST.BPM
                 {
                     cn.WebOpen();
                     UserCollection users = OrgSvr.SearchUser(cn, keyword, includeDisabledUser);
+                    var coSignUsers = new SelectCoSignService().GetCoSigns(cocode: "", empnos: users.Select(x => x.Account).ToList());
                     foreach (User user in users)
                     {
+                        if (!coSignUsers.Any(x => x.empno == user.Account)) continue;//非會簽人員資料不顯示
+
                         MemberCollection positions = OrgSvr.GetUserPositions(cn, user.Account);
                         MemberCollection members = new MemberCollection();
 
                         if (positions.Count != 0)
                             members.Add(positions[0]);
 
+                        var cocode = string.Empty;
                         foreach (Member member in members)
                         {
                             JObject jItem = this.JObjectFromMember(cn, member, user, false);
                             OU parentou = member.GetParentOU(cn);
                             string oufullName = parentou.GetFriendlyFullName(cn);
+
                             jItem["parentouName"] = parentou.Name;
                             jItem["parentouFullNameFriendly"] = oufullName;
                             jItem["memberFriendlyName"] = oufullName + "/" + user.Account;
@@ -278,7 +285,7 @@ namespace YZSoft.Services.REST.BPM
         public virtual object GetUsersInPath(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string path = request.GetString("path",null);
+            string path = request.GetString("path", null);
             UserCollection users = new UserCollection();
             MemberCollection members = new MemberCollection();
 
@@ -297,9 +304,10 @@ namespace YZSoft.Services.REST.BPM
                 }
             }
 
+            var coSignUsers = new SelectCoSignService().GetCoSigns(cocode: "", empnos: users.Select(x => x.Account).ToList());
+
             //將資料轉化為Json集合
             JObject rv = new JObject();
-
             JArray children = new JArray();
             rv[YZJsonProperty.children] = children;
 
@@ -310,6 +318,8 @@ namespace YZSoft.Services.REST.BPM
                 //已刪除和禁用的用戶不顯示
                 if (user == null || user.Disabled)
                     continue;
+                //非會簽人員資料不顯示
+                if (!coSignUsers.Any(x => x.empno == user.Account)) continue;
 
                 children.Add(this.JObjectFromMember(null, members[i], user, false));
             }
@@ -347,7 +357,7 @@ namespace YZSoft.Services.REST.BPM
         public virtual object GetRolesInPath(HttpContext context)
         {
             YZRequest request = new YZRequest(context);
-            string path = request.GetString("path",null);
+            string path = request.GetString("path", null);
             RoleCollection roles = new RoleCollection();
 
             if (!String.IsNullOrEmpty(path))
@@ -386,7 +396,7 @@ namespace YZSoft.Services.REST.BPM
             using (BPMConnection cn = new BPMConnection())
             {
                 cn.WebOpen();
-                return User.FromAccount(cn,request.GetString("uid"));
+                return User.FromAccount(cn, request.GetString("uid"));
             }
         }
 
@@ -404,7 +414,8 @@ namespace YZSoft.Services.REST.BPM
                 ace.SIDType = SIDType.UserSID;
                 ace.SID = user.SID;
 
-                return new {
+                return new
+                {
                     SID = user.SID,
                     DisplayName = ace.GetSIDDisplayName(cn)
                 };
@@ -420,7 +431,7 @@ namespace YZSoft.Services.REST.BPM
             {
                 cn.WebOpen();
 
-                int count = request.GetInt32("Count",0);
+                int count = request.GetInt32("Count", 0);
 
                 for (int i = 0; i < count; i++)
                 {
