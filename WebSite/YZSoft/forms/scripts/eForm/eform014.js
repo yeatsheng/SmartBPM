@@ -87,11 +87,52 @@ function JobTypeChange(val, e, target) { //職務類別
         });
     }
 
-
+    atcSelectEmpOnChange("A", "B");
 
 
     $(target).find('input').val($('#ddlJobType select option:selected').text());
     return true;
+}
+function atcSelectEmpOnChange(val1,val2) {
+    debugger;
+
+    //var cocode = row.COCODE;
+    //var empno = "B";
+
+    //if (cocode == "" && empno == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        /*url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + cocode + '&EmpNo=' + empno,*/
+        url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + val1 + '&EmpNo=' + val2,
+        success: function (result) {
+            var data = JSON.parse(result);
+            if (data.success != true) {
+                TOPCO.showLoading(false);
+                return;
+            }
+            //$('#atcOutCocode_xtxt_Value input').val(data.cocode);
+            //$('#atcOutCocode_txt_Text').val(data.coabbv);
+            //$('#atcOutDeptno_xtxt_Value input').val(data.deptno);
+            //$('#atcOutDeptno_txt_Text').val(data.deptabbv);
+            //$('#lblOutDutyScript').text(data.duty);
+            //$('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
+            //$('#hidOutLeaderEmpno input').val(data.leader);
+            //$('#lblOutLeaderEmpName').text(data.leadername);
+            //$('#lblOutJobTypeName').text(data.jobtypename);
+            //$('#hidOutDClass input').val(data.dclass);
+            //$('#hidNewDClass input').val(data.dclass);
+            //$('#ddlNewDClass select').val(data.dclass);
+            //$('#hidOutJobType input').val(data.jobtype);
+            //$('#ddlNewJobType select').val(data.jobtype);
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
 }
 function ddlDutyNoChange(val, e, target) {
     debugger;

@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform014/UcAtcSelectEmp.ascx" TagPrefix="uc3" TagName="UcAtcSelectEmp" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -266,7 +267,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240826003"></script>
+    <script src="../../scripts/eForm/eform014.js?20240909001"></script>
 </head>
 <body>
     <form runat="server">
@@ -351,6 +352,9 @@
                              <aspxform:XDropDownList ID="ddlDutyNo" runat="server" DataTextField="DUTYNAME" DataValueField="DUTYNO"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidDutyScript" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                          </div>
+                        <div class="col-8" id="divAtcSelectCocode">
+                                            <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
+                                        </div>
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
