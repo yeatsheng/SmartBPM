@@ -3,21 +3,39 @@
     TOPCO.FnBeforeDraft = function (data) {
         return applyDoTransaction(data);
     }
-
+    //送件前事件
     TOPCO.FnBeforeSubmit = function (data) {
+        
+        var bpStation = $("#hfBpStation").val();
+        if (bpStation === "E") {
+            var lastStationE = data.FormData.FRM049.DestinationUserE;
+            var loginUser = $("#hfloginUser").val();
+            var lastStationEArray = lastStationE.split(';'); // 將 lastStationE 轉成陣列
+            var lastStationEUser = lastStationEArray[lastStationEArray.length - 1]; // 取得人事階層最後一個員工
+            if (lastStationEUser === loginUser) {//關卡E人員簽核完再執行MAIL
+                sendHR();
+            }
+                
+        }
+        
+
         return applyDoTransaction(data);
     }
 
     TOPCO.FnAfterPost = function (info) {
         if (info.success == true) {
-            var bpStation = $("#hfBpStation").val();
 
-            if (bpStation === "E") {
-                sendHR();
-            }
+            //var bpStation = $("#hfBpStation").val();
+            //if (bpStation === "E") {
+            //    sendHR();
+            //}
         }
     }
+
 });
+
+
+
 TOPCO.FnsReady.push(function () {
     var options = '';
     options += "<option value='0'></option>";

@@ -28,6 +28,8 @@
             hfBpStation.Value = GetBPstation();
         }
 
+        hfloginUser.Value = LoginUser.UserID;
+
         // 多國語處理
         InitializeLang();
 
@@ -50,6 +52,7 @@
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        hidDestinationUserE.XDataBind = hidDestinationUserE.GetBPMBindingString(masterTable);
 
         var formData = GetFormData<Form049Data>();
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
@@ -253,7 +256,7 @@
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
-                    
+                    <aspxform:XTextBox ID="hidDestinationUserE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <div class="col-12">
                         <h2 class="SubTitle"><%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         </h2>
@@ -290,6 +293,7 @@
                 <input type="hidden" id="hfDataPid" runat="server" />
                 <input type="hidden" id="hfDataTid" runat="server" />
                 <input type="hidden" id="hfBpStation" runat="server" />
+                <input type="hidden" id="hfloginUser" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

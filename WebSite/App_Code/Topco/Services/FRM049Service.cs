@@ -956,64 +956,6 @@ public class FRM049Service
         }
         return nextUsers;
     }
-    /// <summary>
-    /// 取得移入部門包含CEO寫入關卡D
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    //private string GetCtoD_Data(Form049Data formData)
-    //{
-    //    // STEP C4：依據異動後公司別和異動後上層主管，取得簽核至董事長(簽核角色：Chairman)的所有簽核者，結果再移除STEP C1的所有簽核者
-    //    var bpChainId = "supers-0"; // 20240902改董事長級
-    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"); // ceo = "00103"
-    //    var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"); // chairman = "00003"
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); // groupChairman = "02970"
-    //    var supers0NO6 = "00006"; // supers0NO6 = "00006"
-
-    //    var nextUsers = formData.FRM049.NewLeaderEmpno + ";" +
-    //                    _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno);
-
-    //    if (string.IsNullOrEmpty(nextUsers))
-    //    {
-    //        return string.Empty;
-    //    }
-
-    //    var nextUsersList = nextUsers.Split(';').ToList();
-
-    //    // 新建列表，按順序加入特定角色的用戶
-    //    var orderedUsers = new List<string>();
-
-    //    // 按順序檢查角色是否存在於列表中，並按順序加入到 orderedUsers
-    //    if (!string.IsNullOrEmpty(chairman) && nextUsersList.Contains(chairman))
-    //    {
-    //        orderedUsers.Add(chairman);
-    //        nextUsersList.Remove(chairman);
-    //    }
-    //    if (nextUsersList.Contains(supers0NO6))
-    //    {
-    //        orderedUsers.Add(supers0NO6);
-    //        nextUsersList.Remove(supers0NO6);
-    //    }
-    //    if (!string.IsNullOrEmpty(ceo) && nextUsersList.Contains(ceo))
-    //    {
-    //        orderedUsers.Add(ceo);
-    //        nextUsersList.Remove(ceo);
-    //    }
-    //    if (!string.IsNullOrEmpty(groupChairman) && nextUsersList.Contains(groupChairman))
-    //    {
-    //        orderedUsers.Add(groupChairman);
-    //        nextUsersList.Remove(groupChairman);
-    //    }
-
-    //    // 將剩餘的 nextUsersList 保持在前面，orderedUsers 放在後面
-    //    nextUsersList.AddRange(orderedUsers);
-
-    //    // 將列表轉換為字符串並返回
-    //    return string.Join(";", nextUsersList);
-    //}
-
-
-
 
     private string GetCtoD_Data(Form049Data formData)
     {
@@ -1097,63 +1039,6 @@ public class FRM049Service
 
         return receiver;
     }
-
-    //public string GetReceiver(Form049Data formData)
-    //{
-    //    var receiver = "";
-    //    if(!formData.FRM049.OutCocode.Equals(formData.FRM049.NewCocode))
-    //    {
-    //        if(formData.FRM049.OutCocode.Equals("A"))
-    //        {
-    //            if(Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-    //            {
-    //                receiver= _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-    //            }
-    //            else
-    //            {
-    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-    //            }
-    //        }
-    //        else
-    //        {
-    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-    //        }
-    //        if(formData.FRM049.NewCocode.Equals("A"))
-    //        {
-    //            if (Convert.ToInt32(formData.FRM049.NewDClass) < 7)
-    //            {
-    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
-    //            }
-    //            else
-    //            {
-    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-    //            }
-    //        }
-    //        else
-    //        {
-    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-    //        }
-    //    }
-    //    else
-    //    {
-    //        if (formData.FRM049.OutCocode.Equals("A"))
-    //        {
-    //            if (Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-    //            {
-    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-    //            }
-    //            else
-    //            {
-    //                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-    //            }
-    //        }
-    //        else
-    //        {
-    //            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-    //        }
-    //    }
-    //    return receiver;
-    //}
     /// <summary>
     /// 取得公司別資料
     /// </summary>
