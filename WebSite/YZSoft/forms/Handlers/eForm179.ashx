@@ -44,7 +44,7 @@ public class eForm179 : YZServiceHandler
         {
             case "":
                 result.CaseManager = _frmSrv.GetCaseManagerData(formData);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData,result.CaseManager);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData, result.CaseManager);
                 break;
             case "A":
                 break;
@@ -156,6 +156,7 @@ public class eForm179 : YZServiceHandler
     /// <returns></returns>
     private StringBuilder GetEmailContent(Form179Data formData)
     {
+
         StringBuilder _sb = new StringBuilder();
         _sb.AppendFormat("{0}<br /><br />", PageLangs.Get("eform179_Approve_Mail_1", "本郵件為電子表單系統自動通知，請勿回覆，謝謝"));
         _sb.AppendFormat("{0}<br /><br />", PageLangs.Get("eform179_Approve_Mail_2", "長官您好！"));
@@ -189,11 +190,25 @@ public class eForm179 : YZServiceHandler
         _sb.AppendFormat("  </tr>");
         _sb.AppendFormat("  <tr>");
         _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CaseSourceName", "進案來源"));
-        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.CaseSourceName, formData.FRM179.SubCaseSource);
+        if (string.IsNullOrEmpty(formData.FRM179.SubCaseSource))
+        {
+            _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.CaseSourceName);
+        }
+        else
+        {
+            _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.CaseSourceName, formData.FRM179.SubCaseSource);
+        }
         _sb.AppendFormat("  </tr>");
         _sb.AppendFormat("  <tr>");
         _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ChannelName", "購買通路"));
-        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.ChannelName, formData.FRM179.SubChannelName);
+        if (string.IsNullOrEmpty(formData.FRM179.SubChannelName))
+        {
+            _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", formData.FRM179.ChannelName);
+        }
+        else
+        {
+            _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0} – {1}</td>", formData.FRM179.ChannelName, formData.FRM179.SubChannelName);
+        }
         _sb.AppendFormat("  </tr>");
         _sb.AppendFormat("  <tr>");
         _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CompanyName", "公司行號"));
