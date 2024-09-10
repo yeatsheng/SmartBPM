@@ -182,14 +182,15 @@
         if (cocode == "T" || cocode == "Z")
         {
             hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChangeForTZ',{0})", ddlJobType.XDataBind);
-            
+            divAtcSelectCocode.Visible = false;
+            divddlDutyNo.Visible = true;
         }
         else 
         { 
-            hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+            //hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
             hidJobTypeName.HiddenExpress = string.Format("javascript('NEWJobTypeChangeOnChange',{0})", ddlJobType.XDataBind);
-
-            
+            divAtcSelectCocode.Visible = true;
+            divddlDutyNo.Visible = false;
         }
 
         hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
@@ -352,11 +353,11 @@
                          <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
-                         <div class="col-10 ContentB BrText AlignL">
+                         <div class="col-10 ContentB BrText AlignL" id="divddlDutyNo" runat="server">
                              <aspxform:XDropDownList ID="ddlDutyNo" runat="server" DataTextField="DUTYNAME" DataValueField="DUTYNO"></aspxform:XDropDownList>
                                   <aspxform:XTextBox ID="hidDutyScript" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                          </div>
-                        <div class="col-8" id="divAtcSelectCocode">
+                        <div class="col-8" id="divAtcSelectCocode" runat="server">
                                             <uc3:UcAtcSelectEmp runat="server" ID="UcAtcSelectEmp" />
                                         </div>
                      </div>
