@@ -263,7 +263,7 @@ public class eForm179 : YZServiceHandler
         _sb.AppendFormat("  </tr>");
         _sb.AppendFormat("  <tr>");
         _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_CaseDateTime", "客訴時間"));
-        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", Convert.ToDateTime(formData.FRM179.CaseDateTime).ToString("yyyy/MM/dd hh:mm:ss"));
+        _sb.AppendFormat("    <td style=\"background-color: #ffffff; text-align: left; \">{0}</td>", Convert.ToDateTime(formData.FRM179.CaseDateTime).ToString("yyyy/MM/dd HH:mm"));
         _sb.AppendFormat("  </tr>");
         _sb.AppendFormat("  <tr>");
         _sb.AppendFormat("    <td style=\"background-color: #f1f1f1; text-align: center; \">{0}</td>", PageLangs.Get("eform179_Approve_Mail_ApplyDate", "進案日期"));
