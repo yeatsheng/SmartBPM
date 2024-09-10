@@ -67,7 +67,7 @@ public class eForm014 : YZServiceHandler
 
         return result;
     }
-    
+
     public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
     {
 
@@ -79,7 +79,33 @@ public class eForm014 : YZServiceHandler
 
         return _frmSrv.GetUseJobTypeToDutytype(CoCode, val); // 調用服務以根據CoCode和val獲取數據
     }
+    public object GetAcEmp(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("CoCode");
+        //var DutyNo = yz.GetString("DutyNo");
+        var jobTypeChangeVal = yz.GetString("JobTypeChangeVal"); // 接收 JobTypeChangeVal
 
+
+        var uc = new UserControl();
+        var ucAtcSelectEmp = uc.LoadControl("~/YZSoft/forms/CommonUILibrary/eform014/UcAtcSelectEmp.ascx");//載入對應的控件
+        var ucType = ucAtcSelectEmp.GetType();//取得對應控件的型態
+        var html = string.Empty;
+
+        ucType.GetProperty("CoCode").SetValue(ucAtcSelectEmp, cocode, null);//設定控件的屬性
+            // 設定 JobTypeChangeVal 屬性
+        ucType.GetProperty("DutyNo").SetValue(ucAtcSelectEmp, jobTypeChangeVal, null);
+        ucAtcSelectEmp.DataBind();//控件綁定
+
+        using (var myTextWriter = new StringWriter(new StringBuilder()))
+        using (var myWriter = new HtmlTextWriter(myTextWriter))
+        {
+            ucAtcSelectEmp.RenderControl(myWriter);//輸出控件html格式
+            html = myTextWriter.ToString();
+        }
+
+        return html;
+    }
 
 
 

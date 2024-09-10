@@ -14,6 +14,11 @@ public partial class YZSoft_forms_CommonUILibrary_eform014_UcAtcSelectEmp : Base
     }
 
     public string CoCode { get; set; }
+    public string DutyNo { get; set; }
+    public string DutyScript { get; set; }
+
+    public string jobTypeChangeVal { get; set; }
+    
 
     public override void DataBind()
     {
@@ -37,7 +42,7 @@ public partial class YZSoft_forms_CommonUILibrary_eform014_UcAtcSelectEmp : Base
         atcChangeEmpno.XDataBindText = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpName");
         atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
         //atcChangeEmpno.DataSource = _srv.BindEmployee(CoCode);
-        atcChangeEmpno.DataSource = _srv.GetUseJobTypeToDutytype(LoginUser.CoCode,"A");
+        atcChangeEmpno.DataSource = _srv.GetUseJobTypeToDutytype(LoginUser.CoCode, DutyNo);
 
         //ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
         atcChangeEmpno.DataBind();

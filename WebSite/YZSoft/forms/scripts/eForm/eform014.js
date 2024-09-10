@@ -87,12 +87,62 @@ function JobTypeChange(val, e, target) { //職務類別
         });
     }
 
-    atcSelectEmpOnChange("A", "B");
+    atcSelectEmpOnChange("A", JobTypeChangeVal);
 
 
     $(target).find('input').val($('#ddlJobType select option:selected').text());
     return true;
 }
+
+function NEWJobTypeChangeOnChange(val, e, target) {
+    //var cocode = row.COCODE;
+    debugger;
+    var JobTypeChangeVal = val;
+    if (JobTypeChangeVal == '') return;
+    var $hfCacheName = $('#hfAcSelectCocodeCacheName');
+    var LoginUserCocode = $("#hfLoginUserCocode").val();
+    //if (cocode == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        //url: '../../Handlers/eForm049.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + cocode,
+        //url: '../../Handlers/eForm014.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + LoginUserCocode,
+        url: '../../Handlers/eForm014.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + LoginUserCocode + '&JobTypeChangeVal=' + encodeURIComponent(JobTypeChangeVal),
+        success: function (result) {
+            try {
+
+                if (result.indexOf('errorMessage') < 0) {
+                    var $divAtcSelectCocode = $('#divAtcSelectCocode');
+                    $divAtcSelectCocode.html(TOPCO.convertToHTML(result));
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                var data = JSON.parse(result);
+                if (typeof (JSON.parse(result)) == 'object') {
+                    alert(data.errorMessage);
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+            } catch (e) {
+                console.log(result);
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+
+    $(target).find('input').val($('#ddlJobType select option:selected').text());
+    return true;
+}
+
 function atcSelectEmpOnChange(val1,val2) {
     debugger;
 

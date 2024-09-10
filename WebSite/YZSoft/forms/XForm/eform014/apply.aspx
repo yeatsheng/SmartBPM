@@ -187,6 +187,9 @@
         else 
         { 
             hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
+            hidJobTypeName.HiddenExpress = string.Format("javascript('NEWJobTypeChangeOnChange',{0})", ddlJobType.XDataBind);
+
+            
         }
 
         hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
@@ -267,7 +270,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240909001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240909002"></script>
 </head>
 <body>
     <form runat="server">
@@ -297,7 +300,7 @@
                         <div class="col-10 ContentA AlignL">
                             
                             <aspxform:XDropDownList ID="ddlJobType" runat="server">
-                                <asp:ListItem Value="0" Text=""></asp:ListItem>
+                                <asp:ListItem Value="" Text=""></asp:ListItem>
                                 <asp:ListItem Value="A" Text="A.管理類"></asp:ListItem>
                                 <asp:ListItem Value="B" Text="B.業務類"></asp:ListItem>
                                 <asp:ListItem Value="C" Text="C.工程/技術/資訊類"></asp:ListItem>
@@ -312,6 +315,7 @@
                                 <asp:ListItem Value="06" Text="關係企業"></asp:ListItem>
                             </aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidJobTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
                         </div>
                      </div>
                      

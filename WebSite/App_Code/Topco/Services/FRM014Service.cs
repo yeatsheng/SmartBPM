@@ -240,6 +240,7 @@ order by duty_type,dutyno
         }
 
     }
+
     public DataTable GetR3TYPE(string cocode)//取得電腦技能
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
