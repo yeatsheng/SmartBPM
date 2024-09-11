@@ -1024,7 +1024,7 @@ public class FRM049Service
         var receiver = "";
 
         // 預設：異動前公司別的薪資主管 + 異動後公司別的薪資主管
-        receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin") + "," +
+        receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin") + ";" +
                    _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
 
         // 條件：異動前公司別或異動後公司別為 A，且異動前職等或異動後職等 < 7
@@ -1033,7 +1033,7 @@ public class FRM049Service
 
         if (isCocodeA && isDClassLessThan7)
         {
-            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary") + "," +
+            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary") + ";" +
                        _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
         }
 
