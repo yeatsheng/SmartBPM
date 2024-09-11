@@ -30,21 +30,31 @@ public partial class YZSoft_forms_CommonUILibrary_eform014_UcAtcSelectEmp : Base
     {
         initControlData();
 
-        foreach (AutoCompleteColumn column in atcChangeEmpno.Columns)
+        foreach (AutoCompleteColumn column in atcDutyNo.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform049_ChangeEmpno_{0}", column.BaseFieldName), column.Title);
         }
     }
-
     private void initControlData()
     {
         var masterTable = "FRM014";
-        atcChangeEmpno.XDataBindText = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpName");
-        atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "ChangeEmpno");
+        atcDutyNo.XDataBindText = atcDutyNo.GetBPMBindingString(tableName: masterTable, colName: "DutyNo");
+        atcDutyNo.XDataBindValue = atcDutyNo.GetBPMBindingString(tableName: masterTable, colName: "DutyScript");
         //atcChangeEmpno.DataSource = _srv.BindEmployee(CoCode);
-        atcChangeEmpno.DataSource = _srv.GetUseJobTypeToDutytype(LoginUser.CoCode, DutyNo);
+        atcDutyNo.DataSource = _srv.GetUseJobTypeToDutytype(LoginUser.CoCode, DutyNo);
 
         //ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
-        atcChangeEmpno.DataBind();
+        atcDutyNo.DataBind();
     }
+    //private void initControlData()
+    //{
+    //    var masterTable = "FRM014";
+    //    atcChangeEmpno.XDataBindText = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "DutyNo");
+    //    atcChangeEmpno.XDataBindValue = atcChangeEmpno.GetBPMBindingString(tableName: masterTable, colName: "DutyScript");
+    //    //atcChangeEmpno.DataSource = _srv.BindEmployee(CoCode);
+    //    atcChangeEmpno.DataSource = _srv.GetUseJobTypeToDutytype(LoginUser.CoCode, DutyNo);
+
+    //    //ddlDutyNo.DataSource = srv.GetR2TYPE(LoginUser.CoCode);
+    //    atcChangeEmpno.DataBind();
+    //}
 }

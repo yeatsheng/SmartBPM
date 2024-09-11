@@ -322,6 +322,7 @@ order by duty_type,dutyno
     {
         var bpChainId = "";
 
+
         //var bpChainId = "supers-0";
         var gotoEList = new List<string>
         {
@@ -330,9 +331,11 @@ order by duty_type,dutyno
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
         };
 
+
         //var Grade = formData.APP_EFORM_COMMON.Dclass;
         var valGrade = formData.FRM014.DutyScript;
         var Grade = valGrade.Substring(0, 2);
+
         int gradeValue;
         if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
         {
@@ -514,30 +517,5 @@ order by duty_type,dutyno
 
         return nextUser;
     }
-
-    /// <summary>
-    /// 取得姓名(工號)資料
-    /// </summary>
-    /// <param name="cocode">公司別</param>
-    /// <param name="empno">工號</param>
-    /// <returns></returns>
-    public DataTable BindEmployee(string cocode, string empno = "")
-    {
-        var str = !string.IsNullOrEmpty(empno) ? " AND E.EMPNO=:EMPNO " : " ";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = string.Format(@"SELECT E.COCODE,E.EMPNO,E.EMPNAMEC,E.EMPNAMEC||'('||E.EMPNO||')' EMPLOYEE, E.DEPTNO, D.DEPTABBV, E.LEADER, E.DUTYSCRIPT, E.DCLASS, 
-                                    E.JOB_TYPE FROM DCD003$MASTER E, DCD002$MASTER D 
-                                    WHERE E.COCODE=D.COCODE AND E.DEPTNO=D.DEPTNO 
-                                    AND E.DEPTNO NOT LIKE '*%' AND E.QUITDATE IS NULL AND E.ESTATUS <> '3' AND 
-                                    E.EMPNO NOT IN ('00002','00003') 
-                                    AND E.EMPNO NOT LIKE '?%' AND E.EMPNO NOT LIKE '*%' AND E.EMPNO NOT LIKE '#%' 
-                                    AND E.EMPNO NOT LIKE '!%' AND E.EMPNO NOT LIKE '*%' 
-                                    AND E.COCODE=:COCODE" + str + "ORDER BY E.DEPTNO, E.EMPNO");
-            var sqlParams = new { COCODE = cocode, EMPNO = empno };
-            return ee.ExecuteDataTable(sql, sqlParams);
-        }
-    }
-
 
 }

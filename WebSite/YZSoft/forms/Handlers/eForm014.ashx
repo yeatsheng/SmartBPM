@@ -68,17 +68,16 @@ public class eForm014 : YZServiceHandler
         return result;
     }
 
-    public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
-    {
+    //public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form014Data>(); // 假設你需要Form014Data
+    //    var CoCode = yzReq.GetString("CoCode"); // 取得CoCode參數
+    //    var cacheName = yzReq.GetString("cacheName", ""); // 可選的cacheName參數
+    //    var val = yzReq.GetString("newcocode"); // 取得newcocode參數
 
-        var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form014Data>(); // 假設你需要Form014Data
-        var CoCode = yzReq.GetString("CoCode"); // 取得CoCode參數
-        var cacheName = yzReq.GetString("cacheName", ""); // 可選的cacheName參數
-        var val = yzReq.GetString("newcocode"); // 取得newcocode參數
-
-        return _frmSrv.GetUseJobTypeToDutytype(CoCode, val); // 調用服務以根據CoCode和val獲取數據
-    }
+    //    return _frmSrv.GetUseJobTypeToDutytype(CoCode, val); // 調用服務以根據CoCode和val獲取數據
+    //}
     public object GetAcEmp(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -93,7 +92,7 @@ public class eForm014 : YZServiceHandler
         var html = string.Empty;
 
         ucType.GetProperty("CoCode").SetValue(ucAtcSelectEmp, cocode, null);//設定控件的屬性
-            // 設定 JobTypeChangeVal 屬性
+                                                                            // 設定 JobTypeChangeVal 屬性
         ucType.GetProperty("DutyNo").SetValue(ucAtcSelectEmp, jobTypeChangeVal, null);
         ucAtcSelectEmp.DataBind();//控件綁定
 

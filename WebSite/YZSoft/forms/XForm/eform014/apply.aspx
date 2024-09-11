@@ -176,11 +176,13 @@
 
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
         ddlDutyNo.XDataBind = ddlDutyNo.GetBPMBindingString(masterTable);
-        hidDutyScript.XDataBind = hidDutyScript.GetBPMBindingString(masterTable);
+        
         #endregion
 
         if (cocode == "T" || cocode == "Z")
         {
+            hidDutyScript.XDataBind = hidDutyScript.GetBPMBindingString(masterTable);
+            hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
             hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChangeForTZ',{0})", ddlJobType.XDataBind);
             divAtcSelectCocode.Visible = false;
             divddlDutyNo.Visible = true;
@@ -193,7 +195,7 @@
             divddlDutyNo.Visible = false;
         }
 
-        hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
+        
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
@@ -717,6 +719,8 @@
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
+                <input type="hidden" id="hfATCDutyScript" runat="server">
+                
             </div>
 
             <div>

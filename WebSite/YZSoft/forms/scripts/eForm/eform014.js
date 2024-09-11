@@ -10,22 +10,35 @@ $(document).ready(function () {
 function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
-    var bpStation = $("#hidBpStation").val();
-
+    var bpStation = $("#hfBpStation").val();
 
 
     if (!validation(data)) return false;
 
+    if (bpStation == "") {
+        // 將 globalDutyScriptValue 設置到 data['FormData']['FRM014']['DutyScript']
+        data['FormData']['FRM014']['DutyScript'] = globalDutyScriptValue;//發單暫存值，後續簽核抓db
+    }
+    
     //塞資料
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
     var frm014 = data['FormData']['FRM014'];
-    //TOPCO.setFormValue('FRM147', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM147', 'DestinationUserE', resultData.DestinationUserE);
+    var LoginUserCocode = $("#hfLoginUserCocode").val();
+
     TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
 
-
+    if (bpStation == "") {
+        //公司別非TZ的內部職稱使用自動完成控件
+        var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+        if (cocodeVal != "T" || cocodeVal != "Z") {
+            TOPCO.setFormValue('FRM014', 'DutyScript', globalDutyScriptValue);
+            TOPCO.setFormValue('FRM014', 'DutyNo', globalDutyNoValue);
+        }
+    }
+    
+    
 
     return true;
 }
@@ -64,35 +77,36 @@ function JobTypeChangeForTZ(val, e, target) { //職務類別
     $(target).find('input').val($('#ddlJobType select option:selected').text());
     return true;
 }
-function JobTypeChange(val, e, target) { //職務類別
-    debugger;
-    let JobTypeChangeVal = val;
-    if (JobTypeChangeVal == '') return;
+
+//function JobTypeChange(val, e, target) { //職務類別ddlFOR_COCO_A
+//    debugger;
+//    let JobTypeChangeVal = val;
+//    if (JobTypeChangeVal == '') return;
 
 
-    var LoginUserCocode = $("#hfLoginUserCocode").val();
-    let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal + '&CoCode=' + LoginUserCocode);
+//    var LoginUserCocode = $("#hfLoginUserCocode").val();
+//    let options = TOPCO.ajax('../../Handlers/eForm014.ashx?method=ddlJobTypeChange&newcocode=' + JobTypeChangeVal + '&CoCode=' + LoginUserCocode);
 
 
-    // 清除現有選項
-    $('#ext-element-25').empty();
+//    // 清除現有選項
+//    $('#ext-element-25').empty();
 
-    // 將新的選項添加到 <select> 元素中
-    if (options && options.length > 0) {
-        options.forEach(function (option) {
-            // 確保 DUTYNO 和 DUTYNAME 存在
-            if (option.DUTYNO && option.DUTYNAME) {
-                $('#ext-element-25').append('<option value="' + option.DUTYNO + '">' + option.DUTYNAME + '</option>');
-            }
-        });
-    }
+//    // 將新的選項添加到 <select> 元素中
+//    if (options && options.length > 0) {
+//        options.forEach(function (option) {
+//            // 確保 DUTYNO 和 DUTYNAME 存在
+//            if (option.DUTYNO && option.DUTYNAME) {
+//                $('#ext-element-25').append('<option value="' + option.DUTYNO + '">' + option.DUTYNAME + '</option>');
+//            }
+//        });
+//    }
 
-    atcSelectEmpOnChange("A", JobTypeChangeVal);
+//    atcSelectEmpOnChange("A", JobTypeChangeVal);
 
 
-    $(target).find('input').val($('#ddlJobType select option:selected').text());
-    return true;
-}
+//    $(target).find('input').val($('#ddlJobType select option:selected').text());
+//    return true;
+//}
 
 function NEWJobTypeChangeOnChange(val, e, target) {
     //var cocode = row.COCODE;
@@ -143,46 +157,58 @@ function NEWJobTypeChangeOnChange(val, e, target) {
     return true;
 }
 
-function atcSelectEmpOnChange(val1,val2) {
+
+var globalDutyNoValue = '';
+var globalDutyScriptValue = '';
+function atcSelectEmpOnChange(e, row, text) {
     debugger;
 
-    //var cocode = row.COCODE;
-    //var empno = "B";
+    var rank = row.RANK; //05
+    var dutyno = row.DUTYNO; //N51
+    var rutyname = row.DUTYNAME; //05-專案副理
+    var dutystep = row.DUTY_STEP;//2
+    var dutytype = row.DUTY_TYPE;//e
+
+    $('#hfATCDutyScript input').val(row.DUTYNAME);
+    $('#ddlDutyNo input').val(row.DUTYNO);
+
+    globalDutyNoValue = dutyno;
+    globalDutyScriptValue = rutyname;
 
     //if (cocode == "" && empno == "") return;
 
-    TOPCO.showLoading();
-    $.ajax({
-        type: 'Get',
-        /*url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + cocode + '&EmpNo=' + empno,*/
-        url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + val1 + '&EmpNo=' + val2,
-        success: function (result) {
-            var data = JSON.parse(result);
-            if (data.success != true) {
-                TOPCO.showLoading(false);
-                return;
-            }
-            //$('#atcOutCocode_xtxt_Value input').val(data.cocode);
-            //$('#atcOutCocode_txt_Text').val(data.coabbv);
-            //$('#atcOutDeptno_xtxt_Value input').val(data.deptno);
-            //$('#atcOutDeptno_txt_Text').val(data.deptabbv);
-            //$('#lblOutDutyScript').text(data.duty);
-            //$('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
-            //$('#hidOutLeaderEmpno input').val(data.leader);
-            //$('#lblOutLeaderEmpName').text(data.leadername);
-            //$('#lblOutJobTypeName').text(data.jobtypename);
-            //$('#hidOutDClass input').val(data.dclass);
-            //$('#hidNewDClass input').val(data.dclass);
-            //$('#ddlNewDClass select').val(data.dclass);
-            //$('#hidOutJobType input').val(data.jobtype);
-            //$('#ddlNewJobType select').val(data.jobtype);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
+    //TOPCO.showLoading();
+    //$.ajax({
+    //    type: 'Get',
+    //    /*url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + cocode + '&EmpNo=' + empno,*/
+    //    url: '../../Handlers/eForm014.ashx?method=GetUseJobTypeToDutytype&CoCode=' + val1 + '&EmpNo=' + val2,
+    //    success: function (result) {
+    //        var data = JSON.parse(result);
+    //        if (data.success != true) {
+    //            TOPCO.showLoading(false);
+    //            return;
+    //        }
+    //        //$('#atcOutCocode_xtxt_Value input').val(data.cocode);
+    //        //$('#atcOutCocode_txt_Text').val(data.coabbv);
+    //        //$('#atcOutDeptno_xtxt_Value input').val(data.deptno);
+    //        //$('#atcOutDeptno_txt_Text').val(data.deptabbv);
+    //        //$('#lblOutDutyScript').text(data.duty);
+    //        //$('#lblOutDClass').text(TOPCO.getDClassNamec(data.dclass));
+    //        //$('#hidOutLeaderEmpno input').val(data.leader);
+    //        //$('#lblOutLeaderEmpName').text(data.leadername);
+    //        //$('#lblOutJobTypeName').text(data.jobtypename);
+    //        //$('#hidOutDClass input').val(data.dclass);
+    //        //$('#hidNewDClass input').val(data.dclass);
+    //        //$('#ddlNewDClass select').val(data.dclass);
+    //        //$('#hidOutJobType input').val(data.jobtype);
+    //        //$('#ddlNewJobType select').val(data.jobtype);
+    //        TOPCO.showLoading(false);
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        alert(queryFormError);
+    //    }
+    //});
 }
 function ddlDutyNoChange(val, e, target) {
     debugger;
