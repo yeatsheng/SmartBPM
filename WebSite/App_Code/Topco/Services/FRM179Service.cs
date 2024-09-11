@@ -96,7 +96,7 @@ public class FRM179Service
 		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
 		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
 		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate)) 
-		              --   AND CaseSource = @CaseSource
+		                 AND CaseSource = @CaseSource
                                     ");
             var result = ee.Query<string>(sql, sqlParams).FirstOrDefault();
 
