@@ -285,19 +285,6 @@ order by duty_type,dutyno
         }
     }
 
-    //public DataTable GetR1TYPE(string cocode)//科系
-    //{
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sql = string.Format(@"
-    //                            select MajorName from FRM014_R1 where CoCode  = '{0}' and Status ='A' order by OrderSq
-    //    ", cocode);
-
-    //        return ee.ExecuteDataTable(sql);
-
-    //    }
-
-    //}
     public DataTable GetR1TYPE(string Cocode)
     {
         var sql = string.Format(@"
@@ -520,6 +507,25 @@ order by duty_type,dutyno
 
         return nextUser;
     }
+    /// <summary>
+    /// 取得招募人員分機
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="empno"></param>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public string GetExtNo(string empno, string cocode)
+    {
+        var sql = string.Format(@"
+                    select d003.ext_no from dcd003$master d003 where d003.empno='{0}' and cocode='{1}'
+", empno, cocode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "";
+        }
+    }
 
     /// <summary>
     /// 寫入JPS的DRC010職缺維護檔
@@ -554,12 +560,6 @@ order by duty_type,dutyno
         {
             ctEDate = "00000000";
         }
-
-
-
-
-
-
 
         // 執行資料庫操作，寫入drc010表格
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString)) // 設定為JPS的資料庫連線
@@ -682,5 +682,8 @@ order by duty_type,dutyno
             }
         }
     }
+
+
+
 
 }

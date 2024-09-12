@@ -68,16 +68,6 @@ public class eForm014 : YZServiceHandler
         return result;
     }
 
-    //public object ddlJobTypeChange(HttpContext context)//職務類別傳值給內部職稱sql
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form014Data>(); // 假設你需要Form014Data
-    //    var CoCode = yzReq.GetString("CoCode"); // 取得CoCode參數
-    //    var cacheName = yzReq.GetString("cacheName", ""); // 可選的cacheName參數
-    //    var val = yzReq.GetString("newcocode"); // 取得newcocode參數
-
-    //    return _frmSrv.GetUseJobTypeToDutytype(CoCode, val); // 調用服務以根據CoCode和val獲取數據
-    //}
     public object GetAcEmp(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -113,7 +103,75 @@ public class eForm014 : YZServiceHandler
         result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
         return result;
-    }    
+    }
+
+
+    private object SendRemindEmail(HttpContext context)
+    {
+        var formData = GetFormData<Form014Data>();
+        var mailContent = GetEmailContent_014(formData);
+        //var receiver = _frmSrv.GetReceiver(formData);
+        try
+        {
+            return new Result
+            {
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = YZAuthHelper.LoginUserAccount,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm014Reminder",
+                    ExecDate = DateTime.Now,
+                    //Receiver = string.Join(";", receiver),
+                    //Subject = string.Format("職務異動通知_{0}", formData.FRM049.ChangeEmpName),
+                    Subject = string.Format("新進員工雇用申請表_{0}", formData.APP_EFORM_COMMON.FormInstID),
+                    Body = mailContent.ToString()
+                })
+            };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起新進員工雇用申請表通知失敗：{0} {1}",
+               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
+        }
+    }
+    private StringBuilder GetEmailContent_014(Form014Data formData)
+    {
+        StringBuilder subject = new StringBuilder();
+        subject.AppendFormat("新進員工雇用申請表(申請單號{0})已核准", formData.FRM014.FormInstID);
+
+        StringBuilder content = new StringBuilder();
+        content.Append("主管您好，<br />");
+        content.AppendFormat("您申請之新進員工雇用申請表(申請單號{0})已核准，經確認後之職缺公告內容如下：<br />", formData.FRM014.FormInstID);
+        content.Append("<table style='width: 600px; border-collapse:collapse; border-color:#A0A0A0; border-style:solid; line-height: 19px; font-size:13px' border='1' rules='all' cellspacing='0' cellpadding='5'>");
+        content.Append("<tbody>");
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>職缺公告日期</td><td width='70%'>{0}</td></tr>", formData.FRM014.AnnounceDate);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>公告職務名稱</td><td>{0}</td></tr>", formData.FRM014.ExtDutyScript);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>需求人數</td><td>{0}</td></tr>", formData.FRM014.NeedQty);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>工作地點</td><td>{0}</td></tr>", formData.FRM014.JobAddress);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>人員性質</td><td>{0}</td></tr>", formData.FRM014.EmpType);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1' colspan='2'>工作內容</td><td>{0}</td></tr>", formData.FRM014.JobScript);
+        content.Append("<tr><td bgcolor='#f1f1f1' rowspan='5' width='15%' style='border-right: #a0a0a0 1px solid'>資格條件</td>");
+        content.AppendFormat("<td bgcolor='#f1f1f1' width='15%'>學歷</td><td>{0}</td></tr>", formData.FRM014.EducationName);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1'>科系</td><td>{0}</td></tr>", formData.FRM014.MajorName1);
+        //content.AppendFormat("<tr><td bgcolor='#f1f1f1'>語言需求</td><td>{0}</td></tr>", formData.FRM014.LanguageRequirements);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1'>工作經驗</td><td>{0}</td></tr>", formData.FRM014.ExperienceNotes);
+        content.AppendFormat("<tr><td bgcolor='#f1f1f1'>技能與證照</td><td>{0}</td></tr>", formData.FRM014.Certificate + formData.FRM014.ComputeSkill);
+        content.Append("</tbody>");
+        content.Append("</table>");
+        content.Append("人資將立即進行招募。<br />");
+        content.AppendFormat("如有疑問，請洽本案人資招募承辦人員：{0}，分機{1}，謝謝。",
+            //this.eFormRuntime.UserName, (new BizDCD()).GetValueOfDCD003(DCD003.DCD003Fields.EXT_NO, this.eFormRuntime.CoCode, this.eFormRuntime.UserID));
+            formData.FRM014.ODEmpName, formData.FRM014.ODExtNo);
+        return content;
+    }
 
 }
 

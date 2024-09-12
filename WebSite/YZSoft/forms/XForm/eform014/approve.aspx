@@ -39,6 +39,7 @@
             chkEducation.Visible = true;
             ddlEducation.Visible = false;
         }
+
         // 多國語處理
         //InitializeLang();
         #region lbl欄位多國語
@@ -102,6 +103,7 @@
         }
 
         #region BPM綁定主表資料欄位
+        //hidODEmpNo.XDataBind = hidODEmpNo.GetBPMBindingString(masterTable);
         txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
         hidJobType.XDataBind = hidJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
@@ -175,8 +177,6 @@
         chkAttributeItem22.XDataBind = chkAttributeItem22.GetBPMBindingString(masterTable);
         chkAttributeItem23.XDataBind = chkAttributeItem23.GetBPMBindingString(masterTable);
 
-        //atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
-        //atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
         lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
@@ -186,6 +186,7 @@
         atcOD.XDataBindValue = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpNo");
         atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
         atcOD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+        lblODExtNo.XDataBind = lblODExtNo.GetBPMBindingString(masterTable);
 
         #endregion
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
@@ -193,6 +194,16 @@
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
         rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
         lblSex.HiddenExpress = string.Format("javascript('lblSexChange',{0})", lblSex.XDataBind);
+
+        if (bpStation == "C" || bpStation == "B" || bpStation == "FINISH")
+        {
+            var extnoVal = srv.GetExtNo(formData.FRM014.ODEmpNo, formData.APP_EFORM_COMMON.Cocode);
+            //hidODExtNo.Text = extnoVal;
+            hfODExtNo.Value = extnoVal;
+            lblODExtNo.Value = extnoVal;
+        }
+
+
 
         Bind(srv);
     }
@@ -205,6 +216,8 @@
         //var formData = yzReq.GetFromPostData<Form014Data>();
         atcOD.DataSource = srv.GetOD(LoginUser.CoCode, LoginUser.UserID);
         atcOD.DataBind();
+
+
     }
 
 </script>
@@ -221,7 +234,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240911001"></script>
+    <script src="../../scripts/eForm/eform014.js?20240911002"></script>
 </head>
 <body>
     <form runat="server">
@@ -259,7 +272,9 @@
                             <cc1:AutoComplete ID="atcOD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">                              
                             </cc1:AutoComplete>
                         </div>
-                   
+                  <aspxform:XLabel ID="lblODExtNo" runat="server" style="display: none;"></aspxform:XLabel>
+
+               
                         <div class="col-2 Title bg-gray">	
 
                      
@@ -644,6 +659,8 @@
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
+                <input type="hidden" id="hfODExtNo" runat="server">
+
             </div>
 
             <div>
@@ -652,6 +669,7 @@
                 <input type="hidden" id="hfDataPid" runat="server">
                 <input type="hidden" id="hfDataTid" runat="server">
                 <input type="hidden" id="hfIsReject" runat="server">
+                
             </div>
 
             <div>
@@ -694,13 +712,19 @@
             
               
         });
-            TOPCO.FnAfterPost = function (data) {
-                debugger;
-			//送件提交後事件   
-            if (data.success === false) return false;
-                if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+        TOPCO.FnAfterPost = function (data) {
+            debugger;
+		//送件提交後事件   
+        if (data.success === false) return false;
+            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+                sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }
+            //if (agent.StepName.split('-')[0] === 'A') { //FINISH
+            //    sendHR(data);
+            //}
+
+
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

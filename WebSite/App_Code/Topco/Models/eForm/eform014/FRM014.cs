@@ -99,6 +99,8 @@ public class FRM014
     public string HRRecruit { get; set; }
     public string AnnounceDate { get; set; }
     public string Status { get; set; }
+    public string ODExtNo { get; set; }
+    
 
 }
 

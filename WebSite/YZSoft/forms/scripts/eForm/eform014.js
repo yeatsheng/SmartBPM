@@ -12,6 +12,7 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
     var bpStation = $("#hfBpStation").val();
 
+    var ODExtNo = $("#hfODExtNo").val();
 
     if (!validation(data)) return false;
 
@@ -19,7 +20,7 @@ function applyDoTransaction(data) {
         // 將 globalDutyScriptValue 設置到 data['FormData']['FRM014']['DutyScript']
         data['FormData']['FRM014']['DutyScript'] = globalDutyScriptValue;//發單暫存值，後續簽核抓db
     }
-    
+
     //塞資料
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
     var frm014 = data['FormData']['FRM014'];
@@ -29,6 +30,10 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
 
+    if (bpStation == "C" || bpStation == "B" || bpStation == "FINISH") { //B-人事主管選擇招募人員的時候存入， C-人資長後面若沒有E-高階主管就會直接到招募人員BUG
+        TOPCO.setFormValue('FRM014', 'ODExtNo', ODExtNo);
+    }
+    
     if (bpStation == "") {
         //公司別非TZ的內部職稱使用自動完成控件
         var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
@@ -519,7 +524,44 @@ function validation(data) { //必填欄位控卡
 
 
 }
+function sendHR(data) {
+    debugger;
+    var ODExtNo = $("#hfODExtNo").val();
 
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=SendRemindEmail', data['FormData']);
+    //var tid = $("#hfDataTid").val();
+    //$.ajax({
+    //    type: 'Get',
+    //    url: '../../Handlers/eForm014.ashx?method=SendRemindEmail' + param,
+    //    async: false,
+    //    success: function (result) {
+    //        var data = JSON.parse(result);
+
+    //        return data.success;
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //    }
+    //});
+
+    //if (tid != "" && tid != undefined) {
+    //    var pid = $("#hfDataPid").val();
+    //    param = "&pid=" + pid + "&tid=" + tid;
+
+    //    $.ajax({
+    //        type: 'Get',
+    //        url: '../../Handlers/eForm014.ashx?method=SendRemindEmail' + param,
+    //        async: false,
+    //        success: function (result) {
+    //            var data = JSON.parse(result);
+
+    //            return data.success;
+    //        },
+    //        error: function (jqXHR, textStatus, errorThrown) {
+    //        }
+    //    });
+    //}
+}
 function setValue() {//寫入db
 
     
