@@ -42,7 +42,14 @@ function applyDoTransaction(data) {
 
     return true;
 }
-
+function FinishHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
 function toggleJobTypeOptions(condition) {
     // 獲取<select>元素，使用其id或class
     var ddlJobType = document.getElementById('ext-element-15');

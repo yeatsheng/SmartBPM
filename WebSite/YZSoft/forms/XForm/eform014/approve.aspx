@@ -103,7 +103,7 @@
 
         #region BPM綁定主表資料欄位
         txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
-        //ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
+        hidJobType.XDataBind = hidJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
         //ddlJobType.XDataBind = ddlJobType.GetBPMBindingString(masterTable);
         txtNeedQty.XDataBind = txtNeedQty.GetBPMBindingString(masterTable);//需求人數
@@ -117,6 +117,8 @@
         rblItem2.XDataBind = rblItem2.GetBPMBindingString(masterTable);
         dtpCT_SDate.XDataBind = dtpCT_SDate.GetBPMBindingString(masterTable);
         dtpCT_EDate.XDataBind = dtpCT_EDate.GetBPMBindingString(masterTable);
+        hidCT_SDate.XDataBind = hidCT_SDate.GetBPMBindingString(masterTable);
+        hidCT_EDate.XDataBind = hidCT_EDate.GetBPMBindingString(masterTable);
         lblSex.XDataBind = lblSex.GetBPMBindingString(masterTable);
         txtExperience.XDataBind = txtExperience.GetBPMBindingString(masterTable);
         /*uctExperienceNotes.XDataBind = uctExperienceNotes.GetBPMBindingString(masterTable);*///相關工作經驗說明
@@ -176,7 +178,7 @@
         //atcDept.XDataBindText = atcDept.GetBPMBindingString(tableName: masterTable, colName: "FullDeptName");
         //atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
         lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
-
+        hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
 
@@ -273,6 +275,7 @@
                         </div>
                         <div class="col-10 ContentA AlignL">
                             <aspxform:XLabel ID="lblJobTypeName" runat="server" Text=""></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidJobType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                      </div>
                      
@@ -283,7 +286,7 @@
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
                                 <aspxform:XLabel ID="lblDeptName" runat="server"></aspxform:XLabel>
-
+                                <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                                 <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -359,7 +362,10 @@
                                     <aspxform:XDateTimePicker ID="dtpCT_SDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
                                     <aspxform:XLabel ID="lblDatesymbol" runat="server" Text="~"></aspxform:XLabel>
                             <aspxform:XDateTimePicker ID="dtpCT_EDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
-                                  </div>
+                                  
+                                <aspxform:XTextBox ID="hidCT_SDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidCT_EDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </div>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <span class="TableText font-red">*</span>
@@ -688,8 +694,13 @@
             
               
         });
-		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+            TOPCO.FnAfterPost = function (data) {
+                debugger;
+			//送件提交後事件   
+            if (data.success === false) return false;
+                if (agent.StepName.split('-')[0] === 'A') { //FINISH
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

@@ -6,6 +6,7 @@ using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Oracle.ManagedDataAccess.Client;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM014Service 的摘要描述
@@ -13,12 +14,14 @@ using Oracle.ManagedDataAccess.Client;
 public class FRM014Service
 {
     private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
     private readonly ProcessService _procSrv;
     private const string FORM_ID = "014";
 
     public FRM014Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
 
@@ -516,6 +519,168 @@ order by duty_type,dutyno
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
+    }
+
+    /// <summary>
+    /// 寫入JPS的DRC010職缺維護檔
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string SetDataStationFinish(Form014Data formData)
+    {
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+        DateTime now = DateTime.Now;
+        // 定義 DateTime 變數
+        DateTime parsedDate;
+        var ctSDate = "";
+        var ctEDate = "";
+
+        if (DateTime.TryParse(formData.FRM014.CT_SDate, out parsedDate))
+        {
+            ctSDate = parsedDate.ToString("yyyyMMdd");
+        }
+        else
+        {
+             ctSDate = "00000000";
+        }
+        if (DateTime.TryParse(formData.FRM014.CT_EDate, out parsedDate))
+        {
+            ctEDate = parsedDate.ToString("yyyyMMdd");
+        }
+        else
+        {
+            ctEDate = "00000000";
+        }
+
+
+
+
+
+
+
+        // 執行資料庫操作，寫入drc010表格
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString)) // 設定為JPS的資料庫連線
+        {
+            try
+            {
+                ee.BeginTransaction();
+
+                // 取得applyempid
+                //var applyEmpId = Convert.ToInt32(ee.ExecuteScalar("SELECT MAX(applyempid) FROM drc010"));
+
+                // 取得applyempid並加1
+                var applyEmpId = Convert.ToInt32(ee.ExecuteScalar("SELECT MAX(applyempid) FROM drc010")) + 1;
+
+
+                // 取得g_deptno
+                var gDeptNo = ee.ExecuteScalar(string.Format("SELECT g_deptno FROM dcd002$master WHERE cocode='{0}' AND deptno='{1}'",
+                                                             formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO));
+
+                // 插入drc010
+                ee.Execute(string.Format(@"INSERT INTO drc010 
+                (COCODE, FORMINSTID, APPLYEMPID, APPLYEMPNO, APPLYEMP, APPLYDEPTNO, APPLYDEPT, APPLYDATE, JOBTYPE, DEPTNO, 
+                DEPTNAMEC, DUTYSCRIPT, NEEDQTY, LEAVEEMP, ITEM1, JOBADDRESS, AGE, SEX, EMPTYPE, ITEM2, EXPERIENCE, ABILITY, 
+                WORKDATE, EDUCATION, MAJORNO1, MAJORNO2, MAJORNO3, MAJORNAME1, MAJORNAME2, MAJORNAME3, ENGLISH, JAPANESE, OTHER, 
+                COMPUTESKILL, ITEM3, DEFECTIVEITEM1, DEFECTIVEITEM2, DEFECTIVEITEM3, DEFECTIVEITEM4, DEFECTIVEITEM5, DEFECTIVEITEM6, 
+                JOBSCRIPT, TRANSDATE, TRANSTIME, XUSER, XDATE, XTIME, G_DEPTNO, R_DEPTNO, RECRUITDEPT, RECRUITDUTY, EXTDUTYNO, 
+                EXTDUTYSCRIPT, CT_SDATE, CT_EDATE, EDUCATIONNAME, DUTYNO, LICENSES, MASTERLEADER, HRRECRUIT, ANNOUNCEDATE, STATUS)
+                VALUES 
+                ('{0}', '{1}', {2}, '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', 
+                '{10}', '{11}', {12}, '{13}', '{14}', '{15}', '{16}', '{17}', '{18}', '{19}', '{20}', '{21}', 
+                '{22}', '{23}', '{24}', '{25}', '{26}', '{27}', '{28}', '{29}', '{30}', '{31}', '{32}', 
+                '{33}', '{34}', '{35}', '{36}', '{37}', '{38}', '{39}', '{40}', 
+                '{41}', '{42}', '{43}', '{44}', '{45}', '{46}', '{47}', '{48}', '{49}', '{50}', '{51}', 
+                '{52}', '{53}', '{54}', '{55}', '{56}', '{57}', '{58}', '{59}', '{60}', '{61}')
+                ",
+                    formData.APP_EFORM_COMMON.Cocode,
+                    formData.APP_EFORM_COMMON.FormInstID,
+                    applyEmpId,
+                    formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    formData.APP_EFORM_COMMON.ApplyEmpName,
+                    formData.APP_EFORM_COMMON.ApplyDeptNO,
+                    formData.APP_EFORM_COMMON.ApplyDeptName,
+                    formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
+                    formData.FRM014.JobType,
+                    formData.FRM014.DeptNo,
+
+
+                    formData.FRM014.DeptName,
+                    formData.FRM014.DutyScript,
+                    formData.FRM014.NeedQty,
+                    formData.FRM014.LeaveEmpName,
+                    formData.FRM014.Item1,
+                    formData.FRM014.JobAddress,
+                    formData.FRM014.AgeS,
+                    formData.FRM014.Sex,
+                    formData.FRM014.EmpType,
+                    formData.FRM014.Item2,
+                    formData.FRM014.Experience,
+                    formData.FRM014.Ability,
+
+
+                    formData.FRM014.WorkDate,
+                    formData.FRM014.Education,
+                    formData.FRM014.MajorNo1,
+                    formData.FRM014.MajorNo2,
+                    formData.FRM014.MajorNo3,
+                    formData.FRM014.MajorName1,
+                    formData.FRM014.MajorName2,
+                    formData.FRM014.MajorName3,
+                    formData.FRM014.EnglishID,
+                    formData.FRM014.JapaneseID,
+                    formData.FRM014.Others,
+
+
+                    formData.FRM014.ComputeSkill,
+                    formData.FRM014.Item3,
+                    formData.FRM014.DefectiveItem1,
+                    formData.FRM014.DefectiveItem2,
+                    formData.FRM014.DefectiveItem3,
+                    formData.FRM014.DefectiveItem4,
+                    formData.FRM014.DefectiveItem5,
+                    formData.FRM014.DefectiveItem6,
+
+
+                    formData.FRM014.JobScript,
+                    now.ToString("yyyyMMdd"),
+                    now.ToString("HH:mm:ss"),
+                    formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    now.ToString("yyyyMMdd"),
+                    now.ToString("HH:mm:ss"),
+                    gDeptNo,
+                    formData.FRM014.RDeptNo,
+                    formData.FRM014.RecruitDept,
+                    formData.FRM014.RecruitDuty,
+                    formData.FRM014.ExtDutyNo,
+
+
+                    formData.FRM014.ExtDutyScript,
+                    //formData.FRM014.CT_SDate, 
+                    //formData.FRM014.CT_EDate,
+                    ctSDate,
+                    ctEDate,
+                    formData.FRM014.EducationName,
+                    formData.FRM014.DutyNo,
+                    formData.FRM014.Certificate, //Licenses
+                    formData.FRM014.MasterLeader,
+                    formData.FRM014.HRRecruit,
+                    formData.FRM014.AnnounceDate,//職缺公告日期
+                    formData.FRM014.Status
+                ));
+
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }
     }
 
 }

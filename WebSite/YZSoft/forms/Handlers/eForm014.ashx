@@ -105,8 +105,15 @@ public class eForm014 : YZServiceHandler
 
         return html;
     }
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form014Data>();
+        var result = new FRM014DestinationUser();
+        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
-
+        return result;
+    }    
 
 }
 

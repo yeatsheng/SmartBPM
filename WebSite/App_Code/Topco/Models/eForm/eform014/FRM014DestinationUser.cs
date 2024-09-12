@@ -5,4 +5,5 @@
     public string DestinationUserD { get; set; }
     public string DestinationUserE { get; set; }
 
+    public string DestinationFinish { get; set; }
 }
