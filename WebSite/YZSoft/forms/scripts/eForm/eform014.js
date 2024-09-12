@@ -527,40 +527,11 @@ function validation(data) { //必填欄位控卡
 function sendHR(data) {
     debugger;
     var ODExtNo = $("#hfODExtNo").val();
-
+    // 將 ODExtNo 加入到 data['FormData'] 中
+    //data['FormData'].ODExtNo = ODExtNo;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=SendRemindEmail', data['FormData']);
-    //var tid = $("#hfDataTid").val();
-    //$.ajax({
-    //    type: 'Get',
-    //    url: '../../Handlers/eForm014.ashx?method=SendRemindEmail' + param,
-    //    async: false,
-    //    success: function (result) {
-    //        var data = JSON.parse(result);
 
-    //        return data.success;
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //    }
-    //});
-
-    //if (tid != "" && tid != undefined) {
-    //    var pid = $("#hfDataPid").val();
-    //    param = "&pid=" + pid + "&tid=" + tid;
-
-    //    $.ajax({
-    //        type: 'Get',
-    //        url: '../../Handlers/eForm014.ashx?method=SendRemindEmail' + param,
-    //        async: false,
-    //        success: function (result) {
-    //            var data = JSON.parse(result);
-
-    //            return data.success;
-    //        },
-    //        error: function (jqXHR, textStatus, errorThrown) {
-    //        }
-    //    });
-    //}
 }
 function setValue() {//寫入db
 

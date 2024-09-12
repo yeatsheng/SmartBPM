@@ -109,6 +109,9 @@ public class eForm014 : YZServiceHandler
     private object SendRemindEmail(HttpContext context)
     {
         var formData = GetFormData<Form014Data>();
+        // 如果 ODExtNo 是從 data['FormData'] 傳遞過來，則需要手動賦值給 formData.FRM014
+        //formData.FRM014.ODExtNo = context.Request.Form["ODExtNo"];
+
         var mailContent = GetEmailContent_014(formData);
         //var receiver = _frmSrv.GetReceiver(formData);
         try
