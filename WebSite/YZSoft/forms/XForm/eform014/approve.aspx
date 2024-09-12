@@ -698,7 +698,7 @@
                 debugger;
 			//送件提交後事件   
             if (data.success === false) return false;
-                if (agent.StepName.split('-')[0] === 'A') { //FINISH
+                if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 return FinishHandle(TOPCO.tempData);
             }
         };
