@@ -41,7 +41,7 @@
         #endregion
         #region 階段2(負責業務)
         lblTitle2.InnerText = PageLangs.Get("eform175_Stage2", "階段2(負責業務)");
-        lblTitle2farther.InnerText = PageLangs.Get("eform175_Stage2Farther", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. ESG作業擇一提供」");
+        lblTitle2farther.InnerText = PageLangs.Get("eform175_Stage2Farther", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. ESG作業擇一提供");
         lblTitle2_1.InnerText = PageLangs.Get("eform175_SupplierInformation", "供應商資訊");
         lblSupplierNameTitle.InnerText = PageLangs.Get("eform175_Supplier_Name", "供應商名稱");
         lblSupplierCountryTitle.InnerText = PageLangs.Get("eform175_SupplierCountryCode", "所在地國家");
@@ -299,7 +299,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="w100-btn" style="margin: 1% 0 1% 0">
-                                <aspxform:XDropDownList ID="ddlEvalCate" runat="server" CssClass="w-100" />
+                                <aspxform:XDropDownList ID="ddlEvalCate" runat="server" CssClass="w-75" />
                             </div>
                             <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
@@ -647,13 +647,12 @@
 
                         </div>
                         <div class="col-10">
-
-                            <div class="table-responsive">
+                            <div class="TBContent">
                                 <table class="table table-bordered">
 
                                     <tbody>
                                         <tr class="bg-white">
-                                            <td>
+                                            <td class="tg-0pky">
                                                 <div class="col-12 tr-box AlignL">
                                                     <label id="lblESGTextTitle" runat="server" />
                                                     ：
@@ -668,7 +667,7 @@
 
                                         </tr>
                                         <tr class="bg-white">
-                                            <td>
+                                            <td class="tg-0pky">
                                                 <div class="col-12 tr-box AlignL">
                                                     <label id="lblVerificationTextTitle" runat="server" />
                                                     ：
@@ -686,7 +685,7 @@
 
                                         </tr>
                                         <tr class="bg-white">
-                                            <td>
+                                            <td class="tg-0pky">
                                                 <div class="col-12 tr-box AlignL">
                                                     <label id="lblBusinessTypeTitle" runat="server" />
                                                     ：
@@ -703,7 +702,7 @@
 
                                         </tr>
                                         <tr class="bg-white">
-                                            <td>
+                                            <td class="tg-0pky">
                                                 <div class="col-12 tr-box AlignL">
                                                     <label id="lblAdditionalRemarkTitle" runat="server" />
                                                     ：
