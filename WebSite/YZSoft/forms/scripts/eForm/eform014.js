@@ -16,10 +16,7 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
 
-    if (bpStation == "") {
-        // 將 globalDutyScriptValue 設置到 data['FormData']['FRM014']['DutyScript']
-        data['FormData']['FRM014']['DutyScript'] = globalDutyScriptValue;//發單暫存值，後續簽核抓db
-    }
+    
 
     //塞資料
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
@@ -30,6 +27,14 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
 
+    //if (LoginUserCocode != "T" || LoginUserCocode != "Z") {
+    //    if (bpStation == "") {
+    //        // 將 globalDutyScriptValue 設置到 data['FormData']['FRM014']['DutyScript']
+    //        data['FormData']['FRM014']['DutyScript'] = globalDutyScriptValue;//發單暫存值，後續簽核抓db
+    //    }
+    //}
+    
+
     if (bpStation == "C" || bpStation == "B" || bpStation == "FINISH") { //B-人事主管選擇招募人員的時候存入， C-人資長後面若沒有E-高階主管就會直接到招募人員BUG
         TOPCO.setFormValue('FRM014', 'ODExtNo', ODExtNo);
     }
@@ -37,9 +42,13 @@ function applyDoTransaction(data) {
     if (bpStation == "") {
         //公司別非TZ的內部職稱使用自動完成控件
         var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
-        if (cocodeVal != "T" || cocodeVal != "Z") {
+        if (cocodeVal !== "T" && cocodeVal !== "Z") {
             TOPCO.setFormValue('FRM014', 'DutyScript', globalDutyScriptValue);
             TOPCO.setFormValue('FRM014', 'DutyNo', globalDutyNoValue);
+        }
+        else {
+            TOPCO.setFormValue('FRM014', 'DutyScript', data['FormData']['FRM014']['DutyScript']);
+            TOPCO.setFormValue('FRM014', 'DutyNo', data['FormData']['FRM014']['DutyNo']);
         }
     }
     
@@ -436,10 +445,19 @@ function validation(data) { //必填欄位控卡
     var msg = '';
     var frm014 = data['FormData']['FRM014'];
 
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['AttachFilesValue'] + '\n');
+        result = false;
+    }
+
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
     var cocodeVal = APP_EFORM_COMMON.Cocode;
 
-    if (frm014['JobType'] == '0') {
+    if (frm014['JobType'] == '') {
         msg += (validateMsg['ddlJobTypeValue'] + '\n');
         result = false;
     }
@@ -506,7 +524,7 @@ function validation(data) { //必填欄位控卡
 
     var bpStation = $("#hfBpStation").val();
     if (bpStation == 'B') {
-        if (frm014['OD'] == '') {
+        if (frm014['ODEmpNo'] == '' ) {
             msg += (validateMsg['atcODValue'] + '\n');
             result = false;
         }

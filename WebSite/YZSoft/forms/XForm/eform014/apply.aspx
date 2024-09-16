@@ -18,7 +18,7 @@
     {
         var masterTable = "FRM014";
         var srv = new FRM014Service(_dbSrv);
-        var formName = PageLangs.Get("eform014_FormName", "新進員工僱用");
+        var formName = PageLangs.Get("eform014_FormName", "新進員工僱用申請表");
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
@@ -175,12 +175,13 @@
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
-        ddlDutyNo.XDataBind = ddlDutyNo.GetBPMBindingString(masterTable);
+        
         
         #endregion
 
         if (cocode == "T" || cocode == "Z")
         {
+            ddlDutyNo.XDataBind = ddlDutyNo.GetBPMBindingString(masterTable);
             hidDutyScript.XDataBind = hidDutyScript.GetBPMBindingString(masterTable);
             hidDutyScript.HiddenExpress = string.Format("javascript('ddlDutyNoChange',{0})", ddlDutyNo.XDataBind);
             hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChangeForTZ',{0})", ddlJobType.XDataBind);
@@ -273,7 +274,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240909002"></script>
+    <script src="../../scripts/eForm/eform014.js?20240913002"></script>
 </head>
 <body>
     <form runat="server">
@@ -345,6 +346,7 @@
                         </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_ExtDutyScript", "對外職務名稱	")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
@@ -353,6 +355,7 @@
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_DutyScript", "內部職稱")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL" id="divddlDutyNo" runat="server">
@@ -365,6 +368,7 @@
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_NeedQty", "需求人數")%>
                         </div>
                          <div class="col-10 ContentB">
@@ -383,6 +387,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_JobAddress", "工作地點")%>                           
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -390,7 +395,6 @@
                         </div>
                    
                         <div class="col-2 Title bg-gray">	
-                            <span class="TableText font-red">*</span>
                             <%=PageLangs.Get("EForm014_Age", "年齡")%>                          
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -417,7 +421,6 @@
                                   </div>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <span class="TableText font-red">*</span>
                             <%=PageLangs.Get("EForm014_Sex", "性別")%>                          
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -462,7 +465,8 @@
                         </div>
                     </div>
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray">                          
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_JobScript", "工作內容")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -594,6 +598,7 @@
                     </div>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_CheckItemTitle3", "是否接受身心障礙者？")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
@@ -700,7 +705,7 @@
 
                     <br />
 
-                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false"/>
+                    <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" IsShowUploader="true"/>
                     <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                     <uc3:uceFormComment ID="uceFormComment" runat="server" />
@@ -762,9 +767,10 @@
 
                 $("#ddlComputeSelect").show();
             }
-            
+            TOPCO.lockRejectForm();
         });
-		validateMsg = {
+            validateMsg = {
+                AttachFilesValue: '<%= PageLangs.Get("eform014_AttachFilesValue","請上傳附件") %>',
                 ddlJobTypeValue: '<%= PageLangs.Get("eform014_JobTypeValue","職務類別必填") %>',
             atcDeptValue: '<%= PageLangs.Get("eform014_DeptValue","需求部門必填") %>',
             txtExtDutyScriptValue: '<%= PageLangs.Get("eform014_ExtDutyScriptValue","對外職務名稱必填") %>',
@@ -779,7 +785,7 @@
 
                 
         };
-    </script>
+        </script>
     </form>
 </body>
 </html>

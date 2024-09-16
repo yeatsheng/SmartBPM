@@ -323,8 +323,20 @@ order by duty_type,dutyno
 
 
         //var Grade = formData.APP_EFORM_COMMON.Dclass;
-        var valGrade = formData.FRM014.DutyScript;
-        var Grade = valGrade.Substring(0, 2);
+        //var valGrade = formData.FRM014.DutyScript;
+        // 檢查 DutyScript 是否為 NULL，並給預設值
+        //var valGrade = formData.FRM014.DutyScript;
+        //var Grade = valGrade.Substring(0, 2);
+
+
+        // 初始化 Grade 為預設值 "06"（即 6）
+        var Grade = "01";
+
+        // 確保 DutyScript 不為 null 或空字串且長度足夠進行 Substring
+        if (!string.IsNullOrEmpty(formData.FRM014.DutyScript) && formData.FRM014.DutyScript.Length >= 2)
+        {
+            Grade = formData.FRM014.DutyScript.Substring(0, 2);
+        }
 
         int gradeValue;
         if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
@@ -349,7 +361,7 @@ order by duty_type,dutyno
                 bpChainId = "supers-3";//總經理
             }
         }
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
         {
             bpChainId = "supers-0";
         }
@@ -391,9 +403,16 @@ order by duty_type,dutyno
     {
         var bpChainId = "";
         //var Grade = formData.APP_EFORM_COMMON.Dclass;
-        var valGrade = formData.FRM014.DutyScript;
-        var Grade = valGrade.Substring(0, 2);
+        //var valGrade = formData.FRM014.DutyScript;
+        //var Grade = valGrade.Substring(0, 2);
+        // 初始化 Grade 為預設值 "06"（即 6）
+        var Grade = "01";
 
+        // 確保 DutyScript 不為 null 或空字串且長度足夠進行 Substring
+        if (!string.IsNullOrEmpty(formData.FRM014.DutyScript) && formData.FRM014.DutyScript.Length >= 2)
+        {
+            Grade = formData.FRM014.DutyScript.Substring(0, 2);
+        }
         int gradeValue;
         if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
         {
