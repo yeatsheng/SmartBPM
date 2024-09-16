@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -34,7 +35,7 @@
         InitializeLang();
 
         lblChangeEmpName.XDataBind = lblChangeEmpName.GetBPMBindingString(masterTable);
-        lblChangeReason.XDataBind = lblChangeReason.GetBPMBindingString(masterTable);
+        uctChangeReason.XDataBind = uctChangeReason.GetBPMBindingString(masterTable);
         hidEffectDate.XDataBind = lblEffectDate.GetBPMBindingString(masterTable);
         lblEffectDate.HiddenExpress = string.Format("javascript('GetEffectDate',{0})", hidEffectDate.XDataBind);
         lblOutCocodeName.XDataBind = lblOutCocodeName.GetBPMBindingString(masterTable);
@@ -124,13 +125,15 @@
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
                         </div>
+
+                        
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_ChangeReason", "異動說明(原因)")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctChangeReason" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
