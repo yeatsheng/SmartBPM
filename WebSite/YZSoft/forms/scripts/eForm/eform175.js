@@ -485,7 +485,7 @@ function ApplyShowUI() {
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
-    if (bpStation == '' || bpStation == 'A' || bpStation == 'C') {
+    if (bpStation == '' || bpStation == 'C') {
         TOPCO.lockRejectForm();
     }
     //退回特定關卡,隱藏退件選項
@@ -553,7 +553,12 @@ function ShowStage2(Case) {
 
     if (Case < 'B' && Case!='') {
         $("div[name='Stage2_2']").hide();
-        ReadTSG(false);
+        $("div[name='Stage2_1']").find('input').attr('disabled', true);
+        $("div[name='Stage2_1']").find('textarea').attr('disabled', true);
+        $("input[name='chkESGItem']").attr('disabled', true);
+        $("#txtESGItem1 input").attr('disabled', true);
+        $("#txtESGItem2 input").attr('disabled', true);
+        //ReadTSG(false);
     }
     else {//>=B
 
@@ -930,6 +935,7 @@ function ESG_Check(obj) {
         }
         else {
             $("#txtESGItem1").find('input').attr('disabled', true);
+            $("#txtESGItem1").find('input').val('');
         }
         
     }
@@ -939,8 +945,8 @@ function ESG_Check(obj) {
         }
         else {
             $("#txtESGItem2").find('input').attr('disabled', true);
+            $("#txtESGItem2").find('input').val('');
         }
 
     }
 }
-
