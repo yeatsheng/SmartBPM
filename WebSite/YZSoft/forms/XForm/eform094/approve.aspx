@@ -101,7 +101,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20240918001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240918002"></script>
 </head>
 <body>
     <form runat="server">
@@ -285,14 +285,15 @@
         $(document).ready(function () {
             /*validateMsg = undefined;*/
             validateMsg = {
-
                 Notice2Value: '<%= PageLangs.Get("eform094_Notice2Value","公告期限") %>',
             };
             valueText = {
                 titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "公告申請表 ")%>',
             };
             TOPCO.FnBeforeSubmit = function (data) {
-                return doTransaction(data);
+                //return doTransaction(data);
+                return ApproveTransaction(data);
+                
             }
         });
         TOPCO.FnsReady.push(function () {

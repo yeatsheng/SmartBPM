@@ -312,6 +312,33 @@ function doTransaction(data) {
     
     return true;
 }
+function ApproveTransaction(data) {
+
+    TOPCO.tempData = data;
+
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == "B") {
+        //提示訊息
+        var result = windowsconfrim(data);
+        if (result) {
+
+            var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
+            var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
+
+            // 使用警告訊息內容進行確認提示
+            var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
+            var checkType = confirm(msgAlert);
+
+            // 如果使用者選擇「取消」，則返回 false，停止後續動作
+            if (!checkType) return false;
+        } else {
+            // 這裡可以加入當 result 為 false 時的其他邏輯處理
+        }
+    }
+
+    return true;
+}
+
 function EIPAnnounceDeptValueChange(val) {
     debugger;
     //EIP公告：公告部門」選擇"員工福委會"：「EIP公告：公告類別」固定選擇"一般公告"，不開放修改
