@@ -10,6 +10,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -28,11 +29,13 @@
             hfBpStation.Value = GetBPstation();
         }
 
+        hfloginUser.Value = LoginUser.UserID;
+
         // 多國語處理
         InitializeLang();
 
         lblChangeEmpName.XDataBind = lblChangeEmpName.GetBPMBindingString(masterTable);
-        lblChangeReason.XDataBind = lblChangeReason.GetBPMBindingString(masterTable);
+        uctChangeReason.XDataBind = uctChangeReason.GetBPMBindingString(masterTable);
         hidEffectDate.XDataBind = lblEffectDate.GetBPMBindingString(masterTable);
         lblEffectDate.HiddenExpress = string.Format("javascript('GetEffectDate',{0})", hidEffectDate.XDataBind);
         lblOutCocodeName.XDataBind = lblOutCocodeName.GetBPMBindingString(masterTable);
@@ -50,6 +53,7 @@
         rblIsPayrollChanged.XDataBind = rblIsPayrollChanged.GetBPMBindingString(masterTable);
         rblIsLongTermOversea.XDataBind = rblIsLongTermOversea.GetBPMBindingString(masterTable);
         rblIsReportToChairman.XDataBind = rblIsReportToChairman.GetBPMBindingString(masterTable);
+        hidDestinationUserE.XDataBind = hidDestinationUserE.GetBPMBindingString(masterTable);
 
         var formData = GetFormData<Form049Data>();
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
@@ -57,8 +61,10 @@
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
         if (formData.FRM049.HasReportToBtn == "true" && GetBPstation() == "D" && LoginUser.UserID.Equals(formData.FRM049.ReportToPreSigner))
         {
-            uceFormApply.HasReportTo = true;
+            uceFormApply.HasReportTo = false;
         }
+
+
         //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
         if (GetBPstation() == "G" && LoginUser.UserID.Equals(groupChairman))
         {
@@ -101,7 +107,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js"></script>
+    <script src="../../scripts/eForm/eform049.js?202409090001"></script>
 </head>
 <body>
     <form runat="server">
@@ -119,13 +125,15 @@
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblChangeEmpName" runat="server"></aspxform:XLabel>
                         </div>
+
+                        
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform049_ChangeReason", "異動說明(原因)")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblChangeReason" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctChangeReason" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -251,7 +259,7 @@
                             </aspxform:XRadioButtonList>
                         </div>
                     </div>
-                    
+                    <aspxform:XTextBox ID="hidDestinationUserE" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     <div class="col-12">
                         <h2 class="SubTitle"><%=PageLangs.Get("eform049_Desc", "說明事項")%>：
                         </h2>
@@ -259,10 +267,10 @@
                             <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
                         </p>
                         <p class="ListText font-red">
-                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業本部總經理)→移入部門主管→發起人階層主管(最高至董事長)→集團董事長→人資處主管→會計處主管→人事承辦歸檔。")%>
                         </p>
                         <p class="ListText font-red">
-                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至董事長)→集團董事長→人資處主管→會計處主管→人事承辦歸檔。")%>
                         </p>
                         <p class="ListText font-red">
                             <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
@@ -288,6 +296,7 @@
                 <input type="hidden" id="hfDataPid" runat="server" />
                 <input type="hidden" id="hfDataTid" runat="server" />
                 <input type="hidden" id="hfBpStation" runat="server" />
+                <input type="hidden" id="hfloginUser" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -298,7 +307,12 @@
                 /*$("#Need").removeClass("yz-xform-field-checkradio-item-wrap");*/
                 $("#Need label").addClass("text-danger fw-bolder");
             }
-        });        
+        }); 
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform049_titleFolioText", "職務異動簽呈 - ")%>',
+
+        };   
     </script>
+
 </body>
 </html>

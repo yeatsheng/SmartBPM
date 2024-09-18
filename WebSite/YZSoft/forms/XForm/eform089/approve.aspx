@@ -34,7 +34,7 @@
         else
         {
 
-             uceFormHeader.FormName = PageLangs.Get("eform089_FormName", "空調延時申請單/PDP申請單");
+            uceFormHeader.FormName = PageLangs.Get("eform089_FormName", "空調延時申請單/PDP申請單");
         }
 
         chkFloorOption.Text = PageLangs.Get("eform089_chkFloorOption", "大廳與其他樓層");
@@ -48,7 +48,7 @@
         var masterTable = "FRM089";
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
-        
+
 
         #region BPM綁定主表資料欄位
         ddlApplicationType.XDataBind = ddlApplicationType.GetBPMBindingString(masterTable);
@@ -64,6 +64,11 @@
 
         ddlApplicationType.HiddenExpress = string.Format("javascript('ddlAppTypechangeapprove',{0})", ddlApplicationType.XDataBind);
         hfJsonFormData.Value = GetJsonFormData<Form089Data>();
+
+        if (bpStation.Equals("D"))
+        {
+            uceFormApply.HasUnderstand = true;
+        }
     }
 
 </script>
