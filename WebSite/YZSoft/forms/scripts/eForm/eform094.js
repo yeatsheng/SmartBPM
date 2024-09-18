@@ -265,7 +265,7 @@ function doTransaction(data) {
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
-    if (bpStation == "") {
+    if (bpStation == "B") {
         //提示訊息
         var result = windowsconfrim(data);
         if (result) {

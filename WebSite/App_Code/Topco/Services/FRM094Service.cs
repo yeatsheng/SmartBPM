@@ -88,28 +88,32 @@ public class FRM094Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form094Data formData)
     {
-        // EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
         int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
         var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
-        // 取得指定角色 "GroupChairman" 的使用者
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
 
-        // 判斷是否跨公司
         var isCross = IsCrossCo(formData);
 
-        // 建立一個包含指定角色 "CEO" 使用者的列表
         var signUsers = new List<string>
-        {
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
-        };
+    {
+        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    };
 
-        // 如果 Cocode 不是 "J10"，則加入 "Chairman"
         if (formData.APP_EFORM_COMMON.Cocode != "J10")
         {
             signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
         }
 
-        // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+        var nextUser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        // 動態取得 CEO 的工號
+        string ceoUserId = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        int ceoIndex = nextUser.IndexOf(ceoUserId);
+        if (ceoIndex > 0)
+        {
+            nextUser = nextUser.Substring(ceoIndex); // 保留从 CEO 工號开始的部分
+        }
+
         if (isCross || signUsers.Contains(gMan))
         {
             if (formData.FRM094.AnnounceRangeClassValue != "01"
@@ -121,30 +125,130 @@ public class FRM094Service
                 signUsers.Add(gMan);
             }
         }
-
-        // 如果 EIPAnnounceDeptValue == 10 或 RoutineAnnounceDeptno == "0"，清空 signUsers 並重新添加 CEO 和 Chairman
+        // 先判斷是否满足條件，如果满足，直接使用 signUsers 覆蓋 nextUser
         if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
         {
-            signUsers.Clear();
-            var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
-            var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+            // 如果条件成立，则完全以 signUsers 为主，覆盖 nextUser
+            nextUser = string.Join(";", signUsers);
+        }
+        else
+        {
+            // 先將 signUsers 和 nextUser 中的人員分開為列表
+            var signUsersList = signUsers;
+            var nextUserList = nextUser.Split(';').ToList();
 
-            signUsers.Add(ceoUser);
-            if (formData.APP_EFORM_COMMON.Cocode != "J10")
+            // 去重複：只將 signUsers 中不在 nextUserList 中的人員加進去
+            foreach (var user in signUsersList)
             {
-                signUsers.Add(chairmanUser);
+                if (!nextUserList.Contains(user))
+                {
+                    nextUserList.Add(user);
+                }
             }
+
+            // 重新按照 nextUser 的顺序拼接成字符串
+            nextUser = string.Join(";", nextUserList);
         }
 
-        // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
-        var nextUser = string.Join(";", signUsers);
 
-        // 如果 nextUser 為空，則返回空字符串
+        //if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+        //{
+        //    signUsers.Clear();
+        //    var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        //    var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+        //    signUsers.Add(ceoUser);
+        //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
+        //    {
+        //        signUsers.Add(chairmanUser);
+        //    }
+        //}
+
+        //// 先将 signUsers 和 nextUser 中的用户分开为列表
+        //var signUsersList = signUsers;
+        //var nextUserList = nextUser.Split(';').ToList();
+
+        //// 去重：只将 signUsers 中不在 nextUserList 中的用户添加进去
+        //foreach (var user in signUsersList)
+        //{
+        //    if (!nextUserList.Contains(user))
+        //    {
+        //        nextUserList.Add(user);
+        //    }
+        //}
+
+        //// 重新按照 nextUser 的顺序拼接成字符串
+        //nextUser = string.Join(";", nextUserList);
+
+        //nextUser = string.Join(";", signUsers);
+
+
+
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
-        // 返回包含所有使用者的字符串
         return nextUser;
     }
+
+
+    //public string GetAllUsersInStationC(Form094Data formData)
+    //{
+    //    // EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
+    //    int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
+    //    // 取得指定角色 "GroupChairman" 的使用者
+    //    var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+    //    // 判斷是否跨公司
+    //    var isCross = IsCrossCo(formData);
+
+    //    // 建立一個包含指定角色 "CEO" 使用者的列表
+    //    var signUsers = new List<string>
+    //    {
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    //    };
+
+    //    // 如果 Cocode 不是 "J10"，則加入 "Chairman"
+    //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //    {
+    //        signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
+    //    }
+
+    //    // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+    //    if (isCross || signUsers.Contains(gMan))
+    //    {
+    //        if (formData.FRM094.AnnounceRangeClassValue != "01"
+    //            && formData.FRM094.AnnounceRangeClassValue != null
+    //            || formData.FRM094.AnnounceRangeClass != "例行性公告"
+    //            || EIPAnnounceDept != "行政支援處"
+    //            || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+    //        {
+    //            signUsers.Add(gMan);
+    //        }
+    //    }
+
+    //    // 如果 EIPAnnounceDeptValue == 10 或 RoutineAnnounceDeptno == "0"，清空 signUsers 並重新添加 CEO 和 Chairman
+    //    if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+    //    {
+    //        signUsers.Clear();
+    //        var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+    //        var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+    //        signUsers.Add(ceoUser);
+    //        if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //        {
+    //            signUsers.Add(chairmanUser);
+    //        }
+    //    }
+
+    //    // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
+    //    var nextUser = string.Join(";", signUsers);
+
+    //    // 如果 nextUser 為空，則返回空字符串
+    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+    //    // 返回包含所有使用者的字符串
+    //    return nextUser;
+    //}
 
 
 
