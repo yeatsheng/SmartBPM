@@ -792,7 +792,7 @@
                 NoTradingPatternValue: "<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>",               
                 NoESGValue: "<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>",
                 NoESGAValue: "<%= PageLangs.Get("eform175_validate_NoESGAValue","公開永續報告書網址為必填！") %>",
-                NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBalue","導入企業社會責任網址為必填！") %>",
+                NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBValue","導入企業社會責任網址為必填！") %>",
          };
         </script>
     </form>

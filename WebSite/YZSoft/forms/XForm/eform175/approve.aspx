@@ -866,7 +866,7 @@
                NoTradingPatternValue: "<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>",               
                NoESGValue: "<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>",
                NoESGAValue: "<%= PageLangs.Get("eform175_validate_NoESGAValue","公開永續報告書網址為必填！") %>",
-               NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBalue","導入企業社會責任網址為必填！") %>",
+               NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBValue","導入企業社會責任網址為必填！") %>",
                NoEvalMemoValue: "<%= PageLangs.Get("eform175_validate_NoEvalMemoValue","評估說明為必填！") %>",
                NoDocIDsValue: "<%= PageLangs.Get("eform175_validate_NoDocIDsValue","補充評估文件為必填！") %>",
                NoEvalOptionValue: "<%= PageLangs.Get("eform175_validate_NoEvalOptionValue","業務單位補充作業為必填！") %>",
