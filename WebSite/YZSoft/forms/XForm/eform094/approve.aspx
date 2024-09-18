@@ -13,6 +13,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform094/UcHint.ascx" TagPrefix="uc3" TagName="UcHint" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -52,7 +53,7 @@
         lblEIPAnnounceTopic.XDataBind = lblEIPAnnounceTopic.GetBPMBindingString(masterTable);
 
         //內容
-        lblEIPAnnounceContent.XDataBind = lblEIPAnnounceContent.GetBPMBindingString(masterTable);
+        uctEIPAnnounceContent.XDataBind = uctEIPAnnounceContent.GetBPMBindingString(masterTable);
 
         //網頁連結
         lblEIPAnnounceLinkURL.XDataBind = lblEIPAnnounceLinkURL.GetBPMBindingString(masterTable);
@@ -71,7 +72,7 @@
         //主旨
         lblEmailAnnounceTopic.XDataBind = lblEmailAnnounceTopic.GetBPMBindingString(masterTable);
         //內容
-        lblEmailAnnounceContent.XDataBind = lblEmailAnnounceContent.GetBPMBindingString(masterTable);
+        uctEmailAnnounceContent.XDataBind = uctEmailAnnounceContent.GetBPMBindingString(masterTable);
 
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
@@ -155,7 +156,8 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>--%>
+                            <uc3:ucHtmlText ID="uctEmailAnnounceContent" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder" id="divEIP" style="display: none;">
@@ -196,7 +198,8 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>--%>
+                            <uc3:ucHtmlText ID="uctEIPAnnounceContent" runat="server" />
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
