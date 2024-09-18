@@ -31,7 +31,7 @@
         lblTradePatternOptionTitle.InnerText = PageLangs.Get("eform175_TradePatternOption", "交易模式");
         lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_TradeOnceOption", "一般性交易");
         lblSalesTitle.InnerText = PageLangs.Get("eform175_SalesEmpno", "負責業務");
-        rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試");
+        rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試(sample)");
         rdoProdDvptStatus2.Text = PageLangs.Get("eform175_VerificationPassed", "驗證通過，正式交易");
         rdoTradePatternOption1.Text = PageLangs.Get("eform175_CurrentProduct", "現品");
         rdoTradePatternOption2.Text = PageLangs.Get("eform175_Commission", "佣金");
@@ -266,7 +266,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240820"></script>
+    <script src="../../scripts/eForm/eform175.js?20240918"></script>
 </head>
 <body>
     <form runat="server">
@@ -506,18 +506,18 @@
                                         <tr class="bg-white">
                                             <td>
                                                 <div class="col-12 tr-box AlignL">
-                                                    <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" />
+                                                    <input type="checkbox" id="chkESG1" name="chkDocIDsItem" value="1" onchange="ESG_Check(this)" />
                                                     <label for="chkESG1" id="chkESGItem1" runat="server"></label>
-                                                    <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                                    <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'" /><br />
                                                 </div>
                                             </td>
                                         </tr>
                                         <tr class="bg-white">
                                             <td>
                                                 <div class="col-12 tr-box AlignL">
-                                                    <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" />
+                                                    <input type="checkbox" id="chkESG2" name="chkDocIDsItem" value="2" onchange="ESG_Check(this)" />
                                                     <label for="chkESG2" id="chkESGItem2" runat="server"></label>
-                                                    <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                                    <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName == '開始'"/><br />
                                                 </div>
                                             </td>
                                         </tr>
@@ -791,6 +791,8 @@
                 NoTargetCustomersValue: "<%= PageLangs.Get("eform175_validate_NoTargetCustomersValue","預定客戶為必填！") %>",
                 NoTradingPatternValue: "<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>",               
                 NoESGValue: "<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>",
+                NoESGAValue: "<%= PageLangs.Get("eform175_validate_NoESGAValue","公開永續報告書網址為必填！") %>",
+                NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBalue","導入企業社會責任網址為必填！") %>",
          };
         </script>
     </form>

@@ -34,7 +34,7 @@
         lblTradePatternOptionTitle.InnerText = PageLangs.Get("eform175_TradePatternOption", "交易模式");
         lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_TradeOnceOption", "一般性交易");
         lblSalesTitle.InnerText = PageLangs.Get("eform175_SalesEmpno", "負責業務");
-        rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試");
+        rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試(sample)");
         rdoProdDvptStatus2.Text = PageLangs.Get("eform175_VerificationPassed", "驗證通過，正式交易");
         rdoTradePatternOption1.Text = PageLangs.Get("eform175_CurrentProduct", "現品");
         rdoTradePatternOption2.Text = PageLangs.Get("eform175_Commission", "佣金");
@@ -103,15 +103,7 @@
         //資料綁定
         #region 階段1(發起人)
         //--評鑑類型
-        ddlEvalCate.XDataBind = ddlEvalCate.GetBPMBindingString(masterTable);
-        txtEvalCateName.XDataBind = txtEvalCateName.GetBPMBindingString(masterTable);
-        ddlEvalCate.Items.Add(new ListItem("", ""));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate1", "新供應商，導入新產品"),"1"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate2", "既有供應商，導入新產品"),"2"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate3", "既有產品類別，導入新供應商"),"3"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate5", "供應商停用後再重新啟用"),"5"));
-        ddlEvalCate.Items.Add(new ListItem(PageLangs.Get("eform175_Eval_Cate6", "既有供應商新增交易據點(子公司,關係企業…)"),"6"));
-
+        lblEvalCateName.XDataBind = lblEvalCateName.GetBPMBindingString(masterTable);
 
         //--產品開發現況
         hidProdDvptStatus.XDataBind = hidProdDvptStatus.GetBPMBindingString(masterTable);
@@ -126,7 +118,7 @@
         hidSalesEmpno.XDataBind = hidSalesEmpno.GetBPMBindingString(masterTable);
         hidSalesDeptno.XDataBind = hidSalesDeptno.GetBPMBindingString(masterTable);
         #endregion
-       
+
         #region 階段2
         //--供應商名稱
         txtSupplierName.XDataBind = txtSupplierName.GetBPMBindingString(masterTable);
@@ -161,7 +153,7 @@
         //uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
         //--ESG永續作業
         hidESGIDText.XDataBind = hidESGIDText.GetBPMBindingString(masterTable);
-        
+
         uctTradingPattern.XDataBind = uctTradingPattern.GetBPMBindingString(masterTable);
         #endregion
 
@@ -237,13 +229,17 @@
         ChkBind(srv);//補充評估文件資料綁定
 
 
-        if (Station=="B")
+        if(Station.Equals("B"))
         {
             CountryBind(srv);//所在地國家資料綁定autoComplete
         }
         if (Station!="A" && Station!="B" && Station!="C" && Station!="D")
         {
             ucSelectCoSign2.ReadOnly = true;
+        }
+        if (Station.Equals("A") || Station.Equals("B")|| Station.Equals("D")|| Station.Equals("E")|| Station.Equals("K")|| Station.Equals("G")|| Station.Equals("H"))
+        {
+            uceFormFileUpload.ReadOnly = false;
         }
         if (Request["pid"] == null)
         {
@@ -294,7 +290,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20240820"></script>
+     <script src="../../scripts/eForm/eform175.js?20240918"></script>
 </head>
 <body>
     <form runat="server">
@@ -326,10 +322,8 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="w100-btn" style="margin: 1% 0 1% 0">
-                                <aspxform:XDropDownList ID="ddlEvalCate" runat="server" CssClass="w-75" />
-                            </div>
-                            <aspxform:XTextBox ID="txtEvalCateName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                           
+                                 <aspxform:XLabel ID="lblEvalCateName" runat="server"></aspxform:XLabel>
+                            </div>                                                 
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -559,18 +553,18 @@
                                   <tr class="bg-white">
                                       <td>
                                            <div class="col-12 tr-box AlignL">
-                                           <input type="checkbox" id="chkESG1" name="chkESGItem" value="1" />
+                                           <input type="checkbox" id="chkESG1" name="chkESGItem" value="1" onchange="ESG_Check(this)"/>
                                            <label for="chkESG1" id="chkESGItem1" runat="server"></label>
-                                           <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                           <aspxform:XTextBox ID="txtESGItem1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName != '開始'"/><br />
                                             </div>
                                       </td>
                                   </tr>
                                  <tr class="bg-white">
                                      <td>
                                           <div class="col-12 tr-box AlignL">
-                                           <input type="checkbox" id="chkESG2" name="chkESGItem" value="2" />
+                                           <input type="checkbox" id="chkESG2" name="chkESGItem" value="2" onchange="ESG_Check(this)"/>
                                            <label for="chkESG2" id="chkESGItem2" runat="server"></label>
-                                           <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" /><br />
+                                           <aspxform:XTextBox ID="txtESGItem2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" DisableExpress="Global.StepName != '開始'"/><br />
                                            </div>
                                      </td>
                                  </tr>
@@ -851,6 +845,13 @@
                 //退件前觸發事件
                 return RecedValidation(data);
             };
+        TOPCO.FnAttachmentsReady = function () {
+                var bpStation = $("#hidBpStation").val();
+
+            if (bpStation == 'A' || bpStation == 'B' || bpStation == 'D' || bpStation == 'E' || bpStation == 'K' || bpStation == 'G' || bpStation == 'H') {
+                    TOPCO.showAllAttachDel(false);
+                }
+            };  
             
            validateMsg = {
                NoSupplierNameValue: "<%= PageLangs.Get("eform175_validate_NoSupplierNameValue","供應商名稱為必填！") %>",
@@ -864,6 +865,8 @@
                NoTargetCustomersValue: "<%= PageLangs.Get("eform175_validate_NoTargetCustomersValue","預定客戶為必填！") %>",
                NoTradingPatternValue: "<%= PageLangs.Get("eform175_validate_NoTradingPatternValue","交易流程為必填！") %>",               
                NoESGValue: "<%= PageLangs.Get("eform175_validate_NoESGValue","ESG永續作業擇一提供即可為必填！") %>",
+               NoESGAValue: "<%= PageLangs.Get("eform175_validate_NoESGAValue","公開永續報告書網址為必填！") %>",
+               NoESGBValue: "<%= PageLangs.Get("eform175_validate_NoESGBalue","導入企業社會責任網址為必填！") %>",
                NoEvalMemoValue: "<%= PageLangs.Get("eform175_validate_NoEvalMemoValue","評估說明為必填！") %>",
                NoDocIDsValue: "<%= PageLangs.Get("eform175_validate_NoDocIDsValue","補充評估文件為必填！") %>",
                NoEvalOptionValue: "<%= PageLangs.Get("eform175_validate_NoEvalOptionValue","業務單位補充作業為必填！") %>",
