@@ -1167,13 +1167,13 @@ public class FRM036Service
     /// 取得新的日報工作計畫序號
     /// </summary>
     /// <returns>工作計畫序號資料</returns>
-    public string GetPlanNo()
+    public decimal GetPlanNo()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             var sql = string.Format(@"select seq_tjp_master.nextval as next from dual");
             var result = ee.ExecuteScalar(sql);
-            return result != null ? result.ToString() : string.Empty;
+            return result != null ? Convert.ToDecimal(result) : 0;
         }
     }
     /// <summary>
@@ -1242,7 +1242,7 @@ public class FRM036Service
                 plan_desc_c = formData.FRM036.Remark,
                 plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
                 plan_date2 = plan_date2,
-                sopno = "51",
+                sopno = 51,
                 plan_sub = GetXMLPlan(),
                 xuser = "SYSTEM",
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
@@ -1257,8 +1257,8 @@ public class FRM036Service
                 pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
                 plan_sub_1 = "",
                 plan_sub_2 = "",
-                NO = "1",
-                PLAN_HR = "0",
+                NO = 1,
+                PLAN_HR = 0,
                 WORK_SDATE = "",
                 WORK_EDATE = "",
                 WORK_ID = workid,
@@ -1282,7 +1282,7 @@ public class FRM036Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public bool InsertPlanParter(Form036Data formData, UserInfoModel loginUser, string planno, decimal workid)
+    public bool InsertPlanParter(Form036Data formData, UserInfoModel loginUser, decimal planno, decimal workid)
     {
         var receiveempno = formData.FRM036.ReceiveEmpNo;
         string[] sArray = receiveempno.Split(';');
@@ -1329,7 +1329,7 @@ public class FRM036Service
     /// 插入工作計畫明細資料表
     /// </summary>
     /// <returns></returns> 
-    public bool InsertPlanDetail(string planno, decimal workid)
+    public bool InsertPlanDetail(decimal planno, decimal workid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
@@ -1341,7 +1341,7 @@ public class FRM036Service
                 ee.Execute(sql, new
                 {
                     PLANNO = planno,
-                    SOPNO = "51",
+                    SOPNO = 51,
                     SOP_CODE = d1.NAME,
                     WORK_ID = workid
                 });
