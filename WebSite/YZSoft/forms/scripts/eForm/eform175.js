@@ -547,7 +547,6 @@ function ShowStage1(Case) {
   
 }
 function ShowStage2(Case) {
-
     //讀取 ESG永續作業 設定
    
 
@@ -558,7 +557,7 @@ function ShowStage2(Case) {
         $("input[name='chkESGItem']").attr('disabled', true);
         $("#txtESGItem1 input").attr('disabled', true);
         $("#txtESGItem2 input").attr('disabled', true);
-        //ReadTSG(false);
+        ReadTSG(false);
     }
     else {//>=B
 

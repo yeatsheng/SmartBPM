@@ -103,6 +103,7 @@
         //資料綁定
         #region 階段1(發起人)
         //--評鑑類型
+        hidEvalCate.XDataBind = hidEvalCate.GetBPMBindingString(masterTable);
         lblEvalCateName.XDataBind = lblEvalCateName.GetBPMBindingString(masterTable);
 
         //--產品開發現況
@@ -290,7 +291,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20240918"></script>
+     <script src="../../scripts/eForm/eform175.js?20240919"></script>
 </head>
 <body>
     <form runat="server">
@@ -795,6 +796,7 @@
                     <aspxform:XTextBox ID="hidBusinessType2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                      <aspxform:XTextBox ID="hidEvalCate" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
                       <input type="hidden" id="hidBpStation" runat="server">
                     <div class="mt-4">
