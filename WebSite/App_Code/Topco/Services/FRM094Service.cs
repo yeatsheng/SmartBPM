@@ -133,22 +133,50 @@ public class FRM094Service
         }
         else
         {
-            // 先將 signUsers 和 nextUser 中的人員分開為列表
-            var signUsersList = signUsers;
-            var nextUserList = nextUser.Split(';').ToList();
+            //// 先將 signUsers 和 nextUser 中的人員分開為列表
+            //var signUsersList = signUsers;
+            //var nextUserList = nextUser.Split(';').ToList();
 
-            // 去重複：只將 signUsers 中不在 nextUserList 中的人員加進去
-            foreach (var user in signUsersList)
-            {
-                if (!nextUserList.Contains(user))
-                {
-                    nextUserList.Add(user);
-                }
-            }
+            //// 去重複：只將 signUsers 中不在 nextUserList 中的人員加進去
+            //foreach (var user in signUsersList)
+            //{
+            //    if (!nextUserList.Contains(user))
+            //    {
+            //        nextUserList.Add(user);
+            //    }
+            //}
 
-            // 重新按照 nextUser 的顺序拼接成字符串
-            nextUser = string.Join(";", nextUserList);
+            //// 重新按照 nextUser 的顺序拼接成字符串
+            //nextUser = string.Join(";", nextUserList);
         }
+
+        // 去除 GetAllUsersInStationA 中出現過的使用者
+        var usersInStationA = GetAllUsersInStationA(formData);
+        if (!string.IsNullOrEmpty(usersInStationA))
+        {
+            var usersAList = usersInStationA.Split(';').ToList();
+            nextUser = string.Join(";", nextUser.Split(';').Where(u => !usersAList.Contains(u)));
+        }
+
+        // 確保 "CEO", "Chairman", "GroupChairman" 按順序存在於 nextUser 中
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var supers0NO6 = "00006";
+        var orderedUsers = new List<string>();
+
+        // 按照順序添加已存在的使用者
+        if (nextUser.Contains(ceo)) orderedUsers.Add(ceo);
+        if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
+        if (nextUser.Contains(groupChairman)) orderedUsers.Add(groupChairman);
+
+        // 將 orderedUsers 與剩餘的使用者拼接在一起
+        var remainingUsers = nextUser.Split(';').Where(u => !orderedUsers.Contains(u)).ToList();
+        orderedUsers.AddRange(remainingUsers);
+
+        nextUser = string.Join(";", orderedUsers);
+
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
