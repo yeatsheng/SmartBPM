@@ -52,9 +52,9 @@ public class FRM094Service
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
         };
 
-        //表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
-        if (formData.APP_EFORM_COMMON.Cocode != "M"
-            && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
+        ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
+        //if (formData.APP_EFORM_COMMON.Cocode != "M"
+        //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
@@ -149,40 +149,6 @@ public class FRM094Service
             // 重新按照 nextUser 的顺序拼接成字符串
             nextUser = string.Join(";", nextUserList);
         }
-
-
-        //if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
-        //{
-        //    signUsers.Clear();
-        //    var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
-        //    var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-
-        //    signUsers.Add(ceoUser);
-        //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
-        //    {
-        //        signUsers.Add(chairmanUser);
-        //    }
-        //}
-
-        //// 先将 signUsers 和 nextUser 中的用户分开为列表
-        //var signUsersList = signUsers;
-        //var nextUserList = nextUser.Split(';').ToList();
-
-        //// 去重：只将 signUsers 中不在 nextUserList 中的用户添加进去
-        //foreach (var user in signUsersList)
-        //{
-        //    if (!nextUserList.Contains(user))
-        //    {
-        //        nextUserList.Add(user);
-        //    }
-        //}
-
-        //// 重新按照 nextUser 的顺序拼接成字符串
-        //nextUser = string.Join(";", nextUserList);
-
-        //nextUser = string.Join(";", signUsers);
-
-
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 

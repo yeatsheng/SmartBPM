@@ -61,7 +61,7 @@ public class eForm094 : YZServiceHandler
 
         result.MailTo = _frmSrv.GetMailToAddrs(formData);
 
-        if (bpStation == "B")//
+        if (bpStation == "B")//B
         {
             var toCNTAnnounce = new List<string> { "01", "03" };
             var cntid = -1;

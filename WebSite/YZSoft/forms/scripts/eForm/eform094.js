@@ -312,10 +312,12 @@ function doTransaction(data) {
     
     return true;
 }
+
 function ApproveTransaction(data) {
 
     TOPCO.tempData = data;
-
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
     var bpStation = $("#hidBpStation").val();
     if (bpStation == "B") {
         //提示訊息
