@@ -318,6 +318,9 @@ function ApproveTransaction(data) {
     TOPCO.tempData = data;
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
+    if (resultData == null) {
+        return false;
+    }
     var bpStation = $("#hidBpStation").val();
     if (bpStation == "B") {
         //提示訊息
@@ -336,6 +339,25 @@ function ApproveTransaction(data) {
         } else {
             // 這裡可以加入當 result 為 false 時的其他邏輯處理
         }
+    }
+
+
+    //將要寫入的資料補充進去
+    TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
+    TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
+
+    debugger;
+    var titleFolio = valueText["titleFolioText"];
+    var frm094 = data['FormData']['FRM094'];
+    if (frm094['EIPAnnounceDateS'] != "") {
+        var dateOnly = frm094['EIPAnnounceDateS'].split(' ')[0];
+        var newtitle = titleFolio + "（" + dateOnly + "）";
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', newtitle);
+    }
+    else {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
     }
 
     return true;
