@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform116/UcAtcReceriver.ascx" TagPrefix="uc3" TagName="UcAtcReceriver" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -32,24 +33,32 @@
         lblNodata.Text=PageLangs.Get("eform163_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
         lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
-        
+
 
         atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
         atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
         atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
         atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
-
-
-      //  QuitUserBind(srv);
-      //  PointSendUserBind(srv);
+        tableD1.SetGridAttr(d1Table);
+        lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
+        lblAsdesc.XDataBind = lblAsdesc.GetBPMBindingString(d1Table);
+        lblCoabbv.XDataBind = lblCoabbv.GetBPMBindingString(d1Table);
+        lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
+        lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
+        lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
+        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
+        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+        QuitUserBind(srv);
+        PointSendUserBind(srv);
+         UcAtcReceriver.DataBind();
     }
     /// <summary>
     /// 資料繫結
     /// </summary>
     private void QuitUserBind(FRM116Service srv)
     {
-       // atcQuitUser.DataSource = srv.GetApplyEmpno();
+        atcQuitUser.DataSource = srv.GetcQuitUser();
         atcQuitUser.DataBind();
     }
     /// <summary>
@@ -57,8 +66,10 @@
     /// </summary>
     private void PointSendUserBind(FRM116Service srv)
     {
-      //  atcPointSendUser.DataSource = srv.GetApplyEmpno();
+        atcPointSendUser.DataSource = srv.GetPointSendUser();
         atcPointSendUser.DataBind();
+        //atcReceriver.DataSource = srv.GetPointSendUser();
+        //atcReceriver.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -95,9 +106,12 @@
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <div class="col-4 BPMelementA">
-                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                      <Columns>
-                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                      </Columns>
                                  </cc1:AutoComplete>
                              </div>
@@ -105,17 +119,17 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblPointSendUserTitle" runat="server" />
-
                         </div>
                         <div class="col-10  ContentA AlignL">
                            <div class="col-4 BPMelementA">
 
-                                 <cc1:AutoComplete ID="atcPointSendUser" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                                 <cc1:AutoComplete ID="atcPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                      <Columns>
-                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="工號" Width="100px" />
-                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                      </Columns>
                                  </cc1:AutoComplete>
 
@@ -139,7 +153,7 @@
                                      <td class="TBborder align-middle col-1">
                                          <aspxform:XLabel ID="lblAsnoTitle" runat="server"></aspxform:XLabel>
                                      </td>
-                                     <td class="TBborder align-middle col-3">
+                                     <td class="TBborder align-middle col-2">
                                          <aspxform:XLabel ID="lblAsdescTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                       <td class="TBborder align-middle col-1">
@@ -154,7 +168,7 @@
                                       <td class="TBborder align-middle col-1">
                                          <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
                                      </td>
-                                      <td class="TBborder align-middle col-1">
+                                      <td class="TBborder align-middle col-2">
                                          <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                  </tr>
@@ -169,7 +183,7 @@
                                      <td class="TBborder col-1">
                                          <aspxform:XLabel ID="lblAsno" runat="server"></aspxform:XLabel>
                                      </td>
-                                     <td class="align-middle TBborder col-3">
+                                     <td class="align-middle TBborder col-2">
                                           <aspxform:XLabel ID="lblAsdesc" runat="server"></aspxform:XLabel>
                                         
                                      </td>
@@ -185,13 +199,16 @@
                                       <td class="align-middle TBborder col-1">
                                            <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>                                       
                                      </td>
-                                     <td name="Item" class="TBborder col-1">
-                                         <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec">
+                                     <td class="TBborder col-2">
+                                           <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriver" />
+                                        <%-- <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                               <Columns>
-                                                  <cc1:AutoCompleteColumn BaseFieldName="empno" Title="工號" Width="100px" />
-                                                  <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="中文姓名" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                               </Columns>
-                                          </cc1:AutoComplete>
+                                          </cc1:AutoComplete>--%>
                    
                                      </td>
                                  </tr>

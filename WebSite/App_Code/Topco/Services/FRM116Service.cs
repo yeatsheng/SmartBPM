@@ -115,16 +115,17 @@ public class FRM116Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public DataTable GetEvalCate(string cocode)
+    public DataTable GetcQuitUser()
     {
         DataTable dt = new DataTable();
-        DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sqlParams = new { CoCode = cocode, Time = now.ToString("yyyy-MM-dd HH:mm:ss") };
-            var sql = string.Format(@"select * from FRM195_R1 where CoCode=@CoCode and @Time >= StartDate and EndDate is null order by SortNo
-                        ");
-            dt = ee.ExecuteDataTable(sql, sqlParams);
+            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,empno || ' ' || empnamec as acText
+                                    from dcd003$master a,dcd002$master b
+                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.cocode 
+                                    in (Select c.cocode from dcd001$master c where c.eip_active = 'Y' and c.cocode not in ('C','I'))
+                                    order by empno");
+            dt = ee.ExecuteDataTable(sql);
         }
 
         return dt;
@@ -135,68 +136,20 @@ public class FRM116Service
     /// </summary>
     /// <param></param>
     /// <returns></returns>
-    public DataTable GetAssignEmpNo()
+    public DataTable GetPointSendUser()
     {
         DataTable dt = new DataTable();
-        DataTable dtTemp = new DataTable();
-        DataTable dt195R2 = new DataTable();
-        DataTable dtDtpt = new DataTable();
-        DataTable dtEmpno= new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-        {
-            var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo FROM FRM195_R2 WHERE CoCode in (SELECT DISTINCT CoCode FROM FRM195_R2 WHERE XStatus='Y' and EmpNo is null)");
-            dtDtpt = ee.ExecuteDataTable(sql);
-            sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM FRM195_R2 WHERE XStatus='Y' and EmpNo is not null");
-            dtEmpno = ee.ExecuteDataTable(sql);
-        }
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var SQLTemp = "";
-            var SQLTemp_1 = "";
-            var SQLTemp_2 = "";
-            var SQL = "";
-            if (dtDtpt.Rows.Count > 0)
-            {
-                bool bFirst = false;
-                foreach (DataRow row in dtDtpt.Rows)
-                {
-                    if (bFirst)
-                    {
-                        SQLTemp_1 += ",";
-                    }
-                    SQLTemp_1 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "')";
-                    bFirst = true;
-                }
-                SQLTemp_1 = "(a.cocode, a.deptno) IN (" + SQLTemp_1 + ")";
-                SQLTemp = SQLTemp_1;
-            }
-            if (dtEmpno.Rows.Count > 0)
-            {              
-                bool bFirst = false;
-                foreach (DataRow row in dtEmpno.Rows)
-                {
-                    if (bFirst)
-                    {
-                        SQLTemp_2 += ",";
-                    }
-                    SQLTemp_2 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
-                    bFirst = true;
-                }
-                SQLTemp_2 = "(a.cocode, a.deptno,a.empno) IN (" + SQLTemp_2 + ")";
-                SQLTemp = SQLTemp_2;
-            }
-            if(SQLTemp_1!="" && SQLTemp_2!="")
-            {
-                SQLTemp = SQLTemp_1 + " or " + SQLTemp_2;
-            }
-           
-            SQL = string.Format(@"select distinct a.cocode,a.empno, a.empnamec
-                                    from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-                                    where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-                                    and ({0}) ORDER BY empno", SQLTemp);
-            dtTemp = ee.ExecuteDataTable(SQL);
-            dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
+            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,empno || ' ' || empnamec as acText
+                                    from dcd003$master a,dcd002$master b
+                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.cocode 
+                                    in (Select c.cocode from dcd001$master c where c.eip_active = 'Y' and c.cocode not in ('C','I'))
+                                    and quitdate is null
+                                    order by empno
+                                    ");
+            dt = ee.ExecuteDataTable(sql);
         }
 
         return dt;
