@@ -155,4 +155,22 @@ public class FRM116Service
         return dt;
     }
 
+    public DataTable GetAssets(string empno,string empname)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,empno || ' ' || empnamec as acText
+                                    from dcd003$master a,dcd002$master b
+                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.cocode 
+                                    in (Select c.cocode from dcd001$master c where c.eip_active = 'Y' and c.cocode not in ('C','I'))
+                                    and quitdate is null
+                                    order by empno
+                                    ");
+            dt = ee.ExecuteDataTable(sql);
+        }
+
+        return dt;
+    }
+
 }

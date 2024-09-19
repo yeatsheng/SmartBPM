@@ -63,4 +63,13 @@ public class eForm116 : YZServiceHandler
 
         return result;
     }
+     public object Assets(HttpContext context)
+ {
+     var yzReq = new YZRequest(context);
+     //var formData = yzReq.GetFromPostData<Form116Data>();
+     var result = new FRM116DestinationUser();
+     result.DestinationFinish=_frmSrv.GetAssets(yzReq.GetString("EMPNO").ToString(),yzReq.GetString("EMPNAMEC").ToString());
+
+     return result;
+ }
 }

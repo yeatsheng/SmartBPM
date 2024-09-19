@@ -237,3 +237,44 @@ function ApproveShowUI() {
     }
 }
 
+function atcReceriverValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+    debugger;
+    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
+    if (row != null) {
+        $($this).parent().parent().find('#hidReceriver input').val(row.EMPNO);
+        $($this).parent().parent().find('#hidReceriverName input').val(row.EMPNAMEC);
+        //$($this).parent().parent().find('#txtKeepUserInfo input').val(row.EMPNO + ' ' + row.EMPNAMEC);
+    } else {
+        $($this).parent().parent().find('#hidReceriver input').val('');
+        $($this).parent().parent().find('#hidReceriverName input').val('');
+    }
+    //UIChange();
+}
+function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
+    //if (resultData.DestinationFinish == "") {
+    //    return false;
+    //}
+    return true;
+    //var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
+    //if (row != null) {
+    //    $($this).parent().parent().find('#hidReceriver input').val(row.EMPNO);
+    //    $($this).parent().parent().find('#hidReceriverName input').val(row.EMPNAMEC);
+    //    //$($this).parent().parent().find('#txtKeepUserInfo input').val(row.EMPNO + ' ' + row.EMPNAMEC);
+    //} else {
+    //    $($this).parent().parent().find('#hidReceriver input').val('');
+    //    $($this).parent().parent().find('#hidReceriverName input').val('');
+    //}
+    //UIChange();
+}
+function initD1AutoComplete() {
+    debugger;
+   // var $tr = $('#tableD1').find('tr #lblAsNoTitle:eq(0)').parent().parent().parent();
+    var $table = $('#tableD1').find('div#divTest table');
+    var rowd1num = $('#tableD1').parent().find('#gnoD1 span').html();
+    var realId = TOPCO.resetAutoComplete($table, rowd1num);
+
+}
+
+

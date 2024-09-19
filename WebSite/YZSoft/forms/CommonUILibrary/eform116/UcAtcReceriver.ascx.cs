@@ -23,19 +23,11 @@ public partial class YZSoft_forms_CommonUILibrary_eform116_UcAtcReceriver : Base
     protected void Page_Load(object sender, EventArgs e)
     {
         initControlData();
-
-        //foreach (AutoCompleteColumn column in atcReceriver.Columns)
-        //{
-        //    column.Title = PageLangs.Get(string.Format("eform116_Receriver_{0}", column.BaseFieldName), column.Title);
-        //}
     }
 
     private void initControlData()
     {
-        //var masterTable = "FRM116";
-        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: masterTable, colName: "ReceriverName");
-        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: masterTable, colName: "Receriver");
-        atcReceriver.DataSource = _srv.GetPointSendUser();
-        atcReceriver.DataBind();
+        atcReceriverUser.DataSource = _srv.GetPointSendUser();
+        atcReceriverUser.DataBind();
     }
 }

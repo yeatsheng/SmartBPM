@@ -11,7 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
-<%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform116/UcAtcReceriver.ascx" TagPrefix="uc3" TagName="UcAtcReceriver" %>
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -47,11 +47,11 @@
         lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
         lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
-        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
-        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+        atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
+        atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
         QuitUserBind(srv);
         PointSendUserBind(srv);
-         UcAtcReceriver.DataBind();
+        // UcAtcReceriverInfo.DataBind();
     }
     /// <summary>
     /// 資料繫結
@@ -68,8 +68,8 @@
     {
         atcPointSendUser.DataSource = srv.GetPointSendUser();
         atcPointSendUser.DataBind();
-        //atcReceriver.DataSource = srv.GetPointSendUser();
-        //atcReceriver.DataBind();
+        atcReceriver.DataSource = srv.GetPointSendUser();
+        atcReceriver.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -85,7 +85,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240117"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013132372333"></script>
 </head>
 <body>
     <form runat="server">
@@ -106,7 +106,7 @@
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <div class="col-4 BPMelementA">
-                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
+                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcQuitUserValueChange">
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -174,7 +174,7 @@
                                  </tr>
                              </thead>
                              <tbody>
-                                 <tr id="rowD1" class="bg-white text-center">
+                                 <tr id="rowD1" class="bg-white text-center" style="display:none;">
                                      <td class="Tb-middle TBborder">
                                          <div>
                                              <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>
@@ -199,16 +199,21 @@
                                       <td class="align-middle TBborder col-1">
                                            <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>                                       
                                      </td>
-                                     <td class="TBborder col-2">
-                                           <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriver" />
-                                        <%-- <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
-                                              <Columns>
-                                                <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
-                                                <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
-                                              </Columns>
-                                          </cc1:AutoComplete>--%>
+                                     <td name="D1Item" class="TBborder col-2">
+                                         <div id="divTest">
+                                               <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverValueChange">
+                                                       <Columns>
+                                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
+                                                       </Columns>
+                                                   </cc1:AutoComplete>
+                                         <%--  <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriverInfo" />--%>
+                                             </div>
+                                           <aspxform:XTextBox ID="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                           <aspxform:XTextBox ID="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                       
                    
                                      </td>
                                  </tr>
@@ -216,7 +221,7 @@
 
                              </tbody>
                               <tfoot>
-                                 <tr class="bg-white text-center ">
+                                 <tr id="rowD1NoData" class="bg-white text-center ">
                                      <td id="AddD1Item" class="tg-0pky TBLastborder" colspan="8">
                                         <aspxform:XLabel ID="lblNodata" runat="server"></aspxform:XLabel>  
                                      </td>
@@ -259,8 +264,10 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            initD1AutoComplete();
         });
-    </script>
+           
+        </script>
     </form>
 </body>
 </html>
