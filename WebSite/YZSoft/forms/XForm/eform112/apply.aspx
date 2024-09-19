@@ -129,7 +129,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform112.js?20230411027"></script>
+    <script src="../../scripts/eForm/eform112.js?20240806001"></script>
 </head>
 <body>
     <form runat="server">
@@ -320,7 +320,7 @@
                 noToLocation: '<%= PageLangs.Get("eform112_validate_noToLocation","請選擇收信人所在地") %>',
                 checkrblMailSource: '<%= PageLangs.Get("eform112_validate_checkrblMailSource","郵件來源為內部，只能選擇公務車文件") %>',
                 checkrblMailSource2: '<%= PageLangs.Get("eform112_NOFromLocation","件數請填數值") %>',
-               
+                rblMailSourceValue: '<%= PageLangs.Get("eform112_MailSourcevalue","請選擇郵件來源") %>',
             };
         });
     </script>
