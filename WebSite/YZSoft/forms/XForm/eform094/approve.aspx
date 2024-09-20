@@ -18,6 +18,7 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var formData = GetFormData<Form094Data>();
         var masterTable = "FRM094";
         var d1Table = "FRM094_D1";
         var bpStation = GetBPstation();
@@ -28,9 +29,17 @@
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
+        if (formData.FRM094.AnnounceRangeValue == "02") {
+            divExcludeDept.Visible = false;
+        }
+
         //公告範圍
         lblAnnounceRange.XDataBind = lblAnnounceRange.GetBPMBindingString(masterTable);
         hidAnnounceRangeValue.XDataBind = hidAnnounceRangeValue.GetBPMBindingString(masterTable);
+        //hidAnnounceRange.Express = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
+
+        var val33 = hidAnnounceRangeValue.Text;
+
         //申請類型
         lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
         lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
@@ -42,7 +51,7 @@
         //公告類別
         lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
         hidEIPAnnounceClassValue.XDataBind = hidEIPAnnounceClassValue.GetBPMBindingString(masterTable);
-        
+
         //公告公司別
         hidEIPAnnounceCocodeList.XDataBind = hidEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
         hidEIPAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEIPAnnounceCocodeList.XDataBind);
@@ -101,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20240919001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240920001"></script>
 </head>
 <body>
     <form runat="server">
@@ -220,7 +229,7 @@
                             <a href="MailPreview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
                         </div>
                     </div>
-                    <div class="row TBborder mb-4">
+                    <div class="row TBborder mb-4" runat="server" id="divExcludeDept">
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>

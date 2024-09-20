@@ -1,4 +1,6 @@
 ﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
+
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
@@ -8,15 +10,43 @@
         lblAnnounceClassValue.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.AnnounceRangeClass : formdata.FRM094.EIPAnnounceClass;
         lblAnnouncePersion.Text = formdata.APP_EFORM_COMMON.ApplyEmpName;
         lblAnnounceTopic.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceTopic : formdata.FRM094.EIPAnnounceTopic;
-        lblAnnounceContent.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceContent : formdata.FRM094.EIPAnnounceContent;
+        //lblAnnounceContent.Text = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceContent : formdata.FRM094.EIPAnnounceContent;
+        var lblHtmlval = "";
+        if (formdata.FRM094.AnnounceRangeValue == "02")
+        {
+            lblHtmlval = formdata.FRM094.EmailAnnounceContent;
+        }
+        else
+        {
+            lblHtmlval = formdata.FRM094.EIPAnnounceContent;
+        }
 
+        lblAnnounceContent.Text = lblHtmlval.Replace("\n", "<br />").Replace("\r\n", "<br />");
+
+
+        // 使用 uc3 控制項中的 lblData 來顯示公告內容
+        //uctAnnounceContent.XDataBind = formdata.FRM094.AnnounceRangeValue == "02" ? formdata.FRM094.EmailAnnounceContent : formdata.FRM094.EIPAnnounceContent;
+        //uctAnnounceContent.ContentText = val22;
+
+
+        //if (!string.IsNullOrEmpty(formdata.FRM094.EIPAnnounceLinkURL))
+        //{
+        //    hlkAnnounceLinkURL.NavigateUrl = formdata.FRM094.EIPAnnounceLinkURL;
+        //    hlkAnnounceLinkURL.Visible = true;
+        //    lblAnnounceLinkURL.Visible = false;
+        //}
         if (!string.IsNullOrEmpty(formdata.FRM094.EIPAnnounceLinkURL))
         {
             hlkAnnounceLinkURL.NavigateUrl = formdata.FRM094.EIPAnnounceLinkURL;
+            hlkAnnounceLinkURL.Text = formdata.FRM094.EIPAnnounceLinkURL; // 顯示網址
             hlkAnnounceLinkURL.Visible = true;
             lblAnnounceLinkURL.Visible = false;
         }
-
+        else
+        {
+            hlkAnnounceLinkURL.Visible = false;
+            lblAnnounceLinkURL.Visible = true;
+        }
         if (formdata.FRM094.AnnounceRangeValue != "02")
         {
             var dateS = string.Empty;
@@ -42,6 +72,7 @@
 <head runat="server">
     <title><%= PageLangs.Get("eform094_FormName", "公告申請表") %></title>
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
+
 </head>
 <body>
     <form runat="server">
@@ -88,10 +119,12 @@
                                 <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                             </th>
                             <td style='width: 931px;'>
-                                <asp:Label ID="lblAnnounceContent" runat="server"></asp:Label>
+                                <asp:Label ID="lblAnnounceContent" runat="server" CssClass="pre-wrap"></asp:Label>
+                                <%--<uc3:ucHtmlText ID="uctAnnounceContent" runat="server" />--%>
                             </td>
                         </tr>
-                        <tr>
+  
+                        <%--<tr>
                             <th style='background-color: #f1f1f2; text-align: left; width: 93px;'>
                                 <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
                             </th>
@@ -99,7 +132,20 @@
                                 <asp:HyperLink ID="hlkAnnounceLinkURL" Target="_blank" runat="server" Visible="false"><%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %></asp:HyperLink>
                                 <asp:Label ID="lblAnnounceLinkURL" runat="server"><%= PageLangs.Get("eform094_label_Nothing","無") %></asp:Label>
                             </td>
+                        </tr>--%>
+
+                        <tr>
+                            <th style='background-color: #f1f1f2; text-align: left; width: 93px;'>
+                                <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
+                            </th>
+                            <td style='width: 931px;'>
+                                <asp:HyperLink ID="hlkAnnounceLinkURL" Target="_blank" runat="server" NavigateUrl='<%# Eval("AnnounceLinkURL") %>' Visible="true">
+                                    <%# Eval("AnnounceLinkURL") %>
+                                </asp:HyperLink>
+                                <asp:Label ID="lblAnnounceLinkURL" runat="server" Visible="false"><%= PageLangs.Get("eform094_label_Nothing","無") %></asp:Label>
+                            </td>
                         </tr>
+
                         <tr id="trAnnounceDate" runat="server" visible="false">
                             <th style='background-color: #ff7b0d; text-align: left; width: 93px;'>
                                 <%= PageLangs.Get("eform094_label_AnnounceDate","公告期限") %>

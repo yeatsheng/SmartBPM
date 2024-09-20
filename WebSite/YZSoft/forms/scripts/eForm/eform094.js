@@ -57,7 +57,7 @@
         var $cocodeOptions = $('#libEIPAnnounceCocodeList select').find('option');
         TOPCO.setFormValue('FRM094', 'EIPAnnounceCocodeList', $cocodeOptions.map((_, e) => e.value).get().join(','));
         $cocodeOptions.prop("selected", true);
-
+        debugger;
         TOPCO.setFormValue('FRM094', 'EIPAnnounceDept', $('#ddlEIPAnnounceDeptValue select option:selected').text());
         TOPCO.setFormValue('FRM094', 'EIPAnnounceClass', $('#ddlEIPAnnounceClassValue select option:selected').text());
 
@@ -124,6 +124,8 @@ function rangeValueChange(val, e, target) {
     var $divEIP = $('#divEIP');
     var $divExcludeDept = $('#divExcludeDept');
 
+    
+
     $divMail.hide();
     $divEIP.hide();
 
@@ -144,7 +146,6 @@ function rangeValueChange(val, e, target) {
             agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
             
             //$('#atcExcludeDept_txt_Text').val('');
-
             break;
         case "03":
             $divMail.show();
@@ -297,6 +298,11 @@ function doTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
+    //清空公告部門 ddlEIPAnnounceDeptValue
+    if (data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceDeptValue', "");
+    }
+
 
     debugger;
     var titleFolio = valueText["titleFolioText"];
@@ -347,18 +353,6 @@ function ApproveTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
-
-    debugger;
-    var titleFolio = valueText["titleFolioText"];
-    var frm094 = data['FormData']['FRM094'];
-    if (frm094['EIPAnnounceDateS'] != "") {
-        var dateOnly = frm094['EIPAnnounceDateS'].split(' ')[0];
-        var newtitle = titleFolio + "（" + dateOnly + "）";
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', newtitle);
-    }
-    else {
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
-    }
 
     return true;
 }

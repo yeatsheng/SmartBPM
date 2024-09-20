@@ -47,6 +47,7 @@ public class eForm094 : YZServiceHandler
                 break;
             case "E":
             case "C":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
             case "B":
