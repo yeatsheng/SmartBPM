@@ -22,42 +22,32 @@ public class FRM116Service
         _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
+   
     /// <summary>
-    /// 取得會簽人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationB(Form116Data formData)
-    {
-        var Cosign = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        List<string> Users = new List<string>();
-        if (!string.IsNullOrEmpty(Cosign))
-        {
-            Users = Cosign.Split(';').ToList();
-
-        }
-
-        var nextUser = string.Join(";", Users.ToArray());
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
-    }
-
-    /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 取得離職同仁及行政承辦的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form116Data formData)
     {
-        var bpChainId = "supers-6";
-        string coCode = formData.APP_EFORM_COMMON.Cocode;
-        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var Assest = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Assest"); //行政承辦
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        var nextUsers = formData.FRM116.QuitUser + ";" + Assest;
         return nextUsers;
+    }
+    /// <summary>
+    /// 取得會簽交接人的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationC(Form116Data formData)
+    {
+        var nextUser = string.Join(";", formData.FRM116_D1.Select(u => u.Receriver)); //.ToList().ToArray()
+      
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -65,50 +55,46 @@ public class FRM116Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationJ(Form116Data formData)
+    public string GetAllUsersInStationD(Form116Data formData)
     {
-        var bpChainId = "supers-1";
-        string coCode = formData.APP_EFORM_COMMON.Cocode;
-        string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
+        var nextUsers = "";
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
 
     public string SetDataStationFinish(Form116Data formData)
     {
-        DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
-        {
-            try
-            {
-                ee.BeginTransaction();
-                var datasql = string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",formData.APP_EFORM_COMMON.FormInstID);
-                var data = ee.ExecuteScalar(datasql);
-                var dataNum = Convert.ToInt32(data);
-                if (dataNum == 0)
-                {
-                    var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
-                                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
-                    var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FormInstID= formData.APP_EFORM_COMMON.FormInstID, EvalCate = formData.FRM116.EvalCate,
-                        SupplierName=formData.FRM116.SupplierName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"),
-                        ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID
-                    };
-                    ee.Execute(sql, sqlParams);
-                    ee.Commit();
-                }
+        return string.Empty;
+        //DateTime now = DateTime.Now;
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
+        //{
+        //    try
+        //    {
+        //        ee.BeginTransaction();
+        //        var datasql = string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",formData.APP_EFORM_COMMON.FormInstID);
+        //        var data = ee.ExecuteScalar(datasql);
+        //        var dataNum = Convert.ToInt32(data);
+        //        if (dataNum == 0)
+        //        {
+        //            var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
+        //                            values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
+        //            var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FormInstID= formData.APP_EFORM_COMMON.FormInstID, EvalCate = formData.FRM116.EvalCate,
+        //                SupplierName=formData.FRM116.SupplierName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"),
+        //                ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID
+        //            };
+        //            ee.Execute(sql, sqlParams);
+        //            ee.Commit();
+        //        }
                 
-                return "true";
-            }
-            catch (Exception ex)
-            {
-                ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-                return string.Empty;
-            }
-        }
+        //        return "true";
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ee.Rollback();
+        //        _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+        //        return string.Empty;
+        //    }
+        //}
     }
     /// <summary>
     /// 取得 評鑑類型資料
@@ -155,18 +141,57 @@ public class FRM116Service
         return dt;
     }
 
-    public DataTable GetAssets(string empno,string empname)
+    public DataTable GetAssets(string cocode, string empno,string empname)
     {
         DataTable dt = new DataTable();
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
-            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,empno || ' ' || empnamec as acText
-                                    from dcd003$master a,dcd002$master b
-                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.cocode 
-                                    in (Select c.cocode from dcd001$master c where c.eip_active = 'Y' and c.cocode not in ('C','I'))
-                                    and quitdate is null
-                                    order by empno
-                                    ");
+            var sql = string.Format(@"SELECT a.cocode, a.asno, a.keepuser, a.keepdeptno, a.storage, a.astype, a.gltype, a.glsort, a.memo, a.spec2, 
+                                    case when  nvl(d.asdesc, '^') != '^' then a.asdesc || '::' || d.asdesc else a.asdesc end asdesc, 
+                                    b.deptabbv keepdeptnon, c.empnamec keepusern, d.asno_seq, 
+                                    d.asdesc c_asdesc, d.spec1 AS c_spec1, d.qty c_qty, d.unit c_unit, '' as Receriver,'' as ReceriverName,e.COABBV 
+                                    FROM ( 
+                                    SELECT cocode, asno, asdesc, keepuser, keepdeptno, STORAGE, astype, 
+                                    gltype, glsort, memo, spec2 
+                                    FROM dfx011 
+                                    WHERE cocode in ( select cocode from dcd003 where empno = '{0}' ) 
+                                    AND asstatus = '0' 
+                                    AND 
+                                    (  
+                                    keepuser = '{0}' 
+                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%{0}%') 
+                                    )
+                                    UNION 
+                                    SELECT cocode, asno, asdesc, keepuser, keepdeptno, STORAGE, astype, 
+                                    gltype, glsort, memo, spec2 
+                                    FROM dfx011 
+                                    WHERE cocode = 'A'  
+                                    AND asstatus = '0' 
+                                    AND 
+                                    (   
+                                    keepuser = '{0}' 
+                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%{0}%') 
+                                    )       
+                                    UNION 
+                                    SELECT a.cocode, a.asno, asdesc || '-' || memo as asdesc, c.empno as keepuser, '' as keepdeptno, 
+                                    a.storage,'' astype,'' gltype,'' glsort, memo,'' spec2 
+                                    FROM dfx075 a 
+                                    LEFT JOIN dcd003 c on a.cocode = c.cocode and a.empno = c.empno 
+                                    WHERE a.asstatus = 0 
+                                    AND a.empno = '{0}' 
+                                    ) a, 
+                                    dcd002 b,
+                                    dcd003 c,
+                                    dfx012 d , dcd001 e
+                                    WHERE a.cocode = b.cocode(+)
+                                    AND a.keepdeptno = b.deptno(+)
+                                    AND a.cocode = c.cocode(+)
+                                    AND a.keepuser = c.empno(+)
+                                    AND a.cocode = d.cocode(+)
+                                    AND a.asno = d.asno(+)
+                                    AND (d.stop_date(+) IS NULL)
+                                    AND e.cocode = a.cocode
+                                    ORDER BY a.STORAGE, a.glsort, a.asno, a.asno, d.asno_seq", empno);
             dt = ee.ExecuteDataTable(sql);
         }
 

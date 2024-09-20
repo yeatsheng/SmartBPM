@@ -19,20 +19,20 @@
         var masterTable = "FRM116";
         var d1Table = "FRM116_D1";
         var srv = new FRM116Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform163_FormName", "資產交接單");
-        lblQuitUserTitle.InnerText=PageLangs.Get("eform163_Purpose", "離職同仁");
+        uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
+        lblQuitUserTitle.InnerText=PageLangs.Get("eform116_Purpose", "離職同仁");
         lblPointSendUserTitle.InnerText=PageLangs.Get("eform163_illustrate", "交接人指派");
-        lblD1Title.Text=PageLangs.Get("eform163_il3lustrate", "資產清單");
-        lblAsnoTitle.Text=PageLangs.Get("eform163_il3lustrate", "資產編號");
-        lblAsdescTitle.Text=PageLangs.Get("eform163_ill3ustrate", "資產說明");
-        lblCoabbvTitle.Text=PageLangs.Get("eform163_ill3ustrate", "公司別");
-        lblKeepdeptnonTitle.Text=PageLangs.Get("eform163_i3llustrate", "管理部門");
-        lblKeepusernTitle.Text=PageLangs.Get("eform163_il3lustrate", "原管理人");
-        lblStorageTitle.Text=PageLangs.Get("eform163_ill3ustrate", "存放地點");
-        lblReceriverTitle.Text=PageLangs.Get("eform163_i3llustrate", "交接人");
-        lblNodata.Text=PageLangs.Get("eform163_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
-        lblDeferNote1.InnerText = PageLangs.Get("eform005_Desc", "注意事項：");
-        lblDeferNote2.InnerText = PageLangs.Get("eform095_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
+        lblD1Title.Text=PageLangs.Get("eform116_il3lustrate", "資產清單");
+        lblAsnoTitle.Text=PageLangs.Get("eform116_il3lustrate", "資產編號");
+        lblAsdescTitle.Text=PageLangs.Get("eform116_ill3ustrate", "資產說明");
+        lblCoabbvTitle.Text=PageLangs.Get("eform116_ill3ustrate", "公司別");
+        lblKeepdeptnonTitle.Text=PageLangs.Get("eform116_i3llustrate", "管理部門");
+        lblKeepusernTitle.Text=PageLangs.Get("eform116_il3lustrate", "原管理人");
+        lblStorageTitle.Text=PageLangs.Get("eform116_ill3ustrate", "存放地點");
+        lblReceriverTitle.Text=PageLangs.Get("eform116_i3llustrate", "交接人");
+        lblNodata.Text=PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
+        lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
+        lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
 
 
         atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
@@ -49,12 +49,13 @@
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
         atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
         atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+
+
         QuitUserBind(srv);
         PointSendUserBind(srv);
-        // UcAtcReceriverInfo.DataBind();
     }
     /// <summary>
-    /// 資料繫結
+    /// 離職同仁資料繫結
     /// </summary>
     private void QuitUserBind(FRM116Service srv)
     {
@@ -62,7 +63,7 @@
         atcQuitUser.DataBind();
     }
     /// <summary>
-    /// 資料繫結
+    /// 交接人資料繫結
     /// </summary>
     private void PointSendUserBind(FRM116Service srv)
     {
@@ -85,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013132372333"></script>
+    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333513323333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -173,34 +174,34 @@
                                      </td>
                                  </tr>
                              </thead>
-                             <tbody>
-                                 <tr id="rowD1" class="bg-white text-center" style="display:none;">
+                             <tbody><%--style="display:none;"--%>
+                                 <tr id="rowD1" class="bg-white text-center">
                                      <td class="Tb-middle TBborder">
                                          <div>
                                              <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>
                                          </div>
                                      </td>
                                      <td class="TBborder col-1">
-                                         <aspxform:XLabel ID="lblAsno" runat="server"></aspxform:XLabel>
+                                         <aspxform:XLabel name="lblAsno" ID="lblAsno" runat="server"></aspxform:XLabel>
                                      </td>
                                      <td class="align-middle TBborder col-2">
-                                          <aspxform:XLabel ID="lblAsdesc" runat="server"></aspxform:XLabel>
+                                          <aspxform:XLabel name="lblAsdesc" ID="lblAsdesc" runat="server"></aspxform:XLabel>
                                         
                                      </td>
                                      <td class="align-middle TBborder col-1">
-                                          <aspxform:XLabel ID="lblCoabbv" runat="server"></aspxform:XLabel>
+                                          <aspxform:XLabel name="lblCoabbv" ID="lblCoabbv" runat="server"></aspxform:XLabel>
                                      </td>
                                       <td class="align-middle TBborder col-1">
-                                           <aspxform:XLabel ID="lblKeepdeptnon" runat="server"></aspxform:XLabel>                                     
+                                           <aspxform:XLabel name="lblKeepdeptnon" ID="lblKeepdeptnon" runat="server"></aspxform:XLabel>                                     
                                      </td>
                                       <td class="align-middle TBborder col-1">
-                                           <aspxform:XLabel ID="lblKeepusern" runat="server"></aspxform:XLabel>                                       
+                                           <aspxform:XLabel name="lblKeepusern" ID="lblKeepusern" runat="server"></aspxform:XLabel>                                       
                                      </td>
                                       <td class="align-middle TBborder col-1">
-                                           <aspxform:XLabel ID="lblStorage" runat="server"></aspxform:XLabel>                                       
+                                           <aspxform:XLabel name="lblStorage" ID="lblStorage" runat="server"></aspxform:XLabel>                                       
                                      </td>
                                      <td name="D1Item" class="TBborder col-2">
-                                         <div id="divTest">
+                                         <div id="Receriver">
                                                <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverValueChange">
                                                        <Columns>
                                                          <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
@@ -210,7 +211,7 @@
                                                        </Columns>
                                                    </cc1:AutoComplete>
                                          <%--  <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriverInfo" />--%>
-                                             </div>
+                                            </div>
                                            <aspxform:XTextBox ID="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                            <aspxform:XTextBox ID="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                        
@@ -256,15 +257,18 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-            initD1AutoComplete();
+            TOPCO.lockRejectForm();
+           initD1AutoComplete();
         });
            
         </script>

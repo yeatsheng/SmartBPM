@@ -34,19 +34,15 @@ public class eForm116 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
-            case "A":
-                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+            case "B":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
-            case "E":
-                result.DestinationUserF = _frmSrv.GetAllUsersInStationA(formData);
+            case "C":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
-             case "I":
-                 result.DestinationUserJ = _frmSrv.GetAllUsersInStationJ(formData);
-                 break;
             default:
                 break;
 
@@ -54,22 +50,13 @@ public class eForm116 : YZServiceHandler
 
         return result;
     }
-    public object FinishHandle(HttpContext context)
+   
+    public object Assets(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form116Data>();
-        var result = new FRM116DestinationUser();
-        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
+        var Assets = new System.Data.DataTable();
+        Assets=_frmSrv.GetAssets(yzReq.GetString("COCODE").ToString(),yzReq.GetString("EMPNO").ToString(),yzReq.GetString("EMPNAMEC").ToString());
 
-        return result;
+        return Assets;
     }
-     public object Assets(HttpContext context)
- {
-     var yzReq = new YZRequest(context);
-     //var formData = yzReq.GetFromPostData<Form116Data>();
-     var result = new FRM116DestinationUser();
-     result.DestinationFinish=_frmSrv.GetAssets(yzReq.GetString("EMPNO").ToString(),yzReq.GetString("EMPNAMEC").ToString());
-
-     return result;
- }
 }

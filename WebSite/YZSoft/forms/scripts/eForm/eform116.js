@@ -1,8 +1,10 @@
 ﻿function applyDoTransaction(data) {
-    if (!validation(data)) return false;
+    /* if (!validation(data)) return false;*/
+    debugger;
+
     TOPCO.tempData = data;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
@@ -13,10 +15,10 @@
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null) {
-            TOPCO.setFormValue('FRM195', key, val);
+            TOPCO.setFormValue('FRM116', key, val);
         }
     }
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio')[0].innerHTML + ':' + data.FormData.FRM195.SupplierName + ' ' + data.FormData.FRM195.ProductBrandName);
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM116.QuitUserName.split(' ')[1] +" "+$('#uceFormHeader_lblFolio')[0].innerHTML);
     return true;
 }
 function approveDoTransaction(data) {
@@ -24,7 +26,7 @@ function approveDoTransaction(data) {
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
@@ -41,13 +43,7 @@ function approveDoTransaction(data) {
 
     return true;
 }
-function FinishHandle(tempData) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm195.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
-        return false;
-    }
-   return true;
-}
+
 function validation(data) {
     var result = true;
     var msg = '';
@@ -141,9 +137,7 @@ function validationApprove(data, bpStation) {
 function EvalCateChange(val, str, el) {
     return $("#ddlEvalCate").find('select option:selected').text();
 }
-function ProductAttributeChange(val, str, el) {
-    return $("#ddlProductAttribute").find('select option:selected').text();
-}
+
 function ApplyShowUI() {
     var Station = ['C', 'D', 'E', 'G'];
     if (!(agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '')) {
@@ -252,7 +246,37 @@ function atcReceriverValueChange(e, row, text) {//atcAsNoValueChange擴充套件
 }
 function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
     debugger;
-    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
+    var grid = agent.findGridFromTableName('', 'FRM116_D1');  
+    grid.clearBlocks();//清空
+    $("#rowD1NoData").show();
+    //var count = grid.Blocks.length;
+    if (resultData.length > 0) {
+        $("#rowD1NoData").hide();
+        
+        for (var i = 0; i < resultData.length; i++) {
+
+            grid.appendBlock(0);//增加一行明細
+
+            let lblAsno = $("div[name=lblAsno] span");
+            let lblAsdesc = $("div[name=lblAsdesc] span");
+            let lblCoabbv = $("div[name=lblCoabbv] span");
+            let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
+            let lblKeepusern = $("div[name=lblKeepusern] span");
+            let lblStorage = $("div[name=lblStorage] span");
+
+            lblAsno[i].innerText = resultData[i].ASNO;
+            lblAsdesc[i].innerText = resultData[i].ASDESC;
+            lblCoabbv[i].innerText = resultData[i].COABBV;
+            lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
+            lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
+            lblStorage[i].innerText = resultData[i].STORAGE;
+            var $table = $('#tableD1').find('div#Receriver table').eq(i);
+            TOPCO.resetAutoComplete($table, (i + 1).toString());
+
+        }
+    }
+    
     //if (resultData.DestinationFinish == "") {
     //    return false;
     //}
@@ -270,10 +294,22 @@ function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件�
 }
 function initD1AutoComplete() {
     debugger;
+    var grid = agent.findGridFromTableName('', 'FRM116_D1');  
+    var count = grid.Blocks.length;
+    if (count > 0) {
+        $("#rowD1NoData").hide();
+        for (var i = 0; i < count; i++) {
+            var $table = $('#tableD1').find('div#Receriver table').eq(i);
+            TOPCO.resetAutoComplete($table, (i + 1).toString());
+            var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;
+            TOPCO.setAutoComplete(tableid, grid.rows[i]['bpmformdbconnstring:frm116_d1.recerivername'], grid.rows[i]['bpmformdbconnstring:frm116_d1.receriver']);
+        }
+    }
+    
    // var $tr = $('#tableD1').find('tr #lblAsNoTitle:eq(0)').parent().parent().parent();
-    var $table = $('#tableD1').find('div#divTest table');
-    var rowd1num = $('#tableD1').parent().find('#gnoD1 span').html();
-    var realId = TOPCO.resetAutoComplete($table, rowd1num);
+    //var $table = $('#tableD1').find('div#divTest table');//autocomplete table
+    //var rowd1num = $('#tableD1').parent().find('#gnoD1 span').html();
+    //var realId = TOPCO.resetAutoComplete($table, rowd1num);
 
 }
 
