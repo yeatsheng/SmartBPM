@@ -328,9 +328,7 @@ public class FRM036Service
         //無原表單簽核人的系統類別
         else
         {
-            var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
-            nextUsers = string.Join(";", stationASigners.ToArray());
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            nextUsers = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor : OriSupervisor; //原本階層主管
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
