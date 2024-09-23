@@ -298,9 +298,11 @@ function doTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
-    //清空公告部門 ddlEIPAnnounceDeptValue
+    //清空公告部門 ddlEIPAnnounceDeptValue、公告類別EIPAnnounceClassValue
     if (data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
         TOPCO.setFormValue('FRM094', 'EIPAnnounceDeptValue', "");
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceClassValue', "");
+        
     }
 
 
