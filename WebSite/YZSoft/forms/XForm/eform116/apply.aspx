@@ -33,12 +33,12 @@
         lblNodata.Text=PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
         lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
-
+        btnPointSendUser.InnerText=PageLangs.Get("eform163_illustrate", "交接人指派");
 
         atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
         atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
-        atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
-        atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
+        //atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
+        //atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
         tableD1.SetGridAttr(d1Table);
         lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
@@ -67,8 +67,8 @@
     /// </summary>
     private void PointSendUserBind(FRM116Service srv)
     {
-        atcPointSendUser.DataSource = srv.GetPointSendUser();
-        atcPointSendUser.DataBind();
+        atcQPointSendUser.DataSource = srv.GetPointSendUser();
+        atcQPointSendUser.DataBind();
         atcReceriver.DataSource = srv.GetPointSendUser();
         atcReceriver.DataBind();
     }
@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333513323333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333223433333333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -107,7 +107,7 @@
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <div class="col-4 BPMelementA">
-                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcQuitUserValueChange">
+                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcQuitUserValueChange" >
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -115,6 +115,7 @@
                                          <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                      </Columns>
                                  </cc1:AutoComplete>
+                                 
                              </div>
                         </div>
                     </div>
@@ -125,7 +126,7 @@
                         <div class="col-10  ContentA AlignL">
                            <div class="col-4 BPMelementA">
 
-                                 <cc1:AutoComplete ID="atcPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
+                                 <cc1:AutoComplete ID="atcQPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                      <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -135,7 +136,7 @@
                                  </cc1:AutoComplete>
 
                              </div>
-                            <button class="btn btn-secondary"  type="button" id="btnPointSendUser">交接人指派</button>
+                            <button class="btn btn-secondary"  type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()"></button>
                         </div>
                     </div>
 
@@ -170,6 +171,7 @@
                                          <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                       <td class="TBborder align-middle col-2">
+                                          <span class="font-red">*</span>
                                          <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                  </tr>
@@ -257,12 +259,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,0);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data);
+            return applyDoTransaction(data,1);
 		}
 		
 		TOPCO.FnsReady.push(function () {
@@ -270,7 +272,11 @@
             TOPCO.lockRejectForm();
            initD1AutoComplete();
         });
-           
+            validateMsg = {
+                NoQuitUserValue: '<%= PageLangs.Get("eform116_ReplyOption1","離職同仁為必填！") %>',
+                NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
+   
+           };
         </script>
     </form>
 </body>

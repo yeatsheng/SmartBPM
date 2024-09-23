@@ -13,11 +13,54 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
-    protected void Page_Load(object sender, EventArgs e)
-    {
-    
-    }
+protected void Page_Load(object sender, EventArgs e)
+{
+    var masterTable = "FRM116";
+    var d1Table = "FRM116_D1";
+    var srv = new FRM116Service(_dbSrv);
+    uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
+    lblQuitUserTitle.InnerText = PageLangs.Get("eform116_Purpose", "離職同仁");
+    lblPointSendUserTitle.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
+    lblD1Title.Text = PageLangs.Get("eform116_il3lustrate", "資產清單");
+    lblAsnoTitle.Text = PageLangs.Get("eform116_il3lustrate", "資產編號");
+    lblAsdescTitle.Text = PageLangs.Get("eform116_ill3ustrate", "資產說明");
+    lblCoabbvTitle.Text = PageLangs.Get("eform116_ill3ustrate", "公司別");
+    lblKeepdeptnonTitle.Text = PageLangs.Get("eform116_i3llustrate", "管理部門");
+    lblKeepusernTitle.Text = PageLangs.Get("eform116_il3lustrate", "原管理人");
+    lblStorageTitle.Text = PageLangs.Get("eform116_ill3ustrate", "存放地點");
+    lblReceriverTitle.Text = PageLangs.Get("eform116_i3llustrate", "交接人");
+    lblNodata.Text = PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
+    lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
+    lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
+    btnPointSendUser.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
 
+    lblQuitUserName.XDataBind = lblQuitUserName.GetBPMBindingString(masterTable);
+
+    tableD1.SetGridAttr(d1Table);
+    lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
+    lblAsdesc.XDataBind = lblAsdesc.GetBPMBindingString(d1Table);
+    lblCoabbv.XDataBind = lblCoabbv.GetBPMBindingString(d1Table);
+    lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
+    lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
+    lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
+    atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
+    atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+    if (GetBPstation().Equals("A")||GetBPstation().Equals("B"))
+    {
+        PointSendUserBind(srv);
+    }
+}       
+
+/// <summary>
+/// 交接人資料繫結
+/// </summary>
+private void PointSendUserBind(FRM116Service srv)
+{
+    atcQPointSendUser.DataSource = srv.GetPointSendUser();
+    atcQPointSendUser.DataBind();
+    atcReceriver.DataSource = srv.GetPointSendUser();
+    atcReceriver.DataBind();
+}
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -32,6 +75,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333223333333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -43,13 +87,143 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <label id="lblQuitUserTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentB">
+                             <aspxform:XLabel ID="lblQuitUserName" runat="server"></aspxform:XLabel>
+                         </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblPointSendUserTitle" runat="server" />
+                        </div>
+                        <div class="col-10  ContentA AlignL">
+                            <div class="col-4 BPMelementA">
+
+                                <cc1:AutoComplete ID="atcQPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
+                                    <Columns>
+                                        <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
+                                    </Columns>
+                                </cc1:AutoComplete>
+
+                            </div>
+                            <button class="btn btn-secondary" type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()"></button>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder mt-4">
+                        <div class="col-12 Title bg-gray fw-bold">
+                            <aspxform:XLabel ID="lblD1Title" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <table id="tableD1" runat="server" class="table table-bordered">
+                        <thead>
+                            <tr class="text-center table-secondary">
+                                <td class="TBborder align-middle" style="width: 5%"></td>
+                                <td class="TBborder align-middle col-1">
+                                    <aspxform:XLabel ID="lblAsnoTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-2">
+                                    <aspxform:XLabel ID="lblAsdescTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-1">
+                                    <aspxform:XLabel ID="lblCoabbvTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-1">
+                                    <aspxform:XLabel ID="lblKeepdeptnonTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-1">
+                                    <aspxform:XLabel ID="lblKeepusernTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-1">
+                                    <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="TBborder align-middle col-2">
+                                    <span class="font-red">*</span>
+                                    <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%--style="display:none;"--%>
+                            <tr id="rowD1" class="bg-white text-center">
+                                <td class="Tb-middle TBborder">
+                                    <div>
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                    </div>
+                                </td>
+                                <td class="TBborder col-1">
+                                    <aspxform:XLabel name="lblAsno" ID="lblAsno" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-2">
+                                    <aspxform:XLabel name="lblAsdesc" ID="lblAsdesc" runat="server"></aspxform:XLabel>
+
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <aspxform:XLabel name="lblCoabbv" ID="lblCoabbv" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <aspxform:XLabel name="lblKeepdeptnon" ID="lblKeepdeptnon" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <aspxform:XLabel name="lblKeepusern" ID="lblKeepusern" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td class="align-middle TBborder col-1">
+                                    <aspxform:XLabel name="lblStorage" ID="lblStorage" runat="server"></aspxform:XLabel>
+                                </td>
+                                <td name="D1Item" class="TBborder col-2">
+                                    <div id="Receriver">
+                                        <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverValueChange">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="員工姓名" Width="100px" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
+                                        <%--  <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriverInfo" />--%>
+                                    </div>
+                                    <aspxform:XTextBox ID="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
+
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                        <tfoot>
+                            <tr id="rowD1NoData" class="bg-white text-center ">
+                                <td id="AddD1Item" class="tg-0pky TBLastborder" colspan="8">
+                                    <aspxform:XLabel ID="lblNodata" runat="server"></aspxform:XLabel>
+                                </td>
+                            </tr>
+
+                        </tfoot>
+                    </table>
+
+
+
+                    <div class="mt-4">
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                     <div id="Note">
+                        <h2 class="SubTitle" id="lblDeferNote1" runat="server"/>
+                        <p class="ListText font-red" id="lblDeferNote2" runat="server"/>
+                     </div>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
                 </div>
             </SECTION>
             <FOOTER>
@@ -65,21 +239,31 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            initD1AutoComplete();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件 
+            if (data.success === false) return false;
+            if (agent.StepName.split('-')[0] === 'FINISH') {
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
-    </script>
+        };
+        validateMsg = {
+            NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
+
+        };
+        </script>
     </form>
 </body>
 </html>
