@@ -122,6 +122,11 @@ public class FRM094Service
                 || EIPAnnounceDept != "行政支援處"
                 || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
             {
+                if (gMan == ceoUserId)
+                {
+                    // 如果相同，先從 signUsers 中移除 ceoUserId
+                    signUsers.Remove(ceoUserId);
+                }
                 signUsers.Add(gMan);
             }
         }
@@ -166,9 +171,19 @@ public class FRM094Service
         var orderedUsers = new List<string>();
 
         // 按照順序添加已存在的使用者
-        if (nextUser.Contains(ceo)) orderedUsers.Add(ceo);
+        //if (nextUser.Contains(ceo)) orderedUsers.Add(ceo);
+        // 如果 ceo 和 groupChairman 相等，就不加入 ceo
+        if (!string.Equals(ceo, groupChairman) && nextUser.Contains(ceo))
+        {
+            orderedUsers.Add(ceo);
+        }
         if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
-        if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
+        //if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
+        // 如果 chairman 和 groupChairman 相等，就不加入 chairman
+        if (!string.Equals(chairman, groupChairman) && nextUser.Contains(chairman))
+        {
+            orderedUsers.Add(chairman);
+        }
         if (nextUser.Contains(groupChairman)) orderedUsers.Add(groupChairman);
 
         // 將 orderedUsers 與剩餘的使用者拼接在一起
