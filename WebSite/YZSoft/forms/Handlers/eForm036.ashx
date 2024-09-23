@@ -57,6 +57,7 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "I":
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
@@ -65,6 +66,7 @@ public class eForm036 : YZServiceHandler
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 break;
             case "E":
+                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
                     result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
