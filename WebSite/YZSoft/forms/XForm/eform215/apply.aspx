@@ -54,6 +54,7 @@
 
         lblSubTotalTitle.Text = PageLangs.Get("eform215_lblSubTotalTitle", "小計");
         hidSubTotal.XDataBind = hidSubTotal.GetBPMBindingString(d1Table);
+        lblSubTotalInfo.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidSubTotal.XDataBind);
 
         lblHireDateTitle.Text = PageLangs.Get("eform215_lblHireDateTitle", "到職日");
         lblHireDate.XDataBind = lblHireDate.GetBPMBindingString(d1Table);
@@ -140,7 +141,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform215.js?20240806005"></script>
+    <script src="../../scripts/eForm/eform215.js?20240806007"></script>
 </head>
 <body>
     <form runat="server">

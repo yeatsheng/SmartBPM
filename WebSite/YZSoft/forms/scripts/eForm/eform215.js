@@ -256,8 +256,10 @@ function atcChildNameValueChange(e, row, text) {
         $($this).parent().parent().find('#hidAllowance input').val(row.ALLOWANCE);
 
         $('#txtSubTotalInfo input').val('0');
-        if ($('#atcChildNameInfo input').val() != '' && $('#txtEffectDaysInfo input').val() > 0 && $('#hidAllowance input').val() > 0) {
-            var subTotal = ($('#txtEffectDaysInfo input').val() / 30) * $('#hidAllowance input').val();
+        var $EffectDays = $('#txtEffectDaysInfo input').val();
+        var $Allowance = $('#hidAllowance input').val();
+        if ($('#atcChildNameInfo input').val() != '' && $EffectDays > 0 && $Allowance > 0) {
+            var subTotal = GetSubTotal($EffectDays, $Allowance);
             $('#txtSubTotalInfo input').val(subTotal);
         }
     } else {
@@ -449,7 +451,7 @@ function addD1Row() {
         $(targetID).find('#hidSubTotal input').val($('#txtSubTotalInfo input').val());
         $(targetID).find('#lblSubTotalInfo span').text(formatNum($('#txtSubTotalInfo input').val()));
 
-        Total = $.map($($('tr[name=trD1]')), function (item) { return parseFloat($(item).find('#hidSubTotal input').val()) }).reduce((a, b) => a + b);
+        Total = $.map($($('tr[name=trD1]')), function (item) { return parseInt($(item).find('#hidSubTotal input').val()) }).reduce((a, b) => a + b);
 
         $('#hidTotal input').val(Total);
         $('#lblTotalInto span').text(formatNum(Total));
@@ -490,7 +492,7 @@ function delD1Row(obj) {
         $(targetID).find('#lblItemDocSeq span').text((i + 1).toString().padStart(2, '0'));
         $(targetID).find('#hidItemDocSeq input').val((i + 1).toString().padStart(2, '0'));
         var $subTotal = $(targetID).find('#hidSubTotal input').val();
-        if (!isNaN($subTotal)) Total += parseFloat($subTotal);
+        if (!isNaN($subTotal)) Total += parseInt($subTotal);
     }
     $('#hidTotal input').val(Total);
     $('#lblTotalInto span').text(formatNum(Total));
@@ -543,7 +545,7 @@ function checkEffectDaysData() {
 
 //計算小計
 function GetSubTotal(effectDays, allowance) {
-    var subTotal = (effectDays / 30) * allowance
+    var subTotal = Math.round((effectDays / 30) * allowance); 
     return subTotal;
 }
 
