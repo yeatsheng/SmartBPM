@@ -13,54 +13,75 @@
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
 <script runat="server">
 
-protected void Page_Load(object sender, EventArgs e)
-{
-    var masterTable = "FRM116";
-    var d1Table = "FRM116_D1";
-    var srv = new FRM116Service(_dbSrv);
-    uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
-    lblQuitUserTitle.InnerText = PageLangs.Get("eform116_Purpose", "離職同仁");
-    lblPointSendUserTitle.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
-    lblD1Title.Text = PageLangs.Get("eform116_il3lustrate", "資產清單");
-    lblAsnoTitle.Text = PageLangs.Get("eform116_il3lustrate", "資產編號");
-    lblAsdescTitle.Text = PageLangs.Get("eform116_ill3ustrate", "資產說明");
-    lblCoabbvTitle.Text = PageLangs.Get("eform116_ill3ustrate", "公司別");
-    lblKeepdeptnonTitle.Text = PageLangs.Get("eform116_i3llustrate", "管理部門");
-    lblKeepusernTitle.Text = PageLangs.Get("eform116_il3lustrate", "原管理人");
-    lblStorageTitle.Text = PageLangs.Get("eform116_ill3ustrate", "存放地點");
-    lblReceriverTitle.Text = PageLangs.Get("eform116_i3llustrate", "交接人");
-    lblNodata.Text = PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
-    lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
-    lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
-    btnPointSendUser.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
+            protected void Page_Load(object sender, EventArgs e)
+            {
+                var masterTable = "FRM116";
+                var d1Table = "FRM116_D1";
+                var srv = new FRM116Service(_dbSrv);
+                var formData = GetFormData<Form116Data>();
+                uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
+                lblQuitUserTitle.InnerText = PageLangs.Get("eform116_Purpose", "離職同仁");
+                lblPointSendUserTitle.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
+                lblD1Title.Text = PageLangs.Get("eform116_il3lustrate", "資產清單");
+                lblAsnoTitle.Text = PageLangs.Get("eform116_il3lustrate", "資產編號");
+                lblAsdescTitle.Text = PageLangs.Get("eform116_ill3ustrate", "資產說明");
+                lblCoabbvTitle.Text = PageLangs.Get("eform116_ill3ustrate", "公司別");
+                lblKeepdeptnonTitle.Text = PageLangs.Get("eform116_i3llustrate", "管理部門");
+                lblKeepusernTitle.Text = PageLangs.Get("eform116_il3lustrate", "原管理人");
+                lblStorageTitle.Text = PageLangs.Get("eform116_ill3ustrate", "存放地點");
+                lblReceriverTitle.Text = PageLangs.Get("eform116_i3llustrate", "交接人");
+                lblNodata.Text = PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
+                lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
+                lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
+                btnPointSendUser.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
+                lblMisTitle.InnerText = PageLangs.Get("eform116_i3llustrate", "MIS硬體指派人");
 
-    lblQuitUserName.XDataBind = lblQuitUserName.GetBPMBindingString(masterTable);
+                lblQuitUserName.XDataBind = lblQuitUserName.GetBPMBindingString(masterTable);
 
-    tableD1.SetGridAttr(d1Table);
-    lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
-    lblAsdesc.XDataBind = lblAsdesc.GetBPMBindingString(d1Table);
-    lblCoabbv.XDataBind = lblCoabbv.GetBPMBindingString(d1Table);
-    lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
-    lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
-    lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
-    atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
-    atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
-    if (GetBPstation().Equals("A")||GetBPstation().Equals("B"))
-    {
-        PointSendUserBind(srv);
-    }
-}       
+                tableD1.SetGridAttr(d1Table);
+                lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
+                lblAsdesc.XDataBind = lblAsdesc.GetBPMBindingString(d1Table);
+                lblCoabbv.XDataBind = lblCoabbv.GetBPMBindingString(d1Table);
+                lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
+                lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
+                lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
+                atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
+                atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+                hidBpStation.Value = GetBPstation();
+                if (GetBPstation().Equals("A")||GetBPstation().Equals("B"))
+                {
+                    PointSendUserBind(srv);
+                }
+                //if (GetBPstation().Equals("D"))
+                {
+                    MisBind(srv,formData);
+                }
+            }
 
-/// <summary>
-/// 交接人資料繫結
-/// </summary>
-private void PointSendUserBind(FRM116Service srv)
-{
-    atcQPointSendUser.DataSource = srv.GetPointSendUser();
-    atcQPointSendUser.DataBind();
-    atcReceriver.DataSource = srv.GetPointSendUser();
-    atcReceriver.DataBind();
-}
+            /// <summary>
+            /// 交接人資料繫結
+            /// </summary>
+            private void PointSendUserBind(FRM116Service srv)
+            {
+                atcDesignee.DataSource = srv.GetPointSendUser();
+                atcDesignee.DataBind();
+                atcReceriver.DataSource = srv.GetPointSendUser();
+                atcReceriver.DataBind();
+            }
+
+            /// <summary>
+            /// Mis資料繫結
+            /// </summary>
+            private void MisBind(FRM116Service srv, Form116Data formData)
+            {
+                var ddlMislist = srv.GetMis(formData);
+                ddlMis.Items.Add(new ListItem("", ""));
+                for (int i = 0; i < ddlMislist.Rows.Count; i++)
+                {
+                    ListItem listitem = new ListItem(ddlMislist.Rows[i]["empnamec"].ToString(), ddlMislist.Rows[i]["empno"].ToString());
+                    ddlMis.Items.Add(listitem);
+                }
+            }
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -75,7 +96,7 @@ private void PointSendUserBind(FRM116Service srv)
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333223333333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333333223333333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -89,7 +110,6 @@ private void PointSendUserBind(FRM116Service srv)
                     <!-- 各表單內容 -->
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblQuitUserTitle" runat="server" />
 
                         </div>
@@ -97,14 +117,14 @@ private void PointSendUserBind(FRM116Service srv)
                              <aspxform:XLabel ID="lblQuitUserName" runat="server"></aspxform:XLabel>
                          </div>
                     </div>
-                    <div class="row TBborder">
+                    <div id="DesigneeUI" class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <label id="lblPointSendUserTitle" runat="server" />
                         </div>
                         <div class="col-10  ContentA AlignL">
                             <div class="col-4 BPMelementA">
 
-                                <cc1:AutoComplete ID="atcQPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
+                                <cc1:AutoComplete ID="atcDesignee" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -117,6 +137,20 @@ private void PointSendUserBind(FRM116Service srv)
                             <button class="btn btn-secondary" type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()"></button>
                         </div>
                     </div>
+                     <div id="MisUI" class="row TBborder">
+                         <div class="col-2 Title bg-gray">
+                             <label id="lblMisTitle" runat="server" />
+                         </div>
+                         <div class="col-10 ContentB">
+                             <aspxform:XLabel ID="lblMis" runat="server" CssClass="d-none"></aspxform:XLabel>
+                             <div class="w-15">
+                                 <aspxform:XDropDownList ID="ddlMis" runat="server" >
+                                 </aspxform:XDropDownList>
+                             </div>
+                             <aspxform:XTextBox ID="hidMis" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            
+                         </div>
+                     </div>
 
                     <div class="row TBborder mt-4">
                         <div class="col-12 Title bg-gray fw-bold">
@@ -211,7 +245,7 @@ private void PointSendUserBind(FRM116Service srv)
                     </table>
 
 
-
+                     <input type="hidden" id="hidBpStation" runat="server" />
                     <div class="mt-4">
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
@@ -244,7 +278,7 @@ private void PointSendUserBind(FRM116Service srv)
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
-            initD1AutoComplete();
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件 

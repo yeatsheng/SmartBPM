@@ -37,6 +37,9 @@
 
         atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
         atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
+
+         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
+         hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
         //atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
         //atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
@@ -67,8 +70,8 @@
     /// </summary>
     private void PointSendUserBind(FRM116Service srv)
     {
-        atcQPointSendUser.DataSource = srv.GetPointSendUser();
-        atcQPointSendUser.DataBind();
+        atcDesignee.DataSource = srv.GetPointSendUser();
+        atcDesignee.DataBind();
         atcReceriver.DataSource = srv.GetPointSendUser();
         atcReceriver.DataBind();
     }
@@ -86,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333223433333333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?202401313323373132233343335313423333333333322343333334333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -115,7 +118,8 @@
                                          <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                      </Columns>
                                  </cc1:AutoComplete>
-                                 
+                                   <aspxform:XTextBox ID="hidQuitUserLeader" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                   <aspxform:XTextBox ID="hidQuitUserLeaderName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              </div>
                         </div>
                     </div>
@@ -126,7 +130,7 @@
                         <div class="col-10  ContentA AlignL">
                            <div class="col-4 BPMelementA">
 
-                                 <cc1:AutoComplete ID="atcQPointSendUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
+                                 <cc1:AutoComplete ID="atcDesignee" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText">
                                      <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                         <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -134,7 +138,7 @@
                                         <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                      </Columns>
                                  </cc1:AutoComplete>
-
+                              
                              </div>
                             <button class="btn btn-secondary"  type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()"></button>
                         </div>
@@ -269,8 +273,9 @@
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApplyShowUI();
             TOPCO.lockRejectForm();
-           initD1AutoComplete();
+           
         });
             validateMsg = {
                 NoQuitUserValue: '<%= PageLangs.Get("eform116_ReplyOption1","離職同仁為必填！") %>',

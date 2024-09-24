@@ -57,11 +57,32 @@ public class FRM116Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form116Data formData)
     {
-        var nextUsers = "";
+        var nextUsers = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer_Admin");
+        
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    public string GetAllUsersInStationD_Plus(Form116Data formData)
+    {
+        var PointSendUser = formData.FRM116.PointSendUser.Split(';');
+        var Users = PointSendUser[PointSendUser.Length - 1];
 
+        List<string> UserA = new List<string>();
+        List<string> UserTemp = new List<string>();
+        if (!string.IsNullOrEmpty(formData.FRM116.DestinationUserD))
+        {
+            UserA = formData.FRM116.DestinationUserD.Split(';').ToList();
+        }
+        if (!string.IsNullOrEmpty(Users))
+        {
+            UserA.Add(Users);
+        }
+        UserTemp = UserA.Distinct().ToList();
+        var nextUsers = string.Join(";", UserTemp.ToArray());
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
     public string SetDataStationFinish(Form116Data formData)
     {
         return string.Empty;
@@ -97,7 +118,7 @@ public class FRM116Service
         //}
     }
     /// <summary>
-    /// 取得 評鑑類型資料
+    /// 取得離職同仁資料
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
@@ -106,9 +127,9 @@ public class FRM116Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,quitdate,empno || ' ' || empnamec as acText
-                                    from dcd003$master a,dcd002$master b
-                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.cocode 
+            var sql = string.Format(@"select distinct a.cocode, a.empno, a.empnamec,a.empnamee, b.g_deptno, b.deptno, b.deptabbv,a.quitdate,a.empno || ' ' || a.empnamec as acText,a.leader as QuitUserLeader,c.empnamec as QuitUserLeaderName
+                                    from dcd003$master a,dcd002$master b,dcd003$master c
+                                    where a.cocode=b.cocode and a.deptno = b.deptno and a.estatus<>'3' and a.leader=c.empno and a.cocode 
                                     in (Select c.cocode from dcd001$master c where c.eip_active = 'Y' and c.cocode not in ('C','I'))
                                     order by empno");
             dt = ee.ExecuteDataTable(sql);
@@ -197,5 +218,47 @@ public class FRM116Service
 
         return dt;
     }
+    public DataTable GetMis(Form116Data formData)
+    {
+        DataTable dt = new DataTable();
+        var Computer_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer_Admin");
+        var Computer = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer");
+        List<string> UserA = new List<string>();
+        List<string> UserB = new List<string>();
+        
+        if (!string.IsNullOrEmpty(Computer_Admin))
+        {
+            UserA = Computer_Admin.Split(';').ToList();
+        }
+        
 
+        if (!string.IsNullOrEmpty(Computer))
+        {
+            UserB = Computer.Split(';').ToList();
+        }
+        
+        UserA.AddRange(UserB);
+        if(UserA.Count > 0)
+        {
+            var userTemp = "";
+            for (int i = 0; i < UserA.Count; i++)
+            {
+                if (userTemp != "")
+                {
+                    userTemp += ",";
+                }
+                userTemp += "'" + UserA[i] + "'";
+            }
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                var sql = string.Format(@"select empno,empnamec  from dcd003$master where empno in({0}) and cocode='{1}'
+                                    ", userTemp, formData.APP_EFORM_COMMON.Cocode);
+                dt = ee.ExecuteDataTable(sql);
+            }
+        }
+        
+        return dt;
+
+    }
 }
+

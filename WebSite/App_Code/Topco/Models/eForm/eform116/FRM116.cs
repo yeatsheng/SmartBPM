@@ -11,6 +11,7 @@
         public string PointSendUser { get; set; }
         public string PointSendUserName { get; set; }
         public string iseMail { get; set; }
+        public string DestinationUserD { get; set; }
 }
 
 public class FRM116_D1
