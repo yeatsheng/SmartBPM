@@ -3,21 +3,39 @@
     TOPCO.FnBeforeDraft = function (data) {
         return applyDoTransaction(data);
     }
-
+    //送件前事件
     TOPCO.FnBeforeSubmit = function (data) {
+        
+        var bpStation = $("#hfBpStation").val();
+        if (bpStation === "E") {
+            var lastStationE = data.FormData.FRM049.DestinationUserE;
+            var loginUser = $("#hfloginUser").val();
+            var lastStationEArray = lastStationE.split(';'); // 將 lastStationE 轉成陣列
+            var lastStationEUser = lastStationEArray[lastStationEArray.length - 1]; // 取得人事階層最後一個員工
+            if (lastStationEUser === loginUser) {//關卡E人員簽核完再執行MAIL
+                sendHR();
+            }
+                
+        }
+        
+
         return applyDoTransaction(data);
     }
 
     TOPCO.FnAfterPost = function (info) {
         if (info.success == true) {
-            var bpStation = $("#hfBpStation").val();
 
-            if (bpStation === "E") {
-                sendHR();
-            }
+            //var bpStation = $("#hfBpStation").val();
+            //if (bpStation === "E") {
+            //    sendHR();
+            //}
         }
     }
+
 });
+
+
+
 TOPCO.FnsReady.push(function () {
     var options = '';
     options += "<option value='0'></option>";
@@ -38,9 +56,16 @@ TOPCO.FnsReady.push(function () {
     $('#lblNewDClass').text(textnewclass);
 });
 function applyDoTransaction(data) {
+    debugger;
+    var bpStation = $("#hfBpStation").val();
     var frm049 = data['FormData']['FRM049'];
     frm049['NewLeaderEmpno'] = $('#divAtcInCocode1 div[id *= "atcNewLeaderEmpno_xtxt_Value"] input').val();
 
+    frm049['ChangeEmpno'] = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Value"] input').val();
+    //var ChangeEmpNameVal = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Text"] input').val();
+    frm049['OutCocode'] = $('#atcOutCocode_xtxt_Value input').val();
+    var OutCocodeNameVal = $('#atcOutCocode_xtxt_Text input').val();
+    /*var ChangeEmpCocodeVal = $('#atcChangeEmpCocode_xtxt_Text input').val(); */
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -65,6 +90,25 @@ function applyDoTransaction(data) {
                 TOPCO.setFormValue('FRM049', 'IsGoToGPChairman', data.IsGoToGPChairman);
                 TOPCO.setFormValue('FRM049', 'ReportToPreSigner', data.ReportToPreSigner);
                 TOPCO.setFormValue('FRM049', 'HasReportToBtn', data.HasReportToBtn);
+
+                if (bpStation == "" || bpStation == undefined) {
+                    var titleFolioAll = "";
+                    var titleFolio = valueText["titleFolioText"];
+                    var ChangeEmpNameVal = $('#divAtcSelectCocode div[id *= "atcChangeEmpno_xtxt_Text"] input').val();
+                    var ChangeEmpCocodeVal = $('#atcChangeEmpCocode_xtxt_Text input').val(); 
+                    titleFolioAll = titleFolio + ChangeEmpCocodeVal + ChangeEmpNameVal;
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+                }
+                else {
+                    var titleFolioAll = "";
+                    var titleFolio = valueText["titleFolioText"];
+                    var ChangeEmpNameVal = frm049['ChangeEmpName'];
+                    var OutCocodeNameVal = frm049['OutCocodeName'];
+                    titleFolioAll = titleFolio + OutCocodeNameVal + ChangeEmpNameVal;
+                    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+                }
+                
+
                 setValue();
             } catch (e) {
                 return false;

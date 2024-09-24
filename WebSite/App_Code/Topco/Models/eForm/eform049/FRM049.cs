@@ -36,5 +36,7 @@
 	    public string ReportToPreSigner { get; set; }
 	    public string HasReportToBtn { get; set; }
 	    public string DestinationUserD { get; set; }
+		public string DestinationUserB { get; set; }
+		public string DestinationUserC { get; set; }
 }
 
