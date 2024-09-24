@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js"></script>
+    <script src="../../scripts/eForm/eform049.js?20240902001"></script>
 </head>
 <body>
     <form runat="server">
@@ -442,10 +442,10 @@
                             <%=PageLangs.Get("eform049_Exp1", "1.「是否需要經集團董事長簽核」選擇需要，需經集團董事長核准。")%>
                         </p>
                         <p class="ListText font-red">
-                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業群總經理)→移入部門主管→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                            <%=PageLangs.Get("eform049_Exp2", "2.部門異動之簽核流程：發起人→會簽人員(若無則免)→移出部門主管(最高至事業本部總經理)→移入部門主管→發起人階層主管(最高至董事長)→集團董事長→人資處主管→會計處主管→人事承辦歸檔。")%>
                         </p>
                         <p class="ListText font-red">
-                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至執行長)→董事長→人資處主管→會計處主管→人事承辦人歸檔。")%>
+                            <%=PageLangs.Get("eform049_Exp3", "3.僅調整職務/職稱之簽核流程：部門主管發起→發起人階層主管(最高至董事長)→集團董事長→人資處主管→會計處主管→人事承辦歸檔。")%>
                         </p>
                         <p class="ListText font-red">
                             <%=PageLangs.Get("eform049_Exp4", "4.人資處依異動生效日進行公告，若實際異動生效日變更，請務必知會移入/出部門主管、人資處主管、會計處主管。")%>
@@ -473,6 +473,9 @@
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform049_titleFolioText", "職務異動簽呈 - ")%>',
+        };
         validateMsg = {
             atcSelectCocodeValue: '<%= PageLangs.Get("eform049_validate_atcSelectCocode","請選擇異動人員公司別") %>',
             atcSelectEmpValue: '<%= PageLangs.Get("eform049_validate_atcSelectEmp","請選擇異動人員姓名(工號)") %>',
