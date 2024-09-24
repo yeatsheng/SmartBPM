@@ -116,20 +116,36 @@ public class FRM148Service
         //    nextUsersList.RemoveAll(x => x == chairman);
 
         //}
-        if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10")))
-        {
-            /// 再將列表做重新排序，集董一定要在最後一個
-            if (nextUsersList.Contains(groupChairman))
-            {
-                // 先將集董添加到最後
-                nextUsersList.Remove(groupChairman);
-                nextUsersList.Add(groupChairman);
-                // 移除排序後的第一個集董（即之前的第一個位置）
-                nextUsersList.Remove(groupChairman);
-            }
 
+        //if ((formData.APP_EFORM_COMMON.Cocode.Equals("J10")))
+        //{
+        //    /// 再將列表做重新排序，集董一定要在最後一個
+        //    if (nextUsersList.Contains(groupChairman))
+        //    {
+        //        // 先將集董添加到最後
+        //        nextUsersList.Remove(groupChairman);
+        //        nextUsersList.Add(groupChairman);
+        //        // 移除排序後的第一個集董（即之前的第一個位置）
+        //        nextUsersList.Remove(groupChairman);
+        //    }
+
+        //}
+
+        //3. 下一位簽核人是集董且集董不等於該公司董事長且目前簽核人不是該公司董事長，符合以上條件階層主管如有集董須跳過並加簽該公司董事長。
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
+        {
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+
+            // 如果集董不等於公司董事長且目前簽核人不是公司董事長，且下一位簽核人是集董(改成列表中有集董)
+            if (groupChairman != chairman && currentUser != chairman && nextUsersList.Contains(groupChairman))
+            {
+                // 跳過集董，並加簽公司董事長
+                nextUsersList.Remove(groupChairman);
+                nextUsersList.Add(chairman); // 加簽公司董事長
+            }
         }
-        else {
+        else
+        {
             //然後將簽核人list做重複過濾
             nextUsersList = nextUsersList.Distinct().ToList();
             //再將列表做重新排序，集董一定要在最後一個
