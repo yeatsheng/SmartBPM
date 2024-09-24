@@ -111,7 +111,10 @@ public class FRM094Service
         int ceoIndex = nextUser.IndexOf(ceoUserId);
         if (ceoIndex > 0)
         {
-            nextUser = nextUser.Substring(ceoIndex); // 保留从 CEO 工號开始的部分
+            nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
+        }
+        else {
+            nextUser = string.Join(";", signUsers);//預設
         }
 
         if (isCross || signUsers.Contains(gMan))

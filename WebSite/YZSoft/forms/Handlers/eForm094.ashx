@@ -39,20 +39,20 @@ public class eForm094 : YZServiceHandler
 
         switch (bpStation)
         {
-            case "D":
-            case "A":
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                break;
-            case "E":
-            case "C":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                break;
-            case "B":
-            case "Finish":
-                break;
+            //case "D":
+            //case "A":
+            //    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+            //    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            //    break;
+            //case "E":
+            //case "C":
+            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+            //    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            //    break;
+            //case "B":
+            //case "Finish":
+            //    break;
             default:
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
