@@ -37,7 +37,7 @@ public class FRM049Service
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
-    /// <returns></returns> 
+    /// <returns></returns>
     public string GetAllUsersInStationB(Form049Data formData, UserInfoModel loginUser)
     {
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
@@ -53,6 +53,8 @@ public class FRM049Service
         }
         return nextUsers;
     }
+
+
     /// <summary>
     /// 取得移入部門主管的簽核資訊
     /// </summary>
@@ -61,18 +63,58 @@ public class FRM049Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form049Data formData, UserInfoModel loginUser)
     {
-        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); // 集董
+        var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"); // 執行長
+        var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"); // 董事長
+        var supers0NO6 = "00006";
+
+        // STEP C1 和 C2: 使用 GetC_Data 獲取簽核資料並檢查重要簽核者
         var nextUsers = GetC_Data(formData);
-        var Cdata = nextUsers.Split(';').ToList();
-        List<string> stationDSigners = GetD_Data(formData,loginUser).Split(';').ToList();
-        //階層主管第一位簽核人是集董，則將移入部門關卡最後一位簽核人移至階層主管關卡簽核
-        if (stationDSigners[0].Contains(groupChairman))
+        if (string.IsNullOrEmpty(nextUsers))
         {
-            List<string> filtered = Cdata.Take(Cdata.Count() - 1).ToList();
-            nextUsers = string.Join(";", filtered);
+            return string.Empty;
         }
+
+        var importantSigners = new List<string> { ceo, supers0NO6,chairman, groupChairman };
+        var Cdata = nextUsers.Split(';').ToList();
+        var destinationUserD = GetD_Data(formData, loginUser).Split(';').ToList();
+
+        // STEP C3: 移除已存在於 destinationUserD 的重要簽核者
+        foreach (var signer in importantSigners)
+        {
+            if (Cdata.Contains(signer) && !destinationUserD.Contains(signer))
+            {
+                destinationUserD.Add(signer);
+                Cdata.Remove(signer);
+            }
+        }
+
+        // STEP C4: 獲取簽核至董事長的所有簽核者，並移除 STEP C1 的簽核者
+        var chairmanSigners = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman").Split(';').ToList();
+        foreach (var signer in chairmanSigners)
+        {
+            if (Cdata.Contains(signer))
+            {
+                Cdata.Remove(signer);
+            }
+        }
+
+        // STEP C5: 將所有董事長簽核者加入 destinationUserD
+        foreach (var signer in chairmanSigners)
+        {
+            if (!destinationUserD.Contains(signer))
+            {
+                destinationUserD.Add(signer);
+            }
+        }
+
+        // 更新 nextUsers
+        nextUsers = string.Join(";", Cdata);
+
+        // 返回 nextUsers 或其他需要返回的值
         return nextUsers;
     }
+
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -81,32 +123,563 @@ public class FRM049Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
     {
-        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"); //集董
-        var nextUsers = GetD_Data(formData,loginUser);
+        var nextUsers = GetD_Data(formData, loginUser);
         var Bdata = GetB_Data(formData).Split(';').ToList();
-        var Cdata = GetC_Data(formData).Split(';').ToList();
-        var BUser = Bdata[Bdata.Count() - 1];
-        var CUser = Cdata[Cdata.Count() - 1];
+        var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+        var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+        var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
         BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
         CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
 
-        List<string> stationDSigners = nextUsers.Split(';').ToList();
-        //階層主管第一位簽核人是集董，則將移出部門或移入部門關卡最後一位簽核人加到階層主管關卡簽核
-        if (stationDSigners[0].Contains(groupChairman))
+        List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+        var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+        var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+        var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+        var supers0NO6 = "00006";
+
+        var loginCocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        // 檢查異動後公司別是否等於 "A"，如果是則將 chairman 加入 nextUsers
+        var NewCocodeVal = formData.FRM049.NewCocode;
+        if ((loginCocodeVal == "A" || NewCocodeVal == "A") && !nextUsers.Contains(chairman))
         {
-            //移入部門主管關卡只有一位簽核者且移入部門主管最後一位簽核者是發起人且移出部門主管關卡無簽核者
-            if (Cdata.Count().Equals(1) && Cdata[Cdata.Count() - 1].Equals(formData.APP_EFORM_COMMON.ApplyEmpNo) && string.IsNullOrEmpty(GetAllUsersInStationB(formData, loginUser)))
+            nextUsers += ";" + chairman;
+        }
+
+        // 移除 GetAllUsersInStationC 的工號
+        var stationCSigners = GetAllUsersInStationC(formData, loginUser).Split(';').ToList();
+        stationDSigners = stationDSigners.Except(stationCSigners).ToList();
+
+        // 檢查 nextUsers 是否包含特定成員，並加入 stationDSigners
+        if (nextUsers.Contains(ceo) && !stationDSigners.Contains(ceo))
+        {
+            stationDSigners.Add(ceo);
+        }
+        if (nextUsers.Contains(supers0NO6) && !stationDSigners.Contains(supers0NO6))
+        {
+            stationDSigners.Add(supers0NO6);
+        }
+        if (nextUsers.Contains(chairman) && !stationDSigners.Contains(chairman))
+        {
+            stationDSigners.Add(chairman);
+        }
+        if (nextUsers.Contains(groupChairman) && !stationDSigners.Contains(groupChairman))
+        {
+            stationDSigners.Add(groupChairman);
+        }
+
+        // 處理是否需要 groupChairman
+        if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+        {
+            if (!stationDSigners.Contains(groupChairman))
             {
-                nextUsers = "";
+                stationDSigners.Add(groupChairman);
+            }
+
+            // 檢查是否同時存在 chairman 和 groupChairman，並調整
+            if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+            {
+                stationDSigners.Remove(chairman);
+                stationDSigners.Remove(groupChairman);
+                stationDSigners.Add(chairman);//如果勾選需要，又不在excludedCompanies名單內就加入崇越董事長
+            }
+        }
+        else
+        {
+            if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+            {
+                if (!stationDSigners.Contains(groupChairman))
+                {
+                    stationDSigners.Add(groupChairman);
+                }
             }
             else
             {
-                nextUsers = BUser + CUser;
-                nextUsers = nextUsers.TrimEnd(';');
+                if (IsNeedGroupChairmanApproval(formData))
+                {
+                    stationDSigners.Remove(groupChairman);
+                }
             }
-        }        
+        }
+
+        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
+        stationDSigners = stationDSigners.OrderBy(x =>
+        {
+            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == ceo) return 2;
+            if (x == supers0NO6) return 3;
+            if (x == chairman) return 4;
+            return 1; // 其他成員
+        }).ToList();
+        // 再次確認 groupChairman 在最後
+        if (stationDSigners.Contains(groupChairman))
+        {
+            stationDSigners.Remove(groupChairman);
+            stationDSigners.Add(groupChairman);
+        }
+
+
+        // 確保無重複並組合成字串
+        nextUsers = string.Join(";", stationDSigners.Distinct());
+
+        // 最後排除掉 stationCSigners
+        var finalUsersList = nextUsers.Split(';').Except(stationCSigners).ToList();
+        nextUsers = string.Join(";", finalUsersList);
         return nextUsers;
     }
+
+
+
+    //public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    //{
+    //    var nextUsers = GetD_Data(formData, loginUser);
+    //    var Bdata = GetB_Data(formData).Split(';').ToList();
+    //    var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+    //    var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+    //    var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
+    //    BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+    //    CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+    //    List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+    //    var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+    //    var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+    //    var supers0NO6 = "00006";
+
+    //    // 移除 GetAllUsersInStationC 的工號
+    //    var stationCSigners = GetAllUsersInStationC(formData, loginUser).Split(';').ToList();
+    //    stationDSigners = stationDSigners.Except(stationCSigners).ToList();
+
+    //    // 檢查 nextUsers 是否包含 ceo, supers0NO6, chairman, groupChairman
+    //    if (nextUsers.Contains(ceo) || nextUsers.Contains(supers0NO6) || nextUsers.Contains(chairman) || nextUsers.Contains(groupChairman))
+    //    {
+    //        // 將其他成員插入，需在 ceo 之前
+    //        var otherMembers = Cdata.Except(new List<string> { ceo, supers0NO6, chairman, groupChairman }).ToList();
+    //        foreach (var member in otherMembers)
+    //        {
+    //            if (!stationDSigners.Contains(member))
+    //            {
+    //                stationDSigners.Add(member);
+    //            }
+    //        }
+
+    //        // 插入 ceo、supers0NO6 和 chairman，確保順序
+    //        if (!stationDSigners.Contains(ceo)) stationDSigners.Add(ceo);
+    //        if (!stationDSigners.Contains(supers0NO6)) stationDSigners.Add(supers0NO6);
+    //        if (!stationDSigners.Contains(chairman)) stationDSigners.Add(chairman);
+    //    }
+
+    //    // 處理是否需要 groupChairman
+    //    if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+    //    {
+    //        if (!stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Add(groupChairman);
+    //        }
+
+    //        // 檢查是否同時存在 chairman 和 groupChairman，並調整
+    //        if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Remove(chairman);
+    //            stationDSigners.Remove(groupChairman);
+    //            stationDSigners.Add(chairman);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+    //        {
+    //            if (!stationDSigners.Contains(groupChairman))
+    //            {
+    //                stationDSigners.Add(groupChairman);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (IsNeedGroupChairmanApproval(formData))
+    //            {
+    //                stationDSigners.Remove(groupChairman);
+    //            }
+    //        }
+    //    }
+
+    //    // 確保其他成員在 ceo 之前的順序
+    //    stationDSigners = stationDSigners.OrderBy(x =>
+    //    {
+    //        if (x == ceo) return 2;
+    //        if (x == supers0NO6) return 3;
+    //        if (x == chairman) return 4;
+    //        return 1; // 其他成員
+    //    }).ToList();
+
+    //    // 確保無重複並組合成字串
+    //    nextUsers = string.Join(";", stationDSigners.Distinct());
+
+    //    // 最後排除掉 stationCSigners
+    //    var finalUsersList = nextUsers.Split(';').Except(stationCSigners).ToList();
+    //    nextUsers = string.Join(";", finalUsersList);
+    //    return nextUsers;
+    //}
+
+
+    //public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    //{
+    //    var nextUsers = GetD_Data(formData, loginUser);
+    //    var Bdata = GetB_Data(formData).Split(';').ToList();
+    //    var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+    //    var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+    //    var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
+    //    BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+    //    CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+    //    List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+    //    var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+    //    var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+    //    var supers0NO6 = "00006";
+
+    //    // 移除 GetAllUsersInStationC 的工號
+    //    var stationCSigners = GetAllUsersInStationC(formData, loginUser).Split(';').ToList();
+    //    stationDSigners = stationDSigners.Except(stationCSigners).ToList();
+
+    //    // 將其他成員插入，需在 ceo 之前
+    //    var otherMembers = Cdata.Except(new List<string> { ceo, supers0NO6, chairman, groupChairman }).ToList();
+    //    foreach (var member in otherMembers)
+    //    {
+    //        if (!stationDSigners.Contains(member))
+    //        {
+    //            stationDSigners.Add(member);
+    //        }
+    //    }
+
+    //    // 插入 ceo、supers0NO6 和 chairman，確保順序
+    //    if (!stationDSigners.Contains(ceo)) stationDSigners.Add(ceo);
+    //    if (!stationDSigners.Contains(supers0NO6)) stationDSigners.Add(supers0NO6);
+    //    if (!stationDSigners.Contains(chairman)) stationDSigners.Add(chairman);
+
+    //    // 處理是否需要 groupChairman
+    //    if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+    //    {
+    //        if (!stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Add(groupChairman);
+    //        }
+
+    //        // 檢查是否同時存在 chairman 和 groupChairman，並調整
+    //        if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Remove(chairman);
+    //            stationDSigners.Remove(groupChairman);
+    //            stationDSigners.Add(chairman);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+    //        {
+    //            if (!stationDSigners.Contains(groupChairman))
+    //            {
+    //                stationDSigners.Add(groupChairman);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (IsNeedGroupChairmanApproval(formData))
+    //            {
+    //                stationDSigners.Remove(groupChairman);
+    //            }
+    //        }
+    //    }
+
+    //    // 確保其他成員在 ceo 之前的順序
+    //    stationDSigners = stationDSigners.OrderBy(x =>
+    //    {
+    //        if (x == ceo) return 2;
+    //        if (x == supers0NO6) return 3;
+    //        if (x == chairman) return 4;
+    //        return 1; // 其他成員
+    //    }).ToList();
+
+    //    // 確保無重複並組合成字串
+    //    nextUsers = string.Join(";", stationDSigners.Distinct());
+
+    //    // 最後排除掉 stationCSigners
+    //    var finalUsersList = nextUsers.Split(';').Except(stationCSigners).ToList();
+    //    nextUsers = string.Join(";", finalUsersList);
+
+    //    return nextUsers;
+    //}
+
+
+
+    //public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    //{
+    //    var nextUsers = GetD_Data(formData, loginUser);
+    //    var Bdata = GetB_Data(formData).Split(';').ToList();
+    //    var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+    //    var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+    //    var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
+    //    BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+    //    CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+    //    List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+    //    var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+    //    var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+    //    var supers0NO6 = "00006";
+
+    //    // 移除 GetAllUsersInStationC 的工號
+    //    var stationCSigners = GetAllUsersInStationC(formData, loginUser).Split(';').ToList();
+    //    stationDSigners = stationDSigners.Except(stationCSigners).ToList();
+
+    //    // 將其他成員插入，需在ceo之前
+    //    var otherMembers = Cdata.Except(new List<string> { ceo, supers0NO6, chairman, groupChairman }).ToList();
+    //    foreach (var member in otherMembers)
+    //    {
+    //        if (!stationDSigners.Contains(member))
+    //        {
+    //            stationDSigners.Add(member);
+    //        }
+    //    }
+
+    //    // 插入 ceo、supers0NO6 和 chairman，確保順序
+    //    if (!stationDSigners.Contains(ceo)) stationDSigners.Add(ceo);
+    //    if (!stationDSigners.Contains(supers0NO6)) stationDSigners.Add(supers0NO6);
+    //    if (!stationDSigners.Contains(chairman)) stationDSigners.Add(chairman);
+
+    //    // 處理是否需要 groupChairman
+    //    if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+    //    {
+    //        if (!stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Add(groupChairman);
+    //        }
+
+    //        // 檢查是否同時存在 chairman 和 groupChairman，並調整
+    //        if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Remove(chairman);
+    //            stationDSigners.Remove(groupChairman);
+    //            stationDSigners.Add(chairman);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+    //        {
+    //            if (!stationDSigners.Contains(groupChairman))
+    //            {
+    //                stationDSigners.Add(groupChairman);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (IsNeedGroupChairmanApproval(formData))
+    //            {
+    //                stationDSigners.Remove(groupChairman);
+    //            }
+    //        }
+    //    }
+
+    //    // 確保其他成員在 ceo 之前的順序
+    //    stationDSigners = stationDSigners.OrderBy(x =>
+    //    {
+    //        if (x == ceo) return 2;
+    //        if (x == supers0NO6) return 3;
+    //        if (x == chairman) return 4;
+    //        return 1; // 其他成員
+    //    }).ToList();
+
+    //    // 確保無重複並組合成字串
+    //    nextUsers = string.Join(";", stationDSigners.Distinct());
+    //    return nextUsers;
+    //}
+
+
+
+
+
+
+
+    //public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    //{
+    //    var nextUsers = GetD_Data(formData, loginUser);
+    //    var Bdata = GetB_Data(formData).Split(';').ToList();
+    //    var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+    //    var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+    //    var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
+    //    BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+    //    CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+    //    List<string> stationDSigners = nextUsers.Split(';').ToList();
+    //    var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+    //    var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+    //    var supers0NO6 = "00006";
+
+    //    // 優先處理 Cdata 中的 ceo、chairman、groupChairman、supers0NO6，並依序排列
+    //    var priorityUsers = new List<string> { ceo, supers0NO6, chairman, groupChairman };
+    //    foreach (var user in priorityUsers)
+    //    {
+    //        if (Cdata.Contains(user))
+    //        {
+    //            Cdata.Remove(user);
+    //            stationDSigners.Insert(0, user);
+    //        }
+    //    }
+
+    //    // STEP D1：「是否需要經集團董事長簽核」勾選需要且表單公司別非下述公司
+    //    if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+    //    {
+    //        stationDSigners.Add(chairman);
+
+    //        // 若有崇越董事長和集董，則移除崇越董事長和集董
+    //        if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Remove(chairman);
+    //            stationDSigners.Remove(groupChairman);
+    //            stationDSigners.Add(chairman);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        // 配合測試案例9(1)、(2)
+    //        if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+    //        {
+    //            stationDSigners.Add(groupChairman);
+    //        }
+    //        else
+    //        {
+    //            if (IsNeedGroupChairmanApproval(formData))
+    //            {
+    //                stationDSigners.Remove(groupChairman);
+    //            }
+    //        }
+    //    }
+
+    //    if (stationDSigners.Contains(groupChairman))
+    //    {
+    //        if (Cdata.Count == 1 && Cdata[Cdata.Count - 1].Equals(formData.APP_EFORM_COMMON.ApplyEmpNo) && string.IsNullOrEmpty(GetAllUsersInStationB(formData, loginUser)))
+    //        {
+    //            nextUsers = "";
+    //        }
+    //        else
+    //        {
+    //            nextUsers = BUser + CUser;
+    //            nextUsers = nextUsers.TrimEnd(';');
+    //        }
+    //    }
+
+    //    // 去除重複並重新組合
+    //    var uniqueUsers = new HashSet<string>(stationDSigners);
+    //    nextUsers = string.Join(";", uniqueUsers);
+
+    //    return nextUsers;
+    //}
+
+
+
+    //public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
+    //{
+    //    var nextUsers = GetD_Data(formData, loginUser);
+    //    var Bdata = GetB_Data(formData).Split(';').ToList();
+    //    var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+
+    //    var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+    //    var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
+    //    BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+    //    CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
+
+    //    List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
+    //    var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+    //    var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+    //    var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+    //    var supers0NO6 = "00006";
+
+    //    // 移除不需要的角色，並將他們按順序插入 stationDSigners
+    //    stationDSigners = stationDSigners.Where(x => x != supers0NO6 && x != ceo && x != chairman && x != groupChairman).ToList();
+
+    //    // 按正確順序插入
+    //    if (!stationDSigners.Contains("00579")) stationDSigners.Add("00579");
+    //    if (!stationDSigners.Contains(ceo)) stationDSigners.Add(ceo);
+    //    if (!stationDSigners.Contains(supers0NO6)) stationDSigners.Add(supers0NO6);
+    //    if (!stationDSigners.Contains(chairman)) stationDSigners.Add(chairman);
+
+    //    // 處理是否需要 groupChairman
+    //    if (IsNeedGroupChairmanApproval(formData) && !excludedCompanies.Contains(formData.FRM049.NewCocode))
+    //    {
+    //        if (!stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Add(groupChairman);
+    //        }
+
+    //        // 檢查是否同時存在 chairman 和 groupChairman，並調整
+    //        if (stationDSigners.Contains(chairman) && stationDSigners.Contains(groupChairman))
+    //        {
+    //            stationDSigners.Remove(chairman);
+    //            stationDSigners.Remove(groupChairman);
+    //            stationDSigners.Add(chairman);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        if (!IsNeedGroupChairmanApproval(formData) && formData.FRM049.NewCocode == "J10")
+    //        {
+    //            if (!stationDSigners.Contains(groupChairman))
+    //            {
+    //                stationDSigners.Add(groupChairman);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (IsNeedGroupChairmanApproval(formData))
+    //            {
+    //                stationDSigners.Remove(groupChairman);
+    //            }
+    //        }
+    //    }
+
+    //    // 按順序排列
+    //    var orderedSigners = new List<string> { "00579", ceo, supers0NO6, chairman };
+    //    var resultSigners = orderedSigners.Where(x => stationDSigners.Contains(x)).ToList();
+
+    //    // 確保無重複並組合成字串
+    //    nextUsers = string.Join(";", resultSigners.Distinct());
+    //    return nextUsers;
+    //}
+
+
+
+
+    private bool IsNeedGroupChairmanApproval(Form049Data formData)
+    {
+        var val = formData.FRM049.IsReportToChairman;
+
+        // 根据IsReportToChairman的值来进行判断
+        if (val.HasValue)
+        {
+            // 如果IsReportToChairman有值，返回相应的布尔值
+            return val.Value;
+        }
+        else
+        {
+            // 如果IsReportToChairman为null，假设不需要集团董事长签核
+            return false;
+        }
+
+    }
+
+
     /// <summary>
     /// 取得人事主管的簽核資訊
     /// </summary>
@@ -124,7 +697,9 @@ public class FRM049Service
         }
         else
         {
-            HRman = sHRadmin1;
+            //HRman = sHRadmin1;
+            // 使用 "+" 號或 string.Concat 來組合 sHRadmin 和 sHRadmin1
+            HRman = sHRadmin1 + ";" + sHRadmin;
         }
         if(loginUser.UserID.Equals(sHRadmin1) && !sHRadmin1.Equals(sHRadmin))
         {
@@ -175,6 +750,24 @@ public class FRM049Service
         return result;
     }
     /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form049Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationASigners = GetAllUsersInStationD(formData, loginUser).Split(';').ToList(); //階層主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
+
+    /// <summary>
     /// 取得移出部門關卡簽核資料
     /// </summary>
     /// <param name="formData"></param>
@@ -213,24 +806,44 @@ public class FRM049Service
     /// <returns></returns> 
     private string GetC_Data(Form049Data formData)
     {
-        var bpChainId = "supers-3";
-        var gotoCList = new List<string>
-        {
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman"),
-            _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman"),
-        };
-        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" + _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId,formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno);
+        
+        var bpChainId = "supers-3";//總經理
+        var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+        var supers0NO6 = "00006";
+
+        var gotoCList = new List<string> { ceo, supers0NO6, chairman, groupChairman };
+
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" +
+                        _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno);
+
         if (string.IsNullOrEmpty(nextUsers))
         {
             return string.Empty;
         }
-        if (gotoCList.Any(x => nextUsers.Contains(x)))
+
+        var nextUsersList = nextUsers.Split(';').ToList();
+        var destinationUserD = new List<string>();
+
+        foreach (var user in gotoCList)
         {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => !gotoCList.Contains(x)));
+            if (nextUsersList.Contains(user))
+            {
+                destinationUserD.Add(user);
+                nextUsersList.Remove(user);
+            }
         }
+
+        // 假設 DestinationUserD 是 Form049Data 中的屬性
+        //formData.DestinationUserD = string.Join(";", destinationUserD);
+
+        nextUsers = string.Join(";", nextUsersList);
+
         return nextUsers;
     }
+
+
     /// <summary>
     /// 取得階層主管關卡簽核資料
     /// </summary>
@@ -239,6 +852,7 @@ public class FRM049Service
     /// <returns></returns> 
     private string GetD_Data(Form049Data formData, UserInfoModel loginUser)
     {
+        
         var nextUser = "";
         var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");
         var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //母公司董事長
@@ -271,11 +885,26 @@ public class FRM049Service
                 nextUser = string.Empty;
             }
         }
+
+     
         if (string.IsNullOrEmpty(nextUser))
         {
-            List<string> foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, "supers-1",formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno, appendUserId).Split(';').ToList();
+            //為什麼加入0003? appendUserId=>supers-1改成3
+            //STEP C4：依據異動後公司別和異動後上層主管，取得簽核至董事長(簽核角色：Chairman)的所有簽核者，結果再移除STEP C1的所有簽核者
+            //20240903改：STEP C4：依據異動後公司別和異動後上層主管，取得簽核至(supers-0)董事長+董事長(簽核角色：Chairman)的所有簽核人員結果再移除STEP C1的所有簽核人員
+            List<string> foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, "supers-0",formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno, appendUserId).Split(';').ToList();
             nextUser = string.Join(";", foodchainuser.Where(x => !stationCSigners.Contains(x)));
             nextUser = _procSrv.ChangeToGChairman(formData.FRM049.NewCocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, nextUser, masterChairman, groupChairman);
+
+            //ChangeToGChairman這個FINCTION會加上masterChairman(00003)返回值
+            //名單內包含 groupChairman 時才會移除 masterChairman
+            List<string> nextUserList = nextUser.Split(';').ToList();
+            if (nextUserList.Contains(groupChairman))
+            {
+                nextUserList.Remove(masterChairman);
+            }
+            nextUser = string.Join(";", nextUserList);
+
         }
 
         if (formData.FRM049.IsReportToChairman == true)
@@ -328,6 +957,33 @@ public class FRM049Service
         return nextUsers;
     }
 
+    private string GetCtoD_Data(Form049Data formData)
+    {
+        //STEP C4：依據異動後公司別和異動後上層主管，取得簽核至董事長(簽核角色：Chairman)的所有簽核者，結果再移除STEP C1的所有簽核者
+        var bpChainId = "supers-0";//20240902改董事長級
+        var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
+        var supers0NO6 = "00006";
+
+        //var gotoCList = new List<string> { ceo, chairman, groupChairman };
+
+        var nextUsers = formData.FRM049.NewLeaderEmpno + ";" +
+                        _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM049.NewCocode, bpChainId, formData.FRM049.NewDeptno, formData.FRM049.NewLeaderEmpno);
+
+        if (string.IsNullOrEmpty(nextUsers))
+        {
+            return string.Empty;
+        }
+
+
+        var nextUsersList = nextUsers.Split(';').ToList();
+        nextUsers = string.Join(";", nextUsersList);
+
+        return nextUsers;
+    }
+
+
     #region UI Data
     /// <summary>
     /// 表單載入時，逐一驗證申請人是否符合申請資格
@@ -366,57 +1022,21 @@ public class FRM049Service
     public string GetReceiver(Form049Data formData)
     {
         var receiver = "";
-        if(!formData.FRM049.OutCocode.Equals(formData.FRM049.NewCocode))
+
+        // 預設：異動前公司別的薪資主管 + 異動後公司別的薪資主管
+        receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin") + ";" +
+                   _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
+
+        // 條件：異動前公司別或異動後公司別為 A，且異動前職等或異動後職等 < 7
+        bool isCocodeA = formData.FRM049.OutCocode.Equals("A") || formData.FRM049.NewCocode.Equals("A");
+        bool isDClassLessThan7 = Convert.ToInt32(formData.FRM049.OutDClass) < 7 || Convert.ToInt32(formData.FRM049.NewDClass) < 7;
+
+        if (isCocodeA && isDClassLessThan7)
         {
-            if(formData.FRM049.OutCocode.Equals("A"))
-            {
-                if(Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-                {
-                    receiver= _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-            }
-            if(formData.FRM049.NewCocode.Equals("A"))
-            {
-                if (Convert.ToInt32(formData.FRM049.NewDClass) < 7)
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary_Admin");
-            }
+            receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary") + ";" +
+                       _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
         }
-        else
-        {
-            if (formData.FRM049.OutCocode.Equals("A"))
-            {
-                if (Convert.ToInt32(formData.FRM049.OutDClass) < 7)
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary");
-                }
-                else
-                {
-                    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-                }
-            }
-            else
-            {
-                receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary_Admin");
-            }
-        }
+
         return receiver;
     }
     /// <summary>

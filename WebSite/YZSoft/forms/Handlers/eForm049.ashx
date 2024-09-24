@@ -45,6 +45,7 @@ public class eForm049 : YZServiceHandler
                 break;
             case "B":
                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData, LoginUser);
+                    result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData, LoginUser);
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, LoginUser);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
@@ -89,7 +90,7 @@ public class eForm049 : YZServiceHandler
         var receiver = _frmSrv.GetReceiver(formData);
         try
         {
-            return new Result
+            return new ResultData
             {
                 success = _msgSrv.Send(new MessageModel
                 {
@@ -338,6 +339,12 @@ public class eForm049 : YZServiceHandler
     }
 }
 
+class ResultData
+{
+    public bool success { get; set; }
+    public string msg { get; set; }
+}
+
 class RespData
 {
     public bool success { get; set; }
@@ -352,9 +359,4 @@ class RespData
     public string leadername { get; set; }
     public string jobtype { get; set; }
     public string jobtypename { get; set; }
-}
-
-class FormData : BaseFormData
-{
-    public FRM049 FRM049 { get; set; }
 }
