@@ -143,6 +143,11 @@ public class FRM148Service
                 nextUsersList.Remove(groupChairman);
                 nextUsersList.Add(chairman); // 加簽公司董事長
             }
+            if (nextUsersList.Contains(masterChairman))//如列表中有崇越董事長移到最後一位
+            {
+                nextUsersList.Remove(masterChairman);
+                nextUsersList.Add(masterChairman);
+            }
         }
         else
         {
