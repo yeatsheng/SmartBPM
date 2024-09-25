@@ -38,7 +38,7 @@ public class FRM011Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
-    public IEnumerable<FRM011_R5>GetPrintQty(string cocode)
+    public IEnumerable<FRM011_R5> GetPrintQty(string cocode)
     {
         var sql = "";
         var result = new List<FRM011_R5>().AsEnumerable();
@@ -237,6 +237,18 @@ public class FRM011Service
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
             return dt;
+        }
+    }
+
+    public IEnumerable<Coabbv> GetCoabbv(string cocode)
+    {
+        var sql = "";
+        var sqlParams = new { cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            sql = string.Format(@"select coabbv, coabbve from dcd001$master where cocode=:cocode");
+            var list = ee.Query<Coabbv>(sql, sqlParams).ToList();
+            return list;
         }
     }
     #endregion
