@@ -1,10 +1,12 @@
 ﻿function applyDoTransaction(data,idx) {
     /* if (!validation(data)) return false;*/
+   
     debugger;
+
     if (!validation(data)) return false;
    // if (idx == 1) {
 
-        DoingUserNameDeleteNO(data);
+       // DoingUserNameDeleteNO(data);
  //   }
     TOPCO.tempData = data;
 
@@ -27,6 +29,11 @@
     return true;
 }
 function approveDoTransaction(data) {
+    debugger;
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == 'D') {
+        MisSave(data);
+    }
 
     TOPCO.tempData = data;
 
@@ -76,18 +83,25 @@ function validation(data) {
     return result;
 }
 
-function EvalCateChange(val, str, el) {
-    return $("#ddlEvalCate").find('select option:selected').text();
-}
 
 function ApplyShowUI() {
-    initD1AutoComplete();
-    var Station = ['C', 'D', 'E', 'G'];
-    if (!(agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '')) {
-        for (var i = 0; i < Station.length; i++) {
-            $("div[id=Case" + Station[i] + "]").hide();
-        }
+    debugger;
+   
+    var username = $('#hidQuitUserName input').val();
+    var user = $('#hidQuitUser input').val();
+    if (user != '' && username != '') {
+        var UserName = user + ' ' + username;
+        TOPCO.setAutoComplete('atcQuitUserTemp', UserName, user);
     }
+    
+    initD1AutoComplete();
+
+    //var Station = ['C', 'D', 'E', 'G'];
+    //if (!(agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '')) {
+    //    for (var i = 0; i < Station.length; i++) {
+    //        $("div[id=Case" + Station[i] + "]").hide();
+    //    }
+    //}
 }
 function ApproveShowUI() {
     debugger;
@@ -101,6 +115,13 @@ function ApproveShowUI() {
     //if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
     //    ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
     //}
+    var grid = agent.findGridFromTableName('', 'FRM116_D1');
+    var count = grid.Blocks.length;
+    if (count > 0) {
+        $("#rowD1NoData").hide();
+    }
+   
+    $("div[name=ReceriverName]").hide();
     $("#MisUI").hide();
     $("#DesigneeUI").hide();
     if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
@@ -110,8 +131,32 @@ function ApproveShowUI() {
         initD1AutoComplete();
         $("#DesigneeUI").show();
     }
+    if (bpStation >= StationC) {
+        $("#lblReceriverTitle").prev()[0].innerText = '';
+        $("div[name=Receriver]").hide();
+        $("div[name=ReceriverName]").show();
+    
+        let lblReceriverName = $("div[name=lblReceriverName] span");
+        for (var i = 0; i < count; i++) {          
+            var recerivername = grid.rows[i]['bpmformdbconnstring:frm116_d1.recerivername'];
+            lblReceriverName[i].innerText = recerivername;
+        }
+       // $('#lblReceriverName input').val()=$('#hidReceriverName input').val();
+        
+    }
     if (bpStation >= StationD) {
-        $("#MisUI").show();
+        if (bpStation != StationD) {
+            $("#ddlMisSW").hide();
+            $("#lblMis").show();
+            var Name = "";
+            var PointSendUserName = $("#hidPointSendUserName input").val().split(';');
+            for (var i = 0; i < PointSendUserName.length; i++) {
+                var UserName = PointSendUserName[i].split('_');
+
+            }
+            
+        }
+        $("#MisUI").show();      
     }
    
     //if (bpStation != StationC) {        
@@ -183,20 +228,20 @@ function ApproveShowUI() {
     //}
 }
 
-function atcReceriverValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+function atcReceriverTempValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
     debugger;
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
-        $($this).parent().parent().find('#hidReceriver input').val(row.EMPNO);
-        $($this).parent().parent().find('#hidReceriverName input').val(row.EMPNAMEC);
+        $($this).find('#hidReceriver input').val(row.EMPNO);
+        $($this).find('#hidReceriverName input').val(row.EMPNAMEC);
         //$($this).parent().parent().find('#txtKeepUserInfo input').val(row.EMPNO + ' ' + row.EMPNAMEC);
     } else {
-        $($this).parent().parent().find('#hidReceriver input').val('');
-        $($this).parent().parent().find('#hidReceriverName input').val('');
+        $($this).find('#hidReceriver input').val('');
+        $($this).find('#hidReceriverName input').val('');
     }
     //UIChange();
 }
-function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
@@ -216,6 +261,7 @@ function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件�
             let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
             let lblKeepusern = $("div[name=lblKeepusern] span");
             let lblStorage = $("div[name=lblStorage] span");
+           
 
             lblAsno[i].innerText = resultData[i].ASNO;
             lblAsdesc[i].innerText = resultData[i].ASDESC;
@@ -223,10 +269,13 @@ function atcQuitUserValueChange(e, row, text) {//atcAsNoValueChange擴充套件�
             lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
             lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
             lblStorage[i].innerText = resultData[i].STORAGE;
+           
             var $table = $('#tableD1').find('div#Receriver table').eq(i);
             TOPCO.resetAutoComplete($table, (i + 1).toString());
 
         }
+        $('#hidQuitUser input').val(row.EMPNO);
+        $('#hidQuitUserName input').val(row.EMPNAMEC);
         $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
         $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
     }
@@ -283,12 +332,18 @@ function DoingSendUser() {
     var count = grid.Blocks.length;
     if (count > 0) {
         if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=lblAsdesc] span")[0].innerText != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
-           
+
+            let hidReceriver = $("div[name=hidReceriver] input");
+            let hidReceriverName = $("div[name=hidReceriverName] input");
             var userName = $("#atcDesignee input")[0].value;
             if (userName != "") {
                 for (var i = 0; i < count; i++) {
                     var user = $("#atcDesignee input")[0].value.split(' ');
                     var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;
+                    
+                    hidReceriver[i].value = user[0];
+                    hidReceriverName[i].value = user[1];
+
                     TOPCO.setAutoComplete(tableid, userName, user[0]);
                 }
                 
@@ -297,12 +352,50 @@ function DoingSendUser() {
     }
 }
 function DoingUserNameDeleteNO(data) {
-    var QuitUserName = data.FormData.FRM116.QuitUserName.split(' ');
-    data.FormData.FRM116.QuitUserName = QuitUserName[1];
+    //var QuitUserName = data.FormData.FRM116.QuitUserName.split(' ');
+    //data.FormData.FRM116.QuitUserName = QuitUserName[1];
     for (var i = 0; i < data.FormData.FRM116_D1.length; i++) {
         var D1_ReceriverName = data.FormData.FRM116_D1[i].ReceriverName.split(' ');
         data.FormData.FRM116_D1[i].ReceriverName = D1_ReceriverName[1];
     }
     
 }
+//function MisChange(val, str, el) {
+//    debugger;
 
+//    if (val != "") {
+//        var selectval = $(el).parent().find('select option:selected').val();
+//        var selecttext = $(el).parent().find('select option:selected').text();
+//        var PointSendUser = $('#hidPointSendUser input').val();
+//        var PointSendUserName = $('#hidPointSendUserName input').val();
+//        if (PointSendUser != '') {
+//            var PointSendUserAry = PointSendUser.split(';');
+//            var PointSendUserNameAry = PointSendUserName.split(';');
+//        }
+//        $('#hidPointSendUser input').val(selectval);
+//        $('#hidPointSendUserName input').val(selecttext);
+//    }
+
+//    return val;
+//}
+function MisSave(data) {
+    var selectval = $("#ddlMis").find('select option:selected').val();
+    if (selectval != '') {
+        var selecttext = $("#ddlMis").find('select option:selected').text();
+        var PointSendUser = data.FormData.FRM116.PointSendUser;// $('#hidPointSendUser input').val();
+        var PointSendUserName = data.FormData.FRM116.PointSendUserName;//$('#hidPointSendUserName input').val();
+
+
+        if (PointSendUser != '') {
+            PointSendUser += ';' + selectval;
+            PointSendUserName += ';' + selectval + '_' + selecttext;
+        }
+        else {
+            PointSendUser = selectval;
+            PointSendUserName = selectval + '_' + selecttext;
+        }
+        data.FormData.FRM116.PointSendUser = PointSendUser;
+        data.FormData.FRM116.PointSendUserName = PointSendUserName;
+    }
+   
+}

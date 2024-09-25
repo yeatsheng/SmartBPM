@@ -35,11 +35,12 @@
         lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
         btnPointSendUser.InnerText=PageLangs.Get("eform163_illustrate", "交接人指派");
 
-        atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
-        atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
-
-         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
-         hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
+        //atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
+        //atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
+        hidQuitUser.XDataBind = hidQuitUser.GetBPMBindingString(masterTable);
+        hidQuitUserName.XDataBind = hidQuitUserName.GetBPMBindingString(masterTable);
+        hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
+        hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
         //atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
         //atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
@@ -50,8 +51,10 @@
         lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
         lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
-        atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
-        atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
+        hidReceriver.XDataBind = hidReceriver.GetBPMBindingString(d1Table);
+        hidReceriverName.XDataBind = hidReceriverName.GetBPMBindingString(d1Table);
+        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
+        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
 
 
         QuitUserBind(srv);
@@ -62,8 +65,8 @@
     /// </summary>
     private void QuitUserBind(FRM116Service srv)
     {
-        atcQuitUser.DataSource = srv.GetcQuitUser();
-        atcQuitUser.DataBind();
+        atcQuitUserTemp.DataSource = srv.GetcQuitUser();
+        atcQuitUserTemp.DataBind();
     }
     /// <summary>
     /// 交接人資料繫結
@@ -72,8 +75,8 @@
     {
         atcDesignee.DataSource = srv.GetPointSendUser();
         atcDesignee.DataBind();
-        atcReceriver.DataSource = srv.GetPointSendUser();
-        atcReceriver.DataBind();
+        atcReceriverTemp.DataSource = srv.GetPointSendUser();
+        atcReceriverTemp.DataBind();
     }
 </script>
 <!DOCTYPE html>
@@ -89,7 +92,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?202401313323373132233343335313423333333333322343333334333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333531342333333333343343333333234332233433333343333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -110,7 +113,7 @@
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <div class="col-4 BPMelementA">
-                                 <cc1:AutoComplete ID="atcQuitUser" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcQuitUserValueChange" >
+                                 <cc1:AutoComplete ID="atcQuitUserTemp" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcQuitUserTempValueChange" >
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -120,6 +123,8 @@
                                  </cc1:AutoComplete>
                                    <aspxform:XTextBox ID="hidQuitUserLeader" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                    <aspxform:XTextBox ID="hidQuitUserLeaderName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                  <aspxform:XTextBox ID="hidQuitUser" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                  <aspxform:XTextBox ID="hidQuitUserName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              </div>
                         </div>
                     </div>
@@ -208,7 +213,7 @@
                                      </td>
                                      <td name="D1Item" class="TBborder col-2">
                                          <div id="Receriver">
-                                               <cc1:AutoComplete ID="atcReceriver" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverValueChange">
+                                               <cc1:AutoComplete ID="atcReceriverTemp" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverTempValueChange">
                                                        <Columns>
                                                          <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="100px" />
                                                          <cc1:AutoCompleteColumn BaseFieldName="empno" Title="員工編號" Width="100px" />
@@ -218,8 +223,8 @@
                                                    </cc1:AutoComplete>
                                          <%--  <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriverInfo" />--%>
                                             </div>
-                                           <aspxform:XTextBox ID="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                           <aspxform:XTextBox ID="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                           <aspxform:XTextBox ID="hidReceriver" name="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                           <aspxform:XTextBox ID="hidReceriverName" name="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                        
                    
                                      </td>
