@@ -104,7 +104,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?202401313323373132233343335313423333333353343434333223333433333333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333533434343332233337433333333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -150,12 +150,13 @@
                              <label id="lblMisTitle" runat="server" />
                          </div>
                          <div class="col-10 ContentB">
-                             <label id="lblMis" runat="server"  style="display:none"/>
-                           <%--  <aspxform:XLabel ID="lblMis" runat="server" CssClass="d-none"></aspxform:XLabel>--%>
+                            <%-- <label id="lblMis" runat="server"  style="display:none"/>--%>
+                            
                              <div id="ddlMisSW" class="w-15">
                                  <aspxform:XDropDownList ID="ddlMis" runat="server">
                                  </aspxform:XDropDownList>
                              </div>
+                              <aspxform:XLabel ID="lblMis" runat="server"></aspxform:XLabel>
                              <aspxform:XTextBox ID="hidPointSendUser" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidPointSendUserName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>
@@ -307,7 +308,8 @@
         };
         validateMsg = {
             NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
-
+            NowayReceriver1Value: '<%= PageLangs.Get("eform116_ReplyOption2","序號：") %>',
+            NowayReceriver2Value: '<%= PageLangs.Get("eform116_ReplyOption2","不能為交接人，請重新指定！") %>',
         };
         </script>
     </form>

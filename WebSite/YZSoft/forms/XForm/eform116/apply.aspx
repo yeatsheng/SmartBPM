@@ -92,7 +92,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333531342333333333343343333333234332233433333343333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333333333332344333223344332333333343333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -285,7 +285,10 @@
             validateMsg = {
                 NoQuitUserValue: '<%= PageLangs.Get("eform116_ReplyOption1","離職同仁為必填！") %>',
                 NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
-   
+                NoFindDataValue: '<%= PageLangs.Get("eform116_ReplyOption2","沒有找到該離職同仁的資產清單，請重新選擇離職同仁！") %>',
+                NoDataValue: '<%= PageLangs.Get("eform116_ReplyOption2","該離職同仁沒有資產交接清單！") %>',
+                NowayReceriver1Value: '<%= PageLangs.Get("eform116_ReplyOption2","序號：") %>',
+                NowayReceriver2Value: '<%= PageLangs.Get("eform116_ReplyOption2","不能為交接人，請重新指定！") %>',
            };
         </script>
     </form>

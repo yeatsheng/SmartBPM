@@ -60,16 +60,20 @@ function validation(data) {
     var msg = '';
     var frm116 = data['FormData']['FRM116'];
     var frm116_D1 = data['FormData']['FRM116_D1'];
-    $("div[id=lblQuitUserTitle]").removeClass('font-red');
-
+    $("label[id=lblQuitUserTitle]").removeClass('font-red');
+    $("div[id=lblReceriverTitle]").removeClass('font-red');
     if (frm116['QuitUser'] == '' || frm116['QuitUser'].trim().length == 0) {
         msg += validateMsg['NoQuitUserValue'] + '\n';
-        $("div[id=lblQuitUserTitle]").addClass('font-red');
+        $("label[id=lblQuitUserTitle]").addClass('font-red');
         if (msg != '') alert(msg);
 
         return false;
     }
-    $("div[id=lblReceriverTitle]").removeClass('font-red');
+    if (frm116_D1.length <= 0) {
+        msg += validateMsg['NoDataValue'] + '\n';
+        if (msg != '') alert(msg);
+        return false;
+    }
     for (var i = 0; i < frm116_D1.length; i++) {
         if (frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
             result = false;
@@ -79,10 +83,17 @@ function validation(data) {
 
             return false;
         }
+        if (frm116_D1[i].Receriver == frm116['QuitUser']) {
+            result = false;
+            msg += validateMsg['NowayReceriver1Value'] + frm116_D1[i].RelationRowGuid + " " + frm116_D1[i].Asdesc + validateMsg['NowayReceriver2Value'] + '\n';
+            $("div[id=lblReceriverTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
+        }
     }
     return result;
 }
-
 
 function ApplyShowUI() {
     debugger;
@@ -152,7 +163,11 @@ function ApproveShowUI() {
             var PointSendUserName = $("#hidPointSendUserName input").val().split(';');
             for (var i = 0; i < PointSendUserName.length; i++) {
                 var UserName = PointSendUserName[i].split('_');
-
+                var lblMis = $("div[id=lblMis]").find('span')[0].innerText;
+                if (lblMis != '') {
+                    $("div[id=lblMis]").find('span')[0].innerText += "=>";
+                }
+                $("div[id=lblMis]").find('span')[0].innerText += UserName[1];
             }
             
         }
@@ -228,7 +243,7 @@ function ApproveShowUI() {
     //}
 }
 
-function atcReceriverTempValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+function atcReceriverTempValueChange(e, row, text) {
     debugger;
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
@@ -241,7 +256,7 @@ function atcReceriverTempValueChange(e, row, text) {//atcAsNoValueChange擴充�
     }
     //UIChange();
 }
-function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套件裡會呼叫 
+function atcQuitUserTempValueChange(e, row, text) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
@@ -250,7 +265,7 @@ function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套
     //var count = grid.Blocks.length;
     if (resultData.length > 0) {
         $("#rowD1NoData").hide();
-        
+
         for (var i = 0; i < resultData.length; i++) {
 
             grid.appendBlock(0);//增加一行明細
@@ -261,7 +276,7 @@ function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套
             let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
             let lblKeepusern = $("div[name=lblKeepusern] span");
             let lblStorage = $("div[name=lblStorage] span");
-           
+
 
             lblAsno[i].innerText = resultData[i].ASNO;
             lblAsdesc[i].innerText = resultData[i].ASDESC;
@@ -269,7 +284,7 @@ function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套
             lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
             lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
             lblStorage[i].innerText = resultData[i].STORAGE;
-           
+
             var $table = $('#tableD1').find('div#Receriver table').eq(i);
             TOPCO.resetAutoComplete($table, (i + 1).toString());
 
@@ -279,7 +294,12 @@ function atcQuitUserTempValueChange(e, row, text) {//atcAsNoValueChange擴充套
         $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
         $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
     }
-    
+    else {
+        var msg = '';
+        msg += validateMsg['NoFindDataValue'] + '\n';
+        if (msg != '') alert(msg);
+    }
+   
     //if (resultData.DestinationFinish == "") {
     //    return false;
     //}
