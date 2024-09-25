@@ -271,42 +271,127 @@ public class FRM036Service
     }
     /// <summary>
     /// 取得原表單簽核人員的簽核資訊
+    /// 簽核順序：原表單非階層主管與高階主管人員->階層主管->高階主管(執行長級以上)
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
     public string GetAllUsersInStationF(Form036Data formData)
     {
-        var leader = string.Empty;
-        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
-        var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList(); //原本原簽核人
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
-        var newsignusers = orisignusers.Concat(orisupervisor).ToList(); //結合階層主管
-        newsignusers = newsignusers.Distinct().ToList();
-        var employeequit = new List<string>();
-        newsignusers.RemoveAll(x => x == "" || x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
-        var nextUsers = "";
+        var oriSignUsers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList(); //原本原簽核人
+        var oriSupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
 
-        //取得原表單簽核人已離職的人員
-        foreach (var item in newsignusers)
+        if (oriSignUsers.Count == 0)
+            return string.Join(";", oriSupervisor);
+
+        var misAdmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
+        var misAdminLeader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
+        var ceoRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairmanRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");    // 公司董事長
+        var masterChairmanRole = _procSrv.GetBPRoleUser("A", "Chairman");                           // 母公司董事長
+        var groupChairmanRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");   // 集團董事長
+        var fooldChainCeos = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+        var fooldChainChairmans = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
+
+        //移除階層主管人員
+        var newSignUsers = oriSignUsers.Except(oriSupervisor).ToList();
+        var newSupervisor = new List<string>(oriSupervisor);
+        //移除MIS主管的簽核角色及執行長簽核角色
+        newSignUsers.RemoveAll(x => new List<string>() { "", misAdmin, misAdminLeader, ceoRole, formData.APP_EFORM_COMMON.ApplyEmpNo }.Contains(x)); //原表單簽核人移除I-MIS主管及H-資訊處主管
+        newSupervisor.RemoveAll(x => new List<string>() { "", misAdmin, misAdminLeader, ceoRole }.Contains(x));
+        //移除副董事長層級
+        var removedLeader = new List<string>();
+        foreach (var chairman in fooldChainChairmans)
         {
-            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
+            if (newSignUsers.Contains(chairman) || newSupervisor.Contains(chairman))
             {
-                employeequit.Add(item);
+                newSignUsers.Remove(chairman);
+                newSupervisor.Remove(chairman);
+                removedLeader.Add(chairman);
+            }
+        }
+
+        //移除董事長層級以上的角色
+        if (newSignUsers.Contains(chairmanRole) || newSupervisor.Contains(chairmanRole))
+        {
+            newSignUsers.Remove(chairmanRole);
+            newSupervisor.Remove(chairmanRole);
+            if (!removedLeader.Contains(chairmanRole))
+            {
+                removedLeader.Add(chairmanRole);
+            }
+        }
+
+        if (newSignUsers.Contains(masterChairmanRole) || newSupervisor.Contains(masterChairmanRole))
+        {
+            newSignUsers.Remove(masterChairmanRole);
+            newSupervisor.Remove(masterChairmanRole);
+            if (!removedLeader.Contains(masterChairmanRole))
+            {
+                removedLeader.Add(masterChairmanRole);
+            }
+        }
+
+        if (newSignUsers.Contains(groupChairmanRole) || newSupervisor.Contains(groupChairmanRole))
+        {
+            newSignUsers.Remove(groupChairmanRole);
+            newSupervisor.Remove(groupChairmanRole);
+            if (!removedLeader.Contains(groupChairmanRole))
+            {
+                removedLeader.Add(groupChairmanRole);
+            }
+        }
+
+        //以下重新加入
+        //剩下的原表單簽核人過濾已離職人員
+        var employeeQuit = new List<string>();
+        foreach (var item in newSignUsers)
+        {
+            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item))
+            {
+                employeeQuit.Add(item);
             }
         }
         //將離職人員移除
-        newsignusers = newsignusers.Except(employeequit).ToList();
+        newSignUsers = newSignUsers.Except(employeeQuit).ToList();
 
 
-        //原本原簽核人不為空
-        nextUsers = string.Join(";", newsignusers.ToArray());
-        if (!orisignusers[0].Equals(""))
+        //加入階層主管，最高層級只到執行長層級
+        newSignUsers = newSignUsers.Concat(newSupervisor).ToList();
+
+        //加入執行長角色
+        if (oriSignUsers.Contains(ceoRole) || oriSupervisor.Contains(ceoRole))
         {
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            if (!newSignUsers.Contains(ceoRole))
+            {
+                newSignUsers.Add(ceoRole);
+            }
         }
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
+
+        //加入組織線上的董事長
+        foreach (string chairman in fooldChainChairmans)
+        {
+            if (removedLeader.Contains(chairman) && !newSignUsers.Contains(chairman))
+            {
+                newSignUsers.Add(chairman);
+            }
+        }
+
+        if (removedLeader.Contains(chairmanRole) && !newSignUsers.Contains(chairmanRole))
+        {
+            newSignUsers.Add(chairmanRole);
+        }
+
+        if (removedLeader.Contains(masterChairmanRole) && !newSignUsers.Contains(masterChairmanRole))
+        {
+            newSignUsers.Add(masterChairmanRole);
+        }
+
+        if (removedLeader.Contains(groupChairmanRole) && !newSignUsers.Contains(groupChairmanRole))
+        {
+            newSignUsers.Add(groupChairmanRole);
+        }
+
+        return string.Join(";", newSignUsers);
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -484,45 +569,46 @@ public class FRM036Service
     /// <summary>
     /// 取得BPM原表單簽核人員
     /// </summary>
-    /// <param name="taskids"></param>
+    /// <param name="taskid"></param>
     /// <returns></returns>
-    public List<string> GetBPMFormHistoryUsers(string taskids)
+    public List<string> GetBPMFormHistoryUsers(string taskid)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"with s as (
-	                  select distinct s.TaskID, s.OwnerAccount
-	                  from BPMDB.dbo.BPMInstProcSteps s 
-	                  where s.TaskID in ({0}) and s.HumanStep = 1 and CHARINDEX('sys',s.SelAction) = 0
-                      )
-                      SELECT DISTINCT s.TaskID,s.OwnerAccount AS OwnerAccounts
-                      FROM s", taskids);
-            dt = ee.ExecuteDataTable(sql);
+            var sql = @"
+	                  select TaskID, OwnerAccount
+	                  from BPMDB.dbo.BPMInstProcSteps 
+	                  where TaskID = @TaskID and HumanStep = 1 and CHARINDEX('sys',SelAction) = 0
+                      order by StepID";
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.TaskID = taskid;
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
     /// 取得K2原表單簽核人員
     /// </summary>
     /// <param name="cocode"></param>
-    /// <param name="eFormInstIDs"></param>
+    /// <param name="eFormInstID"></param>
     /// <returns></returns>
-    public List<string> GeteFormHistoryUsers(string cocode , string eFormInstIDs)
+    public List<string> GeteFormHistoryUsers(string cocode , string eFormInstID)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = string.Format(@"select distinct cocode + '_' + eFormInstID as TaskID, xuser as OwnerAccounts
+            var sql = string.Format(@"select cocode + '_' + eFormInstID as TaskID, xuser as OwnerAccount
                       from APP_EFORM_HISTORY 
-                      where cocode = @cocode and eFormInstID in (@eforminstids)");
+                      where cocode = @cocode and eFormInstID = @eforminstid
+                      order by id");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
-            sqlParams.eforminstids = eFormInstIDs;
+            sqlParams.eforminstid = eFormInstID;
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
@@ -530,24 +616,24 @@ public class FRM036Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <param name="doctype"></param>
-    /// <param name="docnos"></param>
+    /// <param name="docno"></param>
     /// <returns></returns>
-    public List<string> GetERPHistoryUsers(string cocode, string doctype,string docnos)
+    public List<string> GetERPHistoryUsers(string cocode, string doctype,string docno)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
         {
-            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docnos
-            and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
-            SELECT DISTINCT s.cocode || '_' || s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
+            var sql = string.Format(@"with s as (select s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docno
+            and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')) order by s.ID)
+            SELECT s.cocode || '_' || s.eFormInstID AS TaskID,s.xuser AS OwnerAccount
             FROM s");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
             sqlParams.doctype = doctype;
-            sqlParams.docnos = docnos;
+            sqlParams.docno = docno;
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
@@ -560,10 +646,10 @@ public class FRM036Service
     public List<string> GeteEasyFlowHistoryUsers(string EFDocType, string EFDocNo, string empno)
     {
         var result = new List<string>();
-        var sql = string.Format(@"SELECT distinct resdd.resdd007 FROM resdd JOIN resak ON resdd.resdd007 = resak.resak001
+        var sql = string.Format(@"SELECT resdd.resdd007 FROM resdd JOIN resak ON resdd.resdd007 = resak.resak001
                   WHERE resdd001 = @DocType and resdd002 = @DocNo AND resdd015 in (2,3,4)  AND ( resak.resak898 is null
                   or resak.resak898 = '' or (resak.resak898 > CONVERT(nvarchar(8), GETDATE(), 112)) )
-                  AND resdd.resdd007 <> @EmpNo");
+                  AND resdd.resdd007 <> @EmpNo order by resdd.resdd009");
         var sqlParams = new { DocType = EFDocType, DocNo = EFDocNo, EmpNo = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
