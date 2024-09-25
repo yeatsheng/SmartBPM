@@ -117,22 +117,42 @@ public class FRM094Service
             nextUser = string.Join(";", signUsers);//預設
         }
 
-        if (isCross || signUsers.Contains(gMan))
+        if (isCross)  // 跨公司公告
         {
-            if (formData.FRM094.AnnounceRangeClassValue != "01"
-                && formData.FRM094.AnnounceRangeClassValue != null
-                || formData.FRM094.AnnounceRangeClass != "例行性公告"
-                || EIPAnnounceDept != "行政支援處"
-                || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
-            {
-                if (gMan == ceoUserId)
+            if (formData.FRM094.AnnounceRangeClassValue != "01" && formData.FRM094.AnnounceRangeClassValue != null) {
+                // 如果申請類型不是例行性公告，或者公告部門不是行政支援處，則需送簽集團董事長
+                if (!(formData.FRM094.AnnounceRangeClass == "例行性公告"
+                      && EIPAnnounceDept == "行政支援處"))
                 {
-                    // 如果相同，先從 signUsers 中移除 ceoUserId
-                    signUsers.Remove(ceoUserId);
+                    if (gMan == ceoUserId)
+                    {
+                        // 如果 gMan 與 CEO 相同，先從 signUsers 中移除 CEO
+                        signUsers.Remove(ceoUserId);
+                    }
+                    // 將集團董事長 (gMan) 加入簽核用戶
+                    signUsers.Add(gMan);
                 }
-                signUsers.Add(gMan);
             }
+            
         }
+
+
+        //if (isCross || signUsers.Contains(gMan))
+        //{
+        //    if (formData.FRM094.AnnounceRangeClassValue != "01"
+        //        && formData.FRM094.AnnounceRangeClassValue != null
+        //        || formData.FRM094.AnnounceRangeClass != "例行性公告"
+        //        || EIPAnnounceDept != "行政支援處"
+        //        || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+        //    {
+        //        if (gMan == ceoUserId)
+        //        {
+        //            // 如果相同，先從 signUsers 中移除 ceoUserId
+        //            signUsers.Remove(ceoUserId);
+        //        }
+        //        signUsers.Add(gMan);
+        //    }
+        //}
         // 先判斷是否满足條件，如果满足，直接使用 signUsers 覆蓋 nextUser
         if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
         {
@@ -517,29 +537,71 @@ public class FRM094Service
     /// <returns></returns>
     private bool IsCrossCo(Form094Data formData)
     {
+        // 檢查 EIPAnnounceCocodeList 是否與當前 Cocode 不匹配
         if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode)
+            return true;
 
+        // 檢查 EmailAnnounceCocodeList 的郵件是否存在，並檢查 GroupEmails 的公司別是否匹配
         if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
         {
             var sql = @"
-                select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
-                from FRM094_R4 
-                WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
-            ";
-            var sqlParams = new {
+            select sum(
+                case 
+                    when SUBSTRING(GroupEmails, 0, CHARINDEX('-', GroupEmails)) = @Cocode 
+                    then 1 else -1 end
+            ) 
+            from FRM094_R4 
+            WHERE (CoCode = @Cocode OR CoCode = '*')  -- 匹配具體 Cocode 或全域性公告
+              AND XStatus = 'Y' 
+              AND CHARINDEX(EmailID, @EmailID) > 0
+        ";
+
+            var sqlParams = new
+            {
                 Cocode = formData.APP_EFORM_COMMON.Cocode,
                 EmailID = formData.FRM094.EmailAnnounceCocodeList
             };
+
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 var score = -1;
-                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+                // 如果 score 不等於 1，表示不匹配，返回 true
+                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1)
+                    return true;
             }
         }
 
+        // 如果都匹配，則返回 false，表示不是跨公司公告
         return false;
     }
+
+
+    //private bool IsCrossCo(Form094Data formData)
+    //{
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
+    //        && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
+    //    {
+    //        var sql = @"
+    //            select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
+    //            from FRM094_R4 
+    //            WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
+    //        ";
+    //        var sqlParams = new {
+    //            Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //            EmailID = formData.FRM094.EmailAnnounceCocodeList
+    //        };
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            var score = -1;
+    //            if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+    //        }
+    //    }
+
+    //    return false;
+    //}
 
     #region UI Data
     /// <summary>
