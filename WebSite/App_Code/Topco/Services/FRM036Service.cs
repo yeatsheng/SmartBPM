@@ -1267,7 +1267,7 @@ public class FRM036Service
     /// <returns>接案人資訊</returns>
     public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
 		              and quitdate is null and estatus<> '3'");
