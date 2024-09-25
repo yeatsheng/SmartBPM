@@ -119,21 +119,19 @@ public class FRM094Service
 
         if (isCross)  // 跨公司公告
         {
-            if (formData.FRM094.AnnounceRangeClassValue != "01" && formData.FRM094.AnnounceRangeClassValue != null) {
-                // 如果申請類型不是例行性公告，或者公告部門不是行政支援處，則需送簽集團董事長
-                if (!(formData.FRM094.AnnounceRangeClass == "例行性公告"
-                      && EIPAnnounceDept == "行政支援處"))
+            // 如果申請類型不是例行性公告，或者公告部門不是行政支援處，則需送簽集團董事長
+            if (!(formData.FRM094.AnnounceRangeClass == "例行性公告"
+                  && EIPAnnounceDept == "行政支援處"))
+            {
+                if (gMan == ceoUserId)
                 {
-                    if (gMan == ceoUserId)
-                    {
-                        // 如果 gMan 與 CEO 相同，先從 signUsers 中移除 CEO
-                        signUsers.Remove(ceoUserId);
-                    }
-                    // 將集團董事長 (gMan) 加入簽核用戶
-                    signUsers.Add(gMan);
+                    // 如果 gMan 與 CEO 相同，先從 signUsers 中移除 CEO
+                    signUsers.Remove(ceoUserId);
                 }
+                // 將集團董事長 (gMan) 加入簽核用戶
+                signUsers.Add(gMan);
             }
-            
+
         }
 
 
