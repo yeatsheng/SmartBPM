@@ -4,5 +4,6 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
         public string PrintText { get; set; }
+        public string IsPrintQRCode { get; set; }
 }
 
