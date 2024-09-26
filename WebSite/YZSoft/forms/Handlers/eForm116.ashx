@@ -62,7 +62,7 @@ public class eForm116 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var Assets = new System.Data.DataTable();
-        Assets=_frmSrv.GetAssets(yzReq.GetString("COCODE").ToString(),yzReq.GetString("EMPNO").ToString(),yzReq.GetString("EMPNAMEC").ToString());
+        Assets=_frmSrv.GetAssets(yzReq.GetString("COCODE").ToString(),yzReq.GetString("EMPNO").ToString());//,yzReq.GetString("EMPNAMEC").ToString()
 
         return Assets;
     }

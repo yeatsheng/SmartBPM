@@ -2,7 +2,8 @@
     /* if (!validation(data)) return false;*/
    
     debugger;
-
+    MailSave(data);
+    return false;
     if (!validation(data)) return false;
    // if (idx == 1) {
 
@@ -62,7 +63,8 @@ function validation(data) {
     var frm116_D1 = data['FormData']['FRM116_D1'];
     $("label[id=lblQuitUserTitle]").removeClass('font-red');
     $("div[id=lblReceriverTitle]").removeClass('font-red');
-    if (frm116['QuitUser'] == '' || frm116['QuitUser'].trim().length == 0) {
+
+    if (frm116['QuitUser'] == '' || frm116['QuitUser'].trim().length == 0 || $("#atcQuitUserTemp input")[0].value =='') {
         msg += validateMsg['NoQuitUserValue'] + '\n';
         $("label[id=lblQuitUserTitle]").addClass('font-red');
         if (msg != '') alert(msg);
@@ -289,17 +291,17 @@ function atcQuitUserTempValueChange(e, row, text) {
             TOPCO.resetAutoComplete($table, (i + 1).toString());
 
         }
-        $('#hidQuitUser input').val(row.EMPNO);
-        $('#hidQuitUserName input').val(row.EMPNAMEC);
-        $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
-        $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
+       
     }
     else {
         var msg = '';
         msg += validateMsg['NoFindDataValue'] + '\n';
         if (msg != '') alert(msg);
     }
-   
+    $('#hidQuitUser input').val(row.EMPNO);
+    $('#hidQuitUserName input').val(row.EMPNAMEC);
+    $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
+    $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
     //if (resultData.DestinationFinish == "") {
     //    return false;
     //}
@@ -418,4 +420,15 @@ function MisSave(data) {
         data.FormData.FRM116.PointSendUserName = PointSendUserName;
     }
    
+}
+function MailSave(data) {
+    var frm116 = data['FormData']['FRM116'];
+    var frm116_D1 = data['FormData']['FRM116_D1'];
+    frm116.iseMail = 'N';
+    for (var i = 0; i < frm116_D1.length; i++) {
+        if (frm116_D1[i].Asdesc.includes("@")) {
+            frm116.iseMail = 'Y';
+            break;
+        }
+    }   
 }

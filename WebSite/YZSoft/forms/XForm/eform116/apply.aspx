@@ -41,6 +41,7 @@
         hidQuitUserName.XDataBind = hidQuitUserName.GetBPMBindingString(masterTable);
         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
         hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
+        hidiseMail.XDataBind = hidiseMail.GetBPMBindingString(masterTable);
         //atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
         //atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
@@ -92,7 +93,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333333333332344333223344332333333343333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433333333333234433322334433233333333423343333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -244,7 +245,7 @@
 
 
 
-
+                     <aspxform:XTextBox ID="hidiseMail" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <div class="mt-4">
                         <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
