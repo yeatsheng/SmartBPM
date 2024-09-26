@@ -159,6 +159,11 @@ public class FRM094Service
         }
         else
         {
+            // 確保跨公司公告時，gMan 被加入到 nextUser
+            if (isCross && signUsers.Contains(gMan))
+            {
+                nextUser = string.Join(";", nextUser, gMan);
+            }
             //// 先將 signUsers 和 nextUser 中的人員分開為列表
             //var signUsersList = signUsers;
             //var nextUserList = nextUser.Split(';').ToList();
