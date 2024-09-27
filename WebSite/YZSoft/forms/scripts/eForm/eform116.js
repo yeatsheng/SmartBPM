@@ -3,7 +3,7 @@
    
     debugger;
     MailSave(data);
-    return false;
+
     if (!validation(data)) return false;
    // if (idx == 1) {
 
