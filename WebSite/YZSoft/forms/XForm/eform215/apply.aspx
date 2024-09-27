@@ -90,7 +90,7 @@
 
         /// 自動完成-取得員工SQL語法
         string CoCode = LoginUser.CoCode;
-        var formData = GetFormData<Form027Data>();
+        var formData = GetFormData<Form215Data>();
         if (formData != null)
         {
             CoCode = formData.APP_EFORM_COMMON.Cocode;
