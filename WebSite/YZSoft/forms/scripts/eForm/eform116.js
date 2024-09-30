@@ -31,8 +31,10 @@
 }
 function approveDoTransaction(data) {
     debugger;
+   
     var bpStation = $("#hidBpStation").val();
-    if (bpStation == 'D') {
+    if (!approvevalidation(data, bpStation)) return false;
+    if (bpStation == 'D') {     
         MisSave(data);
     }
 
@@ -55,7 +57,26 @@ function approveDoTransaction(data) {
 
     return true;
 }
+function validationD1(frm116, frm116_D1) {
+    var msg = '';
+    for (var i = 0; i < frm116_D1.length; i++) {
+        if (frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
+            msg += validateMsg['NoReceriverValue'] + '\n';
+            $("div[id=lblReceriverTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
 
+            return false;
+        }
+        if (frm116_D1[i].Receriver == frm116['QuitUser']) {
+            msg += validateMsg['NowayReceriver1Value'] + frm116_D1[i].RelationRowGuid + " " + frm116_D1[i].Asdesc + validateMsg['NowayReceriver2Value'] + '\n';
+            $("div[id=lblReceriverTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+
+            return false;
+        }
+    }
+    return true;
+}
 function validation(data) {
     var result = true;
     var msg = '';
@@ -76,27 +97,51 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    for (var i = 0; i < frm116_D1.length; i++) {
-        if (frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
-            result = false;
-            msg += validateMsg['NoReceriverValue'] + '\n';
-            $("div[id=lblReceriverTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
+    result = validationD1(frm116,frm116_D1);
+    //for (var i = 0; i < frm116_D1.length; i++) {
+    //    if (frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
+    //        result = false;
+    //        msg += validateMsg['NoReceriverValue'] + '\n';
+    //        $("div[id=lblReceriverTitle]").addClass('font-red');
+    //        if (msg != '') alert(msg);
 
-            return false;
-        }
-        if (frm116_D1[i].Receriver == frm116['QuitUser']) {
-            result = false;
-            msg += validateMsg['NowayReceriver1Value'] + frm116_D1[i].RelationRowGuid + " " + frm116_D1[i].Asdesc + validateMsg['NowayReceriver2Value'] + '\n';
-            $("div[id=lblReceriverTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
+    //        return false;
+    //    }
+    //    if (frm116_D1[i].Receriver == frm116['QuitUser']) {
+    //        result = false;
+    //        msg += validateMsg['NowayReceriver1Value'] + frm116_D1[i].RelationRowGuid + " " + frm116_D1[i].Asdesc + validateMsg['NowayReceriver2Value'] + '\n';
+    //        $("div[id=lblReceriverTitle]").addClass('font-red');
+    //        if (msg != '') alert(msg);
 
-            return false;
+    //        return false;
+    //    }
+    //}
+    return result;
+}
+function approvevalidation(data, bpStation) {
+    var result = true;
+    var msg = '';
+    var frm116 = data['FormData']['FRM116'];
+    var frm116_D1 = data['FormData']['FRM116_D1'];
+
+    if (bpStation == 'A' || bpStation == 'B') {
+        result = validationD1(frm116,frm116_D1);
+    }
+
+    if (bpStation == 'D') {
+        var selectval = $("#ddlMis").find('select option:selected').val();
+        if (selectval != "") {
+            var enpno = YZSoft.LoginUser.Account;
+
+            if (selectval == enpno) {
+                msg += validateMsg['NowayMisValue'] + '\n';
+                if (msg != '') alert(msg);
+                result = false;
+            }
         }
     }
     return result;
 }
-
 function ApplyShowUI() {
     debugger;
    
@@ -128,8 +173,9 @@ function ApproveShowUI() {
     //if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
     //    ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
     //}
-    var grid = agent.findGridFromTableName('', 'FRM116_D1');
-    var count = grid.Blocks.length;
+   // var grid = agent.findGridFromTableName('', 'FRM116_D1');
+    
+    var count = agent.FormTablesByName.FRM116_D1.Rows.length
     if (count > 0) {
         $("#rowD1NoData").hide();
     }
@@ -137,7 +183,7 @@ function ApproveShowUI() {
     $("div[name=ReceriverName]").hide();
     $("#MisUI").hide();
     $("#DesigneeUI").hide();
-    if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
+    if (bpStation == "" || bpStation == "FINISH") {//歸檔//FINISH
         bpStation = "Z";
     }
     if (bpStation < StationC) {
@@ -145,24 +191,26 @@ function ApproveShowUI() {
         $("#DesigneeUI").show();
     }
     if (bpStation >= StationC) {
-        $("#lblReceriverTitle").prev()[0].innerText = '';
         $("div[name=Receriver]").hide();
         $("div[name=ReceriverName]").show();
     
         let lblReceriverName = $("div[name=lblReceriverName] span");
         for (var i = 0; i < count; i++) {          
-            var recerivername = grid.rows[i]['bpmformdbconnstring:frm116_d1.recerivername'];
+            var recerivername = agent.FormTablesByName.FRM116_D1.Rows[i]['ReceriverName'];
             lblReceriverName[i].innerText = recerivername;
         }
        // $('#lblReceriverName input').val()=$('#hidReceriverName input').val();
         
     }
     if (bpStation >= StationD) {
-        if (bpStation != StationD) {
-            $("#ddlMisSW").hide();
-            $("#lblMis").show();
-            var Name = "";
-            var PointSendUserName = $("#hidPointSendUserName input").val().split(';');
+        $("#MisUI").show();  
+        $("#MisApply").hide();
+        $("#MisApprove").hide();
+
+        var PointSendUserName = $("#hidPointSendUserName input").val().split(';');
+        $("#MisApply").show();
+        if ($("#hidPointSendUserName input").val() != '') {
+            $("#MisApprove").show();
             for (var i = 0; i < PointSendUserName.length; i++) {
                 var UserName = PointSendUserName[i].split('_');
                 var lblMis = $("div[id=lblMis]").find('span')[0].innerText;
@@ -171,9 +219,15 @@ function ApproveShowUI() {
                 }
                 $("div[id=lblMis]").find('span')[0].innerText += UserName[1];
             }
-            
+
         }
-        $("#MisUI").show();      
+
+        if (bpStation != StationD) {
+            $("#MisApply").hide();
+            $("#MisApprove").show();
+        }   
+       
+           
     }
    
     //if (bpStation != StationC) {        
@@ -348,6 +402,7 @@ function initD1AutoComplete() {
     //var realId = TOPCO.resetAutoComplete($table, rowd1num);
 
 }
+//一鍵指派交接人
 function DoingSendUser() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
@@ -418,6 +473,10 @@ function MisSave(data) {
         }
         data.FormData.FRM116.PointSendUser = PointSendUser;
         data.FormData.FRM116.PointSendUserName = PointSendUserName;
+        data.FormData.FRM116.HasPointSendUser = 'Y';
+    }
+    else {
+        data.FormData.FRM116.HasPointSendUser = 'N';
     }
    
 }

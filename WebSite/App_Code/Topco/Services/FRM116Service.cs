@@ -43,7 +43,7 @@ public class FRM116Service
     /// <returns></returns>
     public string GetAllUsersInStationC(Form116Data formData)
     {
-        var nextUser = string.Join(";", formData.FRM116_D1.Select(u => u.Receriver)); //.ToList().ToArray()
+        var nextUser = string.Join(";", formData.FRM116_D1.Select(u => u.Receriver).Distinct());
       
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
@@ -77,7 +77,7 @@ public class FRM116Service
         {
             UserA.Add(Users);
         }
-        UserTemp = UserA.Distinct().ToList();
+        UserTemp = UserA.ToList();
         var nextUsers = string.Join(";", UserTemp.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
@@ -312,8 +312,8 @@ public class FRM116Service
             }
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                var sqlParams = new { empno = userTemp, cocode= formData.APP_EFORM_COMMON.Cocode };
-                var sql = string.Format(@"select empno,empnamec from dcd003$master where empno in(:empno) and cocode=:cocode");
+                var sqlParams = new { cocode= formData.APP_EFORM_COMMON.Cocode };
+                var sql = string.Format(@"select empno,empnamec from dcd003$master where empno in({0}) and cocode=:cocode", userTemp);
                 dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }

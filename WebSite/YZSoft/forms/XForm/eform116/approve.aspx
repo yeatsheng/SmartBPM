@@ -11,6 +11,8 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
+
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -20,27 +22,28 @@
         var srv = new FRM116Service(_dbSrv);
         var formData = GetFormData<Form116Data>();
         uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
-        lblQuitUserTitle.InnerText = PageLangs.Get("eform116_Purpose", "離職同仁");
-        lblPointSendUserTitle.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
-        lblD1Title.Text = PageLangs.Get("eform116_il3lustrate", "資產清單");
-        lblAsnoTitle.Text = PageLangs.Get("eform116_il3lustrate", "資產編號");
-        lblAsdescTitle.Text = PageLangs.Get("eform116_ill3ustrate", "資產說明");
-        lblCoabbvTitle.Text = PageLangs.Get("eform116_ill3ustrate", "公司別");
-        lblKeepdeptnonTitle.Text = PageLangs.Get("eform116_i3llustrate", "管理部門");
-        lblKeepusernTitle.Text = PageLangs.Get("eform116_il3lustrate", "原管理人");
-        lblStorageTitle.Text = PageLangs.Get("eform116_ill3ustrate", "存放地點");
-        lblReceriverTitle.Text = PageLangs.Get("eform116_i3llustrate", "交接人");
-        lblNodata.Text = PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
+        lblQuitUserTitle.InnerText=PageLangs.Get("eform116_QuitUser", "離職同仁");
+        lblPointSendUserTitle.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
+        lblD1Title.Text=PageLangs.Get("eform116_Assetlist", "資產清單");
+        lblAsnoTitle.Text=PageLangs.Get("eform116_Asno", "資產編號");
+        lblAsdescTitle.Text=PageLangs.Get("eform116_Asdesc", "資產說明");
+        lblCoabbvTitle.Text=PageLangs.Get("eform116_Coabbv", "公司別");
+        lblKeepdeptnonTitle.Text=PageLangs.Get("eform116_Keepdeptnon", "管理部門");
+        lblKeepusernTitle.Text=PageLangs.Get("eform116_Keepusern", "原管理人");
+        lblStorageTitle.Text=PageLangs.Get("eform116_Storage", "存放地點");
+        lblReceriverTitle.Text=PageLangs.Get("eform116_Receriver", "交接人");
+        lblNodata.Text=PageLangs.Get("eform116_NoFindDatalist", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
         lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
-        lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
-        btnPointSendUser.InnerText = PageLangs.Get("eform163_illustrate", "交接人指派");
-        lblMisTitle.InnerText = PageLangs.Get("eform116_i3llustrate", "MIS硬體指派人");
+        lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
+        btnPointSendUser.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
+        lblMisTitle.InnerText = PageLangs.Get("eform116_Mis", "MIS硬體指派人");
         hidQuitUser.XDataBind = hidQuitUser.GetBPMBindingString(masterTable);
         lblQuitUserName.XDataBind = lblQuitUserName.GetBPMBindingString(masterTable);
         ddlMis.XDataBind = ddlMis.GetBPMBindingString(masterTable);
         hidPointSendUser.XDataBind = hidPointSendUser.GetBPMBindingString(masterTable);
         hidPointSendUserName.XDataBind = hidPointSendUserName.GetBPMBindingString(masterTable);
         hidDestinationUserD.XDataBind = hidDestinationUserD.GetBPMBindingString(masterTable);
+        hidHasPointSendUser.XDataBind = hidHasPointSendUser.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
         lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
@@ -64,6 +67,10 @@
         {
             MisBind(srv,formData);
         }
+         if (Request["pid"] == null)
+         {
+             uceFormComment.Visible = false;
+         }
     }
 
     /// <summary>
@@ -104,7 +111,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433353134233333333533434343332233337433333333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333531334333233333333353343333433433433326233337433333333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -149,14 +156,27 @@
                          <div class="col-2 Title bg-gray">
                              <label id="lblMisTitle" runat="server" />
                          </div>
-                         <div class="col-10 ContentB">
-                            <%-- <label id="lblMis" runat="server"  style="display:none"/>--%>
+                         <div class="col-10 ContentB text-left">
+
+                            <div class="w-100">
+                                <div id="MisApprove" class="w-100">
+                                   <aspxform:XLabel ID="lblMis" runat="server"></aspxform:XLabel>
+
+                                </div>
+                                <div id="MisApply" class="w-15">
+                               <aspxform:XDropDownList ID="ddlMis" runat="server">
+                                    </aspxform:XDropDownList>
+                                </div>
+                            </div>
+                              
+                            <%-- <div class="col-12  text-left">
+                                
+                             </div>--%>
+                              
+                            <%-- <div id="ddlMisSW" class="ContentB w-15">
+                                
+                             </div>--%>
                             
-                             <div id="ddlMisSW" class="w-15">
-                                 <aspxform:XDropDownList ID="ddlMis" runat="server">
-                                 </aspxform:XDropDownList>
-                             </div>
-                              <aspxform:XLabel ID="lblMis" runat="server"></aspxform:XLabel>
                              <aspxform:XTextBox ID="hidPointSendUser" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidPointSendUserName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>
@@ -191,7 +211,6 @@
                                     <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="TBborder align-middle col-2">
-                                    <span class="font-red">*</span>
                                     <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
                                 </td>
                             </tr>
@@ -204,7 +223,7 @@
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
                                 </td>
-                                <td class="TBborder col-1">
+                                <td class="align-middle TBborder col-1">
                                     <aspxform:XLabel name="lblAsno" ID="lblAsno" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="align-middle TBborder col-2">
@@ -223,7 +242,7 @@
                                 <td class="align-middle TBborder col-1">
                                     <aspxform:XLabel name="lblStorage" ID="lblStorage" runat="server"></aspxform:XLabel>
                                 </td>
-                                <td name="D1Item" class="TBborder col-2">
+                                <td name="D1Item" class="align-middle TBborder col-2">
                                     <div id="Receriver" name="Receriver">
                                         <cc1:AutoComplete ID="atcReceriverTemp" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverTempValueChange">
                                             <Columns>
@@ -237,8 +256,8 @@
                                     <div id="ReceriverName" name="ReceriverName">
                                         <aspxform:XLabel name="lblReceriverName" ID="lblReceriverName" runat="server"></aspxform:XLabel>
                                     </div>
-                                    <aspxform:XTextBox ID="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                    <aspxform:XTextBox ID="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidReceriver" name="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidReceriverName" name="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
 
                                 </td>
@@ -256,6 +275,7 @@
                         </tfoot>
                     </table>
                      <aspxform:XTextBox ID="hidQuitUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidHasPointSendUser" runat="server" HiddenInput="true"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidDestinationUserD" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     
                      <input type="hidden" id="hidBpStation" runat="server" />
@@ -295,10 +315,10 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件 
-            if (data.success === false) return false;
-            if (agent.StepName.split('-')[0] === 'FINISH') {
-                return FinishHandle(TOPCO.tempData);
-            }
+            //if (data.success === false) return false;
+            //if (agent.StepName.split('-')[0] === 'FINISH') {
+            //    return FinishHandle(TOPCO.tempData);
+            //}
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
@@ -307,9 +327,10 @@
 			//退件給非申請人事件
         };
         validateMsg = {
-            NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
-            NowayReceriver1Value: '<%= PageLangs.Get("eform116_ReplyOption2","序號：") %>',
-            NowayReceriver2Value: '<%= PageLangs.Get("eform116_ReplyOption2","不能為交接人，請重新指定！") %>',
+            NoReceriverValue: '<%= PageLangs.Get("eform116_validate_Receriver","交接人為必填！") %>',
+            NowayReceriver1Value: '<%= PageLangs.Get("eform116_validate_No","序號：") %>',
+            NowayReceriver2Value: '<%= PageLangs.Get("eform116_validate_Reassign","不能為交接人，請重新指定！") %>',
+            NowayMisValue: '<%= PageLangs.Get("eform116_validate_Mis","指派人不能為當前用戶，請重新選擇！") %>',
         };
         </script>
     </form>

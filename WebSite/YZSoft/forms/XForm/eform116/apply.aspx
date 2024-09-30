@@ -20,30 +20,26 @@
         var d1Table = "FRM116_D1";
         var srv = new FRM116Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform116_FormName", "資產交接單");
-        lblQuitUserTitle.InnerText=PageLangs.Get("eform116_Purpose", "離職同仁");
-        lblPointSendUserTitle.InnerText=PageLangs.Get("eform163_illustrate", "交接人指派");
-        lblD1Title.Text=PageLangs.Get("eform116_il3lustrate", "資產清單");
-        lblAsnoTitle.Text=PageLangs.Get("eform116_il3lustrate", "資產編號");
-        lblAsdescTitle.Text=PageLangs.Get("eform116_ill3ustrate", "資產說明");
-        lblCoabbvTitle.Text=PageLangs.Get("eform116_ill3ustrate", "公司別");
-        lblKeepdeptnonTitle.Text=PageLangs.Get("eform116_i3llustrate", "管理部門");
-        lblKeepusernTitle.Text=PageLangs.Get("eform116_il3lustrate", "原管理人");
-        lblStorageTitle.Text=PageLangs.Get("eform116_ill3ustrate", "存放地點");
-        lblReceriverTitle.Text=PageLangs.Get("eform116_i3llustrate", "交接人");
-        lblNodata.Text=PageLangs.Get("eform116_i3llustrate", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
+        lblQuitUserTitle.InnerText=PageLangs.Get("eform116_QuitUser", "離職同仁");
+        lblPointSendUserTitle.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
+        lblD1Title.Text=PageLangs.Get("eform116_Assetlist", "資產清單");
+        lblAsnoTitle.Text=PageLangs.Get("eform116_Asno", "資產編號");
+        lblAsdescTitle.Text=PageLangs.Get("eform116_Asdesc", "資產說明");
+        lblCoabbvTitle.Text=PageLangs.Get("eform116_Coabbv", "公司別");
+        lblKeepdeptnonTitle.Text=PageLangs.Get("eform116_Keepdeptnon", "管理部門");
+        lblKeepusernTitle.Text=PageLangs.Get("eform116_Keepusern", "原管理人");
+        lblStorageTitle.Text=PageLangs.Get("eform116_Storage", "存放地點");
+        lblReceriverTitle.Text=PageLangs.Get("eform116_Receriver", "交接人");
+        lblNodata.Text=PageLangs.Get("eform116_NoFindDatalist", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
         lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
-        lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote2", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
-        btnPointSendUser.InnerText=PageLangs.Get("eform163_illustrate", "交接人指派");
+        lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
+        btnPointSendUser.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
 
-        //atcQuitUser.XDataBindText = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUserName");
-        //atcQuitUser.XDataBindValue = atcQuitUser.GetBPMBindingString(tableName: masterTable, colName: "QuitUser");
         hidQuitUser.XDataBind = hidQuitUser.GetBPMBindingString(masterTable);
         hidQuitUserName.XDataBind = hidQuitUserName.GetBPMBindingString(masterTable);
         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
         hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
         hidiseMail.XDataBind = hidiseMail.GetBPMBindingString(masterTable);
-        //atcPointSendUser.XDataBindText = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUserName");
-        //atcPointSendUser.XDataBindValue = atcPointSendUser.GetBPMBindingString(tableName: masterTable, colName: "PointSendUser");
 
         tableD1.SetGridAttr(d1Table);
         lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
@@ -54,9 +50,6 @@
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
         hidReceriver.XDataBind = hidReceriver.GetBPMBindingString(d1Table);
         hidReceriverName.XDataBind = hidReceriverName.GetBPMBindingString(d1Table);
-        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
-        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
-
 
         QuitUserBind(srv);
         PointSendUserBind(srv);
@@ -93,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333333333333234433322334433233333333423343333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433423343333435233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -181,7 +174,6 @@
                                          <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                       <td class="TBborder align-middle col-2">
-                                          <span class="font-red">*</span>
                                          <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
                                      </td>
                                  </tr>
@@ -193,7 +185,7 @@
                                              <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>
                                          </div>
                                      </td>
-                                     <td class="TBborder col-1">
+                                     <td class="align-middle TBborder col-1">
                                          <aspxform:XLabel name="lblAsno" ID="lblAsno" runat="server"></aspxform:XLabel>
                                      </td>
                                      <td class="align-middle TBborder col-2">
@@ -212,7 +204,7 @@
                                       <td class="align-middle TBborder col-1">
                                            <aspxform:XLabel name="lblStorage" ID="lblStorage" runat="server"></aspxform:XLabel>                                       
                                      </td>
-                                     <td name="D1Item" class="TBborder col-2">
+                                     <td name="D1Item" class="align-middle TBborder col-2">
                                          <div id="Receriver">
                                                <cc1:AutoComplete ID="atcReceriverTemp" runat="server" ValueField="empno" TextField="acText" SearchField="empno,empnamec,empnamee,deptno,acText" OnClientSelectedValueChanged="atcReceriverTempValueChange">
                                                        <Columns>
@@ -284,12 +276,12 @@
            
         });
             validateMsg = {
-                NoQuitUserValue: '<%= PageLangs.Get("eform116_ReplyOption1","離職同仁為必填！") %>',
-                NoReceriverValue: '<%= PageLangs.Get("eform116_ReplyOption2","交接人為必填！") %>',
-                NoFindDataValue: '<%= PageLangs.Get("eform116_ReplyOption2","沒有找到該離職同仁的資產清單，請重新選擇離職同仁！") %>',
-                NoDataValue: '<%= PageLangs.Get("eform116_ReplyOption2","該離職同仁沒有資產交接清單！") %>',
-                NowayReceriver1Value: '<%= PageLangs.Get("eform116_ReplyOption2","序號：") %>',
-                NowayReceriver2Value: '<%= PageLangs.Get("eform116_ReplyOption2","不能為交接人，請重新指定！") %>',
+                NoQuitUserValue: '<%= PageLangs.Get("eform116_validate_QuitUser","離職同仁為必填！") %>',
+                NoReceriverValue: '<%= PageLangs.Get("eform116_validate_Receriver","交接人為必填！") %>',
+                NoFindDataValue: '<%= PageLangs.Get("eform116_NoFindDatalist","沒有找到該離職同仁的資產清單，請重新選擇離職同仁！") %>',
+                NoDataValue: '<%= PageLangs.Get("eform116_validate_Datalist","該離職同仁沒有資產交接清單！") %>',
+                NowayReceriver1Value: '<%= PageLangs.Get("eform116_validate_No","序號：") %>',
+                NowayReceriver2Value: '<%= PageLangs.Get("eform116_validate_Reassign","不能為交接人，請重新指定！") %>',
            };
         </script>
     </form>
