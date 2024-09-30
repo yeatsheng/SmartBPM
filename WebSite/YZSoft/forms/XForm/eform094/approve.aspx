@@ -13,30 +13,45 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/eform094/UcHint.ascx" TagPrefix="uc3" TagName="UcHint" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var formData = GetFormData<Form094Data>();
         var masterTable = "FRM094";
         var d1Table = "FRM094_D1";
         var bpStation = GetBPstation();
+        hidBpStation.Value = GetBPstation();
         var srv = new FRM094Service(_dbSrv);
 
         divPreviewMail.Visible = bpStation == "B";
 
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
 
+        if (formData.FRM094.AnnounceRangeValue == "02") {
+            divExcludeDept.Visible = false;
+        }
+
         //公告範圍
         lblAnnounceRange.XDataBind = lblAnnounceRange.GetBPMBindingString(masterTable);
+        hidAnnounceRangeValue.XDataBind = hidAnnounceRangeValue.GetBPMBindingString(masterTable);
+        //hidAnnounceRange.Express = string.Format("javascript('rangeValueChange',{0})", ddlAnnounceRangeValue.XDataBind);
+
+        var val33 = hidAnnounceRangeValue.Text;
+
         //申請類型
         lblAnnounceRangeClass.XDataBind = lblAnnounceRangeClass.GetBPMBindingString(masterTable);
         lblRoutineAnnounceDept.XDataBind = lblRoutineAnnounceDept.GetBPMBindingString(masterTable);
-
+        hidRoutineAnnounceDeptno.XDataBind = hidRoutineAnnounceDeptno.GetBPMBindingString(masterTable);
         #region EIP公告
         //公告部門
         lblEIPAnnounceDept.XDataBind = lblEIPAnnounceDept.GetBPMBindingString(masterTable);
+        hidEIPAnnounceDeptValue.XDataBind = hidEIPAnnounceDeptValue.GetBPMBindingString(masterTable);
         //公告類別
         lblEIPAnnounceClass.XDataBind = lblEIPAnnounceClass.GetBPMBindingString(masterTable);
+        hidEIPAnnounceClassValue.XDataBind = hidEIPAnnounceClassValue.GetBPMBindingString(masterTable);
+
         //公告公司別
         hidEIPAnnounceCocodeList.XDataBind = hidEIPAnnounceCocodeList.GetBPMBindingString(masterTable);
         hidEIPAnnounceCocodeList.HiddenExpress = string.Format("javascript('zoneInit',{0})", hidEIPAnnounceCocodeList.XDataBind);
@@ -47,7 +62,7 @@
         lblEIPAnnounceTopic.XDataBind = lblEIPAnnounceTopic.GetBPMBindingString(masterTable);
 
         //內容
-        lblEIPAnnounceContent.XDataBind = lblEIPAnnounceContent.GetBPMBindingString(masterTable);
+        uctEIPAnnounceContent.XDataBind = uctEIPAnnounceContent.GetBPMBindingString(masterTable);
 
         //網頁連結
         lblEIPAnnounceLinkURL.XDataBind = lblEIPAnnounceLinkURL.GetBPMBindingString(masterTable);
@@ -66,7 +81,7 @@
         //主旨
         lblEmailAnnounceTopic.XDataBind = lblEmailAnnounceTopic.GetBPMBindingString(masterTable);
         //內容
-        lblEmailAnnounceContent.XDataBind = lblEmailAnnounceContent.GetBPMBindingString(masterTable);
+        uctEmailAnnounceContent.XDataBind = uctEmailAnnounceContent.GetBPMBindingString(masterTable);
 
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
@@ -95,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240920001"></script>
 </head>
 <body>
     <form runat="server">
@@ -114,6 +129,7 @@
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblAnnounceRange" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidAnnounceRangeValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
@@ -123,6 +139,8 @@
                             <aspxform:XLabel ID="lblAnnounceRangeClass" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblRoutineAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
+                        <aspxform:XTextBox ID="hidRoutineAnnounceDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        
                     </div>
                     <div class="row TBborder" id="divMail" style="display: none;">
                         <div class="col-12 Title bg-gray">
@@ -147,7 +165,8 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lblEmailAnnounceContent" runat="server"></aspxform:XLabel>--%>
+                            <uc3:ucHtmlText ID="uctEmailAnnounceContent" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder" id="divEIP" style="display: none;">
@@ -158,12 +177,15 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceDept" runat="server"></aspxform:XLabel>
                         </div>
+                        <aspxform:XTextBox ID="hidEIPAnnounceDeptValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        
                         <div class="col-2 Title bg-light-gray">
 
                             <%= PageLangs.Get("eform094_label_AnnounceClassValue","公告類別") %>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEIPAnnounceClass" runat="server" HiddenInput="true"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidEIPAnnounceClassValue" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-light-gray">
 
@@ -185,7 +207,8 @@
                             <%= PageLangs.Get("eform094_label_AnnounceContent","內容") %>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lblEIPAnnounceContent" runat="server"></aspxform:XLabel>--%>
+                            <uc3:ucHtmlText ID="uctEIPAnnounceContent" runat="server" />
                         </div>
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_AnnounceLinkURL","網頁連結") %>
@@ -206,7 +229,7 @@
                             <a href="MailPreview.aspx" id="hrefPreviewMail" target="_blank"><%= PageLangs.Get("eform094_label_PreviewMail","預覽郵件") %></a>
                         </div>
                     </div>
-                    <div class="row TBborder mb-4">
+                    <div class="row TBborder mb-4" runat="server" id="divExcludeDept">
                         <div class="col-2 Title bg-light-gray">
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>
@@ -260,15 +283,26 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
+            <div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
-            validateMsg = undefined;
+            /*validateMsg = undefined;*/
+            validateMsg = {
+                Notice2Value: '<%= PageLangs.Get("eform094_Notice2Value","公告期限") %>',
+            };
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "公告申請表 ")%>',
+            };
             TOPCO.FnBeforeSubmit = function (data) {
-                return doTransaction(data);
+                //return doTransaction(data);
+                return ApproveTransaction(data);
+                
             }
         });
         TOPCO.FnsReady.push(function () {

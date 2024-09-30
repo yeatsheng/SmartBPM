@@ -14,6 +14,17 @@
         msg += (validateMsg['ddlAnnounceRangeClassValue'] + '\n');
         result = false;
     }
+    debugger;
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    //// 計算數量20240723移除
+    //var attachmentCount = attachmentItems.length;
+    //if (frm094['AnnounceRangeClassValue'] == "02") {
+    //    if (attachmentCount < 1) {//附件數量
+    //        msg += (validateMsg['AttachFilesValue'] + '\n');
+    //        result = false;
+    //    }
+    //}
  
     if (!$('#atcRoutineAnnounceDeptno').is(':hidden') && frm094['RoutineAnnounceDeptno'] == '') {
         msg += (validateMsg['atcRoutineAnnounceDeptno'] + '\n');
@@ -46,7 +57,7 @@
         var $cocodeOptions = $('#libEIPAnnounceCocodeList select').find('option');
         TOPCO.setFormValue('FRM094', 'EIPAnnounceCocodeList', $cocodeOptions.map((_, e) => e.value).get().join(','));
         $cocodeOptions.prop("selected", true);
-
+        debugger;
         TOPCO.setFormValue('FRM094', 'EIPAnnounceDept', $('#ddlEIPAnnounceDeptValue select option:selected').text());
         TOPCO.setFormValue('FRM094', 'EIPAnnounceClass', $('#ddlEIPAnnounceClassValue select option:selected').text());
 
@@ -54,7 +65,7 @@
             msg += (validateMsg['ddlEIPAnnounceDeptValue'] + '\n');
             result = false;
         }
-
+        
         if (frm094['EIPAnnounceClassValue'] == '') {
             msg += (validateMsg['ddlEIPAnnounceClassValue'] + '\n');
             result = false;
@@ -106,10 +117,14 @@ function setCtlCoCode(values, leftCtrId, rightCtrId) {
 }
 
 function rangeValueChange(val, e, target) {
+    debugger;
     $(target).find('input').val($('#ddlAnnounceRangeValue select option:selected').text());
 
     var $divMail = $('#divMail');
     var $divEIP = $('#divEIP');
+    var $divExcludeDept = $('#divExcludeDept');
+
+    
 
     $divMail.hide();
     $divEIP.hide();
@@ -120,16 +135,22 @@ function rangeValueChange(val, e, target) {
             $('#libEIPAnnounceCocodes select option').show();
             $('#libEIPAnnounceCocodeList select option').remove();
             $divMail.find('input').val('');
+            $divExcludeDept.show();
             break;
         case "02":
             $divMail.show();
             $('#libEmailAnnounceCocodes select option').show();
             $('#libEmailAnnounceCocodeList select option').remove();
             $divEIP.find('input').val('');
+            $divExcludeDept.hide();
+            agent.findGridFromTableName('', 'FRM094_D1').clearBlocks();
+            
+            //$('#atcExcludeDept_txt_Text').val('');
             break;
         case "03":
             $divMail.show();
             $divEIP.show();
+            $divExcludeDept.show();
             break;
         default:
     }
@@ -176,6 +197,7 @@ function minusCoCodes(leftCtl, rightCtl) {
 }
 
 function zoneInit(val, stru, el) {
+    debugger;
     if (val == '') return true;
 
     var $select = $(el).next();
@@ -209,6 +231,7 @@ function tempExcludeDept(e, row, val) {
 }
 
 function excludeDeptChange() {
+    debugger;
     if (tempExcludeDeptRow === undefined) return;
 
     var cocode = tempExcludeDeptRow['COCODE'];
@@ -220,8 +243,8 @@ function excludeDeptChange() {
     var index = grid.Blocks.length - 1;
 
     grid.appendBlock(0);
-    index++;
 
+    index++;
     grid.Blocks[index].Eles[1].setValue(cocode);
     grid.Blocks[index].Eles[2].setValue(coabbv);
     grid.Blocks[index].Eles[3].setValue(deptno);
@@ -242,9 +265,30 @@ function doTransaction(data) {
   
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == "B") {
+        //提示訊息
+        var result = windowsconfrim(data);
+        if (result) {
 
+            var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
+            var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
+
+            // 使用警告訊息內容進行確認提示
+            var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
+            var checkType = confirm(msgAlert);
+
+            // 如果使用者選擇「取消」，則返回 false，停止後續動作
+            if (!checkType) return false;
+        } else {
+            // 這裡可以加入當 result 為 false 時的其他邏輯處理
+        }
+    }
+    
+    if (!validation(data)) return false;
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
+
 
     if (resultData == null) {
         return false;
@@ -254,6 +298,116 @@ function doTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
+    //清空公告部門 ddlEIPAnnounceDeptValue、公告類別EIPAnnounceClassValue
+    if (data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceDeptValue', "");
+        TOPCO.setFormValue('FRM094', 'EIPAnnounceClassValue', "");
+        
+    }
+
+
+    debugger;
+    var titleFolio = valueText["titleFolioText"];
+    var frm094 = data['FormData']['FRM094'];
+    if (frm094['EIPAnnounceDateS'] != "") {
+        var dateOnly = frm094['EIPAnnounceDateS'].split(' ')[0];
+        var newtitle = titleFolio + "（" + dateOnly + "）";
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', newtitle);
+    }
+    else {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    }
+    
+    return true;
+}
+
+function ApproveTransaction(data) {
+
+    TOPCO.tempData = data;
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
+    if (resultData == null) {
+        return false;
+    }
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == "B") {
+        //提示訊息
+        var result = windowsconfrim(data);
+        if (result) {
+
+            var SDate = data['FormData']['FRM094']['EIPAnnounceDateS'].substring(0, 10);
+            var EDate = data['FormData']['FRM094']['EIPAnnounceDateE'].substring(0, 10);
+
+            // 使用警告訊息內容進行確認提示
+            var msgAlert = validateMsg['Notice2Value'] + " 開始日期: " + SDate + " 結束日期: " + EDate;
+            var checkType = confirm(msgAlert);
+
+            // 如果使用者選擇「取消」，則返回 false，停止後續動作
+            if (!checkType) return false;
+        } else {
+            // 這裡可以加入當 result 為 false 時的其他邏輯處理
+        }
+    }
+
+
+    //將要寫入的資料補充進去
+    TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
+    TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
 
     return true;
+}
+
+function EIPAnnounceDeptValueChange(val) {
+    debugger;
+    //EIP公告：公告部門」選擇"員工福委會"：「EIP公告：公告類別」固定選擇"一般公告"，不開放修改
+    var ddl = document.getElementById("ext-element-27");
+    if (val == "10") {
+        ddl.value = "general"; // 設置為 "一般公告"
+        ddl.disabled = true;   // 禁用選擇
+    } else {
+        ddl.disabled = false;  // 啟用選擇
+    }
+    
+}
+
+function windowsconfrim(data) {
+    debugger;
+    var frm094 = data['FormData']['FRM094'];
+
+    function buildAlertMessage() {
+        var msgAlert = '';
+
+
+        var SDate = frm094['EIPAnnounceDateS'];
+        var EDate = frm094['EIPAnnounceDateE'];
+
+        var SdateOnly = SDate.substring(0, 10);
+        var EdateOnly = EDate.substring(0, 10);
+
+        if (frm094['EIPAnnounceDateS'] != "" && frm094['EIPAnnounceDateE'] != "") {
+            //msgAlert += (validateMsg['Notice2Value'] + SdateOnly + EdateOnly + '\n');
+
+            msgAlert += (validateMsg['Notice2Value'] + " 開始日期: " + SdateOnly + " 結束日期: " + EdateOnly + '\n');
+
+            //msgAlert += ("測試" + " 開始日期: " + SdateOnly + " 結束日期: " + EdateOnly + '\n');
+
+        }
+
+        return msgAlert;
+    }
+    var msgAlert = buildAlertMessage();
+    // 显示警告框
+    //window.alert(msgAlert);
+    // 返回 true，表示继续执行后续逻辑
+
+    if (msgAlert != "") {
+        return true;
+    }
+    else {
+        return false;
+    }
+
+
 }
