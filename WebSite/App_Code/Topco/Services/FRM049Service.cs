@@ -123,19 +123,24 @@ public class FRM049Service
     /// <returns></returns> 
     public string GetAllUsersInStationD(Form049Data formData, UserInfoModel loginUser)
     {
-        var nextUsers = GetD_Data(formData, loginUser);
+        //var nextUsers = GetD_Data(formData, loginUser);
+        var nextUsers = GetCtoD_Data(formData, loginUser);
         var Bdata = GetB_Data(formData).Split(';').ToList();
-        var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+        //var Cdata = GetCtoD_Data(formData).Split(';').ToList();
+        var Cdata = GetC_Data(formData).Split(';').ToList();
 
-        var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : "";
+
+        var BUser = Bdata.Count > 0 ? Bdata[Bdata.Count() - 1] : ""; //檢查是否為空
         var CUser = Cdata.Count > 0 ? Cdata[Cdata.Count() - 1] : "";
-        BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : "";
+        BUser = !Cdata.Any() && !string.IsNullOrEmpty(BUser) ? BUser + ";" : ""; //不是空加上分號
         CUser = !string.IsNullOrEmpty(CUser) ? CUser + ";" : "";
 
         List<string> stationDSigners = nextUsers.Split(';').Where(x => !string.IsNullOrEmpty(x)).ToList();
         var excludedCompanies = new List<string> { "J07", "J10", "L", "J15", "J16", "J17", "H", "H01", "P" };
         var groupChairman = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "GroupChairman");
-        var chairman = _procSrv.GetBPRoleUser("A", "Chairman");
+        var chairman = _procSrv.GetBPRoleUser("A", "Chairman");//崇越董事長
+
+        var chairmanBranch = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Chairman");//董事長
         var ceo = _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "CEO");
         var supers0NO6 = "00006";
 
@@ -206,11 +211,13 @@ public class FRM049Service
         // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
         stationDSigners = stationDSigners.OrderBy(x =>
         {
-            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == groupChairman) return 6; // 設定較高的值以確保排在最後
             if (x == ceo) return 2;
             if (x == supers0NO6) return 3;
-            if (x == chairman) return 4;
+            if (x == chairmanBranch) return 4;
+            if (x == chairman) return 5;
             return 1; // 其他成員
+            
         }).ToList();
         // 再次確認 groupChairman 在最後
         if (stationDSigners.Contains(groupChairman))
@@ -957,7 +964,7 @@ public class FRM049Service
         return nextUsers;
     }
 
-    private string GetCtoD_Data(Form049Data formData)
+    private string GetCtoD_Data(Form049Data formData, UserInfoModel loginUser)
     {
         //STEP C4：依據異動後公司別和異動後上層主管，取得簽核至董事長(簽核角色：Chairman)的所有簽核者，結果再移除STEP C1的所有簽核者
         var bpChainId = "supers-0";//20240902改董事長級
