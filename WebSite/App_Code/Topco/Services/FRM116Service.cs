@@ -64,16 +64,19 @@ public class FRM116Service
     }
     public string GetAllUsersInStationD_Plus(Form116Data formData)
     {
-        var PointSendUser = formData.FRM116.PointSendUser.Split(';');
-        var Users = PointSendUser[PointSendUser.Length - 1];
-
         List<string> UserA = new List<string>();
         List<string> UserTemp = new List<string>();
         if (!string.IsNullOrEmpty(formData.FRM116.DestinationUserD))
         {
             UserA = formData.FRM116.DestinationUserD.Split(';').ToList();
         }
-        if (!string.IsNullOrEmpty(Users))
+        var Users = "";
+        if (!string.IsNullOrEmpty(formData.FRM116.PointSendUser)) {
+            var PointSendUser=formData.FRM116.PointSendUser.Split(';');
+            Users = PointSendUser[PointSendUser.Length - 1];
+        }
+       
+        if (!string.IsNullOrEmpty(Users) && UserA[UserA.Count-1]!= Users)
         {
             UserA.Add(Users);
         }

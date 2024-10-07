@@ -23,13 +23,13 @@
         lblQuitUserTitle.InnerText=PageLangs.Get("eform116_QuitUser", "離職同仁");
         lblPointSendUserTitle.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
         lblD1Title.Text=PageLangs.Get("eform116_Assetlist", "資產清單");
-        lblAsnoTitle.Text=PageLangs.Get("eform116_Asno", "資產編號");
-        lblAsdescTitle.Text=PageLangs.Get("eform116_Asdesc", "資產說明");
-        lblCoabbvTitle.Text=PageLangs.Get("eform116_Coabbv", "公司別");
-        lblKeepdeptnonTitle.Text=PageLangs.Get("eform116_Keepdeptnon", "管理部門");
-        lblKeepusernTitle.Text=PageLangs.Get("eform116_Keepusern", "原管理人");
-        lblStorageTitle.Text=PageLangs.Get("eform116_Storage", "存放地點");
-        lblReceriverTitle.Text=PageLangs.Get("eform116_Receriver", "交接人");
+        lblAsnoTitle.InnerText=PageLangs.Get("eform116_Asno", "資產編號");
+        lblAsdescTitle.InnerText=PageLangs.Get("eform116_Asdesc", "資產說明");
+        lblCoabbvTitle.InnerText=PageLangs.Get("eform116_Coabbv", "公司別");
+        lblKeepdeptnonTitle.InnerText=PageLangs.Get("eform116_Keepdeptnon", "管理部門");
+        lblKeepusernTitle.InnerText=PageLangs.Get("eform116_Keepusern", "原管理人");
+        lblStorageTitle.InnerText=PageLangs.Get("eform116_Storage", "存放地點");
+        lblReceriverTitle.InnerText=PageLangs.Get("eform116_Receriver", "交接人");
         lblNodata.Text=PageLangs.Get("eform116_NoFindDatalist", "沒有找到該離職同仁的資產清單，請重新選擇離職同仁！");
         lblDeferNote1.InnerText = PageLangs.Get("eform116_Desc", "注意事項：");
         lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433423343333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433423343333423232335233333"></script>
 </head>
 <body>
     <form runat="server">
@@ -156,25 +156,32 @@
                     
                                       </td>
                                      <td class="TBborder align-middle col-1">
-                                         <aspxform:XLabel ID="lblAsnoTitle" runat="server"></aspxform:XLabel>
+                                         <label id="lblAsnoTitle" runat="server" />
+
                                      </td>
                                      <td class="TBborder align-middle col-2">
-                                         <aspxform:XLabel ID="lblAsdescTitle" runat="server"></aspxform:XLabel>
+                                         <label id="lblAsdescTitle" runat="server" />
+
                                      </td>
                                       <td class="TBborder align-middle col-1">
-                                         <aspxform:XLabel ID="lblCoabbvTitle" runat="server"></aspxform:XLabel>
+                                          <label id="lblCoabbvTitle" runat="server" />
+
                                      </td>
                                       <td class="TBborder align-middle col-1">
-                                         <aspxform:XLabel ID="lblKeepdeptnonTitle" runat="server"></aspxform:XLabel>
+                                          <label id="lblKeepdeptnonTitle" runat="server" />
+
                                      </td>
                                       <td class="TBborder align-middle col-1">
-                                         <aspxform:XLabel ID="lblKeepusernTitle" runat="server"></aspxform:XLabel>
+                                          <label id="lblKeepusernTitle" runat="server" />
+
                                      </td>
                                       <td class="TBborder align-middle col-1">
-                                         <aspxform:XLabel ID="lblStorageTitle" runat="server"></aspxform:XLabel>
+                                          <label id="lblStorageTitle" runat="server" />
+
                                      </td>
                                       <td class="TBborder align-middle col-2">
-                                         <aspxform:XLabel ID="lblReceriverTitle" runat="server"></aspxform:XLabel>
+                                          <label id="lblReceriverTitle" runat="server" />
+                                        
                                      </td>
                                  </tr>
                              </thead>
