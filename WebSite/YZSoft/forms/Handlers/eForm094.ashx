@@ -39,18 +39,20 @@ public class eForm094 : YZServiceHandler
 
         switch (bpStation)
         {
-            case "D":
-            case "A":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                break;
-            case "E":
-            case "C":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                break;
-            case "B":
-            case "Finish":
-                break;
+            //case "D":
+            //case "A":
+            //    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+            //    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            //    break;
+            //case "E":
+            //case "C":
+            //    result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+            //    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            //    break;
+            //case "B":
+            //case "Finish":
+            //    break;
             default:
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
@@ -60,7 +62,7 @@ public class eForm094 : YZServiceHandler
 
         result.MailTo = _frmSrv.GetMailToAddrs(formData);
 
-        if (bpStation == "B")
+        if (bpStation == "B")//B
         {
             var toCNTAnnounce = new List<string> { "01", "03" };
             var cntid = -1;
