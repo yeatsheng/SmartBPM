@@ -447,12 +447,12 @@ function validation(data) { //必填欄位控卡
 
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
     var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    // 計算數量
-    var attachmentCount = attachmentItems.length;
-    if (attachmentCount < 1) {//附件數量
-        msg += (validateMsg['AttachFilesValue'] + '\n');
-        result = false;
-    }
+    //// 計算數量
+    //var attachmentCount = attachmentItems.length;
+    //if (attachmentCount < 1) {//附件數量
+    //    msg += (validateMsg['AttachFilesValue'] + '\n');
+    //    result = false;
+    //}
 
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
     var cocodeVal = APP_EFORM_COMMON.Cocode;
@@ -477,10 +477,17 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['txtNeedQtyValue'] + '\n');
         result = false;
     }
-    if (frm014['Item1Id'] == '') {
+    if (frm014['Item1'] == '') {
         msg += (validateMsg['rblItem1IdValue'] + '\n');
         result = false;
     }
+    if (frm014['Item1'] == '2') {
+        if (frm014['LeaveEmpName'] == '') {
+            msg += (validateMsg['txtLeaveEmpNameValue'] + '\n');
+            result = false;
+        }
+    }
+
     if (frm014['JobAddress'] == '') {
         msg += (validateMsg['txtJobAddressValue'] + '\n');
         result = false;
@@ -493,6 +500,8 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['rblItem3Value'] + '\n');
         result = false;
     }
+
+    
 
     debugger;
     if (cocodeVal == "T" || cocodeVal == "Z") {
@@ -519,6 +528,14 @@ function validation(data) { //必填欄位控卡
         if (!oneChecked) {
             msg += (validateMsg['chkAttributeItemValue'] + '\n');
             result = false;
+        }
+    }
+    else {
+        if (frm014['EmpType'] == '2') {
+            if (frm014['CT_SDate'] == '' || frm014['CT_EDate'] == '') {
+                msg += (validateMsg['EmpTypeDATEValue'] + '\n');
+                result = false;
+            }
         }
     }
 

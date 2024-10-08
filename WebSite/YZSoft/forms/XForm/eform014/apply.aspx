@@ -274,7 +274,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240913002"></script>
+    <script src="../../scripts/eForm/eform014.js?20241008002"></script>
 </head>
 <body>
     <form runat="server">
@@ -523,28 +523,42 @@
                                   </aspxform:XDropDownList>
                     </div>
                     </div>
+
+
+
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("EForm014_MajorNo", "科系")%>
                         </div>
                         <div class="col-10 ContentB BrText AlignL">
                             <div class="col-12 ContentB">
-                                <aspxform:XLabel ID="XLabel4" runat="server" Text="順位一" Style="width: 300px"></aspxform:XLabel>
-                                <aspxform:XLabel ID="XLabel2" runat="server" Text="順位二" Style="width: 300px"></aspxform:XLabel>
-                                <aspxform:XLabel ID="XLabel3" runat="server" Text="順位三" Style="width: 300px"></aspxform:XLabel>
-
+                                <div class="col-4 ContentB">
+                                    <aspxform:XLabel ID="XLabel4" runat="server" Text="順位一" Style="width: 300px"></aspxform:XLabel>
+                                    </div>
+                                <div class="col-4 ContentB">
+                                    <aspxform:XLabel ID="XLabel2" runat="server" Text="順位二" Style="width: 300px"></aspxform:XLabel>
+                                    </div>
+                                <div class="col-4 ContentB">
+                                     <aspxform:XLabel ID="XLabel3" runat="server" Text="順位三" Style="width: 300px"></aspxform:XLabel>
+                                    </div>
                         </div>
                             <div class="col-12 ContentB ">
-                            <aspxform:XDropDownList ID="ddlMajorNo1" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                                <div class="col-4 ContentB">
+                                    <aspxform:XDropDownList ID="ddlMajorNo1" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidMajorName1" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-                                <aspxform:XDropDownList ID="ddlMajorNo2" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                                    </div>
+                                <div class="col-4 ContentB">
+                                    <aspxform:XDropDownList ID="ddlMajorNo2" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="hidMajorName2" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-                                <aspxform:XDropDownList ID="ddlMajorNo3" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
+                                    </div>
+                                <div class="col-4 ContentB">
+                                    <aspxform:XDropDownList ID="ddlMajorNo3" runat="server" DataTextField="MajorName" DataValueField="MajorNo"></aspxform:XDropDownList>
                         <aspxform:XTextBox ID="hidMajorName3" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                    </div>
                             </div>
-                            </div>
-                        
+                        </div>
                     </div>
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("EForm014_Langu", "語言能力")%>
@@ -590,10 +604,14 @@
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("EForm014_ComputeSkill", "電腦技能")%>
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        <div class="col-10 ContentB BrText AlignL">
+                            <div class="col-12 ContentB">
+                                  <aspxform:XTextBox ID="txtComputeSkill" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                             </div>
+                        <div class="col-12 ContentB">
+                               <aspxform:XDropDownList ID="ddlComputeSelect" runat="server" DataTextField="ComputerSkill" DataValueField="ComputerSkill" ></aspxform:XDropDownList>
                             </div>
-                        <aspxform:XDropDownList ID="ddlComputeSelect" runat="server" DataTextField="ComputerSkill" DataValueField="ComputerSkill" ></aspxform:XDropDownList>
+                        </div>
 
                     </div>
                     <div class="row TBborder" >
@@ -780,10 +798,10 @@
             txtJobAddressValue: '<%= PageLangs.Get("eform014_JobAddressValue","工作地點必填") %>',
             txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
             rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
-
+                EmpTypeDATEValue: '<%= PageLangs.Get("eform014_EmpTypeDATEValue","選擇約聘日期必填") %>',
             chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
 
-                
+                txtLeaveEmpNameValue: '<%= PageLangs.Get("eform014_LeaveEmpNameValue","選擇遞補離職同仁必填") %>',
         };
         </script>
     </form>
