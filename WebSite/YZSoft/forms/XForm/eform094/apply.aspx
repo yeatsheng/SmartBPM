@@ -22,11 +22,12 @@
 
         var srv = new FRM094Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform094_FormName", "公告申請表");
-
+        var bpStation = GetBPstation();
+        hidBpStation.Value = GetBPstation();
         using (var ee = _dbSrv.CreateExecutionEngine(Topco.DAL.Services.DB.ConnStringEnum.BPMFORMDBConnString))
         {
             #region 公告範圍
-            if (LoginUser.CoCode == "J23") ddlAnnounceRangeValue.Enabled = false;//電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，公告範圍預設EIP公告，不開放修改
+            if (LoginUser.CoCode == "J23" || LoginUser.CoCode.StartsWith("T")) ddlAnnounceRangeValue.Enabled = false;//電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，公告範圍預設EIP公告，不開放修改
 
             ddlAnnounceRangeValue.XDataBind = ddlAnnounceRangeValue.GetBPMBindingString(masterTable);
             hidAnnounceRange.XDataBind = hidAnnounceRange.GetBPMBindingString(masterTable);
@@ -91,6 +92,8 @@
             dtpEIPAnnounceDateE.XDataBind = dtpEIPAnnounceDateE.GetBPMBindingString(masterTable);
             #endregion
 
+            hidEIPAnnounceDept.DisableExpress = string.Format("javascript('EIPAnnounceDeptValueChange',{0})", ddlEIPAnnounceDeptValue.XDataBind);
+
             #region Email公告
             //公告公司別
             libEmailAnnounceCocodeList.XDataBind = libEmailAnnounceCocodeList.GetBPMBindingString(masterTable);
@@ -130,7 +133,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform094.js?20220822001"></script>
+    <script src="../../scripts/eForm/eform094.js?20240923001"></script>
 </head>
 <body>
     <form runat="server">
@@ -277,8 +280,8 @@
                             <aspxform:XDateTimePicker ID="dtpEIPAnnounceDateE" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                         </div>
                     </div>
-                    <div class="row TBborder mb-4">
-                        <div class="col-2 Title bg-light-gray">
+                    <div class="row TBborder mb-4" id="divExcludeDept">
+                        <div class="col-2 Title bg-light-gray" >
                             <%= PageLangs.Get("eform094_label_ExcludeDept","排除部門") %>
                         </div>
                         <div class="col-10 ContentB">
@@ -344,12 +347,19 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
+            <div>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
     </form>
     <script type="text/javascript">
         $(document).ready(function () {
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "公告申請表 ")%>',
+            };
+
             validateMsg = {
                 ddlAnnounceRangeValue: '<%= PageLangs.Get("eform094_validate_AnnounceRange","請選擇公告範圍") %>',
                 ddlAnnounceRangeClassValue: '<%= PageLangs.Get("eform094_validate_AnnounceRangeClass","請選擇申請類型") %>',
@@ -364,9 +374,12 @@
                 txtEIPAnnounceContent: '<%= PageLangs.Get("eform094_validate_EIPAnnounceContent","請輸入EIP內容") %>',
                 dtpEIPAnnounceDate: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDate","請選擇EIP公告期限") %>',
                 dtpEIPAnnounceDateSE: '<%= PageLangs.Get("eform094_validate_EIPAnnounceDateSE","請確認EIP公告期限起訖時間") %>',
+                Notice2Value: '<%= PageLangs.Get("eform094_Notice2Value","公告期限") %>',
+                //AttachFilesValue: '<%= PageLangs.Get("eform094_AttachFilesValue","「必須檢附書面簽呈Scan檔或附加簽呈表單！」") %>',
             };
 
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 return doTransaction(data);
             }
 
@@ -384,7 +397,7 @@
             setCtlCoCode(agent.FormTables[2].Rows[0].EIPAnnounceCocodeList, 'libEIPAnnounceCocodes', 'libEIPAnnounceCocodeList');
             setCtlCoCode(agent.FormTables[2].Rows[0].EmailAnnounceCocodeList, 'libEmailAnnounceCocodes', 'libEmailAnnounceCocodeList');
             
-            TOPCO.lockRejectForm();
+            //TOPCO.lockRejectForm();
         });
     </script>
 </body>
