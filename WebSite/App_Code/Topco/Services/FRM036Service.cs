@@ -295,7 +295,7 @@ public class FRM036Service
 
         //原簽核人均包含在階層主管裡，以階層主管順序簽核
         if (oriSignUsers.Length == 0 || oriSignUsersList.All(x => oriSupervisorList.Any(y => y == x)))
-            return string.Join(";", newSignUsersList);
+            return oriSupervisor;
 
         var sortNewSignUsers = SortBy(formData.APP_EFORM_COMMON.Cocode, string.Join(";", newSignUsersList));
         var sortNewSignUsersList = sortNewSignUsers.Split(';').ToList();
