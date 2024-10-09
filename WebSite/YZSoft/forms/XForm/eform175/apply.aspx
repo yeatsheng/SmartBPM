@@ -41,7 +41,7 @@
         #endregion
         #region 階段2(負責業務)
         lblTitle2.InnerText = PageLangs.Get("eform175_Stage2", "階段2(負責業務)");
-        lblTitle2farther.InnerText = PageLangs.Get("eform175_Stage2Farther", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001認證文件 c. ESG作業擇一提供");
+        lblTitle2farther.InnerText = PageLangs.Get("eform175_Stage2Farther", "務必提供 a. 供應商基本資料表 b. ISO9001\\14001\\45001驗證文件 c. ESG作業擇一提供");
         lblTitle2_1.InnerText = PageLangs.Get("eform175_SupplierInformation", "供應商資訊");
         lblSupplierNameTitle.InnerText = PageLangs.Get("eform175_Supplier_Name", "供應商名稱");
         lblSupplierCountryTitle.InnerText = PageLangs.Get("eform175_SupplierCountryCode", "所在地國家");
@@ -266,7 +266,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240919"></script>
+    <script src="../../scripts/eForm/eform175.js?2024091911111111"></script>
 </head>
 <body>
     <form runat="server">
@@ -423,7 +423,6 @@
                             <aspxform:XTextBox ID="txtSupplierEmployeeNumber" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                         </div>
                         <div class="col-2 Title bg-gray justify-content-start">
-                            <span class="font-red"></span>
                             <div>
                                 <label id="lblManufacturerName1Title" runat="server" />
                                 <label id="lblManufacturerName2Title" runat="server" class="font-red" />
@@ -784,7 +783,6 @@
                 NoSupplierCountryValue: "<%= PageLangs.Get("eform175_validate_NoSupplierCountryValue","所在地國家為必填！") %>",
                 NoSupplierCapitalValue: "<%= PageLangs.Get("eform175_validate_NoSupplierCapitalValue","資本額為必填！") %>",
                 NoSupplierEmployeeNumberValue: "<%= PageLangs.Get("eform175_validate_NoSupplierEmployeeNumberValue","供應商員工人數為必填！") %>",
-                NoManufacturerNameValue: "<%= PageLangs.Get("eform175_validate_NoManufacturerValue","供應商若是代理商、經銷商的製造商名稱為必填！") %>",
                 NoProductNameValue: "<%= PageLangs.Get("eform175_validate_NoProductNameValue","產品名稱為必填！") %>",
                 NoProductApplicationValue: "<%= PageLangs.Get("eform175_validate_NoProductApplicationValue","產品用途為必填！") %>",
                 NoProductFeatureValue: "<%= PageLangs.Get("eform175_validate_NoProductFeatureValue","產品特性為必填！") %>",

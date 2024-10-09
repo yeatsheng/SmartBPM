@@ -122,7 +122,6 @@ function validationApprove(data, bpStation) {
     var frm175 = data['FormData']['FRM175'];
 
     $("label[id=lblEvalMemoTitle]").removeClass('font-red');
-    $("label[id=lblDocIDsTitle]").removeClass('font-red');
     $("label[id=lblEvalOptionTitle]").removeClass('font-red');
     $("div[id=lblSupplementaryDocTitle]").removeClass('font-red');
     $("label[id=lblEvalResultsTitle]").removeClass('font-red');
@@ -139,13 +138,6 @@ function validationApprove(data, bpStation) {
         if (frm175['EvalMemo'] == '' || frm175['EvalMemo'].trim().length == 0) {
             msg += validateMsg['NoEvalMemoValue'] + '\n';
             $("label[id=lblEvalMemoTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-
-            return false;
-        }
-        if (frm175['DocIDs'] == '' || frm175['DocIDs'].trim().length == 0) {
-            msg += validateMsg['NoDocIDsValue'] + '\n';
-            $("label[id=lblDocIDsTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -245,7 +237,6 @@ function validationStage2(data) {
     $("label[id=lblSupplierCountryTitle]").removeClass('font-red');
     $("label[id=lblSupplierCapitalTitle]").removeClass('font-red');
     $("label[id=lblSupplierEmployeeNumberTitle]").removeClass('font-red');
-    $("label[id=lblManufacturerName1Title]").removeClass('font-red');
 
     $("label[id=lblProductNameTitle]").removeClass('font-red');
     $("label[id=lblProductApplicationTitle]").removeClass('font-red');
@@ -254,7 +245,41 @@ function validationStage2(data) {
     $("label[id=lblTradingPatternTitle]").removeClass('font-red');
     $("label[id=lblESGTitle1]").removeClass('font-red');
 
-   
+    $("label[id=lblEvalCateTitle]").removeClass('font-red');
+    $("label[id=lblProdDvptStatusTitle]").removeClass('font-red');
+    $("label[id=lblTradePatternOptionTitle]").removeClass('font-red');
+    $("label[id=lblTradeOnceOptionTitle]").removeClass('font-red');
+    ////----針對退件B,第一階段
+    if (frm175['EvalCate'] == '' || frm175['EvalCate'].trim().length == 0 || $("#ddlEvalCate").find('select option:selected').text()=='' ) {
+        msg += validateMsg['NoEvalCateValue'] + '\n';
+        $("label[id=lblEvalCateTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+
+        return false;
+    }
+
+    if (frm175['ProdDvptStatus'] == '' || frm175['ProdDvptStatus'].trim().length == 0) {
+        msg += validateMsg['NoProdDvptStatusValue'] + '\n';
+        $("label[id=lblProdDvptStatusTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+
+        return false;
+    }
+
+    if (frm175['TradePatternOption'] == '' || frm175['TradePatternOption'].trim().length == 0) {
+        msg += validateMsg['NoTradePatternOptionValue'] + '\n';
+        $("label[id=lblTradePatternOptionTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+
+        return false;
+    }
+    if (frm175['TradeOnceOption'] == '' || frm175['TradeOnceOption'].trim().length == 0 || (frm175['TradeOnceOption'] == 'Y' && (frm175['TradeOnceText'] == '' || frm175['TradeOnceText'].trim().length == 0))) {
+        msg += validateMsg['NoTradeOnceOptionValue'] + '\n';
+        $("label[id=lblTradeOnceOptionTitle]").addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    ////-----
     if (frm175['SupplierName'] == '' || frm175['SupplierName'].trim().length == 0) {
         msg += validateMsg['NoSupplierNameValue'] + '\n';
         $("label[id=lblSupplierNameTitle]").addClass('font-red');
@@ -276,12 +301,6 @@ function validationStage2(data) {
     if (frm175['SupplierEmployeeNumber'] == '' || frm175['SupplierEmployeeNumber'].trim().length == 0) {
         msg += validateMsg['NoSupplierEmployeeNumberValue'] + '\n';
         $("label[id=lblSupplierEmployeeNumberTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm175['ManufacturerName'] == '' || frm175['ManufacturerName'].trim().length == 0) {
-        msg += validateMsg['NoManufacturerNameValue'] + '\n';
-        $("label[id=lblManufacturerName1Title]").addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
@@ -419,7 +438,6 @@ function ApplyShowUI() {
         $("label[id=lblProductNameTitle]").prev().text('*');
         $("label[id=lblProductApplicationTitle]").prev().text('*');
         $("label[id=lblProductFeatureTitle]").prev().text('*');
-        $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
         $("label[id=lblTargetCustomersTitle]").prev().text('*');
         $("label[id=lblTradingPatternTitle]").prev().text('*');
         $("label[id=lblESGTitle1]").prev().text('*');
@@ -509,42 +527,61 @@ function ApproveShowUI() {
     
 }
 function ShowStage1(Case) {
+    debugger;
    
-    //產品開放現況
-    var ProdDvptStatus = $("#hidProdDvptStatus input").val();
-    $("input[name='rdoProdDvptStatus" + ProdDvptStatus +"']").prop('checked', true);
-    $("input[name='rdoProdDvptStatus1']").next().removeAttr('for');
-    $("input[name='rdoProdDvptStatus1']").next().removeAttr('id');
-    $("input[name='rdoProdDvptStatus1']").attr('disabled', true);
-    $("input[name='rdoProdDvptStatus2']").next().removeAttr('for');
-    $("input[name='rdoProdDvptStatus2']").next().removeAttr('id');
-    $("input[name='rdoProdDvptStatus2']").attr('disabled', true);
+        //產品開放現況
+        var ProdDvptStatus = $("#hidProdDvptStatus input").val();
+        $("input[name='rdoProdDvptStatus" + ProdDvptStatus + "']").prop('checked', true);
+       
+        //交易模式
+        var TradePatternOption = $("#hidTradePatternOption input").val();
+        $("input[name='rdoTradePatternOption" + TradePatternOption + "']").prop('checked', true);
 
-    //交易模式
-    var TradePatternOption = $("#hidTradePatternOption input").val();
-    $("input[name='rdoTradePatternOption" + TradePatternOption + "']").prop('checked', true);
-    $("input[name='rdoTradePatternOption1']").next().removeAttr('for');
-    $("input[name='rdoTradePatternOption1']").next().removeAttr('id');
-    $("input[name='rdoTradePatternOption1']").attr('disabled', true);
-    $("input[name='rdoTradePatternOption2']").next().removeAttr('for');
-    $("input[name='rdoTradePatternOption2']").next().removeAttr('id'); 
-    $("input[name='rdoTradePatternOption2']").attr('disabled', true);
+        //一般性交易
+        var TradeOnceOption = $("#hidTradeOnceOption input").val();
+        $("input[name='rdoTradeOnceOption" + TradeOnceOption + "']").prop('checked', true);
 
-    //一般性交易
-    var TradeOnceOption = $("#hidTradeOnceOption input").val();
-    $("input[name='rdoTradeOnceOption" + TradeOnceOption + "']").prop('checked', true);
-    $("input[name='rdoTradeOnceOptionN']").next().removeAttr('for');
-    $("input[name='rdoTradeOnceOptionN']").next().removeAttr('id');
-    $("input[name='rdoTradeOnceOptionN']").attr('disabled', true);
-    $("input[name='rdoTradeOnceOptionY']").next().removeAttr('for');
-    $("input[name='rdoTradeOnceOptionY']").next().removeAttr('id');
-    $("input[name='rdoTradeOnceOptionY']").attr('disabled', true);
-
-    if (TradeOnceOption == 'Y') {
-        $("#TradeOnceFarther").removeClass("d-none");
-        $("#TradeOnceFarther").find('input').attr('disabled', true);
+        if (TradeOnceOption == 'Y') {
+            $("#TradeOnceFarther").removeClass("d-none");
+        }
+    if (Case == 'B' && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {
+        $("span[name='Stage1_Star']").each(function () {
+            $(this).text($(this).text() + '*');
+        });
     }
-  
+    else {
+        //評鑑類型
+        $("#lblEvalCateName").removeClass("d-none");
+        $("#ddlEvalCate").addClass("d-none");
+        //產品開放現況
+        $("input[name='rdoProdDvptStatus1']").next().removeAttr('for');
+        $("input[name='rdoProdDvptStatus1']").next().removeAttr('id');
+        $("input[name='rdoProdDvptStatus1']").attr('disabled', true);
+        $("input[name='rdoProdDvptStatus2']").next().removeAttr('for');
+        $("input[name='rdoProdDvptStatus2']").next().removeAttr('id');
+        $("input[name='rdoProdDvptStatus2']").attr('disabled', true);
+
+        //交易模式
+        $("input[name='rdoTradePatternOption1']").next().removeAttr('for');
+        $("input[name='rdoTradePatternOption1']").next().removeAttr('id');
+        $("input[name='rdoTradePatternOption1']").attr('disabled', true);
+        $("input[name='rdoTradePatternOption2']").next().removeAttr('for');
+        $("input[name='rdoTradePatternOption2']").next().removeAttr('id');
+        $("input[name='rdoTradePatternOption2']").attr('disabled', true);
+
+        //一般性交易
+        $("input[name='rdoTradeOnceOptionN']").next().removeAttr('for');
+        $("input[name='rdoTradeOnceOptionN']").next().removeAttr('id');
+        $("input[name='rdoTradeOnceOptionN']").attr('disabled', true);
+        $("input[name='rdoTradeOnceOptionY']").next().removeAttr('for');
+        $("input[name='rdoTradeOnceOptionY']").next().removeAttr('id');
+        $("input[name='rdoTradeOnceOptionY']").attr('disabled', true);
+
+        if (TradeOnceOption == 'Y') {
+            $("#TradeOnceFarther").find('input').attr('disabled', true);
+        }
+    }
+    
 }
 function ShowStage2(Case) {
     //讀取 ESG永續作業 設定
@@ -730,7 +767,12 @@ function EvalCateChange(val, str, el) {
     return $(el).parent().find('select option:selected').text();
 }
 function ProdDvptStatusChange(val, str, el) {
-    if (val == '') return;
+    debugger;
+    if (val == '') {
+        $("#hidProdDvptStatus input").val('');
+        $("#hidProdDvptStatusName input").val('');
+        return;
+    }
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
@@ -748,7 +790,10 @@ function ProdDvptStatusChange(val, str, el) {
 
 }
 function TradePatternOptionChange(val, str, el) {
-    if (val == '') return;
+    if (val == '') {
+        $("#hidTradePatternOption input").val('');
+        return;
+    }
     for (var i = 1; i <= 2; i++) {
         if (val.indexOf(i.toString()) >= 0) {
             if (i == 1) {
@@ -765,7 +810,12 @@ function TradePatternOptionChange(val, str, el) {
 
 }
 function TradeOnceOptionChange(val, str, el) {
-    if (val == '') return;
+    if (val == '') {
+        $("#TradeOnceFarther").addClass("d-none");
+        $("#hidTradeOnceOption input").val('');
+        $("#txtTradeOnceText input").val('');
+        return;
+    }
     $("#TradeOnceText").addClass("d-none");
     $("#TradeOnceFarther").addClass("d-none");
     if (val.indexOf('N') >= 0) {
@@ -791,7 +841,6 @@ function atcSalesValueChange(e, row, text) {
             $("label[id=lblProductNameTitle]").prev().text('*');
             $("label[id=lblProductApplicationTitle]").prev().text('*');
             $("label[id=lblProductFeatureTitle]").prev().text('*');
-            $("label[id=lblManufacturerName1Title]").parent().prev().text('*');
             $("label[id=lblTargetCustomersTitle]").prev().text('*');
             $("label[id=lblTradingPatternTitle]").prev().text('*');
             $("label[id=lblESGTitle1]").prev().text('*');
@@ -820,7 +869,6 @@ function atcSalesValueChange(e, row, text) {
             $("label[id=lblProductNameTitle]").prev().text('');
             $("label[id=lblProductApplicationTitle]").prev().text('');
             $("label[id=lblProductFeatureTitle]").prev().text('');
-            $("label[id=lblManufacturerName1Title]").parent().prev().text('');
             $("label[id=lblTargetCustomersTitle]").prev().text('');
             $("label[id=lblTradingPatternTitle]").prev().text('');
             $("label[id=lblESGTitle1]").prev().text('');
