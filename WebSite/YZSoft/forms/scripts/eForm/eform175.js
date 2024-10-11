@@ -24,6 +24,8 @@
 function approveDoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
+    SaveESGFile(data);
+    SaveVerificationFile(data);
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
 
@@ -125,7 +127,13 @@ function validationApprove(data, bpStation) {
     $("label[id=lblEvalOptionTitle]").removeClass('font-red');
     $("div[id=lblSupplementaryDocTitle]").removeClass('font-red');
     $("label[id=lblEvalResultsTitle]").removeClass('font-red');
-    
+
+    if (bpStation == "B" || bpStation == "E") {
+        SaveESG(data);
+        if (!validationStage1(data)) {
+            return false;
+        }
+    }
     if (bpStation == "B") { 
         SaveESG(data);
         if (!validationStage2(data)) {
@@ -229,28 +237,80 @@ function SaveDocIDs(data) {
     }
     frm175['DocIDs'] = DocIDsText;
 }
-function validationStage2(data) {
+function SaveESGFile(data) {
+    var frm175 = data['FormData']['FRM175'];
+    var ESGText = "";
+
+    if ($("#chkESGText1")[0].checked) {
+        ESGText += "1";
+    }
+    if ($("#chkESGText2")[0].checked) {
+        if (ESGText != "") {
+            ESGText += ";";
+        }
+        ESGText += "2";
+    }
+    if ($("#chkESGText3")[0].checked) {
+        if (ESGText != "") {
+            ESGText += ";";
+        }
+        ESGText += "3";
+    }
+    if ($("#chkESGText4")[0].checked) {
+        if (ESGText != "") {
+            ESGText += ";";
+        }
+        ESGText += "4";
+    }
+    if ($("#chkESGText5")[0].checked) {
+        if (ESGText != "") {
+            ESGText += ";";
+        }
+        ESGText += "5";
+    }
+
+    frm175['ESGFile'] = ESGText;
+}
+function SaveVerificationFile(data) {
+    var frm175 = data['FormData']['FRM175'];
+    var VerificationFile = "";
+
+    if ($("#chkVerificationText1")[0].checked) {
+        VerificationFile += "1";
+    }
+    if ($("#chkVerificationText2")[0].checked) {
+        if (VerificationFile != "") {
+            VerificationFile += ";";
+        }
+        VerificationFile += "2";
+    }
+    if ($("#chkVerificationText3")[0].checked) {
+        if (VerificationFile != "") {
+            VerificationFile += ";";
+        }
+        VerificationFile += "3";
+    }
+    if ($("#chkVerificationText4")[0].checked) {
+        if (VerificationFile != "") {
+            VerificationFile += ";";
+        }
+        VerificationFile += "4|";
+        VerificationFile += $("#txtVerificationRemark").find('input').val();
+    }
+
+    frm175['VerificationFile'] = VerificationFile;
+}
+function validationStage1(data) {
     var result = true;
     var msg = '';
     var frm175 = data['FormData']['FRM175'];
-    $("label[id=lblSupplierNameTitle]").removeClass('font-red');
-    $("label[id=lblSupplierCountryTitle]").removeClass('font-red');
-    $("label[id=lblSupplierCapitalTitle]").removeClass('font-red');
-    $("label[id=lblSupplierEmployeeNumberTitle]").removeClass('font-red');
-
-    $("label[id=lblProductNameTitle]").removeClass('font-red');
-    $("label[id=lblProductApplicationTitle]").removeClass('font-red');
-    $("label[id=lblProductFeatureTitle]").removeClass('font-red');
-    $("label[id=lblTargetCustomersTitle]").removeClass('font-red');
-    $("label[id=lblTradingPatternTitle]").removeClass('font-red');
-    $("label[id=lblESGTitle1]").removeClass('font-red');
-
+   
     $("label[id=lblEvalCateTitle]").removeClass('font-red');
     $("label[id=lblProdDvptStatusTitle]").removeClass('font-red');
     $("label[id=lblTradePatternOptionTitle]").removeClass('font-red');
     $("label[id=lblTradeOnceOptionTitle]").removeClass('font-red');
-    ////----針對退件B,第一階段
-    if (frm175['EvalCate'] == '' || frm175['EvalCate'].trim().length == 0 || $("#ddlEvalCate").find('select option:selected').text()=='' ) {
+
+    if (frm175['EvalCate'] == '' || frm175['EvalCate'].trim().length == 0 || $("#ddlEvalCate").find('select option:selected').text() == '') {
         msg += validateMsg['NoEvalCateValue'] + '\n';
         $("label[id=lblEvalCateTitle]").addClass('font-red');
         if (msg != '') alert(msg);
@@ -279,7 +339,25 @@ function validationStage2(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    ////-----
+   
+    return result;
+}
+function validationStage2(data) {
+    var result = true;
+    var msg = '';
+    var frm175 = data['FormData']['FRM175'];
+    $("label[id=lblSupplierNameTitle]").removeClass('font-red');
+    $("label[id=lblSupplierCountryTitle]").removeClass('font-red');
+    $("label[id=lblSupplierCapitalTitle]").removeClass('font-red');
+    $("label[id=lblSupplierEmployeeNumberTitle]").removeClass('font-red');
+
+    $("label[id=lblProductNameTitle]").removeClass('font-red');
+    $("label[id=lblProductApplicationTitle]").removeClass('font-red');
+    $("label[id=lblProductFeatureTitle]").removeClass('font-red');
+    $("label[id=lblTargetCustomersTitle]").removeClass('font-red');
+    $("label[id=lblTradingPatternTitle]").removeClass('font-red');
+    $("label[id=lblESGTitle1]").removeClass('font-red');
+
     if (frm175['SupplierName'] == '' || frm175['SupplierName'].trim().length == 0) {
         msg += validateMsg['NoSupplierNameValue'] + '\n';
         $("label[id=lblSupplierNameTitle]").addClass('font-red');
@@ -369,7 +447,7 @@ function validationStage2(data) {
     return result;
 }
 
-function ReadTSG(state) {
+function ReadESG(state) {
     var ESG = $("#hidESGIDText").find('input').val();
     if (ESG != "") {
         var ESGTextArray = ESG.split(';');
@@ -392,6 +470,48 @@ function ReadTSG(state) {
             }
             else if (values[0] == "3") {
                 $("#chkESG3")[0].checked = true;
+            }
+        }
+    }
+}
+function ReadESGFile() {
+    var ESG = $("#hidESGFile").find('input').val();
+    if (ESG != "") {
+        var ESGTextArray = ESG.split(';');
+        for (var i = 0; i < ESGTextArray.length; i++) {
+            $("#chkESGText" + ESGTextArray[i])[0].checked = true;
+
+            //var values = ESGTextArray[i].split('|');
+            //if (values[0] == "1") {
+            //    $("#chkESG1")[0].checked = true;
+            //    $("#txtESGItem1").find('input').val(values[1]);
+            //    if (state == true) {
+            //        $("#txtESGItem1 input").attr('disabled', false);
+
+            //    }
+            //}
+            //else if (values[0] == "2") {
+            //    $("#chkESG2")[0].checked = true;
+            //    $("#txtESGItem2").find('input').val(values[1]);
+            //    if (state == true) {
+            //        $("#txtESGItem2 input").attr('disabled', false);
+            //    }
+            //}
+            //else if (values[0] == "3") {
+            //    $("#chkESG3")[0].checked = true;
+            //}
+        }
+    }
+}
+function ReadVerificationFile() {
+    var VerificationFile = $("#hidVerificationFile").find('input').val();
+    if (VerificationFile != "") {
+        var VerificationArray = VerificationFile.split(';');
+        for (var i = 0; i < VerificationArray.length; i++) {
+            var values = VerificationArray[i].split('|');
+            $("#chkVerificationText" + values[0])[0].checked = true;
+            if (values[0] == "4") {
+                $("#txtVerificationRemark").find('input').val(values[1]);
             }
         }
     }
@@ -428,7 +548,7 @@ function ApplyShowUI() {
         $("#TradeOnceFarther").removeClass("d-none");
     }
 
-    ReadTSG(true);
+    ReadESG(true);
    
     if ($("#uceFormApplyInfoHR_lblApplyEmpName span")[0].innerText == $("#hidSalesEmpName input").val()) {
         $("label[id=lblSupplierNameTitle]").prev().text('*');
@@ -480,18 +600,20 @@ function ApplyShowUI() {
     if (EvalOption != "") {
         $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
     }
-
-    var ESGFile = $("#hidESGFile input").val();
-    if (ESGFile != "") {
-        $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
-    }
-    var VerificationFile = $("#hidVerificationFile input").val();
-    if (VerificationFile != "") {
-        $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
-        if (VerificationFile == "4") {
-            $("#txtVerificationRemark").removeClass("d-none");
-        }        
-    }
+    ReadESGFile();
+    ReadVerificationFile();
+    //var ESGFile = $("#hidESGFile input").val();
+    //if (ESGFile != "") {
+    //    $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
+    //}
+    //var VerificationFile = $("#hidVerificationFile input").val();
+    //if (VerificationFile != "") {
+    //    $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
+    //    if (VerificationFile == "4") {
+    //        $("#txtVerificationRemark").removeClass("d-none");
+    //    }
+    //}
+    $("#txtVerificationRemark input").attr('disabled', true);
     var BusinessType = $("#hidBusinessType input").val();
     if (BusinessType != "") {
         $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
@@ -544,7 +666,7 @@ function ShowStage1(Case) {
         if (TradeOnceOption == 'Y') {
             $("#TradeOnceFarther").removeClass("d-none");
         }
-    if (Case == 'B' && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {
+    if ((Case == 'B' || Case == 'E') && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {
         $("span[name='Stage1_Star']").each(function () {
             $(this).text($(this).text() + '*');
         });
@@ -594,7 +716,7 @@ function ShowStage2(Case) {
         $("input[name='chkESGItem']").attr('disabled', true);
         $("#txtESGItem1 input").attr('disabled', true);
         $("#txtESGItem2 input").attr('disabled', true);
-        ReadTSG(false);
+        ReadESG(false);
     }
     else {//>=B
 
@@ -605,7 +727,7 @@ function ShowStage2(Case) {
             $("div[name='Stage2_2']").hide();
             $("div[name='Stage2_1']").find('input').attr('disabled', false);
             $("div[name='Stage2_1']").find('textarea').attr('disabled', false);
-            ReadTSG(true);
+            ReadESG(true);
         }
         else {// >B
             $("div[name='Stage2_1']").hide();
@@ -617,7 +739,7 @@ function ShowStage2(Case) {
             $("label[id='chkESGItem3']").removeAttr('for');
             $("#txtESGItem1 input").attr('disabled', true);
             $("#txtESGItem2 input").attr('disabled', true);
-            ReadTSG(false);
+            ReadESG(false);
         }
         
     }
@@ -708,31 +830,35 @@ function ShowStage4(Case) {
     }
 }
 function ShowStage5(Case) {
-    for (var i = 1; i <= 5; i++) {
-        $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('for');
-        $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('id');
-    }
-    for (var i = 1; i <= 4; i++) {
-        $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('for');
-        $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('id');
-    }
+    //for (var i = 1; i <= 5; i++) {
+    //    $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('for');
+    //    $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('id');
+    //}
+    //for (var i = 1; i <= 4; i++) {
+    //    $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('for');
+    //    $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('id');
+    //}
+    ReadESGFile();
+    ReadVerificationFile();
     for (var i = 1; i <= 4; i++) {
         $("input[name='rdoBusinessType" + i.toString() + "']").next().removeAttr('for');
         $("input[name='rdoBusinessType" + i.toString() + "']").next().removeAttr('id');
     }
 
     $("#txtAdditionalRemark").find('input').attr('disabled', true);
-    var ESGFile = $("#hidESGFile input").val();
-    if (ESGFile != "") {
-        $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
-    }
-    var VerificationFile = $("#hidVerificationFile input").val();
-    if (VerificationFile != "") {
-        $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
-        if (VerificationFile == "4") {
-            $("#txtVerificationRemark").removeClass("d-none");
-        }    
-    }
+    //var ESGFile = $("#hidESGFile input").val();
+
+    //if (ESGFile != "") {
+    //    $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
+    //}
+    //var VerificationFile = $("#hidVerificationFile input").val();
+    //if (VerificationFile != "") {
+    //    $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
+    //    if (VerificationFile == "4") {
+    //        $("#txtVerificationRemark").removeClass("d-none");
+    //    }    
+    //}
+
     var BusinessType = $("#hidBusinessType input").val();
     if (BusinessType != "") {
         $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
@@ -741,13 +867,16 @@ function ShowStage5(Case) {
         } 
     }
     if (Case != 'G') {
-  
-        for (var i = 1; i <= 5; i++) {
-            $("input[name='rdoESGText" + i.toString() + "']").attr('disabled', true);
-        }
-        for (var i = 1; i <= 4; i++) {
-            $("input[name='rdoVerificationText" + i.toString() + "']").attr('disabled', true);
-        }
+        //
+        $("input[name='chkESGtxtItem']").attr('disabled', true);
+        $("input[name='chkVerificationItem']").attr('disabled', true);
+        //
+        //for (var i = 1; i <= 5; i++) {
+        //    $("input[name='rdoESGText" + i.toString() + "']").attr('disabled', true);
+        //}
+        //for (var i = 1; i <= 4; i++) {
+        //    $("input[name='rdoVerificationText" + i.toString() + "']").attr('disabled', true);
+        //}
         for (var i = 1; i <= 4; i++) {
             $("input[name='rdoBusinessType" + i.toString() + "']").attr('disabled', true);
         }

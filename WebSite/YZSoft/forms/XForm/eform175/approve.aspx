@@ -88,10 +88,10 @@
         lblESGText4.InnerText = PageLangs.Get("eform175_ESGFile4", "後補");
         lblESGText5.InnerText = PageLangs.Get("eform175_ESGFile5", "不提供");
         lblVerificationTextTitle.InnerText = PageLangs.Get("eform175_VerificationFile", "驗證文件");
-        rdoVerificationText1.Text = PageLangs.Get("eform175_VerificationFile1", "ISO9001/IATF 16949");
-        rdoVerificationText2.Text = PageLangs.Get("eform175_VerificationFile2", "ISO14001");
-        rdoVerificationText3.Text = PageLangs.Get("eform175_VerificationFile3", "ISO45001");
-        rdoVerificationText4.Text = PageLangs.Get("eform175_OtherInstructions", "其他說明");
+        lblVerificationText1.InnerText = PageLangs.Get("eform175_VerificationFile1", "ISO9001/IATF 16949");
+        lblVerificationText2.InnerText = PageLangs.Get("eform175_VerificationFile2", "ISO14001");
+        lblVerificationText3.InnerText = PageLangs.Get("eform175_VerificationFile3", "ISO45001");
+        lblVerificationText4.InnerText = PageLangs.Get("eform175_OtherInstructions", "其他說明");
         lblBusinessTypeTitle.InnerText = PageLangs.Get("eform175_BusinessType", "營業型態");
         rdoBusinessType1.Text = PageLangs.Get("eform175_BusinessType1", "製造商");
         rdoBusinessType2.Text = PageLangs.Get("eform175_BusinessType2", "代理商");
@@ -192,12 +192,13 @@
         //rdoESGText5.XDataBind = rdoESGText5.GetBPMBindingString(masterTable);
         hidESGFile.XDataBind = hidESGFile.GetBPMBindingString(masterTable);
         //--驗證文件
-        rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
-        rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
-        rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
-        rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
+
+        //rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
+        //rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
+        //rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
+        //rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
         hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
-        txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
+        //txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
         //--營業型態
         rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
         rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
@@ -210,9 +211,8 @@
         #endregion
 
         //偵測動作
-        #region 階段3
-        //
-        if (Station == "B")
+        #region 階段1
+        if (Station == "B" || Station == "E")
         {
             //--評鑑類型
             lblEvalCateName.Express = string.Format("javascript('EvalCateChange',{0})", ddlEvalCate.XDataBind);
@@ -226,6 +226,9 @@
             hidTradeOnceOptionN.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOptionN.XDataBind);
             hidTradeOnceOptionY.Express = string.Format("javascript('TradeOnceOptionChange',{0})", rdoTradeOnceOptionY.XDataBind);
         }
+         #endregion
+        #region 階段3
+        
         //--業務單位補充作業
         if (Station == "D")
         {
@@ -318,7 +321,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?2024091911111333333334333311"></script>
+     <script src="../../scripts/eForm/eform175.js?202409191111133333323233334333311"></script>
 </head>
 <body>
     <form runat="server">
@@ -735,16 +738,16 @@
                                                 <div class="col-12 tr-box AlignL">
                                                  <label id="lblESGTextTitle" runat="server" />
                                                  ：
-                                                 <input type="checkbox" id="chkESGText1" name="chkDocIDsItem" value="1" disabled />
-                                                 <label id="lblESGText1" runat="server" style="text-align: left; word-wrap: break-word; flex: 1;" for="chkESGText1"/>
-                                                 <input type="checkbox" id="chkESGText2" name="chkDocIDsItem" value="2" disabled />
-                                                 <label id="lblESGText2" runat="server" style="text-align: left; word-wrap: break-word; flex: 1;" for="chkESGText2"/>
-                                                 <input type="checkbox" id="chkESGText3" name="chkDocIDsItem" value="3" disabled />
-                                                 <label id="lblESGText3" runat="server" style="text-align: left; word-wrap: break-word; flex: 1;" for="chkESGText3"/>
-                                                 <input type="checkbox" id="chkESGText4" name="chkDocIDsItem" value="4" disabled />
-                                                 <label id="lblESGText4" runat="server" style="text-align: left; word-wrap: break-word; flex: 1;" for="chkESGText4"/>
-                                                 <input type="checkbox" id="chkESGText5" name="chkDocIDsItem" value="5" disabled />
-                                                 <label id="lblESGText5" runat="server" style="text-align: left; word-wrap: break-word; flex: 1;" for="chkESGText5"/>
+                                                 <input type="checkbox" id="chkESGText1" name="chkESGtxtItem" value="1"  />
+                                                 <label id="lblESGText1" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText1"/>&nbsp;
+                                                 <input type="checkbox" id="chkESGText2" name="chkESGtxtItem" value="2"  />
+                                                 <label id="lblESGText2" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText2"/>&nbsp;
+                                                 <input type="checkbox" id="chkESGText3" name="chkESGtxtItem" value="3"  />
+                                                 <label id="lblESGText3" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText3"/>&nbsp;
+                                                 <input type="checkbox" id="chkESGText4" name="chkESGtxtItem" value="4"  />
+                                                 <label id="lblESGText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText4"/>&nbsp;
+                                                 <input type="checkbox" id="chkESGText5" name="chkESGtxtItem" value="5"  />
+                                                 <label id="lblESGText5" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText5"/>
                                                 <%-- <aspxform:XRadioButton ID="rdoESGText1" runat="server"/>&nbsp;
                                                  <aspxform:XRadioButton ID="rdoESGText2" runat="server"/>&nbsp;
                                                  <aspxform:XRadioButton ID="rdoESGText3" runat="server"/>&nbsp;
@@ -760,13 +763,21 @@
                                                 <div class="col-12 tr-box AlignL">
                                                 <label id="lblVerificationTextTitle" runat="server"/>
                                                 ：
-                                                <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
+                                                 <input type="checkbox" id="chkVerificationText1" name="chkVerificationItem" value="1"  />
+                                                 <label id="lblVerificationText1" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText1"/>&nbsp;
+                                                 <input type="checkbox" id="chkVerificationText2" name="chkVerificationItem" value="2"  />
+                                                 <label id="lblVerificationText2" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText2"/>&nbsp;
+                                                 <input type="checkbox" id="chkVerificationText3" name="chkVerificationItem" value="3"  />
+                                                 <label id="lblVerificationText3" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText3"/>&nbsp;
+                                                 <input type="checkbox" id="chkVerificationText4" name="chkVerificationItem" value="4"  />
+                                                 <label id="lblVerificationText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText4"/>&nbsp;
+                                              <%--  <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
                                                 <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
                                                 <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
-                                                <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;
+                                                <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;--%>
                                                    
                                                     <div>
-                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" />
+                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                     </div>
                                                 
                                                 </div>
@@ -830,15 +841,7 @@
                      <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                      <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidESGText1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidESGText2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidESGText3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidESGText4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidESGText5" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidVerificationText1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidVerificationText2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidVerificationText3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidVerificationText4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                  
                     <aspxform:XTextBox ID="hidBusinessType1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
