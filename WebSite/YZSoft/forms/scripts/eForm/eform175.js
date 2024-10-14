@@ -1,6 +1,7 @@
 ﻿function applyDoTransaction(data) {
 
-    SaveESG(data);
+    SaveESG(data); 
+    SaveTradeOnce(data, 'APPLY');
     if (!validation(data)) return false;
     TOPCO.tempData = data;
 
@@ -24,6 +25,7 @@
 function approveDoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
+    SaveTradeOnce(data,bpStation);
     SaveESGFile(data);
     SaveVerificationFile(data);
     if (!validationApprove(data, bpStation)) return false;
@@ -236,6 +238,14 @@ function SaveDocIDs(data) {
 
     }
     frm175['DocIDs'] = DocIDsText;
+}
+function SaveTradeOnce(data, bpStation) {
+    var frm175 = data['FormData']['FRM175'];
+    if (bpStation == 'APPLY' || bpStation == 'B' || bpStation == 'E') {
+        if ($("#TradeOnceText input").val() != '') {
+            frm175['TradeOnceText'] = $("#TradeOnceText input").val();
+        }
+    }
 }
 function SaveESGFile(data) {
     var frm175 = data['FormData']['FRM175'];
@@ -481,25 +491,6 @@ function ReadESGFile() {
         for (var i = 0; i < ESGTextArray.length; i++) {
             $("#chkESGText" + ESGTextArray[i])[0].checked = true;
 
-            //var values = ESGTextArray[i].split('|');
-            //if (values[0] == "1") {
-            //    $("#chkESG1")[0].checked = true;
-            //    $("#txtESGItem1").find('input').val(values[1]);
-            //    if (state == true) {
-            //        $("#txtESGItem1 input").attr('disabled', false);
-
-            //    }
-            //}
-            //else if (values[0] == "2") {
-            //    $("#chkESG2")[0].checked = true;
-            //    $("#txtESGItem2").find('input').val(values[1]);
-            //    if (state == true) {
-            //        $("#txtESGItem2 input").attr('disabled', false);
-            //    }
-            //}
-            //else if (values[0] == "3") {
-            //    $("#chkESG3")[0].checked = true;
-            //}
         }
     }
 }
@@ -600,19 +591,10 @@ function ApplyShowUI() {
     if (EvalOption != "") {
         $("input[name='rdoEvalOption" + EvalOption + "']").prop('checked', true);
     }
+    $("#divSelectCoSign").hide();
     ReadESGFile();
     ReadVerificationFile();
-    //var ESGFile = $("#hidESGFile input").val();
-    //if (ESGFile != "") {
-    //    $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
-    //}
-    //var VerificationFile = $("#hidVerificationFile input").val();
-    //if (VerificationFile != "") {
-    //    $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
-    //    if (VerificationFile == "4") {
-    //        $("#txtVerificationRemark").removeClass("d-none");
-    //    }
-    //}
+   
     $("#txtVerificationRemark input").attr('disabled', true);
     var BusinessType = $("#hidBusinessType input").val();
     if (BusinessType != "") {
@@ -649,8 +631,7 @@ function ApproveShowUI() {
     
 }
 function ShowStage1(Case) {
-    debugger;
-   
+
         //產品開放現況
         var ProdDvptStatus = $("#hidProdDvptStatus input").val();
         $("input[name='rdoProdDvptStatus" + ProdDvptStatus + "']").prop('checked', true);
@@ -665,6 +646,7 @@ function ShowStage1(Case) {
 
         if (TradeOnceOption == 'Y') {
             $("#TradeOnceFarther").removeClass("d-none");
+            $("#TradeOnceText input").val($("#hidTradeOnceText input").val()); 
         }
     if ((Case == 'B' || Case == 'E') && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {
         $("span[name='Stage1_Star']").each(function () {
@@ -750,6 +732,7 @@ function ShowStage3(Case) {
     $("input[name='rdoEvalOption0']").next().removeAttr('id');
     $("input[name='rdoEvalOption1']").next().removeAttr('for');
     $("input[name='rdoEvalOption1']").next().removeAttr('id');
+    $("#divSelectCoSign").hide();
     //補充評估文件 載入勾選
     var DocIDsItem = $("tr[name='DocIDsItem']");
     var DocIDsArray = $("#hidDocIDs").find('input').val().split(';');
@@ -778,6 +761,7 @@ function ShowStage3(Case) {
         $("div[name='Stage3_2']").hide(); 
     }
     else {// >=D
+        $("#divSelectCoSign").show();
         if (Case == 'D') {
 
             $("span[name='Stage3_Star']").each(function () {
@@ -830,14 +814,7 @@ function ShowStage4(Case) {
     }
 }
 function ShowStage5(Case) {
-    //for (var i = 1; i <= 5; i++) {
-    //    $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('for');
-    //    $("input[name='rdoESGText" + i.toString() + "']").next().removeAttr('id');
-    //}
-    //for (var i = 1; i <= 4; i++) {
-    //    $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('for');
-    //    $("input[name='rdoVerificationText" + i.toString() + "']").next().removeAttr('id');
-    //}
+  
     ReadESGFile();
     ReadVerificationFile();
     for (var i = 1; i <= 4; i++) {
@@ -846,19 +823,7 @@ function ShowStage5(Case) {
     }
 
     $("#txtAdditionalRemark").find('input').attr('disabled', true);
-    //var ESGFile = $("#hidESGFile input").val();
-
-    //if (ESGFile != "") {
-    //    $("input[name='rdoESGText" + ESGFile + "']").prop('checked', true);
-    //}
-    //var VerificationFile = $("#hidVerificationFile input").val();
-    //if (VerificationFile != "") {
-    //    $("input[name='rdoVerificationText" + VerificationFile + "']").prop('checked', true);
-    //    if (VerificationFile == "4") {
-    //        $("#txtVerificationRemark").removeClass("d-none");
-    //    }    
-    //}
-
+   
     var BusinessType = $("#hidBusinessType input").val();
     if (BusinessType != "") {
         $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
@@ -867,16 +832,10 @@ function ShowStage5(Case) {
         } 
     }
     if (Case != 'G') {
-        //
+
         $("input[name='chkESGtxtItem']").attr('disabled', true);
         $("input[name='chkVerificationItem']").attr('disabled', true);
-        //
-        //for (var i = 1; i <= 5; i++) {
-        //    $("input[name='rdoESGText" + i.toString() + "']").attr('disabled', true);
-        //}
-        //for (var i = 1; i <= 4; i++) {
-        //    $("input[name='rdoVerificationText" + i.toString() + "']").attr('disabled', true);
-        //}
+       
         for (var i = 1; i <= 4; i++) {
             $("input[name='rdoBusinessType" + i.toString() + "']").attr('disabled', true);
         }
@@ -896,7 +855,7 @@ function EvalCateChange(val, str, el) {
     return $(el).parent().find('select option:selected').text();
 }
 function ProdDvptStatusChange(val, str, el) {
-    debugger;
+
     if (val == '') {
         $("#hidProdDvptStatus input").val('');
         $("#hidProdDvptStatusName input").val('');
@@ -942,16 +901,15 @@ function TradeOnceOptionChange(val, str, el) {
     if (val == '') {
         $("#TradeOnceFarther").addClass("d-none");
         $("#hidTradeOnceOption input").val('');
-        $("#txtTradeOnceText input").val('');
+        $("#TradeOnceText input").val('');
         return;
     }
-    $("#TradeOnceText").addClass("d-none");
     $("#TradeOnceFarther").addClass("d-none");
     if (val.indexOf('N') >= 0) {
         $("input[name='rdoTradeOnceOptionY']").prop('checked', false);
         $("#hidTradeOnceOption input").val('N');
         $("#TradeOnceFarther").addClass("d-none");
-        $("#txtTradeOnceText input").val('');
+        $("#TradeOnceText input").val('');
     }
     if (val.indexOf('Y') >= 0) {
         $("input[name='rdoTradeOnceOptionN']").prop('checked', false);

@@ -125,7 +125,7 @@
         rdoTradeOnceOptionN.XDataBind = rdoTradeOnceOptionN.GetBPMBindingString(masterTable);
         rdoTradeOnceOptionY.XDataBind = rdoTradeOnceOptionY.GetBPMBindingString(masterTable);
         hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
-        txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
+        hidTradeOnceText.XDataBind = hidTradeOnceText.GetBPMBindingString(masterTable);
         //--負責業務
         lblSalesEmpName.XDataBind = lblSalesEmpName.GetBPMBindingString(masterTable);
         hidSalesEmpno.XDataBind = hidSalesEmpno.GetBPMBindingString(masterTable);
@@ -240,17 +240,6 @@
         //--評鑑結果及說明
         if (Station == "G")
         {
-            //hidESGText1.Express = string.Format("javascript('ESGTextChange',{0})", chkESGText1.XDataBind);
-            //hidESGText2.Express = string.Format("javascript('ESGTextChange',{0})", chkESGText2.XDataBind);
-            //hidESGText3.Express = string.Format("javascript('ESGTextChange',{0})", chkESGText3.XDataBind);
-            //hidESGText4.Express = string.Format("javascript('ESGTextChange',{0})", chkESGText4.XDataBind);
-            //hidESGText5.Express = string.Format("javascript('ESGTextChange',{0})", chkESGText5.XDataBind);
-
-            //hidVerificationText1.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText1.XDataBind);
-            //hidVerificationText2.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText2.XDataBind);
-            //hidVerificationText3.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText3.XDataBind);
-            //hidVerificationText4.Express = string.Format("javascript('VerificationTextChange',{0})", rdoVerificationText4.XDataBind);
-
             hidBusinessType1.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType1.XDataBind);
             hidBusinessType2.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType2.XDataBind);
             hidBusinessType3.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType3.XDataBind);
@@ -321,7 +310,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?202409191111133333323233334333311"></script>
+     <script src="../../scripts/eForm/eform175.js?20241015"></script>
 </head>
 <body>
     <form runat="server">
@@ -399,7 +388,7 @@
                             </div>
                             <div id="TradeOnceFarther" class="w100-btn d-none">
                                 <aspxform:XLabel ID="lblTradeOnceRemark" runat="server" ></aspxform:XLabel>
-                            <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
+                            <aspxform:XTextBox ID="TradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
                             </div>
 
                               
@@ -820,6 +809,8 @@
                                 </div>
                             </div>                          
                     </div>
+
+                     <aspxform:XTextBox ID="hidTradeOnceText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                      <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" ></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

@@ -185,8 +185,15 @@ public class FRM175Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT DocID, DocName FROM FRM175_R3 WHERE CoCode='*' AND Xstatus = 'Y' ORDER BY DocID ", cocode);
-            dt = ee.ExecuteDataTable(sql);
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.CoCode = cocode;
+            var sql = string.Format(@"SELECT CoCode,DocID, DocName FROM FRM175_R3 WHERE CoCode=@CoCode AND Xstatus = 'Y' ORDER BY DocID  ");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+            if (dt.Rows.Count <= 0)
+            {
+                sqlParams.CoCode = "*";
+                 dt = ee.ExecuteDataTable(sql, sqlParams);
+            }
         }
 
         return dt;
@@ -200,15 +207,15 @@ public class FRM175Service
     {
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {   
+        {
+            var sqlParams = new { CoCode = cocode };
             var sql = string.Format(@"
                           select distinct e.cocode, e.empno, e.empnamec, d.deptno, d.deptabbv
                            from dcd003$master e, dcd002$master d
                            where e.cocode=d.cocode and e.deptno=d.deptno
                            and (e.empno not like '?%' and e.empno ! = '*' and e.empno not like '#%' and e.empno not like '@%')  
-                           and e.quitdate is null and e.cocode='{0}' order by e.cocode, d.deptno, e.empno
-                                ", cocode);
-            dt = ee.ExecuteDataTable(sql);
+                           and e.quitdate is null and e.cocode=:CoCode order by e.cocode, d.deptno, e.empno");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
 
         return dt;
@@ -259,8 +266,9 @@ public class FRM175Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE XStatus = 'Y' and CoCode='{0}'", formData.APP_EFORM_COMMON.Cocode);
-            dt = ee.ExecuteDataTable(sql);
+            var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode };
+            var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE XStatus = 'Y' and CoCode=@CoCode ");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
         foreach (DataRow od in dt.Rows)
         {

@@ -124,7 +124,7 @@
         rdoTradeOnceOptionN.XDataBind = rdoTradeOnceOptionN.GetBPMBindingString(masterTable);
         rdoTradeOnceOptionY.XDataBind = rdoTradeOnceOptionY.GetBPMBindingString(masterTable);
         hidTradeOnceOption.XDataBind = hidTradeOnceOption.GetBPMBindingString(masterTable);
-        txtTradeOnceText.XDataBind = txtTradeOnceText.GetBPMBindingString(masterTable);
+        hidTradeOnceText.XDataBind = hidTradeOnceText.GetBPMBindingString(masterTable);
         //負責業務
         atcSalesEmpno.XDataBindText = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpName");
         atcSalesEmpno.XDataBindValue = atcSalesEmpno.GetBPMBindingString(tableName: masterTable, colName: "SalesEmpno");
@@ -266,7 +266,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20240291931311113111"></script>
+    <script src="../../scripts/eForm/eform175.js?20241015"></script>
 </head>
 <body>
     <form runat="server">
@@ -340,7 +340,7 @@
                             </div>
                             <div id="TradeOnceFarther" class="w100-btn d-none">
                                 <aspxform:XLabel ID="lblTradeOnceRemark" runat="server" ></aspxform:XLabel>
-                                    <aspxform:XTextBox ID="txtTradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
+                                    <aspxform:XTextBox ID="TradeOnceText" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-75" />
                             </div>
                         </div>
                     </div>
@@ -738,7 +738,7 @@
                         </div>
                     </div>
 
-
+                     <aspxform:XTextBox ID="hidTradeOnceText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" ></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
