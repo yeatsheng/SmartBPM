@@ -44,7 +44,7 @@ public class FRM094Service
     /// <returns></returns>    
     public string GetAllUsersInStationA(Form094Data formData)
     {
-        var bpChainId = "supers-3";
+        var bpChainId = "supers-1";
         var gotoCList = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
@@ -52,20 +52,32 @@ public class FRM094Service
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
         };
 
-        //表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
-        if (formData.APP_EFORM_COMMON.Cocode != "M"
-            && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
+        ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
+        //if (formData.APP_EFORM_COMMON.Cocode != "M"
+        //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-
+        // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
         if (gotoCList.Any(x => nextUsers.Contains(x)))
         {
             nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
         }
+        //「EIP公告：公告部門」選擇員工福委會+「例行性公告的部門」選擇福委會
+        //取得所有簽核角色(Welfare_Admin和Welfare_Leader)的簽核人員將值存入主表，排除原先的階層主管
+        int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        var Welfare_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
+        var Welfare_Leader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Leader");
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0") {
 
-        return nextUsers;
+            nextUsers = string.Empty;
+            var welfareUsers = new List<string> { Welfare_Admin, Welfare_Leader };
+            nextUsers = string.Join(";", new[] { nextUsers }.Concat(welfareUsers).Where(u => !string.IsNullOrEmpty(u)));
+        
+        }
+
+            return nextUsers;
     }
     /// <summary>
     /// 取得所有高階主管簽核資訊
@@ -76,24 +88,253 @@ public class FRM094Service
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form094Data formData)
     {
+        int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+        var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        var isCross = IsCrossCo(formData);
-        var signUsers = new List<string>
-        {
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman")
-        };
 
-        if (isCross || signUsers.Contains(gMan))
+        var isCross = IsCrossCo(formData);
+
+        var signUsers = new List<string>
+    {
+        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    };
+
+        if (formData.APP_EFORM_COMMON.Cocode != "J10")
         {
-            signUsers.Add(gMan);
+            signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
         }
 
-        var nextUser = string.Join(";", signUsers);
+        var nextUser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        // 動態取得 CEO 的工號
+        string ceoUserId = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        int ceoIndex = nextUser.IndexOf(ceoUserId);
+        if (ceoIndex > 0)
+        {
+            nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
+        }
+        else {
+            nextUser = string.Join(";", signUsers);//預設
+        }
+
+        if (isCross)  // 跨公司公告
+        {
+            // 如果申請類型不是例行性公告，或者公告部門不是行政支援處，則需送簽集團董事長
+            if (!(formData.FRM094.AnnounceRangeClass == "例行性公告"
+                  && EIPAnnounceDept == "行政支援處"))
+            {
+                if (gMan == ceoUserId)
+                {
+                    // 如果 gMan 與 CEO 相同，先從 signUsers 中移除 CEO
+                    signUsers.Remove(ceoUserId);
+                }
+                // 將集團董事長 (gMan) 加入簽核用戶
+                signUsers.Add(gMan);
+            }
+
+        }
+
+
+        //if (isCross || signUsers.Contains(gMan))
+        //{
+        //    if (formData.FRM094.AnnounceRangeClassValue != "01"
+        //        && formData.FRM094.AnnounceRangeClassValue != null
+        //        || formData.FRM094.AnnounceRangeClass != "例行性公告"
+        //        || EIPAnnounceDept != "行政支援處"
+        //        || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+        //    {
+        //        if (gMan == ceoUserId)
+        //        {
+        //            // 如果相同，先從 signUsers 中移除 ceoUserId
+        //            signUsers.Remove(ceoUserId);
+        //        }
+        //        signUsers.Add(gMan);
+        //    }
+        //}
+        // 先判斷是否满足條件，如果满足，直接使用 signUsers 覆蓋 nextUser
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+        {
+            // 如果条件成立，则完全以 signUsers 为主，覆盖 nextUser
+            nextUser = string.Join(";", signUsers);
+        }
+        else
+        {
+            // 確保跨公司公告時，gMan 被加入到 nextUser
+            if (isCross && signUsers.Contains(gMan))
+            {
+                nextUser = string.Join(";", nextUser, gMan);
+            }
+            //// 先將 signUsers 和 nextUser 中的人員分開為列表
+            //var signUsersList = signUsers;
+            //var nextUserList = nextUser.Split(';').ToList();
+
+            //// 去重複：只將 signUsers 中不在 nextUserList 中的人員加進去
+            //foreach (var user in signUsersList)
+            //{
+            //    if (!nextUserList.Contains(user))
+            //    {
+            //        nextUserList.Add(user);
+            //    }
+            //}
+
+            //// 重新按照 nextUser 的顺序拼接成字符串
+            //nextUser = string.Join(";", nextUserList);
+        }
+
+        // 去除 GetAllUsersInStationA 中出現過的使用者
+        var usersInStationA = GetAllUsersInStationA(formData);
+        if (!string.IsNullOrEmpty(usersInStationA))
+        {
+            var usersAList = usersInStationA.Split(';').ToList();
+            nextUser = string.Join(";", nextUser.Split(';').Where(u => !usersAList.Contains(u)));
+        }
+
+        // 確保 "CEO", "Chairman", "GroupChairman" 按順序存在於 nextUser 中
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var supers0NO6 = "00006";
+        var orderedUsers = new List<string>();
+
+        // 按照順序添加已存在的使用者
+        //if (nextUser.Contains(ceo)) orderedUsers.Add(ceo);
+        // 如果 ceo 和 groupChairman 相等，就不加入 ceo
+        if (!string.Equals(ceo, groupChairman) && nextUser.Contains(ceo))
+        {
+            orderedUsers.Add(ceo);
+        }
+        if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        //if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
+        // 如果 chairman 和 groupChairman 相等，就不加入 chairman
+        if (!string.Equals(chairman, groupChairman) && nextUser.Contains(chairman))
+        {
+            orderedUsers.Add(chairman);
+        }
+        if (nextUser.Contains(groupChairman)) orderedUsers.Add(groupChairman);
+
+        // 將 orderedUsers 與剩餘的使用者拼接在一起
+        var remainingUsers = nextUser.Split(';').Where(u => !orderedUsers.Contains(u)).ToList();
+        orderedUsers.AddRange(remainingUsers);
+
+        nextUser = string.Join(";", orderedUsers);
+
+
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
     }
+
+
+    //public string GetAllUsersInStationC(Form094Data formData)
+    //{
+    //    // EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
+    //    int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
+    //    // 取得指定角色 "GroupChairman" 的使用者
+    //    var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+    //    // 判斷是否跨公司
+    //    var isCross = IsCrossCo(formData);
+
+    //    // 建立一個包含指定角色 "CEO" 使用者的列表
+    //    var signUsers = new List<string>
+    //    {
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    //    };
+
+    //    // 如果 Cocode 不是 "J10"，則加入 "Chairman"
+    //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //    {
+    //        signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
+    //    }
+
+    //    // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+    //    if (isCross || signUsers.Contains(gMan))
+    //    {
+    //        if (formData.FRM094.AnnounceRangeClassValue != "01"
+    //            && formData.FRM094.AnnounceRangeClassValue != null
+    //            || formData.FRM094.AnnounceRangeClass != "例行性公告"
+    //            || EIPAnnounceDept != "行政支援處"
+    //            || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+    //        {
+    //            signUsers.Add(gMan);
+    //        }
+    //    }
+
+    //    // 如果 EIPAnnounceDeptValue == 10 或 RoutineAnnounceDeptno == "0"，清空 signUsers 並重新添加 CEO 和 Chairman
+    //    if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+    //    {
+    //        signUsers.Clear();
+    //        var ceoUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+    //        var chairmanUser = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+    //        signUsers.Add(ceoUser);
+    //        if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //        {
+    //            signUsers.Add(chairmanUser);
+    //        }
+    //    }
+
+    //    // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
+    //    var nextUser = string.Join(";", signUsers);
+
+    //    // 如果 nextUser 為空，則返回空字符串
+    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+    //    // 返回包含所有使用者的字符串
+    //    return nextUser;
+    //}
+
+
+
+
+    //public string GetAllUsersInStationC(Form094Data formData)
+    //{
+    //    //EIPAnnounceDeptValue=9移除集團董事長簽核(GroupChairman)
+    //    //var EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
+    //    var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
+    //    // 取得指定角色 "GroupChairman" 的使用者
+    //    var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+    //    // 判斷是否跨公司
+    //    var isCross = IsCrossCo(formData);
+
+    //    // 建立一個包含指定角色 "CEO" 使用者的列表
+    //    var signUsers = new List<string>
+    //    {
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO")
+    //    };
+
+    //    // 如果 Cocode 不是 "J10"，則加入 "Chairman"
+    //    if (formData.APP_EFORM_COMMON.Cocode != "J10")
+    //    {
+    //        signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
+    //    }
+
+    //    // 如果是跨公司或者 signUsers 包含 gMan，且 EIPAnnounceDeptValue 不等於 "9"，則將 gMan 添加到 signUsers 列表中
+    //    if (isCross || signUsers.Contains(gMan))//規格新增
+    //    {
+    //        if (formData.FRM094.AnnounceRangeClassValue != "01"
+    //            && formData.FRM094.AnnounceRangeClassValue != null
+    //            || formData.FRM094.AnnounceRangeClass != "例行性公告"
+    //            || EIPAnnounceDept != "行政支援處"
+    //            || (EIPAnnounceDeptValue != 9 && EIPAnnounceDeptValue.HasValue))
+    //        {
+    //            signUsers.Add(gMan);
+    //        }
+    //    }
+
+    //    // 將 signUsers 列表中的所有使用者用分號 ";" 連接成一個字符串
+    //    var nextUser = string.Join(";", signUsers);
+
+    //    // 如果 nextUser 為空，則返回空字符串
+    //    if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+    //    // 返回包含所有使用者的字符串
+    //    return nextUser;
+    //}
+
     /// <summary>
     /// 存入公司公告相關資料表內
     /// </summary>
@@ -101,17 +342,31 @@ public class FRM094Service
     /// <returns></returns>
     public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
     {
-        var sql = @"
-            INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
-            VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
-            select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
-        ";
+        cntid = -1;
+
+        var sqlInsert = @"
+        INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType, CateId, Cocode, Deptno, Suser, Sequence, Subject, Abstract, Description, Url, FormInstId, PublishedDate, ExpiredDate, XUser, XUserName, XDatetime, Status, Guoup)
+        VALUES(@AnnounceType, @CateId, @Cocode, @Deptno, @Suser, @Sequence, @Subject, @Abstract, @Description, @Url, @FormInstId, @PublishedDate, @ExpiredDate, @XUser, @XUserName, @XDatetime, @Status, @Guoup);
+    ";
+
+        var sqlGetCntId = @"
+        SELECT MAX(CntId) 
+        FROM TOPCO.dbo.CNT_ANNOUNCE
+        WHERE FormInstId = @FormInstId;
+    ";
+
+        var sqlUpdateFRM094D1 = @"
+        UPDATE FRM094_D1
+        SET CntId = @CntId
+        WHERE FormInstId = @FormInstId;
+    ";
+
         var sqlParams = new
         {
-            AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+            AnnounceType = formData.FRM094.EIPAnnounceClassValue,//approve要XDataBind
             CateId = formData.FRM094.EIPAnnounceDeptValue,
             Cocode = formData.APP_EFORM_COMMON.Cocode,
-            Deptno = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
             Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
             Sequence = 0,
             Subject = formData.FRM094.EIPAnnounceTopic,
@@ -128,22 +383,38 @@ public class FRM094Service
             Guoup = formData.FRM094.EIPAnnounceCocodeList,
         };
 
-        cntid = -1;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             ee.BeginTransaction();
 
-            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+            // 執行插入操作
+            ee.Execute(sqlInsert, sqlParams);
 
+            // 取得插入後的 CntId，並將返回的 object 轉換為 int
+            object result = ee.ExecuteScalar(sqlGetCntId, new { FormInstId = formData.APP_EFORM_COMMON.FormInstID });
+            int id; // 先宣告變數
+            if (result != null && int.TryParse(result.ToString(), out id))
+            {
+                cntid = id; // 使用先前宣告的變數
+            }
+
+            // 更新 FRM094_D1 的 CntId
+            ee.Execute(sqlUpdateFRM094D1, new { CntId = cntid, FormInstId = formData.APP_EFORM_COMMON.FormInstID });
+
+            // 如果有需要插入 CNT_ANNOUNCE_PERMISSION 表
             if (formData.FRM094_D1.Any())
             {
-                sql = "INSERT INTO [dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+                var sqlInsertPermission = @"
+                INSERT INTO [TOPCO].[dbo].[CNT_ANNOUNCE_PERMISSION]([CntId], [ExcludeCoCode], [ExcludeDeptNo]) 
+                VALUES(@CntId, @ExcludeCoCode, @ExcludeDeptNo);
+            ";
+
                 foreach (var d1 in formData.FRM094_D1)
                 {
-                    ee.Execute(sql, new
+                    ee.Execute(sqlInsertPermission, new
                     {
                         CntId = cntid,
-                        ExcludeCoCode = d1.CoCode,
+                        ExcludeCoCode = d1.ExcludeCoCode,
                         ExcludeDeptNo = d1.ExcludeDeptNo,
                     });
                 }
@@ -153,6 +424,67 @@ public class FRM094Service
         }
         return true;
     }
+
+
+
+
+    //public bool SaveToCNTAnnounce(Form094Data formData, UserInfoModel loginUser, out int cntid)
+    //{
+    //    var sql = @"
+    //        INSERT INTO TOPCO.dbo.CNT_ANNOUNCE(AnnounceType,CateId,Cocode,Deptno,Suser,Sequence,Subject,Abstract,Description,Url,FormInstId,PublishedDate,ExpiredDate,XUser,XUserName,XDatetime,Status,Guoup)
+    //        VALUES(@AnnounceType,@CateId,@Cocode,@Deptno,@Suser,@Sequence,@Subject,@Abstract,@Description,@Url,@FormInstId,@PublishedDate,@ExpiredDate,@XUser,@XUserName,@XDatetime,@Status,@Guoup)
+    //        select max(CntId) from TOPCO.dbo.CNT_ANNOUNCE
+    //    ";
+    //    var sqlParams = new
+    //    {
+    //        AnnounceType = formData.FRM094.EIPAnnounceClassValue,
+    //        CateId = formData.FRM094.EIPAnnounceDeptValue,
+    //        Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //        Deptno = formData.APP_EFORM_COMMON.Cocode,
+    //        Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
+    //        Sequence = 0,
+    //        Subject = formData.FRM094.EIPAnnounceTopic,
+    //        Abstract = string.Empty,
+    //        Description = ProcessContent(formData.FRM094.EIPAnnounceContent),
+    //        Url = formData.FRM094.EIPAnnounceLinkURL,
+    //        FormInstId = formData.APP_EFORM_COMMON.FormInstID,
+    //        PublishedDate = formData.FRM094.EIPAnnounceDateS,
+    //        ExpiredDate = formData.FRM094.EIPAnnounceDateE,
+    //        XUser = loginUser.UserID,
+    //        XUserName = loginUser.UserName,
+    //        XDatetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+    //        Status = 0,
+    //        Guoup = formData.FRM094.EIPAnnounceCocodeList,
+    //    };
+
+    //    cntid = -1;
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        ee.BeginTransaction();
+
+    //        int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out cntid);
+
+    //        if (formData.FRM094_D1.Any())
+    //        {
+    //            sql = "INSERT INTO [TOPCO].[dbo].[CNT_ANNOUNCE_PERMISSION]([CntId],[ExcludeCoCode],[ExcludeDeptNo]) VALUES(@CntId,@ExcludeCoCode,@ExcludeDeptNo)";
+    //            foreach (var d1 in formData.FRM094_D1)
+    //            {
+    //                ee.Execute(sql, new
+    //                {
+    //                    CntId = cntid,
+    //                    ExcludeCoCode = d1.CoCode,
+    //                    ExcludeDeptNo = d1.ExcludeDeptNo,
+    //                });
+    //            }
+    //        }
+
+    //        ee.Commit();
+    //    }
+    //    return true;
+    //}
+
+
+
     /// <summary>
     /// 取得寄信對象(逗號隔開)
     /// </summary>
@@ -163,7 +495,8 @@ public class FRM094Service
         var sql = "select GroupEmails from FRM094_R4 where cocode = @cocode and CHARINDEX(EmailID,@mailIds) > 0";
         var sqlParams = new
         {
-            cocode = formData.APP_EFORM_COMMON.Cocode,
+            //cocode = formData.APP_EFORM_COMMON.Cocode,
+            cocode = "*",
             mailIds = formData.FRM094.EmailAnnounceCocodeList
         };
 
@@ -207,29 +540,71 @@ public class FRM094Service
     /// <returns></returns>
     private bool IsCrossCo(Form094Data formData)
     {
+        // 檢查 EIPAnnounceCocodeList 是否與當前 Cocode 不匹配
         if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+            && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode)
+            return true;
 
+        // 檢查 EmailAnnounceCocodeList 的郵件是否存在，並檢查 GroupEmails 的公司別是否匹配
         if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
         {
             var sql = @"
-                select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
-                from FRM094_R4 
-                WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
-            ";
-            var sqlParams = new {
+            select sum(
+                case 
+                    when SUBSTRING(GroupEmails, 0, CHARINDEX('-', GroupEmails)) = @Cocode 
+                    then 1 else -1 end
+            ) 
+            from FRM094_R4 
+            WHERE (CoCode = @Cocode OR CoCode = '*')  -- 匹配具體 Cocode 或全域性公告
+              AND XStatus = 'Y' 
+              AND CHARINDEX(EmailID, @EmailID) > 0
+        ";
+
+            var sqlParams = new
+            {
                 Cocode = formData.APP_EFORM_COMMON.Cocode,
                 EmailID = formData.FRM094.EmailAnnounceCocodeList
             };
+
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
                 var score = -1;
-                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+                // 如果 score 不等於 1，表示不匹配，返回 true
+                if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1)
+                    return true;
             }
         }
 
+        // 如果都匹配，則返回 false，表示不是跨公司公告
         return false;
     }
+
+
+    //private bool IsCrossCo(Form094Data formData)
+    //{
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
+    //        && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+
+    //    if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
+    //    {
+    //        var sql = @"
+    //            select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
+    //            from FRM094_R4 
+    //            WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
+    //        ";
+    //        var sqlParams = new {
+    //            Cocode = formData.APP_EFORM_COMMON.Cocode,
+    //            EmailID = formData.FRM094.EmailAnnounceCocodeList
+    //        };
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            var score = -1;
+    //            if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
+    //        }
+    //    }
+
+    //    return false;
+    //}
 
     #region UI Data
     /// <summary>
@@ -315,12 +690,26 @@ public class FRM094Service
     /// <returns></returns>
     public DataTable GetEmailAnnounceCocode(IExecutionEngine ee, string cocode)
     {
-        var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y'";
-        var sqlParams = new
+        using (var executionEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            Cocode = cocode
-        };
-        return ee.ExecuteDataTable(sql, sqlParams);
+            using (var innerEe = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                //var sql = @"select distinct Item, ItemName, Proportion from FRM061_R1 where cocode = @cocode";
+                var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE Cocode=@Cocode AND XStatus='Y'";
+                var sqlParams = new
+                {
+                    Cocode = cocode
+                };
+                DataTable dt = innerEe.ExecuteDataTable(sql, sqlParams);
+                if (dt.Rows.Count == 0)
+                {
+                    sql = @"select EmailID , DisplayText from FRM094_R4 where cocode = '*'";
+                    dt = innerEe.ExecuteDataTable(sql);
+                }
+
+                return dt;
+            }
+        }
     }
     /// <summary>
     /// 取得最後的資料
