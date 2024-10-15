@@ -794,7 +794,7 @@
 
                      <aspxform:XTextBox ID="hidTradeOnceText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
-                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" ></aspxform:XTextBox>
+                     <aspxform:XTextBox ID="hidProdDvptStatus1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidProdDvptStatus2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidProdDvptStatus" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <aspxform:XTextBox ID="hidTradePatternOption1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
