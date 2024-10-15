@@ -98,7 +98,16 @@ function JobTypeChangeForTZ(val, e, target) { //職務類別
     $(target).find('input').val($('#ddlJobType select option:selected').text());
     return true;
 }
+function chkSupervisorExpYearsValueChange(val, e, target) {
 
+    if (val == "1") {
+
+    }
+    else {
+        $('#txtSeniority input').val('');
+    }
+    return true;
+}
 //function JobTypeChange(val, e, target) { //職務類別ddlFOR_COCO_A
 //    debugger;
 //    let JobTypeChangeVal = val;
@@ -298,10 +307,10 @@ function Item2Change(val, e, target) {
             //document.getElementById("txtExperienceNotes").style.display = "none";
             //document.getElementById("txtExperience").style.display = "none";
             //document.getElementById("XLabel9").style.display = "none";
-            //$('#txtExperience input').val('');
-            //$('#txtExperienceNotes input').val('');
+            $('#txtExperience input').val('');
+            $('#txtExperienceNotes textarea').val('');
             //document.getElementById("txtSeniority").style.display = "none";
-            //$('#txtSeniority input').val('');
+            $('#txtSeniority input').val('');
             //document.getElementById("XLabel8").style.display = "none";
             //// 隱藏 SupervisorExpYears checkbox span 元素
             //document.querySelector('[xdatabind="BPMFORMDBConnString:FRM014.SupervisorExpYears"]').style.display = "none";
@@ -496,12 +505,50 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['txtJobScriptValue'] + '\n');
         result = false;
     }
+    
+
     if (frm014['Item3'] == '') {
         msg += (validateMsg['rblItem3Value'] + '\n');
         result = false;
     }
+    //if (frm014['Item3'] == '1') {
+    //    let isAnyChecked = false;
 
-    
+    //    for (let i = 1; i <= 6; i++) {
+    //        if (frm014['DefectiveItem{i}'] == '1') {
+    //            isAnyChecked = true;
+    //            break;
+    //        }
+    //    }
+
+    //    if (!isAnyChecked) {
+    //        msg += (validateMsg['chkDefectiveItemValue'] + '\n');
+    //        result = false;
+    //    }
+    //}
+    if (frm014['Item3'] == '1') {
+        let isAnyChecked = false;
+
+        // 分別檢查每個 checkbox 是否被選中
+        let chk1 = document.querySelector('input[name="chkDefectiveItem1"]');
+        let chk2 = document.querySelector('input[name="chkDefectiveItem2"]');
+        let chk3 = document.querySelector('input[name="chkDefectiveItem3"]');
+        let chk4 = document.querySelector('input[name="chkDefectiveItem4"]');
+        let chk5 = document.querySelector('input[name="chkDefectiveItem5"]');
+        let chk6 = document.querySelector('input[name="chkDefectiveItem6"]');
+
+        // 檢查是否有一個checkbox被選中
+        if (chk1.checked || chk2.checked || chk3.checked || chk4.checked || chk5.checked || chk6.checked) {
+            isAnyChecked = true;
+        }
+        if (!isAnyChecked) {
+            msg += (validateMsg['chkDefectiveItemValue'] + '\n');
+            result = false;
+        }
+    }
+
+   
+
 
     debugger;
     if (cocodeVal == "T" || cocodeVal == "Z") {
@@ -534,6 +581,16 @@ function validation(data) { //必填欄位控卡
         if (frm014['EmpType'] == '2') {
             if (frm014['CT_SDate'] == '' || frm014['CT_EDate'] == '') {
                 msg += (validateMsg['EmpTypeDATEValue'] + '\n');
+                result = false;
+            }
+        }
+        if (frm014['Item2'] == '2') {
+            if (frm014['Experience'] == '') {
+                msg += (validateMsg['txtExperienceValue'] + '\n');
+                result = false;
+            }
+            if (frm014['ExperienceNotes'] == '') {
+                msg += (validateMsg['txtExperienceNotesValue'] + '\n');
                 result = false;
             }
         }

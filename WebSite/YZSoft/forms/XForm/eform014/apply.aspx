@@ -112,6 +112,7 @@
         txtExperience.XDataBind = txtExperience.GetBPMBindingString(masterTable);
         txtExperienceNotes.XDataBind = txtExperienceNotes.GetBPMBindingString(masterTable);//相關工作經驗說明
         chkSupervisorExpYears.XDataBind = chkSupervisorExpYears.GetBPMBindingString(masterTable);
+        hidSupervisorExpYears.XDataBind = hidSupervisorExpYears.GetBPMBindingString(masterTable);
         txtSeniority.XDataBind = txtSeniority.GetBPMBindingString(masterTable);//帶人經驗年資
 
         txtAbility.XDataBind = txtAbility.GetBPMBindingString(masterTable);
@@ -175,8 +176,8 @@
         atcDept.XDataBindValue = atcDept.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
         txtExtDutyScript.XDataBind = txtExtDutyScript.GetBPMBindingString(masterTable);
-        
-        
+
+
         #endregion
 
         if (cocode == "T" || cocode == "Z")
@@ -187,16 +188,20 @@
             hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChangeForTZ',{0})", ddlJobType.XDataBind);
             divAtcSelectCocode.Visible = false;
             divddlDutyNo.Visible = true;
+
+
         }
-        else 
-        { 
+        else
+        {
             //hidJobTypeName.HiddenExpress = string.Format("javascript('JobTypeChange',{0})", ddlJobType.XDataBind);
             hidJobTypeName.HiddenExpress = string.Format("javascript('NEWJobTypeChangeOnChange',{0})", ddlJobType.XDataBind);
             divAtcSelectCocode.Visible = true;
             divddlDutyNo.Visible = false;
+            hidSupervisorExpYears.HiddenExpress = string.Format("javascript('chkSupervisorExpYearsValueChange',{0})", chkSupervisorExpYears.XDataBind);
+
         }
 
-        
+
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
@@ -258,7 +263,7 @@
 
     }
 
-    
+
 
 </script>
 <!DOCTYPE html>
@@ -274,7 +279,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241008002"></script>
+    <script src="../../scripts/eForm/eform014.js?20241014008"></script>
 </head>
 <body>
     <form runat="server">
@@ -451,12 +456,13 @@
     <aspxform:XCheckBox ID="chkSupervisorExpYears" runat="server" class="form-check-input" type="checkbox" checkedValue="1" />
     <aspxform:XTextBox ID="txtSeniority" BorderWidth=1 BorderColor=#DCDCDC runat=server></aspxform:XTextBox>
     <aspxform:XLabel ID="XLabel8" runat="server" Text="年"></aspxform:XLabel>   
+                                 <aspxform:XTextBox ID="hidSupervisorExpYears" runat="server" HiddenInput="true"></aspxform:XTextBox>
                              </div>
 
                              
                          </div>
                      </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="div_AbilityForTZ" style="display: none;">
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("EForm014_Ability", "相關能力要求")%>
                         </div>
@@ -778,12 +784,14 @@
             if (LoginUserCocode == "T" || LoginUserCocode == "Z") {
                 $("#div_TraitsTZcocode").show();
                 $("#ddlComputeSelect").hide();
-
+                $("#div_AbilityForTZ").show();
+                
             }
             else
             {
 
                 $("#ddlComputeSelect").show();
+                $("#div_AbilityForTZ").hide();
             }
             TOPCO.lockRejectForm();
         });
@@ -797,8 +805,13 @@
             rblItem1IdValue: '<%= PageLangs.Get("eform014_Item1IdValue"," 請選擇新增職缺或遞補離職同仁") %>',
             txtJobAddressValue: '<%= PageLangs.Get("eform014_JobAddressValue","工作地點必填") %>',
             txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
-            rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
+                rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
+                chkDefectiveItemValue: '<%= PageLangs.Get("eform014_chkDefectiveItemValue","勾選接受身心障礙者請勾選項目") %>',
                 EmpTypeDATEValue: '<%= PageLangs.Get("eform014_EmpTypeDATEValue","選擇約聘日期必填") %>',
+
+
+                txtExperienceValue: '<%= PageLangs.Get("eform014_ExperienceValueValue","選擇需相關經驗年資必填") %>',
+                txtExperienceNotesValue: '<%= PageLangs.Get("eform014_ExperienceNotesValue","選擇需相關經驗，工作經驗說明必填") %>',
             chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
 
                 txtLeaveEmpNameValue: '<%= PageLangs.Get("eform014_LeaveEmpNameValue","選擇遞補離職同仁必填") %>',

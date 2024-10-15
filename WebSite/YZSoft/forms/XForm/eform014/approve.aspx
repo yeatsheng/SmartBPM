@@ -192,7 +192,7 @@
         rblItem1.HiddenExpress = string.Format("javascript('Item1IdChange',{0})", rblItem1.XDataBind);
         hidEmpTypeID.HiddenExpress = string.Format("javascript('EmpTypeIDChange',{0})", rblEmpType.XDataBind);
         rblItem2.HiddenExpress = string.Format("javascript('Item2Change',{0})", rblItem2.XDataBind);
-        rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
+        //rblItem3.HiddenExpress = string.Format("javascript('Item3Change',{0})", rblItem3.XDataBind);
         lblSex.HiddenExpress = string.Format("javascript('lblSexChange',{0})", lblSex.XDataBind);
 
         if (bpStation == "C" || bpStation == "B" || bpStation == "FINISH")
@@ -419,7 +419,7 @@
                              </div>
                          </div>
                      </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="div_AbilityForTZ" style="display: none;">
                         <div class="col-2 Title bg-gray">                          
                             <%=PageLangs.Get("EForm014_Ability", "相關能力要求")%>
                         </div>
@@ -701,9 +701,11 @@
             var cocode = $("#hfcocode").val();
             if (cocode == "T" || cocode == "Z") {
                 $("#div_TraitsTZcocode").show();
+                $("#div_AbilityForTZ").show();
             }
             else {
                 $("#div_TraitsTZcocode").hide();
+                $("#div_AbilityForTZ").hide();
             }
 
             debugger;
