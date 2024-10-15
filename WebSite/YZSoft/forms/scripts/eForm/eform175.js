@@ -537,6 +537,7 @@ function ApplyShowUI() {
     else if ($("#hidTradeOnceOption").find('input').val() == "Y") {
         $("input[name='rdoTradeOnceOptionY']").prop('checked', true);
         $("#TradeOnceFarther").removeClass("d-none");
+        $("#TradeOnceText input").val($("#hidTradeOnceText input").val());
     }
 
     ReadESG(true);
