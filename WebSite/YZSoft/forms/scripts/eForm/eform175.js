@@ -465,6 +465,7 @@ function ReadVerificationFile() {
             $("#chkVerificationText" + values[0])[0].checked = true;
             if (values[0] == "4") {
                 $("#txtVerificationRemark").find('input').val(values[1]);
+                $("#txtVerificationRemark").removeClass("d-none");
             }
         }
     }
@@ -559,6 +560,7 @@ function ApplyShowUI() {
     ReadVerificationFile();
    
     $("#txtVerificationRemark input").attr('disabled', true);
+    $("#txtBusinessTypeRemark input").attr('disabled', true);
     var BusinessType = $("#hidBusinessType input").val();
     if (BusinessType != "") {
         $("input[name='rdoBusinessType" + BusinessType + "']").prop('checked', true);
@@ -972,31 +974,12 @@ function EvalOptionChange(val, str, el) {
     }
 }
 //區塊5
-function ESGTextChange(val, str, el) {
-    if (val == '') return; 
-    for (var i = 1; i <= 5; i++) {
-        $("input[name='rdoESGText" + i.toString() + "']").prop('checked', false);
-        if (val.indexOf(i.toString()) >= 0) {
-            $("input[name='rdoESGText" + i.toString() + "']").prop('checked', true);
-            $("#hidESGFile input").val(i.toString());         
-        }
-    }
-}
-function VerificationTextChange(val, str, el) {
-    if (val == '') return;
-    for (var i = 1; i <= 4; i++) {
-        $("input[name='rdoVerificationText" + i.toString() + "']").prop('checked', false);
-        if (val.indexOf(i.toString()) >= 0) {
-            $("input[name='rdoVerificationText" + i.toString() + "']").prop('checked', true);
-            $("#hidVerificationFile input").val(i.toString());
-            if (i != 4) {
-                $("#txtVerificationRemark input").val('');
-                $("#txtVerificationRemark").addClass("d-none");
-            }
-            else {
-                $("#txtVerificationRemark").removeClass("d-none");
-            }
-        }
+function VerificationTextChange() {
+    $("#txtVerificationRemark input").val('');
+    $("#txtVerificationRemark").addClass("d-none");
+
+    if ($("#chkVerificationText4")[0].checked) {
+        $("#txtVerificationRemark").removeClass("d-none");
     }
 }
 

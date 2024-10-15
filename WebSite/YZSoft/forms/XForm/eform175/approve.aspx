@@ -233,6 +233,7 @@
             hidBusinessType2.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType2.XDataBind);
             hidBusinessType3.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType3.XDataBind);
             hidBusinessType4.Express = string.Format("javascript('BusinessTypeChange',{0})", rdoBusinessType4.XDataBind);
+           // hidVerificationText4.Express = string.Format("javascript('VerificationTextChange',{0})", chkVerificationText4.XDataBind);
         }
         #endregion
         ChkBind(srv);//補充評估文件資料綁定
@@ -299,7 +300,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?2024101505"></script>
+     <script src="../../scripts/eForm/eform175.js?2024101510"></script>
 </head>
 <body>
     <form runat="server">
@@ -743,11 +744,11 @@
                                                  <label id="lblVerificationText2" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText2"/>&nbsp;
                                                  <input type="checkbox" id="chkVerificationText3" name="chkVerificationItem" value="3"  />
                                                  <label id="lblVerificationText3" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText3"/>&nbsp;
-                                                 <input type="checkbox" id="chkVerificationText4" name="chkVerificationItem" value="4"  />
+                                                 <input type="checkbox" id="chkVerificationText4" name="chkVerificationItem" value="4" onclick="VerificationTextChange()"  />
                                                  <label id="lblVerificationText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText4"/>&nbsp;
                                                    
                                                     <div>
-                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                        <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" />
                                                     </div>
                                                 
                                                 </div>
@@ -813,7 +814,6 @@
                      <aspxform:XTextBox ID="hidBusinessType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                      <aspxform:XTextBox ID="hidESGIDText" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                  
                     <aspxform:XTextBox ID="hidBusinessType1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>

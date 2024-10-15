@@ -255,7 +255,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?2024101505"></script>
+    <script src="../../scripts/eForm/eform175.js?2024101510"></script>
 </head>
 <body>
     <form runat="server">
@@ -674,7 +674,7 @@
                                                      <label id="lblVerificationText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText4"/>&nbsp;
 
                                               <div>
-                                                    <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                                    <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100 d-none" HiddenInput="true"/>
                                                 </div>
 
                                                 </div>
