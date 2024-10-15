@@ -185,20 +185,9 @@
         #endregion
         #region 階段5
         //--ESG文件
-        //chkESGText1.XDataBind = chkESGText1.GetBPMBindingString(masterTable);
-        //chkESGText2.XDataBind = chkESGText2.GetBPMBindingString(masterTable);
-        //rdoESGText3.XDataBind = chkESGText3.GetBPMBindingString(masterTable);
-        //rdoESGText4.XDataBind = rdoESGText4.GetBPMBindingString(masterTable);
-        //rdoESGText5.XDataBind = rdoESGText5.GetBPMBindingString(masterTable);
         hidESGFile.XDataBind = hidESGFile.GetBPMBindingString(masterTable);
         //--驗證文件
-
-        //rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
-        //rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
-        //rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
-        //rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
         hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
-        //txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
         //--營業型態
         rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
         rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
@@ -249,7 +238,7 @@
         ChkBind(srv);//補充評估文件資料綁定
 
 
-        if(Station.Equals("B"))
+        if(Station.Equals("B")||Station.Equals("E"))
         {
             CountryBind(srv);//所在地國家資料綁定autoComplete
         }
@@ -310,7 +299,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?20241015"></script>
+     <script src="../../scripts/eForm/eform175.js?2024101505"></script>
 </head>
 <body>
     <form runat="server">
@@ -737,11 +726,7 @@
                                                  <label id="lblESGText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText4"/>&nbsp;
                                                  <input type="checkbox" id="chkESGText5" name="chkESGtxtItem" value="5"  />
                                                  <label id="lblESGText5" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText5"/>
-                                                <%-- <aspxform:XRadioButton ID="rdoESGText1" runat="server"/>&nbsp;
-                                                 <aspxform:XRadioButton ID="rdoESGText2" runat="server"/>&nbsp;
-                                                 <aspxform:XRadioButton ID="rdoESGText3" runat="server"/>&nbsp;
-                                                 <aspxform:XRadioButton ID="rdoESGText4" runat="server"/>&nbsp;
-                                                 <aspxform:XRadioButton ID="rdoESGText5" runat="server"/>--%>
+
                                                     </div>
                                                 
                                             </td>
@@ -760,10 +745,6 @@
                                                  <label id="lblVerificationText3" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText3"/>&nbsp;
                                                  <input type="checkbox" id="chkVerificationText4" name="chkVerificationItem" value="4"  />
                                                  <label id="lblVerificationText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText4"/>&nbsp;
-                                              <%--  <aspxform:XRadioButton ID="rdoVerificationText1" runat="server"/>&nbsp;
-                                                <aspxform:XRadioButton ID="rdoVerificationText2" runat="server"/>&nbsp;
-                                                <aspxform:XRadioButton ID="rdoVerificationText3" runat="server"/>&nbsp;
-                                                <aspxform:XRadioButton ID="rdoVerificationText4" runat="server"/>&nbsp;--%>
                                                    
                                                     <div>
                                                         <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
@@ -837,7 +818,6 @@
                     <aspxform:XTextBox ID="hidBusinessType2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType3" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidBusinessType4" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <%--  <aspxform:XTextBox ID="hidEvalCate" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
 
                       <input type="hidden" id="hidBpStation" runat="server">
                     <div class="mt-4">

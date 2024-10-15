@@ -23,7 +23,6 @@
     return true;
 }
 function approveDoTransaction(data) {
-
     var bpStation = $("#hidBpStation").val();
     SaveTradeOnce(data,bpStation);
     SaveESGFile(data);
@@ -66,48 +65,8 @@ function RecedValidation(data) {
     return true;
 }
 function validation(data) {
-    var result = true;
-    var msg = '';
     var frm175 = data['FormData']['FRM175'];
-    $("label[id=lblEvalCateTitle]").removeClass('font-red');
-    $("label[id=lblProdDvptStatusTitle]").removeClass('font-red');
-    $("label[id=lblTradePatternOptionTitle]").removeClass('font-red');
-    $("label[id=lblTradeOnceOptionTitle]").removeClass('font-red');
-    $("label[id=lblSalesTitle]").removeClass('font-red');
-
-    if (frm175['EvalCate'] == '' || frm175['EvalCate'].trim().length == 0 ) {
-        msg += validateMsg['NoEvalCateValue'] + '\n';
-        $("label[id=lblEvalCateTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-
-    if (frm175['ProdDvptStatus'] == '' || frm175['ProdDvptStatus'].trim().length == 0) {
-        msg += validateMsg['NoProdDvptStatusValue'] + '\n';
-        $("label[id=lblProdDvptStatusTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-
-    if (frm175['TradePatternOption'] == '' || frm175['TradePatternOption'].trim().length == 0) {
-        msg += validateMsg['NoTradePatternOptionValue'] + '\n';
-        $("label[id=lblTradePatternOptionTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-
-        return false;
-    }
-    if (frm175['TradeOnceOption'] == '' || frm175['TradeOnceOption'].trim().length == 0 || (frm175['TradeOnceOption'] == 'Y' &&(frm175['TradeOnceText'] == '' || frm175['TradeOnceText'].trim().length == 0))) {
-        msg += validateMsg['NoTradeOnceOptionValue'] + '\n';
-        $("label[id=lblTradeOnceOptionTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm175['SalesEmpno'] == '' || frm175['SalesEmpno'].trim().length == 0) {
-        msg += validateMsg['NoSalesEmpnoValue'] + '\n';
-        $("label[id=lblSalesTitle]").addClass('font-red');
-        if (msg != '') alert(msg);
+    if (!validationStage1(data,'APPLY')) {
         return false;
     }
     //負責業務同發起人
@@ -117,11 +76,10 @@ function validation(data) {
         }
 
     }
-    return result;
+    return true;
 }
 function validationApprove(data, bpStation) {
 
-    var result = true;
     var msg = '';
     var frm175 = data['FormData']['FRM175'];
 
@@ -132,12 +90,9 @@ function validationApprove(data, bpStation) {
 
     if (bpStation == "B" || bpStation == "E") {
         SaveESG(data);
-        if (!validationStage1(data)) {
+        if (!validationStage1(data, bpStation)) {
             return false;
         }
-    }
-    if (bpStation == "B") { 
-        SaveESG(data);
         if (!validationStage2(data)) {
             return false;
         }    
@@ -193,7 +148,7 @@ function validationApprove(data, bpStation) {
         }
     }
 
-    return result;
+    return true;
 }
 function SaveESG(data) {
     var frm175 = data['FormData']['FRM175'];
@@ -242,9 +197,7 @@ function SaveDocIDs(data) {
 function SaveTradeOnce(data, bpStation) {
     var frm175 = data['FormData']['FRM175'];
     if (bpStation == 'APPLY' || bpStation == 'B' || bpStation == 'E') {
-        if ($("#TradeOnceText input").val() != '') {
             frm175['TradeOnceText'] = $("#TradeOnceText input").val();
-        }
     }
 }
 function SaveESGFile(data) {
@@ -310,11 +263,12 @@ function SaveVerificationFile(data) {
 
     frm175['VerificationFile'] = VerificationFile;
 }
-function validationStage1(data) {
-    var result = true;
+function validationStage1(data, bpStation) {
     var msg = '';
     var frm175 = data['FormData']['FRM175'];
-   
+    if (bpStation == 'APPLY') {
+        $("label[id=lblSalesTitle]").removeClass('font-red');
+    }
     $("label[id=lblEvalCateTitle]").removeClass('font-red');
     $("label[id=lblProdDvptStatusTitle]").removeClass('font-red');
     $("label[id=lblTradePatternOptionTitle]").removeClass('font-red');
@@ -349,8 +303,16 @@ function validationStage1(data) {
         if (msg != '') alert(msg);
         return false;
     }
-   
-    return result;
+    if (bpStation == 'APPLY') {
+        if (frm175['SalesEmpno'] == '' || frm175['SalesEmpno'].trim().length == 0) {
+            msg += validateMsg['NoSalesEmpnoValue'] + '\n';
+            $("label[id=lblSalesTitle]").addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
+
+    return true;
 }
 function validationStage2(data) {
     var result = true;
@@ -649,7 +611,7 @@ function ShowStage1(Case) {
             $("#TradeOnceFarther").removeClass("d-none");
             $("#TradeOnceText input").val($("#hidTradeOnceText input").val()); 
         }
-    if ((Case == 'B' || Case == 'E') && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {
+    if ((Case == 'B' || Case == 'E') && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined ) {
         $("span[name='Stage1_Star']").each(function () {
             $(this).text($(this).text() + '*');
         });
@@ -703,7 +665,7 @@ function ShowStage2(Case) {
     }
     else {//>=B
 
-        if (Case == 'B') {
+        if (Case == 'B' || Case == 'E') {
             $("span[name='Stage2_Star']").each(function () {
                 $(this).text($(this).text() + '*');
             });

@@ -172,20 +172,9 @@
         #endregion
         #region 階段5
         //--ESG文件
-        //rdoESGText1.XDataBind = rdoESGText1.GetBPMBindingString(masterTable);
-        //rdoESGText2.XDataBind = rdoESGText2.GetBPMBindingString(masterTable);
-        //rdoESGText3.XDataBind = rdoESGText3.GetBPMBindingString(masterTable);
-        //rdoESGText4.XDataBind = rdoESGText4.GetBPMBindingString(masterTable);
-        //rdoESGText5.XDataBind = rdoESGText5.GetBPMBindingString(masterTable);
         hidESGFile.XDataBind = hidESGFile.GetBPMBindingString(masterTable);
         //--驗證文件
-        //rdoVerificationText1.XDataBind = rdoVerificationText1.GetBPMBindingString(masterTable);
-        //rdoVerificationText2.XDataBind = rdoVerificationText2.GetBPMBindingString(masterTable);
-        //rdoVerificationText3.XDataBind = rdoVerificationText3.GetBPMBindingString(masterTable);
-        //rdoVerificationText4.XDataBind = rdoVerificationText4.GetBPMBindingString(masterTable);
         hidVerificationFile.XDataBind = hidVerificationFile.GetBPMBindingString(masterTable);
-        //txtVerificationRemark.XDataBind = txtVerificationRemark.GetBPMBindingString(masterTable);
-        // lblVerificationRemark.XDataBind = lblVerificationRemark.GetBPMBindingString(masterTable);
         //--營業型態
         rdoBusinessType1.XDataBind = rdoBusinessType1.GetBPMBindingString(masterTable);
         rdoBusinessType2.XDataBind = rdoBusinessType2.GetBPMBindingString(masterTable);
@@ -266,7 +255,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform175.js?20241015"></script>
+    <script src="../../scripts/eForm/eform175.js?2024101505"></script>
 </head>
 <body>
     <form runat="server">
@@ -396,7 +385,6 @@
                         </div>
                         <div class="col-4 ContentB">
                             <cc1:AutoComplete ID="atcSupplierCountry" runat="server" ValueField="country" TextField="country_name" SearchField="country,country_name">
-                                <%--OnClientSelectedValueChanged="atcSupplierCountryChange">--%>
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="country" Title="代碼" Width="100px" />
                                     <cc1:AutoCompleteColumn BaseFieldName="country_name" Title="國家" Width="250px" />
@@ -665,11 +653,7 @@
                                              <label id="lblESGText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText4"/>&nbsp;
                                              <input type="checkbox" id="chkESGText5" name="chkESGtxtItem" value="5" disabled />
                                              <label id="lblESGText5" runat="server" style="text-align: left; word-wrap: break-word;" for="chkESGText5"/>
-                                          <%--  <aspxform:XRadioButton ID="rdoESGText1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                            <aspxform:XRadioButton ID="rdoESGText5" runat="server" DisableExpress="Global.StepName == '開始'" />--%>
+
                                                 </div>
                                                  <aspxform:XTextBox ID="hidESGFile" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                             </td>
@@ -688,10 +672,7 @@
                                                      <label id="lblVerificationText3" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText3"/>&nbsp;
                                                      <input type="checkbox" id="chkVerificationText4" name="chkVerificationItem" value="4" disabled />
                                                      <label id="lblVerificationText4" runat="server" style="text-align: left; word-wrap: break-word;" for="chkVerificationText4"/>&nbsp;
-                                         <%--  <aspxform:XRadioButton ID="rdoVerificationText1" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText2" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText3" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;
-                                           <aspxform:XRadioButton ID="rdoVerificationText4" runat="server" DisableExpress="Global.StepName == '開始'" />&nbsp;--%>
+
                                               <div>
                                                     <aspxform:XTextBox ID="txtVerificationRemark" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                 </div>
