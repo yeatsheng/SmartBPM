@@ -40,7 +40,6 @@ public class eForm036 : YZServiceHandler
         {
             case "":
                 result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
-                result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
                 {
                     //WEB_ERP成本中心主管
@@ -50,8 +49,13 @@ public class eForm036 : YZServiceHandler
                         result.CDeptNoLeaders = _frmSrv.GetCDeptNoLeaders(formData);
                     }
                     result.OriSignUsers = _frmSrv.GetOriSignUsers(formData);
+                    result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                     result.OriSignUsersD = _frmSrv.GetOriSignUsersD(formData);
                     result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
+                }
+                else
+                {
+                    result.OriSupervisor = _frmSrv.GetOriSupervisor(formData);
                 }
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
