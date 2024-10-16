@@ -25,9 +25,13 @@
 
         hfCocode.Value = LoginUser.CoCode;
 
-        ddlSealTypeId.XDataBind = ddlSealTypeId.GetBPMBindingString(masterTable);
-        hidSealType.XDataBind = hidSealType.GetBPMBindingString(masterTable);
-        ddlDocumentTypeId.XDataBind = ddlDocumentTypeId.GetBPMBindingString(masterTable);
+        ddlKeeper.XDataBind = ddlKeeper.GetBPMBindingString(masterTable);
+        hidKeeperName.XDataBind = hidKeeperName.GetBPMBindingString(masterTable);
+        ddlApplyReason.XDataBind = ddlApplyReason.GetBPMBindingString(masterTable);
+        ddSealDepartment.XDataBind = ddSealDepartment.GetBPMBindingString(masterTable);
+        hidSealDepartmentName.XDataBind = hidSealDepartmentName.GetBPMBindingString(masterTable);
+
+
         hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
@@ -44,6 +48,8 @@
 
 
         }
+
+        //hidKeeperName.Express = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
 
         atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
         atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
@@ -118,11 +124,16 @@
                                 <span><%=PageLangs.Get("eform023_SealTypeId", "印鑑類別選擇")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlSealTypeId" runat="server">
-                                <asp:ListItem Value="9" Text="登錄印鑑"></asp:ListItem>
-                                    <asp:ListItem Value="16" Text="公文條戳"></asp:ListItem>
-                            </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidSealType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <div class=" w-50"> 
+                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server">
+                                        </aspxform:XDropDownList>
+                                        <aspxform:XTextBox ID="hidKeeperName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </div>
+                                
+                                <div class=" w-50"> 
+                                    <aspxform:XHyperLink ID="XHyperLink1" runat="server" NavigateUrl="javascript:void(0);" OnClientClick="ShowSealTypeTable()">＊印鑑類別選擇說明(顯示於下方)</aspxform:XHyperLink>
+                                </div>
+                                
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -131,10 +142,10 @@
                                 <span><%=PageLangs.Get("eform023_DocumentTypeId", "申請原因")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlDocumentTypeId" runat="server">
-                                <asp:ListItem Value="A" Text="原始申請"></asp:ListItem>
-                                <asp:ListItem Value="B" Text="重製"></asp:ListItem>
-                                <asp:ListItem Value="C" Text="註銷申請"></asp:ListItem>
+                                <aspxform:XDropDownList ID="ddlApplyReason" runat="server" CssClass="w-25 dllH">
+                                <asp:ListItem Value="原始申請" Text="原始申請"></asp:ListItem>
+                                <asp:ListItem Value="重製" Text="重製"></asp:ListItem>
+                                <asp:ListItem Value="註銷申請" Text="註銷申請"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidDocumentType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -145,9 +156,15 @@
                                 <%=PageLangs.Get("EForm217_Interviewee", "保管人")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                                <div class=" w-50">
+                                    <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
                             </cc1:AutoComplete>
+                                    </div>
+                                <div class=" w-50">                                    
+                              <aspxform:XHyperLink ID="XHyperLink2" runat="server" NavigateUrl="javascript:void(0);" OnClientClick="ShowKeeperTable()">印鑑保管人參考表</aspxform:XHyperLink>
+                                    </div>
                             </div>
+                            
                         </div>
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -156,13 +173,13 @@
                             </div>
                         <%--取用R2表--%>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="XDropDownList1" runat="server">
+                                <aspxform:XDropDownList ID="ddSealDepartment" runat="server" CssClass="w-50 dllH">
                                 <asp:ListItem Value="A" Text="行政(台北)"></asp:ListItem>
                                 <asp:ListItem Value="B" Text="行政(新竹)"></asp:ListItem>
                                 <asp:ListItem Value="C" Text="行政(台南)"></asp:ListItem>
                                     <asp:ListItem Value="C" Text="工地"></asp:ListItem>
                             </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -171,8 +188,11 @@
                                 <%=PageLangs.Get("EForm217_Interviewee", "原保管人")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <cc1:AutoComplete ID="atcIntervieweeOLD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                                <div class=" w-50">
+                                    <cc1:AutoComplete ID="atcIntervieweeOLD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
                             </cc1:AutoComplete>
+                                    </div>
+                                
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -181,7 +201,7 @@
                                 <span><%=PageLangs.Get("eform023_DocumentTypeId", "舊印章處理方式")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="XDropDownList2" runat="server">
+                                <aspxform:XDropDownList ID="XDropDownList2" runat="server" CssClass="w-25 dllH">
                                 <asp:ListItem Value="A" Text="註銷"></asp:ListItem>
                                 <asp:ListItem Value="B" Text="保留"></asp:ListItem>
                             </aspxform:XDropDownList>
@@ -190,10 +210,361 @@
                         </div>
 
                     <br />
+
+
+                    <table id="tbSealType" >
+                        <tr>
+                            <td align="center" colspan="2" style="height: 24px">
+                                <strong><span style="font-size: 14pt; color: #000099">印鑑類別選擇說明</span></strong></td>
+                        </tr>
+                        <tr style="background-color: #f1f1f1;">
+                            <td class="text-left">
+                                <%=PageLangs.Get("EForm023_remark", "印鑑類別")%></td>
+                            <td class="text-left">
+                                <%=PageLangs.Get("EForm023_remark", "說明")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_Details1", "(管制)財務印鑑(大)、(小)")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司銀行往來之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)登錄印鑑(大)、(小)")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司公司登記、註冊、變更之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)合約印鑑")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司公司對外簽訂合約之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)保險印鑑")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司公司辦理勞健保、團保、誠實保險…等保險作業之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)進出口印鑑")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司公司辦理進出口報關之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)發票章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "公司統一發票專用章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)收發章(公司)")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "專司公司收發信件、文件使用之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)收款章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "收款專用章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)單位用章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "不屬於前述印鑑類別，但包含公司名稱或部門或單位或工程專案…等名稱之印章。（如某部門專用章、工程專用章、工務所專用章…等。）")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)董事長／執行長／總經理專用章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "有董事長／執行長／總經理姓名之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(管制)其他")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "不屬於前述印鑑類別，但重要性高，需列入控管之印章")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(非管制)個人職章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "個人職務使用之印章，多為原子章型式。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(非管制)文書用章")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "使用於文書作業、減少重覆書寫之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "(非管制)其他")%></td>
+                            <td class="text-left" style="border: 1px solid #808080;">
+                                <%=PageLangs.Get("EForm023_remark", "不屬於前述印鑑類別之印章。")%></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="height: 22px">
+                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
+                        </tr>
+                    </table>
+    <br />
+
+                    <div class="col-6" id="Keeper_div" >
+                        <table class="table table-bordered" style="text-align: center;">
+                            <thead class="table-secondary">
+                                 <tr>
+                                    <th colspan="2" style="border: #000000;"><%=PageLangs.Get("EForm023_remark", "印鑑保管人參考表")%></th>
+                                </tr>
+                                <tr>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "類別")%></th>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "保管單位")%></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "保險印鑑")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "人事主辦")%></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "進出口印鑑")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "進出口部")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "發票章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "會計部")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "收發章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "總機櫃台")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "收款章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "部門祕書")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "單位用章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "部門祕書或個人")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "其他")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "申請人指定")%></td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <br />
+
+                    <table id="tbKeeper" style="display: none;">
+                                        <tr>
+                                            <td align="center" colspan="2" style="height: 22px">
+                                                印鑑保管人參考表</td>
+                                        </tr>
+                                        <tr style="background-color: #f1f1f1;">
+                                            <td class="text-left">
+                                                類別</td>
+                                            <td class="text-left">
+                                                保管單位</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                保險印鑑</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                人事主辦</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                進出口印鑑</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                進出口部</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                發票章</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                會計部</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                收發章</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                總機櫃台</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                收款章</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                部門祕書</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                單位用章</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                部門祕書或個人</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                其他</td>
+                                            <td class="text-left" style="border: 1px solid #808080;">
+                                                申請人指定</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="height: 22px">
+                                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
+                                        </tr>
+                                    </table>
+                    <table id="tbKeeperForM" style="width: 295px; display: none; border: #000000" class="s9lh14ls1"
+                        border="1" cellpadding="2" cellspacing="0">
+                        <tr>
+                            <td align="center" colspan="2" style="height: 22px">
+                                印鑑保管人參考表</td>
+                        </tr>
+                        <tr style="background-color: #f1f1f1;">
+                            <td>
+                                類別</td>
+                            <td>
+                                保管單位</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                保險印鑑</td>
+                            <td>
+                                母公司 - 人事主辦</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                進出口印鑑</td>
+                            <td>
+                                母公司 - 進出口部</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                發票章</td>
+                            <td>
+                                母公司 - 會計部</td>
+                        </tr>
+                        <tr>
+                            <td style="height: 21px">
+                                收發章</td>
+                            <td style="height: 21px">
+                                管理單位</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                收款章</td>
+                            <td>
+                                部門祕書</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                單位用章</td>
+                            <td>
+                                部門祕書或個人</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                其他</td>
+                            <td>
+                                申請人指定</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
+                        </tr>
+                    </table>
+                    <table id="tbKeeperForZ" style="width: 295px; display: none; border: #000000" class="s9lh14ls1"
+                        border="1" cellpadding="2" cellspacing="0">
+                        <tr>
+                            <td align="center" colspan="2" style="height: 22px">
+                                印鑑保管人參考表</td>
+                        </tr>
+                        <tr style="background-color: #f1f1f1;">
+                            <td>
+                                類別</td>
+                            <td>
+                                保管單位</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                財務章</td>
+                            <td>
+                                財務部主管</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                公章</td>
+                            <td>
+                                副總經理</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                法人章</td>
+                            <td>
+                                副總經理</td>
+                        </tr>
+                        <tr>
+                            <td style="height: 21px">
+                                合同專用章</td>
+                            <td style="height: 21px">
+                                副總經理</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                發票專用章</td>
+                            <td>
+                                財務部主管</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                總經理章</td>
+                            <td>
+                                副總經理</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                收發章</td>
+                            <td>
+                                行政部主管</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                單位印章</td>
+                            <td>
+                                行政部主管</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                工地專用章</td>
+                            <td>
+                                工地主任</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                竣工圖章</td>
+                            <td>
+                                工地主任</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                其他</td>
+                            <td>
+                                申請人指定</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
+                        </tr>
+                    </table>
+
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
                                 <%--<aspxform:XLabel ID="lblStage1Title" runat="server" CssClass="fw-bold"></aspxform:XLabel>--%>
-                                 ■<%=PageLangs.Get("EForm217_remark", "申請事由及用途說明")%>
+                                 ■<%=PageLangs.Get("EForm023_remark", "申請事由及用途說明")%>
                             </div> 
                         </div>
                         <div class="row TBborder " runat="server">
@@ -241,6 +612,9 @@
                                 <aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
+
+
+                    
 
                     <br />
 

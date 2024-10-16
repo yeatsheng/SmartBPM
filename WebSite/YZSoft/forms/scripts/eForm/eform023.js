@@ -1,4 +1,17 @@
 ﻿var formId = "FRM023";
+debugger;
+function ShowSealTypeTable() {
+
+}
+function ShowKeeperTable() {
+    debugger;
+    var keeperDiv = document.getElementById("Keeper_div");
+    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+        keeperDiv.style.display = "block";
+    } else {
+        keeperDiv.style.display = "none";
+    }
+}
 
 function applyDoTransaction(data, action) {
     TOPCO.tempData = data;
@@ -219,6 +232,11 @@ function approveValidation(data) {
     return msg == '';
 
 }
+
+
+
+
+
 function DocumentTypeIdValueChange(val, e, target) {//文件性質
     var cocodeval = $('#hfCocode').val();
     if (cocodeval === 'H' || cocodeval === 'H01') {
