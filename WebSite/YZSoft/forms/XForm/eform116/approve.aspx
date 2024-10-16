@@ -54,25 +54,21 @@
         lblStorage.XDataBind = lblStorage.GetBPMBindingString(d1Table);
         hidReceriverName.XDataBind = hidReceriverName.GetBPMBindingString(d1Table);
         hidReceriver.XDataBind = hidReceriver.GetBPMBindingString(d1Table);
-        //atcReceriver.XDataBindText = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "ReceriverName");
-        //atcReceriver.XDataBindValue = atcReceriver.GetBPMBindingString(tableName: d1Table, colName: "Receriver");
-       // hidPointSendUser.Express = string.Format("javascript('MisChange',{0})", ddlMis.XDataBind);
 
         hidBpStation.Value = GetBPstation();
         if (GetBPstation().Equals("A")||GetBPstation().Equals("B"))
         {
             PointSendUserBind(srv);
         }
-        //if (GetBPstation().Equals("D"))
+        if (GetBPstation().Equals("D"))
         {
             MisBind(srv,formData);
         }
-         if (Request["pid"] == null)
-         {
-             uceFormComment.Visible = false;
-         }
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
-
     /// <summary>
     /// 交接人資料繫結
     /// </summary>
@@ -83,19 +79,14 @@
         atcReceriverTemp.DataSource = srv.GetPointSendUser();
         atcReceriverTemp.DataBind();
     }
-
     /// <summary>
     /// Mis資料繫結
     /// </summary>
     private void MisBind(FRM116Service srv, Form116Data formData)
     {
-        var ddlMislist = srv.GetMis(formData);
-        ddlMis.Items.Add(new ListItem("", ""));
-        for (int i = 0; i < ddlMislist.Rows.Count; i++)
-        {
-            ListItem listitem = new ListItem(ddlMislist.Rows[i]["empnamec"].ToString(), ddlMislist.Rows[i]["empno"].ToString());
-            ddlMis.Items.Add(listitem);
-        }
+        ddlMis.DataSource =  srv.GetMis(formData);
+        ddlMis.DataBind();
+        ddlMis.Items.Insert(0, "");
     }
 </script>
 <!DOCTYPE html>
@@ -111,7 +102,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20240131332337313223334333531334333233333333353343333433433433326233337433333333435233333"></script>
+    <script src="../../scripts/eForm/eform116.js?20241016"></script>
 </head>
 <body>
     <form runat="server">
@@ -164,18 +155,10 @@
 
                                 </div>
                                 <div id="MisApply" class="w-15">
-                               <aspxform:XDropDownList ID="ddlMis" runat="server">
+                               <aspxform:XDropDownList ID="ddlMis" DataValueField="empno" DataTextField="empnamec" runat="server">
                                     </aspxform:XDropDownList>
                                 </div>
                             </div>
-                              
-                            <%-- <div class="col-12  text-left">
-                                
-                             </div>--%>
-                              
-                            <%-- <div id="ddlMisSW" class="ContentB w-15">
-                                
-                             </div>--%>
                             
                              <aspxform:XTextBox ID="hidPointSendUser" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              <aspxform:XTextBox ID="hidPointSendUserName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
@@ -223,7 +206,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <%--style="display:none;"--%>
                             <tr id="rowD1" class="bg-white text-center">
                                 <td class="Tb-middle TBborder">
                                     <div>
@@ -266,11 +248,8 @@
                                     <aspxform:XTextBox ID="hidReceriver" name="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     <aspxform:XTextBox ID="hidReceriverName" name="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
 
-
                                 </td>
                             </tr>
-
-
                         </tbody>
                         <tfoot>
                             <tr id="rowD1NoData" class="bg-white text-center ">
@@ -322,10 +301,6 @@
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件 
-            //if (data.success === false) return false;
-            //if (agent.StepName.split('-')[0] === 'FINISH') {
-            //    return FinishHandle(TOPCO.tempData);
-            //}
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  

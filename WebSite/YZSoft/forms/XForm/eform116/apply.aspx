@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?2024013133233731322333433423343333423232335233333"></script>
+    <script src="../../scripts/eForm/eform116.js?20241016"></script>
 </head>
 <body>
     <form runat="server">
@@ -185,7 +185,7 @@
                                      </td>
                                  </tr>
                              </thead>
-                             <tbody><%--style="display:none;"--%>
+                             <tbody>
                                  <tr id="rowD1" class="bg-white text-center">
                                      <td class="Tb-middle TBborder">
                                          <div>
@@ -221,16 +221,11 @@
                                                          <cc1:AutoCompleteColumn BaseFieldName="deptabbv" Title="部門名稱" Width="100px" />
                                                        </Columns>
                                                    </cc1:AutoComplete>
-                                         <%--  <uc3:UcAtcReceriver runat="server" ID="UcAtcReceriverInfo" />--%>
                                             </div>
                                            <aspxform:XTextBox ID="hidReceriver" name="hidReceriver" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                           <aspxform:XTextBox ID="hidReceriverName" name="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                       
-                   
+                                           <aspxform:XTextBox ID="hidReceriverName" name="hidReceriverName" runat="server" HiddenInput="true"></aspxform:XTextBox>            
                                      </td>
                                  </tr>
-
-
                              </tbody>
                               <tfoot>
                                  <tr id="rowD1NoData" class="bg-white text-center ">
@@ -241,8 +236,6 @@
 
                              </tfoot>
                          </table>
-
-
 
                      <aspxform:XTextBox ID="hidiseMail" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <div class="mt-4">

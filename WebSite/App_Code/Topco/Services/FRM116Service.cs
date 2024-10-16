@@ -24,7 +24,7 @@ public class FRM116Service
     }
    
     /// <summary>
-    /// 取得離職同仁及行政承辦的簽核資訊
+    /// 取得離職同仁及行政承辦資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
@@ -37,7 +37,7 @@ public class FRM116Service
         return nextUsers;
     }
     /// <summary>
-    /// 取得會簽交接人的簽核資訊
+    /// 取得會簽交接人資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
@@ -50,7 +50,7 @@ public class FRM116Service
         return nextUser;
     }
     /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 取得預設MIS硬體指派人資訊
     /// </summary>
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
@@ -62,64 +62,34 @@ public class FRM116Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 加入下一個MIS硬體指派人資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
     public string GetAllUsersInStationD_Plus(Form116Data formData)
     {
-        List<string> UserA = new List<string>();
-        List<string> UserTemp = new List<string>();
+        string[] DestinationUserD = null;
+        string[] PointSendUser = null;
+        var nextUsers = formData.FRM116.DestinationUserD;
+
         if (!string.IsNullOrEmpty(formData.FRM116.DestinationUserD))
         {
-            UserA = formData.FRM116.DestinationUserD.Split(';').ToList();
+            DestinationUserD = formData.FRM116.DestinationUserD.Split(';');
         }
-        var Users = "";
-        if (!string.IsNullOrEmpty(formData.FRM116.PointSendUser)) {
-            var PointSendUser=formData.FRM116.PointSendUser.Split(';');
-            Users = PointSendUser[PointSendUser.Length - 1];
-        }
-       
-        if (!string.IsNullOrEmpty(Users) && UserA[UserA.Count-1]!= Users)
+        if (!string.IsNullOrEmpty(formData.FRM116.PointSendUser))
         {
-            UserA.Add(Users);
+            PointSendUser = formData.FRM116.PointSendUser.Split(';');
         }
-        UserTemp = UserA.ToList();
-        var nextUsers = string.Join(";", UserTemp.ToArray());
-
+        if (DestinationUserD != null && PointSendUser != null && DestinationUserD.Last() != PointSendUser.Last())
+        {
+            nextUsers = string.Join(";", DestinationUserD.Concat(new[] { PointSendUser.Last() }));
+        }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    public string SetDataStationFinish(Form116Data formData)
-    {
-        return string.Empty;
-        //DateTime now = DateTime.Now;
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
-        //{
-        //    try
-        //    {
-        //        ee.BeginTransaction();
-        //        var datasql = string.Format(@"select * from FRM175 where FORMINSTID = '{0}'",formData.APP_EFORM_COMMON.FormInstID);
-        //        var data = ee.ExecuteScalar(datasql);
-        //        var dataNum = Convert.ToInt32(data);
-        //        if (dataNum == 0)
-        //        {
-        //            var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
-        //                            values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
-        //            var sqlParams = new { CoCode = formData.APP_EFORM_COMMON.Cocode, FormInstID= formData.APP_EFORM_COMMON.FormInstID, EvalCate = formData.FRM116.EvalCate,
-        //                SupplierName=formData.FRM116.SupplierName, XDate = now.ToString("yyyyMMdd"), XTime = now.ToString("HH:mm:ss"),
-        //                ASPX_NAME= "/yzsoft/forms/Read.aspx?tid="+formData.APP_EFORM_COMMON.TaskID
-        //            };
-        //            ee.Execute(sql, sqlParams);
-        //            ee.Commit();
-        //        }
-                
-        //        return "true";
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ee.Rollback();
-        //        _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗,{0},{1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-        //        return string.Empty;
-        //    }
-        //}
-    }
+
     /// <summary>
     /// 取得離職同仁資料
     /// </summary>
@@ -142,7 +112,7 @@ public class FRM116Service
     }
 
     /// <summary>
-    /// 取得分案指定人員 資料
+    /// 取得交接人指派人員 資料
     /// </summary>
     /// <param></param>
     /// <returns></returns>
@@ -164,7 +134,11 @@ public class FRM116Service
 
         return dt;
     }
-
+    /// <summary>
+    /// 取得TT資產資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
     public DataTable GetAssets(string cocode, string empno)
     {
         DataTable dt = new DataTable();
@@ -214,7 +188,6 @@ public class FRM116Service
             {
                 var sqlParams = new { empno = empno };
                 var sqlTemp = dtTemp.Rows.Count > 0 ? " AND a.asno LIKE 'S%' " : "";
-               // var sqlTemp = " AND a.asno LIKE 'S%' ";
                 var sql = string.Format(@"SELECT a.cocode, a.asno, a.keepuser, a.keepdeptno, a.storage, a.astype, a.gltype, a.glsort, a.memo, a.spec2, 
                                     case when  nvl(d.asdesc, '^') != '^' then a.asdesc || '::' || d.asdesc else a.asdesc end asdesc, 
                                     b.deptabbv keepdeptnon, c.empnamec keepusern, d.asno_seq, 
@@ -274,55 +247,48 @@ public class FRM116Service
         {
             dt.Merge(dtTT);
         }
-        //formData.FRM116.iseMail = "N";
-        //DataRow[] iseMail = dt.Select("Asdesc LIKE '%@%'");
-        //if (iseMail.Length > 0)
-        //{
-        //    formData.FRM116.iseMail = "Y";
-        //}
+       
         return dt;
     }
-    public DataTable GetMis(Form116Data formData)
+    /// <summary>
+    /// 取得MIS硬體指派人資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
+
+    public IEnumerable<FRM116_Computer> GetMis(Form116Data formData)
     {
         DataTable dt = new DataTable();
+        var result = new List<FRM116_Computer>().AsEnumerable();
+        string[] TempArray = new string[0];
+        string[] MisArray = null;
         var Computer_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer_Admin");
         var Computer = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer");
-        List<string> UserA = new List<string>();
-        List<string> UserB = new List<string>();
-        
+
         if (!string.IsNullOrEmpty(Computer_Admin))
         {
-            UserA = Computer_Admin.Split(';').ToList();
+            TempArray=TempArray.Concat(Computer_Admin.Split(';')).ToArray();        
         }
-        
-
         if (!string.IsNullOrEmpty(Computer))
         {
-            UserB = Computer.Split(';').ToList();
+            TempArray=TempArray.Concat(Computer.Split(';')).ToArray();
         }
-        
-        UserA.AddRange(UserB);
-        if(UserA.Count > 0)
+        if(TempArray!=null && TempArray.Length > 0)
         {
-            var userTemp = "";
-            for (int i = 0; i < UserA.Count; i++)
-            {
-                if (userTemp != "")
-                {
-                    userTemp += ",";
-                }
-                userTemp += "'" + UserA[i] + "'";
-            }
+            MisArray = TempArray.Distinct().ToArray();
+            string userTemp = string.Join(",", MisArray.Select(s => String.Format("'{0}'", s)));
+
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
             {
-                var sqlParams = new { cocode= formData.APP_EFORM_COMMON.Cocode };
+                var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode };
                 var sql = string.Format(@"select empno,empnamec from dcd003$master where empno in({0}) and cocode=:cocode", userTemp);
-                dt = ee.ExecuteDataTable(sql, sqlParams);
+
+               
+                result = ee.Query<FRM116_Computer>(sql, sqlParams);
+              //  dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
-        
-        return dt;
-
+        return result;
     }
 }
 
