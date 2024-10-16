@@ -64,6 +64,7 @@ function FinishHandle(tempData) {
     }
     return true;
 }
+
 function toggleJobTypeOptions(condition) {
     // 獲取<select>元素，使用其id或class
     var ddlJobType = document.getElementById('ext-element-15');
@@ -73,14 +74,14 @@ function toggleJobTypeOptions(condition) {
     for (var i = 0; i < options.length; i++) {
         var value = options[i].value;
 
-        if (condition !== "T") {
+        if (condition !== "T" && condition !== "Z") {
             // 情況1: 顯示Value等於A, B, C, D, E的選項，其餘選項不顯示
             if (["A", "B", "C", "D", "E"].includes(value)) {
                 options[i].style.display = "block";
             } else {
                 options[i].style.display = "none";
             }
-        } else if (condition ==="T") {
+        } else if (condition === "T" || condition === "Z") {
             // 情況2: 隱藏Value等於A, B, C, D, E的選項
             if (["A", "B", "C", "D", "E"].includes(value)) {
                 options[i].style.display = "none";
@@ -90,6 +91,7 @@ function toggleJobTypeOptions(condition) {
         }
     }
 }
+
 function JobTypeChangeForTZ(val, e, target) { //職務類別
     debugger;
     let JobTypeChangeVal = val;
