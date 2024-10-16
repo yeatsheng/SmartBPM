@@ -216,7 +216,8 @@
                                     <aspxform:XLabel name="lblAsno" ID="lblAsno" runat="server"></aspxform:XLabel>
                                 </td>
                                 <td class="align-middle TBborder col-2">
-                                    <aspxform:XLabel name="lblAsdesc" ID="lblAsdesc" runat="server"></aspxform:XLabel>
+                                     <label id="lblAsdescTemp" name="lblAsdescTemp" runat="server" />
+                                    <aspxform:XLabel name="lblAsdesc" ID="lblAsdesc" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XLabel>
 
                                 </td>
                                 <td class="align-middle TBborder col-1">

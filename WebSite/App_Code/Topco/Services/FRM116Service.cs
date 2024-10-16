@@ -15,7 +15,6 @@ public class FRM116Service
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
-    private const string FORM_ID = "116";
     public FRM116Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
@@ -258,7 +257,6 @@ public class FRM116Service
 
     public IEnumerable<FRM116_Computer> GetMis(Form116Data formData)
     {
-        DataTable dt = new DataTable();
         var result = new List<FRM116_Computer>().AsEnumerable();
         string[] TempArray = new string[0];
         string[] MisArray = null;
@@ -282,10 +280,7 @@ public class FRM116Service
             {
                 var sqlParams = new { cocode = formData.APP_EFORM_COMMON.Cocode };
                 var sql = string.Format(@"select empno,empnamec from dcd003$master where empno in({0}) and cocode=:cocode", userTemp);
-
-               
                 result = ee.Query<FRM116_Computer>(sql, sqlParams);
-              //  dt = ee.ExecuteDataTable(sql, sqlParams);
             }
         }
         return result;

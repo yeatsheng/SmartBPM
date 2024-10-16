@@ -122,6 +122,15 @@ function ApplyShowUI() {
         TOPCO.setAutoComplete('atcQuitUserTemp', UserName, user);
     }
     initD1AutoComplete();
+
+    var grid = agent.findGridFromTableName('', 'FRM116_D1');
+    var count = grid.Blocks.length;
+    if (count > 0) {
+        let lblAsdescTemp = $("label[name=lblAsdescTemp]");
+        for (var i = 0; i < count; i++) {
+                lblAsdescTemp[i].innerText = grid.rows[i]['bpmformdbconnstring:frm116_d1.asdesc'];
+        }
+    }
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
@@ -135,6 +144,11 @@ function ApproveShowUI() {
     $("div[name=ReceriverName]").hide();
     $("#MisUI").hide();
     $("#DesigneeUI").hide();
+
+    let lblAsdescTemp = $("label[name=lblAsdescTemp]");
+    for (var i = 0; i < count; i++) {
+        lblAsdescTemp[i].innerText = agent.FormTablesByName.FRM116_D1.Rows[i]['Asdesc'];
+    }
     if (bpStation == "" || bpStation == "FINISH") {//歸檔//FINISH
         bpStation = "Z";
     }
@@ -186,7 +200,7 @@ function atcReceriverTempValueChange(e, row, text) {
     }
 }
 function atcQuitUserTempValueChange(e, row, text) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC);
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO);
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
     grid.clearBlocks();//清空
     $("#rowD1NoData").show();
@@ -196,12 +210,14 @@ function atcQuitUserTempValueChange(e, row, text) {
             grid.appendBlock(0);//增加一行明細
             let lblAsno = $("div[name=lblAsno] span");
             let lblAsdesc = $("div[name=lblAsdesc] span");
+            let lblAsdescTemp = $("label[name=lblAsdescTemp]");
             let lblCoabbv = $("div[name=lblCoabbv] span");
             let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
             let lblKeepusern = $("div[name=lblKeepusern] span");
             let lblStorage = $("div[name=lblStorage] span");
 
             lblAsno[i].innerText = resultData[i].ASNO;
+            lblAsdescTemp[i].innerText = resultData[i].ASDESC;
             lblAsdesc[i].innerText = resultData[i].ASDESC;
             lblCoabbv[i].innerText = resultData[i].COABBV;
             lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;

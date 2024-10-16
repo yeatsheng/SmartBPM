@@ -29,6 +29,7 @@ public class FRM116_D1
     public string Receriver { get; set; }
     public string ReceriverName { get; set; }
 }
+
 public class FRM116_Computer
 {
     public string empno { get; set; }
