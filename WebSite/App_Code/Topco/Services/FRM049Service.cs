@@ -14,6 +14,7 @@ public class FRM049Service
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private const string FORM_ID = "049";
+
     public FRM049Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
