@@ -1,17 +1,5 @@
 ﻿var formId = "FRM023";
 debugger;
-function ShowSealTypeTable() {
-
-}
-function ShowKeeperTable() {
-    debugger;
-    var keeperDiv = document.getElementById("Keeper_div");
-    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
-        keeperDiv.style.display = "block";
-    } else {
-        keeperDiv.style.display = "none";
-    }
-}
 
 function applyDoTransaction(data, action) {
     TOPCO.tempData = data;
@@ -168,49 +156,7 @@ function validation(data) {
     return result;
 
 }
-function validationD1(data) {
-    var msg = '';
-    var frm023 = data['FormData']['FRM023'];
 
-    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    //var attachmentCount = attachmentItems.length;
-    //if (attachmentCount < 1) {//附件數量
-    //    msg += (validateMsg['AttachFilesValue'] + '\n');
-    //    result = false;
-    //    $("div[id=lblApplyTypeTitle]").find('span').addClass('font-red');
-    //    if (msg != '')
-    //        return msg;
-    //}
-    
-    if (frm023['SealTypeId'] == '') {
-        msg += (validateMsg['ddlSealTypeIdValue'] + '\n');
-        result = false;
-        if (msg != '')
-            return msg;
-    }
-    if (frm023['DocumentTypeId'] == '') {
-        msg += (validateMsg['ddlDocumentTypeIdValue'] + '\n');
-        result = false;
-        if (msg != '')
-            return msg;
-    }
-    if (frm023['Gist'] == '') {
-        msg += (validateMsg['txtGistValue'] + '\n');
-        result = false;
-        if (msg != '')
-            return msg;
-    }
-    if (frm023['Description'] == '') {
-        msg += (validateMsg['txtDescriptionValue'] + '\n');
-        result = false;
-        if (msg != '')
-            return msg;
-    }
-
-
-        return msg;
-}
 
 function approveValidation(data) {
     var bpStation = $("#hidBpStation").val();
@@ -232,8 +178,45 @@ function approveValidation(data) {
     return msg == '';
 
 }
+function ShowSealTypeTable() {
+
+}
+function ShowKeeperTable() {
+    debugger;
+    var keeperDiv = document.getElementById("Keeper_div");
+    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+        keeperDiv.style.display = "block";
+    } else {
+        keeperDiv.style.display = "none";
+    }
+}
+function ApplyScriptValueChange(val, e, target) {
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function KeeperValueChange(val, e, target) {
+    //印鑑類別選擇需重新撈取原保管人
 
 
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function SealDepartmentValueChange(val, e, target) {
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function OldSealUsageValueChange(val, e, target) {
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function OldSealUsageValueChange(val, e, target) {
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
 
 
 

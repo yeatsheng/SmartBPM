@@ -27,20 +27,21 @@
 
         ddlKeeper.XDataBind = ddlKeeper.GetBPMBindingString(masterTable);
         hidKeeperName.XDataBind = hidKeeperName.GetBPMBindingString(masterTable);
-        ddlApplyReason.XDataBind = ddlApplyReason.GetBPMBindingString(masterTable);
-        ddSealDepartment.XDataBind = ddSealDepartment.GetBPMBindingString(masterTable);
+        ddlApplyScript.XDataBind = ddlApplyScript.GetBPMBindingString(masterTable);
+        hidApplyScriptName.XDataBind = hidApplyScriptName.GetBPMBindingString(masterTable);
+
+        ddlSealDepartment.XDataBind = ddlSealDepartment.GetBPMBindingString(masterTable);
         hidSealDepartmentName.XDataBind = hidSealDepartmentName.GetBPMBindingString(masterTable);
+        ddlOldSealUsage.XDataBind = ddlOldSealUsage.GetBPMBindingString(masterTable);
+        hidOldSealUsageName.XDataBind = hidOldSealUsageName.GetBPMBindingString(masterTable);
+        ddlOldSealType.XDataBind = ddlOldSealType.GetBPMBindingString(masterTable);
+        hidOldSealTypeName.XDataBind = hidOldSealTypeName.GetBPMBindingString(masterTable);
 
-
-        hidDocumentType.XDataBind = hidDocumentType.GetBPMBindingString(masterTable);
         txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
-
-
-        
-
-
-
+        txtApplyReason.XDataBind = txtApplyReason.GetBPMBindingString(masterTable);
+        txtSealContent.XDataBind = txtSealContent.GetBPMBindingString(masterTable);
+        txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
 
         if (Request["did"] != null)//草稿
@@ -48,8 +49,11 @@
 
 
         }
-
-        //hidKeeperName.Express = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
+        hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
+        hidKeeperName.HiddenExpress = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
+        hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
+        hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
+        hidOldSealTypeName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealType.XDataBind);
 
         atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
         atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
@@ -69,6 +73,12 @@
     }
     private void Bind(FRM023Service srv)
     {
+        ddlKeeper.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlKeeper.DataBind();
+        //承辦刻印單位
+        ddlSealDepartment.DataSource = srv.GetR12YPE();
+        ddlSealDepartment.DataBind();
+
         atcInterviewee.DataSource = srv.GetInterviewee();
         atcInterviewee.DataBind();
 
@@ -104,7 +114,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20240131001"></script>
+    <script src="../../scripts/eForm/eform023.js?20241017001"></script>
 
 </head>
 <body>
@@ -125,7 +135,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50"> 
-                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server">
+                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server" DataTextField="SealName" DataValueField="SealNo" >
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidKeeperName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
@@ -142,12 +152,12 @@
                                 <span><%=PageLangs.Get("eform023_DocumentTypeId", "申請原因")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlApplyReason" runat="server" CssClass="w-25 dllH">
-                                <asp:ListItem Value="原始申請" Text="原始申請"></asp:ListItem>
-                                <asp:ListItem Value="重製" Text="重製"></asp:ListItem>
-                                <asp:ListItem Value="註銷申請" Text="註銷申請"></asp:ListItem>
+                                <aspxform:XDropDownList ID="ddlApplyScript" runat="server" CssClass="w-25 dllH">
+                                <asp:ListItem Value="0" Text="原始申請"></asp:ListItem>
+                                <asp:ListItem Value="1" Text="重製"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="註銷申請"></asp:ListItem>
                             </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidDocumentType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidApplyScriptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -173,11 +183,7 @@
                             </div>
                         <%--取用R2表--%>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddSealDepartment" runat="server" CssClass="w-50 dllH">
-                                <asp:ListItem Value="A" Text="行政(台北)"></asp:ListItem>
-                                <asp:ListItem Value="B" Text="行政(新竹)"></asp:ListItem>
-                                <asp:ListItem Value="C" Text="行政(台南)"></asp:ListItem>
-                                    <asp:ListItem Value="C" Text="工地"></asp:ListItem>
+                                <aspxform:XDropDownList ID="ddlSealDepartment" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="Department">
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -201,11 +207,22 @@
                                 <span><%=PageLangs.Get("eform023_DocumentTypeId", "舊印章處理方式")%></span>
                             </div>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="XDropDownList2" runat="server" CssClass="w-25 dllH">
-                                <asp:ListItem Value="A" Text="註銷"></asp:ListItem>
-                                <asp:ListItem Value="B" Text="保留"></asp:ListItem>
+                                <div class=" w-25">
+                                    <aspxform:XDropDownList ID="ddlOldSealUsage" runat="server" >
+                                <asp:ListItem Value="0" Text="註銷"></asp:ListItem>
+                                <asp:ListItem Value="1" Text="保留"></asp:ListItem>
                             </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="XTextBox2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidOldSealUsageName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
+                                
+                                <div class=" w-50">
+                                    <%=PageLangs.Get("EForm217_Interviewee", "管制類別")%>
+                                    <aspxform:XDropDownList ID="ddlOldSealType" runat="server" CssClass="w-75 dllH">
+                                <asp:ListItem Value="0" Text="註銷註銷註銷註銷註銷"></asp:ListItem>
+                                <asp:ListItem Value="1" Text="保留"></asp:ListItem>
+                            </aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidOldSealTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    </div>
                             </div>
                         </div>
 
@@ -569,17 +586,17 @@
                         </div>
                         <div class="row TBborder " runat="server">
                             <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <aspxform:XTextBox ID="txtAnomaly" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtApplyReason" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm217_remark", "刻印內容")%>
+                                 ■<%=PageLangs.Get("EForm217_ApplyReason", "刻印內容")%>
                             </div> 
                         </div>
                         <div class="row TBborder " runat="server">
                             <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <aspxform:XTextBox ID="XTextBox5" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtSealContent" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder " runat="server">
@@ -589,7 +606,7 @@
                         </div>
                         <div class="row TBborder " runat="server">
                             <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <aspxform:XTextBox ID="XTextBox6" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtDescription" runat="server" Rows="6" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -603,15 +620,7 @@
                                 <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                             </div>
                         </div>
-                    <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_Description", "說明")%></span>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtDescription" runat="server" Rows="8" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                        </div>
+                  
 
 
                     
@@ -623,9 +632,61 @@
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
                             <div class="not007" id="DesignRemark" >
-                                <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption1", "若欲用印文件與原用印申請說明不符，印章保管人將退回此流程，請發起人重起簽核流程")%>
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%>___________________________________
                                 </h2>                        
                             </div>
+                        <div class="not007" id="DesignRemark1" >
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "原印鑑註銷：")%><%=PageLangs.Get("EForm023_caption1", "□尚未註銷")%><%=PageLangs.Get("EForm023_caption1", "□已註銷；")%><%=PageLangs.Get("EForm023_caption1", "資產處分日期：")%>___________________________________
+                                </h2>                        
+                            </div>
+                        <div class="not007" id="DesignRemark2">
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "戳印欄位")%>
+                                </h2>                        
+                            </div>
+                        <div class="not007" id="DesignRemar3" >
+                            <aspxform:XTextBox ID="XTextBox1" runat="server" ForeColor="Black" BorderColor="#DCDCDC" CssClass="s9lh14ls1 w-100" Font-Underline="False"
+                                                    Height="63px"  BorderWidth="2px"></aspxform:XTextBox>
+                            </div>
+                        <br/>
+
+                        <div>
+                            <table style="width: 197px; border: 0px;">
+                                <tr>
+                                    <td style="width: 197px; height: 21px" align="center">
+                                        <asp:Label ID="lblSign4_Title" runat="server"  Font-Underline="False"
+                                            Text=""/><%=PageLangs.Get("EForm217_remark", "保管人簽名")%></td>
+                                </tr>
+                                <tr>
+                                    <td style="width: 197px; height: 18px">
+                                        <asp:Label ID="lblSign4_Name" runat="server" BorderWidth="1px" CssClass="s9lh14ls1"
+                                            Font-Underline="False" ForeColor="Black" Height="36px" Width="177px" /></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="not007">
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
+                        </h2>
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm023_caption_1", "1、驗收與請款：")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm023_caption_11", "(1)由行政承辦刻印者，在表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm023_caption_12", "(2)由工地以零用金自行刻印者，需將完成簽核流程的表單附於零用金報支單後，以供核對。")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_caption_2", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_caption_3", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_caption_4", "4、如欲購買現成(毋需刻製)便章，請使用「文具用品請購單」。")%>
+                        </p>
+                        
+                    </div>
+
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />

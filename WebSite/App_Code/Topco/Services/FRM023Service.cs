@@ -66,6 +66,40 @@ order by A.cocode,A.deptno,A.empno
         }
     }
     /// <summary>
+    /// 取得印鑑類別資料清單
+    /// </summary>
+    /// <returns>印鑑類別資料清單</returns>
+    public DataTable GetR1TYPE(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select * from FRM023_R1 where CoCode = '{0}' order by  sealNo
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    /// <summary>
+    /// 取得承辦刻印單位
+    /// </summary>
+    /// <returns>印鑑類別資料清單</returns>
+    public DataTable GetR12YPE()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select * from FRM023_R2 order by  DepartmentID
+        ");
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    /// <summary>
     /// 取得階層主管的簽核資訊D
     /// </summary>
     /// <param name="formData"></param>
