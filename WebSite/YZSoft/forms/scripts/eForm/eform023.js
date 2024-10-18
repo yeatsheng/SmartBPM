@@ -15,23 +15,17 @@ function applyDoTransaction(data, action) {
         return false;
     }
 
-    TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
-    TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
+    //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
+    //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
+    //TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
 
 
     //var title = "公函審閱用印";
     var titleText = valueText["titleText"];
-    var txtGist = frm023['Gist'];
 
-    var titleFolio = titleText + "-" + txtGist;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
-    //專案簽核API出錯訊息
-    if (resultData.DestinationUserP != null && resultData.DestinationUserP.indexOf('API') != -1) {
-        alert(resultData.DestinationUserP);
-        return false;
-    }
+
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -110,46 +104,7 @@ function validation(data) {
     var result = true;
     var frm023 = data['FormData']['FRM023'];
 
-    $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').removeClass('font-red');
-    //有專案簽核時先檢核簽核類別再依序檢核各欄位
-    if ($('#hidIsShowApproveType').val() == '') {
-        //沒選擇簽核類別
-        if (frm023['ApproveType'] == '') {
-            msg += (validateMsg['uctApproveTypeValue'] + '\n');
-            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
-            if (msg != '') {
-                result = false;
-                alert(msg);
-            }
-            return result;
-        }
-        //選擇專案但沒選專案編號
-        else if (frm023['ApproveType'] == 'PRJ' && frm023['ProjNo'] == '') {
-            msg += (validateMsg['uctProjValue'] + '\n');
-            $('#uctApproveType_divApproveType').parent().parent().find('div:nth-child(1)').addClass('font-red');
-            if (msg != '') {
-                result = false;
-                alert(msg);
-            }
-            return result;
-        }
-        //簽核類別後欄位依序檢核
-        else {
-            if (validationD1(data) != '') {
-                result = false;
-                alert(validationD1(data));
-            }
-            return result;
-        }
-    }
-    //無專案簽核時依序檢核各欄位
-    else {
-        if (validationD1(data) != '') {
-            result = false;
-            alert(validationD1(data));
-        }
-        return result;
-    }
+    
 
     if (msg != '') alert(msg);
 
@@ -178,41 +133,140 @@ function approveValidation(data) {
     return msg == '';
 
 }
-function ShowSealTypeTable() {
 
-}
-function ShowKeeperTable() {
-    debugger;
+function ShowSealTypeTable() {
+    var table = document.getElementById("tbSealType");
     var keeperDiv = document.getElementById("Keeper_div");
-    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
-        keeperDiv.style.display = "block";
+
+    // 顯示 tbSealType 並隱藏 Keeper_div
+    if (table.style.display === "none" || table.style.display === "") {
+        table.style.display = "table";  // 顯示表格
+        keeperDiv.style.display = "none";  // 隱藏 Keeper_div
     } else {
-        keeperDiv.style.display = "none";
+        table.style.display = "none";  // 隱藏表格
     }
 }
-function ApplyScriptValueChange(val, e, target) {
 
+function ShowKeeperTable() {
+    var table = document.getElementById("tbSealType");
+    var keeperDiv = document.getElementById("Keeper_div");
+
+    // 顯示 Keeper_div 並隱藏 tbSealType
+    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+        keeperDiv.style.display = "block";  // 顯示 Keeper_div
+        table.style.display = "none";  // 隱藏 tbSealType
+    } else {
+        keeperDiv.style.display = "none";  // 隱藏 Keeper_div
+    }
+}
+
+
+
+function ApplyScriptValueChange(val, e, target) {//申請原因
+    //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
+    //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
+
+    //取得印鑑類別選擇
+    var selectedValue = document.getElementById("ext-element-15").value;
+    var selectElement = document.getElementById("ext-element-15");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
+    if (val == "1" || val == "2") {
+        if (selectedValue == "Control") {
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+            document.getElementById('ddlSealDepartment').value = "行政（台北）";//無效
+            document.getElementById('ddlOldSealUsage').value = "註銷";//無效
+
+
+
+            $('#ddlSealDepartment input').attr('disabled', true);
+        }
+        else {
+            $("#OldKeeper_div").hide();
+            $("#OldSealUsage_div").hide();
+        }
+    }
+    else if (val == "0") {
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
+    }
+    else {
+
+    }
+
+    
+
+
+    var fr22 = val;
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function KeeperValueChange(val, e, target) {
+
+
+function KeeperValueChange(val, e, target) {//印鑑類別
     //印鑑類別選擇需重新撈取原保管人
+    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨
+    
 
+    //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
+    //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
+    debugger;
+
+    //取得申請原因
+    var selectedValue = document.getElementById("ext-element-17").value;
+    var selectElement = document.getElementById("ext-element-17");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
+    if (selectedValue == "1" || selectedValue == "2") {
+        if (val === 'Control') {
+            
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+            document.getElementById('ddlSealDepartment').value = "行政（台北）";
+
+            $('#ddlSealDepartment input').attr('disabled', true);
+
+        }
+    }
+
+    if (val === 'NotControl') {
+
+        $("#OldKeeper_div").hide(); 
+        $("#OldSealUsage_div").hide();
+
+    } else if (val === '') {
+        document.getElementById('ddlKeeper').value = "";
+        $('#ddlSealDepartment input').attr('disabled', true);
+
+    }
+
+        $(target).find('input').val($(target).parent().find('select option:selected').text());
+        return true;
+}
+
+
+
+
+function SealDepartmentValueChange(val, e, target) {//承辦刻印單位
+    //公司別如是(Z、T)，承辦刻印單位顯示上海、蘇州
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function SealDepartmentValueChange(val, e, target) {
-
+function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
+    //選擇保留=>顯示管理類別
+    if (val == "1") {
+        $("#ddlOldSealType_div").show();
+    }
+    else {
+        $("#ddlOldSealType_div").hide();
+    }
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function OldSealUsageValueChange(val, e, target) {
-
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-function OldSealUsageValueChange(val, e, target) {
+function ddlOldSealTypeValueChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;

@@ -37,7 +37,7 @@
         ddlOldSealType.XDataBind = ddlOldSealType.GetBPMBindingString(masterTable);
         hidOldSealTypeName.XDataBind = hidOldSealTypeName.GetBPMBindingString(masterTable);
 
-        txtGist.XDataBind = txtGist.GetBPMBindingString(masterTable);
+
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
         txtApplyReason.XDataBind = txtApplyReason.GetBPMBindingString(masterTable);
         txtSealContent.XDataBind = txtSealContent.GetBPMBindingString(masterTable);
@@ -49,11 +49,12 @@
 
 
         }
-        hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
+        //hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
         hidKeeperName.HiddenExpress = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
+        hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
         hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
         hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
-        hidOldSealTypeName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealType.XDataBind);
+        hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
 
         atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
         atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
@@ -78,6 +79,9 @@
         //承辦刻印單位
         ddlSealDepartment.DataSource = srv.GetR12YPE();
         ddlSealDepartment.DataBind();
+        //管制類別
+        ddlOldSealType.DataSource = srv.GetOldSealTypeFromR1(LoginUser.CoCode);
+        ddlOldSealType.DataBind();
 
         atcInterviewee.DataSource = srv.GetInterviewee();
         atcInterviewee.DataBind();
@@ -86,6 +90,15 @@
         atcIntervieweeOLD.DataBind();
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
+
+        //印鑑類別選擇
+        ddlKeeper.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        ddlKeeper.SelectedIndex = 0;
+        //承辦刻印單位
+        ddlSealDepartment.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        ddlSealDepartment.SelectedIndex = 0;
+
+        //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
     }
 
 
@@ -114,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241017001"></script>
+    <script src="../../scripts/eForm/eform023.js?20241018002"></script>
 
 </head>
 <body>
@@ -135,13 +148,13 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50"> 
-                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server" DataTextField="SealName" DataValueField="SealNo" >
+                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server" DataTextField="SealName" DataValueField="SealType" >
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidKeeperName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                                 
                                 <div class=" w-50"> 
-                                    <aspxform:XHyperLink ID="XHyperLink1" runat="server" NavigateUrl="javascript:void(0);" OnClientClick="ShowSealTypeTable()">＊印鑑類別選擇說明(顯示於下方)</aspxform:XHyperLink>
+                                    <a href="javascript:void(0);" onclick="ShowSealTypeTable()">＊印鑑類別選擇說明(顯示於下方)</a>
                                 </div>
                                 
                             </div>
@@ -156,6 +169,8 @@
                                 <asp:ListItem Value="0" Text="原始申請"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="重製"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="註銷申請"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="原始申請－新設公司"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="原始申請－新設門市"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyScriptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -170,8 +185,8 @@
                                     <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
                             </cc1:AutoComplete>
                                     </div>
-                                <div class=" w-50">                                    
-                              <aspxform:XHyperLink ID="XHyperLink2" runat="server" NavigateUrl="javascript:void(0);" OnClientClick="ShowKeeperTable()">印鑑保管人參考表</aspxform:XHyperLink>
+                                <div class=" w-50">     
+                                    <a href="javascript:void(0);" onclick="ShowKeeperTable()">印鑑保管人參考表</a>
                                     </div>
                             </div>
                             
@@ -188,7 +203,7 @@
                                 <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="OldKeeper_div" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm217_Interviewee", "原保管人")%>
@@ -201,25 +216,23 @@
                                 
                             </div>
                         </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="OldSealUsage_div" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <span><%=PageLangs.Get("eform023_DocumentTypeId", "舊印章處理方式")%></span>
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-25">
-                                    <aspxform:XDropDownList ID="ddlOldSealUsage" runat="server" >
+                                    <aspxform:XDropDownList ID="ddlOldSealUsage" runat="server" ClientIDMode="Static">
                                 <asp:ListItem Value="0" Text="註銷"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="保留"></asp:ListItem>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidOldSealUsageName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
                                 
-                                <div class=" w-50">
+                                <div class=" w-50" id="ddlOldSealType_div" style="display: none;">
                                     <%=PageLangs.Get("EForm217_Interviewee", "管制類別")%>
-                                    <aspxform:XDropDownList ID="ddlOldSealType" runat="server" CssClass="w-75 dllH">
-                                <asp:ListItem Value="0" Text="註銷註銷註銷註銷註銷"></asp:ListItem>
-                                <asp:ListItem Value="1" Text="保留"></asp:ListItem>
+                                    <aspxform:XDropDownList ID="ddlOldSealType" runat="server" CssClass="w-75 dllH" DataTextField="SealName" DataValueField="SealNo">
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidOldSealTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                     </div>
@@ -229,7 +242,7 @@
                     <br />
 
 
-                    <table id="tbSealType" >
+                    <table id="tbSealType" runat="server" style="display: none;">
                         <tr>
                             <td align="center" colspan="2" style="height: 24px">
                                 <strong><span style="font-size: 14pt; color: #000099">印鑑類別選擇說明</span></strong></td>
@@ -329,9 +342,8 @@
                                 若有任何問題，歡迎洽詢稽核室！謝謝！</td>
                         </tr>
                     </table>
-    <br />
 
-                    <div class="col-6" id="Keeper_div" >
+                    <div class="col-6" id="Keeper_div" style="display: none;">
                         <table class="table table-bordered" style="text-align: center;">
                             <thead class="table-secondary">
                                  <tr>
@@ -374,6 +386,112 @@
                                 </tbody>
                         </table>
                     </div>
+
+                    <div class="col-6" id="KeeperForZ_div" style="display: none;">
+                        <table class="table table-bordered" style="text-align: center;">
+                            <thead class="table-secondary">
+                                 <tr>
+                                    <th colspan="2" style="border: #000000;"><%=PageLangs.Get("EForm023_remark", "印鑑保管人參考表")%></th>
+                                </tr>
+                                <tr>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "類別")%></th>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "保管單位")%></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "財務章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "財務部主管")%></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "公章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "副總經理")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "法人章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "副總經理")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "合同專用章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "副總經理")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "發票專用章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "財務部主管")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "總經理章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "副總經理")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "收發章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "行政部主管")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "單位印章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "行政部主管")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "工地專用章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "工地主任")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "竣工圖章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "申請人指定")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "其他")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "工地主任")%></td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="col-6" id="KeeperForM_div" style="display: none;">
+                        <table class="table table-bordered" style="text-align: center;">
+                            <thead class="table-secondary">
+                                 <tr>
+                                    <th colspan="2" style="border: #000000;"><%=PageLangs.Get("EForm023_remark", "印鑑保管人參考表")%></th>
+                                </tr>
+                                <tr>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "類別")%></th>
+                                    <th class="tg-0pky" style="width:40%;"><%=PageLangs.Get("EForm023_remark", "保管單位")%></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                    	
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "保險印鑑")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "母公司 - 人事主辦")%></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "進出口印鑑")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "母公司 - 進出口部")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "發票章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "母公司 - 會計部")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "收發章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "管理單位")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "收款章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "部門祕書")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "單位用章")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "部門祕書或個人")%></td>
+                                </tr>
+                                    <tr class="bg-white">
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "其他")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_remark", "申請人指定")%></td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+
 
                     <br />
 
@@ -610,20 +728,7 @@
                             </div>
                         </div>
 
-                     <br />
-                    <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_Gist", "主旨")%></span>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            </div>
-                        </div>
-                  
-
-
-                    
+                     <br />                            
 
                     <br />
 

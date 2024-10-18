@@ -100,6 +100,23 @@ order by A.cocode,A.deptno,A.empno
 
     }
     /// <summary>
+    /// 取得管制類別
+    /// </summary>
+    /// <returns>印鑑類別資料清單</returns>
+    public DataTable GetOldSealTypeFromR1(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select * from FRM023_R1 where CoCode = '{0}' and SealType='Control' and RemakeCanKeep='Y'  order by  sealNo
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    /// <summary>
     /// 取得階層主管的簽核資訊D
     /// </summary>
     /// <param name="formData"></param>
