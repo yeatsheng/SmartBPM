@@ -189,15 +189,16 @@ ORDER BY SORTNO
     {
         var sql = string.Format(@"
     SELECT empnamec
-    FROM dcd003$master d003
+    FROM d003
     WHERE estatus <> '3' 
         AND (quitdate IS NULL OR TO_DATE(quitdate, 'YYYYMMDD') >= ADD_MONTHS(SYSDATE, -2))
         AND empno = '{0}' 
         AND cocode = '{1}'
 ", empno, cocode);
 
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             //var result = ee.ExecuteScalar(sql);
             //return result.ToString();
