@@ -252,7 +252,6 @@ namespace Topco.Process
         /// <param name="assignNodeName">指定的節點名稱</param>
         public static void RemoveUnFinishProc(Context context, string assignNodeName)
         {
-            new APLogService().Log(LogLevel.Warning, $"context.Step.NodeName:{context.Step.NodeName},assignNodeName:{assignNodeName}");
             if (context.Step.NodeName != assignNodeName) return;//當前非指定節點不處理
 
             var sql = "DELETE BPMDB.dbo.BPMInstProcSteps WHERE taskid = @taskid and NodeName = @nodeName and StepID <> @stepid and FinishAt is null";
@@ -260,7 +259,6 @@ namespace Topco.Process
             var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
             try
             {
-                new APLogService().Log(LogLevel.Warning, $"{commDt.Rows[0]["Folio"]}({commDt.Rows[0]["FormInstID"]})移除指定節點尚未簽核的資料:{JsonConvert.SerializeObject(sqlParams)}");
                 using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
                 {
                     ee.Execute(sql, sqlParams);
