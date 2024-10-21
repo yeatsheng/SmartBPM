@@ -177,6 +177,14 @@ function validation(data) {
         msg += (validateMsg['rblIsReportToChairmanValue'] + '\n');
         result = false;
     }
+    if (frm049['IsPayrollChanged'] == '') {
+        msg += (validateMsg['rblIsPayrollChangedValue'] + '\n');
+        result = false;
+    } 
+    if (frm049['IsLongTermOversea'] == '') {
+        msg += (validateMsg['rblIsLongTermOverseaValue'] + '\n');
+        result = false;
+    }
 
     if (msg != '') alert(msg);
 

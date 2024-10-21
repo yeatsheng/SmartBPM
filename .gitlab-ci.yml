@@ -61,13 +61,6 @@ stage 10.129.1.92:
     URL: "http://microservice.topco-global.com:5010/v3/index.json" 
   when: manual    
   script:    
-    - echo "==================================== process dll build ===================================="
-    - cd Topco.Process
-    - (dotnet nuget add source $env:URL -n $env:NUGET_SOURCE) -or (dotnet nuget update source $env:NUGET_SOURCE --source $env:URL)
-    - '& "$env:NUGET_PATH" restore'
-    - '& "$env:MSBUILD_PATH" /p:Configuration=Release'
-    - cd ..
-    - powershell -Command "Robocopy 'Topco.Process\\bin\\Release' '$env:TARGET_PATH\\Server\\UserDll' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
     - echo "==================================== process deploy ===================================="
     - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
     - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse  
@@ -136,13 +129,7 @@ new stage publish:
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
-  script:        
-    - echo "==================================== process deploy ===================================="
-    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
-    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse    
-    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
-    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
-    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
+  script:          
     - echo "==================================== setting config ===================================="
     - IISReset /STOP   
     - $CurrentPath = Get-Location
