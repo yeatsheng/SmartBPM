@@ -168,7 +168,7 @@ public class FRM036Service
         return nextUsers;
     }    
     /// <summary>
-    /// 取得原本階層主管的簽核資訊
+    /// 取得原本階層主管的簽核資訊(會受到原表單簽核人員順序影響)
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
@@ -183,14 +183,18 @@ public class FRM036Service
         if (new List<string> { "2", "1", "4" }.Any(x => formData.FRM036.SystemId == x))
         {
             var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList();
-            var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-            var fooldChainChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var fooldChainCeos = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var fooldChainChairmans = _procSrv.GetFoodChainAllUsersInBpChainId(formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
             var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董       
             var CeoChairman = new List<string>();
-            foreach (var item in fooldChainCeos.Split(';').ToList())
-                CeoChairman.Add(item);
-            foreach (var item in fooldChainChairmans.Split(';').ToList())
-                CeoChairman.Add(item);
+            if(fooldChainCeos.Length != 0)
+            {
+                CeoChairman = CeoChairman.Union(fooldChainCeos.Split(';')).ToList();
+            }
+            if (fooldChainChairmans.Length != 0)
+            {
+                CeoChairman = CeoChairman.Union(fooldChainChairmans.Split(';')).ToList();
+            }
             CeoChairman.Add(groupChairman);
             CeoChairman = CeoChairman.Distinct().ToList();
 
@@ -271,42 +275,57 @@ public class FRM036Service
     }
     /// <summary>
     /// 取得原表單簽核人員的簽核資訊
+    /// 簽核順序：原表單非階層主管與高階主管人員->階層主管->高階主管(執行長級以上)
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
     public string GetAllUsersInStationF(Form036Data formData)
     {
-        var leader = string.Empty;
-        var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
-        var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-        var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : OriSignUsers.Split(';').ToList(); //原本原簽核人
-        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
-        var newsignusers = orisignusers.Concat(orisupervisor).ToList(); //結合階層主管
-        newsignusers = newsignusers.Distinct().ToList();
-        var employeequit = new List<string>();
-        newsignusers.RemoveAll(x => x == "" || x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
-        var nextUsers = "";
+        var oriSignUsers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers : OriSignUsers; //原本原簽核人
+        var oriSupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor : OriSupervisor; //原本階層主管
+        var oriSignUsersList = oriSignUsers.Split(';').ToList(); 
+        var oriSupervisorList = oriSupervisor.Split(';').ToList();
 
-        //取得原表單簽核人已離職的人員
-        foreach (var item in newsignusers)
+        var newSignUsersList = oriSignUsersList.Union(oriSupervisorList).Distinct().ToList();
+
+        //移除發起人、MIS主管與處主管的簽核角色
+        var misAdmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
+        var misAdminLeader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
+        newSignUsersList.RemoveAll(x => new List<string>() { "", misAdmin, misAdminLeader, formData.APP_EFORM_COMMON.ApplyEmpNo }.Contains(x)); //原表單簽核人移除I-MIS主管及H-資訊處主管
+
+        //原簽核人均包含在階層主管裡，以階層主管順序簽核
+        if (oriSignUsers.Length == 0 || oriSignUsersList.All(x => oriSupervisorList.Any(y => y == x)))
+            return oriSupervisor;
+
+        var sortNewSignUsers = SortBy(formData.APP_EFORM_COMMON.Cocode, string.Join(";", newSignUsersList));
+        var sortNewSignUsersList = sortNewSignUsers.Split(';').ToList();
+
+        var finalSignUsers = OrderByList(sortNewSignUsersList, oriSupervisorList);
+
+        //重新排序董事長層級
+        var chairmanRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");    // 公司董事長
+        var masterChairmanRole = _procSrv.GetBPRoleUser("A", "Chairman");                           // 母公司董事長
+        var groupChairmanRole = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");   // 集團董事長
+
+        if (finalSignUsers.Contains(chairmanRole))
         {
-            if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
-            {
-                employeequit.Add(item);
-            }
+            finalSignUsers.Remove(chairmanRole);
+            finalSignUsers.Add(chairmanRole);
         }
-        //將離職人員移除
-        newsignusers = newsignusers.Except(employeequit).ToList();
 
-
-        //原本原簽核人不為空
-        nextUsers = string.Join(";", newsignusers.ToArray());
-        if (!orisignusers[0].Equals(""))
+        if (finalSignUsers.Contains(masterChairmanRole))
         {
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            finalSignUsers.Remove(masterChairmanRole);
+            finalSignUsers.Add(masterChairmanRole);
         }
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
+
+        if (finalSignUsers.Contains(groupChairmanRole))
+        {
+            finalSignUsers.Remove(groupChairmanRole);
+            finalSignUsers.Add(groupChairmanRole);
+        }
+
+        return string.Join(";", finalSignUsers);
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -328,90 +347,122 @@ public class FRM036Service
         //無原表單簽核人的系統類別
         else
         {
-            var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : OriSupervisor.Split(';').ToList(); //原本階層主管
-            nextUsers = string.Join(";", stationASigners.ToArray());
-            nextUsers = _procSrv.SortByBP(nextUsers);
+            nextUsers = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor : OriSupervisor; //原本階層主管
         }
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    #region 原本原表單簽核人和階層主管取法
     /// <summary>
-    /// 取得原表單簽核人員的簽核資訊
+    /// 人員排序(篩選出公司人員資料->排序)
     /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    //public string GetAllUsersInStationF(Form036Data formData)
-    //{
-    //    var leader = string.Empty;
-    //    var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-    //    var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-    //    var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-    //    var misadmin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, GetMisAdminBpRoleId(formData)); //I-MIS主管
-    //    var misadminleader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "MIS_Admin"); //H-資訊處主管
-    //    var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-    //    var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
-    //    var newsignusers = orisignusers.Except(orisupervisor).ToList(); //過濾完階層主管的原簽核人
-    //    var employeequit = new List<string>();
-    //    newsignusers.RemoveAll(x => x == misadmin || x == misadminleader); //原表單簽核人移除I-MIS主管及H-資訊處主管
-    //    newsignusers = newsignusers.Except(fooldChainCeos).Except(fooldChanChairmans).ToList(); //組織異動執行長和董事長會有多個
-    //    newsignusers.RemoveAll(x => x == masterChairman || x == groupChairman); //高階主管移到階層主管剩下的就是原簽核人
+    /// <param name="coCode">公司別</param>
+    /// <param name="empNos">欲排序的人員</param>
+    /// <returns>排序結果的人員集合，以逗號間隔</returns>
+    private string SortBy(string coCode, string empNos)
+    {
+        if (!empNos.Contains(";")) return empNos;
 
-    //    //取得原表單簽核人已離職的人員
-    //    foreach (var item in newsignusers)
-    //    {
-    //        if (_procSrv.IsEmployeeQuit(formData.APP_EFORM_COMMON.Cocode, item, out leader))
-    //        {
-    //            employeequit.Add(item);
-    //        }
-    //    }
-    //    //將離職人員移除
-    //    newsignusers = newsignusers.Except(employeequit).ToList();
+        var empNoList = empNos.Split(';').ToList();
+        var empNoInText = empNos.Replace(";", "','");
+        var coCodeCondition = string.Format(" and cocode = '{0}'", coCode);
+        var defaultSql = @"
+                    with t as (
+                        select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, 
+                                case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
+                        from dcd003$master
+                        where quitdate is null and length(empno) > 0 and empno in ('{0}')
+                                {1}
+                    ),
+                    a as (
+                       select empno, empnamec, cocode, xdatetime, adm_rank, dclass, dlevel
+                       ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY cocode, empno, xdatetime, adm_rank DESC, dclass ASC, dlevel ASC) as rid
+                       from t
+                    )
+                    select empno as CosignUser,empnamec as CosignUserName,cocode as CoCode
+                    from a
+                    where rid = 1
+                    order by adm_rank DESC, dclass ASC, dlevel ASC, empno desc";
 
-    //    var nextUsers = string.Join(";", newsignusers.ToArray());
-    //    nextUsers = _procSrv.SortByBP(nextUsers);
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    return nextUsers;
-    //}
+        var sql = string.Format(defaultSql, empNoInText, coCodeCondition);
+
+        var coCodeEmpsSql = string.Format(@"
+                        select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, 
+                                    case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
+                        from jps.dcd003$master
+                        where empno in ('{0}') and cocode = '{1}'", empNoInText, coCode);
+        
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var coCodeEmpsData = ee.ExecuteDataTable(coCodeEmpsSql);
+            var data = new DataTable();
+          
+            //處理跨公司別的簽核人員
+            if (coCodeEmpsData.Rows.Count == empNoList.Count)
+            {
+                data = ee.ExecuteDataTable(sql);
+            }
+            else
+            {
+                //處理有跨公司別的方式
+                List<string> sortedEmpNoList = data.AsEnumerable().Select(r => r.Field<string>("CosignUser")).Distinct().ToList();
+                List<string> lossEmpNoList = empNoList.Except(sortedEmpNoList).ToList();
+                var uniqueCoCodeSql = string.Format("select distinct cocode from GROUPMEMBER where empno in ('{0}')", string.Join("','", lossEmpNoList));
+                var uniqueCoCodeData = ee.ExecuteDataTable(uniqueCoCodeSql);
+                var uniqueCoCodeList = uniqueCoCodeData.AsEnumerable().Select(r => r.Field<string>("cocode")).Distinct().ToList();
+
+                coCodeCondition = string.Format(" and cocode in ('{0}','{1}')", coCode, string.Join("','", uniqueCoCodeList));
+                sql = string.Format(defaultSql, empNoInText, coCodeCondition);
+
+                data = ee.ExecuteDataTable(sql);
+            }
+            return string.Join(";", data.AsEnumerable().Select(r => r.Field<string>("CosignUser")).Distinct().ToList());
+        }
+    }
     /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 將來源集合依據目標集合順序來排序
     /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    //public string GetAllUsersInStationA(Form036Data formData)
-    //{
-    //    var orisignusers = !string.IsNullOrEmpty(formData.FRM036.OriSignUsers) ? formData.FRM036.OriSignUsers.Split(';').ToList() : GetOriSignUsers(formData).Split(';').ToList(); //原本原簽核人
-    //    var stationASigners = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList() : GetOriSupervisor(formData).Split(';').ToList(); //原本階層主管
-    //    var fooldChainCeos = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-1", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-    //    var fooldChanChairmans = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo).Split(';').ToList();
-    //    var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-    //    //若原表單簽核人員工號(OriSignUsers)欄位有執行長且階層主管人員集合沒有，則階層主管人員集合加入執行長工號
-    //    foreach(var item in fooldChainCeos)
-    //    {
-    //        if (orisignusers.Contains(item) && !stationASigners.Contains(item))
-    //            stationASigners.Add(item);
-    //    }
-    //    //若原表單簽核人員工號(OriSignUsers)欄位有董事長且階層主管人員集合沒有，則階層主管人員集合加入董事長工號
-    //    foreach(var item in fooldChanChairmans)
-    //    {
-    //        if (orisignusers.Contains(item) && !stationASigners.Contains(item))
-    //            stationASigners.Add(item);
-    //    }
-    //    //若原表單簽核人員工號(OriSignUsers)欄位有母公司(A)董事長且階層主管人員集合沒有，則階層主管人員集合加入母公司(A)董事長工號
-    //    if (orisignusers.Contains(masterChairman) && !stationASigners.Contains(masterChairman))
-    //        stationASigners.Add(masterChairman);
-    //    //若原表單簽核人員工號(OriSignUsers)欄位有集團董事長且階層主管人員集合沒有，則階層主管人員集合加入集團董事長工號
-    //    if (orisignusers.Contains(groupChairman) && !stationASigners.Contains(groupChairman))
-    //        stationASigners.Add(groupChairman);
+    /// <param name="sourceList">來源集合</param>
+    /// <param name="targetList">目標集合</param>
+    /// <returns>排序結果的集合</returns>
+    private List<string> OrderByList(List<string> sourceList, List<string> targetList)
+    {
+        if(targetList.Count == 0)
+            return sourceList;
 
-    //    var nextUsers = string.Join(";", stationASigners.ToArray());
-    //    //nextUsers = _procSrv.SortByBP(nextUsers);
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    return nextUsers;
-    //}
-    #endregion
+        bool hasSorted = false;
+        for (int i = 0; i < sourceList.Count; i++)
+        {
+            var tarValue = sourceList[i];
+            var tarIdx = targetList.IndexOf(tarValue);
+
+            if (tarIdx != -1)
+            {
+                var preTarIdx = tarIdx - 1;
+                if (preTarIdx > 0 && preTarIdx < targetList.Count)
+                {
+                    var sourPreTarIdx = sourceList.IndexOf(targetList[preTarIdx]);
+                    if (sourPreTarIdx != -1)
+                    {
+                        if(i < sourPreTarIdx)
+                        {
+                            sourceList.Remove(tarValue);
+                            sourceList.Insert(sourceList.IndexOf(targetList[preTarIdx]) + 1, tarValue);
+                            hasSorted = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        if(hasSorted)
+        {
+            sourceList = OrderByList(sourceList, targetList);
+        }
+
+        return sourceList;
+    }
+    
     /// <summary>
     /// 取得Mis主管的簽核資訊
     /// </summary>
@@ -486,45 +537,46 @@ public class FRM036Service
     /// <summary>
     /// 取得BPM原表單簽核人員
     /// </summary>
-    /// <param name="taskids"></param>
+    /// <param name="taskid"></param>
     /// <returns></returns>
-    public List<string> GetBPMFormHistoryUsers(string taskids)
+    public List<string> GetBPMFormHistoryUsers(string taskid)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"with s as (
-	                  select distinct s.TaskID, s.OwnerAccount
-	                  from BPMDB.dbo.BPMInstProcSteps s 
-	                  where s.TaskID in ({0}) and s.HumanStep = 1 and CHARINDEX('sys',s.SelAction) = 0
-                      )
-                      SELECT DISTINCT s.TaskID,s.OwnerAccount AS OwnerAccounts
-                      FROM s", taskids);
-            dt = ee.ExecuteDataTable(sql);
+            var sql = @"
+	                  select TaskID, OwnerAccount
+	                  from BPMDB.dbo.BPMInstProcSteps 
+	                  where TaskID = @TaskID and HumanStep = 1 and CHARINDEX('sys',SelAction) = 0
+                      order by StepID";
+            dynamic sqlParams = new System.Dynamic.ExpandoObject();
+            sqlParams.TaskID = taskid;
+            dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
     /// 取得K2原表單簽核人員
     /// </summary>
     /// <param name="cocode"></param>
-    /// <param name="eFormInstIDs"></param>
+    /// <param name="eFormInstID"></param>
     /// <returns></returns>
-    public List<string> GeteFormHistoryUsers(string cocode , string eFormInstIDs)
+    public List<string> GeteFormHistoryUsers(string cocode , string eFormInstID)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            var sql = string.Format(@"select distinct cocode + '_' + eFormInstID as TaskID, xuser as OwnerAccounts
+            var sql = string.Format(@"select cocode + '_' + eFormInstID as TaskID, xuser as OwnerAccount
                       from APP_EFORM_HISTORY 
-                      where cocode = @cocode and eFormInstID in (@eforminstids)");
+                      where cocode = @cocode and eFormInstID = @eforminstid
+                      order by id");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
-            sqlParams.eforminstids = eFormInstIDs;
+            sqlParams.eforminstid = eFormInstID;
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
@@ -532,24 +584,24 @@ public class FRM036Service
     /// </summary>
     /// <param name="cocode"></param>
     /// <param name="doctype"></param>
-    /// <param name="docnos"></param>
+    /// <param name="docno"></param>
     /// <returns></returns>
-    public List<string> GetERPHistoryUsers(string cocode, string doctype,string docnos)
+    public List<string> GetERPHistoryUsers(string cocode, string doctype,string docno)
     {
         var dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
         {
-            var sql = string.Format(@"with s as (select distinct s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docnos
-            and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')))
-            SELECT DISTINCT s.cocode || '_' || s.eFormInstID AS TaskID,s.xuser AS OwnerAccounts
+            var sql = string.Format(@"with s as (select s.cocode,s.eFormInstID,s.xuser from APP_EFORM_HISTORY s where s.cocode = :cocode and doc_type = :doctype and s.eFormInstID = :docno
+            and id>=(select max(id) FROM APP_EFORM_HISTORY where cocode=s.cocode and doc_type=s.doc_type and eFormInstID=s.eFormInstID and eFormAction in('START','RESTART')) order by s.ID)
+            SELECT s.cocode || '_' || s.eFormInstID AS TaskID,s.xuser AS OwnerAccount
             FROM s");
             dynamic sqlParams = new System.Dynamic.ExpandoObject();
             sqlParams.cocode = cocode;
             sqlParams.doctype = doctype;
-            sqlParams.docnos = docnos;
+            sqlParams.docno = docno;
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccounts")).Distinct().ToList();
+        var result = dt.AsEnumerable().Select(r => r.Field<string>("OwnerAccount")).Distinct().ToList();
         return result;
     }
     /// <summary>
@@ -562,10 +614,10 @@ public class FRM036Service
     public List<string> GeteEasyFlowHistoryUsers(string EFDocType, string EFDocNo, string empno)
     {
         var result = new List<string>();
-        var sql = string.Format(@"SELECT distinct resdd.resdd007 FROM resdd JOIN resak ON resdd.resdd007 = resak.resak001
+        var sql = string.Format(@"SELECT resdd.resdd007 FROM resdd JOIN resak ON resdd.resdd007 = resak.resak001
                   WHERE resdd001 = @DocType and resdd002 = @DocNo AND resdd015 in (2,3,4)  AND ( resak.resak898 is null
                   or resak.resak898 = '' or (resak.resak898 > CONVERT(nvarchar(8), GETDATE(), 112)) )
-                  AND resdd.resdd007 <> @EmpNo");
+                  AND resdd.resdd007 <> @EmpNo order by resdd.resdd009");
         var sqlParams = new { DocType = EFDocType, DocNo = EFDocNo, EmpNo = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
@@ -1065,7 +1117,7 @@ public class FRM036Service
     /// <returns></returns>
     public string CheckIsSignUsers(Form036Data formData, string signempno)
     {
-        var orisupervisor = formData.FRM036.OriSupervisor.Split(';').ToList(); //原本階層主管
+        var orisupervisor = !string.IsNullOrEmpty(formData.FRM036.OriSupervisor) ? formData.FRM036.OriSupervisor.Split(';').ToList(): new List<string>(); //原本階層主管
         var leader = new List<string>(); 
         var d1docseq = new List<int>();
         //電子表單、WEB-ERP、EF才執行
@@ -1167,13 +1219,13 @@ public class FRM036Service
     /// 取得新的日報工作計畫序號
     /// </summary>
     /// <returns>工作計畫序號資料</returns>
-    public string GetPlanNo()
+    public decimal GetPlanNo()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             var sql = string.Format(@"select seq_tjp_master.nextval as next from dual");
             var result = ee.ExecuteScalar(sql);
-            return result != null ? result.ToString() : string.Empty;
+            return result != null ? Convert.ToDecimal(result) : 0;
         }
     }
     /// <summary>
@@ -1183,7 +1235,7 @@ public class FRM036Service
     /// <returns>接案人資訊</returns>
     public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
 		              and quitdate is null and estatus<> '3'");
@@ -1242,7 +1294,7 @@ public class FRM036Service
                 plan_desc_c = formData.FRM036.Remark,
                 plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
                 plan_date2 = plan_date2,
-                sopno = "51",
+                sopno = 51,
                 plan_sub = GetXMLPlan(),
                 xuser = "SYSTEM",
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
@@ -1257,8 +1309,8 @@ public class FRM036Service
                 pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
                 plan_sub_1 = "",
                 plan_sub_2 = "",
-                NO = "1",
-                PLAN_HR = "0",
+                NO = 1,
+                PLAN_HR = 0,
                 WORK_SDATE = "",
                 WORK_EDATE = "",
                 WORK_ID = workid,
@@ -1282,7 +1334,7 @@ public class FRM036Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public bool InsertPlanParter(Form036Data formData, UserInfoModel loginUser, string planno, decimal workid)
+    public bool InsertPlanParter(Form036Data formData, UserInfoModel loginUser, decimal planno, decimal workid)
     {
         var receiveempno = formData.FRM036.ReceiveEmpNo;
         string[] sArray = receiveempno.Split(';');
@@ -1329,7 +1381,7 @@ public class FRM036Service
     /// 插入工作計畫明細資料表
     /// </summary>
     /// <returns></returns> 
-    public bool InsertPlanDetail(string planno, decimal workid)
+    public bool InsertPlanDetail(decimal planno, decimal workid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
@@ -1341,7 +1393,7 @@ public class FRM036Service
                 ee.Execute(sql, new
                 {
                     PLANNO = planno,
-                    SOPNO = "51",
+                    SOPNO = 51,
                     SOP_CODE = d1.NAME,
                     WORK_ID = workid
                 });

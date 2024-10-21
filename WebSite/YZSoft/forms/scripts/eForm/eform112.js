@@ -75,7 +75,10 @@ function validation(data) { //必填欄位控卡
     var msg = '';
     var frm112 = data['FormData']['FRM112'];
 
-
+    if (frm112['MailSource'] == '') { //郵件來源
+        msg += (validateMsg['rblMailSourceValue'] + '\n');
+        result = false;
+    }
     //郵件類別rblMailType(MailType)
     if (frm112['MailType'] == '') {
         msg += (validateMsg['rblMailTypeValue'] + '\n');
@@ -126,11 +129,12 @@ function validation(data) { //必填欄位控卡
     }
   
     
-    //if (frm112['Pieces'] == '') { //件數
-    //    msg += (validateMsg['txtPiecesValue'] + '\n');
+
+    //if (frm112['MailType'] == '') { //郵件類別
+    //    msg += (validateMsg['rblMailTypeValue'] + '\n');
     //    result = false;
     //}
-
+    
 
     if (msg != '') alert(msg);
 

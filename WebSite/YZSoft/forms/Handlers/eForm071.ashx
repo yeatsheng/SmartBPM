@@ -53,11 +53,11 @@ public class eForm071 : YZServiceHandler
         var yz = new YZRequest(context);
         var Cocode = yz.GetString("CoCode");
         var Empno = yz.GetString("EmpNo");
-        var RespData = new RespData();
+        var RespData = new eform071RespData();
 
-        var dt = _frmSrv.GetPlan(Cocode,Empno);
+        var dt = _frmSrv.GetPlan(Cocode, Empno);
         var str = string.Join(",", dt.Rows.OfType<DataRow>().Select(r => r["PLAN_SUBJ_C"].ToString()));
-        return new RespData
+        return new eform071RespData
         {
             success = true,
             jobtopic = str,
@@ -66,7 +66,7 @@ public class eForm071 : YZServiceHandler
     }
 }
 
-class RespData
+class eform071RespData
 {
     public bool success { get; set; }
     public string jobtopic { get; set; }

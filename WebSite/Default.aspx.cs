@@ -22,8 +22,25 @@ public partial class BPM_Default : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        var origin = this.Request.Headers["Origin"];
+        var referer = this.Request.Headers["Referer"];
+
+        var applicationUrl = this.Request.Url.Authority;
+
+        if (!string.IsNullOrEmpty(origin) && !origin.ToLower().Contains(applicationUrl.ToLower()))
+        {
+            throw new Exception("Error Origin&referer");
+        }
+
+        if (!string.IsNullOrEmpty(referer) && !referer.ToLower().Contains(applicationUrl.ToLower()))
+        {
+            throw new Exception("Error Origin&referer");
+        }
         if (this.Request.Params["Method"] == "GetLoginUserInfo")
         {
+            if (!this.Request.HttpMethod.Equals("POST"))
+                throw new Exception("ErrorHttpMethod");
+
             try
             {
                 //讀取帳號訊息
@@ -94,8 +111,29 @@ public partial class BPM_Default : System.Web.UI.Page
                 //設置Cookie
                 HttpCookie cookie;
                 cookie = new HttpCookie("UserDisplayName", HttpUtility.UrlEncode(Convert.ToString(userInfo["DisplayName"]), System.Text.Encoding.UTF8));
+
+                try
+                {
+                    if (ConfigurationManager.AppSettings["SSLEnable"].ToString().ToLower() == "true")
+                    {
+                        cookie.SameSite = SameSiteMode.Strict;
+                        cookie.Secure = true;
+                    }
+                }
+                catch { }
+                cookie.HttpOnly = true;
                 this.Response.SetCookie(cookie);
                 cookie = new HttpCookie("UserLevel", userLevel.ToString());
+                cookie.HttpOnly = true;
+                try
+                {
+                    if (ConfigurationManager.AppSettings["SSLEnable"].ToString().ToLower() == "true")
+                    {
+                        cookie.SameSite = SameSiteMode.Strict;
+                        cookie.Secure = true;
+                    }
+                }
+                catch { }
                 this.Response.SetCookie(cookie);
 
                 JObject rv = new JObject();
@@ -129,6 +167,13 @@ public partial class BPM_Default : System.Web.UI.Page
             return;
         }
 
+        string token = HttpContext.Current.Request.Params["EIPToken"];
+        if (!String.IsNullOrEmpty(token))
+        {
+            string location = HttpContext.Current.Request.Url.AbsoluteUri;
+            location = location.Substring(0, location.IndexOf('?'));
+            Response.Redirect(location);
+        }
         using (BPMConnection cn = new BPMConnection())
         {
             try

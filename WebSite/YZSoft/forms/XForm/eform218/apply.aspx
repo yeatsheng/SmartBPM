@@ -94,7 +94,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform218.js?20240327001"></script>
+    <script src="../../scripts/eForm/eform218.js?20240513001"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -153,7 +153,7 @@
                             <%=PageLangs.Get("EForm218_RemitDept", "單筆")%>
                             </div>
                         <div class="col-6 ContentB">
-                              <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" ValueField="deptno" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
+                              <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" SearchField="empno,empnamec,deptno,deptabbv" ValueField="deptno" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
                        <div class="col-2 ContentA AlignL">
                             <%=PageLangs.Get("EForm218_TempAmt", "金額")%>：
                            </div>

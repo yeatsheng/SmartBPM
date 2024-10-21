@@ -23,17 +23,21 @@ function UsereFormHistoryOntTextDelValue(target) {
     $target.closest('table').find('input').val('');
     $target.closest('div').parent().find('#divFormAttach').remove();
 }
-function setAttachLink(val, constructor, dom) {
+function setAttachLink(dom) {
+    var val = agent['FormTablesByName']['APP_EFORM_COMMON'].Rows[0]['AttachFormUrl'];
+
+    if (val == undefined || val == '') return;
+
     var $a = $(dom).find('a');
 
-    if (val.indexOf('/EFNET/') === 0) val = ucUsereFormHistory.EasyFlowURL + val + '&UserId=' + ucUsereFormHistory.UserID + '&Key=' + ucUsereFormHistory.EasyFlowId;
+    if (val.indexOf('/EFNET/') === 0) val = ucUsereFormHistory['EasyFlowURL'] + val + '&UserId=' + ucUsereFormHistory['UserID'] + '&Key=' + ucUsereFormHistory['EasyFlowId'];
 
-    var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+    var text = agent['FormTablesByName']['APP_EFORM_COMMON'].Rows[0]['AttachFormName'];
 
     if (text === undefined) return false;
 
-    if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
-        text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+    if (text.indexOf(agent['FormTablesByName']['APP_EFORM_COMMON'].Rows[0]['AttachForm']) < 0) {
+        text += ('(' + agent['FormTablesByName']['APP_EFORM_COMMON'].Rows[0]['AttachForm'] + ')');
     }
 
     $a.attr('href', val);

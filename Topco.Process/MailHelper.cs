@@ -109,7 +109,7 @@ namespace Topco.Process
                     var sql = @"
                          select o.Account as 'OwnerAccount', o.DisplayName as 'OwnerName', a.Account as 'AgentAccount', a.DisplayName as 'AgentName',c.Account as 'ConsignOwnerAccount', c.DisplayName as 'ConsignOwnerName',
                          step.SelAction,CONVERT(char(16),step.FinishAt,120) as 'XDateTime',step.Comments,step.Comments,step.NodeName,
-                         case when step.RisedConsignID is null then 0 else 1 end as 'IsSelConsign'
+                         case when step.RisedConsignID is null then 0 else 1 end as 'IsSelConsign',step.HandlerAccount
                          from BPMDB.dbo.BPMInstProcSteps step
                          left join BPMDB.dbo.BPMSysUsers o on o.Account = step.OwnerAccount
                          left join BPMDB.dbo.BPMSysUsers a on a.Account = step.AgentAccount
@@ -151,20 +151,13 @@ namespace Topco.Process
 
                         var name = ownerName;
 
-                        if (!string.IsNullOrEmpty(consignOwnerName))
-                        {
-                            name = string.Format("{0}<div>{1} by {2}</div>", consignOwnerName, consignName, ownerName);
-                        }
+                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}<div>{1} by {2}</div>", consignOwnerName, consignName, ownerName);
 
-                        if (!string.IsNullOrEmpty(agentOwnerName1) && string.IsNullOrEmpty(consignOwnerName))
-                        {
-                            name = string.Format("{0}({1}:{2})", agentOwnerName1, agentName, ownerName);
-                        }
+                        if (!string.IsNullOrEmpty(step.HandlerAccount) && step.HandlerAccount != step.AgentAccount) agentOwnerName1 = string.Empty;//如果簽核人不是代理人，就不用標註代理人員相關資訊出來
 
-                        if (step.IsSelConsign)
-                        {
-                            action += string.Format("<div>{0}</div>", consignName);
-                        }
+                        if (!string.IsNullOrEmpty(agentOwnerName1) && string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}({1}:{2})", agentOwnerName1, agentName, ownerName);
+
+                        if (step.IsSelConsign) action += string.Format("<div>{0}</div>", consignName);
 
                         if (step.NodeName == "開始") action = send;
 
@@ -346,5 +339,6 @@ namespace Topco.Process
         public string Comments { get; set; }
         public string NodeName { get; set; }
         public bool IsSelConsign { get; set; }
+        public string HandlerAccount { get; set; }
     }
 }

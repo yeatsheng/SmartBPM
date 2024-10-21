@@ -106,7 +106,8 @@ order by a.cocode, a.empno, a.xlevel";
     public IEnumerable<FRM057_D1> GetFRM057_D1s(string cocode, string empno, string obj_year, string obj_ver)
     {
         var groupfoodchn = GetGroupfoodchn_Extra(cocode, empno, obj_year, obj_ver);
-        return groupfoodchn.Select(s => new FRM057_D1
+        var skippedManager = GetFRM057_R1s("SkippedSupervisor");
+        return groupfoodchn.Where(w => !skippedManager.Select(s => s.empno).Contains(w.suvisor)).Select(s => new FRM057_D1
         {
             CoCode = cocode,
             Doc_seq = s.xlevel.ToString("000"),
@@ -118,9 +119,10 @@ order by a.cocode, a.empno, a.xlevel";
     public IEnumerable<FRM057_D2> GetFRM057_D2s(string cocode, string empno, string obj_year, string obj_ver)
     {
         var groupfoodchn = GetGroupfoodchn_Extra(cocode, empno, obj_year, obj_ver);
+        var skippedManager = GetFRM057_R1s("SkippedSupervisor");
         var scoringItems = GetFRM057_R2(obj_year, obj_ver, "High_01");
         var d2s = new List<FRM057_D2>();
-        foreach (var supervisor in groupfoodchn)
+        foreach (var supervisor in groupfoodchn.Where(w => !skippedManager.Select(s => s.empno).Contains(w.suvisor)))
         {
             d2s.AddRange(scoringItems.Select(s => new FRM057_D2
             {
@@ -131,6 +133,18 @@ order by a.cocode, a.empno, a.xlevel";
             }));
         }
         return d2s;
+    }
+    public IEnumerable<FRM057_R1> GetFRM057_R1s(string setting)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = @"select * from FRM057_R1 where Setting = @setting";
+            var sqlParams = new
+            {
+                setting = setting
+            };
+            return ee.Query<FRM057_R1>(sql, sqlParams);
+        }
     }
     public IEnumerable<FRM057_R2> GetFRM057_R2(string obj_year, string obj_ver, string form_role)
     {

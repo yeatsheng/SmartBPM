@@ -376,23 +376,29 @@ namespace YZSoft.Services.REST.BPM
             String esb = request.GetString("ESB", null);
             String query = request.GetString("Query", null);
 
-            if (!String.IsNullOrEmpty(tableName))
+            try
             {
-                return this.GetTableSchema(context);
-            }
-            else if (!String.IsNullOrEmpty(query))
-            {
-                return this.GetQuerySchema(context);
-            }
-            else if (!String.IsNullOrEmpty(procedureName))
-            {
-                return this.GetProcedureSchema(context);
-            }
-            if (!String.IsNullOrEmpty(esb))
-            {
-                return this.GetESBObjectSchema(context);
-            }
+                if (!String.IsNullOrEmpty(tableName))
+                {
+                    if (tableName.IndexOf(" ") > -1)
+                        throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
+                    return this.GetTableSchema(context);
+                }
+                else if (!String.IsNullOrEmpty(query))
+                {
+                    return this.GetQuerySchema(context);
+                }
+                else if (!String.IsNullOrEmpty(procedureName))
+                {
+                    return this.GetProcedureSchema(context);
+                }
+                if (!String.IsNullOrEmpty(esb))
+                {
+                    return this.GetESBObjectSchema(context);
+                }
 
+            }
+            catch { }
             throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
         }
 
@@ -403,13 +409,23 @@ namespace YZSoft.Services.REST.BPM
             String tableName = request.GetString("tableName");
             FlowDataSet dataset = new FlowDataSet();
 
-            using (BPMConnection cn = new BPMConnection())
+            try
             {
-                cn.WebOpen();
-                dataset.Tables.Add(DataSourceManager.LoadTableSchema(cn, datasourceName, tableName));
-            }
+                if (!String.IsNullOrEmpty(tableName))
+                    if (tableName.IndexOf(" ") > -1)
+                        return null;
+                using (BPMConnection cn = new BPMConnection())
+                {
+                    cn.WebOpen();
+                    dataset.Tables.Add(DataSourceManager.LoadTableSchema(cn, datasourceName, tableName));
+                }
 
-            return YZJsonHelper.SerializeSchema(dataset,"", "DataType");
+                return YZJsonHelper.SerializeSchema(dataset, "", "DataType");
+            }
+            catch
+            {
+                throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
+            }
         }
 
         public virtual JObject GetQuerySchema(HttpContext context)
@@ -513,21 +529,28 @@ namespace YZSoft.Services.REST.BPM
             String tableName = request.GetString("TableName", null);
             String procedureName = request.GetString("ProcedureName", null);
             String esb = request.GetString("ESB", null);
+            try { 
+                if (!String.IsNullOrEmpty(tableName))
+                {
+                    if (tableName.IndexOf(" ") > -1)
+                        return null;
+                    return this.GetTableParams(context);
+                }
+                else if (!String.IsNullOrEmpty(procedureName))
+                {
+                    return this.GetProcedureParams(context);
+                }
+                if (!String.IsNullOrEmpty(esb))
+                {
+                    return this.GetESBObjectParams(context);
+                }
 
-            if (!String.IsNullOrEmpty(tableName))
-            {
-                return this.GetTableParams(context);
+                return null;
             }
-            else if (!String.IsNullOrEmpty(procedureName))
+            catch
             {
-                return this.GetProcedureParams(context);
+                throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
             }
-            if (!String.IsNullOrEmpty(esb))
-            {
-                return this.GetESBObjectParams(context);
-            }
-
-            return null;
         }
 
         public virtual JObject GetTableParams(HttpContext context)
@@ -535,27 +558,35 @@ namespace YZSoft.Services.REST.BPM
             YZRequest request = new YZRequest(context);
             String datasourceName = request.GetString("DataSource",null);
             String tableName = request.GetString("tableName");
+            try { 
+                if (!String.IsNullOrEmpty(tableName))
+                    if (tableName.IndexOf(" ") > -1)
+                        return null;
+                FlowDataTable tableSchema;
+                using (BPMConnection cn = new BPMConnection())
+                {
+                    cn.WebOpen();
+                    tableSchema = DataSourceManager.LoadTableSchema(cn, datasourceName, tableName);
+                }
 
-            FlowDataTable tableSchema;
-            using (BPMConnection cn = new BPMConnection())
-            {
-                cn.WebOpen();
-                tableSchema = DataSourceManager.LoadTableSchema(cn, datasourceName, tableName);
+                FlowDataTable tableParams = new FlowDataTable("Params");
+                foreach (FlowDataColumn column in tableSchema.Columns)
+                {
+                    if (column.AllowSearch)
+                        tableParams.Columns.Add(column);
+                }
+
+                FlowDataSet dataset = new FlowDataSet();
+                dataset.Tables.Add(tableParams);
+
+                JObject rv = YZJsonHelper.SerializeSchema(dataset, "", "DataType");
+                rv["supportOp"] = true;
+                return rv;
             }
-
-            FlowDataTable tableParams = new FlowDataTable("Params");
-            foreach (FlowDataColumn column in tableSchema.Columns)
+            catch
             {
-                if (column.AllowSearch)
-                    tableParams.Columns.Add(column);
+                throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
             }
-
-            FlowDataSet dataset = new FlowDataSet();
-            dataset.Tables.Add(tableParams);
-
-            JObject rv = YZJsonHelper.SerializeSchema(dataset, "", "DataType");
-            rv["supportOp"] = true;
-            return rv;
         }
 
         public virtual JObject GetProcedureParams(HttpContext context)
@@ -654,20 +685,26 @@ namespace YZSoft.Services.REST.BPM
             String procedureName = request.GetString("ProcedureName", null);
             String esb = request.GetString("ESB", null);
             String query = request.GetString("Query", null);
+            try { 
+                if (!String.IsNullOrEmpty(tableName))
+                {
+                    if (tableName.IndexOf(" ") > -1)
+                        return null;
+                    return this.GetTableDataNoPaged(context);
+                }
+                else if (!String.IsNullOrEmpty(procedureName))
+                {
+                    return this.GetProcedureDataNoPaged(context);
+                }
+                if (!String.IsNullOrEmpty(esb))
+                {
+                    return this.GetESBDataNoPaged(context);
+                }
 
-            if (!String.IsNullOrEmpty(tableName))
-            {
-                return this.GetTableDataNoPaged(context);
             }
-            else if (!String.IsNullOrEmpty(procedureName))
+            catch
             {
-                return this.GetProcedureDataNoPaged(context);
             }
-            if (!String.IsNullOrEmpty(esb))
-            {
-                return this.GetESBDataNoPaged(context);
-            }
-
             throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
         }
 
@@ -678,23 +715,31 @@ namespace YZSoft.Services.REST.BPM
             string tableName = request.GetString("TableName");
             string orderBy = request.GetString("OrderBy", null);
             YZDSFilterCollection filters = JObject.Parse(request.GetString("Filter", "{}")).ToObject<YZDSFilterCollection>();
-
-            BPMDBParameterCollection @params = new BPMDBParameterCollection();
-            if (filters != null)
-            {
-                foreach (KeyValuePair<string, YZDSFilter> filter in filters)
+            try { 
+                if (!String.IsNullOrEmpty(tableName))
+                    if (tableName.IndexOf(" ") > -1)
+                        return null;
+                    BPMDBParameterCollection @params = new BPMDBParameterCollection();
+                if (filters != null)
                 {
-                    BPMDBParameter paramater = new BPMDBParameter(filter.Key, typeof(String), filter.Value.value);
-                    paramater.ParameterCompareType = BPMDBParameter.ParseOp(filter.Value.op, ParameterCompareType.Equ) | ParameterCompareType.NecessaryCondition;
-                    @params.Add(paramater);
+                    foreach (KeyValuePair<string, YZDSFilter> filter in filters)
+                    {
+                        BPMDBParameter paramater = new BPMDBParameter(filter.Key, typeof(String), filter.Value.value);
+                        paramater.ParameterCompareType = BPMDBParameter.ParseOp(filter.Value.op, ParameterCompareType.Equ) | ParameterCompareType.NecessaryCondition;
+                        @params.Add(paramater);
+                    }
                 }
-            }
 
-            using (BPMConnection cn = new BPMConnection())
+                using (BPMConnection cn = new BPMConnection())
+                {
+                    cn.WebOpen();
+                    FlowDataTable table = DataSourceManager.LoadTableData(cn, dataSourceName, tableName, @params, orderBy);
+                    return table.ToDataTable();
+                    }
+                }
+            catch
             {
-                cn.WebOpen();
-                FlowDataTable table = DataSourceManager.LoadTableData(cn, dataSourceName, tableName, @params, orderBy);
-                return table.ToDataTable();
+                throw new Exception(Resources.YZStrings.Aspx_Invalid_Paramaters);
             }
         }
 

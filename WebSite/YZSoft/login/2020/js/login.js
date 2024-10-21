@@ -19,20 +19,20 @@ saveLoginInfo = function (uid, pwd) {
     }
 },
 
-getLoginInfo = function () {
-    var rv = {};
+    getLoginInfo = function () {
+        var rv = {};
 
-    if (localStorage) {
-        try {
-            rv.uid = localStorage.getItem('uid');
+        if (localStorage) {
+            try {
+                rv.uid = localStorage.getItem('uid');
+            }
+            catch (exp) {
+                rv.uid = '';
+            }
         }
-        catch (exp) {
-            rv.uid = '';
-        }
+
+        return rv;
     }
-
-    return rv;
-}
 
 $.extend(application, {
     lastuid: getLoginInfo().uid,
@@ -102,8 +102,21 @@ $.extend(application, {
                     $('.tip').html(data.errorMessage);
                     return;
                 }
-
-                window.location.replace(application.returnUrl);
+                if (!data.NeedMFA) {
+                    window.location.replace(application.returnUrl);
+                }
+                else {
+                    $('#_pnlLogin').hide();
+                    $('#_pnlMFA').show();
+                    $('.yz-input.uid input').val(data.account);
+                    if (data.MFASecret == "") {
+                        $('#MFAQRCode').hide();
+                    }
+                    else {
+                        $('#_txtMFASecret').val(data.MFASecret);
+                        $('#MFAQRCode').attr('src', 'MFAQRCode.ashx?uid=' + uid + '&Secret=' + data.MFASecret);
+                    }
+                }
             },
             dataType: 'json'
         });
@@ -115,9 +128,9 @@ $.extend(application, {
 
         html = [
             '<div class="alt-message">',
-                message,
-                '<div>',
-                '</div>',
+            message,
+            '<div>',
+            '</div>',
             '</div>'
         ].join('');
 
@@ -254,9 +267,21 @@ $(document).ready(function () {
                             $('.tip').html(data.errorMessage);
                             return;
                         }
-
-                        saveLoginInfo(uid, pwd);
-                        window.location.replace(application.returnUrl);
+                        if (!data.NeedMFA) {
+                            saveLoginInfo(uid, pwd);
+                            window.location.replace(application.returnUrl);
+                        }
+                        else {
+                            $('#_pnlLogin').hide();
+                            $('#_pnlMFA').show();
+                            if (data.MFASecret == "") {
+                                $('#MFAQRCode').hide();
+                            }
+                            else {
+                                $('#_txtMFASecret').val(data.MFASecret);
+                                $('#MFAQRCode').attr('src', 'MFAQRCode.ashx?uid=' + uid + '&Secret=' + data.MFASecret);
+                            }
+                        }
                     },
                     dataType: 'json'
                 });
@@ -313,6 +338,61 @@ $(document).ready(function () {
         close: function () {
             afterCall();
         }
+    });
+
+    $('#ValidateBtn').click(function (e) {
+        var me = this,
+            uid = application.uidEl.val(),
+            loading = $(me).hasClass('loading');
+        var ValidateCode = $('#_txtValidateCode').val();
+        var MFASecret = $('#_txtMFASecret').val();
+        e.preventDefault();
+
+        if (loading)
+            return;
+
+        if (!ValidateCode) {
+            $('.tip').html(application.strings.enterValidateCode);
+            return;
+        }
+
+        if (!uid) {
+            $('.tip').html(application.strings.enterAccount);
+            return;
+        }
+
+        $('.tip').html('&nbsp;');
+        $(me).addClass('loading');
+        $.ajax({
+            url: 'Default.aspx',
+            cache: false,
+            data: {
+                method: 'MFAValidate',
+                json: true,
+                uid: uid,
+                ValidateCode: ValidateCode,
+                MFASecret: MFASecret
+            },
+            complete: function () {
+                $(me).removeClass('loading');
+            },
+            error: function (response) {
+                $.error(response.responseText);
+            },
+            success: function (data) {
+                if (data.success === false) {
+                    $('.MFAtip').html(data.errorMessage);
+                    return;
+                }
+                saveLoginInfo(uid, '');
+                window.location.replace(application.returnUrl);
+            },
+            dataType: 'json'
+        });
+    });
+
+    $('#CancelBtn').click(function (e) {
+        window.location.reload();
     });
 });
 

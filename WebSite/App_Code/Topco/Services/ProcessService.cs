@@ -199,7 +199,7 @@ public class ProcessService
             select empno as CosignUser,empnamec as CosignUserName,cocode as CoCode
             from a
             where rid = 1
-            order by adm_rank DESC, dclass ASC, dlevel ASC
+            order by adm_rank DESC, dclass ASC, dlevel ASC,empno desc
         ", whereEmpnos);
         #endregion
 

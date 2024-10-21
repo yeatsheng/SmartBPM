@@ -90,7 +90,7 @@
     background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAoCAMAAACPWYlDAAAAh1BMVEUAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9qkf8RAAAALHRSTlMAkGCgMMgFueLO9VA4wTv55aZ/aFgV8OvVmkgprZOIYk9AJBoXDLF2cWsOB/tJjz0AAAEESURBVDjL7ZRbb4IwGIYZWKDlKA6Qeda54/P/f9/ULCZqP8oSL3bhc1Xa983TlqTePZh9dm/RfJl8DYs/a34xwdYd3yqOxHEDUFShI79pwHSb78Nwt1JAtO/N5wbmu/NnUkLW53gtobqYmMKipzCG5eVMHUMu5kegwutNQiYWOkht1pFUaNGWe4BK+sH2pVbc0xrWlumIUij4kFqvzkgF+/ECeBT+dWH110JEHNpeEXix5lOYWBemKIfAohAFkkIUuBVuwQGNsgskEkhuBfpJpkDfCBxcKXKc6J4TNvVp8A6+N4AJqGMjKWj3QwqhAjNeKM4CF3XGieLDG0joZ4YymHl34Qf5NSz7S6eNwAAAAABJRU5ErkJggg==) !important;
 }
 
-/*一級菜單*/
+/*一級選單*/
 .yz-tab-app-topmenu-default.x-tab-bar-default
 {
     background-color:#fff !important;
@@ -137,7 +137,7 @@
     border-right: solid 12px transparent;
 }
 
-/*三級菜單*/
+/*三級選單*/
 .yz-tab-app-module-default.x-tab-bar-default
 {
     z-index:1;
@@ -270,7 +270,7 @@
     padding: 10px 60px 11px 16px;
 }
 
-/*二級菜單*/
+/*二級選單*/
 .yz-nav-cnt
 {
 }
@@ -379,7 +379,7 @@
     background-color:#ddd;
 }
 
-/*應用切換菜單*/
+/*應用切換選單*/
 .yz-menu-apps
 {
     border-color:#b5b5b5;
@@ -578,7 +578,7 @@
     background-color:transparent !important;
 }
 
-/*一級菜單*/
+/*一級選單*/
 .yz-tab-app-topmenu-inline.x-tab-bar-default
 {
     background-color:transparent;

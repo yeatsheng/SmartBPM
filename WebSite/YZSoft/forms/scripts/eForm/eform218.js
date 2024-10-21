@@ -121,22 +121,27 @@ function delD1Row(obj) {
 function delD1RowONCE() {
     debugger;
     var grid = agent.findGridFromTableName('', 'FRM218_D1');
-    var element36 = document.getElementById('ext-element-37');
-    if (element36) {
+    var element37 = document.getElementById('ext-element-37');
+    if (element37) {
         // 使用 closest 方法找到最接近的包含 span 的父元素
-        var parentElement = element36.closest('tr');
+        var parentElement = element37.closest('tr');
+        if (element37) {
+            var value = element37.value;
+            if (value == "") {//空值表示起使畫面時的第一行
+                // 確認找到了包含 span 的父元素再取得 span 元素
+                if (parentElement) {
+                    var spanElement = parentElement.querySelector('span');
+                    // 確認找到了 span 元素再取得其值
+                    if (spanElement) {
+                        var no = spanElement.textContent;
+                        grid.deleteBlocks(no - 1, 1);//刪除該行資料列
 
-        // 確認找到了包含 span 的父元素再取得 span 元素
-        if (parentElement) {
-            var spanElement = parentElement.querySelector('span');
-
-            // 確認找到了 span 元素再取得其值
-            if (spanElement) {
-                var no = spanElement.textContent;
-                grid.deleteBlocks(no - 1, 1);//刪除該行資料列
-
+                    }
+                }
             }
         }
+
+        
     }
 }
 

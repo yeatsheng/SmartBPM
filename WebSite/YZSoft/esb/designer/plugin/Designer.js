@@ -702,7 +702,7 @@ Ext.define('YZSoft.esb.designer.plugin.Designer', {
             inclipbox, intoolbox, cursor, beforeSprite;
 
         //改變光標形狀
-        //uu1uu BUG：IE在鼠標按下行動狀態下不能改變光標
+        //uu1uu BUG：IE在滑鼠按下行動狀態下不能改變光標
         //https://support.microsoft.com/en-us/kb/2743603
         inclipbox = ptDrag.x >= clipbox.left && ptDrag.y >= clipbox.top && ptDrag.x <= clipbox.right && ptDrag.y <= clipbox.bottom;
         intoolbox = ptDrag.x >= toolbox.left && ptDrag.y >= toolbox.top && ptDrag.x <= toolbox.right && ptDrag.y <= toolbox.bottom;

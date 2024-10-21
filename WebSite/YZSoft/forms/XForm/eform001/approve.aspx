@@ -35,10 +35,23 @@
         hidSBuisnessTripDate.XDataBind = hidSBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.XDataBind = hidEBuisnessTripDate.GetBPMBindingString(masterTable);
         hidEBuisnessTripDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEBuisnessTripDate.XDataBind);
+
         #endregion
+        var formData = GetFormData<Form001Data>();
+        var FormUrl = formData.FRM001.FormUrl;
+        var AttachList = formData.FRM001.AttachList;
+        if (string.IsNullOrEmpty(FormUrl))
+        {
+            XHyperLink1.Visible = false;
+        }
+        else
+        {
+            XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
+            XHyperLink1.Text = AttachList;
+            XHyperLink1.Visible = true;
+        }
 
     }
-
     /// <summary>
     /// 初始化多語系
     /// </summary>
@@ -65,7 +78,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform001.js?20230927001"></script>
+    <script src="../../scripts/eForm/eform001.js?20240806001"></script>
 </head>
     
 <body>
@@ -78,7 +91,19 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
-
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm001_attachApprove", "出差申請表")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row ContentB">  
+                                <div class="col-12">
+                                    <aspxform:XHyperLink ID="XHyperLink1" runat="server" Target="_blank"  CssClass="left-align-link"></aspxform:XHyperLink>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row TBborder" >
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm001_TripDate", "出差期間")%>

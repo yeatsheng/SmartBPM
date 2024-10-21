@@ -16,17 +16,19 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using BPM.Client;
 using YZSoft.Web.DAL;
+using MFA;
 
 public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
 {
+    private string Secret = "";
     protected void Page_Load(object sender, EventArgs e)
     {
         HttpContext context = this.Context;
         YZRequest request = new YZRequest(context);
-        string method = request.GetString("method",request.GetString("action", "Default"));
+        string method = request.GetString("method", request.GetString("action", "Default"));
 
         Type type = this.GetType();
-        System.Reflection.MethodInfo methodcall = type.GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new Type[] {}, null);
+        System.Reflection.MethodInfo methodcall = type.GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new Type[] { }, null);
         if (methodcall == null)
         {
             this.Default();
@@ -44,6 +46,8 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
 
         this._btnLogin.InnerHtml = Resources.YZStrings.Aspx_Login_BtnLogin;
         this._btnLoginNT.InnerHtml = Resources.YZStrings.Aspx_Login_BtnNTLogin;
+        //this.ValidateBtn.InnerHtml = Resources.YZStrings.Aspx_Login_BtnValidate;
+        //this.CancelBtn.InnerHtml = Resources.YZStrings.Aspx_Login_BtnCancel;
 
         //copyright行的多語言
         //this._copyright.InnerHtml = Resources.YZStrings.Aspx_login_Copyright;
@@ -101,8 +105,8 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
     public void Login()
     {
         YZRequest request = new YZRequest(this.Context);
-        string uid = request.GetString("uid",null);
-        string pwd = request.GetString("uep",null);
+        string uid = request.GetString("uid", null);
+        string pwd = request.GetString("uep", null);
         string keystore = request.GetString("keystore", null);
 
         JObject rv = new JObject();
@@ -133,11 +137,32 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
 
                 if (BPMConnection.Authenticate(YZAuthHelper.BPMServerName, YZAuthHelper.BPMServerPort, uid, pwd, out realAccount, out token))
                 {
-                    YZAuthHelper.SetAuthCookie(realAccount, token);
-                    YZAuthHelper.ClearLogoutFlag();
+                    if (YZMFAHelper.CheckMFAEnable(uid))
+                    {
+                        Secret = YZMFAHelper.GetMFASecret(uid);
+                        if (string.IsNullOrEmpty(Secret))
+                        {
+                            System.Drawing.Image image = Authenticator.GetMFAQRCode(uid, "SmartBPM", ref Secret);
+                            Authenticator.GetMFAQRCode(uid, "SmartBPM", ref Secret);
+                            rv["MFASecret"] = Secret;
+                        }
+                        else
+                        {
+                            rv["MFASecret"] = "";
+                        }
+                        rv[YZJsonProperty.success] = true;
+                        rv["NeedMFA"] = true;
+                        rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+                    }
+                    else
+                    {
+                        YZAuthHelper.SetAuthCookie(realAccount, token);
+                        YZAuthHelper.ClearLogoutFlag();
 
-                    rv[YZJsonProperty.success] = true;
-                    rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+                        rv["NeedMFA"] = false;
+                        rv[YZJsonProperty.success] = true;
+                        rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+                    }
                 }
                 else
                 {
@@ -167,11 +192,58 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
 
         try
         {
-            if (this.NTLoginInternal())
+            string account = this.Request.ServerVariables["LOGON_USER"];
+            bool isAuthenticated = YZAuthHelper.IsAuthenticated;
+            string loginUserAccount = YZAuthHelper.LoginUserAccount;
+
+            if (!String.IsNullOrEmpty(account))
             {
-                rv[YZJsonProperty.success] = true;
-                rv["text"] = Resources.YZStrings.Aspx_Login_Success;
+                using (BPMConnection cn = new BPMConnection())
+                {
+                    cn.WebOpenAnonymous();
+                    string regularAccount = null;
+                    if (BPM.Client.User.IsAccountExist(cn, account, ref regularAccount) &&
+                        String.Compare(YZAuthHelper.BPMLogoutLastAccount, regularAccount, true) != 0)
+                    {
+                        if (YZMFAHelper.CheckMFAEnable(account))
+                        {
+                            Secret = YZMFAHelper.GetMFASecret(account);
+                            if (string.IsNullOrEmpty(Secret))
+                            {
+                                System.Drawing.Image image = Authenticator.GetMFAQRCode(account, "SmartBPM", ref Secret);
+                                Authenticator.GetMFAQRCode(account, "SmartBPM", ref Secret);
+                                rv["MFASecret"] = Secret;
+                            }
+                            else
+                            {
+                                rv["MFASecret"] = "";
+                            }
+                            rv[YZJsonProperty.success] = true;
+                            rv["account"] = account;
+                            rv["NeedMFA"] = true;
+                            rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+                        }
+                        else
+                        {
+                            YZAuthHelper.SetAuthCookie(regularAccount);
+                            YZAuthHelper.ClearLogoutFlag();
+
+                            rv["NeedMFA"] = false;
+                            rv[YZJsonProperty.success] = true;
+                            rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+                        }
+                    }
+                    else
+                    {
+                        YZAuthHelper.ClearLogoutFlag();
+                    }
+                }
             }
+            //if (this.NTLoginInternal())
+            //{
+            //    rv[YZJsonProperty.success] = true;
+            //    rv["text"] = Resources.YZStrings.Aspx_Login_Success;
+            //}
         }
         catch (Exception exp)
         {
@@ -182,7 +254,7 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
         if (rv["success"] != null)
         {
             this.Response.Clear();
-            this.Response.Write(rv.ToString(Formatting.Indented,YZJsonHelper.Converters));
+            this.Response.Write(rv.ToString(Formatting.Indented, YZJsonHelper.Converters));
             this.Response.End();
         }
         else
@@ -338,5 +410,49 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
         }
 
         return false;
+    }
+
+    public void MFAValidate()
+    {
+        YZRequest request = new YZRequest(this.Context);
+        string uid = request.GetString("uid", null);
+        string ValidateCode = request.GetString("ValidateCode", null);
+        string MFASecret = request.GetString("MFASecret", null);
+
+        JObject rv = new JObject();
+
+
+        try
+        {
+            if (string.IsNullOrEmpty(MFASecret))
+                MFASecret = YZMFAHelper.GetMFASecret(uid);
+            else
+                YZMFAHelper.UpdateUserMFASecret(uid, MFASecret);
+
+            if (MFA.Authenticator.MFAValidate(uid, ValidateCode, "SmartBPM", MFASecret))
+            {
+                YZAuthHelper.SetAuthCookie(uid);
+                YZAuthHelper.ClearLogoutFlag();
+                rv[YZJsonProperty.success] = true;
+                rv["errorMessage"] = Resources.YZStrings.Aspx_Login_Success;
+            }
+            else
+            {
+                rv[YZJsonProperty.success] = false;
+                rv["errorMessage"] = "驗證碼錯誤，請重新輸入";
+            }
+        }
+        catch (Exception exp)
+        {
+            YZEventLog log = new YZEventLog();
+            log.WriteEntry(exp);
+
+            rv[YZJsonProperty.success] = false;
+            rv["errorMessage"] = exp.Message;
+        }
+
+        this.Response.Clear();
+        this.Response.Write(rv.ToString(Formatting.Indented, YZJsonHelper.Converters));
+        this.Response.End();
     }
 }

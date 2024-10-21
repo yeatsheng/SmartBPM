@@ -393,7 +393,7 @@ Ext.define('YZSoft.report.chart.CartesianChart', {
         Ext.merge(cfg, config);
         me.callParent([cfg]);
 
-        //bug修正，畫面scroll鼠標移出窗體時出現很多殘留的tooltip
+        //bug修正，畫面scroll滑鼠移出窗體時出現很多殘留的tooltip
         me.addElementListener({
             mouseout: function () {
                 var interactions = me.getInteractions();

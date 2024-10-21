@@ -50,12 +50,12 @@ public class FRM031Service
         
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, deptno, empno);
 
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, empno);
-        //只簽核（申請人的直屬主管為集董）
-        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
-        }
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        //var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, empno);
+        //if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        //}
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
@@ -76,12 +76,12 @@ public class FRM031Service
         }
         nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-        var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        //只簽核（申請人的直屬主管為集董）
-        if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
-        }
+        //直屬主管非集董但簽核歷程有集董，則移除集董
+        //var directLeader = _procSrv.GetLeaderFromEmployee(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        //if (!directLeader.Equals(groupChairman) && nextUsers.Contains(groupChairman))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(x => x != groupChairman));
+        //}
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
@@ -357,13 +357,13 @@ public class FRM031Service
     /// 取得新的日報工作計畫序號
     /// </summary>
     /// <returns>工作計畫序號資料</returns>
-    public string GetPlanNo()
+    public decimal GetPlanNo()
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
             var sql = string.Format(@"select seq_tjp_master.nextval as next from dual");
             var result = ee.ExecuteScalar(sql);
-            return result != null ? result.ToString() : string.Empty;
+            return result != null ? Convert.ToDecimal(result) : 0;
         }
     }
     /// <summary>
@@ -373,7 +373,7 @@ public class FRM031Service
     /// <returns>接案人資訊</returns>
     public IEnumerable<EmpnoData> GetReceiveEmpNoData(string empno)
     {        
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"select cocode,deptno,empno,empnamec from dcd003$master where empno= :empno and cocode= 'A' 
 		              and quitdate is null and estatus<> '3'");
@@ -432,7 +432,7 @@ public class FRM031Service
                 plan_desc_c = formData.FRM031.RequireList,
                 plan_date1 = DateTime.Now.ToString("yyyyMMdd"),
                 plan_date2 = plan_date2,
-                sopno = "50",
+                sopno = 50,
                 plan_sub = GetXMLPlan(),
                 xuser = "SYSTEM",
                 xdate = DateTime.Now.ToString("yyyyMMdd"),
@@ -447,8 +447,8 @@ public class FRM031Service
                 pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
                 plan_sub_1 = "",
                 plan_sub_2 = "",
-                NO = "1",
-                PLAN_HR = "0",
+                NO = 1,
+                PLAN_HR = 0,
                 WORK_SDATE = "",
                 WORK_EDATE = "",
                 WORK_ID = workid,
@@ -472,7 +472,7 @@ public class FRM031Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser,string planno,decimal workid)
+    public bool InsertPlanParter(Form031Data formData, UserInfoModel loginUser, decimal planno,decimal workid)
     {
         var receiveempno = formData.FRM031.ReceiveEmpNo;
         string[] sArray = receiveempno.Split(';');
@@ -519,7 +519,7 @@ public class FRM031Service
     /// 插入工作計畫明細資料表
     /// </summary>
     /// <returns></returns> 
-    public bool InsertPlanDetail(string planno, decimal workid)
+    public bool InsertPlanDetail(decimal planno, decimal workid)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.MYRPTConnString))
         {
@@ -531,7 +531,7 @@ public class FRM031Service
                 ee.Execute(sql, new
                 {
                     PLANNO = planno,
-                    SOPNO = "50",
+                    SOPNO = 50,
                     SOP_CODE = d1.NAME,
                     WORK_ID= workid
                 });

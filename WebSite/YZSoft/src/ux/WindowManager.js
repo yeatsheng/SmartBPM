@@ -16,7 +16,7 @@ Ext.define('YZSoft.src.ux.WindowManager', {
         dlgParams.push('menubar=' + (config.menubar || 'no')); //功能表欄是否可見 
         dlgParams.push('toolbar=' + (config.toolbar || 'no')); //窗口工具欄是否可見
         dlgParams.push('location=' + (config.location || 'yes')); //位置欄是否可見
-        dlgParams.push('status=' + (config.status || 'yes')); //窗口被激活後是否浮在其它窗口之上
+        dlgParams.push('status=' + (config.status || 'yes')); //窗口被啟用後是否浮在其它窗口之上
         dlgParams.push('resizable=' + (config.resizable || 'yes')); //窗口大小是否可調整
         dlgParams.push('scrollbars=' + (config.scrollbars || 'yes')); //窗口是否可有滾動欄
         dlgParams.push('top=' + (config.top || 100)); //窗口距屏幕左邊界的像素長度
@@ -26,7 +26,7 @@ Ext.define('YZSoft.src.ux.WindowManager', {
         dlgParams.push('alwaysRaised=' + (config.alwaysRaised || 'yes')); //指定窗口懸浮在所有窗口之上
         dlgParams.push('depended=' + (config.depended || 'yes')); //是否和父窗口同時關閉
         dlgParams.push('titlebar=' + (config.titlebar || 'no')); //窗口題目欄是否可見
-        dlgParams.push('z-look=' + 'yes'); //窗口被激活後是否浮在其它窗口之上
+        dlgParams.push('z-look=' + 'yes'); //窗口被啟用後是否浮在其它窗口之上
 
         //無模式對話框
         var dialogArguments = {

@@ -38,7 +38,9 @@ public class SelectCoSignService
 
             foreach (var empno in empnos)
             {
-                result.Add(data.FirstOrDefault(x => x.empno == empno));
+                var matchEmpno = data.FirstOrDefault(x => x.empno == empno);
+                if(matchEmpno == null) continue;
+                result.Add(matchEmpno);
             }
         }
 
@@ -48,8 +50,8 @@ public class SelectCoSignService
     private string GetCoSignSQL(string cocode, List<string> filterEmpnos = null)
     {
         var settings = GetSettingData(cocode);
-        var excludeEmpnos = settings.Select(x => string.Format("'{0}'", x.EmpNoExclude)).ToList();
-        var includeEmpnos = settings.Select(x => string.Format("'{0}'", x.EmpNoInclude)).ToList();
+        var excludeEmpnos = settings.Where(x=> !string.IsNullOrEmpty(x.EmpNoExclude)).Select(x => string.Format("'{0}'", x.EmpNoExclude)).ToList();
+        var includeEmpnos = settings.Where(x => !string.IsNullOrEmpty(x.EmpNoInclude)).Select(x => string.Format("'{0}'", x.EmpNoInclude)).ToList();
         var excludeSQL = excludeEmpnos.Any() ? string.Format("where empno not in ({0})", string.Join(",", excludeEmpnos)) : "where 1=1";
         var includeSQL = includeEmpnos.Any() ? string.Format("where empno in ({0})", string.Join(",", includeEmpnos)) : "where 1<>1";
 

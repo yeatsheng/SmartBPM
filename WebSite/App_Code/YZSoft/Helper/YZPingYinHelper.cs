@@ -5,7 +5,7 @@ using System.Collections;
 using Microsoft.International.Converters.PinYinConverter;
 
 /// <summary>
-/// 讀取漢字的拼音
+/// 讀取中文字的拼音
 /// </summary>
 static public class YZPinYinHelper
 {
@@ -152,9 +152,9 @@ static public class YZPinYinHelper
     #endregion
 
     /// <summary> 
-    /// 漢字轉化為拼音
+    /// 中文字轉化為拼音
     /// </summary> 
-    /// <param name="str">漢字</param> 
+    /// <param name="str">中文字</param> 
     /// <returns>全拼</returns> 
     public static string GetPinyin(string str)
     {
@@ -176,9 +176,9 @@ static public class YZPinYinHelper
     }
 
     /// <summary> 
-    /// 漢字轉化為拼音首字母
+    /// 中文字轉化為拼音首字母
     /// </summary> 
-    /// <param name="str">漢字</param> 
+    /// <param name="str">中文字</param> 
     /// <returns>首字母</returns> 
     public static string GetShortPinyin(string str)
     {
@@ -206,9 +206,9 @@ static public class YZPinYinHelper
 
 
     /// <summary>
-    /// 讀取漢字的拼音，如果輸入的是英文字符將原樣輸出，中文標點符號將被忽略
+    /// 讀取中文字的拼音，如果輸入的是英文字符將原樣輸出，中文標點符號將被忽略
     /// </summary>
-    /// <param name="chineseChars">漢字文字</param>
+    /// <param name="chineseChars">中文字文字</param>
     /// <returns>拼音</returns>
     //static public string GetPinyin(string chineseChars)
     //{
@@ -233,9 +233,9 @@ static public class YZPinYinHelper
     //}
 
     /// <summary>
-    /// 讀取漢字拼音的簡寫，即每一個漢字的拼音的首字母組成的串，如果輸入的是英文字符將原樣輸出，中文標點符號將被忽略
+    /// 讀取中文字拼音的簡寫，即每一個中文字的拼音的首字母組成的串，如果輸入的是英文字符將原樣輸出，中文標點符號將被忽略
     /// </summary>
-    /// <param name="chineseChars">漢字文字</param>
+    /// <param name="chineseChars">中文字文字</param>
     /// <returns>拼音簡寫</returns>
     //static public string GetShortPinyin(string chineseChars)
     //{

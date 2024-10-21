@@ -558,7 +558,7 @@ public class FRM010Service
         {
             var sql = string.Format(@"
                         select TOP 1* from (
-                                 SELECT TOP 1 FRM106.FormInstID,SDateTime FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON 
+                                 SELECT  FRM106.FormInstID,SDateTime FROM FRM106,BPMDB.dbo.BPMInstTasks,TOPCO_BPM.dbo.APP_EFORM_COMMON 
                                  WHERE 1=1 
                                  AND FRM106.TaskID=BPMInstTasks.TaskID 
                                  AND FRM106.TaskID=APP_EFORM_COMMON.TaskID 
@@ -566,7 +566,7 @@ public class FRM010Service
                                  AND FRM106.CoCode='{0}' 
                                  AND FRM106.ContractCode='{2}'
                                  union all
-                         SELECT TOP 1 FORMINSTID,SDateTime FROM TOPCO_EFORM.dbo.FRM106 
+                         SELECT  FORMINSTID,SDateTime FROM TOPCO_EFORM.dbo.FRM106 
                                  WHERE Status='FILED' AND CoCode='{0}' AND ContractCode='{2}'
                                   )a
                              where 1=1

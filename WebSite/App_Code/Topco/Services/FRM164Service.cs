@@ -89,7 +89,7 @@ public class FRM164Service
                             select * from BPM
                             union
                             select * from K2
-                            order by FormInstID desc
+                            order by FormInstID desc,ApplyEmpNo desc
                             ");
             dt = ee.ExecuteDataTable(sql,sqlParams);
         }

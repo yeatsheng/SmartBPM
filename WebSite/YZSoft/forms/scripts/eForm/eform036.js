@@ -2169,6 +2169,11 @@ function CheckIsSignUsers() {
     var rows = agent.FormTablesByName['FRM036_D1'].Rows;
     var tid = TOPCO.getUrlParams().tid;
     if (tid === undefined) return;
+    var isFromBackEnd = window.parent.location.href.indexOf('.aspx') < 0
+    if (isFromBackEnd === true) {
+        $('#tableD1').removeClass('d-none');
+        return;
+    }
     var postData = { taskid: tid };
     TOPCO.showLoading();
     //撈取簽核歷程資料
@@ -2208,8 +2213,9 @@ function CheckIsSignUsers() {
                                     if (docseq.indexOf($('#tableD1').find('tr #hidDocSeq:eq(' + i + ') input').val()) != -1) {
                                         $('#tableD1').find('tr #hidDocSeq:eq(' + i + ')').parent().parent().parent().parent().addClass('d-none');
                                     }
-                                }                               
+                                }
                             }
+
                         }
                     }
                 });
