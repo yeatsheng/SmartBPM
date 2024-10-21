@@ -20,21 +20,6 @@ public class FRM218Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
-    static ConnStringEnum GetConnStringEnumByCocode(string cocode)
-    {
-        if (cocode == "T")
-        {
-            return ConnStringEnum.SHDBConnString;
-        }
-        else if (cocode == "A01")
-        {
-            return ConnStringEnum.SJDBConnString;
-        }
-        else
-        {
-            return ConnStringEnum.TPDBConnString;
-        }
-    }
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -245,11 +230,11 @@ ORDER BY SORTNO
     {
         var sql = string.Format(@"
                     select deptabbv
-                    from dcd002$master d002
+                    from dcd002
                     where status='1' and deptno='{0}' and cocode='{1}'
                 ", deptno, cocode);
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var result = ee.ExecuteScalar(sql);
 
