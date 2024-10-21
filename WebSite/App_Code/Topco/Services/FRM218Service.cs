@@ -7,7 +7,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 
 /// <summary>
-/// FRM094Service 的摘要描述
+/// FRM218Service 的摘要描述
 /// </summary>
 public class FRM218Service
 {
@@ -19,6 +19,21 @@ public class FRM218Service
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+    }
+    static ConnStringEnum GetConnStringEnumByCocode(string cocode)
+    {
+        if (cocode == "T")
+        {
+            return ConnStringEnum.SHDBConnString;
+        }
+        else if (cocode == "A01")
+        {
+            return ConnStringEnum.SJDBConnString;
+        }
+        else
+        {
+            return ConnStringEnum.TPDBConnString;
+        }
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -128,19 +143,44 @@ ORDER BY SORTNO
     {
         var sql = string.Format(@"
     SELECT m1.deptno, m1.deptabbv, m2.empno, m2.empnamec
-FROM dcd002$master m1
-JOIN dcd003$master m2 ON m1.deptno = m2.deptno
-WHERE m1.cocode = '{0}' AND m1.status = '1'
-    AND m2.cocode = '{0}' AND m2.estatus <> '3' 
-    AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
-    ORDER BY m1.deptno
-", cocode);
+    FROM dcd002 m1
+    JOIN dcd003 m2 ON m1.deptno = m2.deptno
+    WHERE m1.cocode = '{0}' 
+      AND m1.status = '1'
+      AND m2.cocode = '{0}' 
+      AND (m2.estatus <> '3' 
+           OR (m2.estatus = '3' AND m2.hiredate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -1)), 'yyyyMMdd'))
+          )
+      AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    ORDER BY m1.deptno, m2.empno
+    ", cocode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(cocode)))
         {
             return ee.ExecuteDataTable(sql);
         }
     }
+
+
+
+    //    public DataTable GetExcludeDeptData(string cocode)
+    //    {
+    //        var sql = string.Format(@"
+    //    SELECT m1.deptno, m1.deptabbv, m2.empno, m2.empnamec
+    //FROM dcd002$master m1
+    //JOIN dcd003$master m2 ON m1.deptno = m2.deptno
+    //WHERE m1.cocode = '{0}' AND m1.status = '1'
+    //    AND m2.cocode = '{0}' AND m2.estatus <> '3' 
+    //    AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
+    //    ORDER BY m1.deptno
+    //", cocode);
+
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        {
+    //            return ee.ExecuteDataTable(sql);
+    //        }
+    //    }
     /// <summary>
     /// 取得排除部門的選項資料
     /// </summary>
