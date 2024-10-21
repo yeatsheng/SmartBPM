@@ -1,0 +1,333 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<script runat="server">
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+         var masterTable = "FRM130";
+         var srv = new FRM130Service(_dbSrv);
+         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
+        rdoArea1.Text = PageLangs.Get("eform095_ApplyType1", "國內");
+        rdoArea2.Text = PageLangs.Get("eform095_ApplyType2", "國外");
+        lblClassNameTitle.Text = PageLangs.Get("eform130_Desc", "課程名稱");
+        lblUnitTitle.Text = PageLangs.Get("eform130_Desc", "主辦單位");
+        lblAreaTitle.Text = PageLangs.Get("eform130_Desc", "受訓地點");
+        lblAreaDescTitle.Text = PageLangs.Get("eform130_Desc", "受訓地點說明");
+        lblClassDateTitle.Text = PageLangs.Get("eform130_Desc", "上課日期");
+        lblClassTimeTitle.Text = PageLangs.Get("eform130_Desc", "上課時間");
+        lblClassTimeNumberTitle.Text = PageLangs.Get("eform130_Desc", "上課時數");
+        lblTeacherTitle.Text = PageLangs.Get("eform130_Desc", "講師姓名");
+        lblClassEmpnoTitle.Text = PageLangs.Get("eform130_Desc", "受訓學員名單");
+        lblTotalEmpnoTitle.Text = PageLangs.Get("eform130_Desc", "受訓總人數");
+        lblClassAmtTitle.Text = PageLangs.Get("eform130_Desc", "預計訓練總費用");
+        lblSubsidyTitle.Text = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
+        lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");   
+
+        btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
+        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別"); 
+        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號"); 
+        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名"); 
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號"); 
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱"); 
+
+
+        lblEmpnoNote.InnerText = PageLangs.Get("eform130_Desc", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
+        lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
+        lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
+        lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
+        lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.依據教育訓練程序書之規定： ");
+        lblDeferNote3_1.InnerText = PageLangs.Get("eform130_DeferNote3_1", "(1)受訓後三個月內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用。");
+        lblDeferNote3_2.InnerText = PageLangs.Get("eform130_DeferNote3_2", "(2)受訓後半年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用之二分之一。");
+        lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
+        lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
+
+
+        txt2STimeH.Items.Add(new ListItem("",""));
+        txt2ETimeH.Items.Add(new ListItem("",""));
+        txt2STimeM.Items.Add(new ListItem("",""));
+        txt2ETimeM.Items.Add(new ListItem("",""));
+        for(int i = 0; i < 24; i++)
+        {
+            txt2STimeH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+            txt2ETimeH.Items.Add(new ListItem(i.ToString("00"),i.ToString()));
+        }
+        for(int i = 0; i < 12; i++)
+        {
+            txt2STimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
+            txt2ETimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
+        }
+        UserBind(srv);
+    }
+    /// <summary>
+    /// 受訓學員名單資料繫結
+    /// </summary>
+    private void UserBind(FRM130Service srv)
+    {
+        atcUserTemp.DataSource = srv.GetUser();
+        atcUserTemp.DataBind();
+    }
+
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220713001">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/eform130.js?20240613338"></script>
+    <style>
+    .w-10 {
+            width: 11.6% !important;
+          }
+</style>
+</head>
+<body>
+    <form runat="server">
+        <div class="bpm-form" runat="server">
+            <HEADER class="header">
+                <uc3:uceFormHeader id="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </HEADER>
+            <SECTION class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
+                    <!-- 各表單內容 -->
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblClassNameTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                          <aspxform:XTextBox ID="txtClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblUnitTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                             <aspxform:XLabel ID="lblAreaTitle" runat="server"></aspxform:XLabel>
+                           
+                        </div>
+                        <div class="col-4 ContentB BrText AlignL">
+                            <div class="col-12 tr-box">
+                              <aspxform:XRadioButton ID="rdoArea1" runat="server" />
+                                &nbsp;
+                             
+                              <aspxform:XRadioButton ID="rdoArea2" runat="server" />
+                             </div>   
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblAreaDescTitle" runat="server"></aspxform:XLabel>
+
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="XTextBox5" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblClassDateTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                             <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                              <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
+                             <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                          
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblClassTimeTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB align-middle">
+                              <aspxform:XDropDownList ID="txt2STimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2STimeM" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2ETimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel3" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2ETimeM" runat="server" CssClass="w-10"/>
+
+                             <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                                <aspxform:XLabel ID="lblClassTimeNumberTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="XTextBox6" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblTeacherTitle" runat="server"></aspxform:XLabel>
+                         
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="XTextBox7" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <aspxform:XLabel ID="lblClassEmpnoTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentB BrText">
+                            <div class="w100-btn">
+
+                                <cc1:AutoComplete ID="atcUserTemp" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}" >
+                                     <Columns>
+                                         <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Title="工號" Width="100px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Title="中文姓名" Width="120px" />
+                                         <cc1:AutoCompleteColumn BaseFieldName="empnamee" HorizontalAlign="Center" Title="英文姓名" Width="120px" />
+                                     </Columns>
+                                 </cc1:AutoComplete>
+
+                                &nbsp;
+                                <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
+                            </div>
+                            <p class="TableText font-red" runat="server" id="lblEmpnoNote"></p>
+                            <br />
+                            <div>
+                                <table id="usagerTable" class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>&nbsp;</th>
+                                            <th runat="server" id="lblcocodeTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                            <th runat="server" id="lblempnoTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                            <th runat="server" id="lblempnamecTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                            <th runat="server" id="lbldeptnoTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                            <th runat="server" id="lbldeptabbvTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <aspxform:XLabel ID="lblTotalEmpnoTitle" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="XLabel1" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                              <aspxform:XLabel ID="lblClassAmtTitle" runat="server"></aspxform:XLabel>
+                          
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                             <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                             <aspxform:XLabel ID="lblSubsidyTitle" runat="server"></aspxform:XLabel>
+                           
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="XLabel8" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                    <div class="justify-content-start">
+                            <h2 class="SubTitle" id="lblDeferNote" runat="server"/>
+                            <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote1" runat="server" style="margin-left: 14px;"/>                        
+                            </p>
+                            <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote2" runat="server" style="margin-left: 14px;"/>                      
+                            </p>                         
+                            <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote3" runat="server" style="margin-left: 14px;"/>                         
+                            </p>
+                             <p class="ListText font-red" runat="server">
+                                 <label id="lblDeferNote3_1" runat="server" style="margin-left: 25px;" />
+                             </p>
+                             <p class="ListText font-red" runat="server">
+                                 <label id="lblDeferNote3_2" runat="server" style="margin-left: 25px;" />
+                             </p>
+                            <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote4" runat="server" style="margin-left: 14px;"/>                                                           
+                            </p>
+                            <p class="ListText font-red" runat="server">                            
+                                     <label id="lblDeferNote5" runat="server" style="margin-left: 14px;"/>                                                           
+                            </p>
+                    </div>
+                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
+                    </div>
+                </div>
+            </SECTION>
+            <FOOTER>
+            </FOOTER>
+            <div>
+            </div>
+        </div>
+        <uc3:loading id="ucLoading" runat="server"></uc3:loading>
+        <script type="text/javascript">
+		TOPCO.FnBeforeDraft = function (data) {
+			//暫存前事件
+            return applyDoTransaction(data);
+		}
+
+		TOPCO.FnBeforeSubmit = function (data) {
+			//送件前事件
+            return applyDoTransaction(data);
+		}
+		
+		TOPCO.FnsReady.push(function () {
+			//表單載入後事件
+            ApplyShowUI();
+            TOPCO.lockRejectForm();
+        });
+        </script>
+    </form>
+</body>
+</html>
