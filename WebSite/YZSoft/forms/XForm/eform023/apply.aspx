@@ -127,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241018002"></script>
+    <script src="../../scripts/eForm/eform023.js?20241021003"></script>
 
 </head>
 <body>
@@ -223,7 +223,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-25">
-                                    <aspxform:XDropDownList ID="ddlOldSealUsage" runat="server" ClientIDMode="Static">
+                                    <aspxform:XDropDownList ID="ddlOldSealUsage" runat="server" >
                                 <asp:ListItem Value="0" Text="註銷"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="保留"></asp:ListItem>
                             </aspxform:XDropDownList>

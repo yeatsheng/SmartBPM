@@ -177,10 +177,25 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             $("#OldSealUsage_div").show();//舊印章處理方式
             document.getElementById('ddlSealDepartment').value = "行政（台北）";//無效
             document.getElementById('ddlOldSealUsage').value = "註銷";//無效
-
+            //var ddlOldSealUsage = $('#<%= ddlOldSealUsage.ClientID %>');
 
 
             $('#ddlSealDepartment input').attr('disabled', true);
+
+
+            var val1122 = document.getElementById("ext-element-22").value;
+            var test11 = "台北123";
+            // 設定選項顯示為"行政（台北）"
+            document.getElementById("ext-element-22").value = test11;
+            document.getElementById("txtApplyReason").value = test11;
+            $('#ddlSealDepartment input').attr('disabled', false);
+            document.getElementById('ddlSealDepartment_Text').value = test11;
+            document.getElementById('ddlSealDepartment_txt_Value').value = test11;
+
+
+            // 讓 select 保持 disabled（不可選擇）
+            document.getElementById("ddlSealDepartment").disabled = true;
+
         }
         else {
             $("#OldKeeper_div").hide();
@@ -224,9 +239,16 @@ function KeeperValueChange(val, e, target) {//印鑑類別
             
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
-            document.getElementById('ddlSealDepartment').value = "行政（台北）";
 
-            $('#ddlSealDepartment input').attr('disabled', true);
+            //$('#ddlSealDepartment input').attr('disabled', true);
+            //$('#ddlSealDepartment select').val("行政（台北）");
+
+
+            // 設定選項顯示為"行政（台北）"
+            document.getElementById("ddlSealDepartment").value = "行政（台北）";
+
+            // 讓 select 保持 disabled（不可選擇）
+            document.getElementById("ddlSealDepartment").disabled = true;
 
         }
     }
@@ -242,8 +264,8 @@ function KeeperValueChange(val, e, target) {//印鑑類別
 
     }
 
-        $(target).find('input').val($(target).parent().find('select option:selected').text());
-        return true;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }
 
 
