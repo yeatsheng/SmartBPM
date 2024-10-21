@@ -156,7 +156,7 @@ ORDER BY SORTNO
     ORDER BY m1.deptno, m2.empno
     ", cocode);
 
-        using (var ee = _dbSrv.CreateExecutionEngine(GetConnStringEnumByCocode(cocode)))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString,cocode))
         {
             return ee.ExecuteDataTable(sql);
         }
