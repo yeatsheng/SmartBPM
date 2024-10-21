@@ -187,14 +187,29 @@ ORDER BY SORTNO
 
     public string GetRemitEmpName(string empno, string cocode)//撈姓名
     {
+        //        var sql = string.Format(@"
+        //    SELECT empnamec
+        //    FROM d003
+        //    WHERE estatus <> '3' 
+        //        AND (quitdate IS NULL OR TO_DATE(quitdate, 'YYYYMMDD') >= ADD_MONTHS(SYSDATE, -2))
+        //        AND empno = '{0}' 
+        //        AND cocode = '{1}'
+        //", empno, cocode);
+
+
         var sql = string.Format(@"
-    SELECT empnamec
-    FROM d003
-    WHERE estatus <> '3' 
-        AND (quitdate IS NULL OR TO_DATE(quitdate, 'YYYYMMDD') >= ADD_MONTHS(SYSDATE, -2))
-        AND empno = '{0}' 
-        AND cocode = '{1}'
-", empno, cocode);
+        SELECT m2.empnamec
+        FROM dcd002 m1
+        JOIN dcd003 m2 ON m1.deptno = m2.deptno
+        WHERE m1.status = '1' 
+          AND m1.cocode = '{0}'
+          AND m2.cocode = '{0}'
+          AND m2.empno = '{1}'
+          AND (m2.estatus <> '3' 
+               OR (m2.estatus = '3' AND m2.hiredate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -1)), 'yyyyMMdd'))
+              )
+          AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
+    ", cocode, empno);
 
         //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
