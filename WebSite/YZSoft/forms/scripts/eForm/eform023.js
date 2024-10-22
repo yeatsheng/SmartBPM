@@ -165,7 +165,6 @@ function ShowKeeperTable() {
 function ApplyScriptValueChange(val, e, target) {//申請原因
     //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
-
     //取得印鑑類別選擇
     var selectedValue = document.getElementById("ext-element-15").value;
     var selectElement = document.getElementById("ext-element-15");
@@ -175,22 +174,34 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         if (selectedValue == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
-            document.getElementById('ddlSealDepartment').value = "行政（台北）";//無效
-            document.getElementById('ddlOldSealUsage').value = "註銷";//無效
+            // 找到下拉選單 (select 元素) 並設置值
+            var selectElement = document.getElementById('ext-element-21');
+            selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
+            document.getElementById('ext-element-21').disabled = true;
+            // 找到隱藏的輸入框 (input 元素) 並設置值
+            var inputElement = document.getElementById('ext-element-22');
+            inputElement.value = '1';
+
+
+
+            // 設置註銷職務於 ddlOldSealUsage (select 元素)
+            var selectSealUsage = document.getElementById('ext-element-25');
+            selectSealUsage.value = '0'; // '0' 代表註銷
+
+            // 設置隱藏的職務名稱於 hidOldSealUsageName (input 元素)
+            var inputSealUsageName = document.getElementById('ext-element-26');
+            inputSealUsageName.value = '註銷';
+
+            //document.getElementById('ddlSealDepartment').value = "行政（台北）";//無效
+            //var selectElement21 = document.getElementById('ext-element-21');
+            //selectElement21.value = "註銷";
+            //document.getElementById('ext-element-25').value = "註銷";
+
+            //document.getElementById('ddlOldSealUsage').value = "註銷";//無效
             //var ddlOldSealUsage = $('#<%= ddlOldSealUsage.ClientID %>');
 
 
             $('#ddlSealDepartment input').attr('disabled', true);
-
-
-            var val1122 = document.getElementById("ext-element-22").value;
-            var test11 = "台北123";
-            // 設定選項顯示為"行政（台北）"
-            document.getElementById("ext-element-22").value = test11;
-            document.getElementById("txtApplyReason").value = test11;
-            $('#ddlSealDepartment input').attr('disabled', false);
-            document.getElementById('ddlSealDepartment_Text').value = test11;
-            document.getElementById('ddlSealDepartment_txt_Value').value = test11;
 
 
             // 讓 select 保持 disabled（不可選擇）
@@ -200,14 +211,16 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         else {
             $("#OldKeeper_div").hide();
             $("#OldSealUsage_div").hide();
+            document.getElementById('ext-element-21').disabled = false;;
         }
     }
     else if (val == "0") {
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
+        document.getElementById('ext-element-21').disabled = true;
     }
     else {
-
+        document.getElementById('ext-element-21').disabled = true;
     }
 
     
@@ -221,8 +234,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
 function KeeperValueChange(val, e, target) {//印鑑類別
     //印鑑類別選擇需重新撈取原保管人
-    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨
-    
+    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
 
     //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
     //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
@@ -245,15 +257,22 @@ function KeeperValueChange(val, e, target) {//印鑑類別
 
 
             // 設定選項顯示為"行政（台北）"
-            document.getElementById("ddlSealDepartment").value = "行政（台北）";
-
+            //document.getElementById("ddlSealDepartment").value = "行政（台北）";//無效
+            var selectElement = document.getElementById('ext-element-21');
+            selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
             // 讓 select 保持 disabled（不可選擇）
-            document.getElementById("ddlSealDepartment").disabled = true;
+            document.getElementById('ext-element-21').disabled = true;
+            //document.getElementById("ddlSealDepartment").disabled = true;
 
         }
     }
 
-    if (val === 'NotControl') {
+    if (val === 'Control') {
+        document.getElementById('ext-element-21').value = '行政（台北）';
+        document.getElementById('ext-element-21').disabled = true;
+        document.getElementById('ext-element-22').value = '1';
+
+    } else if (val === 'NotControl') {
 
         $("#OldKeeper_div").hide(); 
         $("#OldSealUsage_div").hide();
