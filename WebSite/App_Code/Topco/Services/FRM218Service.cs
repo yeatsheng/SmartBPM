@@ -147,25 +147,6 @@ ORDER BY SORTNO
         }
     }
 
-
-
-    //    public DataTable GetExcludeDeptData(string cocode)
-    //    {
-    //        var sql = string.Format(@"
-    //    SELECT m1.deptno, m1.deptabbv, m2.empno, m2.empnamec
-    //FROM dcd002$master m1
-    //JOIN dcd003$master m2 ON m1.deptno = m2.deptno
-    //WHERE m1.cocode = '{0}' AND m1.status = '1'
-    //    AND m2.cocode = '{0}' AND m2.estatus <> '3' 
-    //    AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
-    //    ORDER BY m1.deptno
-    //", cocode);
-
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-    //            return ee.ExecuteDataTable(sql);
-    //        }
-    //    }
     /// <summary>
     /// 取得排除部門的選項資料
     /// </summary>
@@ -187,15 +168,6 @@ ORDER BY SORTNO
 
     public string GetRemitEmpName(string empno, string cocode)//撈姓名
     {
-        //        var sql = string.Format(@"
-        //    SELECT empnamec
-        //    FROM d003
-        //    WHERE estatus <> '3' 
-        //        AND (quitdate IS NULL OR TO_DATE(quitdate, 'YYYYMMDD') >= ADD_MONTHS(SYSDATE, -2))
-        //        AND empno = '{0}' 
-        //        AND cocode = '{1}'
-        //", empno, cocode);
-
 
         var sql = string.Format(@"
         SELECT m2.empnamec
@@ -211,8 +183,6 @@ ORDER BY SORTNO
           AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
     ", cocode, empno);
 
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
-        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             //var result = ee.ExecuteScalar(sql);
@@ -233,8 +203,7 @@ ORDER BY SORTNO
             }
             catch (Exception ex)
             {
-                // 输出异常信息，以便调试
-                //Console.WriteLine($"Exception: {ex.Message}");
+
                 return null; // 或者返回适当的默认值
             }
 
@@ -273,31 +242,5 @@ ORDER BY SORTNO
             }
         }
     }
-
-    //public string GetRemitDept(string deptno, string cocode)
-    //{
-    //    var sql = string.Format(@"
-    //                select deptabbv
-    //                from dcd002
-    //                where status='1' and deptno='{0}' and cocode='{1}'
-    //            ", deptno, cocode);
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
-    //    {
-    //        var result = ee.ExecuteScalar(sql);
-
-    //        // 检查查询结果是否为null
-    //        if (result != null)
-    //        {
-    //            return result.ToString();
-    //        }
-    //        else
-    //        {
-    //            // 查询没有返回结果，可以返回一个默认值或者抛出异常，具体根据业务需求而定
-    //            // 这里示范返回空字符串
-    //            return "";
-    //        }
-    //    }
-    //}
 
 }
