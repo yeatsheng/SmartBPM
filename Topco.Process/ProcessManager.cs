@@ -1,8 +1,10 @@
 ﻿using BPM.Server;
 using BPM.Server.OAL;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Text;
 using System.Threading.Tasks;
 using Topco.DAL.Services.DB;
@@ -13,7 +15,6 @@ namespace Topco.Process
     public class ProcessManager
     {
         private static readonly IDbService _dbSrv = new DbAPService();
-
         #region 腳色相關
         /// <summary>
         /// 取得腳色成員資料
@@ -106,7 +107,6 @@ namespace Topco.Process
             }
         }
         #endregion
-
         /// <summary>
         /// 依照人員資料順序是否取得到下一位簽核人員
         /// </summary>
@@ -244,6 +244,31 @@ namespace Topco.Process
             items = items.Distinct().ToList();
 
             return totalCount != items.Count();
+        }
+        /// <summary>
+        /// 移除指定節點尚未簽核的資料
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="assignNodeName">指定的節點名稱</param>
+        public static void RemoveUnFinishProc(Context context, string assignNodeName)
+        {
+            if (context.Step.NodeName != assignNodeName) return;//當前非指定節點不處理
+
+            var sql = "DELETE BPMDB.dbo.BPMInstProcSteps WHERE taskid = @taskid and NodeName = @nodeName and StepID <> @stepid and FinishAt is null";
+            var sqlParams = new { taskid = context.Step.TaskID, nodeName = context.Step.NodeName, stepid = context.Step.StepID };
+            var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
+            try
+            {
+                using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+                {
+                    ee.Execute(sql, sqlParams);
+                }
+            }
+            catch (Exception ex)
+            {                
+                new APLogService().Log(LogLevel.Warning, $"{commDt.Rows[0]["Folio"]}({commDt.Rows[0]["FormInstID"]})移除指定節點尚未簽核的資料失敗:{JsonConvert.SerializeObject(sqlParams)}");
+                throw;
+            }
         }
     }
 }
