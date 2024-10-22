@@ -10,6 +10,7 @@ using System.Web;
 using System.Web.Caching;
 using System.Web.Security;
 using System.Xml;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
@@ -22,12 +23,14 @@ public class BPMService
     private readonly IBPMClientService _bpmClientSrv;
     private readonly IDbService _dbSrv;
     private readonly ILogService _logSrv;
+    private readonly IConfigService _configSrv;
 
     public BPMService()
     {
         _bpmClientSrv = new BPMClientService();
         _dbSrv = new DbService();
         _logSrv = new LogService();
+        _configSrv = new ConfigService();
     }
 
     public BPMService(IDbService dbSrv)
@@ -35,6 +38,7 @@ public class BPMService
         _bpmClientSrv = new BPMClientService();
         _dbSrv = dbSrv;
         _logSrv = new LogService();
+        _configSrv = new ConfigService();
     }
 
     /// <summary>
@@ -576,5 +580,29 @@ public class BPMService
             _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));
         }
         return false;
+    }
+    /// <summary>
+    /// 將關卡轉交給指定人員
+    /// </summary>
+    /// <param name="stepId">關卡編號</param>
+    /// <param name="funllName"></param>
+    public int Transfer(int stepId, string funllName = "")
+    {
+        if (string.IsNullOrEmpty(funllName))
+        {
+            using (var cn = _bpmClientSrv.GetConnection())
+            {
+                var member = cn.GetLoginUserPositions().FirstOrDefault();
+                if (member != null) funllName = member.FullName;
+            }
+        }
+
+        using (var cn = _bpmClientSrv.GetConnection(_configSrv.GetSetting("BPMServerName"), _configSrv.GetSetting("BPMServerUID"), _configSrv.GetSetting("BPMServerPWD"), _configSrv.GetSetting("BPMServerPort")))
+        {
+            BPMProcStep.Transfer(cn, stepId, funllName, "");
+            var nextStep = BPMProcStep.LoadNextSteps(cn, stepId).FirstOrDefault();
+
+            return nextStep.StepID;
+        }
     }
 }

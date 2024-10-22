@@ -69,16 +69,24 @@ public partial class Forms_Process : System.Web.UI.Page
         }
         try
         {
-            bool NeedConfirm = false;
+            #region 額外擴充
+            var tamSrv = new Topco.Utility.Service.Authentication.TAMService(Context);
+            new BPMService().SetLangPersistent(tamSrv.LoginUser.Language);//與EIP語系一致
+
+            if (tamSrv.GetClientBroswer().ToUpper().Contains("IE"))
+            {
+                Response.Redirect("Unsupported.aspx");
+                return;
+            }
+            #endregion
+
+            var hasCosignAgent = false;
             using (BPMConnection bcn = new BPMConnection())
             {
                 bcn.WebOpen();
-                string LoginAccount = YZAuthHelper.LoginUserAccount;
-                BPMProcStep step = BPMProcStep.Load(bcn, stepid);
-                if (step.AgentAccount != LoginAccount && step.OwnerAccount != LoginAccount & step.ConsignOwnerAccount == LoginAccount)
-                {
-                    NeedConfirm = true;
-                }
+                var LoginAccount = YZAuthHelper.LoginUserAccount;
+                var step = BPMProcStep.Load(bcn, stepid);
+                hasCosignAgent = (step.AgentAccount != LoginAccount && step.OwnerAccount != LoginAccount & step.ConsignOwnerAccount == LoginAccount);
             }
             string js =
                 "<script type=\"text/javascript\">" +
@@ -88,11 +96,10 @@ public partial class Forms_Process : System.Web.UI.Page
             JObject rv = new JObject();
             foreach (string key in this.Request.QueryString.Keys)
                 rv[key] = this.Request.QueryString[key];
-            if (NeedConfirm)
-                rv["NeedConfirm"] = true;
+            if (hasCosignAgent) rv["HasCosignAgent"] = true;
             this._litJS.Text = String.Format(js, rv.ToString());
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             throw new Exception(ex.Message + ex.StackTrace);
         }
