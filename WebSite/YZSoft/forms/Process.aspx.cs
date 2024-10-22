@@ -19,6 +19,7 @@ public partial class Forms_Process : System.Web.UI.Page
 {
     protected void Page_Load(object sender, EventArgs e)
     {
+        int stepid = Int32.Parse(this.Request.QueryString["pid"]);
         if (!YZAuthHelper.IsAuthenticated)
         {
             string token = this.Request.QueryString["Token"];
@@ -39,7 +40,7 @@ public partial class Forms_Process : System.Web.UI.Page
                         {
                             if (reader.Read())
                             {
-                                int stepid = Int32.Parse(this.Request.QueryString["pid"]);
+                                //int stepid = Int32.Parse(this.Request.QueryString["pid"]);
                                 int stepidSaved = reader.ReadInt32(0);
                                 string account = reader.ReadString(1);
                                 string hash = reader.ReadString(2);
@@ -66,26 +67,34 @@ public partial class Forms_Process : System.Web.UI.Page
             FormsAuthentication.RedirectToLoginPage();
             return;
         }
-
-        string js =
-            "<script type=\"text/javascript\">" +
-                "var params={0};" +
-            "</script>";
-
-        JObject rv = new JObject();
-        foreach (string key in this.Request.QueryString.Keys)
-            rv[key] = this.Request.QueryString[key];
-
-        this._litJS.Text = String.Format(js, rv.ToString());
-
-        #region 額外擴充
-        var tamSrv = new Topco.Utility.Service.Authentication.TAMService(Context);
-        new BPMService().SetLangPersistent(tamSrv.LoginUser.Language);//與EIP語系一致
-
-        if (tamSrv.GetClientBroswer().ToUpper().Contains("IE"))
+        try
         {
-            Response.Redirect("Unsupported.aspx");
+            bool NeedConfirm = false;
+            using (BPMConnection bcn = new BPMConnection())
+            {
+                bcn.WebOpen();
+                string LoginAccount = YZAuthHelper.LoginUserAccount;
+                BPMProcStep step = BPMProcStep.Load(bcn, stepid);
+                if (step.AgentAccount != LoginAccount && step.OwnerAccount != LoginAccount & step.ConsignOwnerAccount == LoginAccount)
+                {
+                    NeedConfirm = true;
+                }
+            }
+            string js =
+                "<script type=\"text/javascript\">" +
+                    "var params={0};" +
+                "</script>";
+
+            JObject rv = new JObject();
+            foreach (string key in this.Request.QueryString.Keys)
+                rv[key] = this.Request.QueryString[key];
+            if (NeedConfirm)
+                rv["NeedConfirm"] = true;
+            this._litJS.Text = String.Format(js, rv.ToString());
         }
-        #endregion
+        catch(Exception ex)
+        {
+            throw new Exception(ex.Message + ex.StackTrace);
+        }
     }
 }
