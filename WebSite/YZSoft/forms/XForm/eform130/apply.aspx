@@ -16,7 +16,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM130";
-         var d1Table = "FRM130_D1";
+        var d1Table = "FRM130_D1";
         var srv = new FRM130Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
         rdoArea1.Text = PageLangs.Get("eform095_ApplyType1", "國內");
@@ -33,13 +33,13 @@
         lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓總人數");
         lblClassAmtTitle.InnerText = PageLangs.Get("eform130_Desc", "預計訓練總費用");
         lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
-        lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");   
+        lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");
         btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
-        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別"); 
-        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號"); 
-        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名"); 
-        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號"); 
-        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱"); 
+        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別");
+        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號");
+        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名");
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號");
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱");
         lblEmpnoNote.InnerText = PageLangs.Get("eform130_Desc", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
         lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
@@ -52,6 +52,8 @@
 
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
+        rdoArea1.XDataBind = rdoArea1.GetBPMBindingString(masterTable);
+        rdoArea2.XDataBind = rdoArea2.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
@@ -63,6 +65,7 @@
         lblTotalEmpno.XDataBind = lblTotalEmpno.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
+        hidCalClassAmt.XDataBind = hidCalClassAmt.GetBPMBindingString(masterTable);
 
 
         tableD1.SetGridAttr(d1Table);
@@ -71,6 +74,10 @@
         lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+
+        hidArea1.Express = string.Format("javascript('AreaChange',{0})", rdoArea1.XDataBind);
+        hidArea2.Express = string.Format("javascript('AreaChange',{0})", rdoArea2.XDataBind);
+        hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
         txt2ETimeH.Items.Add(new ListItem("",""));
@@ -111,7 +118,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform130.js?20263335338"></script>
+     <script src="../../scripts/eForm/Numeral.js"></script>
+    <script src="../../scripts/eForm/eform130.js?2026333533133335333233333243333223323338"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -156,14 +164,14 @@
                              <label id="lblAreaTitle" runat="server"/>  
                            
                         </div>
-                        <div class="col-4 ContentB BrText AlignL">
-                            <div class="col-12 tr-box">
-                              <aspxform:XRadioButton ID="rdoArea1" runat="server" />
-                                &nbsp;
+                        <div class="col-4 ContentB align-items-center">
+                             <aspxform:XRadioButton ID="rdoArea1" runat="server" />&nbsp;
+                                <aspxform:XRadioButton ID="rdoArea2" runat="server" />
                              
-                              <aspxform:XRadioButton ID="rdoArea2" runat="server" />
-                             </div>  
                               <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidArea1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidArea2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -238,7 +246,7 @@
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="w100-btn">
-
+                                 <div class="w15-btn">
                                 <cc1:AutoComplete ID="atcUserTemp" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="atcUserTempValueChange" >
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Title="工號" Width="100px" />
@@ -251,7 +259,7 @@
                                  <aspxform:XTextBox ID="hidempnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  <aspxform:XTextBox ID="hiddeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  <aspxform:XTextBox ID="hiddeptabbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                
+                                </div>
                                 &nbsp;
                                 <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
                             </div>
@@ -359,6 +367,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                              <aspxform:XTextBox ID="txtClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidCalClassAmt" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <label id="lblSubsidyTitle" runat="server"/> 
@@ -376,7 +385,7 @@
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-                    <div class="justify-content-start">
+                    <div id="DeferNote" class="justify-content-start">
                             <h2 class="SubTitle" id="lblDeferNote" runat="server"/>
                             <p class="ListText font-red" runat="server">                            
                                      <label id="lblDeferNote1" runat="server" style="margin-left: 14px;"/>                        
@@ -427,6 +436,14 @@
             ApplyShowUI();
             TOPCO.lockRejectForm();
         });
+            validateMsg = {
+               NumberOfPeopleValue: '<%= PageLangs.Get("eform130_NumberOfPeople","人") %>',
+               RepeatValue: '<%= PageLangs.Get("eform195_Validate_Repeat","該受訓人員已存在！") %>',
+                NanValue: '<%= PageLangs.Get("eform195_Validate_SupplierName","預計訓練費用需為數字！") %>',
+                MaxValue: '<%= PageLangs.Get("eform195_Validate_ProductBrandName","預計訓練費金額超出上限！") %>',
+               NoProductAttributeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","產品屬性為必填！") %>',
+
+           };
         </script>
     </form>
 </body>
