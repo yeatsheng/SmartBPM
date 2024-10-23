@@ -584,13 +584,14 @@ TOPCO = {
         $result.remove();
         AutoComplete_Init('AutoComplete_GetDataSource.aspx', window[id + '_txt_Text_parameter']);
     },//清空自動完成舊資料來源選項(配合CacheName)
-    stepRollBack: function () {
-
+    stepRollBack: function (data) {
         var info = TOPCO.getUrlParams();
         var postData = {
             TaskID: info.tid,
             StepID: info.pid,
         };
+
+        if (postData['TaskID'] == undefined) postData['TaskID'] = data['TaskID'];
 
         TOPCO.showLoading(true);
         TOPCO.ajax('../../Handlers/Shared.ashx?method=StepRollBack', postData);
@@ -908,7 +909,7 @@ agent.on({
 
         if (TOPCO.FnAfterPost !== undefined && TOPCO.FnAfterPost(info) === false) {
             try {
-                TOPCO.stepRollBack();
+                TOPCO.stepRollBack(info);
             } catch (e) {
                 TOPCO.log(TOPCO.LogLevel.Warning, `送件後異動資料異常，流程回朔失敗(TaskID:${info.TaskID},StepID:${urlParams.pid})`);
                 throw e;
