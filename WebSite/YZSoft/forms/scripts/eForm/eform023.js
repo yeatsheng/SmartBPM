@@ -1,12 +1,42 @@
 ﻿var formId = "FRM023";
 debugger;
 
-function applyDoTransaction(data, action) {
+function applyDoTransaction(data) {
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
+    var cocode = $("#hidCocode").val();
 
-    if (!validation(data)) return false;
-    
+    //if (!validation(data)) return false;
+
+    //TOPCO.showLoading();
+    //$.ajax({
+    //    type: 'Post',
+    //    url: '../../Handlers/eForm023.ashx?method=DoTransaction',
+    //    async: false,
+    //    data: JSON.stringify(data['FormData']),
+    //    success: function (result) {
+
+    //        try {
+    //            var data = JSON.parse(result);
+
+    //            //將要寫入的資料補充進去
+    //            //TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
+    //            //TOPCO.setFormValue('FRM147', 'DestinationUserE', data.DestinationUserE);
+    //            //setValue();
+    //            setD1Value();
+    //        } catch (e) {
+    //            return false;
+    //        }
+    //        finally {
+    //            TOPCO.showLoading(false);
+    //        }
+
+    //    },
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        return false;
+    //    }
+    //});
 
     
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
@@ -14,6 +44,10 @@ function applyDoTransaction(data, action) {
     if (resultData == null) {
         return false;
     }
+    //塞資料
+    //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N
+    //判斷該印鑑是否多保管人，如有資料請將multiCustodians寫入Y，若查無資料multiCustodians寫入N==>看要不要寫在別的時刻
+
 
     //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
@@ -23,7 +57,7 @@ function applyDoTransaction(data, action) {
     //var title = "公函審閱用印";
     var titleText = valueText["titleText"];
 
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
+    //TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
 
 
@@ -39,7 +73,7 @@ function applyDoTransaction(data, action) {
 
     return true;
 }
-function approveDoTransaction(data, action) {
+function approveDoTransaction(data, action) {//簽核加上
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
@@ -231,55 +265,78 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     return true;
 }
 
+function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
-function KeeperValueChange(val, e, target) {//印鑑類別
-    //印鑑類別選擇需重新撈取原保管人
-    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
-
-    //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
-    //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
-    debugger;
-
-    //取得申請原因
-    var selectedValue = document.getElementById("ext-element-17").value;
-    var selectElement = document.getElementById("ext-element-17");
+    var selectedValue = document.getElementById("ext-element-15").value;
+    var selectElement = document.getElementById("ext-element-15");
     var selectedText = selectElement.options[selectElement.selectedIndex].text;
-
-    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
-    if (selectedValue == "1" || selectedValue == "2") {
-        if (val === 'Control') {
-            
+    document.getElementById("ddlSealDepartment").disabled = true;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
+    if (val == "1" || val == "2") {
+        if (selectedValue == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
 
-            //$('#ddlSealDepartment input').attr('disabled', true);
-            //$('#ddlSealDepartment select').val("行政（台北）");
+            // 設置註銷職務於 ddlOldSealUsage (select 元素)
+            var selectSealUsage = document.getElementById('ext-element-25');
+            selectSealUsage.value = '0'; // '0' 代表註銷
+
+            // 設置隱藏的職務名稱於 hidOldSealUsageName (input 元素)
+            var inputSealUsageName = document.getElementById('ext-element-26');
+            inputSealUsageName.value = '註銷';
+
+        }
+        else {
+            $("#OldKeeper_div").hide();
+            $("#OldSealUsage_div").hide();
+        }
+    }
+    else if (val == "0") {
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
+
+    }
+    else {
+
+    }
+    document.getElementById('ext-element-21').disabled = true;
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
 
 
-            // 設定選項顯示為"行政（台北）"
-            //document.getElementById("ddlSealDepartment").value = "行政（台北）";//無效
-            var selectElement = document.getElementById('ext-element-21');
-            selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
-            // 讓 select 保持 disabled（不可選擇）
-            document.getElementById('ext-element-21').disabled = true;
-            //document.getElementById("ddlSealDepartment").disabled = true;
+function ApplyScriptFORMValueChange(val, e, target) {//申請原因
+    var selectedValue = document.getElementById("ext-element-15").value;
+    var selectElement = document.getElementById("ext-element-15");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    document.getElementById("ddlSealDepartment").disabled = true;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
+    if (val == "1" || val == "2") {
+        if (selectedValue == "Control") {
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+
+            // 設置註銷職務於 ddlOldSealUsage (select 元素)
+            var selectSealUsage = document.getElementById('ext-element-25');
+            selectSealUsage.value = '0'; // '0' 代表註銷
+
+            // 設置隱藏的職務名稱於 hidOldSealUsageName (input 元素)
+            var inputSealUsageName = document.getElementById('ext-element-26');
+            inputSealUsageName.value = '註銷';
+
+
+        }
+        else {
+            $("#OldKeeper_div").hide();
+            $("#OldSealUsage_div").hide();
 
         }
     }
-
-    if (val === 'Control') {
-        document.getElementById('ext-element-21').value = '行政（台北）';
-        document.getElementById('ext-element-21').disabled = true;
-        document.getElementById('ext-element-22').value = '1';
-
-    } else if (val === 'NotControl') {
-
-        $("#OldKeeper_div").hide(); 
+    else if (val == "0") {
+        $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
-
-    } else if (val === '') {
-        document.getElementById('ddlKeeper').value = "";
-        $('#ddlSealDepartment input').attr('disabled', true);
+    }
+    else {
 
     }
 
@@ -288,10 +345,141 @@ function KeeperValueChange(val, e, target) {//印鑑類別
 }
 
 
+function KeeperValueChange(val, e, target) {//印鑑類別
+    //印鑑類別選擇需重新撈取原保管人
+    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
+
+    //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
+    //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
+    debugger;
+    checkDuplicateSeal();//觸發重複印鑑明細撈取
+
+    //取得申請原因
+    var selectedValue = document.getElementById("ext-element-17").value;
+    var selectElement = document.getElementById("ext-element-17");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
+    if (val === 'Control') {
+        if (selectedValue == "1" || selectedValue == "2") {
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+
+            //$('#ddlSealDepartment input').attr('disabled', true);
+            //$('#ddlSealDepartment select').val("行政（台北）");
+
+            // 設定選項顯示為"行政（台北）"
+            //document.getElementById("ddlSealDepartment").value = "行政（台北）";//無效
+            var selectElement = document.getElementById('ext-element-21');
+            selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
+            document.getElementById('ext-element-22').value = '1';
+
+        }
+        else {
+            document.getElementById('ext-element-21').value = '行政（台北）';
+            document.getElementById('ext-element-21').disabled = true;
+            document.getElementById('ext-element-22').value = '1';
+        }
+        
+    }
+    else if (val === 'NotControl') {
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
+        
+        document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
+
+
+        
+
+    } else if (val === '') {
+        document.getElementById('ddlKeeper').value = "";
+        //$('#ddlSealDepartment input').attr('disabled', true);
+
+    }
+
+
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+function KeeperFORTZValueChange(val, e, target) {//印鑑類別
+
+    checkDuplicateSeal();//觸發重複印鑑明細撈取
+
+    //取得申請原因
+    var selectedValue = document.getElementById("ext-element-17").value;
+    var selectElement = document.getElementById("ext-element-17");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
+    if (val === 'Control') {
+        if (selectedValue == "1" || selectedValue == "2") {
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+
+        }
+        else {
+
+        }
+    }
+    else if (val === 'NotControl') {
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
+
+
+    } else if (val === '') {
+        document.getElementById('ddlKeeper').value = "";
+        //$('#ddlSealDepartment input').attr('disabled', true);
+
+    }
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+
+function KeeperFORMValueChange(val, e, target) {//印鑑類別
+
+    checkDuplicateSeal();//觸發重複印鑑明細撈取
+
+    //取得申請原因
+    var selectedValue = document.getElementById("ext-element-17").value;
+    var selectElement = document.getElementById("ext-element-17");
+    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
+    if (val === 'Control') {
+        if (selectedValue == "1" || selectedValue == "2") {
+            $("#OldKeeper_div").show();//原保管人
+            $("#OldSealUsage_div").show();//舊印章處理方式
+
+        }
+        else {
+
+        }
+    }
+    else if (val === 'NotControl') {
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
+
+
+    } else if (val === '') {
+        document.getElementById('ddlKeeper').value = "";
+        //$('#ddlSealDepartment input').attr('disabled', true);
+
+    }
+
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+//觸發重複印鑑明細撈取
+function checkDuplicateSeal() {
+
+
+
+}
+
 
 
 function SealDepartmentValueChange(val, e, target) {//承辦刻印單位
-    //公司別如是(Z、T)，承辦刻印單位顯示上海、蘇州
+    
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;

@@ -15,15 +15,15 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UCApproveType.ascx" TagName="ucApproveType" TagPrefix="uc3" %>
 
 <script runat="server">
-    private string cocode;
+    //private string cocode;
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM023";
         var srv = new FRM023Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
+        var hidCocode = LoginUser.CoCode;
 
-        hfCocode.Value = LoginUser.CoCode;
 
         ddlKeeper.XDataBind = ddlKeeper.GetBPMBindingString(masterTable);
         hidKeeperName.XDataBind = hidKeeperName.GetBPMBindingString(masterTable);
@@ -50,11 +50,29 @@
 
         }
         //hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
-        hidKeeperName.HiddenExpress = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
-        hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
-        hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
+        
+        
         hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
         hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
+        hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
+
+        if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
+        {
+            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperFORTZValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
+            
+        }
+        else if (LoginUser.CoCode == "M") { 
+            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperFORMValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
+        }
+        else
+        {
+            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
+        }
+
+
 
         atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
         atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
@@ -79,6 +97,35 @@
         //承辦刻印單位
         ddlSealDepartment.DataSource = srv.GetR12YPE();
         ddlSealDepartment.DataBind();
+
+
+        if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
+        {
+            // 預設顯示"蘇州"
+            ddlSealDepartment.Items.Clear();
+            ddlSealDepartment.Items.Add(new ListItem("蘇州", "蘇州"));
+            ddlSealDepartment.SelectedValue = "蘇州";
+
+            // 同步隱藏欄位值
+            hidSealDepartmentName.Text = "蘇州";
+            //ddlSealDepartment.Enabled = false;
+        }
+        else if (LoginUser.CoCode == "M") { 
+            ddlSealDepartment.Items.Clear();
+            ddlSealDepartment.Items.Add(new ListItem("敏盛", "敏盛"));
+            ddlSealDepartment.SelectedValue = "敏盛";
+            hidSealDepartmentName.Text = "敏盛";
+            //ddlSealDepartment.Enabled = false;
+        }
+        else
+        {
+            //承辦刻印單位
+            ddlSealDepartment.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+            ddlSealDepartment.SelectedIndex = 0;
+        }
+
+
+
         //管制類別
         ddlOldSealType.DataSource = srv.GetOldSealTypeFromR1(LoginUser.CoCode);
         ddlOldSealType.DataBind();
@@ -94,9 +141,7 @@
         //印鑑類別選擇
         ddlKeeper.Items.Insert(0, new ListItem(string.Empty, string.Empty));
         ddlKeeper.SelectedIndex = 0;
-        //承辦刻印單位
-        ddlSealDepartment.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-        ddlSealDepartment.SelectedIndex = 0;
+
 
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
     }
@@ -127,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241022002"></script>
+    <script src="../../scripts/eForm/eform023.js?20241023006"></script>
 
 </head>
 <body>
@@ -240,8 +285,6 @@
                         </div>
 
                     <br />
-
-
                     <table id="tbSealType" runat="server" style="display: none;">
                         <tr>
                             <td align="center" colspan="2" style="height: 24px">
@@ -491,10 +534,54 @@
                                 </tbody>
                         </table>
                     </div>
+                    <br />
+                    
+                    <%--重複印鑑資訊--%>
+                    <div class="table-responsive-sm" id="DuplicateSeal_div">
+                      <div class="row TBborder">
+                        <div class="col-12 TitleTleft bg-gray ">
+                            <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
 
+         
+                        </div>
+                      </div>
+                   
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "資產編號")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblOldAsno_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑類別")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblOldAsDesc_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑內容")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblOldMemo_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原保管人")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原盤點人")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                </div>
 
                     <br />
-
+                    <%--k2樣式--%>
                     <table id="tbKeeper" style="display: none;">
                                         <tr>
                                             <td align="center" colspan="2" style="height: 22px">
@@ -695,6 +782,8 @@
                                 若有任何問題，歡迎洽詢稽核室！謝謝！</td>
                         </tr>
                     </table>
+                    <%--k2樣式--%>
+
 
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
@@ -806,7 +895,7 @@
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
-                <input type="hidden" id="hfCocode" runat="server">
+                <input type="hidden" id="hidCocode" runat="server">
             </div>
             <div Style="display: none">
                 
@@ -841,7 +930,7 @@
 
             };
             valueText = {
-                titleText: '<%= PageLangs.Get("eform023_titleText", "公函審閱用印")%>',
+                titleText: '<%= PageLangs.Get("eform023_titleText", "印章制廢申請")%>',
                 yes: '<%= PageLangs.Get("eform023_yes", "是")%>',
                 no: '<%= PageLangs.Get("eform023_no", "否")%>',
 
