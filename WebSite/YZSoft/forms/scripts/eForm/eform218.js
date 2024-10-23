@@ -148,8 +148,45 @@ function delD1RowONCE() {
 function validation(data) {
     var result = true;
     var msg = '';
+    var frm218 = data['FormData']['FRM218'];
     var frm218d1row = data['FormData']['FRM218_D1'].length;
+    if (frm218['YM'] == '') {
+        msg += (validateMsg['txtYMValue'] + '\n');
+        result = false;
+    }
+    else {
+        // 使用正則表達式檢查是否符合 YYYYMM 格式
+        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
+        if (!regex.test(frm218['YM'])) {
+            //msg += ('請輸入有效的YYYYMM格式\n');
+            msg += (validateMsg['txtYMERROR'] + '\n');
+            result = false;
+        }
+        //return true;
+    }
+    if (frm218['SalaryKindId'] == '') {
+        msg += (validateMsg['rblSalaryKindIdValue'] + '\n');
+        result = false;
+    }
+
+    if (frm218['SalayrName'] == '') {
+        msg += (validateMsg['txtSalayrNameValue'] + '\n');
+        result = false;
+    }
+    else {
+        // 使用正則表達式檢查是否包含特殊字元
+        var regex = /[\\\/:*?"<>|]/;
+
+        if (regex.test(frm218['SalayrName'])) {
+            //msg += ('名稱不可包含下列字元: \\ / : * ? " < > |\n');
+            msg += (validateMsg['SalayrNameERROR'] + '\n');
+
+            result = false;
+        }
+        //return true;
+    }
+    
     for (var i = 0; i < frm218d1row; i++) {
         var frm218D1 = data['FormData']['FRM218_D1'][i];
         var serialNumber = parseInt(i + 1);

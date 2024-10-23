@@ -367,7 +367,7 @@ public class FRM094Service
             CateId = formData.FRM094.EIPAnnounceDeptValue,
             Cocode = formData.APP_EFORM_COMMON.Cocode,
             Deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
-            Suser = formData.APP_EFORM_COMMON.ApplyEmpNo,
+            Suser = formData.APP_EFORM_COMMON.ApplyEmpName,
             Sequence = 0,
             Subject = formData.FRM094.EIPAnnounceTopic,
             Abstract = string.Empty,

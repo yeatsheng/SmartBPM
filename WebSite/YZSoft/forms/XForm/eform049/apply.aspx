@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform049.js?20240902001"></script>
+    <script src="../../scripts/eForm/eform049.js?20241001001"></script>
 </head>
 <body>
     <form runat="server">
@@ -489,6 +489,9 @@
             ddlNewJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlNewJobType","請選擇異動後職稱") %>',
             ddlJobTypeValue: '<%= PageLangs.Get("eform049_validate_ddlJobType","請選擇異動後職務類別") %>',
             rblIsReportToChairmanValue: '<%= PageLangs.Get("eform049_validate_rblIsReportToChairman","請選擇是否需要經集團董事長簽核") %>',
+            rblIsPayrollChangedValue: '<%= PageLangs.Get("eform049_validate_rblIsPayrollChangedValue","請選擇是否需調整薪資或職務類別") %>',
+            rblIsLongTermOverseaValue: '<%= PageLangs.Get("eform049_validate_rblIsLongTermOverseaValue","請選擇是否屬海外長期派駐") %>',
+            
         };
 
         //TOPCO.FnsReady.push(function () {
