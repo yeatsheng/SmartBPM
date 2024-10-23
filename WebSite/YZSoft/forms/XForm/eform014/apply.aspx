@@ -32,6 +32,7 @@
         {
             chkEducation.Visible = false;
             ddlEducation.Visible = true;
+            ddlEducation.SelectedValue = "5"; // 設定預設值為 "不拘"
         }
         else {
             chkEducation.Visible = true;

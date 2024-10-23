@@ -477,7 +477,11 @@ order by duty_type,dutyno
         }
         //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)=>1. 集董不簽核(A-031.19.76)20240430 賴董於20240417代理集團董事長一職
         if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G")) {
-            signUsers.Remove(groupChairman);
+            
+            if (signUsers.Contains(groupChairman)) {
+                signUsers.Remove(groupChairman);
+            }
+
         }
         // 在J10公司且生活職等大於等於5的情況下，將董事長加入簽核列表
         if (formData.APP_EFORM_COMMON.Cocode.Equals("J10") && gradeValue >= 5)
