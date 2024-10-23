@@ -149,16 +149,16 @@ namespace Topco.Process
                         var consignOwnerName = LangManager.GetUserName(cocode, step.ConsignOwnerAccount, Convert.ToString(lang)) ?? step.ConsignOwnerName;
                         var agentOwnerName = LangManager.GetUserName(cocode, step.AgentAccount, Convert.ToString(lang)) ?? step.AgentName;
 
-                        var name = ownerName;
+                        var name = !string.IsNullOrEmpty(consignOwnerName) ? consignOwnerName : ownerName;
 
                         if (step.HandlerAccount == step.AgentAccount && step.AgentAccount != step.ConsignOwnerAccount)
                         {
-                            name = string.Format("{0}({1}:{2})", agentOwnerName, agentName, ownerName);
+                            name = string.Format("{0}({1}:{2})", agentOwnerName, agentName, name);
                         }
 
                         if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}<div>{1} by {2}</div>", name, consignName, ownerName);
 
-                        if (step.IsSelConsign) action += string.Format("<div>{0}</div>", consignName);
+                        if (step.IsSelConsign) action += string.Format("<div>({0})</div>", consignName);
 
                         if (step.NodeName == "開始") action = send;
 
