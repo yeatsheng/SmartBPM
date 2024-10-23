@@ -129,7 +129,13 @@ new stage publish:
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
-  script:          
+    script:        
+    - echo "==================================== process deploy ===================================="
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse    
+    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
     - IISReset /STOP   
     - $CurrentPath = Get-Location
