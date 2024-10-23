@@ -15,33 +15,31 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-         var masterTable = "FRM130";
-         var srv = new FRM130Service(_dbSrv);
-         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
+        var masterTable = "FRM130";
+         var d1Table = "FRM130_D1";
+        var srv = new FRM130Service(_dbSrv);
+        uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
         rdoArea1.Text = PageLangs.Get("eform095_ApplyType1", "國內");
         rdoArea2.Text = PageLangs.Get("eform095_ApplyType2", "國外");
-        lblClassNameTitle.Text = PageLangs.Get("eform130_Desc", "課程名稱");
-        lblUnitTitle.Text = PageLangs.Get("eform130_Desc", "主辦單位");
-        lblAreaTitle.Text = PageLangs.Get("eform130_Desc", "受訓地點");
-        lblAreaDescTitle.Text = PageLangs.Get("eform130_Desc", "受訓地點說明");
-        lblClassDateTitle.Text = PageLangs.Get("eform130_Desc", "上課日期");
-        lblClassTimeTitle.Text = PageLangs.Get("eform130_Desc", "上課時間");
-        lblClassTimeNumberTitle.Text = PageLangs.Get("eform130_Desc", "上課時數");
-        lblTeacherTitle.Text = PageLangs.Get("eform130_Desc", "講師姓名");
-        lblClassEmpnoTitle.Text = PageLangs.Get("eform130_Desc", "受訓學員名單");
-        lblTotalEmpnoTitle.Text = PageLangs.Get("eform130_Desc", "受訓總人數");
-        lblClassAmtTitle.Text = PageLangs.Get("eform130_Desc", "預計訓練總費用");
-        lblSubsidyTitle.Text = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
+        lblClassNameTitle.InnerText = PageLangs.Get("eform130_Desc", "課程名稱");
+        lblUnitTitle.InnerText = PageLangs.Get("eform130_Desc", "主辦單位");
+        lblAreaTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點說明");
+        lblClassDateTitle.InnerText = PageLangs.Get("eform130_Desc", "上課日期");
+        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時間");
+        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時數");
+        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Desc", "講師姓名");
+        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓學員名單");
+        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓總人數");
+        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_Desc", "預計訓練總費用");
+        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");   
-
         btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
         lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別"); 
         lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號"); 
         lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名"); 
         lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號"); 
         lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱"); 
-
-
         lblEmpnoNote.InnerText = PageLangs.Get("eform130_Desc", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
         lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
@@ -52,6 +50,27 @@
         lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
         lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
 
+        txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
+        txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
+        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
+        txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
+        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
+        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
+        hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
+        hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
+        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
+        lblTotalEmpno.XDataBind = lblTotalEmpno.GetBPMBindingString(masterTable);
+        txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
+        lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
+
+
+        tableD1.SetGridAttr(d1Table);
+        lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
+        lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
+        lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
+        lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
+        lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
         txt2STimeH.Items.Add(new ListItem("",""));
         txt2ETimeH.Items.Add(new ListItem("",""));
@@ -92,7 +111,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform130.js?20240613338"></script>
+    <script src="../../scripts/eForm/eform130.js?20263335338"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -112,7 +131,8 @@
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblClassNameTitle" runat="server"></aspxform:XLabel>
+                            <label id="lblClassNameTitle" runat="server"/>  
+                          
                         </div>
                         <div class="col-10 ContentA AlignL">
                           <aspxform:XTextBox ID="txtClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -122,7 +142,8 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblUnitTitle" runat="server"></aspxform:XLabel>
+                            <label id="lblUnitTitle" runat="server"/>  
+                           
                         </div>
                         <div class="col-10 ContentA AlignL">
                             <aspxform:XTextBox ID="txtUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -132,7 +153,7 @@
                      <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
-                             <aspxform:XLabel ID="lblAreaTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblAreaTitle" runat="server"/>  
                            
                         </div>
                         <div class="col-4 ContentB BrText AlignL">
@@ -141,22 +162,25 @@
                                 &nbsp;
                              
                               <aspxform:XRadioButton ID="rdoArea2" runat="server" />
-                             </div>   
+                             </div>  
+                              <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblAreaDescTitle" runat="server"></aspxform:XLabel>
+                            <label id="lblAreaDescTitle" runat="server"/> 
+
 
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="XTextBox5" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtAreaDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblClassDateTitle" runat="server"></aspxform:XLabel>
+                              <label id="lblClassDateTitle" runat="server"/> 
+                           
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
@@ -169,7 +193,8 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblClassTimeTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblClassTimeTitle" runat="server"/> 
+                           
                         </div>
                         <div class="col-10 ContentB align-middle">
                               <aspxform:XDropDownList ID="txt2STimeH" runat="server" CssClass="w-10"/>
@@ -188,85 +213,160 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
-                                <aspxform:XLabel ID="lblClassTimeNumberTitle" runat="server"></aspxform:XLabel>
+                              <label id="lblClassTimeNumberTitle" runat="server"/> 
+                              
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="XTextBox6" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblTeacherTitle" runat="server"></aspxform:XLabel>
+                            <label id="lblTeacherTitle" runat="server"/> 
+                           
                          
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="XTextBox7" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtTeacher" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <aspxform:XLabel ID="lblClassEmpnoTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblClassEmpnoTitle" runat="server"/> 
+                        
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="w100-btn">
 
-                                <cc1:AutoComplete ID="atcUserTemp" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="function(){$('#btnAdd').focus();}" >
+                                <cc1:AutoComplete ID="atcUserTemp" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="atcUserTempValueChange" >
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Title="工號" Width="100px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Title="中文姓名" Width="120px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empnamee" HorizontalAlign="Center" Title="英文姓名" Width="120px" />
                                      </Columns>
                                  </cc1:AutoComplete>
-
+                                 <aspxform:XTextBox ID="hidcocode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 <aspxform:XTextBox ID="hidempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 <aspxform:XTextBox ID="hidempnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 <aspxform:XTextBox ID="hiddeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                 <aspxform:XTextBox ID="hiddeptabbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                
                                 &nbsp;
                                 <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
                             </div>
                             <p class="TableText font-red" runat="server" id="lblEmpnoNote"></p>
                             <br />
-                            <div>
-                                <table id="usagerTable" class="table table-bordered">
+                            <div class="w-100">
+                                 <table id="tableD1" runat="server" class="table table-bordered">
+                                     <thead>
+                                         <tr class="text-center table-secondary">
+                                             <td style="display:none">
+                
+                                              </td>
+                                              <td class="TBborder align-middle col-2" id="DelD1ItemTitle">
+                 
+                                                </td>
+                                             <td class="TBborder align-middle col-2">
+                                                 <label id="lblcocodeTitle" runat="server"/> 
+                                                
+                                             </td>
+                                             <td class="TBborder align-middle col-2">
+                                                 <label id="lblempnoTitle" runat="server"/> 
+                                               
+                                             </td>
+                                             <td class="TBborder align-middle col-2">
+                                                 <label id="lblempnamecTitle" runat="server"/> 
+                                             
+                                            </td>
+                                              <td class="TBborder align-middle col-2">
+                                                  <label id="lbldeptnoTitle" runat="server"/> 
+                                                  
+                                             </td>
+                                              <td class="TBborder align-middle col-2">
+                                                  <label id="lbldeptabbvTitle" runat="server"/> 
+                                               
+                                            </td>
+                                         </tr>
+                                     </thead>
+                                      <tbody>
+                                         <tr id="rowD1" class="bg-white text-center">
+                                             <td class="Tb-middle TBborder" style="display:none">                                               
+                                                     <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>                                                
+                                             </td>
+                                              <td name="DelD1Item" class="align-middle TBborder col-2">
+                                                 <a onclick="delD1Row(this);" style="cursor: pointer;">
+                                                 <img src="../../images/eform/trash.gif" style="border-width: 0px;">
+                                                 </a>
+           
+                                             </td>
+                                             <td class="align-middle TBborder col-2">
+                                                 <aspxform:XLabel ID="lblTrainCocode" name="lblTrainCocode" runat="server"></aspxform:XLabel>
+                                             </td>
+                                             <td class="align-middle TBborder col-2">
+                                                  <aspxform:XLabel ID="lblTrainEmpno" name="lblTrainEmpno" runat="server"></aspxform:XLabel>
+                                             </td>
+                                             <td class="align-middle TBborder col-2">
+                                                 <aspxform:XLabel ID="lblTrainEmpname" name="lblTrainEmpname" runat="server"></aspxform:XLabel>
+                                             </td>
+                                             <td class="align-middle TBborder col-2">
+                                                  <aspxform:XLabel ID="lblTrainDeptno" name="lblTrainDeptno" runat="server"></aspxform:XLabel>
+                                             </td> 
+                                             <td class="align-middle TBborder col-2">
+                                                 <aspxform:XLabel ID="lblTrainDeptname" name="lblTrainDeptname" runat="server"></aspxform:XLabel>
+                                             </td>
+
+                                            
+                                         </tr>
+
+
+                                     </tbody>
+                                 </table>
+                               <%-- <table id="usagerTable" class="table table-bordered">
                                     <thead>
                                         <tr>
                                             <th>&nbsp;</th>
                                             <th runat="server" id="lblcocodeTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
                                             <th runat="server" id="lblempnoTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
                                             <th runat="server" id="lblempnamecTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                            <th runat="server" id="lbldeptnoTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
+                                            <th runat="server" id="lblempnamecTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
                                             <th runat="server" id="lbldeptabbvTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                     </tbody>
-                                </table>
+                                </table>--%>
                             </div>
                         </div>
                     </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <aspxform:XLabel ID="lblTotalEmpnoTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblTotalEmpnoTitle" runat="server"/> 
+                           
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="XLabel1" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblTotalEmpno" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
-                              <aspxform:XLabel ID="lblClassAmtTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblClassAmtTitle" runat="server"/> 
+                             
                           
                         </div>
                         <div class="col-4 ContentA AlignL">
-                             <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="txtClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                             <aspxform:XLabel ID="lblSubsidyTitle" runat="server"></aspxform:XLabel>
+                             <label id="lblSubsidyTitle" runat="server"/> 
+                            
                            
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="XLabel8" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSubsidy" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
 

@@ -1,4 +1,6 @@
 ﻿function applyDoTransaction(data) {
+
+    TimeUpdate();
     if (!validation(data)) return false;
     TOPCO.tempData = data;
 
@@ -251,4 +253,88 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function TimeUpdate(data) {
+    var SexpectTime = "";
+    var EexpectTime = "";
+    txt2SexpectTimeH = $("#txt2SexpectTimeH").find('select option:selected').text();
+    txt2SexpectTimeM = $("#txt2SexpectTimeM").find('select option:selected').text();
+    if (txt2SexpectTimeH != '' && txt2SexpectTimeM != '') {
+        SexpectTime = txt2SexpectTimeH + ":" + txt2SexpectTimeM;
+    }
+    txt2EexpectTimeH = $("#txt2EexpectTimeH").find('select option:selected').text();
+    txt2EexpectTimeM = $("#txt2EexpectTimeM").find('select option:selected').text();
+    if (txt2EexpectTimeH != '' && txt2EexpectTimeM != '') {
+        EexpectTime = txt2EexpectTimeH + ":" + txt2EexpectTimeM;
+    }
+
+    data.FormData.FRM079.SexpectTime = SexpectTime;
+    data.FormData.FRM079.EexpectTime = EexpectTime;
+}
+function atcUserTempValueChange(e, row, text) {
+    debugger;
+    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
+    if (row != null) {
+        $($this).find('#hidcocode input').val(row.COCODE);
+        $($this).find('#hidempno input').val(row.EMPNO);
+        $($this).find('#hidempnamec input').val(row.EMPNAMEC);
+        $($this).find('#hiddeptno input').val(row.DEPTNO);
+        $($this).find('#hiddeptabbv input').val(row.DEPTABBV);
+    } else {
+        $($this).find('#hidcocode input').val('');
+        $($this).find('#hidempno input').val('');
+        $($this).find('#hidempnamec input').val('');
+        $($this).find('#hiddeptno input').val('');
+        $($this).find('#hiddeptabbv input').val('');
+    }
+}
+
+function addD1Row() {
+    debugger;
+    let empno = $("#hidempno input").val();
+    if (empno != null) {
+        if ($("#tableD1 td:contains('" + empno + "')").length > 0) {
+            alert('123');// validateMsg["hasUsager"]);
+            return;
+        }
+        
+        var grid = agent.findGridFromTableName('', 'FRM130_D1');
+        grid.appendBlock(0);//增加一行明細
+        var count = grid.Blocks.length-1;
+    
+        let lblCocode = $("div[name=lblTrainCocode] span");
+        let lblEmpno = $("div[name=lblTrainEmpno] span");
+        let lblEmpname = $("div[name=lblTrainEmpname]");
+        let lblDeptno = $("div[name=lblTrainDeptno] span");
+        let lblDeptname = $("div[name=lblTrainDeptname] span");
+       
+
+
+        lblCocode[count].innerText = $("#hidcocode input").val();
+        lblEmpno[count].innerText = $("#hidempno input").val();
+        lblEmpname[count].innerText = $("#hidempnamec input").val();
+        lblDeptno[count].innerText = $("#hiddeptno input").val();
+        lblDeptname[count].innerText = $("#hiddeptabbv input").val();
+    }
+   
+}
+//附加新增人員至使用人員名單列表
+function appendUsage(selectedTable, usagerNo, usagerName) {
+
+    selectedTable.append(getAppendUsageHtml(usagerNo, usagerName));
+}
+//取得附加新增人員至使用人員名單列表的HTML
+function getAppendUsageHtml(usagerNo, usagerName) {
+    var usagerHtml = "<tr>";
+    if ($("#hfIsReject").val() != "Y") {
+        usagerHtml += "<td><a onclick='removeUsager(this);' style='cursor: pointer;'><img src='../../images/eform/trash.gif' style='border-width: 0px;'><span>" + $("#lblDeleteButton").text() + "</span></a></td>";
+    }
+    else {
+        usagerHtml += "<td></td>";
+    }
+    usagerHtml += "<td>" + usagerNo + "</td>";
+    usagerHtml += "<td>" + usagerName + "</td>";
+    usagerHtml += "</tr>";
+
+    return usagerHtml;
 }
