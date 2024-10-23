@@ -50,4 +50,19 @@ public class eForm123 : YZServiceHandler
 
         return result;
     }
+
+    public object getTSC(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Empno = yz.GetString("EmpNo");
+        var result = _frmSrv.getTSC(Empno);
+        return result;
+    }
+    public object getHighEducation(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Empno = yz.GetString("EmpNo");
+        var result = _frmSrv.getHighEducation(Empno);
+        return result;
+    }
 }
