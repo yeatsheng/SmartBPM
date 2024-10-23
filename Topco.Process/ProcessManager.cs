@@ -254,8 +254,8 @@ namespace Topco.Process
         {
             if (context.Step.NodeName != assignNodeName) return;//當前非指定節點不處理
 
-            var sql = "DELETE BPMDB.dbo.BPMInstProcSteps WHERE taskid = @taskid and NodeName = @nodeName and StepID <> @stepid and FinishAt is null";
-            var sqlParams = new { taskid = context.Step.TaskID, nodeName = context.Step.NodeName, stepid = context.Step.StepID };
+            var sql = "DELETE BPMDB.dbo.BPMInstProcSteps WHERE taskid = @taskid and NodeName = @nodeName and StepID <> @stepid and OwnerAccount <> @OwnerAccount and FinishAt is null";
+            var sqlParams = new { taskid = context.Step.TaskID, nodeName = context.Step.NodeName, stepid = context.Step.StepID, OwnerAccount = context.Step.OwnerAccount };
             var commDt = context.FormDataSet.Tables["APP_EFORM_COMMON"];
             try
             {
