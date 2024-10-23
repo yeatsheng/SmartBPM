@@ -88,9 +88,52 @@
             rptSupervisorsOnlyComment.DataBind();
         }
         else
-        {            
+        {
             rptSupervisors.DataSource = dtD1;
             rptSupervisors.DataBind();
+        }
+
+        System.Data.DataTable dtMBOFaceC = srv.GetDHR623Rewards(year, helf, cocode, empno);
+        if (dtMBOFaceC.Rows.Count > 0)
+        {
+            var rewardsTotalScore = 0;
+
+            lblFaceCTitle2_1.Text = dtMBOFaceC.Rows[0]["great_merit"].ToString();
+            lblFaceCTitle3_1.Text = dtMBOFaceC.Rows[0]["merit"].ToString();
+            lblFaceCTitle4_1.Text = dtMBOFaceC.Rows[0]["commendation"].ToString();
+            lblFaceCTitle5_1.Text = dtMBOFaceC.Rows[0]["great_demerit"].ToString();
+            lblFaceCTitle6_1.Text = dtMBOFaceC.Rows[0]["demerit"].ToString();
+            lblFaceCTitle7_1.Text = dtMBOFaceC.Rows[0]["warning"].ToString();
+            lblFaceCTitle2_2.Text = dtMBOFaceC.Rows[0]["great_merit_s"].ToString();
+            lblFaceCTitle3_2.Text = dtMBOFaceC.Rows[0]["merit_s"].ToString();
+            lblFaceCTitle4_2.Text = dtMBOFaceC.Rows[0]["commendation_s"].ToString();
+            lblFaceCTitle5_2.Text = dtMBOFaceC.Rows[0]["great_demerit_s"].ToString();
+            lblFaceCTitle6_2.Text = dtMBOFaceC.Rows[0]["demerit_s"].ToString();
+            lblFaceCTitle7_2.Text = dtMBOFaceC.Rows[0]["warning_s"].ToString();
+
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["great_merit_s"].ToString());
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["merit_s"].ToString());
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["commendation_s"].ToString());
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["great_demerit_s"].ToString());
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["demerit_s"].ToString());
+            rewardsTotalScore += Convert.ToInt16(dtMBOFaceC.Rows[0]["warning_s"].ToString());
+
+            lblFaceCTitle8_1.Text = rewardsTotalScore.ToString();
+        }
+        System.Data.DataTable dtMBOFaceD = srv.GetDHR624AttendRecords(year, helf, cocode, empno);
+        if (dtMBOFaceD.Rows.Count > 0)
+        {
+            lblFaceDTitle2_1.Text = dtMBOFaceD.Rows[0]["abs03"].ToString();
+            lblFaceDTitle3_1.Text = dtMBOFaceD.Rows[0]["abs01"].ToString();
+            lblFaceDTitle4_1.Text = dtMBOFaceD.Rows[0]["abs06"].ToString();
+            lblFaceDTitle5_1.Text = dtMBOFaceD.Rows[0]["abs07"].ToString();
+            lblFaceDTitle6_1.Text = dtMBOFaceD.Rows[0]["non_leave"].ToString();
+            lblFaceDTitle7_1.Text = dtMBOFaceD.Rows[0]["leave_score"].ToString();
+            lblFaceDTitle2_2.Text = dtMBOFaceD.Rows[0]["abs03_score"].ToString();
+            lblFaceDTitle3_2.Text = dtMBOFaceD.Rows[0]["abs01_score"].ToString();
+            lblFaceDTitle4_2.Text = dtMBOFaceD.Rows[0]["abs06_score"].ToString();
+            lblFaceDTitle5_2.Text = dtMBOFaceD.Rows[0]["abs07_score"].ToString();
+            lblFaceDTitle6_2.Text = dtMBOFaceD.Rows[0]["non_leave_score"].ToString();
         }
     }
 
@@ -327,7 +370,203 @@
                             </div>
                         </ItemTemplate>
                     </asp:Repeater>
+                    
+                    <h2 class="SubTitle">
+                        <%=PageLangs.Get("eform048_Rewards_Punishments", "獎懲表現")%>：
+                    </h2>
+                    <!-- 獎懲表現 彈跳內容 -->
+                    <div class="modal fade" id="GreenBox" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content lineModalG">
+                                <div class="modal-header">
+                                    <h6 class="modal-title font-green" id="exampleModalLabel"><%=PageLangs.Get("eform048_Rewards_Punishments_directions", "獎懲補充說明")%></h6>
+                                    <a class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
+                                </div>
+                                <div class="modal-body TF">
+                                    <span>
+                                        <%=PageLangs.Get("eform048_Rewards_directions1", "員工於當年度受獎懲者，依下列功過標準增減其考績電腦評分：")%>
 
+                                        <br>
+                                        <%=PageLangs.Get("eform048_Rewards_directions2", "（績效管理辦法第5條規定）")%>
+                                
+                                    </span>
+                                    <ul style="padding: 0; margin-top: 10px;">
+                                        <li class="lineTop">1. <%=PageLangs.Get("eform048_Rewards_directions3", "大功一次：加考績總分9分")%></li>
+                                        <li class="lineTop">2. <%=PageLangs.Get("eform048_Rewards_directions4", "小功一次：加考績總分3分")%></li>
+                                        <li class="lineTop">3. <%=PageLangs.Get("eform048_Rewards_directions5", "嘉獎一次：加考績總分1分")%></li>
+                                        <li class="lineTop">4. <%=PageLangs.Get("eform048_Rewards_directions6", "大過一次：扣考績總分9分")%></li>
+                                        <li class="lineTop">5. <%=PageLangs.Get("eform048_Rewards_directions7", "小過一次：扣考績總分3分")%></li>
+                                        <li class="lineTop">6. <%=PageLangs.Get("eform048_Rewards_directions8", "申誡一次：扣考績總分1分")%></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive-sm MB15">
+                        <div class="TBContent">
+                            <table class="table">
+                                <thead>
+                                    <tr class="bg-gray TBborder">
+                                        <th class="tg-0pky LineR" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceCTitle1" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle2" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle3" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle4" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle5" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle6" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle7" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle8" runat="server"></aspxform:XLabel></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white TBborder">
+                                        <td class="tg-0pky Tb-middle LineR" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceCTitle1_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle2_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle3_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle4_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle5_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle6_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle7_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky Tb-middle FS20 LineR" rowspan="2" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceCTitle8_1" runat="server"></aspxform:XLabel></td>
+                                    </tr>
+                                    <tr class="bg-white TBborder">
+                                        <td class="tg-0pky Tb-middle LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle1_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle2_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle3_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle4_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle5_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle6_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceCTitle7_2" runat="server"></aspxform:XLabel></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <h2 class="SubTitle">
+                        <%=PageLangs.Get("eform048_Attendance", "出勤表現")%>：
+                    </h2>
+                    <!-- 出勤表現 彈跳內容 -->
+                    <div class="modal fade" id="PurpleBox" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content lineModalP">
+                                <div class="modal-header">
+                                    <h6 class="modal-title font-purple" id="exampleModalLabel"><%=PageLangs.Get("eform048_Attendance_directions", "出勤補充說明")%></h6>
+                                    <a class="btn-close" data-bs-dismiss="modal" aria-label="Close"></a>
+                                </div>
+                                <div class="modal-body TF">
+                                    <span>
+                                        <%=PageLangs.Get("eform048_Attendance_directions1", "依績效管理辦法第5條規定：")%>
+                                    
+                                    </span>
+                                    <ul style="padding: 0; margin-top: 10px;">
+                                        <li class="lineTop row">
+                                            <div class="col-3">1.<%=PageLangs.Get("eform048_sick_leave", "病假")%> :</div>
+                                            <div class="col"><%=PageLangs.Get("eform048_Attendance_directions2_2", "每日扣考績總分0.2分(請假時數未達半日者，以半日計算)。")%></div>
+                                        </li>
+                                        <li class="lineTop row">
+                                            <div class="col-3">2.<%=PageLangs.Get("eform048_personal_leave", "事假")%> :</div>
+                                            <div class="col"><%=PageLangs.Get("eform048_Attendance_directions3_2", "每日扣考績總分0.3分(請假時數未達半日者，以半日計算)。")%></div>
+                                        </li>
+                                        <li class="lineTop row">
+                                            <div class="col-3">3.<%=PageLangs.Get("eform048_Attendance_directions4_1", "遲到早退")%> :</div>
+                                            <div class="col"><%=PageLangs.Get("eform048_Attendance_directions4_2", "第1~20次每次扣考績總分0.1分，第21次起每次扣考績總分0.2分。")%></div>
+                                        </li>
+                                        <li class="lineTop row">
+                                            <div class="col-3">4.<%=PageLangs.Get("eform048_absence", "曠職")%> :</div>
+                                            <div class="col"><%=PageLangs.Get("eform048_Attendance_directions5_2", "一日扣考績總分3分(未滿一日者扣1.5分)。")%></div>
+                                        </li>
+                                        <li class="lineTop row">
+                                            <div class="col-3">5.<%=PageLangs.Get("eform048_PerfectAttendance", "全勤")%> :</div>
+                                            <div class="col">
+                                                5.1 <%=PageLangs.Get("eform048_Attendance_directions6_2", "全年無曠職、事假、病假、遲到早退、忘刷卡出勤補登記錄者，記為全勤，考績總分由各部門主管斟酌加0~3分。")%><br>
+                                                5.2 <%=PageLangs.Get("eform048_Attendance_directions6_3", "符合六職等(含)以上、代理部門主管、到職未滿一年或派駐海外者，不記全勤。")%>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive-sm MB15">
+                        <div class="TBContent">
+                            <table class="table">
+                                <thead>
+                                    <tr class="bg-gray TBborder">
+                                        <th class="tg-0pky LineR" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceDTitle1" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle2" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle3" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle4" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle5" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle6" runat="server"></aspxform:XLabel></th>
+                                        <th class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle7" runat="server"></aspxform:XLabel></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!--項目1-->
+                                    <tr class="bg-white TBborder">
+                                        <td class="tg-0pky Tb-middle LineR" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceDTitle1_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle2_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle3_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle4_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle5_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle6_1" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky Tb-middle FS20 LineR" rowspan="3" style="width: 15%;">
+                                            <aspxform:XLabel ID="lblFaceDTitle7_1" runat="server"></aspxform:XLabel></td>
+                                    </tr>
+                                    <tr class="bg-white TBborder">
+                                        <td class="tg-0pky Tb-middle LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle1_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle2_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle3_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle4_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle5_2" runat="server"></aspxform:XLabel></td>
+                                        <td class="tg-0pky LineR">
+                                            <aspxform:XLabel ID="lblFaceDTitle6_2" runat="server"></aspxform:XLabel></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                     <h2 class="SubTitle">
                         <%=PageLangs.Get("eform057_Interval_Table_Title", "績效考核分數及等級劃分如下表")%>：
                     </h2>

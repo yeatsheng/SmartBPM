@@ -179,4 +179,34 @@ order by a.cocode, a.empno, a.xlevel";
             return ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
         }
     }
+    public DataTable GetDHR623Rewards(string year, string helf, string cocode, string empno)
+    {
+        using (var ee = GetExecutionEngineByCococde(cocode))
+        {
+            var sql = @"select * from frm048_dhr623_rewards where year = :year and helf = :helf and empno = :empno";
+            var sqlParams = new
+            {
+                year = year,
+                helf = helf,
+                cocode = cocode,
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    public DataTable GetDHR624AttendRecords(string year, string helf, string cocode, string empno)
+    {
+        using (var ee = GetExecutionEngineByCococde(cocode))
+        {
+            var sql = @"select * from frm048_dhr624_attendrecords  where year = :year and helf = :helf and empno = :empno";
+            var sqlParams = new
+            {
+                year = year,
+                helf = helf,
+                cocode = cocode,
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
 }
