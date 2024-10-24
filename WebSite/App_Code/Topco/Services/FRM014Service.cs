@@ -116,7 +116,7 @@ public class FRM014Service
             from dcd003$master 
             where cocode = '{0}'  
             and quitdate is null
-            and empno = '{1}'", cocode, empno);
+            and empno = '{1}'", cocode, HR_Assist);
         }
         else if (cocode == "J25")
         {
