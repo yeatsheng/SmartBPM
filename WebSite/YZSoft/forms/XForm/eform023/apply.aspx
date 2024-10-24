@@ -25,8 +25,8 @@
         var hidCocode = LoginUser.CoCode;
 
 
-        ddlKeeper.XDataBind = ddlKeeper.GetBPMBindingString(masterTable);
-        hidKeeperName.XDataBind = hidKeeperName.GetBPMBindingString(masterTable);
+        ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
+        hidApplySealName.XDataBind = hidApplySealName.GetBPMBindingString(masterTable);
         ddlApplyScript.XDataBind = ddlApplyScript.GetBPMBindingString(masterTable);
         hidApplyScriptName.XDataBind = hidApplyScriptName.GetBPMBindingString(masterTable);
 
@@ -58,17 +58,17 @@
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
-            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperFORTZValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
             
         }
         else if (LoginUser.CoCode == "M") { 
-            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperFORMValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
         }
         else
         {
-            hidKeeperName.HiddenExpress = string.Format("javascript('KeeperValueChange',{0})", ddlKeeper.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
         }
 
@@ -92,8 +92,8 @@
     }
     private void Bind(FRM023Service srv)
     {
-        ddlKeeper.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
-        ddlKeeper.DataBind();
+        ddlApplySeal.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlApplySeal.DataBind();
         //承辦刻印單位
         ddlSealDepartment.DataSource = srv.GetR12YPE();
         ddlSealDepartment.DataBind();
@@ -139,8 +139,8 @@
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
         //印鑑類別選擇
-        ddlKeeper.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-        ddlKeeper.SelectedIndex = 0;
+        ddlApplySeal.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        ddlApplySeal.SelectedIndex = 0;
 
 
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
@@ -172,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241023006"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024002"></script>
 
 </head>
 <body>
@@ -193,9 +193,9 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50"> 
-                                    <aspxform:XDropDownList ID="ddlKeeper" runat="server" DataTextField="SealName" DataValueField="SealType" >
+                                    <aspxform:XDropDownList ID="ddlApplySeal" runat="server" DataTextField="SealName" DataValueField="SealType" >
                                         </aspxform:XDropDownList>
-                                        <aspxform:XTextBox ID="hidKeeperName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                        <aspxform:XTextBox ID="hidApplySealName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                                 
                                 <div class=" w-50"> 

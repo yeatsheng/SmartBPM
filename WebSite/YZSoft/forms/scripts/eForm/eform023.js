@@ -345,7 +345,7 @@ function ApplyScriptFORMValueChange(val, e, target) {//申請原因
 }
 
 
-function KeeperValueChange(val, e, target) {//印鑑類別
+function ApplySealValueChange(val, e, target) {//印鑑類別
     //印鑑類別選擇需重新撈取原保管人
     //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
 
@@ -391,7 +391,7 @@ function KeeperValueChange(val, e, target) {//印鑑類別
         
 
     } else if (val === '') {
-        document.getElementById('ddlKeeper').value = "";
+
         //$('#ddlSealDepartment input').attr('disabled', true);
 
     }
@@ -402,7 +402,7 @@ function KeeperValueChange(val, e, target) {//印鑑類別
     return true;
 }
 
-function KeeperFORTZValueChange(val, e, target) {//印鑑類別
+function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
     checkDuplicateSeal();//觸發重複印鑑明細撈取
 
@@ -427,7 +427,7 @@ function KeeperFORTZValueChange(val, e, target) {//印鑑類別
 
 
     } else if (val === '') {
-        document.getElementById('ddlKeeper').value = "";
+        document.getElementById('ddlApplySeal').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
 
     }
@@ -436,7 +436,7 @@ function KeeperFORTZValueChange(val, e, target) {//印鑑類別
     return true;
 }
 
-function KeeperFORMValueChange(val, e, target) {//印鑑類別
+function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 
     checkDuplicateSeal();//觸發重複印鑑明細撈取
 
@@ -461,7 +461,7 @@ function KeeperFORMValueChange(val, e, target) {//印鑑類別
 
 
     } else if (val === '') {
-        document.getElementById('ddlKeeper').value = "";
+        document.getElementById('ddlApplySeal').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
 
     }
