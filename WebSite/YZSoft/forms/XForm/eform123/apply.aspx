@@ -30,10 +30,31 @@
         lblRecomTypeTitle.Text = PageLangs.Get("eform123_RecomType", "推薦類別");
         lblRecomClassTitle.Text = PageLangs.Get("eform123_RecomClass", "核定事由");
 
+        hidRecomEmpNo.XDataBind = hidRecomEmpNo.GetBPMBindingString(masterTable);
+        hidRecomEmpName.XDataBind = hidRecomEmpName.GetBPMBindingString(masterTable);
+        hidRecomDeptNo.XDataBind = hidRecomDeptNo.GetBPMBindingString(masterTable);
+        lblRecomDeptName.XDataBind = lblRecomDeptName.GetBPMBindingString(masterTable);
+        hidNewCoCode.XDataBind = hidNewCoCode.GetBPMBindingString(masterTable);
+        lblNewCoCodeName.XDataBind = lblNewCoCodeName.GetBPMBindingString(masterTable);
+        hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
+        hidNewEmpName.XDataBind = hidNewEmpName.GetBPMBindingString(masterTable);
+        hidNewDeptNo.XDataBind = hidNewDeptNo.GetBPMBindingString(masterTable);
+        lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
+        lblNewHireDate.XDataBind = lblNewHireDate.GetBPMBindingString(masterTable);
+        lblNewDClass.XDataBind = lblNewDClass.GetBPMBindingString(masterTable);
+        lblNewEduName.XDataBind = lblNewEduName.GetBPMBindingString(masterTable);
+        lblNewDutyName.XDataBind = lblNewDutyName.GetBPMBindingString(masterTable);
+        hidNewLeaderNo.XDataBind = hidNewLeaderNo.GetBPMBindingString(masterTable);
+        lblNewLeaderName.XDataBind = lblNewLeaderName.GetBPMBindingString(masterTable);
         ddlRecomType.XDataBind = ddlRecomType.GetBPMBindingString(masterTable);
+        hidRecomTypeName.XDataBind = hidRecomTypeName.GetBPMBindingString(masterTable);
         ddlRecomClass.XDataBind = ddlRecomClass.GetBPMBindingString(masterTable);
+        hidRecomClassName.XDataBind = hidRecomClassName.GetBPMBindingString(masterTable);
+        txtRecomAmt.XDataBind = txtRecomAmt.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
+        hidRecomTypeName.HiddenExpress = string.Format("javascript('RecomTypeValueChange',{0})", ddlRecomType.XDataBind);
+        hidRecomClassName.HiddenExpress = string.Format("javascript('RecomClassValueChange',{0})", ddlRecomClass.XDataBind);
         txtRecomAmt.HiddenExpress = string.Format("javascript('showAmt',{0})", ddlRecomClass.XDataBind);
 
         if (cocode.Equals("A"))
@@ -97,6 +118,9 @@
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
+                            <aspxform:XTextBox ID="hidRecomEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidRecomEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidRecomDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm123_RecomDept", "推薦人部門")%>
@@ -120,6 +144,9 @@
                                 </Columns>
                             </cc1:AutoComplete>
                             <aspxform:XTextBox ID="hidNewCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidNewEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidNewEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidNewDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm123_NewCoCode", "被推薦公司")%>
@@ -146,6 +173,7 @@
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblNewLeaderName" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidNewLeaderNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -175,6 +203,7 @@
                         </div>
                         <div class="col-6 ContentB">
                              <aspxform:XDropDownList ID="ddlRecomType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidRecomTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                            <span class="font-red">*</span>
@@ -187,7 +216,8 @@
                                 <asp:ListItem Value="B" Text="試用期滿審核通過"></asp:ListItem>
                                 <asp:ListItem Value="C" Text="服務滿一年"></asp:ListItem>
                                 <asp:ListItem Value="D" Text="計時人員或其他"></asp:ListItem>
-                            </aspxform:XDropDownList>                            
+                            </aspxform:XDropDownList>            
+                            <aspxform:XTextBox ID="hidRecomClassName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -454,8 +484,14 @@
 			//送件前事件
 		}
 		
-		TOPCO.FnsReady.push(function () {
-
+            TOPCO.FnsReady.push(function () {
+                debugger;
+                var rows = agent.FormTablesByName['FRM123'].Rows;
+                if (rows.length > 0) {
+                    $('#atcRecomEmp_txt_Text').val('A 04077 林羽');
+                    $('#atcRecomEmp_txt_Value').val('04077');
+                    $('#atcNewEmp_txt_Value').val(agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
+                }
         });
         </script>
     </form>

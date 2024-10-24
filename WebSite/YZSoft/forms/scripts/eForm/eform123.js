@@ -28,6 +28,9 @@ function atcRecomEmpOnChange(e, row, text) {
         return;
     } 
     $('#lblRecomDeptName span').text(row.DEPTABBV);
+    $('#hidRecomEmpNo input').val(row.EMPNO);
+    $('#hidRecomEmpName input').val(row.EMPNAMEC);
+    $('#hidlRecomDeptNo input').val(row.DEPTNO);
 }
 function atcNewEmpOnChange(e, row, text) {
     if (row === undefined || row === '') {
@@ -37,6 +40,9 @@ function atcNewEmpOnChange(e, row, text) {
     var cocode = row.COCODE;
     $('#hidNewCoCode input').val(cocode);
     var empno = row.EMPNO;
+    $('#hidNewEmpNo input').val(empno);
+    $('#hidNewEmpName input').val(row.EMPNAMEC);
+    $('#hidNewDeptNo input').val(row.DEPTNO);
     GetHighEducation(empno);
     $.ajax({
         type: 'GET',
@@ -46,14 +52,16 @@ function atcNewEmpOnChange(e, row, text) {
             var coabbv = result['DirectDeptShortName'];
             var dept = result['DepartmentShortName'];
             var position = result['PositionName'];
-            var leader = result['DirectorCnName'];
+            var leader = result['DirectorCode'];
+            var leadername = result['DirectorCnName'];
             var dclass = result['Grade'];
             var hiredate = formatInputDate(new Date(result['Date']));
             var soprolename = result['sop_roleName'];
             $('#lblNewCoCodeName span').text(coabbv);
             $('#lblNewDeptName span').text(dept);
             $('#lblNewDutyName span').text(position);
-            $('#lblNewLeaderName span').text(leader);
+            $('#hidNewLeaderNo input').val(leader);
+            $('#lblNewLeaderName span').text(leadername);
             $('#lblNewDClass span').text(dclass);
             $('#lblNewHireDate span').text(hiredate);
             GetRecomType(cocode,soprolename);
@@ -310,6 +318,14 @@ function showAmt(val, str, el) {
         }
     }
     return false;
+}
+function RecomTypeValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function RecomClassValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
 }
 //XML字串轉JSON
 function parseXmlToJson(xml) {
