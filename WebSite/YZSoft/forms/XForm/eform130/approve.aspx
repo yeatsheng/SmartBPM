@@ -15,7 +15,70 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    
+        var masterTable = "FRM130";
+        var d1Table = "FRM130_D1";
+        var formData = GetFormData<Form130Data>();
+        var srv = new FRM130Service(_dbSrv);
+        var BPstation=GetBPstation();
+        uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
+        Area1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "國內");
+        Area2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "國外");
+        lblClassNameTitle.InnerText = PageLangs.Get("eform130_Desc", "課程名稱");
+        lblUnitTitle.InnerText = PageLangs.Get("eform130_Desc", "主辦單位");
+        lblAreaTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點說明");
+        lblClassDateTitle.InnerText = PageLangs.Get("eform130_Desc", "上課日期");
+        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時間");
+        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時數");
+        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Desc", "講師姓名");
+        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓學員名單");
+        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓總人數");
+        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_Desc", "預計訓練總費用");
+        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
+        lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");
+        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別");
+        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號");
+        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名");
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號");
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱");
+        lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_To", "受訓金額");
+        lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
+        lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
+        lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
+        lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.依據教育訓練程序書之規定： ");
+        lblDeferNote3_1.InnerText = PageLangs.Get("eform130_DeferNote3_1", "(1)受訓後三個月內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用。");
+        lblDeferNote3_2.InnerText = PageLangs.Get("eform130_DeferNote3_2", "(2)受訓後半年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用之二分之一。");
+        lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
+        lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
+        
+        lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
+        lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
+        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
+        lblAreaDesc.XDataBind = lblAreaDesc.GetBPMBindingString(masterTable);
+        lblSClassDate.XDataBind = lblSClassDate.GetBPMBindingString(masterTable);
+        lblEClassDate.XDataBind = lblEClassDate.GetBPMBindingString(masterTable);
+        lblSClassTime.XDataBind = lblSClassTime.GetBPMBindingString(masterTable);
+        lblEClassTime.XDataBind = lblEClassTime.GetBPMBindingString(masterTable);
+        lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
+        lblTeacher.XDataBind = lblTeacher.GetBPMBindingString(masterTable);
+        hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
+        lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
+        lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
+        lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
+        lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
+        lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
+        lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+        if (Request["pid"] == null)
+         {
+             uceFormComment.Visible = false;
+         }
+         if (Request["tid"] != null && Request["pid"] != null)
+         {
+             hidBpStation.Value = BPstation;
+         }
     }
 
 </script>
@@ -32,6 +95,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/Numeral.js"></script>
+    <script src="../../scripts/eForm/eform130.js?202223333"></script>
 </head>
 <body>
     <form runat="server">
@@ -43,14 +108,258 @@
                 <div class="container-fluid">
                     <uc3:uceFormApplyInfoHR id="uceFormApplyInfoHR" runat="server" ReadOnly="true" DisplayStyle="D"></uc3:uceFormApplyInfoHR>
                     <!-- 各表單內容 -->
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassNameTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblClassName" runat="server"></aspxform:XLabel>
+                           
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblUnitTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                             <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
+                           
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblAreaTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentB align-items-center">
+                            <div class="col-12 tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea1" disabled >
+                                    <label class="form-check-label" runat="server" id="Area1Text" for="rdoArea1"></label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea2" disabled>
+                                    <label class="form-check-label" runat="server" id="Area2Text" for="rdoArea2"></label>
+                                </div>
+                            </div>
+
+                            <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblAreaDescTitle" runat="server" />
+
+
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                             <aspxform:XLabel ID="lblAreaDesc" runat="server"></aspxform:XLabel>
+                           
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassDateTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblSClassDate" runat="server"></aspxform:XLabel>
+                                                       
+                            <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
+                             <aspxform:XLabel ID="lblEClassDate" runat="server"></aspxform:XLabel>
+
+
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassTimeTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentB align-middle">
+                           
+                            <aspxform:XLabel ID="lblSClassTime" runat="server"></aspxform:XLabel>
+                          
+                            <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
+                           
+                            <aspxform:XLabel ID="lblEClassTime" runat="server">：</aspxform:XLabel>
+                          
+
+                  
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassTimeNumberTitle" runat="server" />
+
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                              <aspxform:XLabel ID="lblClassTime" runat="server">：</aspxform:XLabel>
+                          
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblTeacherTitle" runat="server" />
+
+
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                             <aspxform:XLabel ID="lblTeacher" runat="server">：</aspxform:XLabel>
+                           
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassEmpnoTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentB BrText">
+                            <div class="w-100">
+                                <table id="tableD1" runat="server" class="table table-bordered">
+                                    <thead>
+                                        <tr class="text-center table-secondary">
+                                            <td style="display: none"></td>
+                                           
+                                            <td class="TBborder align-middle col-2">
+                                                <label id="lblcocodeTitle" runat="server" />
+
+                                            </td>
+                                            <td class="TBborder align-middle col-2">
+                                                <label id="lblempnoTitle" runat="server" />
+
+                                            </td>
+                                            <td class="TBborder align-middle col-2">
+                                                <label id="lblempnamecTitle" runat="server" />
+
+                                            </td>
+                                            <td class="TBborder align-middle col-2">
+                                                <label id="lbldeptnoTitle" runat="server" />
+
+                                            </td>
+                                            <td class="TBborder align-middle col-2">
+                                                <label id="lbldeptabbvTitle" runat="server" />
+
+                                            </td>
+                                             <td class="TBborder align-middle col-2">
+                                                 <label id="lblTrainAmtTitle" runat="server" />
+
+                                             </td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr id="rowD1" class="bg-white text-center">
+                                            <td class="Tb-middle TBborder" style="display: none">
+                                                <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                            </td>
+                                          
+                                            <td class="align-middle TBborder col-2">
+                                                <aspxform:XLabel ID="lblTrainCocode" name="lblTrainCocode" runat="server"></aspxform:XLabel>
+                                            </td>
+                                            <td class="align-middle TBborder col-2">
+                                                <aspxform:XLabel ID="lblTrainEmpno" name="lblTrainEmpno" runat="server"></aspxform:XLabel>
+                                            </td>
+                                            <td class="align-middle TBborder col-2">
+                                                <aspxform:XLabel ID="lblTrainEmpname" name="lblTrainEmpname" runat="server"></aspxform:XLabel>
+                                            </td>
+                                            <td class="align-middle TBborder col-2">
+                                                <aspxform:XLabel ID="lblTrainDeptno" name="lblTrainDeptno" runat="server"></aspxform:XLabel>
+                                            </td>
+                                            <td class="align-middle TBborder col-2">
+                                                <aspxform:XLabel ID="lblTrainDeptname" name="lblTrainDeptname" runat="server"></aspxform:XLabel>
+                                            </td>
+                                             <td class="align-middle TBborder col-2">
+                                                 <aspxform:XLabel ID="lblTrainAmt" name="lblTrainAmt" runat="server"></aspxform:XLabel>
+                                             </td>
+
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblTotalEmpnoTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblTempTotalEmpno" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidTotalEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblClassAmtTitle" runat="server" />
+
+
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                             <aspxform:XLabel ID="lblClassAmt" runat="server"></aspxform:XLabel>                         
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <label id="lblSubsidyTitle" runat="server" />
+
+
+                        </div>
+                        <div class="col-4 ContentB">
+                            <aspxform:XLabel ID="lblSubsidy" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+                    <input type="hidden" id="hidBpStation" runat="server">
+                    <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
+                     <div id="DeferNote" class="justify-content-start">
+                             <h2 class="SubTitle" id="lblDeferNote" runat="server"/>
+                             <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote1" runat="server" style="margin-left: 14px;"/>                        
+                             </p>
+                             <p class="ListText font-red" runat="server">                            
+                                       <label id="lblDeferNote2" runat="server" style="margin-left: 14px;"/>                      
+                             </p>                         
+                             <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote3" runat="server" style="margin-left: 14px;"/>                         
+                             </p>
+                              <p class="ListText font-red" runat="server">
+                                  <label id="lblDeferNote3_1" runat="server" style="margin-left: 25px;" />
+                              </p>
+                              <p class="ListText font-red" runat="server">
+                                  <label id="lblDeferNote3_2" runat="server" style="margin-left: 25px;" />
+                              </p>
+                             <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote4" runat="server" style="margin-left: 14px;"/>                                                           
+                             </p>
+                             <p class="ListText font-red" runat="server">                            
+                                      <label id="lblDeferNote5" runat="server" style="margin-left: 14px;"/>                                                           
+                             </p>
+                     </div>
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                 </div>
+             </div>
             </SECTION>
             <FOOTER>
             </FOOTER>
@@ -65,21 +374,31 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
-			//送件提交後事件              
+			//送件提交後事件 
+            if (data.success === false) return false;
+            if (agent.StepName.split('-')[0] === 'FINISH') {
+                return FinishHandle(TOPCO.tempData);
+            }
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
-    </script>
+            };
+            validateMsg = {
+                NumberOfPeopleValue: '<%= PageLangs.Get("eform130_NumberOfPeople","人") %>',
+           
+         };
+        </script>
     </form>
 </body>
 </html>

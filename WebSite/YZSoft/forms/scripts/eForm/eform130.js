@@ -303,87 +303,29 @@ function ApplyShowUI() {
     }
 }
 function ApproveShowUI() {
-    var bpStation = $("#hidBpStation").val();
-    var Station = ['C', 'D', 'E', 'G'];
-    var StationC = "C";
-    var StationD = "D";
-    var StationE = "E";
-    var StationG = "G";
-    var ReturnState = "";
-    if (agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep != '') {
-        ReturnState = TOPCO.RecedeStep;//退件狀態(RecedeStep呈現關卡名稱)
+    debugger;
+    if ($("#hidArea input").val() == "1") {
+        $("#rdoArea1").prop('checked', true);
     }
+    else if ($("#hidArea input").val() == "2") {
+        $("#rdoArea2").prop('checked', true);
+    }
+    var SClassDateTemp = new Date(agent.FormTablesByName.FRM130.Rows[0].SClassDate);
+    var SClassDate = formatInputDate(SClassDateTemp);
+    $("div[id=lblSClassDate]").find('span')[0].innerText = SClassDate;
+    var EClassDateTemp = new Date(agent.FormTablesByName.FRM130.Rows[0].EClassDate);
+    var EClassDate = formatInputDate(EClassDateTemp);
+    $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
 
-    if (bpStation == "0" || bpStation == "FINISH") {//歸檔//FINISH
-        bpStation = "Z";
-    }
-    
-    if (bpStation != StationC) {        
-        $("span[id=caseCstar]").hide();
-        if (ReturnState == '') {
-            $("#atcAssignEmpNo").hide();
-            if (bpStation < StationC) {//非退件及小於C關卡不顯示C關卡欄位
-                $("div[id=CaseC]").hide();
-            }
-        }
-        else {
-            $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態
-            $('#atcAssignEmpNo input').attr('disabled', true);
-        }
-    }
-    else {      
-            $("#lblAssignEmpName").hide();//不管退件或非退件~C關卡都是呈現編輯狀態   
-    }
+    $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
-    if (bpStation != StationD) {       
-        $("span[id=caseDstar]").hide();
-        if (ReturnState == '') {
-            $("#txtEvalExp").hide();
-            if (bpStation < StationD) {//非退件及小於D關卡不顯示D關卡欄位
-                $("div[id=CaseD]").hide();
-            }
-        }
-        else {
-            $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-            $('#txtEvalExp textarea').attr('disabled', true);
-        }
+    var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
+    for (var i = 0; i < d1length; i++) {
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM130.Rows[0].Subsidy;
     }
-    else {
-        $("div[id=uctEvalExp_lblData]").hide();//不管退件或非退件~D關卡都是呈現編輯狀態
-    }
-
-    if (bpStation != StationE) {      
-        $("span[id=caseEstar]").hide();
-        if (ReturnState == '') {
-            $("#txtDataSubmitExp").hide();
-            if (bpStation < StationE) {//非退件及小於E關卡不顯示E關卡欄位
-                $("div[id=CaseE]").hide();
-            }
-        }
-        else {
-            $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-            $('#txtDataSubmitExp textarea').attr('disabled', true);
-        }
-    }
-    else {
-        $("div[id=uctDataSubmitExp_lblData]").hide();//不管退件或非退件~E關卡都是呈現編輯狀態
-    }
-
-    if (bpStation != StationG) {       
-        $("span[id=caseGstar]").hide();
-        if (ReturnState == '') {
-            $("#txtEvalResultExp").hide();
-            if (bpStation < StationG) {//非退件及小於G關卡不顯示G關卡欄位
-                $("div[id=CaseG]").hide();
-            }
-        }
-        else {
-            $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
-            $('#txtEvalResultExp textarea').attr('disabled', true);
-        }
-    }
-    else {
-        $("div[id=uctEvalResultExp_lblData]").hide();//不管退件或非退件~G關卡都是呈現編輯狀態
+    //lblTrainAmt
+    if (lblCocode[0].innerText.startsWith('T')) {
+        $("#DeferNote").hide();
     }
 }
 function formatInputDate(date) {
