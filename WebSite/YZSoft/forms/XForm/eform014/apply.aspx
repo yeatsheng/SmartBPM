@@ -280,7 +280,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241016001"></script>
+    <script src="../../scripts/eForm/eform014.js?20241023002"></script>
 </head>
 <body>
     <form runat="server">
@@ -464,7 +464,8 @@
                          </div>
                      </div>
                     <div class="row TBborder" id="div_AbilityForTZ" style="display: none;">
-                        <div class="col-2 Title bg-gray">                          
+                        <div class="col-2 Title bg-gray">        
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_Ability", "相關能力要求")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -814,7 +815,7 @@
                 txtExperienceValue: '<%= PageLangs.Get("eform014_ExperienceValueValue","選擇需相關經驗年資必填") %>',
                 txtExperienceNotesValue: '<%= PageLangs.Get("eform014_ExperienceNotesValue","選擇需相關經驗，工作經驗說明必填") %>',
             chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
-
+                txtAbilityValue: '<%= PageLangs.Get("eform014_AbilityValue","相關能力要求必填") %>',
                 txtLeaveEmpNameValue: '<%= PageLangs.Get("eform014_LeaveEmpNameValue","選擇遞補離職同仁必填") %>',
         };
         </script>

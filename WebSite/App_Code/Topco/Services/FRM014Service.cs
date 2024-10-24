@@ -227,7 +227,8 @@ order by empno
     //取得內部職稱資料清單:公司別非(T、Z)SQL
     public DataTable GetUseJobTypeToDutytype(string cocode,string duty_type)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
         {
             var sql = string.Format(@"
                         select dutyno,rank || '-' || dutyname as dutyname ,decode(duty_type,'1','A','2','B','3','C','4','D','5','E','') as duty_type,rank,duty_step 
@@ -299,9 +300,6 @@ order by duty_type,dutyno
         }
     }
 
-    //095
-
-
     /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
@@ -343,10 +341,12 @@ order by duty_type,dutyno
         {
             bpChainId = "supers-0";//董事長
         }
-        else {
+        else
+        {
             bpChainId = "supers-3";//總經理
         }
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18")) {
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18"))
+        {
             //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
             bpChainId = "supers-3";//總經理
         }
@@ -365,7 +365,8 @@ order by duty_type,dutyno
         {
             bpChainId = "supers-0";
         }
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23")) {
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23"))
+        {
             if (int.TryParse(Grade, out gradeValue) && gradeValue >= 5)
             {
                 bpChainId = "supers-0";//董事長
@@ -375,7 +376,7 @@ order by duty_type,dutyno
                 bpChainId = "supers-1";//執行長級
             }
         }
-        
+
 
         ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
         //if (formData.APP_EFORM_COMMON.Cocode != "M"
@@ -392,6 +393,9 @@ order by duty_type,dutyno
 
         return nextUsers;
     }
+
+
+
     /// <summary>
     /// 取得所有高階主管簽核資訊
     /// </summary>
@@ -427,7 +431,15 @@ order by duty_type,dutyno
             //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
             bpChainId = "supers-3";//總經理
         }
-        
+        //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)新進人員沒有職等可判斷
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
+        {
+
+            bpChainId = "supers-0";//董事長
+
+        }
+
+
         if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
         {
             if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
@@ -476,9 +488,11 @@ order by duty_type,dutyno
             }
         }
         //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)=>1. 集董不簽核(A-031.19.76)20240430 賴董於20240417代理集團董事長一職
-        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G")) {
-            
-            if (signUsers.Contains(groupChairman)) {
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
+        {
+
+            if (signUsers.Contains(groupChairman))
+            {
                 signUsers.Remove(groupChairman);
             }
 
@@ -513,6 +527,46 @@ order by duty_type,dutyno
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
+
+    }
+
+    /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGC(Form014Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-0";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form014Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //List<string> stationASigners = GetAllUsersInStationE(formData, loginUser).Split(';').ToList(); //高階主管簽核人員資料
+        List<string> stationASigners = GetAllUsersInStationE(formData).Split(';').ToList(); //高階主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
     }
 
     /// <summary>

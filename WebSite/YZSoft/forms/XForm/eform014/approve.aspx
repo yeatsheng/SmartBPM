@@ -202,8 +202,16 @@
             hfODExtNo.Value = extnoVal;
             lblODExtNo.Value = extnoVal;
         }
-
-
+        if (bpStation.Equals("D") || bpStation.Equals("A") || bpStation.Equals("E")) { 
+            uceFormApply.HasUnderstand = true;
+        }
+        
+        //非崇越(A)公司階層主管D中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
+        if (FormSetting.IsShowReportTo && formData.APP_EFORM_COMMON.Cocode!="A" && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
 
         Bind(srv);
     }
@@ -234,7 +242,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20240911002"></script>
+    <script src="../../scripts/eForm/eform014.js?20241024001"></script>
 </head>
 <body>
     <form runat="server">
@@ -666,7 +674,7 @@
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfODExtNo" runat="server">
-
+                <input type="hidden" id="hidIsReportToChairman" runat="server" />
             </div>
 
             <div>
@@ -699,6 +707,7 @@
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
             var cocode = $("#hfcocode").val();
+            var bpStation = $("#hfBpStation").val();
             if (cocode == "T" || cocode == "Z") {
                 $("#div_TraitsTZcocode").show();
                 $("#div_AbilityForTZ").show();
@@ -706,14 +715,12 @@
             else {
                 $("#div_TraitsTZcocode").hide();
                 $("#div_AbilityForTZ").hide();
+                if (bpStation == "B") {
+                    $("#div_ATCEmpno").show();
+
+                }
             }
 
-            debugger;
-            var bpStation = $("#hfBpStation").val();
-            if (bpStation == "B") {
-                $("#div_ATCEmpno").show();
-                
-            }
             if (bpStation == "C") {
                 $("#div_h2").show();
             }

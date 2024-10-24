@@ -551,7 +551,7 @@ function validation(data) { //必填欄位控卡
 
    
 
-
+    var bpStation = $("#hfBpStation").val();
     debugger;
     if (cocodeVal == "T" || cocodeVal == "Z") {
         var checkboxIds = [
@@ -578,6 +578,11 @@ function validation(data) { //必填欄位控卡
             msg += (validateMsg['chkAttributeItemValue'] + '\n');
             result = false;
         }
+        if (frm014['Ability'] == '') {
+            msg += (validateMsg['txtAbilityValue'] + '\n');
+            result = false;
+        }
+
     }
     else {
         if (frm014['EmpType'] == '2') {
@@ -596,15 +601,16 @@ function validation(data) { //必填欄位控卡
                 result = false;
             }
         }
-    }
-
-    var bpStation = $("#hfBpStation").val();
-    if (bpStation == 'B') {
-        if (frm014['ODEmpNo'] == '' ) {
-            msg += (validateMsg['atcODValue'] + '\n');
-            result = false;
+        if (bpStation == 'B') {
+            if (frm014['ODEmpNo'] == '') {
+                msg += (validateMsg['atcODValue'] + '\n');
+                result = false;
+            }
         }
     }
+
+    
+    
     if (bpStation == 'C') {
         if (frm014['YearQty'] == '') {
             msg += (validateMsg['txtYearQtyValue'] + '\n');
