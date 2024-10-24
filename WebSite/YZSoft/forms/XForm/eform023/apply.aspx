@@ -291,9 +291,9 @@
                                 <strong><span style="font-size: 14pt; color: #000099">印鑑類別選擇說明</span></strong></td>
                         </tr>
                         <tr style="background-color: #f1f1f1;">
-                            <td class="text-left">
+                            <td class="text-left" style="height: 24px">
                                 <%=PageLangs.Get("EForm023_remark", "印鑑類別")%></td>
-                            <td class="text-left">
+                            <td class="text-left" style="height: 24px">
                                 <%=PageLangs.Get("EForm023_remark", "說明")%></td>
                         </tr>
                         <tr>
