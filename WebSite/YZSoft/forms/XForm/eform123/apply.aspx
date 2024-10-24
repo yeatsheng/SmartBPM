@@ -30,7 +30,11 @@
         lblRecomTypeTitle.Text = PageLangs.Get("eform123_RecomType", "推薦類別");
         lblRecomClassTitle.Text = PageLangs.Get("eform123_RecomClass", "核定事由");
 
+        ddlRecomType.XDataBind = ddlRecomType.GetBPMBindingString(masterTable);
+        ddlRecomClass.XDataBind = ddlRecomClass.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
+
+        txtRecomAmt.HiddenExpress = string.Format("javascript('showAmt',{0})", ddlRecomClass.XDataBind);
 
         if (cocode.Equals("A"))
         {
@@ -115,6 +119,7 @@
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
+                            <aspxform:XTextBox ID="hidNewCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm123_NewCoCode", "被推薦公司")%>
@@ -169,14 +174,20 @@
                             <aspxform:XLabel ID="lblRecomTypeTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-6 ContentB">
-                             <aspxform:XDropDownList ID="ddlRecomTypeName" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                             <aspxform:XDropDownList ID="ddlRecomType" runat="server" CssClass="w-100"></aspxform:XDropDownList>
                         </div>
                         <div class="col-2 Title bg-gray">
                            <span class="font-red">*</span>
                             <aspxform:XLabel ID="lblRecomClassTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 ContentB">
-                            <aspxform:XDropDownList ID="ddlRecomClassName" DataValueField="SystemId" DataTextField="SystemName" runat="server" CssClass="w-100"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList ID="ddlRecomClass" runat="server">
+                                <asp:ListItem Value="" Text=""></asp:ListItem>
+                                <asp:ListItem Value="A" Text="錄用報到"></asp:ListItem>
+                                <asp:ListItem Value="B" Text="試用期滿審核通過"></asp:ListItem>
+                                <asp:ListItem Value="C" Text="服務滿一年"></asp:ListItem>
+                                <asp:ListItem Value="D" Text="計時人員或其他"></asp:ListItem>
+                            </aspxform:XDropDownList>                            
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -184,7 +195,7 @@
                            <%=PageLangs.Get("EForm123_RecomAmt", "推薦獎金")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblRecomAmt" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="txtRecomAmt" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
