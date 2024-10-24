@@ -19,8 +19,8 @@
         var d1Table = "FRM130_D1";
         var srv = new FRM130Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
-        rdoArea1.Text = PageLangs.Get("eform095_ApplyType1", "國內");
-        rdoArea2.Text = PageLangs.Get("eform095_ApplyType2", "國外");
+        Area1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "國內");
+        Area2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "國外");
         lblClassNameTitle.InnerText = PageLangs.Get("eform130_Desc", "課程名稱");
         lblUnitTitle.InnerText = PageLangs.Get("eform130_Desc", "主辦單位");
         lblAreaTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點");
@@ -52,8 +52,8 @@
 
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
-        rdoArea1.XDataBind = rdoArea1.GetBPMBindingString(masterTable);
-        rdoArea2.XDataBind = rdoArea2.GetBPMBindingString(masterTable);
+        //rdoArea1.XDataBind = rdoArea1.GetBPMBindingString(masterTable);
+        //rdoArea2.XDataBind = rdoArea2.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
@@ -62,7 +62,7 @@
         hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
-        lblTotalEmpno.XDataBind = lblTotalEmpno.GetBPMBindingString(masterTable);
+        hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
         hidCalClassAmt.XDataBind = hidCalClassAmt.GetBPMBindingString(masterTable);
@@ -75,8 +75,8 @@
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
-        hidArea1.Express = string.Format("javascript('AreaChange',{0})", rdoArea1.XDataBind);
-        hidArea2.Express = string.Format("javascript('AreaChange',{0})", rdoArea2.XDataBind);
+        //hidArea1.Express = string.Format("javascript('AreaChange',{0})", rdoArea1.XDataBind);
+        //hidArea2.Express = string.Format("javascript('AreaChange',{0})", rdoArea2.XDataBind);
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
      <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?2026333533133335333233333243333223323338"></script>
+    <script src="../../scripts/eForm/eform130.js?202633353333313332332423373334333333433333223323338"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -165,12 +165,18 @@
                            
                         </div>
                         <div class="col-4 ContentB align-items-center">
-                             <aspxform:XRadioButton ID="rdoArea1" runat="server" />&nbsp;
-                                <aspxform:XRadioButton ID="rdoArea2" runat="server" />
+                            <div class="col-12 tr-box">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea1">
+                                                <label class="form-check-label" runat="server" id="Area1Text" for="rdoArea1"></label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea2">
+                                                <label class="form-check-label" runat="server" id="Area2Text" for="rdoArea2"></label>
+                                            </div>
+                                         </div>
                              
                               <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidArea1" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidArea2" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -330,20 +336,7 @@
 
                                      </tbody>
                                  </table>
-                               <%-- <table id="usagerTable" class="table table-bordered">
-                                    <thead>
-                                        <tr>
-                                            <th>&nbsp;</th>
-                                            <th runat="server" id="lblcocodeTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                            <th runat="server" id="lblempnoTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                            <th runat="server" id="lblempnamecTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                            <th runat="server" id="lblempnamecTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                            <th runat="server" id="lbldeptabbvTitle" align="center" valign="middle" style="background-color: #F1F1F1; font-weight: normal; font-style: normal; height: 26px;"></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                </table>--%>
+                              
                             </div>
                         </div>
                     </div>
@@ -354,7 +347,8 @@
                            
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblTotalEmpno" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblTempTotalEmpno" runat="server"></aspxform:XLabel>
+                             <aspxform:XTextBox ID="hidTotalEmpno" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -367,7 +361,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                              <aspxform:XTextBox ID="txtClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidCalClassAmt" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidCalClassAmt" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <label id="lblSubsidyTitle" runat="server"/> 
@@ -441,8 +435,18 @@
                RepeatValue: '<%= PageLangs.Get("eform195_Validate_Repeat","該受訓人員已存在！") %>',
                 NanValue: '<%= PageLangs.Get("eform195_Validate_SupplierName","預計訓練費用需為數字！") %>',
                 MaxValue: '<%= PageLangs.Get("eform195_Validate_ProductBrandName","預計訓練費金額超出上限！") %>',
-               NoProductAttributeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","產品屬性為必填！") %>',
-
+                DateLateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課開始日期晚於結束日期！") %>',
+                TimeLateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課開始時間晚於結束時間！") %>',
+                NoClassNameValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","課程名稱為必填！") %>',
+                NoUnitValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","主辦單位為必填！") %>',
+                NoAreaValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓地點為必填！") %>',
+                NoAreaDescValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓地點說明為必填！") %>',
+                NoClassDateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課日期為必填！") %>',
+                NoClassTimeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時間為必填！") %>',
+                NoClassTimeNumberValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時數為必填！") %>',
+                NoTeacherValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","講師姓名為必填！") %>',
+                NoTotalEmpnoValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓學員名單為必填！") %>',
+                NoClassAmtValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","預計訓練總費用為必填！") %>',
            };
         </script>
     </form>
