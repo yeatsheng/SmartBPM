@@ -202,10 +202,10 @@
             hfODExtNo.Value = extnoVal;
             lblODExtNo.Value = extnoVal;
         }
-        if (bpStation.Equals("D") || bpStation.Equals("A") || bpStation.Equals("E")) { 
+        if (bpStation.Equals("D") || bpStation.Equals("A") || bpStation.Equals("E")) {
             uceFormApply.HasUnderstand = true;
         }
-        
+
         //非崇越(A)公司階層主管D中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
         if (FormSetting.IsShowReportTo && formData.APP_EFORM_COMMON.Cocode!="A" && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
         {
@@ -222,7 +222,11 @@
     {
         //var yzReq = new YZRequest(context);
         //var formData = yzReq.GetFromPostData<Form014Data>();
-        atcOD.DataSource = srv.GetOD(LoginUser.CoCode, LoginUser.UserID);
+
+        var formData = GetFormData<Form014Data>();
+        var ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        //hfFolio.Value = FolioVal;
+        atcOD.DataSource = srv.GetOD(formData.FRM014.CoCode, formData.APP_EFORM_COMMON.ApplyEmpNo);
         atcOD.DataBind();
 
 

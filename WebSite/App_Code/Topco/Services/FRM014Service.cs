@@ -108,7 +108,7 @@ public class FRM014Service
             and empno in ({0}) 
             order by empno", HRList);
         }
-        else if (cocode == "X" || cocode == "J23" || cocode == "J23")
+        else if (cocode == "X" || cocode == "J23" || cocode == "J21")
         {
             string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
             sql = string.Format(@"
