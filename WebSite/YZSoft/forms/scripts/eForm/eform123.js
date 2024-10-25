@@ -54,7 +54,7 @@ function atcNewEmpOnChange(e, row, text) {
             var leadername = result['DirectorCnName'];
             var dclass = result['Grade'];
             var hiredate = formatInputDate(new Date(result['Date']));
-            var soprolename = result['sop_roleName'];
+            var soprole = result['sop_role'];
             $('#lblNewCoCodeName span').text(coabbv);
             $('#lblNewDeptName span').text(dept);
             $('#lblNewDutyName span').text(position);
@@ -62,7 +62,7 @@ function atcNewEmpOnChange(e, row, text) {
             $('#lblNewLeaderName span').text(leadername);
             $('#lblNewDClass span').text(dclass);
             $('#lblNewHireDate span').text(hiredate);
-            GetRecomType(cocode,soprolename);
+            GetRecomType(cocode,soprole);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -88,31 +88,34 @@ function GetHighEducation(empno) {
         }
     });
 }
-function GetRecomType(cocode, soprolename) {
+function GetRecomType(cocode, soprole) {
     $('#ddlRecomType select').empty();
-    if (soprolename === undefined || soprolename === '') return;
+    if (soprole === undefined || soprole === '') return;
+    var business = ['001', '004', '005', '006']; //業務主管、一般業務、設備業務、工程業務
+    var tech = ['002', '007']; //工程主管、技術同仁
+    var admin = ['008', '009', '012', '003']; //秘書、幕僚、其他、行政幕僚主管
     if (cocode === 'H' || cocode === 'H01') {
-        if (soprolename.indexOf('業務主管') != -1 || soprolename.indexOf('一般業務') != -1 || soprolename.indexOf('設備業務') != -1 || soprolename.indexOf('工程業務') != -1)
-        $('#ddlRecomType select').append($('<option>').val('3').text('業務、運輸'));
-        else if (soprolename.indexOf('工程主管') != -1 || soprolename.indexOf('技術同仁') != -1)
+        if (business.includes(soprole))
+            $('#ddlRecomType select').append($('<option>').val('3').text('業務、運輸'));
+        else if (tech.includes(soprole))
             $('#ddlRecomType select').append($('<option>').val('4').text('工程師'));
-        else if (soprolename.indexOf('秘書') != -1 || soprolename.indexOf('幕僚') != -1 || soprolename.indexOf('其他') != -1 || soprolename.indexOf('行政幕僚主管') != -1)
+        else if (admin.includes(soprole))
             $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
     }
     else if (cocode === 'J23') {
-        if (soprolename.indexOf('工程主管') != -1 || soprolename.indexOf('技術同仁') != -1)
-        $('#ddlRecomType select').append($('<option>').val('4').text('工程師'));
-        else if (soprolename.indexOf('秘書') != -1 || soprolename.indexOf('幕僚') != -1 || soprolename.indexOf('其他') != -1 || soprolename.indexOf('行政幕僚主管') != -1)
-        $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
+        if (tech.includes(soprole))
+            $('#ddlRecomType select').append($('<option>').val('4').text('工程師'));
+        else if (admin.includes(soprole))
+            $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
     }
     else {
-        if (soprolename.indexOf('業務主管') != -1 || soprolename.indexOf('一般業務') != -1 || soprolename.indexOf('設備業務') != -1 || soprolename.indexOf('工程業務') != -1)
+        if (business.includes(soprole))
             $('#ddlRecomType select').append($('<option>').val('3').text('業務銷售'));
-        else if (soprolename.indexOf('工程主管') != -1)
+        else if (soprole === '002')
             $('#ddlRecomType select').append($('<option>').val('4').text('環工工程師'));
-        else if (soprolename.indexOf('技術同仁') != -1)
+        else if (soprole === '007')
             $('#ddlRecomType select').append($('<option>').val('5').text('設備工程師'));
-        else if (soprolename.indexOf('秘書') != -1 || soprolename.indexOf('幕僚') != -1 || soprolename.indexOf('其他') != -1 || soprolename.indexOf('行政幕僚主管') != -1)
+        else if (admin.includes(soprole))
             $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
     }
 }
