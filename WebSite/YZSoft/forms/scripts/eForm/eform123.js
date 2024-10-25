@@ -28,7 +28,6 @@ function atcRecomEmpOnChange(e, row, text) {
         return;
     } 
     $('#lblRecomDeptName span').text(row.DEPTABBV);
-    $('#hidRecomEmpNo input').val(row.EMPNO);
     $('#hidRecomEmpName input').val(row.EMPNAMEC);
     $('#hidlRecomDeptNo input').val(row.DEPTNO);
 }
@@ -40,7 +39,6 @@ function atcNewEmpOnChange(e, row, text) {
     var cocode = row.COCODE;
     $('#hidNewCoCode input').val(cocode);
     var empno = row.EMPNO;
-    $('#hidNewEmpNo input').val(empno);
     $('#hidNewEmpName input').val(row.EMPNAMEC);
     $('#hidNewDeptNo input').val(row.DEPTNO);
     GetHighEducation(empno);
@@ -92,6 +90,7 @@ function GetHighEducation(empno) {
 }
 function GetRecomType(cocode, soprolename) {
     $('#ddlRecomType select').empty();
+    if (soprolename === undefined || soprolename === '') return;
     if (cocode === 'H' || cocode === 'H01') {
         if (soprolename.indexOf('業務主管') != -1 || soprolename.indexOf('一般業務') != -1 || soprolename.indexOf('設備業務') != -1 || soprolename.indexOf('工程業務') != -1)
         $('#ddlRecomType select').append($('<option>').val('3').text('業務、運輸'));

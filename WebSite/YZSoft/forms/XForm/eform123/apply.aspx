@@ -22,21 +22,23 @@
         if (formData != null)
             cocode = formData.APP_EFORM_COMMON.Cocode;
 
-        atcRecomEmp.DataSource = srv.GetRecomEmp(cocode);
-        atcNewEmp.DataSource = srv.GetNewEmp();
         uceFormHeader.FormName = PageLangs.Get("eform123_FormName", "人才推薦獎金單");
         lblRecomEmpTitle.Text = PageLangs.Get("eform123_RecomEmp", "推薦人員");
         lblNewEmpTitle.Text = PageLangs.Get("eform123_NewEmp", "被推薦人員");
         lblRecomTypeTitle.Text = PageLangs.Get("eform123_RecomType", "推薦類別");
         lblRecomClassTitle.Text = PageLangs.Get("eform123_RecomClass", "核定事由");
 
-        hidRecomEmpNo.XDataBind = hidRecomEmpNo.GetBPMBindingString(masterTable);
+        atcRecomEmp.XDataBindText = atcRecomEmp.GetBPMBindingString(tableName: masterTable, colName: "RecomEmp");
+        atcRecomEmp.XDataBindValue = atcRecomEmp.GetBPMBindingString(tableName: masterTable, colName: "RecomEmpNo");
+        atcNewEmp.XDataBindText = atcNewEmp.GetBPMBindingString(tableName: masterTable, colName: "NewEmp");
+        atcNewEmp.XDataBindValue = atcNewEmp.GetBPMBindingString(tableName: masterTable, colName: "NewEmpNo");
+        //hidRecomEmpNo.XDataBind = hidRecomEmpNo.GetBPMBindingString(masterTable);
         hidRecomEmpName.XDataBind = hidRecomEmpName.GetBPMBindingString(masterTable);
         hidRecomDeptNo.XDataBind = hidRecomDeptNo.GetBPMBindingString(masterTable);
         lblRecomDeptName.XDataBind = lblRecomDeptName.GetBPMBindingString(masterTable);
         hidNewCoCode.XDataBind = hidNewCoCode.GetBPMBindingString(masterTable);
         lblNewCoCodeName.XDataBind = lblNewCoCodeName.GetBPMBindingString(masterTable);
-        hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
+        //hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
         hidNewEmpName.XDataBind = hidNewEmpName.GetBPMBindingString(masterTable);
         hidNewDeptNo.XDataBind = hidNewDeptNo.GetBPMBindingString(masterTable);
         lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
@@ -77,6 +79,8 @@
             if (new List<string> { "J23" }.Any(x => cocode == x))
                 divJ23.Visible = true;
         }
+        atcRecomEmp.DataSource = srv.GetRecomEmp(cocode);
+        atcNewEmp.DataSource = srv.GetNewEmp();
     }
 
 </script>
@@ -118,7 +122,6 @@
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
-                            <aspxform:XTextBox ID="hidRecomEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidRecomEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidRecomDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -144,7 +147,6 @@
                                 </Columns>
                             </cc1:AutoComplete>
                             <aspxform:XTextBox ID="hidNewCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidNewEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidNewEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidNewDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -484,14 +486,8 @@
 			//送件前事件
 		}
 		
-            TOPCO.FnsReady.push(function () {
-                debugger;
-                var rows = agent.FormTablesByName['FRM123'].Rows;
-                if (rows.length > 0) {
-                    $('#atcRecomEmp_txt_Text').val('A 04077 林羽');
-                    $('#atcRecomEmp_txt_Value').val('04077');
-                    $('#atcNewEmp_txt_Value').val(agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
-                }
+        TOPCO.FnsReady.push(function () {
+
         });
         </script>
     </form>
