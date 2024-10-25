@@ -42,6 +42,11 @@
         lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號");
         lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱");
         lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_To", "受訓金額");
+        ClassAttribute1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "內訓");
+        ClassAttribute2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "外訓(費用分攤人於個人)");
+        lblClassAttributeTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "訓練屬性");
+        lblClassTypeTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "訓練類別");
+        lblQuitScriptTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "離職扣款說明");
         lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
         lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
@@ -65,12 +70,25 @@
         lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
 
+        ddlClassType.XDataBind = ddlClassType.GetBPMBindingString(masterTable);
+        hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
+
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
         lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
         lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+
+        ddlClassType.Items.Add(new ListItem("", ""));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OwnProducts"), "一般短期外訓"), "1"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OutsourcedGoods"), "出國受訓"), "2"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "長期進修"), "3"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "專案培訓"), "4"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "其他"), "5"));
+
+        hidClassType.Express = string.Format("javascript('ClassTypeChange',{0})", ddlClassType.XDataBind);
+
         if (Request["pid"] == null)
          {
              uceFormComment.Visible = false;
@@ -96,7 +114,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?202223333"></script>
+    <script src="../../scripts/eForm/eform130.js?20222333433323"></script>
 </head>
 <body>
     <form runat="server">
@@ -319,10 +337,51 @@
 
 
 
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                            <label id="lblClassAttributeTitle" runat="server" />
+
+                        </div>
+                        <div class="col-10 ContentB align-items-center">
+                            <div class="col-12 tr-box">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoClassAttribute" id="rdoClassAttribute1" disabled>
+                                    <label class="form-check-label" runat="server" id="ClassAttribute1Text" for="rdoClassAttribute1"></label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoClassAttribute" id="rdoClassAttribute2" disabled>
+                                    <label class="form-check-label" runat="server" id="ClassAttribute2Text" for="rdoClassAttribute2"></label>
+                                </div>
+                            </div>
+
+                            <aspxform:XTextBox ID="hidClassAttribute" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
+                        </div>
+                    </div>
+                     <div class="row TBborder">
+                          <div class="col-2 Title bg-gray">
+                              <span class="font-red">*</span>
+                               <label id="lblClassTypeTitle" runat="server" />
+                          </div>
+                          <div class="col-10 ContentA AlignL">
+                           <aspxform:XDropDownList ID="ddlClassType" runat="server"  CssClass="w-50"></aspxform:XDropDownList>  
+                          <%-- <aspxform:XTextBox ID="OtherClassType" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50"></aspxform:XTextBox>--%>
+                           <aspxform:XTextBox ID="hidClassType" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50 d-none"></aspxform:XTextBox>
+                          </div>
+                      </div>
+                      <div class="row TBborder">
+                         <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                            <label id="lblQuitScriptTitle" runat="server" />
+                         </div>
+                         <div class="col-10 ContentA AlignL">
+                             <aspxform:XTextBox ID="txtQuitScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
 
 
 
-
+                         </div>
+                    </div>
 
 
                     <input type="hidden" id="hidBpStation" runat="server">

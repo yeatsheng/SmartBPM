@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
      <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?202633353333313332332423373334333333433333223323338"></script>
+    <script src="../../scripts/eForm/eform130.js?2026333533333133323324233723334333333433333223323338"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -445,7 +445,7 @@
                 NoClassTimeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時間為必填！") %>',
                 NoClassTimeNumberValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時數為必填！") %>',
                 NoTeacherValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","講師姓名為必填！") %>',
-                NoTotalEmpnoValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓學員名單為必填！") %>',
+                NoTotalEmpnoValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","請選擇受訓學員名單！") %>',
                 NoClassAmtValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","預計訓練總費用為必填！") %>',
            };
         </script>

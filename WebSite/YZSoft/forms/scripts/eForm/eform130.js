@@ -33,6 +33,7 @@ function applyDoTransaction(data) {
 }
 function approveDoTransaction(data) {
     var bpStation = $("#hidBpStation").val();
+    ClassAmtUpdate(data);
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
 
@@ -323,6 +324,8 @@ function ApproveShowUI() {
     for (var i = 0; i < d1length; i++) {
         $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM130.Rows[0].Subsidy;
     }
+    $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
+    $("input[name='rdoClassAttribute']").removeAttr("disabled");
     //lblTrainAmt
     if (lblCocode[0].innerText.startsWith('T')) {
         $("#DeferNote").hide();
@@ -410,11 +413,11 @@ function AddD1Data(classData) {
     var lblDeptno = $("div[name=lblTrainDeptno] span");
     var lblDeptname = $("div[name=lblTrainDeptname] span");
 
-    lblCocode[count].innerText = classData.cocode;
-    lblEmpno[count].innerText = classData.empno;
-    lblEmpname[count].innerText = classData.empname;
-    lblDeptno[count].innerText = classData.deptno;
-    lblDeptname[count].innerText = classData.deptname;
+    lblCocode[count].innerText = classData["cocode"];
+    lblEmpno[count].innerText = classData["empno"];
+    lblEmpname[count].innerText = classData["empname"];
+    lblDeptno[count].innerText = classData["deptno"];
+    lblDeptname[count].innerText = classData["deptname"];
 }
 
 function AreaChange() {
@@ -486,4 +489,16 @@ function RadioUpdate(data) {
     if ($("#rdoArea2").prop("checked")) {
         data.FormData.FRM130.Area = '2';
     }  
+}
+function ClassAmtUpdate(data) {
+    data.FormData.FRM130.ClassAmt = numeral($("#lblClassAmt span")[0].innerText);
+}
+function ClassTypeChange(val, str, el) {
+    debugger;
+    if (val != '5') {
+        $("#hidClassType").addClass('d-none');
+        return $("#ddlClassType").find('select option:selected').text();
+    }
+    $("#hidClassType").removeClass('d-none');
+    return '';
 }
