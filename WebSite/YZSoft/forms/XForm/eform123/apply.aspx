@@ -38,7 +38,7 @@
         lblRecomDeptName.XDataBind = lblRecomDeptName.GetBPMBindingString(masterTable);
         hidNewCoCode.XDataBind = hidNewCoCode.GetBPMBindingString(masterTable);
         lblNewCoCodeName.XDataBind = lblNewCoCodeName.GetBPMBindingString(masterTable);
-        //hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
+        hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
         hidNewEmpName.XDataBind = hidNewEmpName.GetBPMBindingString(masterTable);
         hidNewDeptNo.XDataBind = hidNewDeptNo.GetBPMBindingString(masterTable);
         lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
@@ -122,6 +122,7 @@
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
+                            <aspxform:XTextBox ID="hidNewEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidRecomEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidRecomDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
@@ -487,7 +488,7 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
-
+            atcNewEmpOnChange('', '', '', agent.FormTablesByName.FRM123.Rows[0]['NewCoCode'], agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
         });
         </script>
     </form>

@@ -31,16 +31,21 @@ function atcRecomEmpOnChange(e, row, text) {
     $('#hidRecomEmpName input').val(row.EMPNAMEC);
     $('#hidlRecomDeptNo input').val(row.DEPTNO);
 }
-function atcNewEmpOnChange(e, row, text) {
-    if (row === undefined || row === '') {
-        return;
+function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
+    var cocode = '';
+    var empno = '';
+    if (row !== undefined && row !== '') {
+        cocode = row.COCODE;
+        empno = row.EMPNO;
+        $('#hidNewEmpName input').val(row.EMPNAMEC);
+        $('#hidNewDeptNo input').val(row.DEPTNO);
+    }
+    else {
+        cocode = newcocode;
+        empno = newempno;
     }
     TOPCO.showLoading();
-    var cocode = row.COCODE;
     $('#hidNewCoCode input').val(cocode);
-    var empno = row.EMPNO;
-    $('#hidNewEmpName input').val(row.EMPNAMEC);
-    $('#hidNewDeptNo input').val(row.DEPTNO);
     GetHighEducation(empno);
     $.ajax({
         type: 'GET',
