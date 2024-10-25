@@ -54,7 +54,7 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
 
 
-    //var title = "公函審閱用印";
+
     var titleText = valueText["titleText"];
 
     //TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
@@ -182,16 +182,47 @@ function ShowSealTypeTable() {
 }
 
 function ShowKeeperTable() {
-    var table = document.getElementById("tbSealType");
-    var keeperDiv = document.getElementById("Keeper_div");
 
-    // 顯示 Keeper_div 並隱藏 tbSealType
-    if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
-        keeperDiv.style.display = "block";  // 顯示 Keeper_div
-        table.style.display = "none";  // 隱藏 tbSealType
-    } else {
-        keeperDiv.style.display = "none";  // 隱藏 Keeper_div
+    var cocodeval = YZSoft.LoginUser.CoCode;
+    if (cocodeval == "T" || cocodeval == "Z") {
+        var table = document.getElementById("tbSealType");
+        var keeperDiv = document.getElementById("KeeperForZ_div");
+
+        if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+            keeperDiv.style.display = "block"; 
+            table.style.display = "none"; 
+        } else {
+            keeperDiv.style.display = "none"; 
+        }
+
+
     }
+    else if (cocodeval == "M") {
+        var table = document.getElementById("tbSealType");
+        var keeperDiv = document.getElementById("KeeperForM_div");
+
+        if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+            keeperDiv.style.display = "block";
+            table.style.display = "none";
+        } else {
+            keeperDiv.style.display = "none";
+        }
+
+    }
+    else {
+        var table = document.getElementById("tbSealType");
+        var keeperDiv = document.getElementById("Keeper_div");
+
+        // 顯示 Keeper_div 並隱藏 tbSealType
+        if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
+            keeperDiv.style.display = "block";  // 顯示 Keeper_div
+            table.style.display = "none";  // 隱藏 tbSealType
+        } else {
+            keeperDiv.style.display = "none";  // 隱藏 Keeper_div
+        }
+    }
+
+    
 }
 
 
@@ -373,6 +404,12 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
             document.getElementById('ext-element-22').value = '1';
 
+            //管制章[舊印處理方式]自動選註銷
+            var selectSealUsage = document.getElementById('ext-element-25');
+            selectSealUsage.value = '0'; // '0' 代表註銷
+            var inputSealUsageName = document.getElementById('ext-element-26');
+            inputSealUsageName.value = '註銷';
+
         }
         else {
             document.getElementById('ext-element-21').value = '行政（台北）';
@@ -392,6 +429,9 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
     } else if (val === '') {
 
+        //印鑑類別為空時清空保管人
+        document.getElementById('atcInterviewee_txt_Text').value = '';
+        document.getElementById('atcInterviewee_txt_Value').value = '';
         //$('#ddlSealDepartment input').attr('disabled', true);
 
     }
@@ -429,6 +469,9 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
     } else if (val === '') {
         document.getElementById('ddlApplySeal').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
+        //印鑑類別為空時清空保管人
+        document.getElementById('atcInterviewee_txt_Text').value = '';
+        document.getElementById('atcInterviewee_txt_Value').value = '';
 
     }
 
@@ -464,6 +507,9 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
         document.getElementById('ddlApplySeal').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
 
+        //印鑑類別為空時清空保管人
+        document.getElementById('atcInterviewee_txt_Text').value = '';
+        document.getElementById('atcInterviewee_txt_Value').value = '';
     }
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
