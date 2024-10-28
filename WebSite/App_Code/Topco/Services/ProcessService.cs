@@ -1078,7 +1078,12 @@ public class ProcessService
         {
             var data = ee.Query<BPChain>(sql, sqlParams);
 
-            if (!data.Any()) _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
+            if (!data.Any())
+            {
+                var msg = string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType);
+                _logSrv.Log(LogLevel.Warning, msg);
+                throw new Exception(msg);
+            }
 
             if (data.Any(x => x.BPChainID == bpChainId)) return data.FirstOrDefault(x => x.BPChainID == bpChainId);
 
