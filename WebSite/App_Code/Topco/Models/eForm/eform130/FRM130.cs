@@ -23,4 +23,11 @@
         public string QuitScript { get; set; }
         public string FrmUpdateDate { get; set; }
 }
+public class FRM130_TrainUser
+{
+    public string TrainEmpno { get; set; }
+    public string TrainEmpname { get; set; }
+    public string TrainDeptno { get; set; }
+    public string TrainDeptname { get; set; }
+}
 

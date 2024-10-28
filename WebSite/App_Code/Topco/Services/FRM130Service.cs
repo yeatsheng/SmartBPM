@@ -75,31 +75,39 @@ public class FRM130Service
 
     public string SetDataStationFinish(Form130Data formData)
     {
+        if (formData.FRM130.ClassAttribute == "0")
+        {
+            return "true";
+        }
         DateTime now = DateTime.Now;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
         {
             try
             {
-                //ee.BeginTransaction();
-                //var datasql = string.Format(@"select * from FRM175 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
-                //var data = ee.ExecuteScalar(datasql);
-                //var dataNum = Convert.ToInt32(data);
+                ee.BeginTransaction();
+                var result = new List<FRM130_TrainUser>().AsEnumerable();
+                var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
+                result = ee.Query<FRM130_TrainUser>(usersql);
+
+                var data = ee.ExecuteScalar<>(datasql);
+                var dataNum = Convert.ToInt32(data);
                 //if (dataNum == 0)
                 //{
-                //    var sql = string.Format(@"insert into FRM175 (COCODE ,FORMINSTID, EVALCATE, SUPPLIERNAME, XDATE, XTIME, ASPX_NAME) 
-                //                    values (:CoCode,:FormInstID,:EvalCate,:SupplierName,:XDate,:XTime,:ASPX_NAME)");
-                //    var sqlParams = new
-                //    {
-                //        CoCode = formData.APP_EFORM_COMMON.Cocode,
-                //        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                //        EvalCate = formData.FRM130.EvalCate,
-                //        SupplierName = formData.FRM130.SupplierName,
-                //        XDate = now.ToString("yyyyMMdd"),
-                //        XTime = now.ToString("HH:mm:ss"),
-                //        ASPX_NAME = "/yzsoft/forms/Read.aspx?tid=" + formData.APP_EFORM_COMMON.TaskID
-                //    };
-                //    ee.Execute(sql, sqlParams);
-                //    ee.Commit();
+                var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
+                                    values (@CoCode,@FormInstID,@Time,@Empno,@Empnamec,:XTime,:ASPX_NAME)");
+                    var sqlParams = new
+                    {
+                        CoCode = formData.APP_EFORM_COMMON.Cocode,
+                        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                        Time = formData.APP_EFORM_COMMON.ApplyDate,
+                        Empno = formData.FRM130.SupplierName,
+                        Empnamec=
+                        XDate = now.ToString("yyyyMMdd"),
+                        XTime = now.ToString("HH:mm:ss"),
+                        ASPX_NAME = "/yzsoft/forms/Read.aspx?tid=" + formData.APP_EFORM_COMMON.TaskID
+                    };
+                    ee.Execute(sql, sqlParams);
+                    ee.Commit();
                 //}
 
                 return "true";

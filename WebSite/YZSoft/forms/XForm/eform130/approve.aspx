@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -55,7 +56,7 @@
         lblDeferNote3_2.InnerText = PageLangs.Get("eform130_DeferNote3_2", "(2)受訓後半年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用之二分之一。");
         lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
         lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
-        
+
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
         lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
@@ -69,10 +70,16 @@
         hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
         lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
-
+        hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
         ddlClassType.XDataBind = ddlClassType.GetBPMBindingString(masterTable);
         hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
-
+        hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
+        txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
+        if (BPstation!="G")
+            {
+                lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
+                uctQuitScript.XDataBind = uctQuitScript.GetBPMBindingString(masterTable);
+            }
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
         lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
@@ -90,13 +97,13 @@
         hidClassType.Express = string.Format("javascript('ClassTypeChange',{0})", ddlClassType.XDataBind);
 
         if (Request["pid"] == null)
-         {
-             uceFormComment.Visible = false;
-         }
-         if (Request["tid"] != null && Request["pid"] != null)
-         {
-             hidBpStation.Value = BPstation;
-         }
+        {
+            uceFormComment.Visible = false;
+        }
+        if (Request["tid"] != null && Request["pid"] != null)
+        {
+            hidBpStation.Value = BPstation;
+        }
     }
 
 </script>
@@ -114,7 +121,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20222333433323"></script>
+    <script src="../../scripts/eForm/eform130.js?202223233343333433333333233423323334433323"></script>
 </head>
 <body>
     <form runat="server">
@@ -354,7 +361,7 @@
                                     <label class="form-check-label" runat="server" id="ClassAttribute2Text" for="rdoClassAttribute2"></label>
                                 </div>
                             </div>
-
+                            
                             <aspxform:XTextBox ID="hidClassAttribute" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                         </div>
@@ -364,26 +371,29 @@
                               <span class="font-red">*</span>
                                <label id="lblClassTypeTitle" runat="server" />
                           </div>
-                          <div class="col-10 ContentA AlignL">
+                          <div name="CaseG" class="col-10 ContentA AlignL">
                            <aspxform:XDropDownList ID="ddlClassType" runat="server"  CssClass="w-50"></aspxform:XDropDownList>  
-                          <%-- <aspxform:XTextBox ID="OtherClassType" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50"></aspxform:XTextBox>--%>
-                           <aspxform:XTextBox ID="hidClassType" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50 d-none"></aspxform:XTextBox>
+                          &ensp;
+                           <aspxform:XTextBox ID="hidClassTypeDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50 d-none"></aspxform:XTextBox>
                           </div>
+                          <div name="CaseOther" class="col-10 ContentA AlignL d-none" >
+                               <aspxform:XLabel ID="lblClassTypeDesc" runat="server"></aspxform:XLabel>  
+                         </div>
                       </div>
                       <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
                             <label id="lblQuitScriptTitle" runat="server" />
                          </div>
-                         <div class="col-10 ContentA AlignL">
+                         <div name="CaseG" class="col-10 ContentA AlignL">
                              <aspxform:XTextBox ID="txtQuitScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
-
-
-
                          </div>
+                           <div name="CaseOther" class="col-10 ContentA AlignL d-none" >
+                              <uc3:ucHtmlText ID="uctQuitScript" runat="server" />   
+                        </div>
                     </div>
 
-
+                    <aspxform:XTextBox ID="hidClassType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <input type="hidden" id="hidBpStation" runat="server">
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -453,10 +463,15 @@
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
             };
-            validateMsg = {
+        validateMsg = {
                 NumberOfPeopleValue: '<%= PageLangs.Get("eform130_NumberOfPeople","人") %>',
-           
-         };
+            NoClassAttributeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","訓練屬性為必填！") %>',
+            NoClassTypeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","訓練類別為必填！") %>',
+            NoQuitScriptValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","離職扣款說明為必填！") %>',
+            TReminders: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>',
+            Reminders: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>',
+            };
+
         </script>
     </form>
 </body>
