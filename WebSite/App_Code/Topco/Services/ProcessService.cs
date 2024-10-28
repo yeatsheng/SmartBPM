@@ -1061,6 +1061,8 @@ public class ProcessService
     /// <returns></returns>
     public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        if (string.IsNullOrEmpty(cocode)) throw new Exception("公司別為空，無法抓取資料");
+
         var dicKey = string.Format("{0}-{1}-{2}", cocode, bpChainId, modeType);
         if (BPChainDic.ContainsKey(dicKey)) return BPChainDic[dicKey];
 
@@ -1078,12 +1080,7 @@ public class ProcessService
         {
             var data = ee.Query<BPChain>(sql, sqlParams);
 
-            if (!data.Any())
-            {
-                var msg = string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType);
-                _logSrv.Log(LogLevel.Warning, msg);
-                throw new Exception(msg);
-            }
+            if (!data.Any()) _logSrv.Log(LogLevel.Warning, string.Format("查無對應APP_BPCHAIN設定： cocode={0},bpChainId={1},modeType={2}", cocode, bpChainId, modeType));
 
             if (data.Any(x => x.BPChainID == bpChainId)) return data.FirstOrDefault(x => x.BPChainID == bpChainId);
 
