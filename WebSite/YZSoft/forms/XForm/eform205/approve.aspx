@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20241029013"></script>
+    <script src="../../scripts/eForm/eform205.js?20241029018"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -401,8 +401,8 @@
             TOPCO.FnsReady.push(function () {
 
             });
-            TOPCO.FnAfterRecedeApply = function (data) {
-                return approveDoTransaction(data);
+            TOPCO.FnAfterRecedeApply = function () {
+                return recedeBackDoTransaction();
             }
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform205_FormName", "新人報到通知單") %>'

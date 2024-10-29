@@ -196,4 +196,27 @@ ORDER BY A.EMPNO";
             return ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
         }
     }
+    public bool UpdateTableAfterReject(string taskId)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = 0;
+            var sql = @"update FRM205 set EIP_IsAdded = 'N' where TaskID = @TaskID";
+            var sqlParams = new
+            {
+                TaskId = taskId
+            };
+            result += ee.Execute(sql, sqlParams);
+
+            sql = @"update FRM205_D1 set Result = '2', XUser = @XUser, XDatetime = GETDATE() where TaskID = @TaskID and Job = 'EIPType'";
+            var sqlParams_d = new
+            {
+                TaskId = ,
+                XUser = YZAuthHelper.LoginUserAccount
+            };
+            result += ee.Execute(sql, sqlParams_d);
+
+            return result > 0;
+        }
+    }
 }

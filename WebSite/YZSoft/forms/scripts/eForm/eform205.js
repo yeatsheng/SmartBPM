@@ -22,22 +22,11 @@ function approveDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
+    return true;
+}
+function recedeBackDoTransaction() {
     //退件要把IsAdded改回預設值
-    debugger;
-    var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep == '';
-    if (isReject) {
-        TOPCO.setFormValue('FRM205', 'EIP_IsAdded', 'N');
-        let jobs = document.getElementsByName("jobtype");
-        for (let i = 0; i < jobs.length; i++) {
-            let job = jobs[i].querySelector('div:first-child').title;
-
-            if (job == "EIPType") {
-                agent.findGridFromTableName('', 'FRM205_D1').Blocks[i].Eles[3].setValue('2');
-                break;
-            }
-
-        }
-    }
+    var result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=SQLUpdate');
     return true;
 }
 function fillD1Table(data) {
