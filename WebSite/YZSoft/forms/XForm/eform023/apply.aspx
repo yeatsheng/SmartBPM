@@ -23,9 +23,10 @@
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
         var hidCocode = LoginUser.CoCode;
+        
 
-
-        ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
+        //ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
+        ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
         hidApplySealName.XDataBind = hidApplySealName.GetBPMBindingString(masterTable);
         ddlApplyScript.XDataBind = ddlApplyScript.GetBPMBindingString(masterTable);
         hidApplyScriptName.XDataBind = hidApplyScriptName.GetBPMBindingString(masterTable);
@@ -50,25 +51,25 @@
 
         }
         //hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
-        
-        
+
+
         hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
         hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
         hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySeal.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySealType.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
-            
+
         }
-        else if (LoginUser.CoCode == "M") { 
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySeal.XDataBind);
+        else if (LoginUser.CoCode == "M") {
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySealType.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
         }
         else
         {
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySeal.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySealType.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
         }
 
@@ -92,8 +93,8 @@
     }
     private void Bind(FRM023Service srv)
     {
-        ddlApplySeal.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
-        ddlApplySeal.DataBind();
+        ddlApplySealType.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlApplySealType.DataBind();
         //承辦刻印單位
         ddlSealDepartment.DataSource = srv.GetR12YPE();
         ddlSealDepartment.DataBind();
@@ -110,7 +111,7 @@
             hidSealDepartmentName.Text = "蘇州";
             //ddlSealDepartment.Enabled = false;
         }
-        else if (LoginUser.CoCode == "M") { 
+        else if (LoginUser.CoCode == "M") {
             ddlSealDepartment.Items.Clear();
             ddlSealDepartment.Items.Add(new ListItem("敏盛", "敏盛"));
             ddlSealDepartment.SelectedValue = "敏盛";
@@ -139,8 +140,8 @@
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
         //印鑑類別選擇
-        ddlApplySeal.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-        ddlApplySeal.SelectedIndex = 0;
+        ddlApplySealType.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        ddlApplySealType.SelectedIndex = 0;
 
 
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
@@ -172,7 +173,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241024010"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024012"></script>
 
 </head>
 <body>
@@ -193,7 +194,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50"> 
-                                    <aspxform:XDropDownList ID="ddlApplySeal" runat="server" DataTextField="SealName" DataValueField="SealType" >
+                                    <aspxform:XDropDownList ID="ddlApplySealType" runat="server" DataTextField="SealName" DataValueField="SealType" >
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidApplySealName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>

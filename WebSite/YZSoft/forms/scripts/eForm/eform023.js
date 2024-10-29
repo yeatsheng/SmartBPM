@@ -41,14 +41,31 @@ function applyDoTransaction(data) {
     
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
+    var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
     if (resultData == null) {
         return false;
     }
     //塞資料
     //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N
-    //判斷該印鑑是否多保管人，如有資料請將multiCustodians寫入Y，若查無資料multiCustodians寫入N==>看要不要寫在別的時刻
+    if (frm023['ApplySeal'] == "Control") {
+        TOPCO.setFormValue('FRM023', 'isControl', "Y");
+    }
+    else {
+        TOPCO.setFormValue('FRM023', 'isControl', "N");
+    }
+    debugger;
+    //判斷該印鑑是否多保管人，如有資料請將multiCustodians寫入Y，若查無資料multiCustodians寫入N
+    var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm023['ApplySealType'] + '&sealname=' + frm023['ApplySealName'] );
+    TOPCO.setFormValue('FRM023', 'ApplySeal', resultValue.sealNo);//前端DDL儲存ApplySealType，所以在這裏塞入印鑑類別代號
+    if (resultValue.result != "") {
+        TOPCO.setFormValue('FRM023', 'multiCustodians', resultValue.result);
+    }
+    else {
+        TOPCO.setFormValue('FRM023', 'multiCustodians', 'N');
+    }
 
-
+    //TOPCO.setFormValue('FRM023', 'multiCustodians', "Y");
+    
     //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
     //TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
@@ -467,16 +484,12 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
 
-
-        
-
     } else if (val === '') {
 
-        //印鑑類別為空時清空保管人
+        //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
         document.getElementById('atcInterviewee_txt_Text').value = '';
         document.getElementById('atcInterviewee_txt_Value').value = '';
-        //$('#ddlSealDepartment input').attr('disabled', true);
-
+        document.getElementById('ext-element-21').disabled = true;//承辦刻印單位
     }
 
 
@@ -545,12 +558,12 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
 
     } else if (val === '') {
-        document.getElementById('ddlApplySeal').value = "";
+        document.getElementById('ddlApplySealType').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
-        //印鑑類別為空時清空保管人
+        //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
         document.getElementById('atcInterviewee_txt_Text').value = '';
         document.getElementById('atcInterviewee_txt_Value').value = '';
-
+        document.getElementById('ext-element-21').disabled = true;//承辦刻印單位
     }
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
@@ -582,12 +595,13 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 
 
     } else if (val === '') {
-        document.getElementById('ddlApplySeal').value = "";
+        document.getElementById('ddlApplySealType').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
 
-        //印鑑類別為空時清空保管人
+        //印鑑類別為空時清空保管人承辦刻印單位可供選擇
         document.getElementById('atcInterviewee_txt_Text').value = '';
         document.getElementById('atcInterviewee_txt_Value').value = '';
+        document.getElementById('ext-element-21').disabled = true;//承辦刻印單位
     }
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());

@@ -130,6 +130,74 @@ public class FRM023Service
             return result != null ? result.ToString() : "N";
         }
     }
+    /// <summary>
+    /// 取得印鑑序號
+    /// </summary>
+    /// <returns>印鑑序號</returns>
+    public string GetSealNo(string cocode, string sealType, string sealName)
+    {
+        var sql = string.Format(@"
+        SELECT SealNo 
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND sealtype='{1}' 
+          AND sealname='{2}'",
+            cocode, sealType, sealName);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : null; // 若無結果回傳 null
+        }
+    }
+
+    public string CheckSealNoExistsInFRM023_R3(string sealNo, string cocode)
+    {
+        if (sealNo == null)
+        {
+            return "N"; // 如果 SealNo 為空，直接回傳 N
+        }
+
+        var sql = string.Format(@"
+        SELECT COUNT(1) 
+        FROM frm023_r3 
+        WHERE ApplySeal='{0}' 
+          AND CoCode='{1}'",
+            sealNo, cocode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return (result != null && Convert.ToInt32(result) > 0) ? "Y" : "N"; // 若存在符合資料則回傳 Y，否則回傳 N
+        }
+    }
+
+
+    //public string GetSealNo(string cocode, string sealType, string sealName)
+    //{
+    //    var sql = string.Format(@"
+    //    SELECT SealNo 
+    //    FROM frm023_r1 
+    //    WHERE cocode='{0}' 
+    //      AND sealtype='{1}' 
+    //      AND sealname='{2}'",
+    //        cocode, sealType, sealName);
+
+    //    //if (string.IsNullOrWhiteSpace(keeper))
+    //    //{
+    //    //    sql += " AND keeper IS NULL ORDER BY sealno";
+    //    //}
+    //    //else
+    //    //{
+    //    //    sql += string.Format(" AND keeper='{0}' ORDER BY sealno", keeper);
+    //    //}
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var result = ee.ExecuteScalar(sql);
+    //        return result != null ? result.ToString() : "N";
+    //    }
+    //}
 
 
 

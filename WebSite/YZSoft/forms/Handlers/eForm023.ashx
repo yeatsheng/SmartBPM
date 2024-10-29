@@ -63,7 +63,7 @@ public class eForm023 : YZServiceHandler
 
         return result;
     }
-        //取得erp保管人設定
+    //取得erp保管人設定
     public object GetERPKeeper(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -98,7 +98,45 @@ public class eForm023 : YZServiceHandler
             SealExclude = sealExclude
         };
     }
+    public object GetSealNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var sealType = yz.GetString("sealtype");
+        var sealName = yz.GetString("sealname");
 
+        // 從 FRM023_R1 取得 SealNo
+        string sealNo = _frmSrv.GetSealNo(cocode, sealType, sealName);
+
+        // 使用取得的 SealNo 和 cocode 檢查 FRM023_R3 中是否有符合的資料
+        string existenceResult = _frmSrv.CheckSealNoExistsInFRM023_R3(sealNo, cocode);
+
+        return new
+        {
+            success = true,
+            result = existenceResult, // "Y" 或 "N"
+            sealNo = sealNo // 回傳取得的 SealNo 值
+        };
+    }
+
+
+    //public object GetSealNo(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode");
+    //    var sealType = yz.GetString("sealtype");
+    //    //var sealNo = yz.GetString("sealno");
+    //    var sealName = yz.GetString("sealname");
+    //    //var keeper = yz.GetString("keeper");
+
+    //    string sealNo = _frmSrv.GetSealNo(cocode, sealType, sealName);
+
+    //    return new
+    //    {
+    //        success = true,
+    //        SealNo = sealNo
+    //    };
+    //}
     public object GetFRM023R1Value(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -108,12 +146,12 @@ public class eForm023 : YZServiceHandler
 
         // 呼叫 GetFRM023R1 方法以獲取資料表
         DataTable dt = _frmSrv.GetFRM023R1(cocode, sealType, sealName);
-    
+
         if (dt != null && dt.Rows.Count > 0)
         {
             // 創建一個物件以包含查詢結果
             var resultList = new List<object>();
-        
+
             foreach (DataRow row in dt.Rows)
             {
                 resultList.Add(new
@@ -122,7 +160,7 @@ public class eForm023 : YZServiceHandler
                     Keeper = row["Keeper"].ToString()
                 });
             }
-        
+
             // 返回結果作為 JSON 格式
             return new { Status = "Success", Data = resultList };
         }
