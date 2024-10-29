@@ -22,11 +22,9 @@ function approveDoTransaction(data) {
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
 
-    return true;
-}
-function recedeBackDoTransaction(data) {
     //退件要把IsAdded改回預設值
-    var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined;
+    debugger;
+    var isReject = agent.urlParams.tid !== undefined && agent.urlParams.pid !== undefined && TOPCO.RecedeStep == '';
     if (isReject) {
         TOPCO.setFormValue('FRM205', 'EIP_IsAdded', 'N');
         let jobs = document.getElementsByName("jobtype");
