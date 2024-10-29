@@ -88,6 +88,7 @@ public class FRM130Service
                 var result = new List<FRM130_TrainUser>().AsEnumerable();
                 var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
                 result = ee.Query<FRM130_TrainUser>(usersql);
+                result.Count()
 
                 var data = ee.ExecuteScalar<>(datasql);
                 var dataNum = Convert.ToInt32(data);
