@@ -500,10 +500,22 @@ order by duty_type,dutyno
         // 在J10公司且生活職等大於等於5的情況下，將董事長加入簽核列表
         if (formData.APP_EFORM_COMMON.Cocode.Equals("J10") && gradeValue >= 5)
         {
-            if (!signUsers.Contains(chairman))
+            //下一位簽核主管為生活董事長且生活董事長不等於集董時，將一位簽核主管改為集董
+            // 如果 signUsers 中包含 chairman，則將其移除
+            if (signUsers.Contains(chairman))
             {
-                signUsers.Add(chairman);
+                signUsers.Remove(chairman);
             }
+
+            // 確保 GroupChairman 存在於 signUsers 中
+            if (!signUsers.Contains(groupChairman))
+            {
+                signUsers.Add(groupChairman);
+            }
+            //if (!signUsers.Contains(chairman))
+            //{
+            //    signUsers.Add(chairman);
+            //}
         }
         //生技、樂活(J07、J17)+董事長
         if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))

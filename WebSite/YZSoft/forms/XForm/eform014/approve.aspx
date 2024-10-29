@@ -206,8 +206,8 @@
             uceFormApply.HasUnderstand = true;
         }
 
-        //非崇越(A)公司階層主管D中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
-        if (FormSetting.IsShowReportTo && formData.APP_EFORM_COMMON.Cocode!="A" && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
+        //公司階層主管E中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
+        if (FormSetting.IsShowReportTo && bpStation.Equals("E") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -256,7 +256,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="C" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <div style="display:none">

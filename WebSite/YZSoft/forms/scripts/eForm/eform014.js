@@ -67,7 +67,7 @@ function FinishHandle(tempData) {
 
 function toggleJobTypeOptions(condition) {
     // 獲取<select>元素，使用其id或class
-    var ddlJobType = document.getElementById('ext-element-15');
+    var ddlJobType = document.getElementById('ext-element-16');
     var options = ddlJobType.options;
 
     // 遍歷所有<option>並根據條件控制顯示/隱藏
