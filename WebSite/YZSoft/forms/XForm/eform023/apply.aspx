@@ -172,7 +172,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241024006"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024010"></script>
 
 </head>
 <body>
@@ -197,7 +197,6 @@
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidApplySealName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
-                                
                                 <div class=" w-50"> 
                                     <a href="javascript:void(0);" onclick="ShowSealTypeTable()">＊印鑑類別選擇說明(顯示於下方)</a>
                                 </div>

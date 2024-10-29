@@ -288,10 +288,51 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         document.getElementById('ext-element-21').disabled = true;
     }
 
-    
+
+    //當申請原因等於原始申請、重製、註銷申請(申請原因=0、1、2) 且舊印章處理方式 = 保留(ddlOldSealUsage=1)=>去呼叫handler執行sql，取得r1表的SealExclude 如果是Y，去撈取 dfx075的SQL將值取回塞入
+    if (val == "0" || val == "1" || val == "2") {
+        // 設置註銷職務於 ddlOldSealUsage (select 元素)
+        var selectSealUsage = document.getElementById('ext-element-25');
+        var ddlOldSealUsageValue = selectSealUsage.value;
+        if (ddlOldSealUsageValue === "1") { //舊印章是保留
+
+            var cocodeVal = YZSoft.LoginUser.CoCode;
+            //取得印鑑類別選擇
+            var sealType = document.getElementById("ext-element-15").value;
+            var selectElement = document.getElementById("ext-element-15");
+            var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+            //取得申請原因
+            var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
+            var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
+            var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
+            // 確保 resultData.data 是一個數組
+            if (resultData && resultData.Data && resultData.Data.length > 0) {
+                var sealNo = resultData.Data[0].SealNo; // 取得 SealNo
+                var keeperVal = resultData.Data[0].Keeper; // 取得 Keeper
 
 
-    var fr22 = val;
+            } else {
+                keeperVal = 'NULL'; // 使用預設值
+            }
+
+
+
+            var cocodeVal = cocodeVal;
+            var sealType = sealType;
+            var sealNo = sealNo;
+            var sealName = selectedText;
+            var keeperVal = keeperVal;
+
+            var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
+            var sealExclude = resultDataNew.SealExclude;
+            if (sealExclude == "Y") {
+                //去撈取 dfx075的SQL將值取回塞入
+            }
+
+        }
+    }
+
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
@@ -385,6 +426,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     debugger;
     checkDuplicateSeal();//觸發重複印鑑明細撈取
 
+    
+
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;
     var selectElement = document.getElementById("ext-element-17");
@@ -437,6 +480,41 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     }
 
 
+    //帶入重複印鑑資訊表：當申請原因是原始申請 or 重製
+    //且舊印章處理方式 = 保留
+    //或申請原因 = 註銷申請 or 舊印章處理方式是保留
+    //符合以上條件時，需再檢查印鑑的唯一屬性是Y時則將ERP保管人設定中的印鑑類別標題、資產編號、印鑑類別、印鑑內容、原保管人、原盤點人，帶入重複印鑑資訊表中，並寫入所對應欄位，如不符合以上條件則不需顯示
+    //方法可以是寫在另一個function，符合條件return true，在執行下一個檢查印鑑的唯一 的function最後是y，顯示重複印鑑資訊表
+
+
+
+    //底下邏輯應觸發在[舊印章處理方式]、[申請原因]
+    // 設置註銷職務於 ddlOldSealUsage (select 元素)
+    var selectSealUsage = document.getElementById('ext-element-25');
+    var ddlOldSealUsageValue = selectSealUsage.value;
+    //selectSealUsage.value = '0'; // '0' 代表註銷
+    //當申請原因等於原始申請、重製、註銷申請(申請原因=0、1、2) 且舊印章處理方式 = 保留(ddlOldSealUsage=1)=>去呼叫handler執行sql，取得r1表的SealExclude 如果是Y，去撈取 dfx075的SQL將值取回塞入
+    //if (ddlOldSealUsageValue === "1") {
+    //    if (selectedValue == "0" || selectedValue == "1" || selectedValue == "2") {
+            
+    //        //var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo + '&cocode=' + cocodeVal);
+    //        //var empName = resultData.EmpName;
+    //        debugger;
+    //        var cocodeVal = "H";
+    //        var sealType = "NotControl";
+    //        var sealNo = "12";
+    //        var sealName = "(非管制)其他";
+    //        var keeperVal = "NULL";
+
+    //        var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
+    //        var sealExclude = resultData.SealExclude;
+
+
+
+
+    //    }
+
+    //}
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -530,14 +608,63 @@ function SealDepartmentValueChange(val, e, target) {//承辦刻印單位
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+
+
+
 function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
+
     //選擇保留=>顯示管理類別
     if (val == "1") {
         $("#ddlOldSealType_div").show();
+
+        var cocodeVal = YZSoft.LoginUser.CoCode;
+        //取得印鑑類別選擇
+        var sealType = document.getElementById("ext-element-15").value;
+        var selectElement = document.getElementById("ext-element-15");
+        var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+        //取得申請原因
+        var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
+        var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
+
+        if (ddlApplyScriptValue == "0" || ddlApplyScriptValue == "1" || ddlApplyScriptValue == "2") {
+            
+
+            ////根據所選印鑑先去r1取回值
+            var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
+            // 確保 resultData.data 是一個數組
+            if (resultData && resultData.Data && resultData.Data.length > 0) {
+                var sealNo = resultData.Data[0].SealNo; // 取得 SealNo
+                var keeperVal = resultData.Data[0].Keeper; // 取得 Keeper
+
+            } else {
+                keeperVal = 'NULL'; // 使用預設值
+            }
+
+
+            var cocodeVal = cocodeVal;
+            var sealType = sealType;
+            var sealNo = sealNo;
+            var sealName = selectedText;
+            var keeperVal = keeperVal;
+
+            var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
+            var sealExclude = resultDataNew.SealExclude;
+            if (sealExclude == "Y") {
+                //去撈取 dfx075的SQL將值取回塞入
+                var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&asno=' + keeperVal);
+
+            }
+
+        }
+
+
     }
     else {
         $("#ddlOldSealType_div").hide();
     }
+
+
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }

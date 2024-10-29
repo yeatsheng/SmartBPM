@@ -30,6 +30,110 @@ public class FRM023Service
     }
 
     /// <summary>
+    /// 檢查印鑑的唯一屬性
+    /// </summary>
+    /// <returns>取得SealExclude(Y/N)</returns>
+    //    public string GetSealExclude(string empno, string cocode)
+    //    {
+    //        var sql = string.Format(@"
+    //                    select d003.ext_no from dcd003$master d003 where d003.empno='{0}' and cocode='{1}'
+    //", empno, cocode);
+
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        {
+    //            var result = ee.ExecuteScalar(sql);
+    //            return result != null ? result.ToString() : "";
+    //        }
+    //    }
+
+
+    public string GetERPKeeper(string cocode, string queryDesc, string asno)
+    {
+        var sql = string.Format(@"
+        SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+        FROM dfx075
+        WHERE eip_cocode='{0}' 
+          AND asstatus='0' 
+          AND asdesc='{1}'",
+            cocode, queryDesc);
+
+        if (!string.IsNullOrEmpty(asno))
+        {
+            sql += string.Format(" AND asno='{0}' ", asno);
+        }
+
+        sql += " ORDER BY asno"; // 添加排序
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SJDBConnString))
+        {
+            using (var result = ee.ExecuteReader(sql))
+            {
+                if (result != null && result.Read()) // 检查是否有行
+                {
+                    var sealExcludes = new List<string>();
+                    do
+                    {
+                        sealExcludes.Add(result["showtext"].ToString());
+                    }
+                    while (result.Read()); // 继续读取数据
+
+                    return string.Join(", ", sealExcludes); // 返回结果
+                }
+                return "N"; // 没有结果时返回"N"
+            }
+        }
+    }
+
+
+    public DataTable GetFRM023R1(string cocode, string sealType, string sealName)
+    {
+        var sql = string.Format(@"
+        SELECT SealNo, Keeper
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND sealtype='{1}' 
+          AND sealname='{2}'",
+            cocode, sealType, sealName);
+
+       
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+            //var result = ee.ExecuteScalar(sql);
+            //return result != null ? result.ToString() : "N";
+        }
+    }
+    public string GetSealExclude(string cocode, string sealType, string sealNo, string sealName, string keeper)
+    {
+        var sql = string.Format(@"
+        SELECT SealExclude 
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND sealtype='{1}' 
+          AND sealno='{2}' 
+          AND sealname='{3}'",
+            cocode, sealType, sealNo, sealName);
+
+        if (string.IsNullOrWhiteSpace(keeper))
+        {
+            sql += " AND keeper IS NULL ORDER BY sealno";
+        }
+        else
+        {
+            sql += string.Format(" AND keeper='{0}' ORDER BY sealno", keeper);
+        }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "N";
+        }
+    }
+
+
+
+    /// <summary>
     /// 取得保管人者資料
     /// </summary>
     /// <returns>保管人資料</returns>

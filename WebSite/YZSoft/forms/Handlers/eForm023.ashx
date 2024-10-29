@@ -63,6 +63,93 @@ public class eForm023 : YZServiceHandler
 
         return result;
     }
+        //取得erp保管人設定
+    public object GetERPKeeper(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        var asno = yz.GetString("asno"); // 原保管人
 
+        string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, asno);
+
+        return new
+        {
+            success = true,
+            SealExclude = sealExclude
+        };
+    }
+
+
+    public object GetSealExclude(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var sealType = yz.GetString("sealtype");
+        var sealNo = yz.GetString("sealno");
+        var sealName = yz.GetString("sealname");
+        var keeper = yz.GetString("keeper");
+
+        string sealExclude = _frmSrv.GetSealExclude(cocode, sealType, sealNo, sealName, keeper);
+
+        return new
+        {
+            success = true,
+            SealExclude = sealExclude
+        };
+    }
+
+    public object GetFRM023R1Value(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var sealType = yz.GetString("sealtype");
+        var sealName = yz.GetString("sealname");
+
+        // 呼叫 GetFRM023R1 方法以獲取資料表
+        DataTable dt = _frmSrv.GetFRM023R1(cocode, sealType, sealName);
+    
+        if (dt != null && dt.Rows.Count > 0)
+        {
+            // 創建一個物件以包含查詢結果
+            var resultList = new List<object>();
+        
+            foreach (DataRow row in dt.Rows)
+            {
+                resultList.Add(new
+                {
+                    SealNo = row["SealNo"].ToString(),
+                    Keeper = row["Keeper"].ToString()
+                });
+            }
+        
+            // 返回結果作為 JSON 格式
+            return new { Status = "Success", Data = resultList };
+        }
+        else
+        {
+            // 若無資料則回傳空的結果
+            return new { Status = "NoData", Message = "No matching records found." };
+        }
+    }
+
+
+    //public object GetEmpName(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cacheName = yz.GetString("cacheName", "");
+    //    var val = yz.GetString("newcocode");
+    //        var cocode = yz.GetString("cocode");
+    //    return new d1EmpName
+    //    {
+    //        success = true,
+    //        EmpName = _frmSrv.GetRemitEmpName(val,cocode),
+    //    };
+    //}
+    //class d1EmpName
+    //{
+    //    public bool success { get; set; }
+    //    public string EmpName { get; set; }
+    //}
 
 }
