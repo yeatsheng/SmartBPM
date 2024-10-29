@@ -54,37 +54,23 @@ public class FRM123Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
-
-    public DataTable GetRecomEmp(string cocode)
+    public DataTable GetEmp(string cocode = "", string empno = "")
     {
+        var cocodestr = !string.IsNullOrEmpty(cocode) ? " and a.cocode=:cocode" : string.Empty;
+        var empnostr = !string.IsNullOrEmpty(empno) ? " and a.empno=:empno" : string.Empty;
         var sql = string.Format(@"select a.cocode, c.coabbv, a.empno, a.empnamec, b.deptno, b.deptabbv,
                   a.cocode || ' ' || a.empno || ' ' || a.empnamec as co_empno_namec
                   from dcd003$master a
                   inner join dcd002$master b on a.cocode=b.cocode and a.deptno=b.deptno
                   inner join dcd001$master c on a.cocode=c.cocode
-                  where a.estatus<>'3' and (a.quitdate is null or a.quitdate='')
-                  and a.cocode=:cocode
-                  order by a.empno");
-        var sqlParams = new { cocode = cocode };
+                  where a.estatus<>'3' and (a.quitdate is null or a.quitdate='')"
+                  + cocodestr + empnostr +
+                  " order by a.empno");
+        var sqlParams = new { cocode = cocode, empno = empno };
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
 
             return ee.ExecuteDataTable(sql, sqlParams);
-        }
-    }
-    public DataTable GetNewEmp()
-    {
-        var sql = string.Format(@"select a.cocode, c.coabbv, a.empno, a.empnamec, b.deptno, b.deptabbv,
-                  a.cocode || ' ' || a.empno || ' ' || a.empnamec as co_empno_namec
-                  from dcd003$master a
-                  inner join dcd002$master b on a.cocode=b.cocode and a.deptno=b.deptno
-                  inner join dcd001$master c on a.cocode=c.cocode
-                  where a.estatus<>'3' and (a.quitdate is null or a.quitdate='')
-                  order by a.empno");
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-
-            return ee.ExecuteDataTable(sql);
         }
     }
     public string getTSC(string empno)
@@ -151,5 +137,20 @@ public class FRM123Service
         {
         }
         return ds;
+    }
+    public string GetDeptNo(string cocode,string empno)
+    {
+        var sql = "select deptno from dcd003$master where cocode =:cocode and empno =:empno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            empno = empno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return Convert.ToString(result);
+        }
     }
 }

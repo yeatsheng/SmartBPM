@@ -17,10 +17,31 @@
         if (val !== null)
             TOPCO.setFormValue('FRM123', key, val);
     }
+    TOPCO.setFormValue('FRM123', 'RecomDeptName', $('#hidDeptAbbv').val());
+    TOPCO.setFormValue('FRM123', 'NewDeptNo', $('#hidNewDept').val());
+    TOPCO.setFormValue('FRM123', 'NewDeptName', $('#lblNewDeptName span').text());
+    TOPCO.setFormValue('FRM123', 'NewHireDate', $('#lblNewHireDate span').text());
+    TOPCO.setFormValue('FRM123', 'NewEduName', $('#lblNewEduName span').text());
+    TOPCO.setFormValue('FRM123', 'NewDutyName', $('#lblNewDutyName span').text());
+    TOPCO.setFormValue('FRM123', 'NewLeaderName', $('#lblNewLeaderName span').text());
+    TOPCO.setFormValue('FRM123', 'RecomTypeName', $('#ddlRecomType select :selected').text());
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + ':(' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + ')' + data['FormData']['FRM123']['RecomEmpName'] + '(' + data['FormData']['FRM123']['RecomEmpNo'] + ')推薦' + '(' + data['FormData']['FRM123']['NewCoCode'] + ')' + data['FormData']['FRM123']['NewEmpName'] + '(' + data['FormData']['FRM123']['NewEmpNo'] + ')-' + data['FormData']['FRM123']['RecomClassName']);
     return true;
 }
 function validation(data) {
-    
+    var msg = '';
+    var frm123 = data['FormData']['FRM123'];
+    if (frm123['RecomEmpNo'] == '') {
+        msg += (validateMsg['RecomEmValue'] + '\n');
+        result = false;
+        $("div[id=lblRecomEmpTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+
+    if (msg != '') alert(msg);
+
+    return msg == '';
 }
 function atcRecomEmpOnChange(e, row, text) {
     if (row === undefined || row === '') {
@@ -44,6 +65,7 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
         cocode = newcocode;
         empno = newempno;
     }
+    if (empno === undefined || empno === '') return;
     TOPCO.showLoading();
     $('#hidNewCoCode input').val(cocode);
     GetHighEducation(empno);
@@ -53,7 +75,7 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
         success: function (data) {
             var result = parseXmlToJson(JSON.parse(data));
             var coabbv = result['DirectDeptShortName'];
-            var dept = result['DepartmentShortName'];
+            var deptname = result['DepartmentShortName'];
             var position = result['PositionName'];
             var leader = result['DirectorCode'];
             var leadername = result['DirectorCnName'];
@@ -61,7 +83,7 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
             var hiredate = formatInputDate(new Date(result['Date']));
             var soprole = result['sop_role'];
             $('#lblNewCoCodeName span').text(coabbv);
-            $('#lblNewDeptName span').text(dept);
+            $('#lblNewDeptName span').text(deptname);
             $('#lblNewDutyName span').text(position);
             $('#hidNewLeaderNo input').val(leader);
             $('#lblNewLeaderName span').text(leadername);

@@ -19,8 +19,15 @@
         var masterTable = "FRM123";
         var srv = new FRM123Service(_dbSrv);
         var cocode = LoginUser.CoCode;
-        if (formData != null)
+        var empno = string.Empty;
+        if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
+        {
+            hidIsBatchHandler.Text = "true";
+            uceFormApply.HasSave = true;
+            uceFormApply.HasApprove = false;
             cocode = formData.APP_EFORM_COMMON.Cocode;
+            empno = formData.FRM123.RecomEmpNo;
+        }
 
         uceFormHeader.FormName = PageLangs.Get("eform123_FormName", "人才推薦獎金單");
         lblRecomEmpTitle.Text = PageLangs.Get("eform123_RecomEmp", "推薦人員");
@@ -32,13 +39,11 @@
         atcRecomEmp.XDataBindValue = atcRecomEmp.GetBPMBindingString(tableName: masterTable, colName: "RecomEmpNo");
         atcNewEmp.XDataBindText = atcNewEmp.GetBPMBindingString(tableName: masterTable, colName: "NewEmp");
         atcNewEmp.XDataBindValue = atcNewEmp.GetBPMBindingString(tableName: masterTable, colName: "NewEmpNo");
-        //hidRecomEmpNo.XDataBind = hidRecomEmpNo.GetBPMBindingString(masterTable);
         hidRecomEmpName.XDataBind = hidRecomEmpName.GetBPMBindingString(masterTable);
         hidRecomDeptNo.XDataBind = hidRecomDeptNo.GetBPMBindingString(masterTable);
         lblRecomDeptName.XDataBind = lblRecomDeptName.GetBPMBindingString(masterTable);
         hidNewCoCode.XDataBind = hidNewCoCode.GetBPMBindingString(masterTable);
         lblNewCoCodeName.XDataBind = lblNewCoCodeName.GetBPMBindingString(masterTable);
-        hidNewEmpNo.XDataBind = hidNewEmpNo.GetBPMBindingString(masterTable);
         hidNewEmpName.XDataBind = hidNewEmpName.GetBPMBindingString(masterTable);
         hidNewDeptNo.XDataBind = hidNewDeptNo.GetBPMBindingString(masterTable);
         lblNewDeptName.XDataBind = lblNewDeptName.GetBPMBindingString(masterTable);
@@ -79,8 +84,12 @@
             if (new List<string> { "J23" }.Any(x => cocode == x))
                 divJ23.Visible = true;
         }
-        atcRecomEmp.DataSource = srv.GetRecomEmp(cocode);
-        atcNewEmp.DataSource = srv.GetNewEmp();
+        var dt = srv.GetEmp(cocode, empno);
+        atcRecomEmp.DataSource = srv.GetEmp(cocode);
+        atcNewEmp.DataSource = srv.GetEmp();
+        hidDeptNo.Value = dt.Rows[0]["DEPTNO"].ToString();
+        hidDeptAbbv.Value = dt.Rows[0]["DEPTABBV"].ToString();
+        hidNewDept.Value = srv.GetDeptNo(formData.FRM123.NewCoCode,formData.FRM123.NewEmpNo);
     }
 
 </script>
@@ -121,10 +130,10 @@
                                     <cc1:AutoCompleteColumn BaseFieldName="empno" Title="工號" />
                                     <cc1:AutoCompleteColumn BaseFieldName="empnamec" Title="姓名" />
                                 </Columns>
-                            </cc1:AutoComplete>
-                            <aspxform:XTextBox ID="hidNewEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            </cc1:AutoComplete>                            
                             <aspxform:XTextBox ID="hidRecomEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidRecomDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm123_RecomDept", "推薦人部門")%>
@@ -475,20 +484,31 @@
             <FOOTER>
             </FOOTER>
             <div>
+                 <input type="hidden" id="hidDeptNo" runat="server" />
+                 <input type="hidden" id="hidDeptAbbv" runat="server" />
+                 <input type="hidden" id="hidNewDept" runat="server" />
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
-			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
-			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
+            if ($('#hidIsBatchHandler input').val() != 'true')
+                TOPCO.lockRejectForm();
+            else if ($('#hidIsBatchHandler input').val() == 'true') {
+                $('#Custom_Approve_XButton').removeClass('d-none');
+            }
+            $('#hidRecomDeptNo input').val($('#hidDeptNo').val());
+            $('#lblRecomDeptName span').text($('#hidDeptAbbv').val());
             atcNewEmpOnChange('', '', '', agent.FormTablesByName.FRM123.Rows[0]['NewCoCode'], agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
+            showAmt(agent.FormTablesByName.FRM123.Rows[0]['RecomClass']);
         });
         </script>
     </form>
