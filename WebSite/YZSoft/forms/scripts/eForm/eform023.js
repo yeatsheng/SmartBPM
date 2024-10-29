@@ -64,7 +64,6 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM023', 'multiCustodians', 'N');
     }
 
-    //TOPCO.setFormValue('FRM023', 'multiCustodians', "Y");
     
     //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
