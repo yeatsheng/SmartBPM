@@ -1061,6 +1061,8 @@ public class ProcessService
     /// <returns></returns>
     public BPChain GetBPChainFromSQL(string cocode, string bpChainId, FoodChainModeType modeType = FoodChainModeType.eForm)
     {
+        if (string.IsNullOrEmpty(cocode)) throw new Exception("公司別為空，無法抓取資料");
+
         var dicKey = string.Format("{0}-{1}-{2}", cocode, bpChainId, modeType);
         if (BPChainDic.ContainsKey(dicKey)) return BPChainDic[dicKey];
 
