@@ -51,6 +51,11 @@
         txtResult.XDataBind = txtResult.GetBPMBindingString(d1Table);
         txtXUser.XDataBind = txtXUser.GetBPMBindingString(d1Table);
         txtXDatetime.XDataBind = txtXDatetime.GetBPMBindingString(d1Table);
+        
+        if (Request["tid"] != null)
+        {
+            hfDataTid.Value = Request["tid"].ToString();
+        }
 
         PageInit(srv);
     }
@@ -123,7 +128,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20231026001"></script>
+    <script src="../../scripts/eForm/eform205.js?20241029012"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -383,6 +388,7 @@
                                 </tr>
                             </tbody>
                         </table>
+                        <input type="hidden" id="hfDataTid" runat="server">
                     </div>
                 </div>
             </setion>
@@ -401,6 +407,10 @@
             TOPCO.FnsReady.push(function () {
 
             });
+            TOPCO.FnAfterRecedeApply = function (data) {
+                var tid = $('#hfDataTid').val();
+                return recedeBackDoTransaction(tid);
+            }
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform205_FormName", "新人報到通知單") %>'
             };
