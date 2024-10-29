@@ -46,14 +46,14 @@
         chkDefectiveItem2.Text = PageLangs.Get("EForm014_ckReport2", "視障");
         chkDefectiveItem3.Text = PageLangs.Get("EForm014_ckReport3", "聽語障");
         chkDefectiveItem4.Text = PageLangs.Get("EForm014_ckReport4", "腦性麻痺");
-        chkDefectiveItem5.Text = PageLangs.Get("EForm014_ckReport4", "器障");
-        chkDefectiveItem6.Text = PageLangs.Get("EForm014_ckReport4", "顏面傷殘");
-        XLabel4.Text= PageLangs.Get("EForm106_lblLang1", "順位一");
-        XLabel2.Text= PageLangs.Get("EForm106_lblLang2", "順位二");
-        XLabel3.Text= PageLangs.Get("EForm106_lblLang3", "順位三");
-        XLabel5.Text= PageLangs.Get("EForm106_lblLang4", "英文");
-        XLabel6.Text= PageLangs.Get("EForm106_lblLang5", "日文");
-        XLabel7.Text= PageLangs.Get("EForm106_lblLang6", "其他");
+        chkDefectiveItem5.Text = PageLangs.Get("EForm014_ckReport5", "器障");
+        chkDefectiveItem6.Text = PageLangs.Get("EForm014_ckReport6", "顏面傷殘");
+        XLabel4.Text= PageLangs.Get("EForm014_lblLang1", "順位一");
+        XLabel2.Text= PageLangs.Get("EForm014_lblLang2", "順位二");
+        XLabel3.Text= PageLangs.Get("EForm014_lblLang3", "順位三");
+        XLabel5.Text= PageLangs.Get("EForm014_lblLang4", "英文");
+        XLabel6.Text= PageLangs.Get("EForm014_lblLang5", "日文");
+        XLabel7.Text= PageLangs.Get("EForm014_lblLang6", "其他");
         chkAttributeItem1.Text = PageLangs.Get("EForm014_AttributeItem1", "創新求變");
         chkAttributeItem2.Text = PageLangs.Get("EForm014_AttributeItem2", "市場敏感");
         chkAttributeItem3.Text = PageLangs.Get("EForm014_AttributeItem3", "策略思考");
@@ -66,22 +66,22 @@
         chkAttributeItem9.Text = PageLangs.Get("EForm014_AttributeItem9", "應變反應");
         chkAttributeItem10.Text = PageLangs.Get("EForm014_AttributeItem10", "危機處理");
         //工作管理
-        chkAttributeItem11.Text = PageLangs.Get("EForm014_AttributeItem1", "時間管理");
+        chkAttributeItem11.Text = PageLangs.Get("EForm014_AttributeItem11", "時間管理");
         //工作態度
-        chkAttributeItem12.Text = PageLangs.Get("EForm014_AttributeItem1", "專業學習");
-        chkAttributeItem13.Text = PageLangs.Get("EForm014_AttributeItem1", "主動積極");
-        chkAttributeItem14.Text = PageLangs.Get("EForm014_AttributeItem1", "吃苦耐勞");
-        chkAttributeItem15.Text = PageLangs.Get("EForm014_AttributeItem1", "負責任");
-        chkAttributeItem16.Text = PageLangs.Get("EForm014_AttributeItem1", "遵守約定");
-        chkAttributeItem17.Text = PageLangs.Get("EForm014_AttributeItem1", "誠信正直");
+        chkAttributeItem12.Text = PageLangs.Get("EForm014_AttributeItem12", "專業學習");
+        chkAttributeItem13.Text = PageLangs.Get("EForm014_AttributeItem13", "主動積極");
+        chkAttributeItem14.Text = PageLangs.Get("EForm014_AttributeItem14", "吃苦耐勞");
+        chkAttributeItem15.Text = PageLangs.Get("EForm014_AttributeItem15", "負責任");
+        chkAttributeItem16.Text = PageLangs.Get("EForm014_AttributeItem16", "遵守約定");
+        chkAttributeItem17.Text = PageLangs.Get("EForm014_AttributeItem17", "誠信正直");
         //人際互動
-        chkAttributeItem18.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
-        chkAttributeItem19.Text = PageLangs.Get("EForm014_AttributeItem1", "團隊精神");
-        chkAttributeItem20.Text = PageLangs.Get("EForm014_AttributeItem1", "人際關係");
+        chkAttributeItem18.Text = PageLangs.Get("EForm014_AttributeItem18", "客戶服務");
+        chkAttributeItem19.Text = PageLangs.Get("EForm014_AttributeItem19", "團隊精神");
+        chkAttributeItem20.Text = PageLangs.Get("EForm014_AttributeItem20", "人際關係");
         //調適能力
-        chkAttributeItem21.Text = PageLangs.Get("EForm014_AttributeItem1", "情緒穩定");
-        chkAttributeItem22.Text = PageLangs.Get("EForm014_AttributeItem1", "客戶服務");
-        chkAttributeItem23.Text = PageLangs.Get("EForm014_AttributeItem1", "心理健康");
+        chkAttributeItem21.Text = PageLangs.Get("EForm014_AttributeItem21", "情緒穩定");
+        chkAttributeItem22.Text = PageLangs.Get("EForm014_AttributeItem22", "客戶服務");
+        chkAttributeItem23.Text = PageLangs.Get("EForm014_AttributeItem23", "心理健康");
         chkSupervisorExpYears.Text = PageLangs.Get("EForm014_SupervisorExpYears", "需要帶人主管經驗，約");
         XLabel1.Text = PageLangs.Get("EForm014_year", "年");
         XLabel9.Text = PageLangs.Get("EForm014_ExperienceNotes", "相關工作經驗說明：");
@@ -439,7 +439,7 @@
                     </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm014_Item2", "相關工作經驗	")%>
+                            <%=PageLangs.Get("EForm014_Item2", "相關工作經驗")%>
                         </div>
                          <div class="col-10 ContentB BrText AlignL">
                              <div class="col-12 tr-box">
@@ -806,7 +806,7 @@
             txtExtDutyScriptValue: '<%= PageLangs.Get("eform014_ExtDutyScriptValue","對外職務名稱必填") %>',
             ddlDutyNoValue: '<%= PageLangs.Get("eform014_DutyNoValue","內部職稱必填") %>',
             txtNeedQtyValue: '<%= PageLangs.Get("eform014_NeedQtyValue","需求人數必填") %>',
-            rblItem1IdValue: '<%= PageLangs.Get("eform014_Item1IdValue"," 請選擇新增職缺或遞補離職同仁") %>',
+            rblItem1IdValue: '<%= PageLangs.Get("eform014_Item1IdValue","請選擇新增職缺或遞補離職同仁") %>',
             txtJobAddressValue: '<%= PageLangs.Get("eform014_JobAddressValue","工作地點必填") %>',
             txtJobScriptValue: '<%= PageLangs.Get("eform014_JobScriptValue","工作內容必填") %>',
                 rblItem3Value: '<%= PageLangs.Get("eform014_Item3Value","是否接受身心障礙者 必填") %>',
@@ -814,7 +814,7 @@
                 EmpTypeDATEValue: '<%= PageLangs.Get("eform014_EmpTypeDATEValue","選擇約聘日期必填") %>',
 
 
-                txtExperienceValue: '<%= PageLangs.Get("eform014_ExperienceValueValue","選擇需相關經驗年資必填") %>',
+                txtExperienceValue: '<%= PageLangs.Get("eform014_ExperienceValue","選擇需相關經驗年資必填") %>',
                 txtExperienceNotesValue: '<%= PageLangs.Get("eform014_ExperienceNotesValue","選擇需相關經驗，工作經驗說明必填") %>',
             chkAttributeItemValue: '<%= PageLangs.Get("eform014_AttributeItemValue","期望特質描述必填") %>',
                 txtAbilityValue: '<%= PageLangs.Get("eform014_AbilityValue","相關能力要求必填") %>',
