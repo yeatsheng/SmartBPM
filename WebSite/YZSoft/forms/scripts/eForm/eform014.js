@@ -476,10 +476,7 @@ function validation(data) { //必填欄位控卡
         msg += (validateMsg['atcDeptValue'] + '\n');
         result = false;
     }
-    if (frm014['ExtDutyScript'] == '') {
-        msg += (validateMsg['txtExtDutyScriptValue'] + '\n');
-        result = false;
-    }
+    
     //if (frm014['DutyNo'] == '') {
     //    msg += (validateMsg['ddlDutyNoValue'] + '\n');
     //    result = false;
@@ -585,6 +582,10 @@ function validation(data) { //必填欄位控卡
 
     }
     else {
+        if (frm014['ExtDutyScript'] == '') {
+            msg += (validateMsg['txtExtDutyScriptValue'] + '\n');
+            result = false;
+        }
         if (frm014['EmpType'] == '2') {
             if (frm014['CT_SDate'] == '' || frm014['CT_EDate'] == '') {
                 msg += (validateMsg['EmpTypeDATEValue'] + '\n');

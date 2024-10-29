@@ -280,7 +280,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241023002"></script>
+    <script src="../../scripts/eForm/eform014.js?20241029001"></script>
 </head>
 <body>
     <form runat="server">
@@ -350,7 +350,7 @@
                                 <aspxform:XTextBox ID="hidLeaderName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" id="div_ExtDutyScriptAcocode" style="display: none;">
                          <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm014_ExtDutyScript", "對外職務名稱	")%>
@@ -787,6 +787,7 @@
                 $("#div_TraitsTZcocode").show();
                 $("#ddlComputeSelect").hide();
                 $("#div_AbilityForTZ").show();
+                $("#div_ExtDutyScriptAcocode").hide();
                 
             }
             else
@@ -794,6 +795,7 @@
 
                 $("#ddlComputeSelect").show();
                 $("#div_AbilityForTZ").hide();
+                $("#div_ExtDutyScriptAcocode").show();
             }
             TOPCO.lockRejectForm();
         });
