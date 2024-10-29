@@ -653,6 +653,7 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
                 //去撈取 dfx075的SQL將值取回塞入
                 var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&asno=' + keeperVal);
 
+       
             }
 
         }
