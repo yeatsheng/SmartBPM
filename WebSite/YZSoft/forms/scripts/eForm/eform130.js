@@ -56,7 +56,7 @@ function FinishHandle(tempData) {
     if (resultData.DestinationFinish == "") {
         return false;
     }
-   return true;
+    return false;
 }
 function validation(data) {
     var msg = '';
@@ -536,6 +536,7 @@ function Confirm(data, bpStation) {
         }
         var isConfirm = confirm(CocodeReminder);
         if (!isConfirm) return false;
-        return true;
+       
     }
+    return true;
 }

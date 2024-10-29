@@ -80,36 +80,52 @@ public class FRM130Service
             return "true";
         }
         DateTime now = DateTime.Now;
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, formData.APP_EFORM_COMMON.Cocode))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
             {
-                ee.BeginTransaction();
-                var result = new List<FRM130_TrainUser>().AsEnumerable();
-                var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
-                result = ee.Query<FRM130_TrainUser>(usersql);
-                result.Count()
+                var sqlParamsTemp = new
+                {
+                    FormInstID = formData.APP_EFORM_COMMON.FormInstID
+                };
+                    var sql = string.Format(@"select 1 TOPCO_EFORM.dbo.Edureport where doc_no=@FormInstID");
+                var Cnt = ee.Execute(sql, sqlParamsTemp);
+                if(Cnt>0) return "true";
 
-                var data = ee.ExecuteScalar<>(datasql);
-                var dataNum = Convert.ToInt32(data);
-                //if (dataNum == 0)
-                //{
+                ee.BeginTransaction();
+                var SQLTEMP = "";
+                var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
+                var result = ee.Query<FRM130_TrainUser>(usersql);
+                if (result.Count() > 0)
+                {
+                    foreach (var a in result)
+                    {
+                        if (SQLTEMP != "")
+                        {
+                            SQLTEMP += ",";
+                        }
+                        SQLTEMP += string.Format(@"(@CoCode,@FormInstID,@Time,'{0}','{1}','{2}','{3}','','0',@ClassName,@Unit,@ClassTime,@SClassDate,@EClassDate,@ClassAmt,@Subsidy)"
+                                    , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
+                    }
+                }
+
                 var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
-                                    values (@CoCode,@FormInstID,@Time,@Empno,@Empnamec,:XTime,:ASPX_NAME)");
+                                    values {0}", SQLTEMP);
                     var sqlParams = new
                     {
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
                         FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                         Time = formData.APP_EFORM_COMMON.ApplyDate,
-                        Empno = formData.FRM130.SupplierName,
-                        Empnamec=
-                        XDate = now.ToString("yyyyMMdd"),
-                        XTime = now.ToString("HH:mm:ss"),
-                        ASPX_NAME = "/yzsoft/forms/Read.aspx?tid=" + formData.APP_EFORM_COMMON.TaskID
+                        ClassName = formData.FRM130.ClassName,
+                        Unit = formData.FRM130.Unit,
+                        ClassTime = formData.FRM130.ClassTime,
+                        SClassDate = Convert.ToDateTime(formData.FRM130.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        EClassDate = Convert.ToDateTime(formData.FRM130.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        ClassAmt= formData.FRM130.ClassAmt,
+                        Subsidy= formData.FRM130.Subsidy
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
-                //}
 
                 return "true";
             }

@@ -74,11 +74,12 @@
         ddlClassType.XDataBind = ddlClassType.GetBPMBindingString(masterTable);
         hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
         hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
+         uctQuitScript.XDataBind = uctQuitScript.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
         if (BPstation!="G")
             {
                 lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
-                uctQuitScript.XDataBind = uctQuitScript.GetBPMBindingString(masterTable);
+               
             }
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
@@ -121,7 +122,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?202223233343333433333333233423323334433323"></script>
+    <script src="../../scripts/eForm/eform130.js?20222323334333333433333333233423323334433323"></script>
 </head>
 <body>
     <form runat="server">
@@ -385,12 +386,13 @@
                              <span class="font-red">*</span>
                             <label id="lblQuitScriptTitle" runat="server" />
                          </div>
+                             <div name="CaseOther" class="col-10 ContentA AlignL d-none" >
+                              <uc3:ucHtmlText ID="uctQuitScript" runat="server" />   
+                        </div>
                          <div name="CaseG" class="col-10 ContentA AlignL">
                              <aspxform:XTextBox ID="txtQuitScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
                          </div>
-                           <div name="CaseOther" class="col-10 ContentA AlignL d-none" >
-                              <uc3:ucHtmlText ID="uctQuitScript" runat="server" />   
-                        </div>
+                         
                     </div>
 
                     <aspxform:XTextBox ID="hidClassType" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
