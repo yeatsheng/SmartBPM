@@ -211,7 +211,7 @@ ORDER BY A.EMPNO";
             sql = @"update FRM205_D1 set Result = '2', XUser = @XUser, XDatetime = GETDATE() where TaskID = @TaskID and Job = 'EIPType'";
             var sqlParams_d = new
             {
-                TaskId = ,
+                TaskId = taskId,
                 XUser = YZAuthHelper.LoginUserAccount
             };
             result += ee.Execute(sql, sqlParams_d);
