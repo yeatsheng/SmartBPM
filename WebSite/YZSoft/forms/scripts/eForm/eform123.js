@@ -17,16 +17,18 @@
         if (val !== null)
             TOPCO.setFormValue('FRM123', key, val);
     }
-    TOPCO.setFormValue('FRM123', 'RecomDeptName', $('#hidDeptAbbv').val());
-    TOPCO.setFormValue('FRM123', 'NewCoCodeName', $('#lblNewCoCodeName span').text());
-    TOPCO.setFormValue('FRM123', 'NewDeptNo', $('#hidNewDept').val());
-    TOPCO.setFormValue('FRM123', 'NewDeptName', $('#lblNewDeptName span').text());
-    TOPCO.setFormValue('FRM123', 'NewHireDate', $('#lblNewHireDate span').text());
-    TOPCO.setFormValue('FRM123', 'NewEduName', $('#lblNewEduName span').text());
-    TOPCO.setFormValue('FRM123', 'NewDutyName', $('#lblNewDutyName span').text());
-    TOPCO.setFormValue('FRM123', 'NewLeaderName', $('#lblNewLeaderName span').text());
-    TOPCO.setFormValue('FRM123', 'RecomTypeName', $('#ddlRecomType select :selected').text());
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + ':(' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + ')' + data['FormData']['FRM123']['RecomEmpName'] + '(' + data['FormData']['FRM123']['RecomEmpNo'] + ')推薦' + '(' + data['FormData']['FRM123']['NewCoCode'] + ')' + data['FormData']['FRM123']['NewEmpName'] + '(' + data['FormData']['FRM123']['NewEmpNo'] + ')-' + data['FormData']['FRM123']['RecomClassName']);
+    if ($('#hidBpStation').val() === '' || $('#hidBpStation').val() === 'A') {
+        TOPCO.setFormValue('FRM123', 'RecomDeptName', $('#lblRecomDeptName span').text());
+        TOPCO.setFormValue('FRM123', 'NewCoCodeName', $('#lblNewCoCodeName span').text());
+        TOPCO.setFormValue('FRM123', 'NewDeptName', $('#lblNewDeptName span').text());
+        TOPCO.setFormValue('FRM123', 'NewHireDate', $('#lblNewHireDate span').text());
+        TOPCO.setFormValue('FRM123', 'NewEduName', $('#lblNewEduName span').text());
+        TOPCO.setFormValue('FRM123', 'NewDutyName', $('#lblNewDutyName span').text());
+        TOPCO.setFormValue('FRM123', 'NewLeaderName', $('#lblNewLeaderName span').text());
+        TOPCO.setFormValue('FRM123', 'RecomTypeName', $('#ddlRecomType select :selected').text());
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + ':(' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + ')' + data['FormData']['FRM123']['RecomEmpName'] + '(' + data['FormData']['FRM123']['RecomEmpNo'] + ')推薦' + '(' + data['FormData']['FRM123']['NewCoCode'] + ')' + data['FormData']['FRM123']['NewEmpName'] + '(' + data['FormData']['FRM123']['NewEmpNo'] + ')-' + data['FormData']['FRM123']['RecomClassName']);
+    }
+
     return true;
 }
 function validation(data) {
@@ -379,6 +381,10 @@ function showAmt(val, str, el) {
     }
     return false;
 }
+function AmtFormat(val, e, target) {
+    $(target).find('span').text(numberComma(val));
+    return false;
+}
 function RecomTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -404,4 +410,8 @@ function formatInputDate(date) {
     var day = date.getDate();
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function numberComma(num) {
+    var comma = /\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g
+    return num.toString().replace(comma, ',')
 }

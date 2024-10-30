@@ -18,14 +18,13 @@
         var formData = GetFormData<Form123Data>();
         var masterTable = "FRM123";
         var srv = new FRM123Service(_dbSrv);
-        var cocode = LoginUser.CoCode;
+        var cocode = !string.IsNullOrEmpty(formData.APP_EFORM_COMMON.Cocode) ? formData.APP_EFORM_COMMON.Cocode : LoginUser.CoCode;
         var empno = string.Empty;
         if (formData != null && formData.APP_EFORM_COMMON.IsBatchHandler == true)
         {
             hidIsBatchHandler.Text = "true";
             uceFormApply.HasSave = true;
             uceFormApply.HasApprove = false;
-            cocode = formData.APP_EFORM_COMMON.Cocode;
             empno = formData.FRM123.RecomEmpNo;
             hidNewDept.Value = srv.GetDeptNo(formData.FRM123.NewCoCode, formData.FRM123.NewEmpNo);
             var dt = srv.GetEmp(cocode, empno);
@@ -67,6 +66,11 @@
         hidRecomTypeName.HiddenExpress = string.Format("javascript('RecomTypeValueChange',{0})", ddlRecomType.XDataBind);
         hidRecomClassName.HiddenExpress = string.Format("javascript('RecomClassValueChange',{0})", ddlRecomClass.XDataBind);
         txtRecomAmt.HiddenExpress = string.Format("javascript('showAmt',{0})", ddlRecomClass.XDataBind);
+
+        if (Request["tid"] != null)
+        {
+            hidBpStation.Value = GetBPstation();
+        }
 
         if (cocode.Equals("A"))
         {
@@ -482,9 +486,10 @@
                     </div>
                 </div>
             </section>
-            <FOOTER>
-            </FOOTER>
+            <footer>
+            </footer>
             <div>
+                 <input type="hidden" id="hidBpStation" runat="server">
                  <input type="hidden" id="hidDeptNo" runat="server" />
                  <input type="hidden" id="hidDeptAbbv" runat="server" />
                  <input type="hidden" id="hidNewDept" runat="server" />
@@ -506,11 +511,16 @@
             else if ($('#hidIsBatchHandler input').val() == 'true') {
                 $('#Custom_Approve_XButton').removeClass('d-none');
             }
-            $('#hidRecomDeptNo input').val($('#hidDeptNo').val());
-            $('#lblRecomDeptName span').text($('#hidDeptAbbv').val());
+            if ($('#hidDeptNo').val() !== '')
+                $('#hidRecomDeptNo input').val($('#hidDeptNo').val());
+            if ($('#hidDeptAbbv').val() !== '')
+                $('#lblRecomDeptName span').text($('#hidDeptAbbv').val());
+            if ($('#hidNewDept').val() !== '')
+                $('#hidNewDeptNo input').val($('#hidNewDept').val());
             atcNewEmpOnChange('', '', '', agent.FormTablesByName.FRM123.Rows[0]['NewCoCode'], agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
             showAmt(agent.FormTablesByName.FRM123.Rows[0]['RecomClass']);
-            $('#txtRecomAmt input').val(agent.FormTablesByName.FRM123.Rows[0]['RecomAmt']);
+            if (agent.FormTablesByName.FRM123.Rows[0]['RecomAmt'] !== '')
+                $('#txtRecomAmt input').val(agent.FormTablesByName.FRM123.Rows[0]['RecomAmt']);
         });
             validateMsg = {
                 RecomEmpValue: '<%= PageLangs.Get("eform123_validate_atcRecomEmp","請選擇推薦人員") %>',
