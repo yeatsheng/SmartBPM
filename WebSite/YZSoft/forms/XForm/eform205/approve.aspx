@@ -401,9 +401,6 @@
             TOPCO.FnsReady.push(function () {
 
             });
-            TOPCO.FnAfterRecedeApply = function () {
-                return recedeBackDoTransaction();
-            }
             Common = {
                 FormTitle: '<%= PageLangs.Get("eform205_FormName", "新人報到通知單") %>'
             };

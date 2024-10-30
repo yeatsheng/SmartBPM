@@ -32,6 +32,11 @@
         }
         else
         {
+            if (!string.IsNullOrEmpty(tid))//退件
+            {
+                hidTaskId.Value = tid;
+                hidBpStation.Value = GetBPstation();
+            }
             dtpDate.XDataBind = dtpDate.GetBPMBindingString(masterTable);
             ddlNewCocode.XDataBind = ddlNewCocode.GetBPMBindingString(masterTable);
             hidNewCoName.XDataBind = hidNewCoName.GetBPMBindingString(masterTable);
@@ -172,7 +177,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform205.js?20231026001"></script>
+    <script src="../../scripts/eForm/eform205.js?20241030001"></script>
     <style>
         .Title1 {
             background-color: #f0ffff;
@@ -494,6 +499,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidTaskId" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
