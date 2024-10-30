@@ -19,29 +19,31 @@
         var d1Table = "FRM130_D1";
         var srv = new FRM130Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
-        Area1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "國內");
-        Area2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "國外");
-        lblClassNameTitle.InnerText = PageLangs.Get("eform130_Desc", "課程名稱");
-        lblUnitTitle.InnerText = PageLangs.Get("eform130_Desc", "主辦單位");
-        lblAreaTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點");
-        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點說明");
-        lblClassDateTitle.InnerText = PageLangs.Get("eform130_Desc", "上課日期");
-        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時間");
-        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時數");
-        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Desc", "講師姓名");
-        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓學員名單");
-        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓總人數");
-        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_Desc", "預計訓練總費用");
-        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
+        Area1Text.InnerText = PageLangs.Get("eform130_Area1", "國內");
+        Area2Text.InnerText = PageLangs.Get("eform130_Area2", "國外");
+        lblClassNameTitle.InnerText = PageLangs.Get("eform130_ClassName", "課程名稱");
+        lblUnitTitle.InnerText = PageLangs.Get("eform130_Unit", "主辦單位");
+        lblAreaTitle.InnerText = PageLangs.Get("eform130_Area", "受訓地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_AreaDesc", "受訓地點說明");
+        lblClassDateTitle.InnerText = PageLangs.Get("eform130_ClassDate", "上課日期");
+        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_ClassTime", "上課時間");
+        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "上課時數");
+        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Teacher", "講師姓名");
+        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_TrainList", "受訓學員名單");
+        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_TotalEmpno", "受訓總人數");
+        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_ClassAmt", "預計訓練總費用");
+        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Subsidy", "預計每人訓練費用");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");
+        lblcocodeTitle.InnerText=PageLangs.Get("eform130_Cocode", "公司別");
+        lblempnoTitle.InnerText=PageLangs.Get("eform130_Empno", "員工編號");
+        lblempnamecTitle.InnerText=PageLangs.Get("eform130_Empname", "員工姓名");
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_Deptno", "部門編號");
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_Deptname", "部門名稱");
+
         btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
-        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別");
-        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號");
-        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名");
-        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號");
-        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱");
-        lblEmpnoNote.InnerText = PageLangs.Get("eform130_Desc", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
-        lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
+        lblEmpnoNote.InnerText = PageLangs.Get("eform130_TrainListNote", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
+
+        lblDeferNote.InnerText = PageLangs.Get("eform130_Note", "注意事項：");
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
         lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
         lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.依據教育訓練程序書之規定： ");
@@ -52,8 +54,6 @@
 
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
-        //rdoArea1.XDataBind = rdoArea1.GetBPMBindingString(masterTable);
-        //rdoArea2.XDataBind = rdoArea2.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
@@ -67,7 +67,6 @@
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
         hidCalClassAmt.XDataBind = hidCalClassAmt.GetBPMBindingString(masterTable);
 
-
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
         lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
@@ -75,8 +74,6 @@
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
-        //hidArea1.Express = string.Format("javascript('AreaChange',{0})", rdoArea1.XDataBind);
-        //hidArea2.Express = string.Format("javascript('AreaChange',{0})", rdoArea2.XDataBind);
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
@@ -119,7 +116,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
      <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?2026333533333133323324233723334333333433333223323338"></script>
+    <script src="../../scripts/eForm/eform130.js?20326433333"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -251,9 +248,8 @@
                         
                         </div>
                         <div class="col-10 ContentB BrText">
-                            <div class="w100-btn">
-                                 <div class="w15-btn">
-                                <cc1:AutoComplete ID="atcUserTemp" runat="server" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="atcUserTempValueChange" >
+                            <div class="w100-btn">                              
+                                <cc1:AutoComplete ID="atcUserTemp" runat="server" class="yz-xform-field-wrap" ValueField="empno" TextField="empnamec" SearchField="empno,empnamec,empnamee" OnClientSelectedValueChanged="atcUserTempValueChange" >
                                      <Columns>
                                          <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Title="工號" Width="100px" />
                                          <cc1:AutoCompleteColumn BaseFieldName="empnamec" HorizontalAlign="Center" Title="中文姓名" Width="120px" />
@@ -264,10 +260,9 @@
                                  <aspxform:XTextBox ID="hidempno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  <aspxform:XTextBox ID="hidempnamec" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  <aspxform:XTextBox ID="hiddeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                 <aspxform:XTextBox ID="hiddeptabbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                </div>
+                                 <aspxform:XTextBox ID="hiddeptabbv" runat="server" HiddenInput="true"></aspxform:XTextBox>                                
                                 &nbsp;
-                                <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>
+                                <button id="btnAdd" runat="server" type="button" class="btn btn-secondary" onclick="addD1Row()"></button>  
                             </div>
                             <p class="TableText font-red" runat="server" id="lblEmpnoNote"></p>
                             <br />
@@ -309,7 +304,7 @@
                                                      <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%' ></aspxform:XGridLineNo>                                                
                                              </td>
                                               <td name="DelD1Item" class="align-middle TBborder col-2">
-                                                 <a onclick="delD1Row(this);" style="cursor: pointer;">
+                                                 <a name="DelD1Link" onclick="delD1Row(this);" style="cursor: pointer;">
                                                  <img src="../../images/eform/trash.gif" style="border-width: 0px;">
                                                  </a>
            
@@ -431,22 +426,22 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-               NumberOfPeopleValue: '<%= PageLangs.Get("eform130_NumberOfPeople","人") %>',
-               RepeatValue: '<%= PageLangs.Get("eform195_Validate_Repeat","該受訓人員已存在！") %>',
-                NanValue: '<%= PageLangs.Get("eform195_Validate_SupplierName","預計訓練費用需為數字！") %>',
-                MaxValue: '<%= PageLangs.Get("eform195_Validate_ProductBrandName","預計訓練費金額超出上限！") %>',
-                DateLateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課開始日期晚於結束日期！") %>',
-                TimeLateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課開始時間晚於結束時間！") %>',
-                NoClassNameValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","課程名稱為必填！") %>',
-                NoUnitValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","主辦單位為必填！") %>',
-                NoAreaValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓地點為必填！") %>',
-                NoAreaDescValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","受訓地點說明為必填！") %>',
-                NoClassDateValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課日期為必填！") %>',
-                NoClassTimeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時間為必填！") %>',
-                NoClassTimeNumberValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","上課時數為必填！") %>',
-                NoTeacherValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","講師姓名為必填！") %>',
-                NoTotalEmpnoValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","請選擇受訓學員名單！") %>',
-                NoClassAmtValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","預計訓練總費用為必填！") %>',
+               NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+                EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
+                NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","預計訓練費用需為數字！") %>",
+                MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","預計訓練費金額超出上限！") %>",
+                DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
+                TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間晚於結束時間！") %>",
+                NoClassNameValue: "<%= PageLangs.Get("eform130_NoClassName","課程名稱為必填！") %>",
+                NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
+                NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","受訓地點為必填！") %>",
+                NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","受訓地點說明為必填！") %>",
+                NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
+                NoClassTimeValue: "<%= PageLangs.Get("eform130_NoClassTime","上課時間為必填！") %>",
+                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
+                NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
+                NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
+                NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
            };
         </script>
     </form>

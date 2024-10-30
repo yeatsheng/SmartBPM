@@ -75,23 +75,24 @@ public class FRM130Service
 
     public string SetDataStationFinish(Form130Data formData)
     {
-        if (formData.FRM130.ClassAttribute == "0")
+        if (formData.FRM130.ClassAttribute.Equals("0"))
         {
             return "true";
         }
-        DateTime now = DateTime.Now;
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
             {
-                var sqlParamsTemp = new
+                //檢查是否已有新增資料
+                var checksqlParams = new
                 {
                     FormInstID = formData.APP_EFORM_COMMON.FormInstID
                 };
-                    var sql = string.Format(@"select 1 TOPCO_EFORM.dbo.Edureport where doc_no=@FormInstID");
-                var Cnt = ee.Execute(sql, sqlParamsTemp);
-                if(Cnt>0) return "true";
+                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where doc_no=@FormInstID");
+                var CheckCnt = ee.Execute(checksql, checksqlParams);
+                if(CheckCnt > 0) return "true";
 
+                //擷取學員資料
                 ee.BeginTransaction();
                 var SQLTEMP = "";
                 var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
@@ -108,7 +109,7 @@ public class FRM130Service
                                     , a.TrainEmpno, a.TrainEmpname, a.TrainDeptno, a.TrainDeptname);
                     }
                 }
-
+                //新增資料
                 var sql = string.Format(@"insert into TOPCO_EFORM.dbo.Edureport (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,institute ,studyhour,date1,date2,fee1,fee4) 
                                     values {0}", SQLTEMP);
                     var sqlParams = new

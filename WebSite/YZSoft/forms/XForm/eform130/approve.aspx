@@ -22,33 +22,35 @@
         var srv = new FRM130Service(_dbSrv);
         var BPstation=GetBPstation();
         uceFormHeader.FormName = PageLangs.Get("eform130_FormName", "集體教育訓練申請表");
-        Area1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "國內");
-        Area2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "國外");
-        lblClassNameTitle.InnerText = PageLangs.Get("eform130_Desc", "課程名稱");
-        lblUnitTitle.InnerText = PageLangs.Get("eform130_Desc", "主辦單位");
-        lblAreaTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點");
-        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓地點說明");
-        lblClassDateTitle.InnerText = PageLangs.Get("eform130_Desc", "上課日期");
-        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時間");
-        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_Desc", "上課時數");
-        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Desc", "講師姓名");
-        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓學員名單");
-        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_Desc", "受訓總人數");
-        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_Desc", "預計訓練總費用");
-        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Desc", "預計每人訓練費用");
+        Area1Text.InnerText = PageLangs.Get("eform130_Area1", "國內");
+        Area2Text.InnerText = PageLangs.Get("eform130_Area2", "國外");
+        lblClassNameTitle.InnerText = PageLangs.Get("eform130_ClassName", "課程名稱");
+        lblUnitTitle.InnerText = PageLangs.Get("eform130_Unit", "主辦單位");
+        lblAreaTitle.InnerText = PageLangs.Get("eform130_Area", "受訓地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_AreaDesc", "受訓地點說明");
+        lblClassDateTitle.InnerText = PageLangs.Get("eform130_ClassDate", "上課日期");
+        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_ClassTime", "上課時間");
+        lblClassTimeNumberTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "上課時數");
+        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Teacher", "講師姓名");
+        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_TrainList", "受訓學員名單");
+        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_TotalEmpno", "受訓總人數");
+        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_ClassAmt", "預計訓練總費用");
+        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Subsidy", "預計每人訓練費用");
+        lblcocodeTitle.InnerText=PageLangs.Get("eform130_Cocode", "公司別");
+        lblempnoTitle.InnerText=PageLangs.Get("eform130_Empno", "員工編號");
+        lblempnamecTitle.InnerText=PageLangs.Get("eform130_Empname", "員工姓名");
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_Deptno", "部門編號");
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_Deptname", "部門名稱");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform130_To", "至");
-        lblcocodeTitle.InnerText=PageLangs.Get("eform130_To", "公司別");
-        lblempnoTitle.InnerText=PageLangs.Get("eform130_To", "員工編號");
-        lblempnamecTitle.InnerText=PageLangs.Get("eform130_To", "員工姓名");
-        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_To", "部門編號");
-        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_To", "部門名稱");
-        lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_To", "受訓金額");
-        ClassAttribute1Text.InnerText = PageLangs.Get("eform095_ApplyType1", "內訓");
-        ClassAttribute2Text.InnerText = PageLangs.Get("eform095_ApplyType2", "外訓(費用分攤人於個人)");
-        lblClassAttributeTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "訓練屬性");
-        lblClassTypeTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "訓練類別");
-        lblQuitScriptTitle.InnerText = PageLangs.Get("eform095_ApplyType2", "離職扣款說明");
-        lblDeferNote.InnerText = PageLangs.Get("eform130_Desc", "注意事項：");
+
+        lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_Amt", "受訓金額");
+        ClassAttribute1Text.InnerText = PageLangs.Get("eform130_ClassAttribute0", "內訓");
+        ClassAttribute2Text.InnerText = PageLangs.Get("eform130_ClassAttribute1", "外訓(費用分攤人於個人)");
+        lblClassAttributeTitle.InnerText = PageLangs.Get("eform130_ClassAttribute", "訓練屬性");
+        lblClassTypeTitle.InnerText = PageLangs.Get("eform130_ClassType", "訓練類別");
+        lblQuitScriptTitle.InnerText = PageLangs.Get("eform130_QuitScript", "離職扣款說明");
+
+        lblDeferNote.InnerText = PageLangs.Get("eform130_Note", "注意事項：");
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
         lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
         lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.依據教育訓練程序書之規定： ");
@@ -89,11 +91,11 @@
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
         ddlClassType.Items.Add(new ListItem("", ""));
-        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OwnProducts"), "一般短期外訓"), "1"));
-        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OutsourcedGoods"), "出國受訓"), "2"));
-        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "長期進修"), "3"));
-        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "專案培訓"), "4"));
-        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform195_OEM"), "其他"), "5"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Short"), "一般短期外訓"), "1"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Abroad"), "出國受訓"), "2"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Long"), "長期進修"), "3"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Project"), "專案培訓"), "4"));
+        ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Other"), "其他"), "5"));
 
         hidClassType.Express = string.Format("javascript('ClassTypeChange',{0})", ddlClassType.XDataBind);
 
@@ -122,7 +124,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20222323334333333433333333233423323334433323"></script>
+    <script src="../../scripts/eForm/eform130.js?2022234332"></script>
 </head>
 <body>
     <form runat="server">
@@ -466,12 +468,15 @@
 			//退件給非申請人事件
             };
         validateMsg = {
-                NumberOfPeopleValue: '<%= PageLangs.Get("eform130_NumberOfPeople","人") %>',
-            NoClassAttributeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","訓練屬性為必填！") %>',
-            NoClassTypeValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","訓練類別為必填！") %>',
-            NoQuitScriptValue: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","離職扣款說明為必填！") %>',
-            TReminders: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>',
-            Reminders: '<%= PageLangs.Get("eform195_Validate_ProductAttribute","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>',
+            NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+            FreeValue: "<%= PageLangs.Get("eform130_FreeValue","無申請費用。") %>",
+            Pay100PValue: "<%= PageLangs.Get("eform130_Pay100P","內離職，扣回輔助款100%") %>",
+            Pay50PValue: "<%= PageLangs.Get("eform130_Pay50P","內離職，扣回輔助款50%") %>",
+            NoClassAttributeValue: "<%= PageLangs.Get("eform130_NoClassAttribute","訓練屬性為必填！") %>",
+            NoClassTypeValue: "<%= PageLangs.Get("eform130_NoClassType","訓練類別為必填！") %>",
+            NoQuitScriptValue: "<%= PageLangs.Get("eform130_NoQuitScript","離職扣款說明為必填！") %>",
+            TReminders: "<%= PageLangs.Get("eform130_TReminders","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>",
+            Reminders: "<%= PageLangs.Get("eform130_Reminders","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>",
             };
 
         </script>

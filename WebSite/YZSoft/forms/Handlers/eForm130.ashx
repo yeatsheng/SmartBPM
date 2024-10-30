@@ -41,7 +41,6 @@ public class eForm130 : YZServiceHandler
                 break;
             default:
                 break;
-
         }
 
         return result;

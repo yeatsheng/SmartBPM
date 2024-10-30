@@ -8,7 +8,6 @@
     }
 }
 function applyDoTransaction(data) {
-    debugger;
     TimeUpdate(data);
     AreaRadioUpdate(data);
 
@@ -30,7 +29,6 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
-    debugger;
     var bpStation = $("#hidBpStation").val();
     ClassAmtUpdate(data);
     ClassAttributeRadioUpdate(data);
@@ -56,7 +54,7 @@ function FinishHandle(tempData) {
     if (resultData.DestinationFinish == "") {
         return false;
     }
-    return false;
+    return true;
 }
 function validation(data) {
     var msg = '';
@@ -192,25 +190,12 @@ function validationApprove(data, bpStation) {
             if (msg != '') alert(msg);
             return false;
         }
-    }
-    
+    }   
     return true;
 }
-function EvalCateChange(val, str, el) {
-    return $("#ddlEvalCate").find('select option:selected').text();
-}
-function ProductAttributeChange(val, str, el) {
-    return $("#ddlProductAttribute").find('select option:selected').text();
-}
-
 function ApplyShowUI() {
-    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
-    //for (var i = 1; i <= 2; i++) {
-    //    $("input[name='rdoArea" + i.toString() + "']").next().removeAttr('for');
-    //    $("input[name='rdoArea" + i.toString() + "']").next().removeAttr('id');
-    //}
 
     if ($("#hidArea input").val() == "1") {
         $("#rdoArea1").prop('checked', true);
@@ -224,7 +209,6 @@ function ApplyShowUI() {
     }
     if ($("#dtpEClassDate input").val() == "") {
         $("#dtpEClassDate input").val(Today);
-
     }
 
     var SClassTime = agent.FormTablesByName.FRM130.Rows[0].SClassTime;
@@ -258,7 +242,6 @@ function ApplyShowUI() {
                 $("#txt2ETimeM select").get(0).options[i].selected = true;
             }
         }
-
     }
     var grid = agent.findGridFromTableName('', 'FRM130_D1');
     var count = grid.Blocks.length;
@@ -273,16 +256,13 @@ function ApplyShowUI() {
         });
         AddD1Data(Aaron);
     }
-   
-   
-
     CalNumberOfPeople();//計算受訓總人數
-    if (lblCocode[0].innerText.startsWith('T')) {
-        $("#DeferNote").hide();
+    IsShowDeferNote();
+    if (TOPCO.RecedeStep != '') {//針對退件
+        $("a[name='DelD1Link']").removeAttr('onclick');
     }
 }
 function ApproveShowUI() {
-    debugger;
     var bpStation = $("#hidBpStation").val();
     if ($("#hidArea input").val() == "1") {
         $("#rdoArea1").prop('checked', true);
@@ -296,7 +276,6 @@ function ApproveShowUI() {
     var EClassDateTemp = new Date(agent.FormTablesByName.FRM130.Rows[0].EClassDate);
     var EClassDate = formatInputDate(EClassDateTemp);
     $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
-
     $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
     var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
@@ -305,7 +284,7 @@ function ApproveShowUI() {
     }
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
-    //lblTrainAmt
+
     if (bpStation != 'G') {
         $("#lblClassAttributeTitle").prev()[0].innerText = '';
         $("#lblClassTypeTitle").prev()[0].innerText = '';
@@ -320,16 +299,18 @@ function ApproveShowUI() {
         $("div[name ='CaseG']").addClass('d-none');
         $("div[name ='CaseOther']").removeClass('d-none');
     }
-    if (lblCocode[0].innerText.startsWith('T')) {
+    IsShowDeferNote();
+    ProcessQuitScript();
+}
+function IsShowDeferNote() {
+    if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
         $("#DeferNote").hide();
     }
-    ProcessQuitScript();
 }
 function formatInputDate(date) {
     var year = date.getFullYear();
     var mon = date.getMonth() + 1;
     var day = date.getDate();
-
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function TimeUpdate(data) {
@@ -345,12 +326,10 @@ function TimeUpdate(data) {
     if (txtETimeH != '' && txtETimeM != '') {
         ETime = txtETimeH + ":" + txtETimeM;
     }
-
     data.FormData.FRM130.SClassTime = STime;
     data.FormData.FRM130.EClassTime = ETime;
 }
 function atcUserTempValueChange(e, row, text) {
-    debugger;
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
         $($this).find('#hidcocode input').val(row.COCODE);
@@ -368,11 +347,10 @@ function atcUserTempValueChange(e, row, text) {
 }
 //附加新增人員至使用人員名單列表
 function addD1Row() {
-    debugger;
     var empno = $("#hidempno input").val();
     if (empno != null) {
         if ($("#tableD1 td:contains('" + empno + "')").length > 0) {
-            alert(validateMsg["RepeatValue"]);
+            alert(validateMsg["EmpnoExistsValue"]);
             return;
         }     
         var User = new Person({
@@ -413,22 +391,6 @@ function AddD1Data(classData) {
     lblDeptno[count].innerText = classData["deptno"];
     lblDeptname[count].innerText = classData["deptname"];
 }
-
-function AreaChange() {
-    debugger;
-    for (var i = 1; i <= 2; i++) {
-        if (val.indexOf(i.toString()) >= 0) {
-            if (i == 1) {
-                $("input[name='rdoArea2']").prop('checked', false);
-                $("#hidArea input").val('1');
-            }
-            if (i == 2) {
-                $("input[name='rdoArea1']").prop('checked', false);
-                $("#hidArea input").val('2');
-            }
-        }
-    }
-}
 function CalNumberOfPeople() {
     var grid = agent.findGridFromTableName('', 'FRM130_D1');
     var count = grid.Blocks.length;
@@ -436,21 +398,19 @@ function CalNumberOfPeople() {
     $("#hidTotalEmpno input").val(count.toString());
 }
 function ClassAmtChange(val, str, el) {
-    debugger;
     calSubsidy();
 }
 function calSubsidy() {
-    debugger;
     if ($("#txtClassAmt input").val() != '') {
         var realval = Number($("#txtClassAmt input").val());
         if (isNaN(realval) == true || realval < 0 ) {          
-            alert(validateMsg['NanValue'] + '\n');                  
+            alert(validateMsg['NanNumberValue'] + '\n');                  
             $("#txtClassAmt input").val('');
             $("#lblSubsidy span")[0].innerText = '';
             return;
         }
         if (realval > 9999999999) {
-            alert(validateMsg['MaxValue'] + '\n');
+            alert(validateMsg['MaxNumberValue'] + '\n');
             $("#txtClassAmt input").val('');
             $("#lblSubsidy span")[0].innerText = '';
         } 
@@ -489,7 +449,6 @@ function ClassAmtUpdate(data) {
     data.FormData.FRM130.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
 }
 function ClassTypeChange(val, str, el) {
-    debugger;
     ProcessQuitScript();
     $("#hidClassTypeDesc").removeClass('d-none');
     if (val != '5') {
@@ -499,14 +458,18 @@ function ClassTypeChange(val, str, el) {
     return $("#ddlClassType").find('select option:selected').val();
 }
 function ProcessQuitScript() {
-    if ($("#lblClassAmt span").innerText == '0' && $("#txtQuitScript textarea")[0].innerText != '無申請費用。') {
-        $("#txtQuitScript textarea")[0].value = '無申請費用。';
+    if ($("#lblClassAmt span")[0].innerText == '0') {
+        $("#txtQuitScript textarea")[0].value = validateMsg['FreeValue']; 
     }
     else {
         if ($("#ddlClassType").find('select option:selected').val() == '1') {
             let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
             let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
-            $("#txtQuitScript textarea")[0].value = formatDate(ThreeMonth) + "內離職，扣回輔助款100%\r\n" + formatDate(SixMonth) + "內離職，扣回輔助款50%";
+            let languageState = false;
+            if (validateMsg['Pay100PValue'].includes("扣回")) {//中文語系
+                languageState = true;
+            }          
+            $("#txtQuitScript textarea")[0].value = formatDate(ThreeMonth, languageState) + validateMsg['Pay100PValue'] + "\r\n" + formatDate(SixMonth, languageState) + validateMsg['Pay50PValue'];
         }
         else {
             $("#txtQuitScript textarea")[0].value = "";
@@ -522,21 +485,22 @@ function addMonths(date, months) {
     }
     return result;
 }
-function formatDate(date) {
+function formatDate(date, languageState) {
     let year = date.getFullYear();
     let month = (date.getMonth() + 1).toString().padStart(2, '0'); 
     let day = date.getDate().toString().padStart(2, '0'); 
-    return `${year}年${month}月${day}日`;
+    if (languageState)
+        return `${year}年${month}月${day}日`;
+    return `${year}/${month}/${day} `;
 }
 function Confirm(data, bpStation) {
-    if (bpStation == "D") {
+    if (bpStation == "FINISH") {
         var CocodeReminder = validateMsg['Reminders'];
         if (data['FormData']['APP_EFORM_COMMON']['Cocode'].startsWith('T')) {
             CocodeReminder = validateMsg['TReminders'];
         }
         var isConfirm = confirm(CocodeReminder);
-        if (!isConfirm) return false;
-       
+        if (!isConfirm) return false;     
     }
     return true;
 }
