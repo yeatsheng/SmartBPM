@@ -47,8 +47,19 @@ public class FRM023Service
     //    }
 
 
-    public string GetERPKeeper(string cocode, string queryDesc, string asno)
+
+    /// <summary>
+    /// 取得erp保管人設定
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="queryDesc">印鑑類別名稱</param>
+    /// /// <param name="keeper">保管人腳色名稱</param>
+    /// <returns>SealExclude(Y/N)</returns>
+    /// 
+    public string GetERPKeeper(string cocode, string queryDesc, string keeper)
     {
+        var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
         var sql = string.Format(@"
         SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
         FROM dfx075
@@ -57,9 +68,9 @@ public class FRM023Service
           AND asdesc='{1}'",
             cocode, queryDesc);
 
-        if (!string.IsNullOrEmpty(asno))
+        if (!string.IsNullOrEmpty(KeeperVal))
         {
-            sql += string.Format(" AND asno='{0}' ", asno);
+            sql += string.Format(" AND asno='{0}' ", KeeperVal);
         }
 
         sql += " ORDER BY asno"; // 添加排序
@@ -68,14 +79,14 @@ public class FRM023Service
         {
             using (var result = ee.ExecuteReader(sql))
             {
-                if (result != null && result.Read()) // 检查是否有行
+                if (result != null && result.Read()) // 檢查是否有行
                 {
                     var sealExcludes = new List<string>();
                     do
                     {
                         sealExcludes.Add(result["showtext"].ToString());
                     }
-                    while (result.Read()); // 继续读取数据
+                    while (result.Read()); // 繼續讀取數據
 
                     return string.Join(", ", sealExcludes); // 返回结果
                 }
@@ -85,6 +96,26 @@ public class FRM023Service
     }
 
 
+    /// <summary>
+    /// 取得erp保管人工號
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="queryDesc">印鑑類別名稱</param>
+    /// /// <param name="keeper">保管人腳色名稱</param>
+    /// <returns>empnamec</returns>
+    /// 
+    public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)
+    {
+        var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);//腳色取得工號
+        //工號取得姓名RETRN
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode = cocode, empno = KeeperVal };
+            return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
+        }
+
+    }
     public DataTable GetFRM023R1(string cocode, string sealType, string sealName)
     {
         var sql = string.Format(@"

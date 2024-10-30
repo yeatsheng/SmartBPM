@@ -66,12 +66,16 @@ public class eForm023 : YZServiceHandler
     //取得erp保管人設定
     public object GetERPKeeper(HttpContext context)
     {
+        //var yzReq = new YZRequest(context);
+
+
         var yz = new YZRequest(context);
+        var formData = yz.GetFromPostData<Form023Data>();
         var cocode = yz.GetString("cocode");
         var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-        var asno = yz.GetString("asno"); // 原保管人
+        var keeper = yz.GetString("keeper");
 
-        string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, asno);
+        string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
 
         return new
         {
@@ -79,8 +83,24 @@ public class eForm023 : YZServiceHandler
             SealExclude = sealExclude
         };
     }
+    //取得erp保管人姓名
+    public object GetERPKeeperNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var formData = yz.GetFromPostData<Form023Data>();
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        var keeper = yz.GetString("keeper");
 
+        string KeeperUserName = _frmSrv.GetERPKeeperNo(cocode, queryDesc, keeper);
 
+        return new
+        {
+            success = true,
+            keeperUserName = KeeperUserName
+        };
+
+    }
     public object GetSealExclude(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -120,23 +140,7 @@ public class eForm023 : YZServiceHandler
     }
 
 
-    //public object GetSealNo(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("cocode");
-    //    var sealType = yz.GetString("sealtype");
-    //    //var sealNo = yz.GetString("sealno");
-    //    var sealName = yz.GetString("sealname");
-    //    //var keeper = yz.GetString("keeper");
 
-    //    string sealNo = _frmSrv.GetSealNo(cocode, sealType, sealName);
-
-    //    return new
-    //    {
-    //        success = true,
-    //        SealNo = sealNo
-    //    };
-    //}
     public object GetFRM023R1Value(HttpContext context)
     {
         var yz = new YZRequest(context);
