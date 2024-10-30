@@ -12,6 +12,15 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM205', 'HireDateDayOfWeek', resultData.hiredatedayofweek);
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
+
+
+    var bpStation = $("#hidBpStation").val();
+    var hfDataTid = $("#hidTaskId").val();
+    //重送要把EIP_IsAdded改回預設值
+    if (bpStation == '' && hfDataTid != '') {
+        var result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=SQLUpdate');
+    }
+
     return true;
 }
 function approveDoTransaction(data) {
@@ -21,6 +30,7 @@ function approveDoTransaction(data) {
 
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
+
     return true;
 }
 function fillD1Table(data) {
