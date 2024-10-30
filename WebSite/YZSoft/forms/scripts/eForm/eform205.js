@@ -21,6 +21,12 @@ function approveDoTransaction(data) {
 
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle'] + ':' + data.FormData.FRM205.EmpNameC + '(' + data.FormData.FRM205.EmpNo + ')'
         + data.FormData.FRM205.HireDate + '(' + data.FormData.FRM205.HireDateDayOfWeek + ')');
+
+    return true;
+}
+function recedeBackDoTransaction() {
+    //退件要把IsAdded改回預設值
+    var result = TOPCO.ajax('../../Handlers/eForm205.ashx?method=SQLUpdate');
     return true;
 }
 function fillD1Table(data) {
