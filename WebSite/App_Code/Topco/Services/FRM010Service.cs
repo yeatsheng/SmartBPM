@@ -9,6 +9,7 @@ using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
+using System.Web.UI.DataVisualization.Charting;
 /// <summary>
 /// FRM010Service 的摘要描述
 /// </summary>
@@ -36,7 +37,37 @@ public class FRM010Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form010Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        string HRID = "";
+        if (formData.APP_EFORM_COMMON.Cocode == "T")
+        {
+            DataTable BPRoleHR = GetBPRoleHR(formData.APP_EFORM_COMMON.Cocode);
+            if (BPRoleHR.Rows.Count > 0)
+            {
+                HRID = BPRoleHR.Rows[0]["MemberEmpNo"].ToString().Trim();
+            }
+        }
+        var LSID = formData.FRM010.LegalEmpNo;
+        var SealID = formData.FRM010.SealID;
+
+        if (string.IsNullOrEmpty(nextUser))
+            return string.Empty;
+
+        // 將 nextUser 按照分號分割成清單
+        List<string> userList = new List<string>(nextUser.Split(';'));
+
+        // 從原始清單中移除 LS、SealID 和 HRID（如果存在）
+        userList.Remove(LSID);
+        userList.Remove(SealID);
+        userList.Remove(HRID);
+
+        // 將 LSID、SealID 和 HRID 插入到指定位置
+        userList.Insert(0, LSID);
+        userList.Insert(1, SealID);
+        userList.Insert(2, HRID);
+
+        // 過濾掉空值，並將清單重新組合成字符串
+        nextUser = string.Join(";", userList.Where(user => !string.IsNullOrEmpty(user)));
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
@@ -164,8 +195,14 @@ public class FRM010Service
             }
         }
 
-        //文件信質為以下條件增加該公司董事長:
-        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        //集團專案"勾選是，階層主管流程一律簽至該公司董事長
+        if (formData.FRM010.IsGroupProject.Equals("1"))
+        {
+            bpChainId = "supers-0";
+        }
+
+            //文件信質為以下條件增加該公司董事長:
+            if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
