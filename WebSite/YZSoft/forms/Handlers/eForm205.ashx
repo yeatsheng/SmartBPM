@@ -50,6 +50,14 @@ public class eForm205 : YZServiceHandler
             hiredatedayofweek = hiredate.Length > 0 ? CovertDayOfWeekToChinese(Convert.ToDateTime(hiredate).DayOfWeek.ToString()) : ""
         };
     }
+    public string SQLUpdate(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var tid = yz.GetString("tid", string.Empty);
+
+        _frmSrv.UpdateTableAfterReject(tid);
+        return "ok";
+    }
     public object GetDefaultCosignUsers(HttpContext context)
     {
         var yz = new YZRequest(context);
