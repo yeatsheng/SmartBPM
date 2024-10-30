@@ -187,13 +187,17 @@ public class ProcessService
         var whereEmpnos = string.Join(",", cosigns.Select(x => string.Format("'{0}'", x.CosignUser)));
         var sql = string.Format(@"
             with t as (
-              select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel
-              from dcd003$master
+              select m3.empno, m3.empnamec, m3.cocode, m3.xdate || m3.xtime as xdatetime, m3.adm_rank, case when m3.estatus = '1' then decode(m3.dclass, '00', '99', m3.dclass) else decode(m3.dclass, '99', '99', m3.dclass) end as dclass, m3.dlevel,'M' as pid
+              from dcd003$master m3 
+              inner join groupmember gm on m3.cocode = gm.cocode and m3.empno = gm.empno
+              where gm.empno in ({0}) and gm.quitdate is null
+              union
+              select empno, empnamec, cocode, xdate || xtime as xdatetime, adm_rank, case when estatus = '1' then decode(dclass, '00', '99', dclass) else decode(dclass, '99', '99', dclass) end as dclass, dlevel,null as pid
+              from dcd003$master m3
               where quitdate is null and length(empno) > 0 and instr('1,2',estatus) > 0 and empno in ({0})
-            ),
-            a as (
+            ),a as (
               select empno,empnamec,cocode,xdatetime,adm_rank,dclass,dlevel
-              ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY empno,xdatetime,adm_rank DESC, dclass ASC, dlevel ASC) as rid
+              ,ROW_NUMBER() OVER (PARTITION BY empno ORDER BY pid,xdatetime,adm_rank DESC, dclass ASC, dlevel ASC) as rid,pid
               from t
             )
             select empno as CosignUser,empnamec as CosignUserName,cocode as CoCode
