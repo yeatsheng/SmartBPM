@@ -39,9 +39,12 @@ public class eForm123 : YZServiceHandler
             case "":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.FRM123.NewCoCode, formData.FRM123.NewDeptNo, formData.FRM123.NewLeaderNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData.APP_EFORM_COSIGN);
+                result.HRLeader = _frmSrv.GetHRLeader(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "A":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.FRM123.NewCoCode, formData.FRM123.NewDeptNo, formData.FRM123.NewLeaderNo);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData.APP_EFORM_COSIGN);
+                result.HRLeader = _frmSrv.GetHRLeader(formData.APP_EFORM_COMMON.Cocode);
                 break;
             case "B":
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData.FRM123.NewCoCode, formData.FRM123.NewDeptNo, formData.FRM123.NewLeaderNo);

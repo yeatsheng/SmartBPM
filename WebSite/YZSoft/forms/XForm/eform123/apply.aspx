@@ -27,6 +27,10 @@
             uceFormApply.HasApprove = false;
             cocode = formData.APP_EFORM_COMMON.Cocode;
             empno = formData.FRM123.RecomEmpNo;
+            hidNewDept.Value = srv.GetDeptNo(formData.FRM123.NewCoCode, formData.FRM123.NewEmpNo);
+            var dt = srv.GetEmp(cocode, empno);
+            hidDeptNo.Value = dt.Rows[0]["DEPTNO"].ToString();
+            hidDeptAbbv.Value = dt.Rows[0]["DEPTABBV"].ToString();
         }
 
         uceFormHeader.FormName = PageLangs.Get("eform123_FormName", "人才推薦獎金單");
@@ -84,12 +88,9 @@
             if (new List<string> { "J23" }.Any(x => cocode == x))
                 divJ23.Visible = true;
         }
-        var dt = srv.GetEmp(cocode, empno);
+
         atcRecomEmp.DataSource = srv.GetEmp(cocode);
         atcNewEmp.DataSource = srv.GetEmp();
-        hidDeptNo.Value = dt.Rows[0]["DEPTNO"].ToString();
-        hidDeptAbbv.Value = dt.Rows[0]["DEPTABBV"].ToString();
-        hidNewDept.Value = srv.GetDeptNo(formData.FRM123.NewCoCode,formData.FRM123.NewEmpNo);
     }
 
 </script>
@@ -509,7 +510,15 @@
             $('#lblRecomDeptName span').text($('#hidDeptAbbv').val());
             atcNewEmpOnChange('', '', '', agent.FormTablesByName.FRM123.Rows[0]['NewCoCode'], agent.FormTablesByName.FRM123.Rows[0]['NewEmpNo']);
             showAmt(agent.FormTablesByName.FRM123.Rows[0]['RecomClass']);
+            $('#txtRecomAmt input').val(agent.FormTablesByName.FRM123.Rows[0]['RecomAmt']);
         });
+            validateMsg = {
+                RecomEmpValue: '<%= PageLangs.Get("eform123_validate_atcRecomEmp","請選擇推薦人員") %>',
+                NewEmpValue: '<%= PageLangs.Get("eform123_validate_atcNewEmp","請選擇被推薦人員") %>',
+                RecomTypeValue: '<%= PageLangs.Get("eform123_validate_ddlRecomType","請選擇推薦類別") %>',
+                RecomClassValue: '<%= PageLangs.Get("eform123_validate_ddlRecomClass","請選擇核定事由") %>',
+                RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","推薦獎金需為數字！") %>',
+            };
         </script>
     </form>
 </body>

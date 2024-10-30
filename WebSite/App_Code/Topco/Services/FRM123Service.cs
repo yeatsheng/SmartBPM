@@ -54,6 +54,12 @@ public class FRM123Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+    public string GetHRLeader(string cocode)
+    {
+        var hrassist6 = _procSrv.GetBPRoleUser(cocode, "HR_Assist6");
+        var hrleader = _procSrv.GetLeaderFromEmployee(cocode, hrassist6);
+        return hrleader;
+    }
     public DataTable GetEmp(string cocode = "", string empno = "")
     {
         var cocodestr = !string.IsNullOrEmpty(cocode) ? " and a.cocode=:cocode" : string.Empty;

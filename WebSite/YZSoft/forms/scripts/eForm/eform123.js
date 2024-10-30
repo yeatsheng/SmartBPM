@@ -18,6 +18,7 @@
             TOPCO.setFormValue('FRM123', key, val);
     }
     TOPCO.setFormValue('FRM123', 'RecomDeptName', $('#hidDeptAbbv').val());
+    TOPCO.setFormValue('FRM123', 'NewCoCodeName', $('#lblNewCoCodeName span').text());
     TOPCO.setFormValue('FRM123', 'NewDeptNo', $('#hidNewDept').val());
     TOPCO.setFormValue('FRM123', 'NewDeptName', $('#lblNewDeptName span').text());
     TOPCO.setFormValue('FRM123', 'NewHireDate', $('#lblNewHireDate span').text());
@@ -32,11 +33,41 @@ function validation(data) {
     var msg = '';
     var frm123 = data['FormData']['FRM123'];
     if (frm123['RecomEmpNo'] == '') {
-        msg += (validateMsg['RecomEmValue'] + '\n');
+        msg += (validateMsg['RecomEmpValue'] + '\n');
         result = false;
         $("div[id=lblRecomEmpTitle]").find('span').addClass('font-red');
         if (msg != '') alert(msg);
         return false;
+    }
+    if (frm123['NewEmpNo'] == '') {
+        msg += (validateMsg['NewEmpValue'] + '\n');
+        result = false;
+        $("div[id=lblNewEmpTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm123['RecomType'] == '') {
+        msg += (validateMsg['RecomTypeValue'] + '\n');
+        result = false;
+        $("div[id=lblRecomTypeTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm123['RecomClass'] == '') {
+        msg += (validateMsg['RecomClassValue'] + '\n');
+        result = false;
+        $("div[id=lblRecomClassTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm123['RecomAmt'] !== '') {
+        if (isNaN(frm123['RecomAmt']) == true) {
+            msg += (validateMsg['RecomAmtIsNaNValue'] + '\n');
+            result = false;
+            if (msg != '') alert(msg);
+            $('#txtRecomAmt input').val('');
+            return false;
+        }        
     }
 
     if (msg != '') alert(msg);
@@ -175,9 +206,9 @@ function showAmt(val, str, el) {
             if (recomtype === '3') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('3000');
-                else if ('04' <= newdclass <= '06')
+                else if ('04' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('4000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('8000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('10000');
@@ -185,9 +216,9 @@ function showAmt(val, str, el) {
             else if (recomtype === '4') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('5000');
-                else if ('04' <= newdclass <= '06')
+                else if ('04' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('8000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('15000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('20000');
@@ -195,9 +226,9 @@ function showAmt(val, str, el) {
             else if (recomtype === '6') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('0');
-                else if ('04' <= newdclass <= '06')
+                else if ('04' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('2000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('6000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('10000');
@@ -213,7 +244,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('5000');
                 else if (newdclass === '06')
                     $('#txtRecomAmt input').val('6000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('8000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('10000');
@@ -227,7 +258,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('9000');
                 else if (newdclass === '06')
                     $('#txtRecomAmt input').val('10000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('15000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('20000');
@@ -241,7 +272,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('3000');
                 else if (newdclass === '06')
                     $('#txtRecomAmt input').val('4000');
-                else if ('07' <= newdclass <= '08')
+                else if ('07' <= newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('6000');
                 else if (newdclass >= '09')
                     $('#txtRecomAmt input').val('10000');
@@ -261,7 +292,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('7000');
                 else if (newdclass === '04')
                     $('#txtRecomAmt input').val('8000');
-                else if ('05' <= newdclass <= '06')
+                else if ('05' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('15000');
                 else if (newdclass >= 07)
                     $('#txtRecomAmt input').val('20000');
@@ -273,7 +304,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('3000');
                 else if (newdclass === '04')
                     $('#txtRecomAmt input').val('4000');
-                else if ('05' <= newdclass <= '06')
+                else if ('05' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('5000');
                 else if (newdclass >= 07)
                     $('#txtRecomAmt input').val('10000');
@@ -289,7 +320,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('9000');
                 else if (newdclass === '04')
                     $('#txtRecomAmt input').val('10000');
-                else if ('05' <= newdclass <= '06')
+                else if ('05' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('15000');
                 else if (newdclass >= 07)
                     $('#txtRecomAmt input').val('20000');
@@ -303,7 +334,7 @@ function showAmt(val, str, el) {
                     $('#txtRecomAmt input').val('5000');
                 else if (newdclass === '04')
                     $('#txtRecomAmt input').val('6000');
-                else if ('05' <= newdclass <= '06')
+                else if ('05' <= newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('7000');
                 else if (newdclass >= 07)
                     $('#txtRecomAmt input').val('10000');
@@ -317,9 +348,9 @@ function showAmt(val, str, el) {
             if (recomtype === '3' || recomtype === '5') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('2000');
-                else if ('03' < newdclass <= '06')
+                else if ('03' < newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('4000');
-                else if ('06' < newdclass <= '08')
+                else if ('06' < newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('8000');
                 else if (newdclass > '08')
                     $('#txtRecomAmt input').val('10000');
@@ -327,9 +358,9 @@ function showAmt(val, str, el) {
             else if (recomtype === '4') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('3000');
-                else if ('03' < newdclass <= '06')
+                else if ('03' < newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('8000');
-                else if ('06' < newdclass <= '08')
+                else if ('06' < newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('15000');
                 else if (newdclass > '08')
                     $('#txtRecomAmt input').val('20000');
@@ -337,9 +368,9 @@ function showAmt(val, str, el) {
             else if (recomtype === '6') {
                 if (newdclass <= '03')
                     $('#txtRecomAmt input').val('0');
-                else if ('03' < newdclass <= '06')
+                else if ('03' < newdclass && newdclass <= '06')
                     $('#txtRecomAmt input').val('2000');
-                else if ('06' < newdclass <= '08')
+                else if ('06' < newdclass && newdclass <= '08')
                     $('#txtRecomAmt input').val('6000');
                 else if (newdclass > '08')
                     $('#txtRecomAmt input').val('10000');

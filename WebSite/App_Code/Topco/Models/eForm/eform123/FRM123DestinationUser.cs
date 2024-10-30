@@ -9,4 +9,5 @@ public class FRM123DestinationUser
     public string BpStation { get; set; }
     public string DestinationUserC { get; set; }
     public string DestinationUserG { get; set; }
+    public string HRLeader { get; set; }
 }
