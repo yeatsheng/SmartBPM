@@ -173,7 +173,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241024016"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024021"></script>
 
 </head>
 <body>
@@ -857,7 +857,7 @@
                                 </tr>
                             </table>
                         </div>
-                        <div class="not007">
+                        <div class="not007" id="DesignRemarkA" >
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
@@ -881,6 +881,21 @@
                         
                     </div>
 
+                        <div class="not007" id="DesignRemarkZ" >
+                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
+                        </h2>
+
+                        <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_captionZ_2", "1、驗收與請款： 表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_captionZ_3", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
+                        </p>
+                            <p class="ListText font-red" style="color:#831E16">
+                            <%=PageLangs.Get("EForm112_captionZ_4", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
+                        </p>
+                        
+                    </div>
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />

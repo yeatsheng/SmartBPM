@@ -65,24 +65,44 @@ public class eForm023 : YZServiceHandler
     }
     //取得erp保管人設定
     public object GetERPKeeper(HttpContext context)
+{
+    var yz = new YZRequest(context);
+    var cocode = yz.GetString("cocode");
+    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    var keeper = yz.GetString("keeper");
+
+    var result = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
+
+    return new
     {
-        //var yzReq = new YZRequest(context);
-
-
-        var yz = new YZRequest(context);
-        var formData = yz.GetFromPostData<Form023Data>();
-        var cocode = yz.GetString("cocode");
-        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-        var keeper = yz.GetString("keeper");
-
-        string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
-
-        return new
-        {
-            success = true,
-            SealExclude = sealExclude
+        success = true,
+        data = result,
         };
-    }
+
+
+}
+
+  
+    //public object GetERPKeeper(HttpContext context)
+    //{
+    //    //var yzReq = new YZRequest(context);
+
+
+    //    var yz = new YZRequest(context);
+    //    var formData = yz.GetFromPostData<Form023Data>();
+    //    var cocode = yz.GetString("cocode");
+    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    //    var keeper = yz.GetString("keeper");
+
+    //    string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
+
+    //    return new
+    //    {
+    //        success = true,
+    //        SealExclude = sealExclude
+    //    };
+    //}
+
     //取得erp保管人姓名
     public object GetERPKeeperNo(HttpContext context)
     {

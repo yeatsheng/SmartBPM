@@ -55,45 +55,177 @@ public class FRM023Service
     /// <param name="queryDesc">印鑑類別名稱</param>
     /// /// <param name="keeper">保管人腳色名稱</param>
     /// <returns>SealExclude(Y/N)</returns>
-    /// 
-    public string GetERPKeeper(string cocode, string queryDesc, string keeper)
+    public List<Dictionary<string, string>> GetERPKeeper(string cocode, string queryDesc, string keeper)
     {
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
         var sql = string.Format(@"
-        SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
-        FROM dfx075
-        WHERE eip_cocode='{0}' 
-          AND asstatus='0' 
-          AND asdesc='{1}'",
+    SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+    FROM dfx075
+    WHERE eip_cocode='{0}' 
+      AND asdesc='{1}'",
             cocode, queryDesc);
 
-        if (!string.IsNullOrEmpty(KeeperVal))
-        {
-            sql += string.Format(" AND asno='{0}' ", KeeperVal);
-        }
+        var results = new List<Dictionary<string, string>>();
 
-        sql += " ORDER BY asno"; // 添加排序
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SJDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             using (var result = ee.ExecuteReader(sql))
             {
-                if (result != null && result.Read()) // 檢查是否有行
+                while (result != null && result.Read())
                 {
-                    var sealExcludes = new List<string>();
-                    do
-                    {
-                        sealExcludes.Add(result["showtext"].ToString());
-                    }
-                    while (result.Read()); // 繼續讀取數據
+                    var row = new Dictionary<string, string>
+                {
+                    { "asno", result["asno"].ToString() },
+                    { "asdesc", result["asdesc"].ToString() },
+                    { "memo", result["memo"].ToString() },
+                    { "get_memo", result["get_memo"].ToString() },
+                    { "keepuser", result["keepuser"].ToString() },
+                    { "empno", result["empno"].ToString() },
+                    { "eip_cocode", result["eip_cocode"].ToString() },
+                    { "showtext", result["showtext"].ToString() }
+                };
 
-                    return string.Join(", ", sealExcludes); // 返回结果
+                    // 查詢 empno 的中文姓名
+                    var empno = result["empno"].ToString();
+                    if (!string.IsNullOrEmpty(empno))
+                    {
+                        row.Add("empnamec_empno", GetEmployeeName(cocode, empno));
+                    }
+
+                    // 查詢 keepuser 的中文姓名
+                    var keepuser = result["keepuser"].ToString();
+                    if (!string.IsNullOrEmpty(keepuser))
+                    {
+                        row.Add("empnamec_keepuser", GetEmployeeName(cocode, keepuser));
+                    }
+
+                    results.Add(row);
                 }
-                return "N"; // 没有结果时返回"N"
             }
         }
+
+        return results;
     }
+
+    // 查詢員工姓名的輔助方法
+    private string GetEmployeeName(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = "SELECT empnamec FROM dcd003$master WHERE cocode = :cocode AND empno = :empno";
+            var sqlParams = new { cocode = cocode, empno = empno };
+            var nameResult = ee.ExecuteDataTable(sql, sqlParams);
+            if (nameResult.Rows.Count > 0)
+            {
+                return nameResult.Rows[0]["empnamec"].ToString();
+            }
+        }
+        return ""; // 若查不到，則設為空字串
+    }
+
+
+    //public List<Dictionary<string, string>> GetERPKeeper(string cocode, string queryDesc, string keeper)
+    //{
+    //    var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
+    //    var sql = string.Format(@"
+    //    SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+    //    FROM dfx075
+    //    WHERE eip_cocode='{0}' 
+    //      --AND asstatus='0' 
+    //      AND asdesc='{1}'",
+    //        cocode, queryDesc);
+
+    //    //    var sql = string.Format(@"
+    //    //SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo AS showtext
+    //    //FROM dfx075
+    //    //WHERE eip_cocode = '{0}' 
+    //    //  --AND asstatus = '0' 
+    //    //  AND asdesc = '{1}'
+    //    //  AND asno = (SELECT MAX(asno) 
+    //    //              FROM dfx075 
+    //    //              WHERE eip_cocode = '{0}' 
+    //    //                --AND asstatus = '0' 
+    //    //                AND asdesc = '{1}')",
+    //    //cocode, queryDesc);
+
+
+
+
+    //    //if (!string.IsNullOrEmpty(KeeperVal))
+    //    //{
+    //    //    sql += string.Format(" AND KEEPUSER='{0}' ", KeeperVal);
+    //    //}
+
+    //    //sql += " ORDER BY asno";
+
+    //    var results = new List<Dictionary<string, string>>();
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+    //    {
+    //        using (var result = ee.ExecuteReader(sql))
+    //        {
+    //            while (result != null && result.Read())
+    //            {
+    //                var row = new Dictionary<string, string>
+    //            {
+    //                { "asno", result["asno"].ToString() },
+    //                { "asdesc", result["asdesc"].ToString() },
+    //                { "memo", result["memo"].ToString() },
+    //                { "get_memo", result["get_memo"].ToString() },
+    //                { "keepuser", result["keepuser"].ToString() },
+    //                { "empno", result["empno"].ToString() },
+    //                { "eip_cocode", result["eip_cocode"].ToString() },
+    //                { "showtext", result["showtext"].ToString() }
+    //            };
+    //                results.Add(row);
+    //            }
+    //        }
+    //    }
+
+    //    return results;
+    //}
+
+
+    //public string GetERPKeeper(string cocode, string queryDesc, string keeper)
+    //{
+    //    var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
+    //    var sql = string.Format(@"
+    //    SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+    //    FROM dfx075
+    //    WHERE eip_cocode='{0}' 
+    //      --AND asstatus='0' 
+    //      AND asdesc='{1}'",
+    //        cocode, queryDesc);
+
+    //    if (!string.IsNullOrEmpty(KeeperVal))
+    //    {
+    //        sql += string.Format(" AND KEEPUSER='{0}' ", KeeperVal);
+    //    }
+
+    //    sql += " ORDER BY asno"; // 添加排序
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+    //    {
+    //        using (var result = ee.ExecuteReader(sql))
+    //        {
+    //            if (result != null && result.Read()) // 檢查是否有行
+    //            {
+    //                var sealExcludes = new List<string>();
+    //                do
+    //                {
+    //                    sealExcludes.Add(result["showtext"].ToString());
+    //                }
+    //                while (result.Read()); // 繼續讀取數據
+
+    //                return string.Join(", ", sealExcludes); // 返回结果
+    //            }
+    //            return "N"; // 没有结果时返回"N"
+    //        }
+    //    }
+    //}
 
 
     /// <summary>
@@ -107,7 +239,7 @@ public class FRM023Service
     public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)
     {
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);//腳色取得工號
-        //工號取得姓名RETRN
+        //工號取得姓名RETuRN
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
