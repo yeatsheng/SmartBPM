@@ -112,6 +112,8 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
         empno = row.EMPNO;
         $('#hidNewEmpName input').val(row.EMPNAMEC);
         $('#hidNewDeptNo input').val(row.DEPTNO);
+        $('#ddlRecomClass select').val('');
+        $('#txtRecomAmt input').val('');
     }
     else {
         cocode = newcocode;
@@ -141,7 +143,7 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
             $('#lblNewLeaderName span').text(leadername);
             $('#lblNewDClass span').text(dclass);
             $('#lblNewHireDate span').text(hiredate);
-            GetRecomType(cocode,soprole);
+            GetRecomType(cocode, soprole);
             TOPCO.showLoading(false);
         },
         error: function (jqXHR, textStatus, errorThrown) {
@@ -175,27 +177,27 @@ function GetRecomType(cocode, soprole) {
     var admin = ['008', '009', '012', '003']; //秘書、幕僚、其他、行政幕僚主管
     if (cocode === 'H' || cocode === 'H01') {
         if (business.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('3').text('業務、運輸'));
+            $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomType3']));
         else if (tech.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('4').text('工程師'));
+            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
+            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
     }
     else if (cocode === 'J23') {
         if (tech.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('4').text('工程師'));
+            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
+            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
     }
     else {
         if (business.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('3').text('業務銷售'));
+            $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomTypeA3']));
         else if (soprole === '002')
-            $('#ddlRecomType select').append($('<option>').val('4').text('環工工程師'));
+            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomTypeA4']));
         else if (soprole === '007')
-            $('#ddlRecomType select').append($('<option>').val('5').text('設備工程師'));
+            $('#ddlRecomType select').append($('<option>').val('5').text(validateMsg['RecomTypeA5']));
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text('營運幕僚'));
+            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
     }
 }
 function showAmt(val, str, el) {

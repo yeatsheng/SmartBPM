@@ -103,15 +103,11 @@
 
         foreach (AutoCompleteColumn column in atcRecomEmp.Columns)
         {
-            column.Title = PageLangs.Get(string.Format("EForm123_RecomEmp_{0}", column.BaseFieldName), column.Title);
+            column.Title = PageLangs.Get(string.Format("EForm123_Emp_{0}", column.BaseFieldName), column.Title);
         }
         foreach (AutoCompleteColumn column in atcNewEmp.Columns)
         {
-            column.Title = PageLangs.Get(string.Format("EForm123_NewEmp_{0}", column.BaseFieldName), column.Title);
-        }
-        foreach (ListItem listItem in ddlRecomType.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("eform123_RecomType_{0}", listItem.Value), listItem.Text);
+            column.Title = PageLangs.Get(string.Format("EForm123_Emp_{0}", column.BaseFieldName), column.Title);
         }
         foreach (ListItem listItem in ddlRecomClass.Items)
         {
@@ -552,6 +548,12 @@
                 RecomClassValue: '<%= PageLangs.Get("eform123_validate_ddlRecomClass","請選擇核定事由") %>',
                 RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmtIsNaN","推薦獎金需為數字！") %>',
                 RecomAmtErrorValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","請輸入推薦獎金！") %>',
+                RecomType3: '<%=PageLangs.Get("eform123_tableH_td1", "業務、運輸")%>',
+                RecomType4: '<%=PageLangs.Get("eform123_tableJ23_td3", "工程師")%>',
+                RecomType6: '<%=PageLangs.Get("eform123_tableA_td7", "營運幕僚")%>',
+                RecomTypeA3: '<%=PageLangs.Get("eform123_tableA_td5", "業務銷售")%>',
+                RecomTypeA4: '<%=PageLangs.Get("eform123_tableA_td8", "環工工程師")%>',
+                RecomTypeA5: '<%=PageLangs.Get("eform123_tableA_td9", "設備工程師")%>',
             };
         </script>
     </form>
