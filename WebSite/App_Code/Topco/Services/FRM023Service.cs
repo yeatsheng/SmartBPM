@@ -368,7 +368,7 @@ public class FRM023Service
     /// 取得保管人者資料
     /// </summary>
     /// <returns>保管人資料</returns>
-    public DataTable GetInterviewee()
+    public DataTable GetKeeper()
     {
         var sql = string.Format(@"
                         select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
@@ -386,20 +386,21 @@ order by A.cocode,A.deptno,A.empno
     /// 取得原保管人者資料
     /// </summary>
     /// <returns>原保管人資料</returns>
-    public DataTable GetIntervieweeOLD()
+    public DataTable GetOldKeeper()
     {
         var sql = string.Format(@"
-                        select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
-from dcd003$master A,dcd002$master B 
-where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2') 
-order by A.cocode,A.deptno,A.empno
-");
+                            select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
+    from dcd003$master A,dcd002$master B 
+    where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2') 
+    order by A.cocode,A.deptno,A.empno
+    ");
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             return ee.ExecuteDataTable(sql);
         }
     }
+
     /// <summary>
     /// 取得印鑑類別資料清單
     /// </summary>

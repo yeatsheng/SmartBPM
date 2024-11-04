@@ -23,7 +23,7 @@
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
         var hidCocode = LoginUser.CoCode;
-        
+
 
         //ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
         ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
@@ -75,19 +75,19 @@
 
 
 
-        atcInterviewee.XDataBindText = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
-        atcInterviewee.XDataBindValue = atcInterviewee.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
-        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform217_deptno", "部門簡稱") });
-        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform217_deptabbv", "部門中文") });
-        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
-        atcInterviewee.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
+        atcKeeper.XDataBindText = atcKeeper.GetBPMBindingString(tableName: masterTable, colName: "KeeperName");
+        atcKeeper.XDataBindValue = atcKeeper.GetBPMBindingString(tableName: masterTable, colName: "KeeperID");
+        //atcKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform217_deptno", "部門簡稱") });
+        atcKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform217_deptabbv", "部門中文") });
+        atcKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
+        atcKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
 
-        atcIntervieweeOLD.XDataBindText = atcIntervieweeOLD.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeName");
-        atcIntervieweeOLD.XDataBindValue = atcIntervieweeOLD.GetBPMBindingString(tableName: masterTable, colName: "IntervieweeID");
-        atcIntervieweeOLD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform217_deptno", "部門簡稱") });
-        atcIntervieweeOLD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform217_deptabbv", "部門中文") });
-        atcIntervieweeOLD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
-        atcIntervieweeOLD.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
+        atcOldKeeper.XDataBindText = atcOldKeeper.GetBPMBindingString(tableName: masterTable, colName: "OldKeeperName");
+        atcOldKeeper.XDataBindValue = atcOldKeeper.GetBPMBindingString(tableName: masterTable, colName: "OldKeeperID");
+        atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "asno", Title = PageLangs.Get("eform217_deptno", "資產編號") });
+        atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "memo", Title = PageLangs.Get("eform217_deptabbv", "印鑑內容") });
+        //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
+        //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
         InitializeLang();
         Bind(srv);
     }
@@ -131,11 +131,11 @@
         ddlOldSealType.DataSource = srv.GetOldSealTypeFromR1(LoginUser.CoCode);
         ddlOldSealType.DataBind();
 
-        atcInterviewee.DataSource = srv.GetInterviewee();
-        atcInterviewee.DataBind();
+        atcKeeper.DataSource = srv.GetKeeper();
+        atcKeeper.DataBind();
 
-        atcIntervieweeOLD.DataSource = srv.GetIntervieweeOLD();
-        atcIntervieweeOLD.DataBind();
+        atcOldKeeper.DataSource = srv.GetOldKeeper();
+        atcOldKeeper.DataBind();
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
@@ -173,7 +173,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241024021"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024022"></script>
 
 </head>
 <body>
@@ -227,7 +227,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50">
-                                    <cc1:AutoComplete ID="atcInterviewee" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
+                                    <cc1:AutoComplete ID="atcKeeper" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
                             </cc1:AutoComplete>
                                     </div>
                                 <div class=" w-50">     
@@ -255,12 +255,24 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50">
-                                    <cc1:AutoComplete ID="atcIntervieweeOLD" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="asno" runat="server" SearchField="showtext">
                             </cc1:AutoComplete>
                                     </div>
-                                
                             </div>
                         </div>
+
+                    <%--<div class="row TBborder" id="OldKeeper_div" style="display: none;">
+                            <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
+                                <%=PageLangs.Get("EForm217_Interviewee", "原保管人")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <div class=" w-50">
+                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec">
+                            </cc1:AutoComplete>
+                                    </div>
+                            </div>
+                        </div>--%>
                     <div class="row TBborder" id="OldSealUsage_div" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>

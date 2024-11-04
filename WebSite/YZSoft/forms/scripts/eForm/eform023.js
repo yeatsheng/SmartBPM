@@ -252,8 +252,8 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     var selectElement = document.getElementById("ext-element-15");
     var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
 
-    document.getElementById('atcInterviewee_txt_Text').value = '';
-    document.getElementById('atcInterviewee_txt_Value').value = '';
+    document.getElementById('atcKeeper_txt_Text').value = '';
+    document.getElementById('atcKeeper_txt_Value').value = '';
 
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
@@ -472,8 +472,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     } else if (val === '') {
 
         //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
-        document.getElementById('atcInterviewee_txt_Text').value = '';
-        document.getElementById('atcInterviewee_txt_Value').value = '';
+        document.getElementById('atcKeeper_txt_Text').value = '';
+        document.getElementById('atcKeeper_txt_Value').value = '';
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
@@ -549,8 +549,8 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
         document.getElementById('ddlApplySealType').value = "";
         //$('#ddlSealDepartment input').attr('disabled', true);
         //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
-        document.getElementById('atcInterviewee_txt_Text').value = '';
-        document.getElementById('atcInterviewee_txt_Value').value = '';
+        document.getElementById('atcKeeper_txt_Text').value = '';
+        document.getElementById('atcKeeper_txt_Value').value = '';
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
@@ -590,8 +590,8 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
         //$('#ddlSealDepartment input').attr('disabled', true);
 
         //印鑑類別為空時清空保管人承辦刻印單位可供選擇
-        document.getElementById('atcInterviewee_txt_Text').value = '';
-        document.getElementById('atcInterviewee_txt_Value').value = '';
+        document.getElementById('atcKeeper_txt_Text').value = '';
+        document.getElementById('atcKeeper_txt_Value').value = '';
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
@@ -706,9 +706,9 @@ function getKeepUser() {
         //使用腳色名稱取得保管人工號
         var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeperNo&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
         var keeperuser = resultdfxData.keeperUserName;
-        //塞到畫面欄位atcInterviewee
-        document.getElementById('atcInterviewee_txt_Text').value = keeperuser;
-        document.getElementById('atcInterviewee_txt_Value').value = keeperuser;
+        //塞到畫面欄位atcKeeper
+        document.getElementById('atcKeeper_txt_Text').value = keeperuser;
+        document.getElementById('atcKeeper_txt_Value').value = keeperuser;
 
     }
 }
