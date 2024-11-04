@@ -66,10 +66,29 @@ function validation(data) {
         if (isNaN(frm123['RecomAmt']) == true) {
             msg += (validateMsg['RecomAmtIsNaNValue'] + '\n');
             result = false;
+            $("div[id=lblRecomAmtTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
             $('#txtRecomAmt input').val('');
             return false;
-        }        
+        }
+        else {
+            if (frm123['RecomAmt'] < 1) {
+                msg += (validateMsg['RecomAmtErrorValue'] + '\n');
+                result = false;
+                $("div[id=lblRecomAmtTitle]").find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
+            }
+        }
+    }
+    else {
+        if (frm123['RecomAmt'] < 1) {
+            msg += (validateMsg['RecomAmtErrorValue'] + '\n');
+            result = false;
+            $("div[id=lblRecomAmtTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
     }
 
     if (msg != '') alert(msg);

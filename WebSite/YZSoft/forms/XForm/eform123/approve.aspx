@@ -21,7 +21,8 @@
         var srv = new FRM123Service(_dbSrv);
         var cocode = formData.APP_EFORM_COMMON.Cocode;
         var bpStation = GetBPstation();
-        uceFormHeader.FormName = PageLangs.Get("eform123_FormName", "人才推薦獎金單");
+        uceFormHeader.FormName = PageLangs.Get("EFormName_123", "人才推薦獎金單");
+        lblRecomAmtTitle.Text = PageLangs.Get("eform123_RecomAmt", "推薦獎金");
 
         lblRecomEmp.XDataBind = lblRecomEmp.GetBPMBindingString(masterTable);
         lblRecomDeptName.XDataBind = lblRecomDeptName.GetBPMBindingString(masterTable);
@@ -46,12 +47,14 @@
 
         if (bpStation.Equals("A") || bpStation.Equals("B"))
         {
+            spanRecomAmt.Visible = true;
             txtRecomAmt.Visible = true;
             lblRecomAmt.Visible = false;
             txtRecomAmt.XDataBind = txtRecomAmt.GetBPMBindingString(masterTable);
         }
         else
         {
+            spanRecomAmt.Visible = false;
             txtRecomAmt.Visible = false;
             lblRecomAmt.Visible = true;
             hidRecomAmt.XDataBind = hidRecomAmt.GetBPMBindingString(masterTable);
@@ -83,13 +86,18 @@
             if (new List<string> { "J23" }.Any(x => cocode == x))
                 divJ23.Visible = true;
         }
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
     }
 
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title></title>
+    <title><%=PageLangs.Get("EFormName_123", "人才推薦獎金單")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css">
@@ -167,13 +175,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm123_NewDClass", "職等")%>
+                            <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                         </div>
                         <div class="col-2 ContentB">
                              <aspxform:XLabel ID="lblNewDClass" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm123_NewHireDate", "到職日期")%>
+                            <%=PageLangs.Get("EForm_ApplyInfo_HireDate", "到職日期")%>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XLabel ID="lblNewHireDate" runat="server"></aspxform:XLabel>
@@ -201,7 +209,8 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                           <%=PageLangs.Get("EForm123_RecomAmt", "推薦獎金")%>
+                           <span id="spanRecomAmt" class="font-red" runat="server">*</span>
+                            <aspxform:XLabel ID="lblRecomAmtTitle" runat="server"></aspxform:XLabel>       
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtRecomAmt" runat="server" CssClass="w-15" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -245,7 +254,7 @@
                                 <table class="font-red table-bordered">
                                     <tr>
                                         <td rowspan="4">
-                                            <%=PageLangs.Get("eform123_tableA_td1", "職等")%>
+                                            <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                                         </td>
                                         <td rowspan="4">
                                             <%=PageLangs.Get("eform123_tableA_td2", "第一次錄用報到")%>
@@ -305,19 +314,19 @@
                                 <table class="font-red table-bordered">
                                     <tr>
                                         <td rowspan="2">
-                                            <%=PageLangs.Get("eform123_tableA_td1", "職等")%>
+                                            <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                                         </td>
                                         <td rowspan="2">
                                             <%=PageLangs.Get("eform123_tableJ23_td1", "第一次發放(錄用報到)")%>
                                         </td>
                                         <td colspan="2"><%=PageLangs.Get("eform123_tableA_td3", "第二次發放(試用考核通過，正式任用)")%></td>
-                                        <td colspan="2"><%=PageLangs.Get("eform123_tableA_td2", "第三次發放(服務滿一年)")%></td>
+                                        <td colspan="2"><%=PageLangs.Get("eform123_tableJ23_td2", "第三次發放(服務滿一年)")%></td>
                                     </tr>
                                     <tr>
                                         <td><%=PageLangs.Get("eform123_tableJ23_td3", "工程師")%></td>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td4", "營運幕僚")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableA_td7", "營運幕僚")%></td>
                                         <td><%=PageLangs.Get("eform123_tableJ23_td3", "工程師")%></td>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td4", "營運幕僚")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableA_td7", "營運幕僚")%></td>
                                     </tr>
                                     <tr>
                                         <td><%=PageLangs.Get("eform123_tableJ23_td5", "一職等")%></td>
@@ -335,28 +344,28 @@
                                         <td>4,000</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td17", "三職等")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableJ23_td7", "三職等")%></td>
                                         <td>7,000</td>
                                         <td>3,000</td>
                                         <td>9,000</td>
                                         <td>5,000</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td18", "四職等")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableJ23_td8", "四職等")%></td>
                                         <td>8,000</td>
                                         <td>4,000</td>
                                         <td>10,000</td>
                                         <td>6,000</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td19", "五職等 ~ 六職等")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableJ23_td9", "五職等 ~ 六職等")%></td>
                                         <td>15,000</td>
                                         <td>5,000</td>
                                         <td>15,000</td>
                                         <td>7,000</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td110", "七職等以上")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableJ23_td10", "七職等以上")%></td>
                                         <td>20,000</td>
                                         <td>10,000</td>
                                         <td>20,000</td>
@@ -366,26 +375,26 @@
                             </div>
                             <div id="divH" runat="server" visible="false">
                                 <p class="ListText font-red">
-                                    <%=PageLangs.Get("eform123_H_Exp1", "職類及發放標準")%>
+                                    <%=PageLangs.Get("eform123_J23_Exp1", "職類及發放標準")%>
                                 </p>
                                 <table class="font-red table-bordered">
                                     <tr>
                                         <td rowspan="2">
-                                            <%=PageLangs.Get("eform123_tableA_td1", "職等")%>
+                                            <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                                         </td>
                                         <td rowspan="2">
                                             <%=PageLangs.Get("eform123_tableJ23_td1", "第一次發放(錄用報到)")%>
                                         </td>
                                         <td colspan="3"><%=PageLangs.Get("eform123_tableA_td3", "第二次發放(試用考核通過，正式任用)")%></td>
-                                        <td colspan="3"><%=PageLangs.Get("eform123_tableA_td2", "第三次發放(服務滿一年)")%></td>
+                                        <td colspan="3"><%=PageLangs.Get("eform123_tableJ23_td2", "第三次發放(服務滿一年)")%></td>
                                     </tr>
                                     <tr>
                                         <td><%=PageLangs.Get("eform123_tableH_td1", "業務、運輸")%></td>
                                         <td><%=PageLangs.Get("eform123_tableJ23_td3", "工程師")%></td>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td4", "營運幕僚")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableA_td7", "營運幕僚")%></td>
                                         <td><%=PageLangs.Get("eform123_tableH_td1", "業務、運輸")%></td>
                                         <td><%=PageLangs.Get("eform123_tableJ23_td3", "工程師")%></td>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td4", "營運幕僚")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableA_td7", "營運幕僚")%></td>
                                     </tr>
                                     <tr>
                                         <td><%=PageLangs.Get("eform123_tableH_td2", "三職等以次(及契約人員)")%></td>
@@ -398,7 +407,7 @@
                                         <td>***</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableJ23_td18", "四職等")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableJ23_td8", "四職等")%></td>
                                         <td>4,000</td>
                                         <td>8,000</td>
                                         <td>2,000</td>
@@ -434,7 +443,7 @@
                                         <td>6,000</td>
                                     </tr>
                                     <tr>
-                                        <td><%=PageLangs.Get("eform123_tableH_td6", "九職等以上")%></td>
+                                        <td><%=PageLangs.Get("eform123_tableA_td13", "九職等以上")%></td>
                                         <td>10,000</td>
                                         <td>20,000</td>
                                         <td>10,000</td>
@@ -470,7 +479,8 @@
 		
         });
             validateMsg = {
-                RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","推薦獎金需為數字！") %>',
+                RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmtIsNaN","推薦獎金需為數字！") %>',
+                RecomAmtErrorValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","請輸入推薦獎金！") %>',
             };
         </script>
     </form>
