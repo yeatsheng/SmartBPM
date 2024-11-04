@@ -438,7 +438,7 @@ public class FRM036Service
             if (tarIdx != -1)
             {
                 var preTarIdx = tarIdx - 1;
-                if (preTarIdx > 0 && preTarIdx < targetList.Count)
+                if (preTarIdx >= 0 && preTarIdx < targetList.Count)
                 {
                     var sourPreTarIdx = sourceList.IndexOf(targetList[preTarIdx]);
                     if (sourPreTarIdx != -1)
