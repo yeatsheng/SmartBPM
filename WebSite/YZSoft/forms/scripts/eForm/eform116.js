@@ -48,17 +48,18 @@ function approveDoTransaction(data) {
 }
 function validationD1(frm116, frm116_D1) {
     var msg = '';
+    var grid = agent.findGridFromTableName('', 'FRM116_D1');
     for (var i = 0; i < frm116_D1.length; i++) {
-        if (frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
+        if (grid.Blocks[i].Eles[7].getValue()=='' || frm116_D1[i].Receriver == '' || frm116_D1[i].Receriver.trim().length == 0) {
             msg += validateMsg['NoReceriverValue'] + '\n';
-            $("div[id=lblReceriverTitle]").addClass('font-red');
+            $("label[id=lblReceriverTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
         }
         if (frm116_D1[i].Receriver == frm116['QuitUser']) {
             msg += validateMsg['NowayReceriver1Value'] + frm116_D1[i].RelationRowGuid + " " + frm116_D1[i].Asdesc + validateMsg['NowayReceriver2Value'] + '\n';
-            $("div[id=lblReceriverTitle]").addClass('font-red');
+            $("label[id=lblReceriverTitle]").addClass('font-red');
             if (msg != '') alert(msg);
 
             return false;
@@ -209,7 +210,7 @@ function atcQuitUserTempValueChange(e, row, text) {
         for (var i = 0; i < resultData.length; i++) {
             grid.appendBlock(0);//增加一行明細
             let lblAsno = $("div[name=lblAsno] span");
-            let lblAsdesc = $("div[name=lblAsdesc] span");
+            let lblAsdesc = $("div[name=hidAsdesc] input");
             let lblAsdescTemp = $("label[name=lblAsdescTemp]");
             let lblCoabbv = $("div[name=lblCoabbv] span");
             let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
@@ -218,7 +219,7 @@ function atcQuitUserTempValueChange(e, row, text) {
 
             lblAsno[i].innerText = resultData[i].ASNO;
             lblAsdescTemp[i].innerText = resultData[i].ASDESC;
-            lblAsdesc[i].innerText = resultData[i].ASDESC;
+            lblAsdesc[i].value = resultData[i].ASDESC;
             lblCoabbv[i].innerText = resultData[i].COABBV;
             lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
             lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
@@ -243,7 +244,7 @@ function initD1AutoComplete() {
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
     var count = grid.Blocks.length;
     if (count > 0) {
-        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=lblAsdesc] span")[0].innerText != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
+        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=hidAsdesc] input")[0].value != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
             $("#rowD1NoData").hide();
             for (var i = 0; i < count; i++) {
                 var $table = $('#tableD1').find('div#Receriver table').eq(i);
@@ -267,7 +268,7 @@ function DoingSendUser() {
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     var count = grid.Blocks.length;
     if (count > 0) {
-        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=lblAsdesc] span")[0].innerText != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
+        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=hidAsdesc] input")[0].value != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
 
             let hidReceriver = $("div[name=hidReceriver] input");
             let hidReceriverName = $("div[name=hidReceriverName] input");

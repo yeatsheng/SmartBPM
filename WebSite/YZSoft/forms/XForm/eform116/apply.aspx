@@ -43,7 +43,7 @@
 
         tableD1.SetGridAttr(d1Table);
         lblAsno.XDataBind = lblAsno.GetBPMBindingString(d1Table);
-        lblAsdesc.XDataBind = lblAsdesc.GetBPMBindingString(d1Table);
+        hidAsdesc.XDataBind = hidAsdesc.GetBPMBindingString(d1Table);
         lblCoabbv.XDataBind = lblCoabbv.GetBPMBindingString(d1Table);
         lblKeepdeptnon.XDataBind = lblKeepdeptnon.GetBPMBindingString(d1Table);
         lblKeepusern.XDataBind = lblKeepusern.GetBPMBindingString(d1Table);
@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20241016"></script>
+    <script src="../../scripts/eForm/eform116.js?20241104"></script>
 </head>
 <body>
     <form runat="server">
@@ -197,7 +197,7 @@
                                      </td>
                                      <td class="align-middle TBborder col-2">
                                           <label id="lblAsdescTemp" name="lblAsdescTemp" runat="server" />
-                                          <aspxform:XLabel name="lblAsdesc" ID="lblAsdesc" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XLabel>
+                                          <aspxform:XTextBox ID="hidAsdesc" name="hidAsdesc" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                         
                                      </td>
                                      <td class="align-middle TBborder col-1">
