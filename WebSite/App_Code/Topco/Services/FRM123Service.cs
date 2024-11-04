@@ -1,4 +1,5 @@
-﻿using iTextSharp.text;
+﻿using BPM.Client;
+using iTextSharp.text;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -81,51 +82,64 @@ public class FRM123Service
     }
     public string getTSC(string empno)
     {
-        var url = string.Format(@"http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode=" + empno + "&pStrWhere=");
-        var result = CallWebService(url);
-        return result;
+        var respContent = string.Empty;
+        var url = string.Format(@"http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee");
+        var postData = string.Format(@"pEmployeeCode=" + empno + "&pStrWhere=");
+        var result = CallWebService(url, postData, out respContent);
+        var resultDataSet = new DataSet();
+        var resultDataTable = new DataTable();
+        if (result)
+            resultDataSet = ConvertXmlToDataSet(respContent);
+        if (resultDataSet.Tables.Count != 0)
+            resultDataTable = resultDataSet.Tables[0];
+        return resultDataTable.Rows[1][0].ToString();
     }
     public string getHighEducation(string empno)
     {
-        var url = string.Format(@"http://10.129.1.153/Hrws_Test/EFIntegration.asmx/GetHighEducation?pEmpCode=" + empno);
-        var result = CallWebService(url);
-        return result;
-    }
-    private string CallWebService(string url)
-    {
-        //呼叫WebService的REQUEST
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-
-        request.Method = "GET";
-        request.Accept = "application/json";
-
-        HttpWebResponse response = (HttpWebResponse)request.GetResponse();
-        StreamReader reader = new StreamReader(response.GetResponseStream());
-        string output = reader.ReadToEnd();
-
-        DataSet resultDataSet = ConvertXmlToDataSet(output);
-        string result = "";
-        DataTable dataTable = new DataTable();
+        var respContent = string.Empty;
+        var url = string.Format(@"http://10.129.1.153/Hrws_Test/EFIntegration.asmx/GetHighEducation");
+        var postData = string.Format(@"pEmpCode=" + empno);
+        var result = CallWebService(url, postData, out respContent);
+        var resultDataSet = new DataSet();
+        var resultDataTable = new DataTable();
+        if (result)
+            resultDataSet = ConvertXmlToDataSet(respContent);
         if (resultDataSet.Tables.Count != 0)
+            resultDataTable = resultDataSet.Tables[0];
+        return resultDataTable.Rows[1][0].ToString();
+    }
+    private bool CallWebService(string url, string postData, out string respContent)
+    {
+        HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
+        httpWebRequest.Method = "POST";
+        httpWebRequest.ContentType = "application/x-www-form-urlencoded";
+        try
         {
-            DataTable resultDataTable = resultDataSet.Tables[0];
-            if (resultDataTable.Rows.Count == 2)
+            using (StreamWriter streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
             {
-                if (resultDataTable.Rows[0][0].ToString().Equals("Y"))
-                {
-                    result = resultDataTable.Rows[1][0].ToString();
-                }
-                else
-                {
-                    result = "N";
-                }
+                streamWriter.Write(postData);
             }
+
+            //_logSrv.Log(LogLevel.Information, $"後端 POST API送出請求資料：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            respContent = string.Empty;
+            HttpWebResponse httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+            StreamReader streamReader = new StreamReader(httpWebResponse.GetResponseStream());
+            //_logSrv.Log(LogLevel.Information, $"後端 POST API接收回應資料：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            respContent = streamReader.ReadToEnd();
+            if (httpWebResponse.StatusCode == HttpStatusCode.OK)
+            {
+                return true;
+            }
+
+            respContent = httpWebResponse.StatusCode.ToString() + "-" + httpWebResponse.StatusDescription;
+        }
+        catch (Exception ex)
+        {
+            //_logSrv.Log(LogLevel.Information, ex, $"後端 POST API請求失敗：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            respContent = ex.Message + ":" + ex.StackTrace;
         }
 
-        reader.Close();
-        response.Close();
-
-        return result;
+        return false;
     }
     private DataSet ConvertXmlToDataSet(string xmlString)
     {
