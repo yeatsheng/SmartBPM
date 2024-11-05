@@ -726,7 +726,6 @@ function ShowStage3(Case) {
         $("div[name='Stage3_2']").hide(); 
     }
     else {// >=D
-        $("#divSelectCoSign").show();
         if (Case == 'D') {
 
             $("span[name='Stage3_Star']").each(function () {
@@ -753,10 +752,7 @@ function ShowStage3(Case) {
             }
             $("input[name='chkDocIDsItem']").remove();//移除checkbox
 
-            //無品管會簽,隱藏品管會簽
-            if ($("#divCoSign_ucSelectCoSign2")[0].innerText == "") {
-                $("#divSelectCoSign").hide();
-            }
+           
         }
     }
    

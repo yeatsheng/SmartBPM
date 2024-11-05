@@ -32,7 +32,7 @@
         lblEvalCateTitle.InnerText = PageLangs.Get("eform175_Eval_Cate", "評鑑類型");
         lblProdDvptStatusTitle.InnerText = PageLangs.Get("eform175_ProdDvptStatus", "產品開放現況");
         lblTradePatternOptionTitle.InnerText = PageLangs.Get("eform175_TradePatternOption", "交易模式");
-        lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_TradeOnceOption", "一般性交易");
+        lblTradeOnceOptionTitle.InnerText = PageLangs.Get("eform175_TradeOnceOption", "一次性交易");
         lblSalesTitle.InnerText = PageLangs.Get("eform175_SalesEmpno", "負責業務");
         rdoProdDvptStatus1.Text = PageLangs.Get("eform175_SampleTest", "送樣測試(sample)");
         rdoProdDvptStatus2.Text = PageLangs.Get("eform175_VerificationPassed", "驗證通過，正式交易");
@@ -300,7 +300,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/eform175.js?2024101510"></script>
+     <script src="../../scripts/eForm/eform175.js?20241105"></script>
 </head>
 <body>
     <form runat="server">
