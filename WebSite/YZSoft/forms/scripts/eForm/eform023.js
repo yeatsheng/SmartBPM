@@ -248,9 +248,14 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
     //取得印鑑類別選擇
     var cocodeVal = YZSoft.LoginUser.CoCode;
-    var sealType = document.getElementById("ext-element-15").value;
-    var selectElement = document.getElementById("ext-element-15");
-    var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+    //var sealType = document.getElementById("ext-element-15").value;
+    //var selectElement = document.getElementById("ext-element-15");
+    //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+    debugger;
+    var selectedOption = $('#ddlApplySealType select option:selected');
+    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+
     if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
     document.getElementById('atcKeeper_txt_Text').value = '';
     document.getElementById('atcKeeper_txt_Value').value = '';
@@ -360,7 +365,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
                             var option = document.createElement('option');
                             option.value = item.asno; // 設置 option 的 value 為 asno
                             option.text = item.asno + ' - ' + item.memo; // 顯示 asno - memo
-                            selectElement.appendChild(option); // 將選項加入到下拉選單中
+                            autoCompleteElement.appendChild(option); // 將選項加入到下拉選單中
                         });
 
                         //// 將每一筆 asno 和 memo 配對並組合顯示
@@ -500,6 +505,13 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
     }
     else if (val == "0") {
+        //清空原保管人明細
+        $('#txtK01 input').val('');
+        $('#txtK02 input').val('');
+        $('#txtK03 input').val('');
+        $('#txtK04 input').val('');
+        $('#txtK05 input').val('');
+
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
         document.getElementById('ext-element-21').disabled = true;
@@ -507,6 +519,8 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
         //申請原因選擇[原始申請]開啟[重複印鑑資訊]明細(DuplicateSeal_div)
         $("#DuplicateSeal_div").show();
+        
+
     }
     else {
         document.getElementById('ext-element-21').disabled = true;
@@ -585,13 +599,13 @@ function populateOldKeeperOptions(resultdfxData) {
 
 function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
-    var selectedValue = document.getElementById("ext-element-15").value;
-    var selectElement = document.getElementById("ext-element-15");
-    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    var selectedOption = $('#ddlApplySealType select option:selected');
+    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     document.getElementById("ddlSealDepartment").disabled = true;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
-        if (selectedValue == "Control") {
+        if (sealType == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
 
@@ -624,13 +638,13 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
 
 function ApplyScriptFORMValueChange(val, e, target) {//申請原因
-    var selectedValue = document.getElementById("ext-element-15").value;
-    var selectElement = document.getElementById("ext-element-15");
-    var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    var selectedOption = $('#ddlApplySealType select option:selected');
+    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     document.getElementById("ddlSealDepartment").disabled = true;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
-        if (selectedValue == "Control") {
+        if (sealType == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
 
@@ -852,9 +866,12 @@ function checkDuplicateSeal() {
     debugger;
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得印鑑類別選擇
-    var sealType = document.getElementById("ext-element-15").value;
-    var selectElement = document.getElementById("ext-element-15");
-    var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+    var selectedOption = $('#ddlApplySealType select option:selected');
+    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+    //var sealType = document.getElementById("ext-element-15").value;
+    //var selectElement = document.getElementById("ext-element-15");
+    //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
     //取得申請原因
     var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
     var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
@@ -919,9 +936,12 @@ function getKeepUser() {
     var ddlOldSealUsageValue = selectSealUsage.value;
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得印鑑類別選擇
-    var sealType = document.getElementById("ext-element-15").value;
-    var selectElement = document.getElementById("ext-element-15");
-    var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
+    var selectedOption = $('#ddlApplySealType select option:selected');
+    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+    //var sealType = document.getElementById("ext-element-15").value;
+    //var selectElement = document.getElementById("ext-element-15");
+    //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
     //取得申請原因
     var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
     var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
