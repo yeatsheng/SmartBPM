@@ -68,4 +68,10 @@ public class eForm123 : YZServiceHandler
         var result = _frmSrv.getHighEducation(Empno);
         return result;
     }
+    public object FinishHandle(HttpContext context)
+    {
+        var formData = GetFormData<Form123Data>();
+        var result = _frmSrv.FinishHandle(formData.APP_EFORM_COMMON.Cocode, formData.FRM123.RecomEmpNo, formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMM"), formData.APP_EFORM_COMMON.FormInstID, formData.FRM123.RecomAmt, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        return new { result };
+    }
 }

@@ -478,6 +478,14 @@
 		TOPCO.FnsReady.push(function () {
 		
         });
+            TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件    
+                if (data.success === false) return;
+                if (agent.StepName.split('-')[0] === 'FINISH') {
+                    var dResult = FinishHandle();
+                    return dResult;
+                }
+            };
             validateMsg = {
                 RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmtIsNaN","推薦獎金需為數字！") %>',
                 RecomAmtErrorValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","請輸入推薦獎金！") %>',

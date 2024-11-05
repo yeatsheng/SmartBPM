@@ -7,6 +7,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Reflection.Emit;
 using System.Web;
 using System.Web.UI.WebControls;
 using System.Web.Util;
@@ -24,6 +25,7 @@ public class FRM123Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private static IConfigService _configSrv;
     private readonly CommonService _commonSrv;
     private const string FORM_ID = "123";
@@ -31,6 +33,7 @@ public class FRM123Service
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _logSrv = new LogService();
         _commonSrv = new CommonService();
         _configSrv = new ConfigService();
     }
@@ -85,32 +88,43 @@ public class FRM123Service
     }
     public string getTSC(string empno)
     {
-        var hrurl = _configSrv.GetSetting("HRWebServiceUrl");
+        var hrurl = GetHRUrl();
         var respContent = string.Empty;
-        var url = string.Format(@"http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee");
+        var url = string.Format(hrurl + @"/TSCIntegrationService.asmx/GetEmployee");
         var postData = string.Format(@"pEmployeeCode=" + empno + "&pStrWhere=");
         var result = CallWebService(url, postData, out respContent);
-        var resultDataSet = new DataSet();
-        var resultDataTable = new DataTable();
-        if (result)
-            resultDataSet = ConvertXmlToDataSet(respContent);
-        if (resultDataSet.Tables.Count != 0)
-            resultDataTable = resultDataSet.Tables[0];
-        return resultDataTable.Rows[1][0].ToString();
+        var resultData = GetWSData(result, respContent)[0];
+        if (resultData.Equals("N"))
+            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
+        return GetWSData(result, respContent)[1];
     }
     public string getHighEducation(string empno)
     {
+        var hrurl = GetHRUrl();
         var respContent = string.Empty;
-        var url = string.Format(@"http://10.129.1.153/Hrws_Test/EFIntegration.asmx/GetHighEducation");
+        var url = string.Format(hrurl + @"/EFIntegration.asmx/GetHighEducation");
         var postData = string.Format(@"pEmpCode=" + empno);
         var result = CallWebService(url, postData, out respContent);
-        var resultDataSet = new DataSet();
-        var resultDataTable = new DataTable();
-        if (result)
-            resultDataSet = ConvertXmlToDataSet(respContent);
-        if (resultDataSet.Tables.Count != 0)
-            resultDataTable = resultDataSet.Tables[0];
-        return resultDataTable.Rows[1][0].ToString();
+        var resultData = GetWSData(result, respContent)[0];
+        if (resultData.Equals("N"))
+            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
+        return GetWSData(result, respContent)[1];
+    }
+    public string FinishHandle(string cocode,string empno,string applydate,string forminstid,string amt,string applydeptno)
+    {
+        var result = false;
+        var respContent = string.Empty;
+        var hrurl = GetHRUrl();
+        var sburl = GetSBUrl();
+        var CoCodeHUrl = string.Format(hrurl + @"/EFIntegration.asmx/AddSalaryVarItem");
+        var CcoCodeHPostData = string.Format(@"pCocode=" + cocode.PadRight(3, 'X') + "&pEmpCode=" + empno + "&pYM=" + applydate + "&pDoc_type=ODMES123&pDpc_no=" + forminstid + "&pKeyValue=" + amt);
+        var CoCodeAUrl= string.Format(sburl + @"/EFIntegration_SB.asmx/AddSalaryDSB021");
+        var CoCodeAPostData = string.Format(@"pCocode=" + cocode + "&pEmpCode=" + empno + "&pEmpDept=" + applydeptno + "&pYM=" + applydate + "&pDoc_type=ODMES123&pDoc_no=" + forminstid + "&pKeyValue=" + amt);
+        result = new List<string> { "H", "H01", "J23" }.Any(x => cocode == x) ? CallWebService(CoCodeHUrl, CcoCodeHPostData, out respContent) : CallWebService(CoCodeAUrl, CoCodeAPostData, out respContent);
+        var resultData = GetWSData(result, respContent)[0];
+        if (resultData.Equals("N"))
+            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
+        return resultData;
     }
     private bool CallWebService(string url, string postData, out string respContent)
     {
@@ -145,6 +159,19 @@ public class FRM123Service
 
         return false;
     }
+    private List<string> GetWSData(bool result, string respContent)
+    {
+        var resultDataSet = new DataSet();
+        var resultDataTable = new DataTable();
+        if (result)
+            resultDataSet = ConvertXmlToDataSet(respContent);
+        if (resultDataSet.Tables.Count != 0)
+            resultDataTable = resultDataSet.Tables[0];
+        var resultData = new List<string>();
+        resultData.Add(resultDataTable.Rows[0][0].ToString());
+        resultData.Add(resultDataTable.Rows[1][0].ToString());
+        return resultData;
+    }
     private DataSet ConvertXmlToDataSet(string xmlString)
     {
         DataSet ds = new DataSet();
@@ -161,6 +188,16 @@ public class FRM123Service
         {
         }
         return ds;
+    }
+    private string GetHRUrl()
+    {
+        var hrurl = _configSrv.GetSetting("HRWebServiceUrl");
+        return hrurl;
+    }
+    private string GetSBUrl()
+    {
+        var sburl = _configSrv.GetSetting("SBWebServiceUrl");
+        return sburl;
     }
     public string GetDeptNo(string cocode,string empno)
     {

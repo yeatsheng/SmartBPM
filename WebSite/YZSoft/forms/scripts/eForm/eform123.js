@@ -436,3 +436,16 @@ function numberComma(num) {
     var comma = /\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g
     return num.toString().replace(comma, ',')
 }
+
+function FinishHandle() {
+    var type = false;
+    try {
+        var data = TOPCO.ajax('../../Handlers/eForm123.ashx?method=FinishHandle');
+        if (data === null) return false;//其他錯誤回傳null
+        var result = data.result;
+        if (result === "Y") type = true;
+    } catch (e) {
+        type = false;
+    }
+    return type;
+}

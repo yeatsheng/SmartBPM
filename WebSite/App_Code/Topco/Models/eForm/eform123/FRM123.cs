@@ -8,5 +8,6 @@ public class FRM123
     public string NewEmpNo { get; set; }
     public string NewDeptNo { get; set; }
 	public string NewLeaderNo { get; set; }
+    public string RecomAmt { get; set; }
 }
 
