@@ -12,6 +12,7 @@ using System.Web.UI.WebControls;
 using System.Web.Util;
 using System.Xml;
 using System.Xml.Serialization;
+using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
@@ -23,6 +24,7 @@ public class FRM123Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private static IConfigService _configSrv;
     private readonly CommonService _commonSrv;
     private const string FORM_ID = "123";
     public FRM123Service(IDbService dbSrv)
@@ -30,6 +32,7 @@ public class FRM123Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _commonSrv = new CommonService();
+        _configSrv = new ConfigService();
     }
     /// <summary>
     /// 取得用人單位主管的簽核資訊
@@ -82,6 +85,7 @@ public class FRM123Service
     }
     public string getTSC(string empno)
     {
+        var hrurl = _configSrv.GetSetting("HRWebServiceUrl");
         var respContent = string.Empty;
         var url = string.Format(@"http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee");
         var postData = string.Format(@"pEmployeeCode=" + empno + "&pStrWhere=");
