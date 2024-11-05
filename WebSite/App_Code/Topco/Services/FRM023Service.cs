@@ -109,7 +109,7 @@ public class FRM023Service
     }
 
     // 查詢員工姓名的輔助方法
-    private string GetEmployeeName(string cocode, string empno)
+    public string GetEmployeeName(string cocode, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
@@ -386,20 +386,55 @@ order by A.cocode,A.deptno,A.empno
     /// 取得原保管人者資料
     /// </summary>
     /// <returns>原保管人資料</returns>
-    public DataTable GetOldKeeper()
+    public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper)
     {
-        var sql = string.Format(@"
-                            select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
-    from dcd003$master A,dcd002$master B 
-    where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2') 
-    order by A.cocode,A.deptno,A.empno
-    ");
+        //    var sql = string.Format(@"SELECT  asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+        //    FROM dfx075
+        //    WHERE eip_cocode='A'
+        //");
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
+        var sql = string.Format(@"
+    SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
+    FROM dfx075
+    WHERE eip_cocode='{0}' 
+      AND asdesc='{1}' AND keepuser = '{2}'",
+            cocode, queryDesc, KeeperVal);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             return ee.ExecuteDataTable(sql);
         }
     }
+
+    public DataTable GetOldKeeper(string cocode)
+    {
+        var sql = string.Format(@"SELECT  asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+            FROM dfx075
+             WHERE eip_cocode='{0}' 
+        ", cocode);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    //public DataTable GetOldKeeper()
+    //{
+    //    var sql = string.Format(@"
+    //                        select A.deptno,B.deptabbv,A.empno,A.empnamec empdata,A.empnamec,A.empno,B.cocode empvalues
+    //from dcd003$master A,dcd002$master B 
+    //where A.cocode=B.cocode and A.deptno=B.deptno and A.quitdate is null and A.estatus in ('1','2') 
+    //order by A.cocode,A.deptno,A.empno
+    //");
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        return ee.ExecuteDataTable(sql);
+    //    }
+    //}
 
     /// <summary>
     /// 取得印鑑類別資料清單

@@ -65,24 +65,77 @@ public class eForm023 : YZServiceHandler
     }
     //取得erp保管人設定
     public object GetERPKeeper(HttpContext context)
-{
-    var yz = new YZRequest(context);
-    var cocode = yz.GetString("cocode");
-    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-    var keeper = yz.GetString("keeper");
-
-    var result = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
-
-    return new
     {
-        success = true,
-        data = result,
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        var keeper = yz.GetString("keeper");
+
+        var result = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
+
+        return new
+        {
+            success = true,
+            data = result,
         };
 
 
-}
+    }
+    public object GetOldKeeper(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        var keeper = yz.GetString("keeper");
 
-  
+        // 從服務獲取資料
+        var result = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+
+        // 從 DataTable 取出 asno 和 memo 欄位，並生成新的數據結構
+        var data = result.AsEnumerable().Select(row => new
+        {
+            asno = row.Field<string>("asno"),
+            memo = row.Field<string>("memo")
+        }).ToArray();
+
+        // 返回 JSON 物件
+        return new
+        {
+            success = true,
+            data = data,
+        };
+    }
+
+
+    //public object GetOldKeeper(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode");
+    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    //    var keeper = yz.GetString("keeper");
+
+    //    var result = _frmSrv.GetOldKeeper(cocode, queryDesc, keeper);
+
+    //    //return new
+    //    //{
+    //    //    success = true,
+    //    //    data = result,
+    //    //};
+
+    //    return new
+    //    {
+    //        success = true,
+    //        data = new[]
+    //    {
+    //            new { asno = "001", memo = "備註1" },
+    //            new { asno = "002", memo = "備註2" }
+    //        }
+    //    };
+
+
+    //}
+
+
     //public object GetERPKeeper(HttpContext context)
     //{
     //    //var yzReq = new YZRequest(context);
@@ -121,6 +174,40 @@ public class eForm023 : YZServiceHandler
         };
 
     }
+    // 伺服器端的 Handlers
+    public object GetUserNames(HttpContext context) {
+
+        var yz = new YZRequest(context);
+        var formData = yz.GetFromPostData<Form023Data>();
+        var cocode = yz.GetString("cocode");
+        var empno = yz.GetString("Empno");
+        var keepuser = yz.GetString("keepuser");
+
+        var empName = _frmSrv.GetEmployeeName(cocode, empno); // 獲取員工名稱
+        var keepUserName = _frmSrv.GetEmployeeName(cocode, keepuser); // 獲取保管員名稱
+
+        // 返回兩個名稱的物件
+        return new { success = true, EmpName = empName, KeepUserName = keepUserName };
+    }
+
+
+    //public object GetUserName(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var formData = yz.GetFromPostData<Form023Data>();
+    //    var cocode = yz.GetString("cocode");
+    //    //var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    //    var empno = yz.GetString("Empno");
+
+    //    string UserName = _frmSrv.GetEmployeeName(cocode, empno);
+
+    //    return new
+    //    {
+    //        success = true,
+    //        UserName = UserName
+    //    };
+
+    //}
     public object GetSealExclude(HttpContext context)
     {
         var yz = new YZRequest(context);

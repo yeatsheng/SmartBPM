@@ -134,7 +134,8 @@
         atcKeeper.DataSource = srv.GetKeeper();
         atcKeeper.DataBind();
 
-        atcOldKeeper.DataSource = srv.GetOldKeeper();
+        //atcOldKeeper.DataSource = srv.GetOldKeeperChange(LoginUser.CoCode, string.Empty,string.Empty);
+        atcOldKeeper.DataSource = srv.GetOldKeeper(LoginUser.CoCode); //"A", "(管制)登錄印鑑(小)","CFO"
         atcOldKeeper.DataBind();
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
@@ -173,7 +174,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241024022"></script>
+    <script src="../../scripts/eForm/eform023.js?20241024053"></script>
 
 </head>
 <body>
@@ -254,10 +255,48 @@
                                 <%=PageLangs.Get("EForm217_Interviewee", "原保管人")%>
                             </div>
                             <div class="col-10 ContentB">
-                                <div class=" w-50">
-                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="asno" runat="server" SearchField="showtext">
+                                <div class=" w-100">
+                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="asno" runat="server" SearchField="asno,memo" OnClientSelectedValueChanged="atcOldKeeperOnChange">
                             </cc1:AutoComplete>
-                                    </div>
+                                    <div class="row TBborder" id="OldSealUsageF_div" >
+                                <div class="row TBborder">
+                            <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "資產編號")%></div>
+                                <div class="col-6 ContentB BrText">           
+                                    <aspxform:XTextBox ID="txtK01" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+                            </div>
+
+                            <div class="row TBborder">
+                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑類別")%></div>
+                                <div class="col-6 ContentB BrText">
+                                    <aspxform:XTextBox ID="txtK02" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+                            </div>
+                                <div class="row TBborder">
+                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑內容")%></div>
+                                <div class="col-6 ">
+                                    <aspxform:XTextBox ID="txtK03" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+                            </div>
+                                <div class="row TBborder">
+                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原保管人")%></div>
+                                <div class="col-6 ContentB BrText">
+                                    <aspxform:XTextBox ID="txtK04" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+                            </div>
+                                <div class="row TBborder">
+                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原盤點人")%></div>
+                                <div class="col-6 ContentB BrText">
+                                    <aspxform:XTextBox ID="txtK05" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                </div>
+                            </div>
+
+                                        </div>
+
+
+                                    
+                           </div>
+                                
                             </div>
                         </div>
 
@@ -553,8 +592,6 @@
                       <div class="row TBborder">
                         <div class="col-12 TitleTleft bg-gray ">
                             <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
-
-         
                         </div>
                       </div>
                    
