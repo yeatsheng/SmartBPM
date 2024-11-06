@@ -38,7 +38,6 @@ public class FRM130Service
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationC(Form130Data formData)
     {
@@ -55,24 +54,7 @@ public class FRM130Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
-    /// <summary>
-    /// 取得階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
-    //public string GetAllUsersInStationJ(Form130Data formData)
-    //{
-    //    var bpChainId = "supers-1";
-    //    string coCode = formData.APP_EFORM_COMMON.Cocode;
-    //    string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
-    //    string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-
-    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    return nextUsers;
-    //}
-
+   
     public string SetDataStationFinish(Form130Data formData)
     {
         if (formData.FRM130.ClassAttribute.Equals("0"))
@@ -138,103 +120,11 @@ public class FRM130Service
             }
         }
     }
-    /// <summary>
-    /// 取得 評鑑類型資料
-    /// </summary>
-    /// <param name="cocode"></param>
-    /// <returns></returns>
-    //public DataTable GetEvalCate(string cocode)
-    //{
-    //    DataTable dt = new DataTable();
-    //    DateTime now = DateTime.Now;
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParams = new { CoCode = cocode, Time = now.ToString("yyyy-MM-dd HH:mm:ss") };
-    //        var sql = string.Format(@"select * from FRM130_R1 where CoCode=@CoCode and @Time >= StartDate and EndDate is null order by SortNo
-    //                    ");
-    //        dt = ee.ExecuteDataTable(sql, sqlParams);
-    //    }
-
-    //    return dt;
-    //}
-
-    /// <summary>
-    /// 取得分案指定人員 資料
-    /// </summary>
-    /// <param></param>
-    /// <returns></returns>
-    //public DataTable GetAssignEmpNo()
-    //{
-    //    DataTable dt = new DataTable();
-    //    DataTable dtTemp = new DataTable();
-    //    DataTable dt130R2 = new DataTable();
-    //    DataTable dtDtpt = new DataTable();
-    //    DataTable dtEmpno= new DataTable();
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo FROM FRM130_R2 WHERE CoCode in (SELECT DISTINCT CoCode FROM FRM130_R2 WHERE XStatus='Y' and EmpNo is null)");
-    //        dtDtpt = ee.ExecuteDataTable(sql);
-    //        sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM FRM130_R2 WHERE XStatus='Y' and EmpNo is not null");
-    //        dtEmpno = ee.ExecuteDataTable(sql);
-    //    }
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        var SQLTemp = "";
-    //        var SQLTemp_1 = "";
-    //        var SQLTemp_2 = "";
-    //        var SQL = "";
-    //        if (dtDtpt.Rows.Count > 0)
-    //        {
-    //            bool bFirst = false;
-    //            foreach (DataRow row in dtDtpt.Rows)
-    //            {
-    //                if (bFirst)
-    //                {
-    //                    SQLTemp_1 += ",";
-    //                }
-    //                SQLTemp_1 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "')";
-    //                bFirst = true;
-    //            }
-    //            SQLTemp_1 = "(a.cocode, a.deptno) IN (" + SQLTemp_1 + ")";
-    //            SQLTemp = SQLTemp_1;
-    //        }
-    //        if (dtEmpno.Rows.Count > 0)
-    //        {              
-    //            bool bFirst = false;
-    //            foreach (DataRow row in dtEmpno.Rows)
-    //            {
-    //                if (bFirst)
-    //                {
-    //                    SQLTemp_2 += ",";
-    //                }
-    //                SQLTemp_2 += "('" + row["CoCode"] + "','" + row["DeptNo"] + "','" + row["EmpNo"] + "')";
-    //                bFirst = true;
-    //            }
-    //            SQLTemp_2 = "(a.cocode, a.deptno,a.empno) IN (" + SQLTemp_2 + ")";
-    //            SQLTemp = SQLTemp_2;
-    //        }
-    //        if(SQLTemp_1!="" && SQLTemp_2!="")
-    //        {
-    //            SQLTemp = SQLTemp_1 + " or " + SQLTemp_2;
-    //        }
-
-    //        SQL = string.Format(@"select distinct a.cocode,a.empno, a.empnamec
-    //                                from dcd003$master a inner join dcd002$master b on b.status ='1' and b.cocode = a.cocode and b.deptno = a.deptno
-    //                                where a.estatus in ('1','2','3') and a.quitdate is null and a.hiredate is not null and a.ADM_RANK > 4
-    //                                and ({0}) ORDER BY empno", SQLTemp);
-    //        dtTemp = ee.ExecuteDataTable(SQL);
-    //        dt= dtTemp.AsEnumerable().GroupBy(p => p["empno"]).Select(x=>x.First()).CopyToDataTable();
-    //    }
-
-    //    return dt;
-    //}
-
-
+    
     /// <summary>
     /// 取得同仁資料
     /// </summary>
-    /// <param name="cocode"></param>
+    /// <param></param>
     /// <returns></returns>
     public DataTable GetUser()
     {
