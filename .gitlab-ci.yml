@@ -129,7 +129,13 @@ new stage publish:
   variables:
     URL: "http://microservice.topco-global.com:5010/v3/index.json"  
   when: manual
-  script:          
+  script:        
+    - echo "==================================== process deploy ===================================="
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\FormService" -Recurse | Remove-Item -Force -Recurse
+    - Get-ChildItem -Path "$env:TARGET_PATH\\Server\\\Process" -Recurse | Remove-Item -Force -Recurse    
+    - powershell -Command "Robocopy 'Server' '$env:TARGET_PATH\\Server' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
+    - Stop-Service -Name "SmartBPM.NET 6 Kernel Engine" -Force 
+    - Start-Service -Name "SmartBPM.NET 6 Kernel Engine"
     - echo "==================================== setting config ===================================="
     - IISReset /STOP   
     - $CurrentPath = Get-Location
@@ -139,11 +145,5 @@ new stage publish:
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -recurse 
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
     - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"
-    #- Copy-Item -Path  "WebSite\\App_Code\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_Code" -Recurse -Force
-    #- Copy-Item -Path  "WebSite\\App_GlobalResources\\*" -Destination "$env:TARGET_PATH\\WebSite\\App_GlobalResources" -Recurse -Force
-    #- Copy-Item -Path  "WebSite\\YZSoft\\bpm\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\bpm" -Recurse -Force
-    #- Copy-Item -Path  "WebSite\\YZSoft\\forms\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse -Force
-    #- Copy-Item -Path  "WebSite\\YZSoft\\core\\Scripts\\*" -Destination "$env:TARGET_PATH\\WebSite\\YZSoft\\core\\Scripts" -Recurse -Force
-    #- Copy-Item -Path  "WebSite\\Bin\\*" -Destination "$env:TARGET_PATH\\WebSite\\Bin" -Recurse -Force
     - IISReset /START        
     - Invoke-WebRequest "http://localhost/BPM" -UseBasicParsing | Select-Object statuscode
