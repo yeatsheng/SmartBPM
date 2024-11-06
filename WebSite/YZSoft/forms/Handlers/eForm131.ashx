@@ -1,4 +1,4 @@
-﻿<%@ WebHandler Language="C#" Class="eForm130" %>
+﻿<%@ WebHandler Language="C#" Class="eForm131" %>
 
 using System;
 using System.Web;
@@ -11,33 +11,33 @@ using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 
-public class eForm130 : YZServiceHandler
+public class eForm131 : YZServiceHandler
 {
-    private readonly FRM130Service _frmSrv;
+    private readonly FRM131Service _frmSrv;
     private readonly IMsgService _msgSrv;
 
-    public eForm130()
+    public eForm131()
     {
-        _frmSrv = new FRM130Service(_dbSrv);
+        _frmSrv = new FRM131Service(_dbSrv);
         _msgSrv = new MsgService();
     }
 
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form130Data>();
-        var result = new FRM130DestinationUser();
+        var formData = yzReq.GetFromPostData<Form131Data>();
+        var result = new FRM131DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
 
         switch (bpStation)
         {
             case "":
-                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
-            case "G":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            case "D":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
             default:
                 break;
@@ -48,8 +48,8 @@ public class eForm130 : YZServiceHandler
     public object FinishHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form130Data>();
-        var result = new FRM130DestinationUser();
+        var formData = yzReq.GetFromPostData<Form131Data>();
+        var result = new FRM131DestinationUser();
         result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
         return result;

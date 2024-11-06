@@ -1,7 +1,7 @@
 ﻿/// <summary>
-/// Form130Data 的摘要描述
+/// Form131Data 的摘要描述
 /// </summary>
-public class Form130Data : BaseFormData
+public class Form131Data : BaseFormData
 {
-    public FRM130 FRM130 { get; set; }
+    public FRM131 FRM131 { get; set; }
 }

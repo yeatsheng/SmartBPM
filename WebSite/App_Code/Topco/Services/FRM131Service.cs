@@ -8,15 +8,15 @@ using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 
 /// <summary>
-/// FRM130Service 的摘要描述
+/// FRM131Service 的摘要描述
 /// </summary>
-public class FRM130Service
+public class FRM131Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly ILogService _logSrv;
-    private const string FORM_ID = "130";
-    public FRM130Service(IDbService dbSrv)
+    private const string FORM_ID = "131";
+    public FRM131Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _logSrv = new LogService();
@@ -27,7 +27,7 @@ public class FRM130Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationH(Form130Data formData)
+    public string GetAllUsersInStationD(Form131Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
@@ -40,14 +40,14 @@ public class FRM130Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationC(Form130Data formData)
+    public string GetAllUsersInStationB(Form131Data formData)
     {
         var bpChainId = "supers-3";//預設申請金額<=2萬
         string coCode = formData.APP_EFORM_COMMON.Cocode;
         string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
        
-        if (!String.IsNullOrEmpty(formData.FRM130.ClassAmt)&& Convert.ToInt64(formData.FRM130.ClassAmt)>20000 )//預設申請金額>2萬
+        if (!String.IsNullOrEmpty(formData.FRM131.ClassAmt)&& Convert.ToInt64(formData.FRM131.ClassAmt)>20000 )//預設申請金額>2萬
         {
             bpChainId = "supers-1";
         }
@@ -61,7 +61,7 @@ public class FRM130Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    //public string GetAllUsersInStationJ(Form130Data formData)
+    //public string GetAllUsersInStationJ(Form131Data formData)
     //{
     //    var bpChainId = "supers-1";
     //    string coCode = formData.APP_EFORM_COMMON.Cocode;
@@ -73,9 +73,9 @@ public class FRM130Service
     //    return nextUsers;
     //}
 
-    public string SetDataStationFinish(Form130Data formData)
+    public string SetDataStationFinish(Form131Data formData)
     {
-        if (formData.FRM130.ClassAttribute.Equals("0"))
+        if (formData.FRM131.ClassAttribute.Equals("0"))
         {
             return "true";
         }
@@ -95,8 +95,8 @@ public class FRM130Service
                 //擷取學員資料
                 ee.BeginTransaction();
                 var SQLTEMP = "";
-                var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM130_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
-                var result = ee.Query<FRM130_TrainUser>(usersql);
+                var usersql = string.Format(@"select TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname from FRM131_D1 where FORMINSTID = '{0}'", formData.APP_EFORM_COMMON.FormInstID);
+                var result = ee.Query<FRM131_TrainUser>(usersql);
                 if (result.Count() > 0)
                 {
                     foreach (var a in result)
@@ -117,13 +117,13 @@ public class FRM130Service
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
                         FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                         Time = formData.APP_EFORM_COMMON.ApplyDate,
-                        ClassName = formData.FRM130.ClassName,
-                        Unit = formData.FRM130.Unit,
-                        ClassTime = formData.FRM130.ClassTime,
-                        SClassDate = Convert.ToDateTime(formData.FRM130.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        EClassDate = Convert.ToDateTime(formData.FRM130.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
-                        ClassAmt= formData.FRM130.ClassAmt,
-                        Subsidy= formData.FRM130.Subsidy
+                        ClassName = formData.FRM131.ClassName,
+                        Unit = formData.FRM131.Unit,
+                        ClassTime = formData.FRM131.ClassTime,
+                        SClassDate = Convert.ToDateTime(formData.FRM131.SClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        EClassDate = Convert.ToDateTime(formData.FRM131.EClassDate).ToString("yyyy-MM-dd HH:mm:ss"),
+                        ClassAmt= formData.FRM131.ClassAmt,
+                        Subsidy= formData.FRM131.Subsidy
                     };
                     ee.Execute(sql, sqlParams);
                     ee.Commit();
@@ -150,7 +150,7 @@ public class FRM130Service
     //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
     //    {
     //        var sqlParams = new { CoCode = cocode, Time = now.ToString("yyyy-MM-dd HH:mm:ss") };
-    //        var sql = string.Format(@"select * from FRM130_R1 where CoCode=@CoCode and @Time >= StartDate and EndDate is null order by SortNo
+    //        var sql = string.Format(@"select * from FRM131_R1 where CoCode=@CoCode and @Time >= StartDate and EndDate is null order by SortNo
     //                    ");
     //        dt = ee.ExecuteDataTable(sql, sqlParams);
     //    }
@@ -172,9 +172,9 @@ public class FRM130Service
     //    DataTable dtEmpno= new DataTable();
     //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
     //    {
-    //        var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo FROM FRM130_R2 WHERE CoCode in (SELECT DISTINCT CoCode FROM FRM130_R2 WHERE XStatus='Y' and EmpNo is null)");
+    //        var sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo FROM FRM131_R2 WHERE CoCode in (SELECT DISTINCT CoCode FROM FRM131_R2 WHERE XStatus='Y' and EmpNo is null)");
     //        dtDtpt = ee.ExecuteDataTable(sql);
-    //        sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM FRM130_R2 WHERE XStatus='Y' and EmpNo is not null");
+    //        sql = string.Format(@"SELECT DISTINCT CoCode,DeptNo,EmpNo FROM FRM131_R2 WHERE XStatus='Y' and EmpNo is not null");
     //        dtEmpno = ee.ExecuteDataTable(sql);
     //    }
 

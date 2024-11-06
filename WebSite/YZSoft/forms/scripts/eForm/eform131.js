@@ -13,7 +13,7 @@ function applyDoTransaction(data) {
 
     if (!validation(data)) return false;
     TOPCO.tempData = data;
-    var resultData = TOPCO.ajax('../../Handlers/eForm130.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=DoTransaction', data['FormData']);
 
     if (resultData == null) {
         return false;
@@ -23,7 +23,7 @@ function applyDoTransaction(data) {
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null) {
-            TOPCO.setFormValue('FRM130', key, val);
+            TOPCO.setFormValue('FRM131', key, val);
         }
     }
     return true;
@@ -35,7 +35,7 @@ function approveDoTransaction(data) {
     if (!Confirm(data, bpStation)) return false;
     if (!validationApprove(data, bpStation)) return false;
     TOPCO.tempData = data;
-    var resultData = TOPCO.ajax('../../Handlers/eForm130.ashx?method=DoTransaction', data['FormData']);
+    var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=DoTransaction', data['FormData']);
     if (resultData == null) {
         return false;
     }
@@ -44,7 +44,7 @@ function approveDoTransaction(data) {
         var key = Object.keys(resultData)[i];
         var val = resultData[key];
         if (val != null) {
-            TOPCO.setFormValue('FRM130', key, val);
+            TOPCO.setFormValue('FRM131', key, val);
         }
     }
     return true;
@@ -58,7 +58,7 @@ function FinishHandle(tempData) {
 }
 function validation(data) {
     var msg = '';
-    var frm130 = data['FormData']['FRM130'];
+    var frm130 = data['FormData']['FRM131'];
     var ClassNameTitle = $("label[id=lblClassNameTitle]");
     var UnitTitle = $("label[id=lblUnitTitle]");
     var AreaTitle = $("label[id=lblAreaTitle]")
@@ -166,7 +166,7 @@ function validation(data) {
 }
 function validationApprove(data, bpStation) {
     var msg = '';
-    var frm130 = data['FormData']['FRM130'];
+    var frm130 = data['FormData']['FRM131'];
     $("label[id=lblClassAttributeTitle]").removeClass('font-red');
     $("label[id=lblClassTypeTitle]").removeClass('font-red');
     $("label[id=lblQuitScriptTitle]").removeClass('font-red');
@@ -211,7 +211,7 @@ function ApplyShowUI() {
         $("#dtpEClassDate input").val(Today);
     }
 
-    var SClassTime = agent.FormTablesByName.FRM130.Rows[0].SClassTime;
+    var SClassTime = agent.FormTablesByName.FRM131.Rows[0].SClassTime;
     if (typeof (SClassTime) != "undefined") {
         var SClassTimeTemp = SClassTime.split(":");
         var countH = $("#txt2STimeH select")[0].length;
@@ -227,7 +227,7 @@ function ApplyShowUI() {
             }
         }
     }
-    var EClassTime = agent.FormTablesByName.FRM130.Rows[0].EClassTime;
+    var EClassTime = agent.FormTablesByName.FRM131.Rows[0].EClassTime;
     if (typeof (EClassTime) != "undefined") {
         var EClassTimeTemp = EClassTime.split(":");
         var countH = $("#txt2ETimeH select")[0].length;
@@ -243,10 +243,10 @@ function ApplyShowUI() {
             }
         }
     }
-    var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
-        agent.findGridFromTableName('', 'FRM130_D1').clearBlocks();
+        agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
         var Aaron = new Person({
             cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
             empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
@@ -270,17 +270,17 @@ function ApproveShowUI() {
     else if ($("#hidArea input").val() == "2") {
         $("#rdoArea2").prop('checked', true);
     }
-    var SClassDateTemp = new Date(agent.FormTablesByName.FRM130.Rows[0].SClassDate);
+    var SClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].SClassDate);
     var SClassDate = formatInputDate(SClassDateTemp);
     $("div[id=lblSClassDate]").find('span')[0].innerText = SClassDate;
-    var EClassDateTemp = new Date(agent.FormTablesByName.FRM130.Rows[0].EClassDate);
+    var EClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].EClassDate);
     var EClassDate = formatInputDate(EClassDateTemp);
     $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
     $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
-    var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
+    var d1length = agent.FormTablesByName.FRM131_D1.Rows.length;
     for (var i = 0; i < d1length; i++) {
-        $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM130.Rows[0].Subsidy;
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM131.Rows[0].Subsidy;
     }
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
@@ -326,8 +326,8 @@ function TimeUpdate(data) {
     if (txtETimeH != '' && txtETimeM != '') {
         ETime = txtETimeH + ":" + txtETimeM;
     }
-    data.FormData.FRM130.SClassTime = STime;
-    data.FormData.FRM130.EClassTime = ETime;
+    data.FormData.FRM131.SClassTime = STime;
+    data.FormData.FRM131.EClassTime = ETime;
 }
 function atcUserTempValueChange(e, row, text) {
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
@@ -367,7 +367,7 @@ function addD1Row() {
    
 }
 function delD1Row(obj) {
-    var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
@@ -375,7 +375,7 @@ function delD1Row(obj) {
     calSubsidy();
 }
 function AddD1Data(classData) {
-    var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
     grid.appendBlock(0);//增加一行明細
     var count = grid.Blocks.length - 1;
 
@@ -392,7 +392,7 @@ function AddD1Data(classData) {
     lblDeptname[count].innerText = classData["deptname"];
 }
 function CalNumberOfPeople() {
-    var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     $("#lblTempTotalEmpno span")[0].innerText = count.toString() + " " + validateMsg['NumberOfPeopleValue'];
     $("#hidTotalEmpno input").val(count.toString());
@@ -415,7 +415,7 @@ function calSubsidy() {
             $("#lblSubsidy span")[0].innerText = '';
         } 
     }
-    var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     var ClassAmt = $("#txtClassAmt input").val();
     $("#lblSubsidy span")[0].innerText = '';
@@ -431,22 +431,22 @@ function IsNullOrEmpty(val) {
 }
 function AreaRadioUpdate(data) {
     if ($("#rdoArea1").prop("checked")) {
-        data.FormData.FRM130.Area = '1';
+        data.FormData.FRM131.Area = '1';
     }
     if ($("#rdoArea2").prop("checked")) {
-        data.FormData.FRM130.Area = '2';
+        data.FormData.FRM131.Area = '2';
     }  
 }
 function ClassAttributeRadioUpdate(data) {
     if ($("#rdoClassAttribute1").prop("checked")) {
-        data.FormData.FRM130.ClassAttribute = '0';
+        data.FormData.FRM131.ClassAttribute = '0';
     }
     if ($("#rdoClassAttribute2").prop("checked")) {
-        data.FormData.FRM130.ClassAttribute = '1';
+        data.FormData.FRM131.ClassAttribute = '1';
     }
 }
 function ClassAmtUpdate(data) {
-    data.FormData.FRM130.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
+    data.FormData.FRM131.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
 }
 function ClassTypeChange(val, str, el) {
     ProcessQuitScript();
