@@ -38,7 +38,8 @@ public class FRM010Service
     public string GetAllUsersInStationB(Form010Data formData)
     {
         var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
-        string HRID = "";
+        string HRID = "";       
+        string SealID = "";
         if (formData.APP_EFORM_COMMON.Cocode == "T")
         {
             DataTable BPRoleHR = GetBPRoleHR(formData.APP_EFORM_COMMON.Cocode);
@@ -47,8 +48,14 @@ public class FRM010Service
                 HRID = BPRoleHR.Rows[0]["MemberEmpNo"].ToString().Trim();
             }
         }
+
+        DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
+        if (BPRoleSeal.Rows.Count > 0)
+        {
+            SealID = BPRoleSeal.Rows[0]["MemberEmpNo"].ToString().Trim();
+        }
+       
         var LSID = formData.FRM010.LegalEmpNo;
-        var SealID = formData.FRM010.SealID;
 
         if (string.IsNullOrEmpty(nextUser))
             return string.Empty;
@@ -57,13 +64,13 @@ public class FRM010Service
         List<string> userList = new List<string>(nextUser.Split(';'));
 
         // 從原始清單中移除 LS、SealID 和 HRID（如果存在）
-        userList.Remove(LSID);
         userList.Remove(SealID);
+        userList.Remove(LSID);
         userList.Remove(HRID);
 
         // 將 LSID、SealID 和 HRID 插入到指定位置
-        userList.Insert(0, LSID);
-        userList.Insert(1, SealID);
+        userList.Insert(0, SealID);
+        userList.Insert(1, LSID);     
         userList.Insert(2, HRID);
 
         // 過濾掉空值，並將清單重新組合成字符串
