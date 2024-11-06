@@ -282,7 +282,8 @@ public partial class YZSoft_Login_2020_Default : System.Web.UI.Page
 
             YZUrlBuilder url = YZUrlBuilder.FromPath(FormsAuthentication.LoginUrl);
             url.QueryString["ReturnUrl"] = this.ReturnUrl;
-            this.Response.Redirect(url.ToString(), true);
+            //this.Response.Redirect(url.ToString(), true);            
+            this.Response.Redirect("/BPM/blank.html", true);
         }
     }
 
