@@ -93,10 +93,11 @@ public class FRM123Service
         var url = string.Format(hrurl + @"/TSCIntegrationService.asmx/GetEmployee");
         var postData = string.Format(@"pEmployeeCode=" + empno + "&pStrWhere=");
         var result = CallWebService(url, postData, out respContent);
-        var resultData = GetWSData(result, respContent)[0];
+        var resultDataTable = GetWSData(result, respContent);
+        var resultData = resultDataTable.Rows[0][0].ToString();
         if (resultData.Equals("N"))
-            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
-        return GetWSData(result, respContent)[1];
+            _logSrv.Log(LogLevel.Information, resultDataTable.Rows[1][0].ToString());
+        return resultDataTable.Rows[1][0].ToString();
     }
     public string getHighEducation(string empno)
     {
@@ -105,10 +106,11 @@ public class FRM123Service
         var url = string.Format(hrurl + @"/EFIntegration.asmx/GetHighEducation");
         var postData = string.Format(@"pEmpCode=" + empno);
         var result = CallWebService(url, postData, out respContent);
-        var resultData = GetWSData(result, respContent)[0];
+        var resultDataTable = GetWSData(result, respContent);
+        var resultData = resultDataTable.Rows[0][0].ToString();
         if (resultData.Equals("N"))
-            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
-        return GetWSData(result, respContent)[1];
+            _logSrv.Log(LogLevel.Information, resultDataTable.Rows[1][0].ToString());
+        return resultDataTable.Rows[1][0].ToString();
     }
     public string FinishHandle(string cocode,string empno,string applydate,string forminstid,string amt,string applydeptno)
     {
@@ -121,9 +123,10 @@ public class FRM123Service
         var CoCodeAUrl= string.Format(sburl + @"/EFIntegration_SB.asmx/AddSalaryDSB021");
         var CoCodeAPostData = string.Format(@"pCocode=" + cocode + "&pEmpCode=" + empno + "&pEmpDept=" + applydeptno + "&pYM=" + applydate + "&pDoc_type=ODMES123&pDoc_no=" + forminstid + "&pKeyValue=" + amt);
         result = new List<string> { "H", "H01", "J23" }.Any(x => cocode == x) ? CallWebService(CoCodeHUrl, CcoCodeHPostData, out respContent) : CallWebService(CoCodeAUrl, CoCodeAPostData, out respContent);
-        var resultData = GetWSData(result, respContent)[0];
+        var resultDataTable = GetWSData(result, respContent);
+        var resultData = resultDataTable.Rows[0][0].ToString();
         if (resultData.Equals("N"))
-            _logSrv.Log(LogLevel.Information, GetWSData(result, respContent)[1]);
+            _logSrv.Log(LogLevel.Information, resultDataTable.Rows[1][0].ToString());
         return resultData;
     }
     private bool CallWebService(string url, string postData, out string respContent)
@@ -138,11 +141,11 @@ public class FRM123Service
                 streamWriter.Write(postData);
             }
 
-            //_logSrv.Log(LogLevel.Information, $"後端 POST API送出請求資料：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            _logSrv.Log(LogLevel.Information, string.Format(@"後端 POST API送出請求資料：" + httpWebRequest.RequestUri.AbsoluteUri, JsonConvert.SerializeObject(postData)));
             respContent = string.Empty;
             HttpWebResponse httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
             StreamReader streamReader = new StreamReader(httpWebResponse.GetResponseStream());
-            //_logSrv.Log(LogLevel.Information, $"後端 POST API接收回應資料：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            _logSrv.Log(LogLevel.Information, string.Format(@"後端 POST API送出請求資料：" + httpWebRequest.RequestUri.AbsoluteUri, JsonConvert.SerializeObject(postData)));
             respContent = streamReader.ReadToEnd();
             if (httpWebResponse.StatusCode == HttpStatusCode.OK)
             {
@@ -153,13 +156,13 @@ public class FRM123Service
         }
         catch (Exception ex)
         {
-            //_logSrv.Log(LogLevel.Information, ex, $"後端 POST API請求失敗：{httpWebRequest.RequestUri.AbsoluteUri},{JsonConvert.SerializeObject(postData)}");
+            _logSrv.Log(LogLevel.Information, string.Format(@"後端 POST API送出請求資料：" + httpWebRequest.RequestUri.AbsoluteUri, JsonConvert.SerializeObject(postData)));
             respContent = ex.Message + ":" + ex.StackTrace;
         }
 
         return false;
     }
-    private List<string> GetWSData(bool result, string respContent)
+    private DataTable GetWSData(bool result, string respContent)
     {
         var resultDataSet = new DataSet();
         var resultDataTable = new DataTable();
@@ -167,10 +170,7 @@ public class FRM123Service
             resultDataSet = ConvertXmlToDataSet(respContent);
         if (resultDataSet.Tables.Count != 0)
             resultDataTable = resultDataSet.Tables[0];
-        var resultData = new List<string>();
-        resultData.Add(resultDataTable.Rows[0][0].ToString());
-        resultData.Add(resultDataTable.Rows[1][0].ToString());
-        return resultData;
+        return resultDataTable;
     }
     private DataSet ConvertXmlToDataSet(string xmlString)
     {
