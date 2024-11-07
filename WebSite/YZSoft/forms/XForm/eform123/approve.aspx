@@ -257,7 +257,7 @@
                                             <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                                         </td>
                                         <td rowspan="4">
-                                            <%=PageLangs.Get("eform123_tableA_td2", "第一次錄用報到")%>
+                                            <%=PageLangs.Get("eform123_tableA_td2", "第一次發放錄用報到")%>
                                         </td>
                                         <td colspan="4"><%=PageLangs.Get("eform123_tableA_td3", "第二次發放(試用考核通過，正式任用)")%></td>
                                     </tr>
