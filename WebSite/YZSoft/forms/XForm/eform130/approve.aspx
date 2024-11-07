@@ -59,10 +59,10 @@
         lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
         lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
 
-        lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
-        lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
+        uctClassName.XDataBind = uctClassName.GetBPMBindingString(masterTable);
+        uctUnit.XDataBind = uctUnit.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
-        lblAreaDesc.XDataBind = lblAreaDesc.GetBPMBindingString(masterTable);
+        uctAreaDesc.XDataBind = uctAreaDesc.GetBPMBindingString(masterTable);
         lblSClassDate.XDataBind = lblSClassDate.GetBPMBindingString(masterTable);
         lblEClassDate.XDataBind = lblEClassDate.GetBPMBindingString(masterTable);
         lblSClassTime.XDataBind = lblSClassTime.GetBPMBindingString(masterTable);
@@ -142,8 +142,7 @@
 
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblClassName" runat="server"></aspxform:XLabel>
-                           
+                             <uc3:ucHtmlText ID="uctClassName" runat="server" />                                                    
                         </div>
                     </div>
 
@@ -153,8 +152,7 @@
 
                         </div>
                         <div class="col-10 ContentA AlignL">
-                             <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
-                           
+                             <uc3:ucHtmlText ID="uctUnit" runat="server" />                         
                         </div>
                     </div>
 
@@ -184,8 +182,7 @@
 
                         </div>
                         <div class="col-4 ContentA AlignL">
-                             <aspxform:XLabel ID="lblAreaDesc" runat="server"></aspxform:XLabel>
-                           
+                             <uc3:ucHtmlText ID="uctAreaDesc" runat="server" />                           
                         </div>
                     </div>
 
