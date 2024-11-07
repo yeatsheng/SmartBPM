@@ -103,7 +103,7 @@ public class FRM120Service
             var sql = string.Format(@"
                 select empno, empnamec, deptno, hiredate, startyear
                 from dcd003$master
-                where cocode=cocode and quitdate is null and estatus<>'3'
+                where cocode=:cocode and quitdate is null and estatus<>'3'
                 order by empno
                 ");
 
