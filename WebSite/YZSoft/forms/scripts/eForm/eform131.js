@@ -473,7 +473,27 @@ function Confirm(data, bpStation) {
 }
 
 function FormIDValueChange(val, e, target) {
-    return $(target).parent().find('select option:selected').attr('FormName');
+    debugger;
+    var formid = $(target).parent().find('select option:selected').attr('value');
+    if (formid != '') {
+        var ClassDataInfo = {
+            cocode: $("#uceFormHeader_hidCoCode input").val(),
+            formid: formid,
+        };
+
+        var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=GetClassData', ClassDataInfo);
+        for (let i = 0; i < resultData.length; i++) {
+            var text = resultData[i]['ClassAttribute'];
+            //grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
+            //grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
+            //grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
+            //grid.Blocks[i].Eles[6].setValue('0');
+        }
+    }
+    
+
+
+    return $(target).parent().find('select option:selected').attr('value');
 }
 function FormNameValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').attr('FormName');

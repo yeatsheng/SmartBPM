@@ -100,7 +100,7 @@
         {
             Form = srv.GetForm(LoginUser.CoCode, LoginUser.UserID);
         }
-        ddlForm.Items.Add(new ListItem("", ""));
+        ddlForm.Items.Add(new ListItem(PageLangs.Get(string.Format("eform131_ddlItem"), "請選擇"), ""));
         ddlForm.Items.AddRange(Form.Select(item =>
         {
             var listItem = new ListItem(item.name.ToString(), item.value.ToString());
@@ -136,7 +136,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform131.js?203264333333"></script>
+    <script src="../../scripts/eForm/eform131.js?2032643333223433"></script>
 </head>
 <body>
     <form runat="server">

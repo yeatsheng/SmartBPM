@@ -5,3 +5,10 @@ public class Form131Data : BaseFormData
 {
     public FRM131 FRM131 { get; set; }
 }
+public class ClassData
+{
+
+    public string cocode { get; set; }
+    public string formid { get; set; }
+
+}

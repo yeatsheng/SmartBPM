@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Data;
 
 public class eForm131 : YZServiceHandler
 {
@@ -45,6 +46,14 @@ public class eForm131 : YZServiceHandler
 
         return result;
     }
+     public object GetClassData(HttpContext context)
+     {
+         var yzReq = new YZRequest(context);
+         ClassData classdata = yzReq.GetFromPostData<ClassData>();
+         DataTable dt = new DataTable();
+         dt = _frmSrv.GetClassData(classdata);
+         return dt;
+     }
     public object FinishHandle(HttpContext context)
     {
         var yzReq = new YZRequest(context);
