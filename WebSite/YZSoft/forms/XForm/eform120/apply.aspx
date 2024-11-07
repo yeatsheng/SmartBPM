@@ -58,7 +58,12 @@
         lblAssiEmpName.XDataBind = lblAssiEmpName.GetBPMBindingString(d1Table);
 
         lblAmountTitle.Text = PageLangs.Get("eform120_lblAmountTitle", "輔導獎金");
-        lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmountInfo.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidAmount.XDataBind);
+
+        //提供計算輔導人數、輔導人到職日(不回存DB)
+        hidAssiHireDate.XDataBind = hidAssiHireDate.GetBPMBindingString(d1Table);
+        hidAssiQty.XDataBind = hidAssiQty.GetBPMBindingString(d1Table);
 
         lblDocNoTitle.Text = PageLangs.Get("eform120_llblDocNoTitle", "輔導表單");
         lblDocNo.XDataBind = lblDocNo.GetBPMBindingString(d1Table);
@@ -66,7 +71,9 @@
         lblDocDateTitle.Text = PageLangs.Get("eform120_lblDocDateTitle", "繳表日期");
         lblDocDate.XDataBind = lblDocDate.GetBPMBindingString(d1Table);
 
-
+        hidAssiDeptNo.XDataBind = hidAssiDeptNo.GetBPMBindingString(d1Table);
+        lblFormSource.XDataBind = lblFormSource.GetBPMBindingString(d1Table);
+        
         /// 自動完成-取得員工SQL語法
         string CoCode = LoginUser.CoCode;
         var formData = GetFormData<Form120Data>();
@@ -193,11 +200,11 @@
                                                         <aspxform:XLabel ID="lblDocNoTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
                                                     <%--繳表日期--%>
-                                                    <td class="tdW4 p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                                    <td class="tdW5 p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblDocDateTitle" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
 
-                                                    <td class="text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important"></td>
+                                                    <td class="tdW2 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important"></td>
                                                 </tr>
                                                 <%--明細表填寫--%>
                                                 <tr>
@@ -226,7 +233,7 @@
                                                         <aspxform:XLabel ID="lblHireDateInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
                                                     <%--輔導月數--%>
-                                                    <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                                    <td class="text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XTextBox ID="txtMonthsInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                     </td>
                                                     <%--輔導員編號--%>
@@ -238,23 +245,24 @@
                                                                 <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="120px" Title="姓名" />
                                                             </Columns>
                                                         </cc1:AutoComplete>
-                                                        <aspxform:XTextBox ID="hidAssiDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidAssiDeptNoInfo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidAssiHireDateInfo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <%--輔導員姓名--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblAssiEmpNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
                                                     <%--輔導獎金--%>
-                                                    <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                                    <td class="text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XTextBox ID="txtAmountInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                     </td>
                                                     <%--輔導表單--%>
-                                                    <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                                    <td class="text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XTextBox ID="txtDocNoInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                                     </td>
                                                     <%--繳表日期--%>
-                                                    <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                                        <aspxform:XDateTimePicker ID="dtpDocDateInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-50" />
+                                                    <td class="text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
+                                                        <aspxform:XDateTimePicker ID="dtpDocDateInfo" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
                                                     </td>
 
                                                     <td class="align-middle" id="divAdd" name="divAdd" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
@@ -299,7 +307,8 @@
                                                     </td>
                                                     <%--輔導獎金--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                                        <aspxform:XLabel ID="lblAmount" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                        <aspxform:XLabel ID="lblAmountInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <%--輔導表單--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
@@ -309,13 +318,16 @@
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblDocDate" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
-                                                    <%--表單來源 2024 test--%>
+                                                    <%--表單來源--%>
                                                     <td class="p-0 text-center align-middle d-none" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblFormSource" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
 
                                                     <td class="align-middle" id="divDel" name="divDel" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <button id="btnDel" name="btnDel" type="button" class="btn btn-danger m-0 p-1" onclick="delD1Row(this);"><%=PageLangs.Get("eform120_D1DelItem", "刪除")%></button>
+                                                        <aspxform:XTextBox ID="hidAssiHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidAssiDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                                        <aspxform:XTextBox ID="hidAssiQty" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -354,9 +366,9 @@
 
 
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>--%>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                    <%--<uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -371,6 +383,23 @@
                 <input type="hidden" id="hidActuallyHireDate" runat="server">
             </div>
         </div>
+        <style>
+            .tdW2 {
+                width: 5% !important;
+            }
+
+            .tdW3 {
+                width: 6.3% !important;
+            }
+
+            .tdW4 {
+                width: 7% !important;
+            }
+
+            .tdW5 {
+                width: 8% !important;
+            }
+        </style>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
@@ -382,19 +411,13 @@
                 //送件前事件
                 return applyDoTransaction(data);
             }
-            ////送件提交後事件   2024 test 119 073
-            //TOPCO.FnAfterPost = function (data) {
-            //    if (data.success === false) return;
-            //    if (agent.StepName.split('-')[0] === 'FINISH') {
-            //        var dResult = FinishHandle(data, TOPCO.tempData);
-            //        return dResult;
-            //    }
-            //}; 
+
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
+                TOPCO.lockRejectForm();
                 validateMsg = {
 
-                    lblYMTitleError1Value: '<%= PageLangs.Get("eform120_validate_lblYMTitleErroe1Value", "結算年月為必填！") %>',
+                    lblYMTitleError1Value: '<%= PageLangs.Get("eform120_validate_lblYMTitleError1Value", "結算年月為必填！") %>',
                     lblYMTitleError2Value: '<%= PageLangs.Get("eform120_validate_lblYMTitleError2Value", "結算年月輸入格式錯誤！") %>',
                     D1Error1Value: '<%= PageLangs.Get("eform120_validate_D1Error1Value", "沒生活輔導津貼記錄，請先添加！") %>',
                     HireDateError1Value: '<%= PageLangs.Get("eform120_validate_HireDateError1Value", "員工") %>',
@@ -407,29 +430,25 @@
                     lblEmpNoTitleValue: '<%= PageLangs.Get("eform120_validate_lblEmpNoTitleValue", "員工編號為必填！") %>',
                     lblMonthsTitleError1Value: '<%= PageLangs.Get("eform215_validate_lblMonthsTitleError1Value", "輔導月數為必填！") %>',
                     lblMonthsTitleError2Value: '<%= PageLangs.Get("eform215_validate_lblMonthsTitleError2Value", "輔導月數需為數字！") %>',
-                    lblMonthsTitleError3Value: '<%= PageLangs.Get("eform215_validate_lblMonthsTitleError2Value", "只允許輸入數字") %>',
+                    lblAssiEmpNoTitleValue: '<%= PageLangs.Get("eform120_validate_lblAssiEmpNoTitleValue", "輔導員編號為必填！") %>',
                     lblAmountTitleError1Value: '<%= PageLangs.Get("eform215_validate_lblAmountTitleError1Value", "輔導獎金為必填！") %>',
                     lblAmountTitleError2Value: '<%= PageLangs.Get("eform215_validate_lblAmountTitleError2Value", "輔導獎金需為數字！") %>',
-                    lblAmountTitleError3Value: '<%= PageLangs.Get("eform215_validate_lblAmountTitleError3Value", "只允許輸入數字") %>',
                     lblDocNoTitleValue: '<%= PageLangs.Get("eform215_validate_lblDocNoTitleValue", "輔導表單為必填！") %>',
-                    lblDocDateTitleValue: '<%= PageLangs.Get("eform215_validate_lblDocNoTitleValue", "繳表日期為必填！") %>',
+                    lblDocDateTitleValue: '<%= PageLangs.Get("eform215_validate_lblDocDateTitleValue", "繳表日期為必填！") %>',
 
-<%--                    lblSubTotalTitleError2Value: '<%= PageLangs.Get("eform215_validate_lblSubTotalTitleError2Value", "小計不可為0！") %>',
-                    lblChildNameTitleValue: '<%= PageLangs.Get("eform215_validate_lblChildNameTitleValue", "兒童姓名為必填！") %>',
-                    lblEffectDaysTitleValue: '<%= PageLangs.Get("eform215_validate_lblEffectDaysTitleValue", "有效天數為必填！") %>',
-                    lblIsPreMonthTitleValue: '<%= PageLangs.Get("eform215_validate_lblIsPreMonthTitleValue", "是否為補上月為必填！") %>',
-
-                    D1Error1Value: '<%= PageLangs.Get("eform215_validate_D1Error1Value", "請新增需申請的兒童資料！") %>',
-                    FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',--%>
+                    FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',
                 };
 
                 if (TOPCO.RecedeStep == '' && TOPCO.getUrlParams().did == undefined) {
                     $('#txtYM input').val(moment().format('YYYYMM'));
                     agent.findGridFromTableName('', 'FRM120_D1').clearBlocks();//清除BPM預設一筆空白問題
-                    //setValueDetail()
+                    setValueDetail('')
+                } else if (TOPCO.getUrlParams().did != undefined) {
+                    agent.findGridFromTableName('', 'FRM120_D1').clearBlocks();//清除BPM預設一筆空白問題
+                    setValueDetail('Draft');
                 }
-
             });
+
         </script>
     </form>
 </body>

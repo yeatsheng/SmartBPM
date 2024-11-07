@@ -68,50 +68,35 @@ public class eForm120 : YZServiceHandler
         var yzReq = new YZRequest(context);
         AssiAmountModel AssiAmountModel = yzReq.GetFromPostData<AssiAmountModel>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetAssiAmountData(AssiAmountModel.CoCode );
+        dt = _frmSrv.GetAssiAmountData(AssiAmountModel.CoCode);
+        return dt;
+    }
+    /// <summary>
+    /// 取得生活輔導津貼資料SQL語法(暫存)
+    /// 
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public List<FRM120_D1> GetDraftAssiAmountData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AssiAmountModel AssiAmountModel = yzReq.GetFromPostData<AssiAmountModel>();
+        var dt = _frmSrv.ProcessSourceData(AssiAmountModel.FRM120_D1, AssiAmountModel.CoCode);
         return dt;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    ////autoComplete呼叫serivce重新取得來源資料
-    //public void initAtcChildName(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    AtcChildNameModel AtcChildNameModel = yzReq.GetFromPostData<AtcChildNameModel>();
-    //    DataTable dt = new DataTable();
-    //    dt = _frmSrv.GetChildNameData(AtcChildNameModel.CoCode, AtcChildNameModel.ApplyEmpNo);
-    //    HttpContext.Current.Session[AtcChildNameModel.cacheName] = dt;
-    //}
-
-
-
     /// <summary>
-    /// 取得原公司離職日SQL語法
+    ///退件給申請人事件-更新K2、BPM資料表
     /// </summary>
-    /// <param name="cocode"></param>
-    /// <param name="CurrentYear"></param>
-    /// <param name="CurrentMonth"></param>
+    /// <param name="context"></param>
     /// <returns></returns>
-    public DataTable GetPreQuitDateData(HttpContext context)
+    public object RecedeApplyHandle(HttpContext context)
     {
-        var yzReq = new YZRequest(context);
-        PreQuitDateModel PreQuitDateModel = yzReq.GetFromPostData<PreQuitDateModel>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetPreQuitDateData(PreQuitDateModel.CoCode, PreQuitDateModel.EmpNo, PreQuitDateModel.CurrentMonth01);
-        return dt;
+        var yzReq = new YZRequest(context);
+        AssiAmountModel AssiAmountModel = yzReq.GetFromPostData<AssiAmountModel>();
+        var result = _frmSrv.UpdateRecedeApplyData(AssiAmountModel.FRM120_D1);
+        return new { result };
     }
 
     /// <summary>
@@ -119,13 +104,25 @@ public class eForm120 : YZServiceHandler
     /// </summary>
     /// <param name="context"></param>
     /// <returns></returns>
-    public object FinishHandle(HttpContext context)
+    public object InsertHRM(HttpContext context)
     {
         DataTable dt = new DataTable();
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form120Data>();
-        //var result = _frmSrv.GetWS3(formData, LoginUser);
-        var result = _frmSrv.GetSubTotalData1(formData, LoginUser, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
+        var result = _frmSrv.InsertHRM(formData, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
+        return result;
+    }
+    /// <summary>
+    ///  FINISH關卡更新資料處理
+    /// </summary>
+    /// <param name="context"></param>
+    /// <returns></returns>
+    public object InsertHRMByOther(HttpContext context)
+    {
+        DataTable dt = new DataTable();
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form120Data>();
+        var result = _frmSrv.InsertHRMByOther(formData, formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.FormInstID);
         return result;
     }
     #endregion 

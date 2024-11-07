@@ -59,8 +59,8 @@
         lblAssiEmpName.XDataBind = lblAssiEmpName.GetBPMBindingString(d1Table);
 
         lblAmountTitle.Text = PageLangs.Get("eform120_lblAmountTitle", "輔導獎金");
-        lblAmount.XDataBind = lblAmount.GetBPMBindingString(d1Table);
-        //lblTotalInto.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidTotal.XDataBind);
+        hidAmount.XDataBind = hidAmount.GetBPMBindingString(d1Table);
+        lblAmountInfo.HiddenExpress = string.Format("javascript('GetFormatNumber',{0})", hidAmount.XDataBind);
 
         lblDocNoTitle.Text = PageLangs.Get("eform120_llblDocNoTitle", "輔導表單");
         lblDocNo.XDataBind = lblDocNo.GetBPMBindingString(d1Table);
@@ -215,7 +215,8 @@
                                                     </td>
                                                     <%--輔導獎金--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
-                                                        <aspxform:XLabel ID="lblAmount" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                        <aspxform:XLabel ID="lblAmountInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                                        <aspxform:XTextBox ID="hidAmount" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                                     </td>
                                                     <%--輔導表單--%>
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
@@ -266,9 +267,9 @@
 
 
 
-                    <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>--%>
                     <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
+                    <%--<uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
@@ -283,6 +284,23 @@
                 <input type="hidden" id="hidActuallyHireDate" runat="server">
             </div>
         </div>
+        <style>
+            .tdW2 {
+                width: 5% !important;
+            }
+
+            .tdW3 {
+                width: 6.3% !important;
+            }
+
+            .tdW4 {
+                width: 7% !important;
+            }
+
+            .tdW5 {
+                width: 8% !important;
+            }
+        </style>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
@@ -297,13 +315,46 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
+                validateMsg = {
+
+                    lblYMTitleError1Value: '<%= PageLangs.Get("eform120_validate_lblYMTitleError1Value", "結算年月為必填！") %>',
+                    lblYMTitleError2Value: '<%= PageLangs.Get("eform120_validate_lblYMTitleError2Value", "結算年月輸入格式錯誤！") %>',
+                    D1Error1Value: '<%= PageLangs.Get("eform120_validate_D1Error1Value", "沒生活輔導津貼記錄，請先添加！") %>',
+                    HireDateError1Value: '<%= PageLangs.Get("eform120_validate_HireDateError1Value", "員工") %>',
+                    HireDateError2Value: '<%= PageLangs.Get("eform120_validate_HireDateError2Value", "到職日不能比輔導員到職日早！") %>',
+
+                    AssiEmpNameError1Value: '<%= PageLangs.Get("eform120_validate_AssiEmpNameError1Value", "輔導員") %>',
+                    AssiEmpNameError2Value: '<%= PageLangs.Get("eform120_validate_AssiEmpNameError2Value", "的津貼不正確, 請修正！") %>',
+
+
+                    lblEmpNoTitleValue: '<%= PageLangs.Get("eform120_validate_lblEmpNoTitleValue", "員工編號為必填！") %>',
+                    lblMonthsTitleError1Value: '<%= PageLangs.Get("eform215_validate_lblMonthsTitleError1Value", "輔導月數為必填！") %>',
+                    lblMonthsTitleError2Value: '<%= PageLangs.Get("eform215_validate_lblMonthsTitleError2Value", "輔導月數需為數字！") %>',
+                    lblAssiEmpNoTitleValue: '<%= PageLangs.Get("eform120_validate_lblAssiEmpNoTitleValue", "輔導員編號為必填！") %>',
+                    lblAmountTitleError1Value: '<%= PageLangs.Get("eform215_validate_lblAmountTitleError1Value", "輔導獎金為必填！") %>',
+                    lblAmountTitleError2Value: '<%= PageLangs.Get("eform215_validate_lblAmountTitleError2Value", "輔導獎金需為數字！") %>',
+                    lblDocNoTitleValue: '<%= PageLangs.Get("eform215_validate_lblDocNoTitleValue", "輔導表單為必填！") %>',
+                    lblDocDateTitleValue: '<%= PageLangs.Get("eform215_validate_lblDocDateTitleValue", "繳表日期為必填！") %>',
+
+                    FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',
+                };
+
             });
             TOPCO.FnAfterPost = function (data) {
-                //送件提交後事件              
+                //送件提交後事件    
+                if (data.success === false) return;
+                if (agent.StepName.split('-')[0] === 'FINISH') {
+                    var dResult = FinishHandle(data, TOPCO.tempData);
+                    return dResult;
+                }
             };
+
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
+                var dResult = RecedeApplyHandle();
+                return dResult;
             };
+
             TOPCO.FnAfterRecedeOther = function (data) {
                 //退件給非申請人事件
             };
