@@ -75,7 +75,7 @@
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
-
+        hidClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
         txt2STimeH.Items.Add(new ListItem("",""));
         txt2ETimeH.Items.Add(new ListItem("",""));
         txt2STimeM.Items.Add(new ListItem("",""));
@@ -116,7 +116,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
      <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20241106"></script>
+    <script src="../../scripts/eForm/eform130.js?20241107"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -229,6 +229,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -428,6 +429,7 @@
             validateMsg = {
                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
                 EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
+                NanClassTimeNumberValue: "<%= PageLangs.Get("eform130_ClassTimeNanNumber","上課時數需為數字！") %>",
                 NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","預計訓練費用需為數字！") %>",
                 MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","預計訓練費金額超出上限！") %>",
                 DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",

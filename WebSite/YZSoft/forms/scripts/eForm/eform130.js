@@ -280,9 +280,10 @@ function ApproveShowUI() {
 
     var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
     for (var i = 0; i < d1length; i++) {
-        $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM130.Rows[0].Subsidy;
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0'); ;
     }
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
+    $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
 
     if (bpStation != 'G') {
@@ -300,7 +301,6 @@ function ApproveShowUI() {
         $("div[name ='CaseOther']").removeClass('d-none');
     }
     IsShowDeferNote();
-    ProcessQuitScript();
 }
 function IsShowDeferNote() {
     if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
@@ -451,6 +451,7 @@ function ClassAmtUpdate(data) {
 function ClassTypeChange(val, str, el) {
     ProcessQuitScript();
     $("#hidClassTypeDesc").removeClass('d-none');
+    $("#hidClassTypeDesc input").val('');
     if (val != '5') {
         $("#hidClassTypeDesc").addClass('d-none');     
         $("#hidClassTypeDesc input").val($("#ddlClassType").find('select option:selected').text());
@@ -503,4 +504,14 @@ function Confirm(data, bpStation) {
         if (!isConfirm) return false;     
     }
     return true;
+}
+function ClassTimeChange(val, str, el) {
+    if ($("#txtClassTime input").val() != '') {
+        var realval = Number($("#txtClassTime input").val());
+        if (isNaN(realval) == true || realval < 0) {
+            alert(validateMsg['NanClassTimeNumberValue'] + '\n');
+            $("#txtClassTime input").val('');         
+            return;
+        }
+    }
 }
