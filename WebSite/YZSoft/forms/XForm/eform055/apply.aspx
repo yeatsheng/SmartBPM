@@ -601,7 +601,7 @@
                                                     </ItemTemplate>
                                                 </asp:Repeater>
                                                 <%--部門總計--%>
-                                                <div name="deptTotal" class="row TBNOborder" style="margin-top: 0.5rem; margin-bottom: 1rem;;">
+                                                <div name="deptTotal" class="row TBNOborder" style="margin-top: 0px; margin-bottom: 1rem; border: solid 3px;">
                                                     <div class="col-5 TBborder Title bg-light-blue"><%#Eval("deptabbv") %> <%=PageLangs.Get("eform055_dept_grade_count", "部門評等人數")%></div>
                                                     <div class="col-5">
                                                         <div class="row">
