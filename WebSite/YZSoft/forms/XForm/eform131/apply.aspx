@@ -15,13 +15,14 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-    var masterTable = "FRM131";
+        var masterTable = "FRM131";
         var d1Table = "FRM131_D1";
+        var formData = GetFormData<Form131Data>();
         var srv = new FRM131Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform131_FormName", "集體教育訓練報告書");
         Area1Text.InnerText = PageLangs.Get("eform130_Area1", "國內");
         Area2Text.InnerText = PageLangs.Get("eform130_Area2", "國外");
-        
+
         lblTableTitle.InnerText = PageLangs.Get("eform130_ClassName", "教育訓練申請表");
         lblClassAttributeTitle.InnerText = PageLangs.Get("eform130_ClassName", "訓練屬性");
         lblClassTypeTitle.InnerText = PageLangs.Get("eform130_ClassName", "訓練類別");
@@ -38,10 +39,10 @@
         lblClassTimeTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "實際訓練時數");
         lblScoreTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "核定學分數");
         lblQuitScriptTitle.InnerText = PageLangs.Get("eform130_QuitScript", "離職扣款說明");
-        
-       
-        
-        
+        lblFormNote.InnerText= PageLangs.Get("eform130_To", "注意：請附加原集體教育訓練申請表，若無申請，請立即補申請");
+
+
+
         lblTo.Text= PageLangs.Get("eform130_To", "至");
         lblcocodeTitle.InnerText=PageLangs.Get("eform130_Cocode", "公司別");
         lblempnoTitle.InnerText=PageLangs.Get("eform130_Empno", "員工編號");
@@ -59,14 +60,18 @@
         lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
         lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
 
-        //txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
+        ddlForm.XDataBind = ddlForm.GetBPMBindingString(masterTable);
+        hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
+        hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
+        hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
+
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
         dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
 
-       // txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        // txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
         hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
@@ -81,6 +86,29 @@
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
 
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
+
+        hidFormID.Express = string.Format("javascript('FormIDValueChange',{0})", ddlForm.XDataBind);
+        hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
+        hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
+
+        var Form = new List<FRM131_Form>().AsEnumerable();
+        if (formData != null)
+        {
+            Form = srv.GetForm(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        }
+        else
+        {
+            Form = srv.GetForm(LoginUser.CoCode, LoginUser.UserID);
+        }
+        ddlForm.Items.Add(new ListItem("", ""));
+        ddlForm.Items.AddRange(Form.Select(item =>
+        {
+            var listItem = new ListItem(item.name.ToString(), item.value.ToString());
+            listItem.Attributes.Add("FormName", item.FormName.ToString());
+            listItem.Attributes.Add("FormUrl", item.FormUrl.ToString());
+            return listItem;
+        })
+        .ToArray());
 
         UserBind(srv);
     }
@@ -108,7 +136,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform131.js?20326433333"></script>
+    <script src="../../scripts/eForm/eform131.js?203264333333"></script>
 </head>
 <body>
     <form runat="server">
@@ -125,8 +153,17 @@
                              <span class="font-red">*</span>
                             <label id="lblTableTitle" runat="server"/> 
                         </div>
-                        <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblClas3333sName" runat="server"></aspxform:XLabel>
+                        <div class="col-10 ContentB BrText">
+                            <div class="w100-btn">
+                                 <aspxform:XDropDownList ID="ddlForm" DataTextField="name" DataValueField="value" runat="server"></aspxform:XDropDownList> 
+                                
+                                <aspxform:XTextBox ID="hidFormID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                </div>
+                           <p class="ListText font-red w-100" runat="server">                            
+                                     <label id="lblFormNote" runat="server" style="margin-left: 14px;"/>                        
+                            </p>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -156,7 +193,6 @@
                      </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                               <label id="lblClassDateTitle" runat="server"/> 
                            
                         </div>
@@ -288,6 +324,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
                             <label id="lblAreaTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentB align-items-center">
@@ -360,7 +397,7 @@
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
                     <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                   <%-- <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>--%>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
                     <div id="DeferNote" class="justify-content-start">
@@ -395,16 +432,38 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
+            return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return applyDoTransaction(data);
 		}
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApplyShowUI();
+            TOPCO.lockRejectForm();
         });
-    </script>
+            validateMsg = {
+                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+             EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
+             NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","預計訓練費用需為數字！") %>",
+             MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","預計訓練費金額超出上限！") %>",
+             DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
+             TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間晚於結束時間！") %>",
+             NoClassNameValue: "<%= PageLangs.Get("eform130_NoClassName","課程名稱為必填！") %>",
+             NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
+                NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","受訓地點為必填！") %>",
+                NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","受訓地點說明為必填！") %>",
+                NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
+                NoClassTimeValue: "<%= PageLangs.Get("eform130_NoClassTime","上課時間為必填！") %>",
+                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
+                NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
+                NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
+                NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
+            };
+        </script>
     </form>
 </body>
 </html>

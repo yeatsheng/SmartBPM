@@ -210,51 +210,18 @@ function ApplyShowUI() {
     if ($("#dtpEClassDate input").val() == "") {
         $("#dtpEClassDate input").val(Today);
     }
-
-    var SClassTime = agent.FormTablesByName.FRM131.Rows[0].SClassTime;
-    if (typeof (SClassTime) != "undefined") {
-        var SClassTimeTemp = SClassTime.split(":");
-        var countH = $("#txt2STimeH select")[0].length;
-        for (var i = 0; i < countH; i++) {
-            if ($("#txt2STimeH select").get(0).options[i].text == SClassTimeTemp[0]) {
-                $("#txt2STimeH select").get(0).options[i].selected = true;
-            }
-        }
-        var countM = $("#txt2STimeM select")[0].length;
-        for (var i = 0; i < countM; i++) {
-            if ($("#txt2STimeM select").get(0).options[i].text == SClassTimeTemp[1]) {
-                $("#txt2STimeM select").get(0).options[i].selected = true;
-            }
-        }
-    }
-    var EClassTime = agent.FormTablesByName.FRM131.Rows[0].EClassTime;
-    if (typeof (EClassTime) != "undefined") {
-        var EClassTimeTemp = EClassTime.split(":");
-        var countH = $("#txt2ETimeH select")[0].length;
-        for (var i = 0; i < countH; i++) {
-            if ($("#txt2ETimeH select").get(0).options[i].text == EClassTimeTemp[0]) {
-                $("#txt2ETimeH select").get(0).options[i].selected = true;
-            }
-        }
-        var countM = $("#txt2ETimeM select")[0].length;
-        for (var i = 0; i < countM; i++) {
-            if ($("#txt2ETimeM select").get(0).options[i].text == EClassTimeTemp[1]) {
-                $("#txt2ETimeM select").get(0).options[i].selected = true;
-            }
-        }
-    }
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
         agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
-        var Aaron = new Person({
-            cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
-            empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
-            empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
-            deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
-            deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
-        });
-        AddD1Data(Aaron);
+        //var Aaron = new Person({
+        //    cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
+        //    empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
+        //    empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
+        //    deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
+        //    deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
+        //});
+        //AddD1Data(Aaron);
     }
     CalNumberOfPeople();//計算受訓總人數
     IsShowDeferNote();
@@ -503,4 +470,14 @@ function Confirm(data, bpStation) {
         if (!isConfirm) return false;     
     }
     return true;
+}
+
+function FormIDValueChange(val, e, target) {
+    return $(target).parent().find('select option:selected').attr('FormName');
+}
+function FormNameValueChange(val, e, target) {
+    return $(target).parent().find('select option:selected').attr('FormName');
+}
+function FormUrlValueChange(val, e, target) {
+    return $(target).parent().find('select option:selected').attr('FormUrl');
 }

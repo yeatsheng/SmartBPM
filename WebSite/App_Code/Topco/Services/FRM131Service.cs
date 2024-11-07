@@ -252,4 +252,37 @@ public class FRM131Service
         return dt;
     }
 
+    /// <summary>
+    /// 取得教育訓練申請表資料
+    /// </summary>
+    /// <param name=""></param>
+    /// <returns></returns>
+    public IEnumerable<FRM131_Form> GetForm(string CoCode, string EmpNo)
+    {
+        var result = new List<FRM131_Form>().AsEnumerable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                CoCode = CoCode,
+                EmpNo = EmpNo
+            };
+            var sql = string.Format(@"
+                          WITH BPM as
+                            (SELECT FormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + ApplyEmpName + '::' +  Folio) AS name ,ApplyEmpName + '::' +  Folio AS FormName,sdatetime,'/BPM/yzsoft/forms/Read.aspx?tid='+CONVERT(varchar(10), e.TaskID) as FormUrl from TOPCO_BPM.dbo.APP_EFORM_COMMON e INNER JOIN BPMDB.dbo.BPMInstTasks t ON e.TaskID=t.TaskID
+                            where t.State='Approved' AND ApplyEmpNo=@EmpNo AND FormInstID like '%130%'),
+                            K2 as(
+                            SELECT eFormInstID AS value, (CONVERT(varchar(20), SDateTime, 120) + '   ' + eFormInstFolio) AS name ,eFormInstFolio AS FormName,sdatetime,'/eForm/HR/eForm/eform130_v1_approve.aspx?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as FormUrl FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+                            WHERE eFormAction='FINISH' AND eFormStatus='FILED' AND SUser=@EmpNo AND CoCode=@CoCode AND eFormInstID like '%130%')
+                            SELECT * FROM BPM
+                            UNION
+                            SELECT * FROM K2
+                            ORDER BY SDateTime desc
+                            ");
+            result = ee.Query<FRM131_Form>(sql, sqlParams);
+        }
+        return result;
+    }
 }
+
+

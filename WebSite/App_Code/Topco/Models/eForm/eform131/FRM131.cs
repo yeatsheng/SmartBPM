@@ -36,4 +36,11 @@ public class FRM131_TrainUser
     public string TrainDeptno { get; set; }
     public string TrainDeptname { get; set; }
 }
+public class FRM131_Form
+{
+    public string name { get; set; }
+    public string value { get; set; }
+    public string FormName { get; set; }
+    public string FormUrl { get; set; }
+}
 
