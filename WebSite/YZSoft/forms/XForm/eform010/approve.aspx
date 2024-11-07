@@ -149,6 +149,7 @@
         hidGroupChairman.Value = groupChairman;
         hidDestinationUserD.Value = formData.FRM010.DestinationUserD;
 
+        ucSelectCoSign.AssignDestinationUserColName = "DestinationUserB";
 
         InitializeLang();
     }
