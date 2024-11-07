@@ -1359,8 +1359,7 @@ function ReturnOriginalContractId(val, e, target) {
 }
 
 function linkContractCode(val, e, target) {
-    debugger
-    TOPCO.clearCosignUsers("")
+   
     $('#divhidContractCode').hide();
     var ContractuseTimes = '';
     var tempData = $("#hfTempData").val();
