@@ -174,7 +174,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105001"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105014"></script>
 
 </head>
 <body>
@@ -215,8 +215,8 @@
                                 <asp:ListItem Value="0" Text="原始申請"></asp:ListItem>
                                 <asp:ListItem Value="1" Text="重製"></asp:ListItem>
                                 <asp:ListItem Value="2" Text="註銷申請"></asp:ListItem>
-                                    <asp:ListItem Value="3" Text="原始申請－新設公司"></asp:ListItem>
-                                <asp:ListItem Value="4" Text="原始申請－新設門市"></asp:ListItem>
+                                    <%--<asp:ListItem Value="3" Text="原始申請－新設公司"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="原始申請－新設門市"></asp:ListItem>--%>
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidApplyScriptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -258,7 +258,7 @@
                                 <div class=" w-100">
                                     <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="asno" runat="server" SearchField="asno,memo" OnClientSelectedValueChanged="atcOldKeeperOnChange">
                             </cc1:AutoComplete>
-                                    <div class="row TBborder" id="OldSealUsageF_div" >
+                                    <div class="row TBborder" id="OldSealUsageF_div" style="display: none;">
                                 <div class="row TBborder">
                             <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "資產編號")%></div>
                                 <div class="col-6 ContentB BrText">           

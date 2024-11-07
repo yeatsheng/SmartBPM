@@ -245,7 +245,26 @@ public class eForm023 : YZServiceHandler
             sealNo = sealNo // 回傳取得的 SealNo 值
         };
     }
+    public object GetR1NewCompany(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var sealType = yz.GetString("sealtype");
+        var sealName = yz.GetString("sealname");
 
+        // 從 FRM023_R1 取得 NewCompanyUse
+        string newCompanyUse = _frmSrv.GetNewCompanyUse(cocode, sealType, sealName);
+
+        // 使用取得的 SealNo 和 cocode 檢查 FRM023_R3 中是否有符合的資料
+        //string existenceResult = _frmSrv.CheckSealNoExistsInFRM023_R3(sealNo, cocode);
+
+        return new
+        {
+            success = true,
+            //result = existenceResult, // "Y" 或 "N"
+            NewCompanyUse = newCompanyUse 
+        };
+    }
 
 
     public object GetFRM023R1Value(HttpContext context)

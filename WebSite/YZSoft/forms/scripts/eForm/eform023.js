@@ -1,5 +1,9 @@
 ﻿var formId = "FRM023";
 debugger;
+$(document).ready(function () {
+
+
+});
 
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
@@ -247,7 +251,11 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
     //取得印鑑類別選擇
+
     var cocodeVal = YZSoft.LoginUser.CoCode;
+
+
+
     //var sealType = document.getElementById("ext-element-15").value;
     //var selectElement = document.getElementById("ext-element-15");
     //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
@@ -375,133 +383,20 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
                         //// 將值賦給輸入框
                         //document.getElementById('atcOldKeeper_txt_Text').value = displayText;
                         //document.getElementById('atcOldKeeper_txt_Value').value = value; // 將隱藏輸入框的值設置為 asno
-                } else {
-                    console.log('無資料');
-                }
+                    } else {
+                        console.log('無資料');
+                    }
 
-                    //if (data && data.length > 0) {
-                    //    // 選取 AutoComplete 控件
-                    //    //var autoCompleteControl = $('#atcOldKeeper_txt_Text');
-
-                    //    document.getElementById('atcOldKeeper_txt_Text').value = data.memo;
-                    //    document.getElementById('atcOldKeeper_txt_Value').value = data.asno; // 將隱藏輸入框的值設置為 asno
-
-
-                    //    // 初始化自動完成功能
-                    //    autoCompleteControl.autocomplete({
-                    //        source: data.map(function (item) {
-                    //            return {
-                    //                label: item.memo + ' (' + item.asno + ')', // 顯示在下拉選單中的文字
-                    //                value: item.asno // 使用者選擇後的值
-                    //            };
-                    //        }),
-                    //        minLength: 1, // 輸入幾個字元後開始提示
-                    //        select: function (event, ui) {
-                    //            // 當使用者選擇一個選項時，執行的操作
-                    //            $('#atcOldKeeper_txt_Value').val(ui.item.value); // 將選擇的 asno 設置到隱藏欄位
-                    //        }
-                    //    });
-
-                    //    // 顯示/更新下拉選單的內容
-                    //    autoCompleteControl.autocomplete("option", "source", data.map(function (item) {
-                    //        return {
-                    //            label: item.memo + ' (' + item.asno + ')',
-                    //            value: item.asno
-                    //        };
-                    //    }));
-                    //}
+                    
 
 
                 }
+
+
+
             }
         }
-
-
-
-        //if (keeperVal != "") {
-        //    var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
-        //    var sealExclude = resultDataNew.SealExclude;
-        //    if (sealExclude == "Y") {
-        //        //去撈取 dfx075的SQL將值取回塞入
-        //        /*var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);*/
-        //        var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
-
-        //        //var asnoVal = resultdfxData.data.asno;
-        //        //document.getElementById("lblOldAsno_Ex").innerHTML = asnoVal;
-
-
-        //        //if (resultdfxData && resultdfxData.data && resultdfxData.data.length > 0) {
-        //        //    console.log(resultdfxData.data); // 確認 data 是否正確存在
-
-        //        //    resultdfxData.data.forEach(function (item) {
-                        
-        //        //        var asno = item.asno; // 取得每一筆資料的 SealNo
-        //        //        var memo = item.memo; // 取得每一筆資料的 Keeper
-
-        //        //        // 其他處理邏輯
-        //        //    });
-        //        //}
-
-        //        //if (resultdfxData && resultdfxData.success) {
-        //        //    var data = resultdfxData.data; // 確保使用小寫的 data
-        //        //    if (data && data.length > 0) {
-        //        //        var displayText = data.map(item => item.asno + ' - ' + item.memo).join(', '); // 生成顯示文本
-        //        //        var value = data[0].asno; // 取得第一個 asno 值
-
-        //        //        // 將值賦給輸入框
-        //        //        document.getElementById('atcOldKeeper_txt_Text').value = displayText;
-        //        //        document.getElementById('atcOldKeeper_txt_Value').value = value; // 將隱藏輸入框的值設置為 asno
-        //        //    } else {
-        //        //        console.log('無資料');
-        //        //    }
-        //        //} else {
-        //        //    console.log('回應不成功');
-        //        //}
-
-        //        if (resultdfxData && resultdfxData.success) {
-        //            var data = resultdfxData.data; // 確保使用小寫的 data
-        //            if (data && data.length > 0) {
-        //                // 將 AutoComplete 控制項的資料源設置為返回的數據
-        //                //var autoCompleteControl = $('#<%= atcOldKeeper.ClientID %> input');
-        //                var autoCompleteControl = $('#atcOldKeeper_txt_Text');
-
-        //                autoCompleteControl.data('ui-autocomplete')._renderItem = function (ul, item) {
-        //                    return $("<li>")
-        //                        .data("item.autocomplete", item)
-        //                        .append("<div>" + item.showtext + "</div>") // 使用 showtext
-        //                        .appendTo(ul);
-        //                };
-
-        //                // 你可能需要這樣來設置 AutoComplete 的來源
-        //                autoCompleteControl.autocomplete("option", "source", data);
-        //            }
-        //        }
-
-
-        //        //if (resultdfxData && resultdfxData.Data && resultdfxData.Data.length > 0) {
-        //        //    var atcOldKeeper = $find('<%= atcOldKeeper.ClientID %>'); // 取得 AutoComplete 控制項的客戶端物件
-        //        //    atcOldKeeper.clearItems(); // 清空舊選項
-
-        //        //    resultdfxData.Data.forEach(function (item) {
-        //        //        var showText = item.asno + ' - ' + item.memo; // 組合顯示的文字
-        //        //        var value = item.asno;  // 將 asno 作為 value
-
-        //        //        atcOldKeeper.addItem(showText, value); // 新增選項到 AutoComplete
-        //        //    });
-        //        //} else {
-        //        //    console.log('無資料');
-        //        //}
-
-
-        //        //populateOldKeeperOptions(resultdfxData);
-
-
-
-
-        //    }
-        //}
-
-        
+       
 
     }
     else if (val == "0") {
@@ -520,7 +415,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         //申請原因選擇[原始申請]開啟[重複印鑑資訊]明細(DuplicateSeal_div)
         $("#DuplicateSeal_div").show();
         
-
+        checkDuplicateSeal();
     }
     else {
         document.getElementById('ext-element-21').disabled = true;
@@ -686,15 +581,130 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
     debugger;
     //checkDuplicateSeal();//觸發重複印鑑明細撈取
-
     
-
+    
+    var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;
     var selectElement = document.getElementById("ext-element-17");
     var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    //公司別是(J10)申請原因請顯示原始申請－新設門市選項供選擇
+    
+
+
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
     if (val === 'Control') {
+        //到R1表檢查印鑑資料是否是原始申請-新創公司，以NewCompanyUse欄位判斷，NewCompanyUse=Y則為新創公司
+        var selApplySealName = document.getElementById("ext-element-15").value;
+        var ApplySealName = document.getElementById("ext-element-15");
+        var ApplySealNameText = ApplySealName.options[ApplySealName.selectedIndex].text;
+
+        var resultNewCompanyUse = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetR1NewCompany&cocode=' + cocodeVal + '&sealtype=' + val + '&sealname=' + ApplySealNameText);
+        if (resultNewCompanyUse.NewCompanyUse === 'Y') {
+
+            //是新創公司(Y)是A、A01不管是否(管制)發票章選項加上3原始申請－新設公司
+            if (cocodeVal === 'A' || cocodeVal === 'A01')
+            { //不判斷發票章
+                var ddlApplyScriptElement = document.getElementById("ext-element-17");
+                // 清空目前的選項（如果需要）
+                ddlApplyScriptElement.innerHTML = "";
+                // 新增選項的資料
+                const ApplyScriptMapping = {
+                    '0': '原始申請',
+                    '1': '重製',
+                    '2': '註銷申請',
+                    '3': '原始申請－新設公司',
+                };
+
+                // 使用 ApplyScriptMapping 來動態新增選項
+                for (const value in ApplyScriptMapping) {
+                    var option = document.createElement("option");
+                    option.value = value;  // 選項的值
+                    option.text = ApplyScriptMapping[value];  // 選項的顯示文字
+                    ddlApplyScriptElement.appendChild(option);  // 將選項新增到 select 元素中
+                }
+            }
+            else if (cocodeVal === 'J10')//是新創公司(Y)是J10是(管制)發票加上4
+            {
+                if (ApplySealNameText === '(管制)發票章')
+                {
+                    var ddlApplyScriptElement = document.getElementById("ext-element-17");
+                    // 清空目前的選項（如果需要）
+                    ddlApplyScriptElement.innerHTML = "";
+                    // 新增選項的資料
+                    const ApplyScriptMapping = {
+                        '0': '原始申請',
+                        '1': '重製',
+                        '2': '註銷申請',
+                        '4': '原始申請－新設門市',
+                    };
+
+                    // 使用 ApplyScriptMapping 來動態新增選項
+                    for (const value in ApplyScriptMapping) {
+                        var option = document.createElement("option");
+                        option.value = value;  // 選項的值
+                        option.text = ApplyScriptMapping[value];  // 選項的顯示文字
+                        ddlApplyScriptElement.appendChild(option);  // 將選項新增到 select 元素中
+                    }
+                }
+                else
+                { //是新創公司(Y)是J10非(管制)發票章選項加上3
+                    var ddlApplyScriptElement = document.getElementById("ext-element-17");
+                    // 清空目前的選項（如果需要）
+                    ddlApplyScriptElement.innerHTML = "";
+                    // 新增選項的資料
+                    const ApplyScriptMapping = {
+                        '0': '原始申請',
+                        '1': '重製',
+                        '2': '註銷申請',
+                        '3': '原始申請－新設公司',
+                    };
+
+                    // 使用 ApplyScriptMapping 來動態新增選項
+                    for (const value in ApplyScriptMapping) {
+                        var option = document.createElement("option");
+                        option.value = value;  // 選項的值
+                        option.text = ApplyScriptMapping[value];  // 選項的顯示文字
+                        ddlApplyScriptElement.appendChild(option);  // 將選項新增到 select 元素中
+                    }
+                }
+
+                //是新創公司(Y)是J10不管是否(管制)發票章選項加上3、4
+                    
+            }
+            else
+            { //A、A01以外的公司
+                //排除[(管制)發票章]再加入選項3
+                if (ApplySealNameText != '(管制)發票章')
+                {
+                    var ddlApplyScriptElement = document.getElementById("ext-element-17");
+                    // 清空目前的選項（如果需要）
+                    ddlApplyScriptElement.innerHTML = "";
+                    // 新增選項的資料
+                    const ApplyScriptMapping = {
+                        '0': '原始申請',
+                        '1': '重製',
+                        '2': '註銷申請',
+                        '3': '原始申請－新設公司',
+                    };
+
+                    // 使用 ApplyScriptMapping 來動態新增選項
+                    for (const value in ApplyScriptMapping) {
+                        var option = document.createElement("option");
+                        option.value = value;  // 選項的值
+                        option.text = ApplyScriptMapping[value];  // 選項的顯示文字
+                        ddlApplyScriptElement.appendChild(option);  // 將選項新增到 select 元素中
+                    }
+                }
+
+            }
+
+            
+
+            
+        }
+
+
         if (selectedValue == "1" || selectedValue == "2") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
@@ -909,7 +919,7 @@ function checkDuplicateSeal() {
                 if (resultdfxData.success && Array.isArray(resultdfxData.data) && resultdfxData.data.length > 0) {
                     // 取得第一筆資料
                     var dataItem = resultdfxData.data[0];
-
+                    $("#OldSealUsageF_div").show();
                     // 將各欄位的值設置到對應的 HTML 元素
                     document.getElementById("lblOldAsno_Ex").innerHTML = dataItem.asno;
                     document.getElementById("lblOldAsDesc_Ex").innerHTML = dataItem.asdesc;
@@ -917,7 +927,14 @@ function checkDuplicateSeal() {
                     document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;
                     document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno;
                 } else {
-                    console.error("取得的資料無效或為空");
+                    $("#OldSealUsageF_div").hide();
+                    document.getElementById("lblOldAsno_Ex").innerHTML = "";
+                    document.getElementById("lblOldAsDesc_Ex").innerHTML = "";
+                    document.getElementById("lblOldMemo_Ex").innerHTML = "";
+                    document.getElementById("lblOldKeepUser_Ex").innerHTML = "";
+                    document.getElementById("lblOldErpEmpno_Ex").innerHTML = "";
+
+
                 }
 
             }
@@ -1080,6 +1097,7 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
     var EMPNAME = resulData.EmpName;
     var KEEPUSERNAME = resulData.KeepUserName;
 
+    $("#OldSealUsageF_div").show();
     $('#txtK01 input').val(ASNO);
     $('#txtK02 input').val(ASDESC);
     $('#txtK03 input').val(MEMO);

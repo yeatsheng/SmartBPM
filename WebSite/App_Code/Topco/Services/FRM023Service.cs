@@ -313,6 +313,29 @@ public class FRM023Service
             return result != null ? result.ToString() : null; // 若無結果回傳 null
         }
     }
+    /// <summary>
+    /// 查詢印鑑資料是否是原始申請-新創公司
+    /// </summary>
+    /// <returns>新創公司(Y/N)</returns>
+    public string GetNewCompanyUse(string cocode, string sealType, string sealName)
+    {
+        var sql = string.Format(@"
+        SELECT NewCompanyUse 
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND sealtype='{1}' 
+          AND sealname='{2}'
+AND Keeper<>'NULL'",
+            cocode, sealType, sealName);
+
+        //不可包含[(管制)發票章]
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : null; // 若無結果回傳 null
+        }
+    }
 
     public string CheckSealNoExistsInFRM023_R3(string sealNo, string cocode)
     {
