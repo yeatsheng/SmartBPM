@@ -25,7 +25,9 @@ public class FRM023
 
     public string IsGroupProject { get; set; }
     public string DocumentTypeId { get; set; }
-    
+
+    public string OldSealUsage { get; set; }
+
 
 }
 

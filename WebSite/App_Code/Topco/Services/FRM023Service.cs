@@ -314,6 +314,25 @@ public class FRM023Service
         }
     }
     /// <summary>
+    /// 取得承辦刻印人員ID
+    /// </summary>
+    /// <returns>工號</returns>
+    public string GetInChargePersonNo_R2(string departmentID)
+    {
+        var sql = string.Format(@"
+        SELECT InChargePersonNo 
+        FROM frm023_r2
+        WHERE DepartmentID='{0}' 
+",
+            departmentID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : null; // 若無結果回傳 null
+        }
+    }
+    /// <summary>
     /// 查詢印鑑資料是否是原始申請-新創公司
     /// </summary>
     /// <returns>新創公司(Y/N)</returns>

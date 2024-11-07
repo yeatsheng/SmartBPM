@@ -31,8 +31,8 @@
         ddlApplyScript.XDataBind = ddlApplyScript.GetBPMBindingString(masterTable);
         hidApplyScriptName.XDataBind = hidApplyScriptName.GetBPMBindingString(masterTable);
 
-        ddlSealDepartment.XDataBind = ddlSealDepartment.GetBPMBindingString(masterTable);
-        hidSealDepartmentName.XDataBind = hidSealDepartmentName.GetBPMBindingString(masterTable);
+        ddlSealDepartmentName.XDataBind = ddlSealDepartmentName.GetBPMBindingString(masterTable);
+        hidSealDepartment.XDataBind = hidSealDepartment.GetBPMBindingString(masterTable);
         ddlOldSealUsage.XDataBind = ddlOldSealUsage.GetBPMBindingString(masterTable);
         hidOldSealUsageName.XDataBind = hidOldSealUsageName.GetBPMBindingString(masterTable);
         ddlOldSealType.XDataBind = ddlOldSealType.GetBPMBindingString(masterTable);
@@ -44,7 +44,11 @@
         txtSealContent.XDataBind = txtSealContent.GetBPMBindingString(masterTable);
         txtDescription.XDataBind = txtDescription.GetBPMBindingString(masterTable);
 
-
+        lblOldAsno_Ex.XDataBind = lblOldAsno_Ex.GetBPMBindingString(masterTable);
+        lblOldAsDesc_Ex.XDataBind = lblOldAsDesc_Ex.GetBPMBindingString(masterTable);
+        lblOldMemo_Ex.XDataBind = lblOldMemo_Ex.GetBPMBindingString(masterTable);
+        lblOldKeepUser_Ex.XDataBind = lblOldKeepUser_Ex.GetBPMBindingString(masterTable);
+        lblOldErpEmpno_Ex.XDataBind = lblOldErpEmpno_Ex.GetBPMBindingString(masterTable);
         if (Request["did"] != null)//草稿
         {
 
@@ -55,7 +59,7 @@
 
         hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
         hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
-        hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
+        hidSealDepartment.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartmentName.XDataBind);//承辦刻印單位
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
@@ -96,33 +100,33 @@
         ddlApplySealType.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
         ddlApplySealType.DataBind();
         //承辦刻印單位
-        ddlSealDepartment.DataSource = srv.GetR12YPE();
-        ddlSealDepartment.DataBind();
+        ddlSealDepartmentName.DataSource = srv.GetR12YPE();
+        ddlSealDepartmentName.DataBind();
 
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
             // 預設顯示"蘇州"
-            ddlSealDepartment.Items.Clear();
-            ddlSealDepartment.Items.Add(new ListItem("蘇州", "蘇州"));
-            ddlSealDepartment.SelectedValue = "蘇州";
+            ddlSealDepartmentName.Items.Clear();
+            ddlSealDepartmentName.Items.Add(new ListItem("蘇州", "蘇州"));
+            ddlSealDepartmentName.SelectedValue = "蘇州";
 
             // 同步隱藏欄位值
-            hidSealDepartmentName.Text = "蘇州";
+            hidSealDepartment.Text = "蘇州";
             //ddlSealDepartment.Enabled = false;
         }
         else if (LoginUser.CoCode == "M") {
-            ddlSealDepartment.Items.Clear();
-            ddlSealDepartment.Items.Add(new ListItem("敏盛", "敏盛"));
-            ddlSealDepartment.SelectedValue = "敏盛";
-            hidSealDepartmentName.Text = "敏盛";
+            ddlSealDepartmentName.Items.Clear();
+            ddlSealDepartmentName.Items.Add(new ListItem("敏盛", "敏盛"));
+            ddlSealDepartmentName.SelectedValue = "敏盛";
+            hidSealDepartment.Text = "敏盛";
             //ddlSealDepartment.Enabled = false;
         }
         else
         {
             //承辦刻印單位
-            ddlSealDepartment.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-            ddlSealDepartment.SelectedIndex = 0;
+            ddlSealDepartmentName.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+            ddlSealDepartmentName.SelectedIndex = 0;
         }
 
 
@@ -174,7 +178,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105014"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105020"></script>
 
 </head>
 <body>
@@ -244,9 +248,9 @@
                             </div>
                         <%--取用R2表--%>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlSealDepartment" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="Department">
+                                <aspxform:XDropDownList ID="ddlSealDepartmentName" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="Department">
                             </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidSealDepartment" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder" id="OldKeeper_div" style="display: none;">
@@ -618,8 +622,8 @@
                         <div class="row TBborder">
                         <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原保管人")%></div>
                         <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel>
-                        </div>
+                            <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel> 
+                        </div> <%--OldKeeperName--%>
                     </div>
                         <div class="row TBborder">
                         <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原盤點人")%></div>
@@ -888,7 +892,7 @@
                             </div>
                         <div class="not007" id="DesignRemar3" >
                             <aspxform:XTextBox ID="XTextBox1" runat="server" ForeColor="Black" BorderColor="#DCDCDC" CssClass="s9lh14ls1 w-100" Font-Underline="False"
-                                                    Height="63px"  BorderWidth="2px"></aspxform:XTextBox>
+                                        Enabled="false" Height="63px"  BorderWidth="2px"></aspxform:XTextBox>
                             </div>
                         <br/>
 

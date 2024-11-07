@@ -67,8 +67,57 @@ function applyDoTransaction(data) {
     else {
         TOPCO.setFormValue('FRM023', 'multiCustodians', 'N');
     }
+    //寫入承辦刻印單位的負責人從r2表由部門取得工號(流程使用)    
+    var InChargePersonNoVal = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetInChargePersonNo&DepartmentID=' + frm023['SealDepartment']);
+    if (InChargePersonNoVal.InChargePersonNo != "") {
+        TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
+    }
 
     
+
+    //申請原因若選擇[重製]、[註銷申請]原保管人可提供選擇並塞入欄位顯示，需在送單塞入db欄位(txtK01=>OldAsno_Ex)
+    var txtK01 = $('#txtK01 input').val();
+    var txtK02 = $('#txtK02 input').val();
+    var txtK03 = $('#txtK03 input').val();
+    var txtK04 = $('#txtK04 input').val();
+    var txtK05 = $('#txtK05 input').val();
+    var lblOldAsno_Ex = $('#lblOldAsno_Ex').text();
+    var lblOldAsDesc_Ex = $('#lblOldAsDesc_Ex').text();
+    var lblOldMemo_Ex = $('#lblOldMemo_Ex').text();
+    var lblOldKeepUser_Ex = $('#lblOldKeepUser_Ex').text();
+    var lblOldErpEmpno_Ex = $('#lblOldErpEmpno_Ex').text();
+    if (txtK01 == "") {
+        TOPCO.setFormValue('FRM023', 'OldAsno_Ex', lblOldAsno_Ex);
+        TOPCO.setFormValue('FRM023', 'OldAsDesc_Ex', lblOldAsDesc_Ex);
+        TOPCO.setFormValue('FRM023', 'OldMemo_Ex', lblOldMemo_Ex);
+        TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', lblOldKeepUser_Ex);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', lblOldErpEmpno_Ex);
+    } else {
+        TOPCO.setFormValue('FRM023', 'OldAsno_Ex', txtK01);
+        TOPCO.setFormValue('FRM023', 'OldAsDesc_Ex', txtK02);
+        TOPCO.setFormValue('FRM023', 'OldMemo_Ex', txtK03);
+        TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', txtK04);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', txtK05);
+    }
+    //參考
+    //// 用陣列收集 txtK 和 lblOld 值的 ID
+    //var txtFields = ['#txtK01 input', '#txtK02 input', '#txtK03 input', '#txtK04 input', '#txtK05 input'];
+    //var lblFields = ['#lblOldAsno_Ex', '#lblOldAsDesc_Ex', '#lblOldMemo_Ex', '#lblOldKeepUser_Ex', '#lblOldErpEmpno_Ex'];
+    //var formFields = ['OldAsno_Ex', 'OldAsDesc_Ex', 'OldMemo_Ex', 'OldKeepUser_Ex', 'OldErpEmpno_Ex'];
+
+    //// 檢查 txtK01 是否為空
+    //var isTxtEmpty = $(txtFields[0]).val() === "";
+
+    //// 使用循環設置值
+    //txtFields.forEach(function (selector, index) {
+    //    var value = isTxtEmpty ? $(lblFields[index]).text() : $(selector).val();
+    //    TOPCO.setFormValue('FRM023', formFields[index], value);
+    //});
+
+
+
+   
+
     //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
     //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
     //TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
@@ -291,7 +340,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             var inputSealUsageName = document.getElementById('ext-element-31');
             inputSealUsageName.value = '註銷';
 
-            //document.getElementById('ddlSealDepartment').value = "行政（台北）";//無效
+            //document.getElementById('ddlSealDepartmentName').value = "行政（台北）";//無效
             //var selectElement21 = document.getElementById('ext-element-21');
             //selectElement21.value = "註銷";
             //document.getElementById('ext-element-30').value = "註銷";
@@ -300,11 +349,11 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             //var ddlOldSealUsage = $('#<%= ddlOldSealUsage.ClientID %>');
 
 
-            $('#ddlSealDepartment input').attr('disabled', true);
+            $('#ddlSealDepartmentName input').attr('disabled', true);
 
 
             // 讓 select 保持 disabled（不可選擇）
-            document.getElementById("ddlSealDepartment").disabled = true;
+            document.getElementById("ddlSealDepartmentName").disabled = true;
             
             
         }
@@ -497,7 +546,7 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
     var selectedOption = $('#ddlApplySealType select option:selected');
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
-    document.getElementById("ddlSealDepartment").disabled = true;
+    document.getElementById("ddlSealDepartmentName").disabled = true;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
         if (sealType == "Control") {
@@ -536,7 +585,7 @@ function ApplyScriptFORMValueChange(val, e, target) {//申請原因
     var selectedOption = $('#ddlApplySealType select option:selected');
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
-    document.getElementById("ddlSealDepartment").disabled = true;
+    document.getElementById("ddlSealDepartmentName").disabled = true;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
         if (sealType == "Control") {
@@ -709,11 +758,11 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
 
-            //$('#ddlSealDepartment input').attr('disabled', true);
-            //$('#ddlSealDepartment select').val("行政（台北）");
+            //$('#ddlSealDepartmentName input').attr('disabled', true);
+            //$('#ddlSealDepartmentName select').val("行政（台北）");
 
             // 設定選項顯示為"行政（台北）"
-            //document.getElementById("ddlSealDepartment").value = "行政（台北）";//無效
+            //document.getElementById("ddlSealDepartmentName").value = "行政（台北）";//無效
             var selectElement = document.getElementById('ext-element-21');
             selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
             document.getElementById('ext-element-22').value = '1';
@@ -817,7 +866,7 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
     } else if (val === '') {
         document.getElementById('ddlApplySealType').value = "";
-        //$('#ddlSealDepartment input').attr('disabled', true);
+        //$('#ddlSealDepartmentName input').attr('disabled', true);
         //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
         document.getElementById('atcKeeper_txt_Text').value = '';
         document.getElementById('atcKeeper_txt_Value').value = '';
@@ -857,7 +906,7 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 
     } else if (val === '') {
         document.getElementById('ddlApplySealType').value = "";
-        //$('#ddlSealDepartment input').attr('disabled', true);
+        //$('#ddlSealDepartmentName input').attr('disabled', true);
 
         //印鑑類別為空時清空保管人承辦刻印單位可供選擇
         document.getElementById('atcKeeper_txt_Text').value = '';
@@ -1110,140 +1159,4 @@ function ddlOldSealTypeValueChange(val, e, target) {
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
-}
-
-
-
-function DocumentTypeIdValueChange(val, e, target) {//文件性質
-    var cocodeval = $('#hfCocode').val();
-    if (cocodeval === 'H' || cocodeval === 'H01') {
-
-    }
-    else {//預設公司*:顯示: 公函，儲存值: A，預設選取。
-
-        var selectElement = document.getElementById("ext-element-19");//無簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="B"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-function DocumentTypeIdValueProject(val, e, target) {//文件性質
-
-    var cocodeval = $('#hfCocode').val();
-    if (cocodeval === 'H' || cocodeval === 'H01') {
-
-    }
-    else {//預設公司*:顯示: 公函，儲存值: A，預設選取。
-
-        var selectElement = document.getElementById("ext-element-21");//有簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="B"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-
-function SealTypeIdValueChange(val, e, target) {//用印種類
-
-    var cocodeval = $('#hfCocode').val();
-    if (cocodeval === 'H' || cocodeval === 'H01') {//建越、建越台中顯示: 公文條戳，儲存值: 16，預設選取。
-
-        var selectElement = document.getElementById("ext-element-17");//無簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="9"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-    else {
-        var selectElement = document.getElementById("ext-element-17");//無簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="16"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-
-function SealTypeIdValueProject(val, e, target) {//用印種類
-    var cocodeval = $('#hfCocode').val();
-    if (cocodeval === 'H' || cocodeval === 'H01') {//建越、建越台中顯示: 公文條戳，儲存值: 16，預設選取。
-
-        var selectElement = document.getElementById("ext-element-19");//有簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="9"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-    else {
-        var selectElement = document.getElementById("ext-element-19");//有簽核類別抓取
-        // 找到要隐藏的<option>元素
-        var optionToHide = selectElement.querySelector('option[value="16"]');
-
-        // 将找到的<option>元素从<select>中移除
-        if (optionToHide) {
-            optionToHide.remove();
-        }
-    }
-
-    $(target).find('input').val($(target).parent().find('select option:selected').text());
-    return true;
-}
-function chkIsGroupProjectChange(val, e, target) {
-
-    // 將 val 值轉換為相應的字母
-    var convertedValue = (val === 1) ? 'Y' : 'N';
-
-    // 將轉換後的值設定給 input 元素
-    $(target).find('input').val(convertedValue);
-    return true;
-}
-function hidIsGroupProjectShow(val, e, target) {
-    var checkbox = $(target).find('input');
-
-    if (val === 'Y') {
-        checkbox.prop('checked', true);
-    } else {
-        checkbox.prop('checked', false);
-    }
-
-    return false;
-}
-function ApproveIsGroupProjectShow(val, e, target) {
-    debugger;
-    var checkbox = $(target).find('input');
-    var label = $(target).find('.yz-xform-field-label');
-
-    if (val === 'Y') {
-        checkbox.prop('checked', true);
-        //label.text('是');
-        label.text(valueText["yes"]);
-    } else {
-        checkbox.prop('checked', false);
-        //label.text('否');
-        label.text(valueText["no"]);
-    }
-
-    return false;
 }

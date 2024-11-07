@@ -245,6 +245,24 @@ public class eForm023 : YZServiceHandler
             sealNo = sealNo // 回傳取得的 SealNo 值
         };
     }
+    public object GetInChargePersonNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var departmentID = yz.GetString("DepartmentID");
+
+
+        // 從 FRM023_R1 取得 SealNo
+        string InChargePersonNoVal = _frmSrv.GetInChargePersonNo_R2(departmentID);
+
+        // 使用取得的 SealNo 和 cocode 檢查 FRM023_R3 中是否有符合的資料
+       // string existenceResult = _frmSrv.GetInChargePersonNo_R2(sealNo, cocode);
+
+        return new
+        {
+            success = true,
+            InChargePersonNo = InChargePersonNoVal // 回傳取得的 SealNo 值
+        };
+    }
     public object GetR1NewCompany(HttpContext context)
     {
         var yz = new YZRequest(context);
