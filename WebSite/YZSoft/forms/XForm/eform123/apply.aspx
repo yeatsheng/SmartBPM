@@ -420,8 +420,8 @@
                                 </table>
                             </div>
                             <div id="divH" runat="server" visible="false">
-                                <p class="ListText font-red">
-                                    <%=PageLangs.Get("eform123_J23_Exp1", "職類及發放標準")%>
+                                 <p class="ListText font-red">
+                                    <%=PageLangs.Get("eform123_A_Exp1", "1.推薦獎金發放額度與時程：")%>
                                 </p>
                                 <table class="font-red table-bordered">
                                     <tr>
@@ -498,6 +498,9 @@
                                         <td>10,000</td>
                                     </tr>
                                 </table>
+                                 <p class="ListText font-red">
+                                    <%=PageLangs.Get("eform123_A_Exp2", "2.推薦獎金以被推薦人到職時之職類及職等核計。")%>
+                                </p>
                             </div>
                         </div>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
