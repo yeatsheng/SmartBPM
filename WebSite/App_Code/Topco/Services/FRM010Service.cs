@@ -49,13 +49,15 @@ public class FRM010Service
             }
         }
 
-        DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
+        
+            DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
         if (BPRoleSeal.Rows.Count > 0)
         {
             SealID = BPRoleSeal.Rows[0]["MemberEmpNo"].ToString().Trim();
         }
-       
-        var LSID = formData.FRM010.LegalEmpNo;
+        
+        
+         var LSID = formData.FRM010.LegalEmpNo;
 
         if (string.IsNullOrEmpty(nextUser))
             return string.Empty;
@@ -63,15 +65,24 @@ public class FRM010Service
         // 將 nextUser 按照分號分割成清單
         List<string> userList = new List<string>(nextUser.Split(';'));
 
-        // 從原始清單中移除 LS、SealID 和 HRID（如果存在）
-        userList.Remove(SealID);
-        userList.Remove(LSID);
-        userList.Remove(HRID);
 
         // 將 LSID、SealID 和 HRID 插入到指定位置
-        userList.Insert(0, SealID);
-        userList.Insert(1, LSID);     
-        userList.Insert(2, HRID);
+        //先檢查並插入 HRID，接著是 LSID，最後是 SealID，SealID 會被最後插入到最前面，最終排列順序會是 SealID、LSID、HRID
+        if (userList.Contains(HRID))
+        {
+            userList.Remove(HRID);
+            userList.Insert(0, HRID);
+        }
+        if (userList.Contains(LSID))
+        {
+            userList.Remove(LSID);
+            userList.Insert(0, LSID);
+        }
+        if (userList.Contains(SealID))
+        {
+            userList.Remove(SealID);
+            userList.Insert(0, SealID);
+        }
 
         // 過濾掉空值，並將清單重新組合成字符串
         nextUser = string.Join(";", userList.Where(user => !string.IsNullOrEmpty(user)));
@@ -768,6 +779,18 @@ public class FRM010Service
                         SELECT         MemberEmpNo  FROM   APP_BPROLE
                         WHERE          (BPRoleID = 'HR_Assist1') AND (CoCode = 'T') 
                                      ", cocode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetCOSIGN(string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT     *    FROM   APP_EFORM_COSIGN
+                        WHERE          FormInstID  = '{0}'
+                                     ", FormInstID);
             return ee.ExecuteDataTable(sql);
         }
     }

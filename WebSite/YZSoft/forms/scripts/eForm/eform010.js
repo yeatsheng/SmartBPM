@@ -5,8 +5,9 @@
     TOPCO.showLoading();
     var coCode = YZSoft.LoginUser.CoCode;
     var frm010 = data['FormData']['FRM010'];
+    var APP_EFORM_COSIGN = data['FormData']['APP_EFORM_COSIGN'];
     var bpStation = $("#hidBpStation").val();
-    
+    debugger
     $.ajax({
         type: 'Post',
         url: '../../Handlers/eForm010.ashx?DateFormat=text&method=DoTransaction&cocode=' + coCode + '',
@@ -28,7 +29,43 @@
                 TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
                 TOPCO.setFormValue('FRM010', 'SignFinManager', data.SignFinManager);
-                
+                        
+                var tempCosign = TOPCO.tempData.FormData.APP_EFORM_COSIGN;
+                var DestinationUserB = data.DestinationUserB;
+                var Blength = DestinationUserB ? DestinationUserB.split(';').length : 0;
+
+              //  for (var i = 0; i < Blength; i++) {
+                    //let newData = {
+                    //    CosignUser: '03052',
+                    //    CosignUserName: '卓震生',
+                    //    RelationRowGuid: '',
+                    //    RowPrimaryKeys: ''
+                    //};
+             //   }
+
+                let newDataList = [
+                    {
+                        CosignUser: '03052',
+                        CosignUserName: '卓震生',
+                        RelationRowGuid: '0',
+                        RowPrimaryKeys: ''
+                    },
+                    {
+                        CosignUser: '02099',
+                        CosignUserName: '連偉伶',
+                        RelationRowGuid: '1',
+                        RowPrimaryKeys: ''
+                    },
+                    {
+                        CosignUser: '00578',
+                        CosignUserName: '陳玉玲',
+                        RelationRowGuid: '2',
+                        RowPrimaryKeys: ''
+                    }
+                ];
+                TOPCO.tempData.FormData.APP_EFORM_COSIGN = newDataList;
+                       
+            
             } catch (e) {
                 return false;
             }
@@ -1359,7 +1396,8 @@ function ReturnOriginalContractId(val, e, target) {
 }
 
 function linkContractCode(val, e, target) {
-
+    debugger
+    TOPCO.clearCosignUsers("")
     $('#divhidContractCode').hide();
     var ContractuseTimes = '';
     var tempData = $("#hfTempData").val();
