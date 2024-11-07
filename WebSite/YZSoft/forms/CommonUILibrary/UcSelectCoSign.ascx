@@ -31,8 +31,13 @@
             if (result != null) empnos = result.empnos.split(';');
         }
 
+        var destinationUserColName = '<%= AssignDestinationUserColName %>';
+        var destinationUsers = [];
+
+        if (agent.FormTables[2].Rows[0][destinationUserColName] != undefined) destinationUsers = agent.FormTables[2].Rows[0][destinationUserColName].split(';');
+
         for (var i = 0; i < empnos.length; i++) {
-            var empno = empnos[i];
+            var empno = empno = destinationUsers.length > 0 ? destinationUsers[i] : empnos[i];            
             var matchInfo = rows.filter(function (f) { return f['CosignUser'] == empno });
 
             if (matchInfo.length === 0) continue;
