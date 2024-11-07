@@ -89,7 +89,9 @@
         {
             divA.Visible = false;
             if (new List<string> { "J07", "J10", "J17" }.Any(x => cocode == x))
+            {
                 divJXX.Visible = true;
+            }
             if (new List<string> { "A01", "J18" }.Any(x => cocode == x))
                 divA01.Visible = true;
             if (new List<string> { "H", "H01" }.Any(x => cocode == x))
@@ -281,8 +283,7 @@
                             <h2 class="SubTitle"><%=PageLangs.Get("eform123_Desc", "注意事項")%>：
                             </h2>
                             <div id="divJXX" runat="server" visible="false">
-                                <p class="ListText font-red">
-                                    <%=PageLangs.Get("eform123_JXX_Exp1", "[計時人員工作時數滿480小時或滿960小時，每次固定1000], 核定事由非[計時人員或其他], 顯示[安永推薦獎金固定1000]")%>
+                                <p id="pJXXExp1" class="ListText font-red">
                                 </p>
                             </div>
                             <div id="divA01" runat="server" visible="false">
@@ -557,6 +558,8 @@
                 RecomTypeA3: '<%=PageLangs.Get("eform123_tableA_td5", "業務銷售")%>',
                 RecomTypeA4: '<%=PageLangs.Get("eform123_tableA_td8", "環工工程師")%>',
                 RecomTypeA5: '<%=PageLangs.Get("eform123_tableA_td9", "設備工程師")%>',
+                pJXXExp1: '<%=PageLangs.Get("eform123_pJXXExp1", "[安永推薦獎金固定1000]")%>',
+                pJXXExp1D: '<%=PageLangs.Get("eform123_pJXXExp1D", "[計時人員工作時數滿480小時或滿960小時，每次固定1000]")%>',
             };
         </script>
     </form>

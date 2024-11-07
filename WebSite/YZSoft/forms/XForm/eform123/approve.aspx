@@ -235,8 +235,7 @@
                             <h2 class="SubTitle"><%=PageLangs.Get("eform123_Desc", "注意事項")%>：
                             </h2>
                             <div id="divJXX" runat="server" visible="false">
-                                <p class="ListText font-red">
-                                    <%=PageLangs.Get("eform123_JXX_Exp1", "[計時人員工作時數滿480小時或滿960小時，每次固定1000], 核定事由非[計時人員或其他], 顯示[安永推薦獎金固定1000]")%>
+                                <p id="pJXXExp1" class="ListText font-red">
                                 </p>
                             </div>
                             <div id="divA01" runat="server" visible="false">
@@ -479,7 +478,10 @@
 		};
 		
 		TOPCO.FnsReady.push(function () {
-		
+            if (agent.FormTablesByName.FRM123.Rows[0]['RecomClass'] === 'D')
+                $('#pJXXExp1').text(validateMsg['pJXXExp1D']);
+            else
+                $('#pJXXExp1').text(validateMsg['pJXXExp1']);
         });
             TOPCO.FnAfterPost = function (data) {
                 //送件提交後事件    
@@ -492,6 +494,8 @@
             validateMsg = {
                 RecomAmtIsNaNValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmtIsNaN","推薦獎金需為數字！") %>',
                 RecomAmtErrorValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","請輸入推薦獎金！") %>',
+                pJXXExp1: '<%=PageLangs.Get("eform123_pJXXExp1", "[安永推薦獎金固定1000]")%>',
+                pJXXExp1D: '<%=PageLangs.Get("eform123_pJXXExp1D", "[計時人員工作時數滿480小時或滿960小時，每次固定1000]")%>',
             };
         </script>
     </form>

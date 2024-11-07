@@ -412,6 +412,10 @@ function RecomTypeValueChange(val, e, target) {
 }
 function RecomClassValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    if (val === 'D')
+        $('#pJXXExp1').text(validateMsg['pJXXExp1D']);
+    else
+        $('#pJXXExp1').text(validateMsg['pJXXExp1']);
     return true;
 }
 //XML字串轉JSON
