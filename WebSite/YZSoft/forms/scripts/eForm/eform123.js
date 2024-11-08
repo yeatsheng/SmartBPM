@@ -120,54 +120,34 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
         empno = newempno;
     }
     if (empno === undefined || empno === '') return;
-    TOPCO.showLoading();
     $('#hidNewCoCode input').val(cocode);
     GetHighEducation(empno);
-    $.ajax({
-        type: 'GET',
-        url: '../../Handlers/eForm123.ashx?method=getTSC&EmpNo=' + empno,
-        success: function (data) {
-            var result = parseXmlToJson(JSON.parse(data));
-            var coabbv = result['DirectDeptShortName'];
-            var deptname = result['DepartmentShortName'];
-            var position = result['PositionName'];
-            var leader = result['DirectorCode'];
-            var leadername = result['DirectorCnName'];
-            var dclass = result['Grade'];
-            var hiredate = formatInputDate(new Date(result['Date']));
-            var soprole = result['sop_role'];
-            $('#lblNewCoCodeName span').text(coabbv);
-            $('#lblNewDeptName span').text(deptname);
-            $('#lblNewDutyName span').text(position);
-            $('#hidNewLeaderNo input').val(leader);
-            $('#lblNewLeaderName span').text(leadername);
-            $('#lblNewDClass span').text(dclass);
-            $('#lblNewHireDate span').text(hiredate);
-            GetRecomType(cocode, soprole);
-            TOPCO.showLoading(false);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });    
+    var data = TOPCO.ajax('../../Handlers/eForm123.ashx?method=getTSC&EmpNo=' + empno);
+    var result = data[0]['string'][1]['diffgr:diffgram']['NewDataSet']['EmployeeData'];
+    var coabbv = result['DirectDeptShortName'];
+    var deptname = result['DepartmentShortName'];
+    var position = result['PositionName'];
+    var leader = result['DirectorCode'];
+    var leadername = result['DirectorCnName'];
+    var dclass = result['Grade'];
+    var hiredate = formatInputDate(new Date(result['Date']));
+    var soprole = result['sop_role'];
+    $('#lblNewCoCodeName span').text(coabbv);
+    $('#lblNewDeptName span').text(deptname);
+    $('#lblNewDutyName span').text(position);
+    $('#hidNewLeaderNo input').val(leader);
+    $('#lblNewLeaderName span').text(leadername);
+    $('#lblNewDClass span').text(dclass);
+    $('#lblNewHireDate span').text(hiredate);
+    GetRecomType(cocode, soprole);
 }
 function GetHighEducation(empno) {
-    $.ajax({
-        type: 'GET',
-        url: '../../Handlers/eForm123.ashx?method=getHighEducation&EmpNo=' + empno,
-        success: function (data) {
-            var result = parseXmlToJson(JSON.parse(data));
-            var education = result['Education'];
-            var educationschool = result['EducationSchool'];
-            var major = result['Major'];
-            $('#lblNewEduName span').text('(' + education + ') ' + educationschool + ' ' + major);
-        },
-        error: function (jqXHR, textStatus, errorThrown) {
-            TOPCO.showLoading(false);
-            alert(queryFormError);
-        }
-    });
+    var data = TOPCO.ajax('../../Handlers/eForm123.ashx?method=getHighEducation&EmpNo=' + empno);
+    var result = data[0]['string'][1]['Result'];
+    var education = result['Education'];
+    var educationschool = result['EducationSchool'];
+    var major = result['Major'];
+    $('#lblNewEduName span').text('(' + education + ') ' + educationschool + ' ' + major);
 }
 function GetRecomType(cocode, soprole) {
     $('#ddlRecomType select').empty();
@@ -419,15 +399,15 @@ function RecomClassValueChange(val, e, target) {
     return true;
 }
 //XML字串轉JSON
-function parseXmlToJson(xml) {
-    var json = {};
-    for (var res of xml.matchAll(/(?:<(\w*)(?:\s[^>]*)*>)((?:(?!<\1).)*)(?:<\/\1>)|<(\w*)(?:\s*)*\/>/gm)) {
-        var key = res[1] || res[3];
-        var value = res[2] && parseXmlToJson(res[2]);
-        json[key] = ((value && Object.keys(value).length) ? value : res[2]) || null;
-    }
-    return json;
-}
+//function parseXmlToJson(xml) {
+//    var json = {};
+//    for (var res of xml.matchAll(/(?:<(\w*)(?:\s[^>]*)*>)((?:(?!<\1).)*)(?:<\/\1>)|<(\w*)(?:\s*)*\/>/gm)) {
+//        var key = res[1] || res[3];
+//        var value = res[2] && parseXmlToJson(res[2]);
+//        json[key] = ((value && Object.keys(value).length) ? value : res[2]) || null;
+//    }
+//    return json;
+//}
 //格式化日期字串為yyyy/MM/dd
 function formatInputDate(date) {
     var year = date.getFullYear();
@@ -443,13 +423,16 @@ function numberComma(num) {
 
 function FinishHandle() {
     var type = false;
+    var Proj_Name = 'FRM123';
     try {
         var data = TOPCO.ajax('../../Handlers/eForm123.ashx?method=FinishHandle');
         if (data === null) return false;//其他錯誤回傳null
-        var result = data.result;
+        var result = JSON.parse(data['result'])[0]['string'][0];
         if (result === "Y") type = true;
+        else TOPCO.log(TOPCO.LogLevel.Information, JSON.parse(data['result'])[0]['string'][1]);
     } catch (e) {
-        type = false;
+        var msg = Proj_Name + ':' + 'FinishHandle' + ':' + e.toString();
+        TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
     return type;
 }

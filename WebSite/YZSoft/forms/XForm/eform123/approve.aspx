@@ -107,7 +107,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform123.js"></script>
+    <script src="../../scripts/eForm/eform123.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -496,6 +496,7 @@
                 RecomAmtErrorValue: '<%= PageLangs.Get("eform123_validate_txtRecomAmt","請輸入推薦獎金！") %>',
                 pJXXExp1: '<%=PageLangs.Get("eform123_pJXXExp1", "[安永推薦獎金固定1000]")%>',
                 pJXXExp1D: '<%=PageLangs.Get("eform123_pJXXExp1D", "[計時人員工作時數滿480小時或滿960小時，每次固定1000]")%>',
+                FinishError1Value: '<%= PageLangs.Get("eform215_validate_FinishError1Value", "寫入HRM失敗！") %>',
             };
         </script>
     </form>
