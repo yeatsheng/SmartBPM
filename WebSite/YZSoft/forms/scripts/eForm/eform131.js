@@ -483,14 +483,28 @@ function FormIDValueChange(val, e, target) {
 
         var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=GetClassData', ClassDataInfo);
         if (resultData.length > 0) {
-            $("lblClassAttribute span").val(validateMsg['ClassAttribute1Value']);
-            if (resultData[0]['ClassAttribute'].toString() == "2") {
-                $("lblClassAttribute span").val(validateMsg['ClassAttribute2Value']);
+            $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute1Value'];
+            if (resultData[0]['ClassAttribute'].toString() == "1") {
+                $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
             }
-            $("lblClassType span").val(resultData[0]['ClassType'].toString());
-            $("lblClassName span").val(resultData[0]['ClassName'].toString());
-            $("hidTotalEmpno inpu").val(resultData[0]['TotalEmpno'].toString());
-            $("lblTempTotalEmpno span").val(resultData[0]['TotalEmpno'].toString()+" " + validateMsg['NumberOfPeopleValue']);
+            $("#lblClassType span")[0].innerText=resultData[0]['ClassType'].toString();
+            $("#lblClassName span")[0].innerText=resultData[0]['ClassName'].toString();
+            $("#hidTotalEmpno input").val(resultData[0]['TotalEmpno'].toString());
+            $("#lblTempTotalEmpno span")[0].innerText = resultData[0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
+            $("#txtTeacher input").val(resultData[0]['Teacher'].toString());
+            $("#txtUnit input").val(resultData[0]['Unit'].toString());
+            if (resultData[0]['Area'].toString() == "1") {
+                $("#rdoArea1").prop('checked', true);
+            }
+            else if (resultData[0]['Area'].toString() == "2") {
+                $("#rdoArea2").prop('checked', true);
+            }
+            $("#txtAreaDesc input").val(resultData[0]['AreaDesc'].toString());
+            $("#txtClassAmt input").val(resultData[0]['ClassAmt'].toString());
+            $("#lblSubsidy span")[0].innerText = resultData[0]['Subsidy'].toString();
+            $("#txtClassTime input").val(resultData[0]['ClassTime'].toString());
+            $("#txtQuitScript textarea").val(resultData[0]['QuitScript'].toString());
+            $("#lblScore span")[0].innerText = calScore(resultData[0]['ClassTime'].toString());
         }
        
     }
@@ -504,4 +518,24 @@ function FormNameValueChange(val, e, target) {
 }
 function FormUrlValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').attr('FormUrl');
+}
+function calScore(totalHours) {
+    let quotient = Math.floor(totalHours/3);//商數
+    let remainder = totalHours % 3;//餘數
+
+    //計算學分
+    let credits;
+    if (quotient < 6 && remainder < 1) {
+        credits = numeral(numeral(totalHours).divide(3)).format('0');
+    } else if (quotient < 6 && remainder >= 1 && remainder < 3) {
+        credits = numeral(numeral(numeral(totalHours).divide(3)).format('0')).add(0.5).value();
+    } else {
+        credits = 0;
+    }
+    if (numeral(credits).value() == '0') {
+        return 0;
+    }
+    else {
+        return numeral(credits).format('0.0');
+    }
 }
