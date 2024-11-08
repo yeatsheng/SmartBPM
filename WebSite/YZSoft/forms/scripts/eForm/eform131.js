@@ -478,17 +478,21 @@ function FormIDValueChange(val, e, target) {
     if (formid != '') {
         var ClassDataInfo = {
             cocode: $("#uceFormHeader_hidCoCode input").val(),
-            formid: formid,
+            formid: formid
         };
 
         var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=GetClassData', ClassDataInfo);
-        for (let i = 0; i < resultData.length; i++) {
-            var text = resultData[i]['ClassAttribute'];
-            //grid.Blocks[i].Eles[1].setValue(resultData[i]['ProductNo']);
-            //grid.Blocks[i].Eles[2].setValue(resultData[i]['ProductName']);
-            //grid.Blocks[i].Eles[3].setValue(resultData[i]['ProductPrice']);
-            //grid.Blocks[i].Eles[6].setValue('0');
+        if (resultData.length > 0) {
+            $("lblClassAttribute span").val(validateMsg['ClassAttribute1Value']);
+            if (resultData[0]['ClassAttribute'].toString() == "2") {
+                $("lblClassAttribute span").val(validateMsg['ClassAttribute2Value']);
+            }
+            $("lblClassType span").val(resultData[0]['ClassType'].toString());
+            $("lblClassName span").val(resultData[0]['ClassName'].toString());
+            $("hidTotalEmpno inpu").val(resultData[0]['TotalEmpno'].toString());
+            $("lblTempTotalEmpno span").val(resultData[0]['TotalEmpno'].toString()+" " + validateMsg['NumberOfPeopleValue']);
         }
+       
     }
     
 

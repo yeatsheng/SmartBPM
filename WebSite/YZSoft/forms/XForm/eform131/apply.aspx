@@ -136,7 +136,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform131.js?2032643333223433"></script>
+    <script src="../../scripts/eForm/eform131.js?2032643333222423433"></script>
 </head>
 <body>
     <form runat="server">
@@ -446,7 +446,9 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+             ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
+             ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
+             NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
              EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
              NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","預計訓練費用需為數字！") %>",
              MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","預計訓練費金額超出上限！") %>",
@@ -454,14 +456,14 @@
              TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間晚於結束時間！") %>",
              NoClassNameValue: "<%= PageLangs.Get("eform130_NoClassName","課程名稱為必填！") %>",
              NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
-                NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","受訓地點為必填！") %>",
-                NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","受訓地點說明為必填！") %>",
-                NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
-                NoClassTimeValue: "<%= PageLangs.Get("eform130_NoClassTime","上課時間為必填！") %>",
-                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
-                NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
-                NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
-                NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
+             NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","受訓地點為必填！") %>",
+             NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","受訓地點說明為必填！") %>",
+             NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
+             NoClassTimeValue: "<%= PageLangs.Get("eform130_NoClassTime","上課時間為必填！") %>",
+             NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
+             NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
+             NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
+             NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
             };
         </script>
     </form>
