@@ -285,20 +285,28 @@ function ApproveShowUI() {
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
     $("input[name='rdoClassAttribute']").removeAttr("disabled");
+    if (bpStation == 'H') {
+        $("div[name='CaseH_After']").hide();
+    }
 
+    if ($("#hidClassAttribute input").val() == "0") {
+        $("#rdoClassAttribute1").prop('checked', true);
+    }
+    else if ($("#hidClassAttribute input").val() == "1") {
+        $("#rdoClassAttribute2").prop('checked', true);
+    }
     if (bpStation != 'G') {
-        $("#lblClassAttributeTitle").prev()[0].innerText = '';
-        $("#lblClassTypeTitle").prev()[0].innerText = '';
-        $("#lblQuitScriptTitle").prev()[0].innerText = '';
-        if ($("#hidClassAttribute input").val() == "0") {
-            $("#rdoClassAttribute1").prop('checked', true);
-        }
-        else if ($("#hidClassAttribute input").val() == "1") {
-            $("#rdoClassAttribute2").prop('checked', true);
-        }
+        $("#lblClassAttributeTitle").prev()[0].innerText = '';//移除*
+        $("#lblClassTypeTitle").prev()[0].innerText = '';//移除*
+        $("#lblQuitScriptTitle").prev()[0].innerText = '';//移除*       
         $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
         $("div[name ='CaseG']").addClass('d-none');
         $("div[name ='CaseOther']").removeClass('d-none');
+    }
+    else {
+        if ($("#hidClassType input").val() == '5') {
+            $("#hidClassTypeDesc").removeClass('d-none');
+        }
     }
     IsShowDeferNote();
 }

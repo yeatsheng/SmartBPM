@@ -124,7 +124,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20241107"></script>
+    <script src="../../scripts/eForm/eform130.js?20241108"></script>
 </head>
 <body>
     <form runat="server">
@@ -344,7 +344,7 @@
 
 
 
-                    <div class="row TBborder">
+                    <div class="row TBborder" name="CaseH_After">
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
                             <label id="lblClassAttributeTitle" runat="server" />
@@ -366,7 +366,7 @@
 
                         </div>
                     </div>
-                     <div class="row TBborder">
+                     <div class="row TBborder" name="CaseH_After">
                           <div class="col-2 Title bg-gray">
                               <span class="font-red">*</span>
                                <label id="lblClassTypeTitle" runat="server" />
@@ -380,7 +380,7 @@
                                <aspxform:XLabel ID="lblClassTypeDesc" runat="server"></aspxform:XLabel>  
                          </div>
                       </div>
-                      <div class="row TBborder">
+                      <div class="row TBborder" name="CaseH_After">
                          <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
                             <label id="lblQuitScriptTitle" runat="server" />
