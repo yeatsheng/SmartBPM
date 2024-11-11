@@ -98,7 +98,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform120.js?20240806005"></script>
+    <script src="../../scripts/eForm/eform120.js?20241108001"></script>
 
 </head>
 <body>
@@ -226,7 +226,7 @@
                                                     <td class="p-0 text-center align-middle" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblDocDate" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>
-                                                    <%--表單來源 2024 test--%>
+                                                    <%--表單來源--%>
                                                     <td class="p-0 text-center align-middle d-none" style="margin-top: -1px; border: 1px solid #b6b6b6 !important">
                                                         <aspxform:XLabel ID="lblFormSource" runat="server" CssClass="text-break"></aspxform:XLabel>
                                                     </td>

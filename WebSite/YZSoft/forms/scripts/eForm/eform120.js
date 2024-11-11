@@ -149,11 +149,9 @@ function validationD1(data) {
             if (msg != '') return msg;
         } else if ([''].some(value => $('#hidBpStation').val() == value) && moment($HireDate).isBefore($AssiHireDate)) {//員工{員工姓名(empname)}到職日不能比輔導員到職日早！
             msg += (validateMsg['HireDateError1Value'] + $EmpName + validateMsg['HireDateError2Value'] + '\n');
-            $($("div[id=lblItemDocSeq]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         } else if ([''].some(value => $('#hidBpStation').val() == value) && sumAssiAmount != checkAssiAmount) {//輔導員({輔導員姓名(assiempname)})的津貼不正確, 請修正！
             msg += (validateMsg['AssiEmpNameError1Value'] + $AssiEmpName + validateMsg['AssiEmpNameError2Value'] + '\n');
-            $($("div[id=lblItemDocSeq]")[i]).find('span').addClass('font-red');
             if (msg != '') return msg;
         }
     }
@@ -254,6 +252,8 @@ function FinishHandle(d, topcoData) {
             if (OKdataCount > 0 && NGdataCount == 0) type = true;
             if (NGdataCount > 0) {//顯示錯誤訊息
                 var NGList = data.filter(function (item) { return item.string[0] == 'N' }).map(function (item) { return item.string[1] + validateMsg['FinishError1Value'] })
+                var msg = Proj_Name + ':' + 'FinishHandle' + ':' + 'InsertHRM' + ':' + JSON.stringify(data);
+                TOPCO.log(TOPCO.LogLevel.Information, msg);
                 alert(NGList.join('\n'));
                 type = false;
             }
@@ -265,6 +265,8 @@ function FinishHandle(d, topcoData) {
             if (OKdataCount > 0 && NGdataCount == 0) type = true;
             if (NGdataCount > 0) {//顯示錯誤訊息
                 var NGList = data.filter(function (item) { return item.string[0] == 'N' }).map(function (item) { return item.string[1] + validateMsg['FinishError1Value'] })
+                var msg = Proj_Name + ':' + 'FinishHandle' + ':' +'InsertHRMByOther'+':'+JSON.stringify(data);
+                TOPCO.log(TOPCO.LogLevel.Information, msg);
                 alert(NGList.join('\n'));
                 type = false;
             }
@@ -362,7 +364,7 @@ function setValueDetail(type) {
     TOPCO.showLoading();
 
     var dbData = null;
-    dbData = TOPCO.ajax('../../Handlers/eForm120.ashx?method=GetAssiAmountData', ApplyPostData);
+    if (type == '') dbData = TOPCO.ajax('../../Handlers/eForm120.ashx?method=GetAssiAmountData', ApplyPostData);
     if (type == 'Draft') dbData = TOPCO.ajax('../../Handlers/eForm120.ashx?method=GetDraftAssiAmountData', DraftPostData);//暫存使用FRM120_D1重新彙整資料
     agent.findGridFromTableName('', 'FRM120_D1').clearBlocks();
 

@@ -206,7 +206,6 @@ public class FRM120Service
             });
 
 
-            Console.Write("");
             //排除輔導人員重複，與產生輔導人員輔導人數。
             var AssiQtySourceData = filterSourceData.GroupBy(item => new { item.AssiEmpNo, item.EmpNo })  // 依據輔導人與員工GroupBy
                                         .Select(group => group.First())
@@ -242,7 +241,6 @@ public class FRM120Service
                              AssiQty = assiQtyData.AssiQty,
                              AssiDeptNo = item.AssiDeptNo
                          }).ToList();
-            Console.WriteLine("@@");
 
 
         }
