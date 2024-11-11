@@ -17,55 +17,51 @@
     {
         var masterTable = "FRM131";
         var d1Table = "FRM131_D1";
-        var formData = GetFormData<Form131Data>();
+
         var srv = new FRM131Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform131_FormName", "集體教育訓練報告書");
-        Area1Text.InnerText = PageLangs.Get("eform130_Area1", "國內");
-        Area2Text.InnerText = PageLangs.Get("eform130_Area2", "國外");
+        lblTableTitle.InnerText = PageLangs.Get("eform131_ClassName", "教育訓練申請表");
+        lblClassAttributeTitle.InnerText = PageLangs.Get("eform131_ClassName", "訓練屬性");
+        lblClassTypeTitle.InnerText = PageLangs.Get("eform131_ClassName", "訓練類別");
+        lblClassNameTitle.InnerText = PageLangs.Get("eform131_ClassName", "課程名稱");
+        lblClassDateTitle.InnerText = PageLangs.Get("eform131_ClassDate", "上課日期");
+        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform131_TrainList", "實際受訓學員名單");
+        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform131_TotalEmpno", "受訓總人數");
+        lblTeacherTitle.InnerText = PageLangs.Get("eform131_Teacher", "講師姓名");
+        lblUnitTitle.InnerText = PageLangs.Get("eform131_Unit", "主辦單位");
+        lblAreaTitle.InnerText = PageLangs.Get("eform131_Area", "受訓地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform131_AreaDesc", "受訓地點說明");
+        lblClassAmtTitle.InnerText = PageLangs.Get("eform131_ClassAmt", "實際訓練總費用");
+        lblSubsidyTitle.InnerText = PageLangs.Get("eform131_Subsidy", "預計每人訓練費用");
+        lblClassTimeTitle.InnerText = PageLangs.Get("eform131_ClassNumber", "實際訓練時數");
+        lblScoreTitle.InnerText = PageLangs.Get("eform131_ClassNumber", "核定學分數");
+        lblQuitScriptTitle.InnerText = PageLangs.Get("eform131_QuitScript", "離職扣款說明");
 
-        lblTableTitle.InnerText = PageLangs.Get("eform130_ClassName", "教育訓練申請表");
-        lblClassAttributeTitle.InnerText = PageLangs.Get("eform130_ClassName", "訓練屬性");
-        lblClassTypeTitle.InnerText = PageLangs.Get("eform130_ClassName", "訓練類別");
-        lblClassNameTitle.InnerText = PageLangs.Get("eform130_ClassName", "課程名稱");
-        lblClassDateTitle.InnerText = PageLangs.Get("eform130_ClassDate", "上課日期");
-        lblClassEmpnoTitle.InnerText = PageLangs.Get("eform130_TrainList", "實際受訓學員名單");
-        lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform130_TotalEmpno", "受訓總人數");
-        lblTeacherTitle.InnerText = PageLangs.Get("eform130_Teacher", "講師姓名");
-        lblUnitTitle.InnerText = PageLangs.Get("eform130_Unit", "主辦單位");
-        lblAreaTitle.InnerText = PageLangs.Get("eform130_Area", "受訓地點");
-        lblAreaDescTitle.InnerText = PageLangs.Get("eform130_AreaDesc", "受訓地點說明");
-        lblClassAmtTitle.InnerText = PageLangs.Get("eform130_ClassAmt", "實際訓練總費用");
-        lblSubsidyTitle.InnerText = PageLangs.Get("eform130_Subsidy", "預計每人訓練費用");
-        lblClassTimeTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "實際訓練時數");
-        lblScoreTitle.InnerText = PageLangs.Get("eform130_ClassNumber", "核定學分數");
-        lblQuitScriptTitle.InnerText = PageLangs.Get("eform130_QuitScript", "離職扣款說明");
-        lblFormNote.InnerText= PageLangs.Get("eform130_To", "注意：請附加原集體教育訓練申請表，若無申請，請立即補申請");
-
-
-
-        lblTo.Text= PageLangs.Get("eform130_To", "至");
-        lblcocodeTitle.InnerText=PageLangs.Get("eform130_Cocode", "公司別");
-        lblempnoTitle.InnerText=PageLangs.Get("eform130_Empno", "員工編號");
-        lblempnamecTitle.InnerText=PageLangs.Get("eform130_Empname", "員工姓名");
-        lbldeptnoTitle.InnerText=PageLangs.Get("eform130_Deptno", "部門編號");
-        lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_Deptname", "部門名稱");
-        lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_Deptname", "受訓金額");
-
-        btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
-        lblEmpnoNote.InnerText = PageLangs.Get("eform130_TrainListNote", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
-
-        lblDeferNote.InnerText = PageLangs.Get("eform130_Note", "注意事項：");
-        lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.請點選課程名稱，由系統自動帶出課程資訊。");
-        lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.學分數由人資單位核定。");
-        lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.請檢附課程簽到表、課程講義、課程成效評估(測驗、報告或作業，擇一)。");
-        lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
-        lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
+        lblFormNote.InnerText= PageLangs.Get("eform131_To", "注意：請附加原集體教育訓練申請表，若無申請，請立即補申請");
+        lblTo.Text= PageLangs.Get("eform131_To", "至");
+        btnAdd.InnerText=PageLangs.Get("eform131_D1AddItem", "新增");
+        lblEmpnoNote.InnerText = PageLangs.Get("eform131_TrainListNote", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
+        lblcocodeTitle.InnerText=PageLangs.Get("eform131_Cocode", "公司別");
+        lblempnoTitle.InnerText=PageLangs.Get("eform131_Empno", "員工編號");
+        lblempnamecTitle.InnerText=PageLangs.Get("eform131_Empname", "員工姓名");
+        lbldeptnoTitle.InnerText=PageLangs.Get("eform131_Deptno", "部門編號");
+        lbldeptabbvTitle.InnerText=PageLangs.Get("eform131_Deptname", "部門名稱");
+        lblTrainAmtTitle.InnerText=PageLangs.Get("eform131_Deptname", "受訓金額");
+        Area1Text.InnerText = PageLangs.Get("eform131_Area1", "國內");
+        Area2Text.InnerText = PageLangs.Get("eform131_Area2", "國外");
+        lblDeferNote.InnerText = PageLangs.Get("eform131_Note", "注意事項：");
+        lblDeferNote1.InnerText = PageLangs.Get("eform131_DeferNote1", "1.請點選課程名稱，由系統自動帶出課程資訊。");
+        lblDeferNote2.InnerText = PageLangs.Get("eform131_DeferNote2", "2.學分數由人資單位核定。");
+        lblDeferNote3.InnerText = PageLangs.Get("eform131_DeferNote3", "3.請檢附課程簽到表、課程講義、課程成效評估(測驗、報告或作業，擇一)。");
+        lblDeferNote4.InnerText = PageLangs.Get("eform131_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
+        lblDeferNote5.InnerText = PageLangs.Get("eform131_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
 
         ddlForm.XDataBind = ddlForm.GetBPMBindingString(masterTable);
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
 
+        hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
@@ -85,6 +81,7 @@
         lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+        lblTrainAmt.XDataBind = lblTrainAmt.GetBPMBindingString(d1Table);
 
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
 
@@ -92,25 +89,7 @@
         hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
         hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
 
-        var Form = new List<FRM131_Form>().AsEnumerable();
-        if (formData != null)
-        {
-            Form = srv.GetForm(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        }
-        else
-        {
-            Form = srv.GetForm(LoginUser.CoCode, LoginUser.UserID);
-        }
-        ddlForm.Items.Add(new ListItem(PageLangs.Get(string.Format("eform131_ddlItem"), "請選擇"), ""));
-        ddlForm.Items.AddRange(Form.Select(item =>
-        {
-            var listItem = new ListItem(item.name.ToString(), item.value.ToString());
-            listItem.Attributes.Add("FormName", item.FormName.ToString());
-            listItem.Attributes.Add("FormUrl", item.FormUrl.ToString());
-            return listItem;
-        })
-        .ToArray());
-
+        FormBind(srv);
         UserBind(srv);
     }
     /// <summary>
@@ -121,7 +100,32 @@
         atcUserTemp.DataSource = srv.GetUser();
         atcUserTemp.DataBind();
     }
+     /// <summary>
+     /// 教育訓練申請表資料繫結
+     /// </summary>
+     private void FormBind(FRM131Service srv)
+     {
+        var formData = GetFormData<Form131Data>();
+        var Form = new List<FRM131_Form>().AsEnumerable();
+        var CocodeTemp = LoginUser.CoCode;
+        var EmpNoTemp = LoginUser.UserID;
+        if (formData != null)
+        {
+            CocodeTemp = formData.APP_EFORM_COMMON.Cocode;
+            EmpNoTemp = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        }
+        Form = srv.GetForm(CocodeTemp, EmpNoTemp);
 
+        ddlForm.Items.Add(new ListItem(PageLangs.Get(string.Format("eform131_ddlItem"), "請選擇"), ""));
+        ddlForm.Items.AddRange(Form.Select(item =>
+        {
+            var listItem = new ListItem(item.name.ToString(), item.value.ToString());
+            listItem.Attributes.Add("FormName", item.FormName.ToString());
+            listItem.Attributes.Add("FormUrl", item.FormUrl.ToString());
+            return listItem;
+        })
+        .ToArray());
+     }
 
 </script>
 <!DOCTYPE html>
@@ -173,7 +177,8 @@
                             <label id="lblClassAttributeTitle" runat="server"/> 
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblClassAttribute" runat="server"></aspxform:XLabel>       
+                            <aspxform:XLabel ID="lblClassAttribute" runat="server"></aspxform:XLabel>  
+                             <aspxform:XTextBox ID="hidClassAttribute" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -303,35 +308,7 @@
                              </div>
                               <div class="w-100">
                                   <table id="tableTemp" runat="server" class="table table-bordered">
-                                      <thead>
-                                          <tr class="text-center table-secondary">
-                                            
-                                              <td class="TBborder align-middle col-2">
-                                                  公司別
-
-                                              </td>
-                                              <td class="TBborder align-middle col-2">
-                                                  員工編號
-
-                                              </td>
-                                              <td class="TBborder align-middle col-2">
-                                                  員工姓名
-
-                                              </td>
-                                              <td class="TBborder align-middle col-2">
-                                                  部門編號
-
-                                              </td>
-                                              <td class="TBborder align-middle col-2">
-                                                 部門名稱
-
-                                              </td>
-                                               <td class="TBborder align-middle col-2">
-                                                受訓金額
-
-                                             </td>
-                                          </tr>
-                                      </thead>
+                                     
                                       <tbody>
                                           <tr class="bg-white text-center">                                                                                          
                                               <td class="align-middle TBborder col-2">

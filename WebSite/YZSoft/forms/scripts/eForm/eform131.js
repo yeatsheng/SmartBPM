@@ -313,52 +313,7 @@ function atcUserTempValueChange(e, row, text) {
         $($this).find('#hiddeptabbv input').val('');
     }
 }
-//附加新增人員至使用人員名單列表
-function addD1Row() {
-    var empno = $("#hidempno input").val();
-    if (empno != null) {
-        if ($("#tableD1 td:contains('" + empno + "')").length > 0) {
-            alert(validateMsg["EmpnoExistsValue"]);
-            return;
-        }     
-        var User = new Person({
-            cocode: $("#hidcocode input").val(),
-            empno: $("#hidempno input").val(),
-            empname: $("#hidempnamec input").val(),
-            deptno: $("#hiddeptno input").val(),
-            deptname: $("#hiddeptabbv input").val()
-        });
-        AddD1Data(User);
-        CalNumberOfPeople();//計算受訓總人數
-        calSubsidy();
-    }
-   
-}
-function delD1Row(obj) {
-    var grid = agent.findGridFromTableName('', 'FRM131_D1');
-    var index = parseInt($(obj).parent().parent().find('td span').first().html());
-    if (isNaN(index)) return;
-    grid.deleteBlocks(index - 1, 1);
-    CalNumberOfPeople();//計算受訓總人數
-    calSubsidy();
-}
-function AddD1Data(classData) {
-    var grid = agent.findGridFromTableName('', 'FRM131_D1');
-    grid.appendBlock(0);//增加一行明細
-    var count = grid.Blocks.length - 1;
 
-    var lblCocode = $("div[name=lblTrainCocode] span");
-    var lblEmpno = $("div[name=lblTrainEmpno] span");
-    var lblEmpname = $("div[name=lblTrainEmpname] span");
-    var lblDeptno = $("div[name=lblTrainDeptno] span");
-    var lblDeptname = $("div[name=lblTrainDeptname] span");
-
-    lblCocode[count].innerText = classData["cocode"];
-    lblEmpno[count].innerText = classData["empno"];
-    lblEmpname[count].innerText = classData["empname"];
-    lblDeptno[count].innerText = classData["deptno"];
-    lblDeptname[count].innerText = classData["deptname"];
-}
 function CalNumberOfPeople() {
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
@@ -389,7 +344,12 @@ function calSubsidy() {
     $("#lblSubsidy span")[0].innerText = '';
     if (!IsNullOrEmpty(ClassAmt) && count > 0) {
         var Total = numeral(ClassAmt).divide(count);
-        $("#lblSubsidy span")[0].innerText = Math.round(Total.value());
+        $("#lblSubsidy span")[0].innerText = numeral(Math.round(Total.value())).format('0,0');
+    }
+    for (var i = 0; i < count; i++) {
+       
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
+
     }
 }
 function IsNullOrEmpty(val) {
@@ -502,12 +462,14 @@ function FormIDValueChange(val, e, target) {
             }
             $("#txtAreaDesc input").val(resultData['Table1'][0]['AreaDesc'].toString());
             $("#txtClassAmt input").val(resultData['Table1'][0]['ClassAmt'].toString());
-            $("#lblSubsidy span")[0].innerText = resultData['Table1'][0]['Subsidy'].toString();
+            $("#lblSubsidy span")[0].innerText = numeral(resultData['Table1'][0]['Subsidy'].toString()).format('0,0');
             $("#txtClassTime input").val(resultData['Table1'][0]['ClassTime'].toString());
             $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
             $("#lblScore span")[0].innerText = calScore(resultData['Table1'][0]['ClassTime'].toString());
         }
         if (resultData['Table2'].length > 0) {
+            $('#tableTemp').find('tr').remove();//清除預設130D1資料
+            agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();//清除預設131D1資料
             for (var i = 0; i < resultData['Table2'].length; i++) {
                 var Aaron = new Person({
                     cocode: resultData['Table2'][i]['TrainCocode'].toString(),
@@ -552,6 +514,40 @@ function calScore(totalHours) {
         return numeral(credits).format('0.0');
     }
 }
+
+//附加新增人員至使用人員名單列表
+function addD1Row() {
+    var empno = $("#hidempno input").val();
+    var star = "";
+    if (empno != null) {
+        if ($("#tableD1 td:contains('" + empno + "')").length > 0) {
+            alert(validateMsg["EmpnoExistsValue"]);
+            return;
+        }
+        if (checkIfNewEntry($("#hidempno input").val())) {
+            star = "*";
+        }
+        var User = new Person({
+            cocode: $("#hidcocode input").val(),
+            empno: $("#hidempno input").val(),
+            empname: star+$("#hidempnamec input").val(),
+            deptno: $("#hiddeptno input").val(),
+            deptname: $("#hiddeptabbv input").val()
+        });
+        AddD1Data(User);
+        CalNumberOfPeople();//計算受訓總人數
+        calSubsidy();
+    }
+
+}
+function delD1Row(obj) {
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
+    var index = parseInt($(obj).parent().parent().find('td span').first().html());
+    if (isNaN(index)) return;
+    grid.deleteBlocks(index - 1, 1);
+    CalNumberOfPeople();//計算受訓總人數
+    calSubsidy();
+}
 function AddDetailsData(Aaron) {
     AddTempData(Aaron);
     AddD1Data(Aaron);
@@ -573,7 +569,7 @@ function AddD1Data(classData) {
     lblEmpname[count].innerText = classData["empname"];
     lblDeptno[count].innerText = classData["deptno"];
     lblDeptname[count].innerText = classData["deptname"];
-    lblAmt[count].innerText = classData["Amt"];
+    lblAmt[count].innerText = numeral(classData["Amt"]).format('0,0');
 }
 function AddTempData(classData) {
     var newRow = $('<tr></tr>');
@@ -584,4 +580,11 @@ function AddTempData(classData) {
     newRow.append('<td>' + classData["deptname"] + '</td>');
     newRow.append('<td>' + classData["Amt"] + '</td>');
     $('#tableTemp').append(newRow);
+}
+
+function checkIfNewEntry(empno) {
+   
+    return !$('#tableTemp tr').filter(function () {
+        return $(this).find('td').eq(1).text() === empno;
+    }).length;
 }
