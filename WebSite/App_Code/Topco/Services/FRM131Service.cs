@@ -309,6 +309,24 @@ public class FRM131Service
         }
         return dt;
     }
+
+    public DataTable GetClassEmpno(ClassData formData)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                FormId = formData.formid
+            };
+            var sql = string.Format(@"SELECT TrainCocode,TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname,TrainAmt
+                                    FROM [TOPCO_BPM].[dbo].[FRM130_D1]
+                                    where FormInstID=@FormId");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+
+        }
+        return dt;
+    }
 }
 
 

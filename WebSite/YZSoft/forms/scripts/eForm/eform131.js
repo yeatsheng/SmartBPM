@@ -5,6 +5,7 @@
         this.empname = data.empname;
         this.deptno = data.deptno;
         this.deptname = data.deptname;
+        this.Amt = data.Amt;
     }
 }
 function applyDoTransaction(data) {
@@ -482,31 +483,43 @@ function FormIDValueChange(val, e, target) {
         };
 
         var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=GetClassData', ClassDataInfo);
-        if (resultData.length > 0) {
+        if (resultData['Table1'].length > 0) {
             $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute1Value'];
-            if (resultData[0]['ClassAttribute'].toString() == "1") {
+            if (resultData['Table1'][0]['ClassAttribute'].toString() == "1") {
                 $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
             }
-            $("#lblClassType span")[0].innerText=resultData[0]['ClassType'].toString();
-            $("#lblClassName span")[0].innerText=resultData[0]['ClassName'].toString();
-            $("#hidTotalEmpno input").val(resultData[0]['TotalEmpno'].toString());
-            $("#lblTempTotalEmpno span")[0].innerText = resultData[0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
-            $("#txtTeacher input").val(resultData[0]['Teacher'].toString());
-            $("#txtUnit input").val(resultData[0]['Unit'].toString());
-            if (resultData[0]['Area'].toString() == "1") {
+            $("#lblClassType span")[0].innerText = resultData['Table1'][0]['ClassType'].toString();
+            $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
+            $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
+            $("#lblTempTotalEmpno span")[0].innerText = resultData['Table1'][0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
+            $("#txtTeacher input").val(resultData['Table1'][0]['Teacher'].toString());
+            $("#txtUnit input").val(resultData['Table1'][0]['Unit'].toString());
+            if (resultData['Table1'][0]['Area'].toString() == "1") {
                 $("#rdoArea1").prop('checked', true);
             }
-            else if (resultData[0]['Area'].toString() == "2") {
+            else if (resultData['Table1'][0]['Area'].toString() == "2") {
                 $("#rdoArea2").prop('checked', true);
             }
-            $("#txtAreaDesc input").val(resultData[0]['AreaDesc'].toString());
-            $("#txtClassAmt input").val(resultData[0]['ClassAmt'].toString());
-            $("#lblSubsidy span")[0].innerText = resultData[0]['Subsidy'].toString();
-            $("#txtClassTime input").val(resultData[0]['ClassTime'].toString());
-            $("#txtQuitScript textarea").val(resultData[0]['QuitScript'].toString());
-            $("#lblScore span")[0].innerText = calScore(resultData[0]['ClassTime'].toString());
+            $("#txtAreaDesc input").val(resultData['Table1'][0]['AreaDesc'].toString());
+            $("#txtClassAmt input").val(resultData['Table1'][0]['ClassAmt'].toString());
+            $("#lblSubsidy span")[0].innerText = resultData['Table1'][0]['Subsidy'].toString();
+            $("#txtClassTime input").val(resultData['Table1'][0]['ClassTime'].toString());
+            $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
+            $("#lblScore span")[0].innerText = calScore(resultData['Table1'][0]['ClassTime'].toString());
         }
-       
+        if (resultData['Table2'].length > 0) {
+            for (var i = 0; i < resultData['Table2'].length; i++) {
+                var Aaron = new Person({
+                    cocode: resultData['Table2'][i]['TrainCocode'].toString(),
+                    empno: resultData['Table2'][i]['TrainEmpno'].toString(),
+                    empname: resultData['Table2'][i]['TrainEmpname'].toString(),
+                    deptno: resultData['Table2'][i]['TrainDeptno'].toString(),
+                    deptname: resultData['Table2'][i]['TrainDeptname'].toString(),
+                    Amt: resultData['Table2'][i]['TrainAmt'].toString()
+                });
+                AddDetailsData(Aaron);
+            }
+        }
     }
     
 
@@ -538,4 +551,37 @@ function calScore(totalHours) {
     else {
         return numeral(credits).format('0.0');
     }
+}
+function AddDetailsData(Aaron) {
+    AddTempData(Aaron);
+    AddD1Data(Aaron);
+}
+function AddD1Data(classData) {
+    var grid = agent.findGridFromTableName('', 'FRM131_D1');
+    grid.appendBlock(0);//增加一行明細
+    var count = grid.Blocks.length - 1;
+
+    var lblCocode = $("div[name=lblTrainCocode] span");
+    var lblEmpno = $("div[name=lblTrainEmpno] span");
+    var lblEmpname = $("div[name=lblTrainEmpname] span");
+    var lblDeptno = $("div[name=lblTrainDeptno] span");
+    var lblDeptname = $("div[name=lblTrainDeptname] span");
+    var lblAmt = $("div[name=lblTrainAmt] span");
+
+    lblCocode[count].innerText = classData["cocode"];
+    lblEmpno[count].innerText = classData["empno"];
+    lblEmpname[count].innerText = classData["empname"];
+    lblDeptno[count].innerText = classData["deptno"];
+    lblDeptname[count].innerText = classData["deptname"];
+    lblAmt[count].innerText = classData["Amt"];
+}
+function AddTempData(classData) {
+    var newRow = $('<tr></tr>');
+    newRow.append('<td>' + classData["cocode"] + '</td>');
+    newRow.append('<td>' + classData["empno"] + '</td>');
+    newRow.append('<td>' + classData["empname"] + '</td>');
+    newRow.append('<td>' + classData["deptno"] + '</td>');
+    newRow.append('<td>' + classData["deptname"] + '</td>');
+    newRow.append('<td>' + classData["Amt"] + '</td>');
+    $('#tableTemp').append(newRow);
 }

@@ -49,6 +49,7 @@
         lblempnamecTitle.InnerText=PageLangs.Get("eform130_Empname", "員工姓名");
         lbldeptnoTitle.InnerText=PageLangs.Get("eform130_Deptno", "部門編號");
         lbldeptabbvTitle.InnerText=PageLangs.Get("eform130_Deptname", "部門名稱");
+        lblTrainAmtTitle.InnerText=PageLangs.Get("eform130_Deptname", "受訓金額");
 
         btnAdd.InnerText=PageLangs.Get("eform130_D1AddItem", "新增");
         lblEmpnoNote.InnerText = PageLangs.Get("eform130_TrainListNote", "可直接輸入員工編號或中英文姓名，並選擇使用人員");
@@ -137,7 +138,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?2032643333222422432333333233343433"></script>
+    <script src="../../scripts/eForm/eform131.js?203264333322224224322333333233343433"></script>
 </head>
 <body>
     <form runat="server">
@@ -235,27 +236,32 @@
                                      <thead>
                                          <tr class="text-center table-secondary">
                                              <td style="display: none"></td>
-                                             <td class="TBborder align-middle col-2" id="DelD1ItemTitle"></td>
-                                             <td class="TBborder align-middle col-2">
+                                             <td class="TBborder align-middle" id="DelD1ItemTitle"></td>
+                                             <td class="TBborder align-middle" style="width:14.2%">
                                                  <label id="lblcocodeTitle" runat="server" />
 
                                              </td>
-                                             <td class="TBborder align-middle col-2">
+                                             <td class="TBborder align-middle" style="width:14.2%">
                                                  <label id="lblempnoTitle" runat="server" />
 
                                              </td>
-                                             <td class="TBborder align-middle col-2">
+                                             <td class="TBborder align-middle" style="width:14.2%">
                                                  <label id="lblempnamecTitle" runat="server" />
 
                                              </td>
-                                             <td class="TBborder align-middle col-2">
+                                             <td class="TBborder align-middle" style="width:14.2%">
                                                  <label id="lbldeptnoTitle" runat="server" />
 
                                              </td>
-                                             <td class="TBborder align-middle col-2">
+                                             <td class="TBborder align-middle" style="width:14.2%">
                                                  <label id="lbldeptabbvTitle" runat="server" />
 
                                              </td>
+                                              <td class="TBborder align-middle" style="width:14.2%">
+                                                 <label id="lblTrainAmtTitle" runat="server" />
+
+                                             </td>
+
                                          </tr>
                                      </thead>
                                      <tbody>
@@ -263,28 +269,30 @@
                                              <td class="Tb-middle TBborder" style="display: none">
                                                  <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                              </td>
-                                             <td name="DelD1Item" class="align-middle TBborder col-2">
+                                             <td name="DelD1Item" class="align-middle TBborder">
                                                  <a name="DelD1Link" onclick="delD1Row(this);" style="cursor: pointer;">
                                                      <img src="../../images/eform/trash.gif" style="border-width: 0px;">
                                                  </a>
 
                                              </td>
-                                             <td class="align-middle TBborder col-2">
+                                             <td class="align-middle TBborder" style="width:14.2%">
                                                  <aspxform:XLabel ID="lblTrainCocode" name="lblTrainCocode" runat="server"></aspxform:XLabel>
                                              </td>
-                                             <td class="align-middle TBborder col-2">
+                                             <td class="align-middle TBborder" style="width:14.2%">
                                                  <aspxform:XLabel ID="lblTrainEmpno" name="lblTrainEmpno" runat="server"></aspxform:XLabel>
                                              </td>
-                                             <td class="align-middle TBborder col-2">
+                                             <td class="align-middle TBborder" style="width:14.2%">
                                                  <aspxform:XLabel ID="lblTrainEmpname" name="lblTrainEmpname" runat="server"></aspxform:XLabel>
                                              </td>
-                                             <td class="align-middle TBborder col-2">
+                                             <td class="align-middle TBborder" style="width:14.2%">
                                                  <aspxform:XLabel ID="lblTrainDeptno" name="lblTrainDeptno" runat="server"></aspxform:XLabel>
                                              </td>
-                                             <td class="align-middle TBborder col-2">
+                                             <td class="align-middle TBborder" style="width:14.2%">
                                                  <aspxform:XLabel ID="lblTrainDeptname" name="lblTrainDeptname" runat="server"></aspxform:XLabel>
                                              </td>
-
+                                              <td class="align-middle TBborder" style="width:14.2%">
+                                                 <aspxform:XLabel ID="lblTrainAmt" name="lblTrainAmt" runat="server"></aspxform:XLabel>
+                                             </td>
 
                                          </tr>
 
@@ -293,6 +301,64 @@
                                  </table>
 
                              </div>
+                              <div class="w-100">
+                                  <table id="tableTemp" runat="server" class="table table-bordered">
+                                      <thead>
+                                          <tr class="text-center table-secondary">
+                                            
+                                              <td class="TBborder align-middle col-2">
+                                                  公司別
+
+                                              </td>
+                                              <td class="TBborder align-middle col-2">
+                                                  員工編號
+
+                                              </td>
+                                              <td class="TBborder align-middle col-2">
+                                                  員工姓名
+
+                                              </td>
+                                              <td class="TBborder align-middle col-2">
+                                                  部門編號
+
+                                              </td>
+                                              <td class="TBborder align-middle col-2">
+                                                 部門名稱
+
+                                              </td>
+                                               <td class="TBborder align-middle col-2">
+                                                受訓金額
+
+                                             </td>
+                                          </tr>
+                                      </thead>
+                                      <tbody>
+                                          <tr class="bg-white text-center">                                                                                          
+                                              <td class="align-middle TBborder col-2">
+                                                   <label name="lblTrainCocodeTemp" runat="server"/>                                                  
+                                              </td>
+                                              <td class="align-middle TBborder col-2">
+                                                  <label name="lblTrainEmpnoTemp" runat="server"/>                                                  
+                                              </td>
+                                              <td class="align-middle TBborder col-2">
+                                                   <label name="lblTrainEmpnameTemp" runat="server"/>                                                  
+                                              </td>
+                                              <td class="align-middle TBborder col-2">
+                                                   <label name="lblTrainDeptnoTemp" runat="server"/> 
+                                              </td>
+                                              <td class="align-middle TBborder col-2">
+                                                   <label name="lblTrainDeptnameTemp" runat="server"/>                                                 
+                                              </td>
+                                               <td class="align-middle TBborder col-2">
+                                                  <label name="lblTrainAmtTemp" runat="server"/>                                                 
+                                             </td>
+                                          </tr>
+
+
+                                      </tbody>
+                                  </table>
+
+                              </div>
                          </div>
                      </div>
                                      

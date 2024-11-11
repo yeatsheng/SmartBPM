@@ -50,9 +50,14 @@ public class eForm131 : YZServiceHandler
      {
          var yzReq = new YZRequest(context);
          ClassData classdata = yzReq.GetFromPostData<ClassData>();
-         DataTable dt = new DataTable();
-         dt = _frmSrv.GetClassData(classdata);
-         return dt;
+         DataTable dt1 = new DataTable();
+         DataTable dt2 = new DataTable();
+         dt1 = _frmSrv.GetClassData(classdata);
+         dt2 = _frmSrv.GetClassEmpno(classdata);
+         DataSet dataSet = new DataSet();
+         dataSet.Tables.Add(dt1);
+         dataSet.Tables.Add(dt2);
+         return dataSet;
      }
     public object FinishHandle(HttpContext context)
     {
