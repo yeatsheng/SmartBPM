@@ -36,8 +36,9 @@ public class FRM123Service
     /// <summary>
     /// 取得用人單位主管的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="cocode"></param>
+    /// <param name="deptno"></param>
+    /// <param name="empno"></param>
     /// <returns></returns> 
     public string GetAllUsersInStationC(string cocode,string deptno,string empno)
     {
@@ -49,7 +50,7 @@ public class FRM123Service
     /// <summary>
     /// 取得會簽人員的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
+    /// <param name="cosigns"></param>
     /// <returns></returns>
     public string GetAllUsersInStationG(List<APP_EFORM_COSIGN> cosigns)
     {
