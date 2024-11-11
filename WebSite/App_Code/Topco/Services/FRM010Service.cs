@@ -55,9 +55,9 @@ public class FRM010Service
         {
             SealID = BPRoleSeal.Rows[0]["MemberEmpNo"].ToString().Trim();
         }
-        
-        
+
          var LSID = formData.FRM010.LegalEmpNo;
+         var SalesmanEmpNo = formData.FRM010.SalesmanEmpNo;
 
         if (string.IsNullOrEmpty(nextUser))
             return string.Empty;
@@ -67,11 +67,16 @@ public class FRM010Service
 
 
         // 將 LSID、SealID 和 HRID 插入到指定位置
-        //先檢查並插入 HRID，接著是 LSID，最後是 SealID，SealID 會被最後插入到最前面，最終排列順序會是 SealID、LSID、HRID
+        //先檢查並插入 HRID，接著是SalesmanEmpNo、 LSID，最後是 SealID，SealID 會被最後插入到最前面，最終排列順序會是 SealID、LSID、SalesmanEmpNo、HRID
         if (userList.Contains(HRID))
         {
             userList.Remove(HRID);
             userList.Insert(0, HRID);
+        }
+        if (userList.Contains(SalesmanEmpNo))
+        {
+            userList.Remove(SalesmanEmpNo);
+            userList.Insert(0, SalesmanEmpNo);
         }
         if (userList.Contains(LSID))
         {
