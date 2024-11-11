@@ -20,15 +20,16 @@ public class FRM212Service
         _procSrv = new ProcessService();
     }
     /// <summary>
-    /// 取得階層主管的簽核資訊
+    /// 取得核決層級的簽核資訊
     /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
+    /// <param name="cocode"></param>
+    /// <param name="empno"></param>
+    /// <param name="deptno"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form006Data formData)
+    public string GetAllUsersInStationC(string cocode,string empno,string deptno)
     {
-        var bpChainId = "supers-6";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var bpChainId = "supers-3";
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     } 
