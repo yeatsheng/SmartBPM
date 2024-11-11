@@ -89,6 +89,7 @@
         lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+        lblTrainAmt.XDataBind = lblTrainAmt.GetBPMBindingString(d1Table);
 
         ddlClassType.Items.Add(new ListItem("", ""));
         ddlClassType.Items.Add(new ListItem(PageLangs.Get(string.Format("eform130_Short"), "一般短期外訓"), "1"));
@@ -124,7 +125,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20241108"></script>
+    <script src="../../scripts/eForm/eform130.js?20241111"></script>
 </head>
 <body>
     <form runat="server">

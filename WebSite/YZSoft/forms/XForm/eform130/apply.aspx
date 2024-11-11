@@ -73,6 +73,7 @@
         lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+        lblTrainAmt.XDataBind = lblTrainAmt.GetBPMBindingString(d1Table);
 
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
         hidClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
@@ -116,7 +117,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
      <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20241108"></script>
+    <script src="../../scripts/eForm/eform130.js?20241111"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -297,6 +298,9 @@
                                                   <label id="lbldeptabbvTitle" runat="server"/> 
                                                
                                             </td>
+                                              <td style="display:none">
+                
+                                              </td>
                                          </tr>
                                      </thead>
                                       <tbody>
@@ -325,7 +329,9 @@
                                              <td class="align-middle TBborder col-2">
                                                  <aspxform:XLabel ID="lblTrainDeptname" name="lblTrainDeptname" runat="server"></aspxform:XLabel>
                                              </td>
-
+                                               <td class="align-middle TBborder col-2" style="display:none">
+                                                  <aspxform:XLabel ID="lblTrainAmt" name="lblTrainAmt" runat="server"></aspxform:XLabel>
+                                              </td>
                                             
                                          </tr>
 

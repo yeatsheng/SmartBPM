@@ -7,9 +7,10 @@
         this.deptname = data.deptname;
     }
 }
-function applyDoTransaction(data) {
+function applyDoTransaction(data) {   
     TimeUpdate(data);
     AreaRadioUpdate(data);
+    TrainAmtUpdate(data);
 
     if (!validation(data)) return false;
     TOPCO.tempData = data;
@@ -280,7 +281,7 @@ function ApproveShowUI() {
 
     var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
     for (var i = 0; i < d1length; i++) {
-        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0'); ;
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0');
     }
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
@@ -392,12 +393,14 @@ function AddD1Data(classData) {
     var lblEmpname = $("div[name=lblTrainEmpname] span");
     var lblDeptno = $("div[name=lblTrainDeptno] span");
     var lblDeptname = $("div[name=lblTrainDeptname] span");
+    var lblTrainAmt = $("div[name=lblTrainAmt] span");
 
     lblCocode[count].innerText = classData["cocode"];
     lblEmpno[count].innerText = classData["empno"];
     lblEmpname[count].innerText = classData["empname"];
     lblDeptno[count].innerText = classData["deptno"];
     lblDeptname[count].innerText = classData["deptname"];
+    lblTrainAmt[count].innerText = '';
 }
 function CalNumberOfPeople() {
     var grid = agent.findGridFromTableName('', 'FRM130_D1');
@@ -452,6 +455,12 @@ function ClassAttributeRadioUpdate(data) {
     if ($("#rdoClassAttribute2").prop("checked")) {
         data.FormData.FRM130.ClassAttribute = '1';
     }
+}
+function TrainAmtUpdate(data) {
+    var count = data.FormData.FRM130_D1.length;
+    for (var i = 0; i < count; i++) {
+        data.FormData.FRM130_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
+    }    
 }
 function ClassAmtUpdate(data) {
     data.FormData.FRM130.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
