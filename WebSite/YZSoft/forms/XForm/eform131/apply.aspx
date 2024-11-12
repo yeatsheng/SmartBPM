@@ -147,7 +147,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?203264333322224232423242332333333233343433"></script>
+    <script src="../../scripts/eForm/eform131.js?20326433332223333331233343433"></script>
 </head>
 <body>
     <form runat="server">
@@ -206,6 +206,7 @@
                      </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
                               <label id="lblClassDateTitle" runat="server"/> 
                            
                         </div>
@@ -498,7 +499,7 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","教育訓練申請表為必填！") %>",
+                NoTableValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","教育訓練申請表為必填！") %>",
                 ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
                 ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
                 NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",

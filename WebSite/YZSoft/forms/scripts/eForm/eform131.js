@@ -13,8 +13,9 @@ function applyDoTransaction(data) {
     TrainAmtUpdate(data);
     AreaRadioUpdate(data);
 
-    return false;
+
     if (!validation(data)) return false;
+
     TOPCO.tempData = data;
     var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=DoTransaction', data['FormData']);
 
@@ -61,107 +62,94 @@ function FinishHandle(tempData) {
 }
 function validation(data) {
     var msg = '';
-    var frm130 = data['FormData']['FRM131'];
-    var ClassNameTitle = $("label[id=lblClassNameTitle]");
+    var frm131 = data['FormData']['FRM131'];
+    var TableTitle = $("label[id=lblTableTitle]");
+    var ClassDateTitle = $("label[id=lblClassDateTitle]")
+    var ClassEmpnoTitle = $("label[id=lblClassEmpnoTitle]");
+    var TeacherTitle = $("label[id=lblTeacherTitle]"); 
     var UnitTitle = $("label[id=lblUnitTitle]");
     var AreaTitle = $("label[id=lblAreaTitle]")
-    var AreaDescTitle = $("label[id=lblAreaDescTitle]");
-    var ClassDateTitle = $("label[id=lblClassDateTitle]")
-    var ClassTimeTitle = $("label[id=lblClassTimeTitle]");
-    var ClassTimeNumberTitle = $("label[id=lblClassTimeNumberTitle]");
-    var TeacherTitle = $("label[id=lblTeacherTitle]");
-    var ClassEmpnoTitle = $("label[id=lblClassEmpnoTitle]");
+    var AreaDescTitle = $("label[id=lblAreaDescTitle]");   
     var ClassAmtTitle = $("label[id=lblClassAmtTitle]");
-    ClassNameTitle.removeClass('font-red');
+    var ClassTimeTitle = $("label[id=lblClassTimeTitle]");
+    var QuitScriptTitle = $("label[id=lblQuitScriptTitle]");
+    TableTitle.removeClass('font-red');
+    ClassDateTitle.removeClass('font-red');
+    ClassEmpnoTitle.removeClass('font-red');
+    TeacherTitle.removeClass('font-red');
     UnitTitle.removeClass('font-red');
     AreaTitle.removeClass('font-red');
-    AreaDescTitle.removeClass('font-red');
-    ClassDateTitle.removeClass('font-red');
-    ClassTimeTitle.removeClass('font-red');
-    ClassTimeNumberTitle.removeClass('font-red');
-    TeacherTitle.removeClass('font-red');
-    ClassEmpnoTitle.removeClass('font-red');
+    AreaDescTitle.removeClass('font-red');  
     ClassAmtTitle.removeClass('font-red');
-
-    if (frm130['ClassName'] == '' || frm130['ClassName'].trim().length == 0) {
-        msg += validateMsg['NoClassNameValue'] + '\n';
-        ClassNameTitle.addClass('font-red');
+    ClassTimeTitle.removeClass('font-red');
+    QuitScriptTitle.removeClass('font-red');
+    if (frm131['FormName'] == '' || frm131['FormName'].trim().length == 0 || frm131['FormUrl'] == '' || frm131['FormUrl'].trim().length == 0) {
+        msg += validateMsg['NoTableValue'] + '\n';
+        TableTitle.addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
-    if (frm130['Unit'] == '' || frm130['Unit'].trim().length == 0) {
-        msg += validateMsg['NoUnitValue'] + '\n';
-        UnitTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm130['Area'] == '' || frm130['Area'].trim().length == 0) {
-        msg += validateMsg['NoAreaValue'] + '\n';
-        AreaTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm130['AreaDesc'] == '' || frm130['AreaDesc'].trim().length == 0) {
-        msg += validateMsg['NoAreaDescValue'] + '\n';
-        AreaDescTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm130['SClassDate'] == '' || frm130['SClassDate'].trim().length == 0 || frm130['EClassDate'] == '' || frm130['EClassDate'].trim().length == 0) {
+    if (frm131['SClassDate'] == '' || frm131['SClassDate'].trim().length == 0 || frm131['EClassDate'] == '' || frm131['EClassDate'].trim().length == 0) {
         msg += validateMsg['NoClassDateValue'] + '\n';
         ClassDateTitle.addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
-    var SClassDate = new Date(frm130['SClassDate']);
-    var EClassDate = new Date(frm130['EClassDate']);
+    var SClassDate = new Date(frm131['SClassDate']);
+    var EClassDate = new Date(frm131['EClassDate']);
     SClassDate.setHours(0, 0, 0, 0);
     EClassDate.setHours(0, 0, 0, 0);
-    if (Date.parse(frm130['SClassDate']).valueOf() > Date.parse(frm130['EClassDate']).valueOf()) {
+    if (Date.parse(frm131['SClassDate']).valueOf() > Date.parse(frm131['EClassDate']).valueOf()) {
         msg += validateMsg['DateLateValue'] + '\n';
         ClassDateTitle.addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
-    if (frm130['SClassTime'] == '' || frm130['SClassTime'].trim().length == 0 || frm130['EClassTime'] == '' || frm130['EClassTime'].trim().length == 0) {
-        msg += validateMsg['NoClassTimeValue'] + '\n';
-        ClassTimeTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (SClassDate.getTime() == EClassDate.getTime()) {//處理同一天不同時間的大小
-        let STimeArr = frm130['SClassTime'].split(':');
-        let ETimeArr = frm130['EClassTime'].split(':');
-        SClassDate.setHours(STimeArr[0], STimeArr[1], 0, 0);
-        EClassDate.setHours(ETimeArr[0], ETimeArr[1], 0, 0);
-        if (SClassDate.getTime() >= EClassDate.getTime()) {
-            msg += validateMsg['TimeLateValue'] + '\n';
-            ClassTimeTitle.addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-    }
-    if (frm130['ClassTime'] == '' || frm130['ClassTime'].trim().length == 0) {
-        msg += validateMsg['NoClassTimeNumberValue'] + '\n';
-        ClassTimeNumberTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm130['Teacher'] == '' || frm130['Teacher'].trim().length == 0) {
-        msg += validateMsg['NoTeacherValue'] + '\n';
-        TeacherTitle.addClass('font-red');
-        if (msg != '') alert(msg);
-        return false;
-    }
-    if (frm130['TotalEmpno'] == '' || frm130['TotalEmpno'] == '0' || frm130['TotalEmpno'].trim().length == 0) {
+    if (frm131['TotalEmpno'] == '' || frm131['TotalEmpno'] == '0' || frm131['TotalEmpno'].trim().length == 0) {
         msg += validateMsg['NoTotalEmpnoValue'] + '\n';
         ClassEmpnoTitle.addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
-    if (frm130['ClassAmt'] == '' || frm130['ClassAmt'].trim().length == 0) {
+    if (frm131['Teacher'] == '' || frm131['Teacher'].trim().length == 0) {
+        msg += validateMsg['NoTeacherValue'] + '\n';
+        TeacherTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['Unit'] == '' || frm131['Unit'].trim().length == 0) {
+        msg += validateMsg['NoUnitValue'] + '\n';
+        UnitTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['Area'] == '' || frm131['Area'].trim().length == 0) {
+        msg += validateMsg['NoAreaValue'] + '\n';
+        AreaTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['AreaDesc'] == '' || frm131['AreaDesc'].trim().length == 0) {
+        msg += validateMsg['NoAreaDescValue'] + '\n';
+        AreaDescTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['ClassAmt'] == '' || frm131['ClassAmt'].trim().length == 0) {
         msg += validateMsg['NoClassAmtValue'] + '\n';
         ClassAmtTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['ClassTime'] == '' || frm131['ClassTime'].trim().length == 0) {
+        msg += validateMsg['NoClassTimeNumberValue'] + '\n';
+        ClassTimeTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
+    if (frm131['QuitScript'] == '' || frm131['QuitScript'].trim().length == 0) {
+        msg += validateMsg['NoQuitScriptValue'] + '\n';
+        QuitScriptTitle.addClass('font-red');
         if (msg != '') alert(msg);
         return false;
     }
@@ -169,25 +157,25 @@ function validation(data) {
 }
 function validationApprove(data, bpStation) {
     var msg = '';
-    var frm130 = data['FormData']['FRM131'];
+    var frm131 = data['FormData']['FRM131'];
     $("label[id=lblClassAttributeTitle]").removeClass('font-red');
     $("label[id=lblClassTypeTitle]").removeClass('font-red');
     $("label[id=lblQuitScriptTitle]").removeClass('font-red');
 
     if (bpStation == "G") {
-        if (frm130['ClassAttribute'] == '' || frm130['ClassAttribute'].trim().length == 0) {
+        if (frm131['ClassAttribute'] == '' || frm131['ClassAttribute'].trim().length == 0) {
             msg += validateMsg['NoClassAttributeValue'] + '\n';
             $("label[id=lblClassAttributeTitle]").addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
-        if (frm130['ClassType'] == '' || frm130['ClassType'].trim().length == 0 || (frm130['ClassType'] == '5' && frm130['ClassTypeDesc'] == '' )) {
+        if (frm131['ClassType'] == '' || frm131['ClassType'].trim().length == 0 || (frm131['ClassType'] == '5' && frm131['ClassTypeDesc'] == '' )) {
             msg += validateMsg['NoClassTypeValue'] + '\n';
             $("label[id=lblClassTypeTitle]").addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
-        if (frm130['QuitScript'] == '' || frm130['QuitScript'].trim().length == 0) {
+        if (frm131['QuitScript'] == '' || frm131['QuitScript'].trim().length == 0) {
             msg += validateMsg['NoQuitScriptValue'] + '\n';
             $("label[id=lblQuitScriptTitle]").addClass('font-red');
             if (msg != '') alert(msg);

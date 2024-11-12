@@ -42,14 +42,14 @@ public class FRM131Service
     /// <returns></returns> 
     public string GetAllUsersInStationB(Form131Data formData)
     {
-        var bpChainId = "supers-3";//預設申請金額<=2萬
+        var bpChainId = "supers-6";//預設部經理
         string coCode = formData.APP_EFORM_COMMON.Cocode;
         string applyDeptNo = formData.APP_EFORM_COMMON.ApplyDeptNO;
         string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
        
-        if (!String.IsNullOrEmpty(formData.FRM131.ClassAmt)&& Convert.ToInt64(formData.FRM131.ClassAmt)>20000 )//預設申請金額>2萬
+        if (!String.IsNullOrEmpty(coCode) && (coCode.StartsWith("T")|| coCode.StartsWith("Z")))//T或Z開頭
         {
-            bpChainId = "supers-1";
+            bpChainId = "supers-3";
         }
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, coCode, bpChainId, applyDeptNo, applyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
