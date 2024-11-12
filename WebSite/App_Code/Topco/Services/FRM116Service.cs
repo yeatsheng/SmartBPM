@@ -200,7 +200,7 @@ public class FRM116Service
                                     AND 
                                     (  
                                     keepuser = :empno 
-                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%:empno%') 
+                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%{1}%') 
                                     )
                                     UNION 
                                     SELECT cocode, asno, asdesc, keepuser, keepdeptno, STORAGE, astype, 
@@ -211,7 +211,7 @@ public class FRM116Service
                                     AND 
                                     (   
                                     keepuser = :empno  
-                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%:empno %') 
+                                    OR (memo LIKE '%"" + memo + ""%' OR memo2 LIKE '%{1}%') 
                                     )       
                                     UNION 
                                     SELECT a.cocode, a.asno, asdesc || '-' || memo as asdesc, c.empno as keepuser, '' as keepdeptno, 
@@ -233,7 +233,7 @@ public class FRM116Service
                                     AND (d.stop_date(+) IS NULL)
                                     AND e.cocode = a.cocode 
                                     {0}
-                                    ORDER BY a.STORAGE, a.glsort, a.asno, a.asno, d.asno_seq", sqlTemp);
+                                    ORDER BY a.STORAGE, a.glsort, a.asno, a.asno, d.asno_seq", sqlTemp, empno);
                 dtUM = umdbee.ExecuteDataTable(sql, sqlParams);
             }
         }
