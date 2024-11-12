@@ -200,7 +200,7 @@
 		};
 		
 		TOPCO.FnsReady.push(function () {
-            $('#divRecedeBack').addClass('d-none');
+            $('#divRecedeBack').hide();
         });
         </script>
     </form>
