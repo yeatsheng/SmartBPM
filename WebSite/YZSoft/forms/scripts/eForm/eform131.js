@@ -331,11 +331,11 @@ function calSubsidy() {
     $("#lblSubsidy span")[0].innerText = '';
     if (!IsNullOrEmpty(ClassAmt) && count > 0) {
         var Total = numeral(ClassAmt).divide(count);
-        $("#lblSubsidy span")[0].innerText = numeral(Math.round(Total.value())).format('0,0');
+        $("#lblSubsidy span")[0].innerText = Math.round(Total.value());
     }
     for (var i = 0; i < count; i++) {
        
-        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
+        $("div[name='lblTrainAmt']").find('span')[i].innerText =$("#lblSubsidy span")[0].innerText;
 
     }
 }
@@ -454,7 +454,7 @@ function FormIDValueChange(val, e, target) {
             }
             $("#txtAreaDesc input").val(resultData['Table1'][0]['AreaDesc'].toString());
             $("#txtClassAmt input").val(resultData['Table1'][0]['ClassAmt'].toString());
-            $("#lblSubsidy span")[0].innerText = numeral(resultData['Table1'][0]['Subsidy'].toString()).format('0,0');
+            $("#lblSubsidy span")[0].innerText = resultData['Table1'][0]['Subsidy'].toString();
             $("#txtClassTime input").val(resultData['Table1'][0]['ClassTime'].toString());
             $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
             $("#lblScore span")[0].innerText = calScore(resultData['Table1'][0]['ClassTime'].toString());
@@ -561,7 +561,7 @@ function AddD1Data(classData) {
     lblEmpname[count].innerText = classData["empname"];
     lblDeptno[count].innerText = classData["deptno"];
     lblDeptname[count].innerText = classData["deptname"];
-    lblAmt[count].innerText = numeral(classData["Amt"]).format('0,0');
+    lblAmt[count].innerText = classData["Amt"];
 }
 function AddTempData(classData) {
     var newRow = $('<tr></tr>');
