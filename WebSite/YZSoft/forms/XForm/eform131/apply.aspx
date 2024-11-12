@@ -29,8 +29,8 @@
         lblTotalEmpnoTitle.InnerText = PageLangs.Get("eform131_TotalEmpno", "受訓總人數");
         lblTeacherTitle.InnerText = PageLangs.Get("eform131_Teacher", "講師姓名");
         lblUnitTitle.InnerText = PageLangs.Get("eform131_Unit", "主辦單位");
-        lblAreaTitle.InnerText = PageLangs.Get("eform131_Area", "受訓地點");
-        lblAreaDescTitle.InnerText = PageLangs.Get("eform131_AreaDesc", "受訓地點說明");
+        lblAreaTitle.InnerText = PageLangs.Get("eform131_Area", "訓練地點");
+        lblAreaDescTitle.InnerText = PageLangs.Get("eform131_AreaDesc", "訓練地點說明");
         lblClassAmtTitle.InnerText = PageLangs.Get("eform131_ClassAmt", "實際訓練總費用");
         lblSubsidyTitle.InnerText = PageLangs.Get("eform131_Subsidy", "預計每人訓練費用");
         lblClassTimeTitle.InnerText = PageLangs.Get("eform131_ClassNumber", "實際訓練時數");
@@ -62,19 +62,25 @@
         hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
 
         hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
+        hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
+        lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
+        lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
+        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
+        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
+        hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
+        hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
+        hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
+        txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
         hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
         txtAreaDesc.XDataBind = txtAreaDesc.GetBPMBindingString(masterTable);
-        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
-        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
-
-        // txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
-        txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
-        hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
-        lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
         hidCalClassAmt.XDataBind = hidCalClassAmt.GetBPMBindingString(masterTable);
-
+        lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
+        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        lblScore.XDataBind = lblScore.GetBPMBindingString(masterTable);
+        txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
+        
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
         lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
@@ -82,12 +88,11 @@
         lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
         lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
         lblTrainAmt.XDataBind = lblTrainAmt.GetBPMBindingString(d1Table);
-
-        hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
-
+       
         hidFormID.Express = string.Format("javascript('FormIDValueChange',{0})", ddlForm.XDataBind);
         hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
         hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
+        hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
 
         FormBind(srv);
         UserBind(srv);
@@ -142,7 +147,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?203264333322224224322333333233343433"></script>
+    <script src="../../scripts/eForm/eform131.js?2032643333222242324232423323333233343433"></script>
 </head>
 <body>
     <form runat="server">
@@ -186,7 +191,8 @@
                             <label id="lblClassTypeTitle" runat="server"/> 
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblClassType" runat="server"></aspxform:XLabel>      
+                            <aspxform:XLabel ID="lblClassTypeDesc" runat="server"></aspxform:XLabel> 
+                             <aspxform:XTextBox ID="hidClassType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>               
                      <div class="row TBborder">
@@ -437,6 +443,8 @@
                          
                     </div>
 
+                      <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                      <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
 
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
@@ -490,24 +498,23 @@
             TOPCO.lockRejectForm();
         });
             validateMsg = {
-             ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
-             ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
-             NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
-             EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
-             NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","預計訓練費用需為數字！") %>",
-             MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","預計訓練費金額超出上限！") %>",
-             DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
-             TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間晚於結束時間！") %>",
-             NoClassNameValue: "<%= PageLangs.Get("eform130_NoClassName","課程名稱為必填！") %>",
-             NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
-             NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","受訓地點為必填！") %>",
-             NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","受訓地點說明為必填！") %>",
-             NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
-             NoClassTimeValue: "<%= PageLangs.Get("eform130_NoClassTime","上課時間為必填！") %>",
-             NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
-             NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
-             NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
-             NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","預計訓練總費用為必填！") %>",
+                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","教育訓練申請表為必填！") %>",
+                ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
+                ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
+                NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
+                DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
+                NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
+                EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
+                NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+                NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
+                NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
+                NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","訓練地點為必填！") %>",
+                NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","訓練地點說明為必填！") %>",
+                NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","實際訓練總費用為必填！") %>",
+                NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","實際訓練總費用需為數字！") %>",
+                MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","實際訓練總費用金額超出上限！") %>",
+                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","實際訓練時數為必填！") %>",
+                NoQuitScriptValue: "<%= PageLangs.Get("eform130_NoQuitScript","離職扣款說明為必填！") %>",           
             };
         </script>
     </form>

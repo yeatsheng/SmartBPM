@@ -9,9 +9,11 @@
     }
 }
 function applyDoTransaction(data) {
-    TimeUpdate(data);
+    debugger;
+    TrainAmtUpdate(data);
     AreaRadioUpdate(data);
 
+    return false;
     if (!validation(data)) return false;
     TOPCO.tempData = data;
     var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=DoTransaction', data['FormData']);
@@ -281,22 +283,7 @@ function formatInputDate(date) {
     var day = date.getDate();
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
-function TimeUpdate(data) {
-    var STime = "";
-    var ETime = ""; 
-    var txtSTimeH = $("#txt2STimeH").find('select option:selected').text();
-    var txtSTimeM = $("#txt2STimeM").find('select option:selected').text();
-    if (txtSTimeH != '' && txtSTimeM != '') {
-        STime = txtSTimeH + ":" + txtSTimeM;
-    }
-    var txtETimeH = $("#txt2ETimeH").find('select option:selected').text();
-    var txtETimeM = $("#txt2ETimeM").find('select option:selected').text();
-    if (txtETimeH != '' && txtETimeM != '') {
-        ETime = txtETimeH + ":" + txtETimeM;
-    }
-    data.FormData.FRM131.SClassTime = STime;
-    data.FormData.FRM131.EClassTime = ETime;
-}
+
 function atcUserTempValueChange(e, row, text) {
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
@@ -441,14 +428,19 @@ function FormIDValueChange(val, e, target) {
             cocode: $("#uceFormHeader_hidCoCode input").val(),
             formid: formid
         };
-
+        TOPCO.showLoading(true);
         var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=GetClassData', ClassDataInfo);
+        TOPCO.showLoading(false);
         if (resultData['Table1'].length > 0) {
+            //訓練屬性
+            $("#hidClassAttribute input").val(resultData['Table1'][0]['ClassAttribute'].toString());
             $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute1Value'];
             if (resultData['Table1'][0]['ClassAttribute'].toString() == "1") {
                 $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
             }
-            $("#lblClassType span")[0].innerText = resultData['Table1'][0]['ClassType'].toString();
+            //訓練類別
+
+            $("#lblClassTypeDesc span")[0].innerText = resultData['Table1'][0]['ClassType'].toString();
             $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
             $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
             $("#lblTempTotalEmpno span")[0].innerText = resultData['Table1'][0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
@@ -587,4 +579,11 @@ function checkIfNewEntry(empno) {
     return !$('#tableTemp tr').filter(function () {
         return $(this).find('td').eq(1).text() === empno;
     }).length;
+}
+
+function TrainAmtUpdate(data) {
+    var count = data.FormData.FRM131_D1.length;
+    for (var i = 0; i < count; i++) {
+        data.FormData.FRM131_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
+    }
 }
