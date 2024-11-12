@@ -17,6 +17,9 @@
         if (val !== null)
             TOPCO.setFormValue('FRM212', key, val);
     }
+    if ($('#hidBpStation').val() === '' || $('#hidBpStation').val() === 'A') {
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + '(' + data['FormData']['FRM212']['Emp'] + ')');
+    }
 
     return true;
 }
@@ -29,4 +32,7 @@ function validation(data) {
     if (msg != '') alert(msg);
 
     return msg == '';
+}
+function atcEmpOnChange(e, row, text) {
+
 }

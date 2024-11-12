@@ -32,5 +32,22 @@ public class FRM212Service
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, cocode, bpChainId, deptno, empno);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
-    } 
+    }
+    public DataTable GetEmp(string cocode)
+    {
+        var sql = string.Format(@"select a.cocode, a.empno, a.empnamec, b.deptno, b.deptabbv, a.dutyscript, 
+        a.ct_sdate, a.ct_edate,
+        a.leader, a.empno || ' ' || a.empnamec as co_empno_namec
+        from dcd003 a
+        left join dcd002 b on a.cocode=b.cocode and a.deptno=b.deptno
+        where a.estatus<>'3' and (a.quitdate is null or a.quitdate='')
+        and a.cocode=:cocode
+        order by a.empno");
+        var sqlParams = new { cocode = cocode};
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
 }
