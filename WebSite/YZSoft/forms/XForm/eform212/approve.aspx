@@ -11,6 +11,7 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
 
     protected void Page_Load(object sender, EventArgs e)
@@ -19,14 +20,15 @@
         var masterTable = "FRM212";
         var srv = new FRM212Service(_dbSrv);
         var bpStation = GetBPstation();
+        var Leaders = srv.GetLeader(formData.FRM212.CoCode, formData.FRM212.EmpNo, formData.FRM212.DeptNo);
 
         uceFormHeader.FormName = PageLangs.Get("EFormName_212", "劳动合同续签确认单");
         lblSignTimes1.Text = PageLangs.Get("eform212_SignTimes1", "现已即将届满，请贵部确认是否续签(第 ");
         lblSignTimes2.Text = PageLangs.Get("eform212_SignTimes2", " 次签订)，以利后续作业");
         lblTo.Text = " ~ ";
         lblYear.Text = PageLangs.Get("eform212_Year", "年");
-        rblReSignYN1.Text = PageLangs.Get("eform212_ReSignYN1", "续签");
-        rblReSignYN2.Text = PageLangs.Get("eform212_ReSignYN2", "不予续签");
+        lblReSignYN1.Text = PageLangs.Get("eform212_ReSignYN1", "续签");
+        lblReSignYN2.Text = PageLangs.Get("eform212_ReSignYN2", "不予续签");
         lblReSignYNTitle.Text = PageLangs.Get("eform212_ReSignYN", "用人单位回覆");
         lblSignTypeTitle.Text = PageLangs.Get("eform212_SignType", "续签类型");
         lblRemarkTitle.Text = PageLangs.Get("eform212_Remark", "说明");
@@ -37,10 +39,25 @@
         lblCt_sdate.XDataBind = lblCt_sdate.GetBPMBindingString(masterTable);
         lblCt_edate.XDataBind = lblCt_edate.GetBPMBindingString(masterTable);
         lblSignTimes.XDataBind = lblSignTimes.GetBPMBindingString(masterTable);
+        ddlSignType.XDataBind = ddlSignType.GetBPMBindingString(masterTable);
+        lblSignTypeName.XDataBind = lblSignTypeName.GetBPMBindingString(masterTable);
+        txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
+        uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
+
+        lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
 
         if (Request["tid"] != null)
         {
             hidBpStation.Value = bpStation;
+        }
+
+        if (bpStation.Equals("C") && Leaders.Contains(LoginUser.UserID))
+        {
+            spanresign.Visible = true;
+            spansigntype.Visible = true;
+            spanremark.Visible = true;
+            ddlSignType.Visible = true;
+            txtRemark.Visible = true;
         }
     }
 
@@ -125,7 +142,8 @@
                             <aspxform:XLabel ID="lblReSignYNTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-1 Title">
-                            <aspxform:XRadioButton ID="rblReSignYN1" runat="server" GroupName="SignYN" />
+                            <input type="radio" id="ReSignYN1" name="SignYN" value="Y" runat="server" onclick="check(this)" />
+                            <aspxform:XLabel ID="lblReSignYN1" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XDropDownList ID="ddlSignYears" runat="server" CssClass="w-100">
@@ -142,18 +160,20 @@
                             <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-1 Title">
-                            <aspxform:XRadioButton ID="rblReSignYN2" runat="server" GroupName="SignYN" />
+                            <input type="radio" id="ReSignYN2" name="SignYN" value="N" runat="server" onclick="check(this)"/>
+                            <aspxform:XLabel ID="lblReSignYN2" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <span id="spansigntype" class="font-red" runat="server" visible="false">*</span>
                             <aspxform:XLabel ID="lblSignTypeTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XDropDownList ID="ddlSignType" runat="server" CssClass="w-100">
+                            <aspxform:XDropDownList ID="ddlSignType" runat="server" CssClass="w-100" Visible="false">
                                 <asp:ListItem Value="" Text=""></asp:ListItem>
                                 <asp:ListItem Value="Y" Text="固定期间"></asp:ListItem>
                                 <asp:ListItem Value="N" Text="非固定期间"></asp:ListItem>
                             </aspxform:XDropDownList>
+                            <aspxform:XLabel ID="lblSignTypeName" runat="server" Visible="false"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -162,7 +182,8 @@
                             <aspxform:XLabel ID="lblRemarkTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"></aspxform:XTextBox>
+                            <uc3:ucHtmlText ID="uctRemark" runat="server" Visible="false" />
                         </div>
                     </div>
                     <div class="mt-4">

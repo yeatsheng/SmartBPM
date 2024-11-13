@@ -50,4 +50,14 @@ public class FRM212Service
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+    public string GetLeader(string cocode,string empno,string deptno)
+    {
+        var result = new List<string>();
+        var employeeleader = _procSrv.GetLeaderFromEmployee(cocode,empno);
+        var leader = _procSrv.GetLeader(cocode, deptno);
+        result.Add(employeeleader); 
+        result.Add(leader);
+        var Leaders = string.Join(";", result.ToArray());
+        return Leaders;
+    }
 }

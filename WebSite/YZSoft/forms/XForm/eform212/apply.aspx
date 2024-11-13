@@ -35,15 +35,23 @@
                 lblCt_sdate.XDataBind = lblCt_sdate.GetBPMBindingString(masterTable);
                 lblCt_edate.XDataBind = lblCt_edate.GetBPMBindingString(masterTable);
             }
+            else
+            {
+                atcEmp.Visible = true;
+                spanemp.Visible = true;
+                spanctdate.Visible = true;
+                divCt_sdate.Visible = true;
+                divCt_edate.Visible = true;
+            }
             cocode = formData.APP_EFORM_COMMON.Cocode;
         }
         else
         {
             atcEmp.Visible = true;
-            dtpCt_sdate.Visible = true;
-            dtpCt_edate.Visible = true;
             spanemp.Visible = true;
             spanctdate.Visible = true;
+            divCt_sdate.Visible = true;
+            divCt_edate.Visible = true;
         }
 
         uceFormHeader.FormName = PageLangs.Get("EFormName_212", "劳动合同续签确认单");
@@ -54,13 +62,16 @@
         lblSignTimes2.Text = PageLangs.Get("eform212_SignTimes2", " 次签订)，以利后续作业");
         lblTo.Text = " ~ ";
 
-        atcEmp.XDataBindText = atcEmp.GetBPMBindingString(tableName: masterTable, colName: "EmpName");
+        atcEmp.XDataBindText = atcEmp.GetBPMBindingString(tableName: masterTable, colName: "Emp");
         atcEmp.XDataBindValue = atcEmp.GetBPMBindingString(tableName: masterTable, colName: "EmpNo");
         lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
         ddlSignTimes.XDataBind = ddlSignTimes.GetBPMBindingString(masterTable);
         hidEmpNo.XDataBind = hidEmpNo.GetBPMBindingString(masterTable);
+        hidEmpName.XDataBind = hidEmpName.GetBPMBindingString(masterTable);
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
+        hidCt_sdate.XDataBind = hidCt_sdate.GetBPMBindingString(masterTable);
+        hidCt_edate.XDataBind = hidCt_edate.GetBPMBindingString(masterTable);
         atcEmp.DataSource = srv.GetEmp(cocode);
 
         if (Request["tid"] != null)
@@ -116,6 +127,7 @@
                             <aspxform:XLabel ID="lblEmp" runat="server" Visible="false"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -137,11 +149,23 @@
                             <aspxform:XLabel ID="lblCtDateTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XDateTimePicker ID="dtpCt_sdate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false" />
+                            <div id="divCt_sdate" runat="server" class="DateChange DateElement" visible="false">
+                                <span class="datepicker-toggle">
+                                    <span class="datepicker-toggle-button"></span>
+                                    <input id="dtpCt_sdate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetSDate(this)">
+                                </span>
+                            </div>
                             <aspxform:XLabel ID="lblCt_sdate" runat="server" Visible="false"></aspxform:XLabel>   
                             <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
-                            <aspxform:XDateTimePicker ID="dtpCt_edate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Visible="false"  />
-                            <aspxform:XLabel ID="lblCt_edate" runat="server" Visible="false"></aspxform:XLabel>                          
+                            <div id="divCt_edate" runat="server" class="DateChange DateElement" visible="false">
+                                <span class="datepicker-toggle">
+                                    <span class="datepicker-toggle-button"></span>
+                                    <input id="dtpCt_edate" type="date" class="datepicker-input" show-button-bar="false" onchange="SetEDate(this)">
+                                </span>
+                            </div>
+                            <aspxform:XLabel ID="lblCt_edate" runat="server" Visible="false"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidCt_sdate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidCt_edate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                      <div class="row TBborder">
@@ -202,6 +226,8 @@
             else if ($('#hidIsBatchHandler input').val() == 'true') {
                 $('#Custom_Approve_XButton').removeClass('d-none');
             }
+            $('#dtpCt_sdate').val($('#hidCt_sdate input').val().substr(0, 4) + '-' + $('#hidCt_sdate input').val().substr(4, 2) + '-' + $('#hidCt_sdate input').val().substr(6, 2));
+            $('#dtpCt_edate').val($('#hidCt_edate input').val().substr(0, 4) + '-' + $('#hidCt_edate input').val().substr(4, 2) + '-' + $('#hidCt_edate input').val().substr(6, 2));
         });
         </script>
     </form>

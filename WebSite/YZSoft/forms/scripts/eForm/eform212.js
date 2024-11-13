@@ -1,5 +1,4 @@
 ﻿function applyDoTransaction(data) {
-
     TOPCO.tempData = data;
 
     if (!validation(data)) return false;
@@ -18,7 +17,7 @@
             TOPCO.setFormValue('FRM212', key, val);
     }
     if ($('#hidBpStation').val() === '' || $('#hidBpStation').val() === 'A') {
-        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + '(' + data['FormData']['FRM212']['Emp'] + ')');
+        TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + '(' + data['FormData']['FRM212']['EmpNo'] + ' ' + data['FormData']['FRM212']['EmpName'] + ')');
     }
 
     return true;
@@ -34,5 +33,52 @@ function validation(data) {
     return msg == '';
 }
 function atcEmpOnChange(e, row, text) {
-
+    $('#hidDeptNo input').val(row.DEPTNO);
+    $('#hidEmpNo input').val(row.EMPNO);
+    $('#hidEmpName input').val(row.EMPNAMEC);
+    $('#lblDeptName span').text(row.DEPTABBV);
+    $('#lblDutyScript span').text(row.DUTYSCRIPT);
+    $('#dtpCt_sdate input').val(row.CT_SDATE);
+    $('#dtpCt_edate input').val(row.CT_EDATE);
+}
+function SetSDate(target) {
+    var val = $(target).val();
+    if (val !== '' && val !== undefined)
+        val = formatInputDate(new Date(val));
+    var sdate = val.replace(/\//g, '');
+    $(target).parent().parent().parent().find('#hidCt_sdate input').val(sdate); 
+}
+function SetEDate(target) {
+    var val = $(target).val();
+    if (val !== '' && val !== undefined)
+        val = formatInputDate(new Date(val));
+    var edate = val.replace(/\//g, '');
+    $(target).parent().parent().parent().find('#hidCt_edate input').val(edate);
+}
+//格式化日期字串為yyyy/MM/dd
+function formatInputDate(date, type) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+    if (type === 'Y')
+        return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+    else
+        return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function SignTypeValueChange(val, e, target) {
+    $(target).find('span').text($(target).parent().find('select option:selected').text());
+    return false;
+}
+function check(target) {
+    var val = $(target).val();
+    if (val === 'Y') {
+        $('#spanresign').show();
+        $('#spansigntype').show();
+    }
+    else {
+        $('#spanresign').hide();
+        $('#spansigntype').hide();
+        $('#ddlSignYears select').val('');
+        $('#ddlSignType select').val('');
+    }
 }
