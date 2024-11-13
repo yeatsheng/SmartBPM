@@ -355,7 +355,7 @@ function ApproveTransaction(data) {
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
-
+    sendmail(data);
     return true;
 }
 
@@ -408,6 +408,55 @@ function windowsconfrim(data) {
     else {
         return false;
     }
+
+
+}
+
+
+function sendmail(data) {
+    var tid = $("#hfDataTid").val();
+    debugger;
+    var toAddress = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com";
+    var subject = "測試標題094";
+    var content = "測試文件內容094";
+    //var resultVal = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendMail&toAddress=' + toAddress + '&subject=' + subject + '&content=' + content);
+
+    debugger;
+
+    // 檢查是否存在附件
+    let attachmentsContainer = document.querySelector('#uceFormFileUpload_attAttachFiles');
+    let attachments = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
+
+    if (attachments.length > 0) {
+        // 準備 FormData 將附件資訊傳遞到 Handlers
+        let formData = new FormData();
+
+        // 遍歷附件並將檔案資訊添加到 FormData
+        attachments.forEach((attachment, index) => {
+            let filename = attachment.getAttribute('filename'); // 獲取檔名
+            let fileId = attachment.getAttribute('fileid'); // 假設有 fileId 可作為標識
+
+            // 添加附件資訊到 FormData
+            formData.append(`fileNames[${index}]`, filename);
+            formData.append(`fileIds[${index}]`, fileId);
+        });
+
+        // 發送 AJAX 請求將附件資訊傳遞給 Handlers
+        fetch('../../Handlers/eForm094.ashx?method=SendSMTPEmail', {
+            method: 'POST',
+            body: formData
+        }).then(response => response.json())
+            .then(data => {
+                console.log('郵件已發送，伺服器回應:', data);
+            }).catch(error => {
+                console.error('發送郵件時出錯:', error);
+            });
+    } else {
+        console.log('沒有找到附件。');
+    }
+
+    var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail');
+
 
 
 }

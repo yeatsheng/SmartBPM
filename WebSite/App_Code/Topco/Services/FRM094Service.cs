@@ -5,6 +5,13 @@ using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+//using System.Configuration;
+//using Newtonsoft.Json;
+//using Topco.DAL.Services.Encrypt;
+using System.Text;
+//using Topco.Utility.Services;
+using System.Configuration;
+using System.Net.Mail;
 
 /// <summary>
 /// FRM094Service 的摘要描述
@@ -578,33 +585,71 @@ public class FRM094Service
         // 如果都匹配，則返回 false，表示不是跨公司公告
         return false;
     }
+    /// <summary>
+    /// 發送Email
+    /// </summary>
+    /// <param name="toAddress"></param> 收件人的電子郵件地址
+    /// <param name="subject"></param> 電子郵件的標題
+    /// <param name="content"></param> 電子郵件的內容
+    /// <param name="listAttachments"></param> 附件列表
+    /// <returns></returns>
+    //private bool SendMail22(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    public bool SendMail22(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    {
+        bool isSucceed = true;
+        try
+        {
+            System.Net.Mail.SmtpClient client = new System.Net.Mail.SmtpClient("smtp.topco-global.com")
+            {
+                Timeout = 60000,
+                Credentials = System.Net.CredentialCache.DefaultNetworkCredentials,
+                DeliveryMethod = System.Net.Mail.SmtpDeliveryMethod.Network
+            };
+
+            System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage
+            {
+                From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
+                Subject = subject,
+                BodyEncoding = System.Text.Encoding.UTF8,
+                SubjectEncoding = System.Text.Encoding.UTF8,
+                IsBodyHtml = true,
+                DeliveryNotificationOptions = System.Net.Mail.DeliveryNotificationOptions.Never,
+                Priority = System.Net.Mail.MailPriority.Normal
+            };
+
+            string[] recipients = "alfven.kuo@topco-global.com".Split(';'); //正式區使用toAddress
+            foreach (var recipient in recipients)
+            {
+                message.To.Add(recipient.Trim());
+            }
+
+            // 添加郵件內容
+            System.Net.Mail.AlternateView htmlBody = System.Net.Mail.AlternateView.CreateAlternateViewFromString(content, Encoding.UTF8, "text/html");
+            message.AlternateViews.Add(htmlBody);
+
+            // 添加附件
+            if (listAttachments != null)
+            {
+                foreach (var attachment in listAttachments)
+                {
+                    message.Attachments.Add(attachment);
+                }
+            }
+
+            client.Send(message);
+        }
+        catch (Exception ex)
+        {
+            isSucceed = false;
+            Console.WriteLine(ex.Message);
+        }
+        return isSucceed;
+    }
 
 
-    //private bool IsCrossCo(Form094Data formData)
-    //{
-    //    if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-    //        && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+    
 
-    //    if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
-    //    {
-    //        var sql = @"
-    //            select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
-    //            from FRM094_R4 
-    //            WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
-    //        ";
-    //        var sqlParams = new {
-    //            Cocode = formData.APP_EFORM_COMMON.Cocode,
-    //            EmailID = formData.FRM094.EmailAnnounceCocodeList
-    //        };
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //        {
-    //            var score = -1;
-    //            if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
-    //        }
-    //    }
 
-    //    return false;
-    //}
 
     #region UI Data
     /// <summary>
