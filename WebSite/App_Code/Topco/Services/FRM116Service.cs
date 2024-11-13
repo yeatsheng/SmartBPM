@@ -7,6 +7,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 
+
 /// <summary>
 /// FRM116Service 的摘要描述
 /// </summary>
@@ -134,63 +135,75 @@ public class FRM116Service
         return dt;
     }
     /// <summary>
-    /// 取得TT資產資料
+    /// 取得資產資料
     /// </summary>
     /// <param></param>
     /// <returns></returns>
-    public DataTable GetAssets(string cocode, string empno)
+    public DataTable GetAssets(string empnamec, string empno)
     {
         DataTable dt = new DataTable();
         DataTable dtUM = new DataTable();
         DataTable dtTT = new DataTable();
         DataTable dtTemp = new DataTable();
-        if (!(String.IsNullOrEmpty(cocode) || String.IsNullOrEmpty(empno)))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-            {
-
-                var sqlParams = new { cocode = cocode };
-                var sql = string.Format(@"select 1 from TOPCO_BPM.dbo.APP_COCODE_SETTINGS where IsOnTT=1 and CoCode=@cocode");
-                dtTemp = ee.ExecuteDataTable(sql, sqlParams);
-                if (dtTemp.Rows.Count > 0)
-                {
-                    using (var t01prodee = _dbSrv.CreateExecutionEngine("TTConnString"))
-                    {
-                        var cocodeTemp = cocode;
-                        if (cocode == "L" || cocode == "H")
-                        {
-                            cocodeTemp += "XX";
-                        }
-                        var Params = new { empno = empno };
-                        var sqlTemp = string.Format(@" select substr(a.faj24,1,3) cocode, a.faj02 asno, a.faj19 keepuser, substr(a.faj20,4,5) keepdeptno, d.faf02 storage, '' astype, 
-                                               '' gltype, '' glsort, '' memo, '' spec2, a.faj06 asdesc, b.gem02 keepdeptnon, c.gen02 keepusern, '' asno_seq, 
-                                                '' c_asdesc, '' c_spec1, 0 c_qty, a.faj18 c_unit, '' as Receriver, '' as ReceriverName, e.azp02 COABBV  
-                                               from {0}.faj_file a 
-                                               left join {0}.gem_file b on a.faj20 = b.gem01 
-                                               left join {0}.gen_file c on a.faj19 = c.gen01 
-                                               left join {0}.faf_file d on a.faj21 = d.faf01 
-                                               left join {0}.gem_file f on a.faj24 = f.gem01 
-                                               left join DS.azp_file e on substr(a.faj24,1,3) = e.azp01 
-                                               where ((a.faj02 like 'A%' and ta_faj01 is null) or a.faj02 like 'B%' or a.faj02 like 'C%' or a.faj02 like 'E%') 
-                                               AND NOT EXISTS( SELECT fbg00 FROM {0}.fbg_file, {0}.fbh_file WHERE fbg01 = fbh01 AND fbg00='1' AND fbh03 = a.faj02 AND fbgpost='Y') 
-                                               AND NOT EXISTS( SELECT fbe01 FROM {0}.fbe_file, {0}.fbf_file WHERE fbe01 = fbf01 AND fbf03 = a.faj02 AND fbepost='Y') 
-                                               and a.faj19 = :empno 
-                                               order by a.faj02", cocodeTemp);
-                        dtTT = t01prodee.ExecuteDataTable(sqlTemp, Params);
-                    }
-                }
-            }
+            var sql = string.Format(@"select CoCode from TOPCO_BPM.dbo.APP_COCODE_SETTINGS where IsOnTT=1");
+            dtTemp = ee.ExecuteDataTable(sql);
         }
         if (!(String.IsNullOrEmpty(empno)))
         {
-            using (var umdbee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+            if (dtTemp.Rows.Count > 0)
             {
-                var sqlParams = new { empno = empno };
-                var sqlTemp = dtTemp.Rows.Count > 0 ? " AND a.asno LIKE 'S%' " : "";
-                var sql = string.Format(@"SELECT a.cocode, a.asno, a.keepuser, a.keepdeptno, a.storage, a.astype, a.gltype, a.glsort, a.memo, a.spec2, 
+                dtUM = GetGreenData(dtTemp, empnamec, empno);
+                if (dtUM.Rows.Count > 0)
+                {
+                    dt.Merge(dtUM);
+                }
+            }
+            if (dtTemp.Rows.Count > 0)
+            {
+                dtTT = GetTTData(dtTemp, empno);
+                if (dtTT.Rows.Count > 0)
+                {
+                    dt.Merge(dtTT);
+                }
+            }
+
+        }
+      
+        return dt;
+    }
+
+    /// <summary>
+    /// 取得綠色ERP資產資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
+    public DataTable GetGreenData(DataTable dtTemp, string empnamec,string empno)
+    {
+        DataTable dt = new DataTable();
+        DataTable dtUM = new DataTable();
+        try
+        {
+            string[] cocode = new string[] { "A", "J07", "S", "L" };
+            for(int i = 0; i < cocode.Length; i++)
+            {
+                try
+                {
+                    using (var umdbee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode[i]))
+                    {
+                        var sqlParams = new { empno = empno };
+                        var SQLCoCodeTemp = "";
+                        if (dtTemp.Rows.Count > 0)
+                        {
+                            SQLCoCodeTemp = "AND NOT (a.cocode IN(" + string.Join(",", dtTemp.AsEnumerable()
+                                       .Select(row => "'" + row["CoCode"].ToString() + "'")) + ")  AND a.asno NOT LIKE 'S%')";
+                        }
+                        var sqlTemp = dtTemp.Rows.Count > 0 ? " AND a.asno LIKE 'S%' " : "";
+                        var sql = string.Format(@"SELECT a.cocode, a.asno, a.keepuser, a.keepdeptno, a.storage, a.astype, a.gltype, a.glsort, a.memo, a.spec2, 
                                     case when  nvl(d.asdesc, '^') != '^' then a.asdesc || '::' || d.asdesc else a.asdesc end asdesc, 
                                     b.deptabbv keepdeptnon, c.empnamec keepusern, d.asno_seq, 
-                                    d.asdesc c_asdesc, d.spec1 AS c_spec1, d.qty c_qty, d.unit c_unit, '' as Receriver,'' as ReceriverName,e.COABBV 
+                                    d.asdesc c_asdesc, d.spec1 AS c_spec1, TO_CHAR(d.qty) c_qty, d.unit c_unit, '' as Receriver,'' as ReceriverName,e.COABBV 
                                     FROM ( 
                                     SELECT cocode, asno, asdesc, keepuser, keepdeptno, STORAGE, astype, 
                                     gltype, glsort, memo, spec2 
@@ -233,20 +246,83 @@ public class FRM116Service
                                     AND (d.stop_date(+) IS NULL)
                                     AND e.cocode = a.cocode 
                                     {0}
-                                    ORDER BY a.STORAGE, a.glsort, a.asno, a.asno, d.asno_seq", sqlTemp, empno);
-                dtUM = umdbee.ExecuteDataTable(sql, sqlParams);
+                                    ORDER BY a.STORAGE, a.glsort, a.asno, a.asno, d.asno_seq", SQLCoCodeTemp, empnamec);
+                        dtUM.Clear();
+                        dtUM = umdbee.ExecuteDataTable(sql, sqlParams);
+
+                        if (dtUM.Rows.Count > 0)
+                        {
+                            dt.Merge(dtUM);
+                        }
+                    }
+                }
+                catch
+                { 
+                }
+            }
+            
+        }
+        catch
+        {
+
+        }
+        return dt;
+    }
+    /// <summary>
+    /// 取得TT資產資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
+    public DataTable GetTTData(DataTable dtTemp, string empno)
+    {
+        DataTable dt = new DataTable();
+        DataTable dtTT = new DataTable();
+        using (var t01prodee = _dbSrv.CreateExecutionEngine("TTConnString"))
+        {
+
+            var Params = new { empno = empno };
+
+
+            for (int i = 0; i < dtTemp.Rows.Count; i++)
+            {
+                var sqlTemp = "";
+                var cocodeTemp = dtTemp.Rows[i]["CoCode"].ToString();
+                if (cocodeTemp == "L" || cocodeTemp == "H")
+                {
+                    cocodeTemp += "XX";
+                }
+
+
+                sqlTemp += string.Format(@" select substr(a.faj24,1,3) cocode, a.faj02 asno, a.faj19 keepuser, substr(a.faj20,4,5) keepdeptno, d.faf02 storage, '' astype, 
+                                               '' gltype, '' glsort, '' memo, '' spec2, a.faj06 asdesc, b.gem02 keepdeptnon, c.gen02 keepusern, '' asno_seq, 
+                                                '' c_asdesc, '' c_spec1, TO_CHAR(0) c_qty, a.faj18 c_unit, '' as Receriver, '' as ReceriverName, e.azp02 COABBV  
+                                               from {0}.faj_file a 
+                                               left join {0}.gem_file b on a.faj20 = b.gem01 
+                                               left join {0}.gen_file c on a.faj19 = c.gen01 
+                                               left join {0}.faf_file d on a.faj21 = d.faf01 
+                                               left join {0}.gem_file f on a.faj24 = f.gem01 
+                                               left join DS.azp_file e on substr(a.faj24,1,3) = e.azp01 
+                                               where ((a.faj02 like 'A%' and ta_faj01 is null) or a.faj02 like 'B%' or a.faj02 like 'C%' or a.faj02 like 'E%') 
+                                               AND NOT EXISTS( SELECT fbg00 FROM {0}.fbg_file, {0}.fbh_file WHERE fbg01 = fbh01 AND fbg00='1' AND fbh03 = a.faj02 AND fbgpost='Y') 
+                                               AND NOT EXISTS( SELECT fbe01 FROM {0}.fbe_file, {0}.fbf_file WHERE fbe01 = fbf01 AND fbf03 = a.faj02 AND fbepost='Y') 
+                                               and a.faj19 = :empno 
+                                               order by a.faj02", cocodeTemp);
+                try
+                {
+                    dtTT.Clear();
+                    dtTT = t01prodee.ExecuteDataTable(sqlTemp, Params);
+                    if (dtTT.Rows.Count > 0)
+                    {
+                        dt.Merge(dtTT);
+                    }
+                }
+                catch
+                {
+
+                }
+
             }
         }
-       
-        if (dtUM.Rows.Count > 0)
-        {
-            dt.Merge(dtUM);
-        }
-        if (dtTT.Rows.Count > 0)
-        {
-            dt.Merge(dtTT);
-        }
-       
         return dt;
     }
     /// <summary>
