@@ -9,6 +9,7 @@ using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
+using System.Web.UI.DataVisualization.Charting;
 /// <summary>
 /// FRM010Service 的摘要描述
 /// </summary>
@@ -36,7 +37,60 @@ public class FRM010Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form010Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+        string HRID = "";       
+        string SealID = "";
+        if (formData.APP_EFORM_COMMON.Cocode == "T")
+        {
+            DataTable BPRoleHR = GetBPRoleHR(formData.APP_EFORM_COMMON.Cocode);
+            if (BPRoleHR.Rows.Count > 0)
+            {
+                HRID = BPRoleHR.Rows[0]["MemberEmpNo"].ToString().Trim();
+            }
+        }
+
+        
+            DataTable BPRoleSeal = GetBPRoleSeal(formData.APP_EFORM_COMMON.Cocode);
+        if (BPRoleSeal.Rows.Count > 0)
+        {
+            SealID = BPRoleSeal.Rows[0]["MemberEmpNo"].ToString().Trim();
+        }
+
+         var LSID = formData.FRM010.LegalEmpNo;
+         var SalesmanEmpNo = formData.FRM010.SalesmanEmpNo;
+
+        if (string.IsNullOrEmpty(nextUser))
+            return string.Empty;
+
+        // 將 nextUser 按照分號分割成清單
+        List<string> userList = new List<string>(nextUser.Split(';'));
+
+
+        // 將 LSID、SealID 和 HRID 插入到指定位置
+        //先檢查並插入 HRID，接著是SalesmanEmpNo、 LSID，最後是 SealID，SealID 會被最後插入到最前面，最終排列順序會是 SealID、LSID、SalesmanEmpNo、HRID
+        if (userList.Contains(HRID))
+        {
+            userList.Remove(HRID);
+            userList.Insert(0, HRID);
+        }
+        if (userList.Contains(SalesmanEmpNo))
+        {
+            userList.Remove(SalesmanEmpNo);
+            userList.Insert(0, SalesmanEmpNo);
+        }
+        if (userList.Contains(LSID))
+        {
+            userList.Remove(LSID);
+            userList.Insert(0, LSID);
+        }
+        if (userList.Contains(SealID))
+        {
+            userList.Remove(SealID);
+            userList.Insert(0, SealID);
+        }
+
+        // 過濾掉空值，並將清單重新組合成字符串
+        nextUser = string.Join(";", userList.Where(user => !string.IsNullOrEmpty(user)));
 
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
@@ -164,8 +218,14 @@ public class FRM010Service
             }
         }
 
-        //文件信質為以下條件增加該公司董事長:
-        if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        //集團專案"勾選是，階層主管流程一律簽至該公司董事長
+        if (formData.FRM010.IsGroupProject.Equals("1"))
+        {
+            bpChainId = "supers-0";
+        }
+
+            //文件信質為以下條件增加該公司董事長:
+            if (formData.APP_EFORM_COMMON.Cocode == "P" || formData.APP_EFORM_COMMON.Cocode == "J10" || formData.APP_EFORM_COMMON.Cocode == "T" || formData.APP_EFORM_COMMON.Cocode == "B" || formData.APP_EFORM_COMMON.Cocode == "T03" || formData.APP_EFORM_COMMON.Cocode == "T01" || formData.APP_EFORM_COMMON.Cocode == "T02" || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
         {
             if (formData.APP_EFORM_COMMON.Cocode == "P")
             {
@@ -724,6 +784,18 @@ public class FRM010Service
                         SELECT         MemberEmpNo  FROM   APP_BPROLE
                         WHERE          (BPRoleID = 'HR_Assist1') AND (CoCode = 'T') 
                                      ", cocode);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetCOSIGN(string FormInstID)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                        SELECT     *    FROM   APP_EFORM_COSIGN
+                        WHERE          FormInstID  = '{0}'
+                                     ", FormInstID);
             return ee.ExecuteDataTable(sql);
         }
     }
