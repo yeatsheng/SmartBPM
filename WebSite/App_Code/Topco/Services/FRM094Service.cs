@@ -618,6 +618,8 @@ public class FRM094Service
             };
 
             string[] recipients = "alfven.kuo@topco-global.com".Split(';'); //正式區使用toAddress
+            //string[] recipients = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com".Split(';');
+
             foreach (var recipient in recipients)
             {
                 message.To.Add(recipient.Trim());

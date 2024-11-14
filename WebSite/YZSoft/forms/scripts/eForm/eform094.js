@@ -197,7 +197,6 @@ function minusCoCodes(leftCtl, rightCtl) {
 }
 
 function zoneInit(val, stru, el) {
-    debugger;
     if (val == '') return true;
 
     var $select = $(el).next();
@@ -324,7 +323,6 @@ function doTransaction(data) {
 function ApproveTransaction(data) {
 
     TOPCO.tempData = data;
-    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
     if (resultData == null) {
         return false;
@@ -411,52 +409,124 @@ function windowsconfrim(data) {
 
 
 }
-
-
 function sendmail(data) {
     var tid = $("#hfDataTid").val();
-    debugger;
     var toAddress = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com";
     var subject = "測試標題094";
     var content = "測試文件內容094";
-    //var resultVal = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendMail&toAddress=' + toAddress + '&subject=' + subject + '&content=' + content);
 
     debugger;
+    //// 檢查是否存在附件
+    //let attachmentsContainer = document.querySelector('#uceFormFileUpload_attAttachFiles');
+    //let attachments = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
 
-    // 檢查是否存在附件
-    let attachmentsContainer = document.querySelector('#uceFormFileUpload_attAttachFiles');
-    let attachments = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
+    
 
-    if (attachments.length > 0) {
-        // 準備 FormData 將附件資訊傳遞到 Handlers
-        let formData = new FormData();
 
-        // 遍歷附件並將檔案資訊添加到 FormData
-        attachments.forEach((attachment, index) => {
-            let filename = attachment.getAttribute('filename'); // 獲取檔名
-            let fileId = attachment.getAttribute('fileid'); // 假設有 fileId 可作為標識
 
-            // 添加附件資訊到 FormData
-            formData.append(`fileNames[${index}]`, filename);
-            formData.append(`fileIds[${index}]`, fileId);
-        });
+    // 找到 id 為 uceFormFileUpload_attAttachFiles 的 div
+    var attachmentContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    if (attachmentContainer) {
+        // 查找所有具有 fileid 屬性的子 div
+        var fileDivs = attachmentContainer.querySelectorAll("div[fileid]");
 
-        // 發送 AJAX 請求將附件資訊傳遞給 Handlers
-        fetch('../../Handlers/eForm094.ashx?method=SendSMTPEmail', {
-            method: 'POST',
-            body: formData
-        }).then(response => response.json())
-            .then(data => {
-                console.log('郵件已發送，伺服器回應:', data);
-            }).catch(error => {
-                console.error('發送郵件時出錯:', error);
-            });
+        // 提取所有 fileid 值並用逗號隔開
+        var fileidValues = Array.from(fileDivs).map(div => div.getAttribute("fileid"));
+        var fileidString = fileidValues.join(",");
+
+        var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileIds=' + fileidString);
+
+        //var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileId' + fileidString);
+        //ar resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileIds[]=${encodeURIComponent(fileidString)}');
+        //var ajaxUrl = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileId=' + fileidString);
+
+
+
+        // 以 POST 方法傳遞 fileIds
+        //var fileIdsParam = fileidValues.map(fileid => 'fileIds[]=${encodeURIComponent(fileid)}').join("&");
+
+        //let fileIds = ['202411120010', '202411120011'];  // 假設這是你取得的所有 fileid
+        //let fileIdsParam = fileIds.map(id => `fileIds[]=${encodeURIComponent(id)}`).join('&');
+
+
+        //TOPCO.ajax({
+        //    url: '../../Handlers/eForm094.ashx?method=SendSMTPEmail',
+        //    method: 'POST',
+        //    data: fileIdsParam,
+        //    success: function (response) {
+        //        console.log(response);
+        //    }
+        //});
+
+
+
+
+        console.log("fileid:", fileidString);
     } else {
-        console.log('沒有找到附件。');
+
+        var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileId=' + fileidString);
+
+        console.log("找不到 id 為 uceFormFileUpload_attAttachFiles 的 div");
     }
 
-    var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail');
 
+
+
+
+
+
+    
+
+    //var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail');
 
 
 }
+
+
+//function sendmail(data) {
+//    var tid = $("#hfDataTid").val();
+//    debugger;
+//    var toAddress = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com";
+//    var subject = "測試標題094";
+//    var content = "測試文件內容094";
+//    //var resultVal = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendMail&toAddress=' + toAddress + '&subject=' + subject + '&content=' + content);
+
+//    debugger;
+
+//    // 檢查是否存在附件
+//    let attachmentsContainer = document.querySelector('#uceFormFileUpload_attAttachFiles');
+//    let attachments = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
+
+//    if (attachments.length > 0) {
+//        // 準備 FormData 將附件資訊傳遞到 Handlers
+//        let formData = new FormData();
+
+//        // 遍歷附件並將檔案資訊添加到 FormData
+//        attachments.forEach((attachment, index) => {
+//            let filename = attachment.getAttribute('filename'); // 獲取檔名
+//            let fileId = attachment.getAttribute('fileid'); // 假設有 fileId 可作為標識
+
+//            // 添加附件資訊到 FormData
+//            formData.append(`fileNames[${index}]`, filename);
+//            formData.append(`fileIds[${index}]`, fileId);
+//        });
+
+//        // 發送 AJAX 請求將附件資訊傳遞給 Handlers
+//        fetch('../../Handlers/eForm094.ashx?method=SendSMTPEmail', {
+//            method: 'POST',
+//            body: formData
+//        }).then(response => response.json())
+//            .then(data => {
+//                console.log('郵件已發送，伺服器回應:', data);
+//            }).catch(error => {
+//                console.error('發送郵件時出錯:', error);
+//            });
+//    } else {
+//        console.log('沒有找到附件。');
+//    }
+
+//    var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail');
+
+
+
+//}
