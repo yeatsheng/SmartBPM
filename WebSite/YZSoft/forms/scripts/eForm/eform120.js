@@ -92,7 +92,7 @@ function validationD1(data) {
 
     for (var i = 0; i < frm120_D1.length; i++) {
         var $EmpNo = '', $EmpName = '', $Months = '', $AssiEmpNo = '', $AssiEmpName = '', $Amount = '', $DocNo = '', $DocDate = '', $HireDate = '', $AssiHireDate = '';
-        var $ItemDocSeq = 0;
+        var thisAssiAmount = 0, dbAssiAmount = 0;
         $EmpNo = frm120_D1[i]['EmpNo'].toString();
         $EmpName = frm120_D1[i]['EmpName'].toString();
         $Months = frm120_D1[i]['Months'].toString();
@@ -107,11 +107,10 @@ function validationD1(data) {
         //當前輔導人員，"加總明細表內所有輔導津貼金額""
         var $AssiEmpNoData = frm120_D1.filter(function (item) { return item.AssiEmpNo == $AssiEmpNo });//當前輔導人員全部資料
 
-        $ItemDocSeq = frm120_D1[i]['ItemDocSeq'].toString();
-        var $AssiEmpNoList = $.map($AssiEmpNoData, function (item) { return item.AssiEmpNo == $AssiEmpNo && item.EmpNo == $EmpNo && item.ItemDocSeq == $ItemDocSeq });
-        var $AssiQty = $AssiEmpNoList.indexOf(true) + 1;//取得當前資料為第幾筆，並加1
-        var $AssiAmount = GetAmount($AssiQty);
-
+        var $AssiQty = $AssiEmpNoData.length;//取得當前資料為第幾筆，並加1
+        var $AssiAmount = GetAmount($AssiQty); 
+       var $sumAssiAmount = $.map($AssiEmpNoData, function (item) { return parseInt(item.Amount); }).reduce((a, b) => a + b);//取得畫面上輔導津貼加總
+        
         if ([''].some(value => $('#hidBpStation').val() == value) && $EmpNo == '') {//員工編號為必填！
             msg += (validateMsg['lblEmpNoTitleValue'] + '\n');
             $("div[id=lblEmpNoTitle]").find('span').addClass('font-red');
@@ -147,7 +146,8 @@ function validationD1(data) {
         } else if ([''].some(value => $('#hidBpStation').val() == value) && moment($HireDate).isBefore($AssiHireDate)) {//員工{員工姓名(empname)}到職日不能比輔導員到職日早！
             msg += (validateMsg['HireDateError1Value'] + $EmpName + validateMsg['HireDateError2Value'] + '\n');
             if (msg != '') return msg;
-        } else if ([''].some(value => $('#hidBpStation').val() == value) && $Amount != $AssiAmount) {//輔導員({輔導員姓名(assiempname)})的津貼不正確, 請修正！
+        } 
+        else if ([''].some(value => $('#hidBpStation').val() == value) && $sumAssiAmount != $AssiAmount) {//輔導員({輔導員姓名(assiempname)})的津貼不正確, 請修正！
             msg += (validateMsg['AssiEmpNameError1Value'] + $AssiEmpName + validateMsg['AssiEmpNameError2Value'] + '\n');
             if (msg != '') return msg;
         }
@@ -410,7 +410,7 @@ function setValueDetail(type) {
     TOPCO.showLoading(false);
 
 }
-
+ 
 //明細表-新增
 function addD1Row() {
 
@@ -487,16 +487,20 @@ function delD1Row(obj) {
     $('#lblTotalInto span').text(formatNum(Total));
 }
 
-////計算輔導津貼(輔導人數)
+//計算輔導津貼(輔導人數)
 function GetAmount(n) {
-    if (n == 1) {
+    if (n == 1)
         return 1000;
-    } else if (n == 2) {
+    else if (n == 2)
+        return 1000;
+    else if (n > 2 && n < 8) {
+        var sum = 1000;
+        sum += ((n - 2) * 500)
+        return sum;
+    } else if (n > 7)
+        return 3500;
+    else
         return 0;
-    } else if (n > 2 && n < 8) {
-        return 500;
-    } else {
-        return 0;
-    }
-}
+} 
 
+ 
