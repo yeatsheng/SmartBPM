@@ -278,7 +278,7 @@ public class FRM116Service
         DataTable dtTT = new DataTable();
         try
         {
-            using (var t01prodee = _dbSrv.CreateExecutionEngine("TTConnString"))
+            using (var t01prodee = _dbSrv.CreateExecutionEngine("T01ConnString"))
             {
                 var Params = new { empno = empno };
                 for (int i = 0; i < dtTemp.Rows.Count; i++)
@@ -309,7 +309,7 @@ public class FRM116Service
                     {
                         if (cocodeTemp.Contains("H"))
                         {
-                            using (var t02prodee = _dbSrv.CreateExecutionEngine("TT2ConnString"))
+                            using (var t02prodee = _dbSrv.CreateExecutionEngine("T02ConnString"))
                             {
                                 dtTT = t02prodee.ExecuteDataTable(sqlTemp, Params);
                             }
