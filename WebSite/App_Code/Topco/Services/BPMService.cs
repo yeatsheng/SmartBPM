@@ -1,8 +1,11 @@
-﻿using BPM.Client;
+﻿using BPM;
+using BPM.Client;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
 using System.Linq;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Threading.Tasks;
@@ -13,6 +16,7 @@ using System.Xml;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
+using YZSoft.Web.DAL;
 
 /// <summary>
 /// BPMService 的摘要描述
@@ -582,5 +586,47 @@ public class BPMService
             _logSrv.Log(logLevel: LogLevel.Warning, message: string.Format("暫存表單刪除失敗：{0}", dfaftid));
         }
         return false;
+    }
+    /// <summary>
+    /// 透過表單附件編號取得寄信夾檔
+    /// </summary>
+    /// <param name="fileIds"></param>
+    /// <returns></returns>
+    public List<System.Net.Mail.Attachment> FileIdToMailAttachments(string fileIds)
+    {
+        return FileIdToMailAttachments(fileIds: fileIds.Split(';').ToList());
+    }
+    /// <summary>
+    /// 透過表單附件編號取得寄信夾檔
+    /// </summary>
+    /// <param name="fileIds"></param>
+    /// <returns></returns>
+    /// <exception cref="Exception"></exception>
+    public List<System.Net.Mail.Attachment> FileIdToMailAttachments(List<string> fileIds)
+    {
+        var result = new List<System.Net.Mail.Attachment>();
+
+        foreach (var fileId in fileIds)
+        {
+            AttachmentInfo attachment;
+            using (IYZDbProvider provider = YZDbProviderManager.DefaultProvider)
+            using (IDbConnection cn = provider.OpenConnection())
+            {
+                attachment = AttachmentManager.GetAttachmentInfo(provider, cn, fileId);
+            }
+
+            var filePath = AttachmentInfo.FileIDToPath(fileId, AttachmentManager.AttachmentRootPath);
+
+            if (!System.IO.File.Exists(filePath))
+            {
+                _logSrv.Log(LogLevel.Warning, string.Format("找不到對應檔案:fileId={0},filePath={1}", fileId, filePath));
+                throw new Exception("夾帶寄信附件失敗");
+            }
+
+            var fileinfo = new FileInfo(filePath);
+            result.Add(new System.Net.Mail.Attachment(fileinfo.FullName));
+        }
+
+        return result;
     }
 }
