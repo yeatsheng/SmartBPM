@@ -24,6 +24,7 @@ public class eForm094 : YZServiceHandler
     private readonly ILogService _logSrv;
     private readonly FRM094Service _frmSrv;
     private readonly IMsgService _msgSrv;
+    private readonly BPMService _bpmSrv;
 
     public eForm094()
     {
@@ -34,6 +35,7 @@ public class eForm094 : YZServiceHandler
         _logSrv = new LogService();
         _frmSrv = new FRM094Service(_dbSrv);
         _msgSrv = new MsgService();
+        _bpmSrv = new BPMService();
     }
 
     public object DoTransaction(HttpContext context)
@@ -129,23 +131,15 @@ public class eForm094 : YZServiceHandler
         //var toAddress = formData.FRM094.MailTo;//正式區使用
         var toAddress = context.Request.Form["toAddress"];
 
-        // 獲取上傳的文件
-        var attachmentFile = context.Request.Files["file"];
-        List<System.Net.Mail.Attachment> attachments = new List<System.Net.Mail.Attachment>();
-
-        if (attachmentFile != null && attachmentFile.ContentLength > 0)
-        {
-            var attachment = new System.Net.Mail.Attachment(attachmentFile.InputStream, attachmentFile.FileName);
-            attachments.Add(attachment);
-        }
-
+        //TODO:帶入APP_EFORM_COMMON的AttachFiles資料
+        var attachments = _bpmSrv.FileIdToMailAttachments("202409190018;202409190019;202409190020;202409190021;202409190022;202409190023;202409190024;202409190025;202409190026;202409190027");
         // 呼叫 SendMail22，傳遞附件列表
         bool val22 = _frmSrv.SendMail22(formData, subject, content, attachments);
 
         return new Result { success = val22 };
     }
 
-    
+
 
     private StringBuilder GetEmailContent_094(Form094Data formData)
     {
