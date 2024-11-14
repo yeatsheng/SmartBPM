@@ -72,7 +72,7 @@ function applyDoTransaction(data) {
     if (InChargePersonNoVal.InChargePersonNo != "") {
         TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
     }
-
+    //撈取財務長角色(MemberEmpNo)寫入主表CFO欄位(CFO工號/CFO_Keeper姓名)
     
 
     //申請原因若選擇[重製]、[註銷申請]原保管人可提供選擇並塞入欄位顯示，需在送單塞入db欄位(txtK01=>OldAsno_Ex)
