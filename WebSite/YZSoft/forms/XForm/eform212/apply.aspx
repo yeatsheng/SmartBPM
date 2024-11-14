@@ -234,7 +234,6 @@
                 SDateValue: '<%= PageLangs.Get("eform212_validate_SDate","请选择合同期限起日") %>',
                 EDateValue: '<%= PageLangs.Get("eform212_validate_EDate","请选择合同期限迄日") %>',
                 SignTimesValue: '<%= PageLangs.Get("eform212_validate_SignTimes","请选择续签次数") %>',
-
             };
         </script>
     </form>

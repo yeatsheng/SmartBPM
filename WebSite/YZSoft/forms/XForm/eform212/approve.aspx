@@ -43,7 +43,7 @@
         hidReSignYN.XDataBind = hidReSignYN.GetBPMBindingString(masterTable);
         ddlSignYears.XDataBind = ddlSignYears.GetBPMBindingString(masterTable);
         ddlSignType.XDataBind = ddlSignType.GetBPMBindingString(masterTable);
-        lblSignTypeName.XDataBind = lblSignTypeName.GetBPMBindingString(masterTable);
+        hidSignTypeName.XDataBind = hidSignTypeName.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
 
@@ -61,7 +61,7 @@
                 spanremark.Visible = true;
                 ddlSignType.Visible = true;
                 txtRemark.Visible = true;
-                lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
+                hidSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
             }
             else
             {
@@ -70,6 +70,7 @@
                 ReSignYN1.Disabled = true;
                 ReSignYN2.Disabled = true;
                 ddlSignYears.DisableExpress = string.Format("javascript('SignYearsValueChange',{0})", ddlSignYears.XDataBind);
+                lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeNameValue',{0})", hidSignTypeName.XDataBind);
             }
         }
         else
@@ -79,6 +80,7 @@
             ReSignYN1.Disabled = true;
             ReSignYN2.Disabled = true;
             ddlSignYears.DisableExpress = string.Format("javascript('SignYearsValueChange',{0})", ddlSignYears.XDataBind);
+            lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeNameValue',{0})", hidSignTypeName.XDataBind);
         }
 
     }
@@ -198,6 +200,7 @@
                                 <asp:ListItem Value="N" Text="非固定期间"></asp:ListItem>
                             </aspxform:XDropDownList>
                             <aspxform:XLabel ID="lblSignTypeName" runat="server" Visible="false"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidSignTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -246,7 +249,21 @@
 		
 		TOPCO.FnsReady.push(function () {
             $('#divRecedeBack').hide();
+
+            var resignyn = $('#hidReSignYN input').val();
+            if (resignyn !== '' && resignyn !== undefined) {
+                if (resignyn === 'Y')
+                    $('#ReSignYN1').attr('checked', true);
+                else
+                    $('#ReSignYN2').attr('checked', true);
+            }
         });
+            validateMsg = {
+                ReSignYNValue: '<%= PageLangs.Get("eform212_validate_ReSignYN","请选择用人单位回覆") %>',
+                SignYearsValue: '<%= PageLangs.Get("eform212_validate_SignYears","请选择用人单位回覆續簽几年") %>',
+                SignTypeValue: '<%= PageLangs.Get("eform212_validate_SignType","请选择续签类型") %>',
+                RemarkValue: '<%= PageLangs.Get("eform212_validate_Remark","请输入说明") %>',
+            };
         </script>
     </form>
 </body>

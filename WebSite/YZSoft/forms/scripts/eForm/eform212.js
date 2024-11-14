@@ -62,7 +62,42 @@ function validation(data) {
         if (msg != '') alert(msg);
         return false;
     }
-    
+    if ($('#hidBpStation').val() === 'C') {
+        if ($('#hidLeaders input').val().indexOf(YZSoft.LoginUser.Account) != -1) {
+            if (frm212['ReSignYN'] == '') {
+                msg += (validateMsg['ReSignYNValue'] + '\n');
+                result = false;
+                $("div[id=lblReSignYNTitle]").find('span').addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
+            }
+            else {
+                if (frm212['ReSignYN'] == 'Y') {
+                    if (frm212['SignYears'] == '') {
+                        msg += (validateMsg['SignYearsValue'] + '\n');
+                        result = false;
+                        $("div[id=lblReSignYNTitle]").find('span').addClass('font-red');
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                    if (frm212['SignType'] == '') {
+                        msg += (validateMsg['SignTypeValue'] + '\n');
+                        result = false;
+                        $("div[id=lblSignTypeTitle]").find('span').addClass('font-red');
+                        if (msg != '') alert(msg);
+                        return false;
+                    }
+                }
+            }
+        }
+        if (frm212['Remark'] == '') {
+            msg += (validateMsg['RemarkValue'] + '\n');
+            result = false;
+            $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
 
     if (msg != '') alert(msg);
 
@@ -102,7 +137,11 @@ function formatInputDate(date, type) {
         return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function SignTypeValueChange(val, e, target) {
-    $(target).find('span').text($(target).parent().find('select option:selected').text());
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
+function SignTypeNameValue(val, e, target) {
+    $(target).find('span').text(val);
     return false;
 }
 function check(target) {
