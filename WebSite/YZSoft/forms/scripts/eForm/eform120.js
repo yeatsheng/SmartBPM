@@ -92,7 +92,6 @@ function validationD1(data) {
 
     for (var i = 0; i < frm120_D1.length; i++) {
         var $EmpNo = '', $EmpName = '', $Months = '', $AssiEmpNo = '', $AssiEmpName = '', $Amount = '', $DocNo = '', $DocDate = '', $HireDate = '', $AssiHireDate = '';
-        var thisAssiAmount = 0, dbAssiAmount = 0;
         $EmpNo = frm120_D1[i]['EmpNo'].toString();
         $EmpName = frm120_D1[i]['EmpName'].toString();
         $Months = frm120_D1[i]['Months'].toString();
@@ -107,8 +106,8 @@ function validationD1(data) {
         //當前輔導人員，"加總明細表內所有輔導津貼金額""
         var $AssiEmpNoData = frm120_D1.filter(function (item) { return item.AssiEmpNo == $AssiEmpNo });//當前輔導人員全部資料
 
-        var $AssiQty = $AssiEmpNoData.length;//取得當前資料為第幾筆，並加1
-        var $AssiAmount = GetAmount($AssiQty); 
+        var $AssiQty = $AssiEmpNoData.length;//取得輔導人次
+        var $AssiAmount = GetAmount($AssiQty); //取得輔導金額
        var $sumAssiAmount = $.map($AssiEmpNoData, function (item) { return parseInt(item.Amount); }).reduce((a, b) => a + b);//取得畫面上輔導津貼加總
         
         if ([''].some(value => $('#hidBpStation').val() == value) && $EmpNo == '') {//員工編號為必填！
