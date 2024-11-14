@@ -25,7 +25,43 @@
 function validation(data) {
     var msg = '';
     var frm212 = data['FormData']['FRM212'];
-
+    if ($('#hidIsBatchHandler input').val() != 'true') {
+        if (frm212['EmpNo'] == '') {
+            msg += (validateMsg['EmpValue'] + '\n');
+            result = false;
+            $("div[id=lblEmpTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm212['Emp'] == '') {
+            msg += (validateMsg['EmpValue'] + '\n');
+            result = false;
+            $("div[id=lblEmpTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm212['Ct_sdate'] == '') {
+            msg += (validateMsg['SDateValue'] + '\n');
+            result = false;
+            $("div[id=lblCtDateTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm212['Ct_edate'] == '') {
+            msg += (validateMsg['EDateValue'] + '\n');
+            result = false;
+            $("div[id=lblCtDateTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+    }
+    if (frm212['SignTimes'] == '') {
+        msg += (validateMsg['SignTimesValue'] + '\n');
+        result = false;
+        $("div[id=lblSignTimesTitle]").find('span').addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
+    }
     
 
     if (msg != '') alert(msg);
@@ -71,6 +107,7 @@ function SignTypeValueChange(val, e, target) {
 }
 function check(target) {
     var val = $(target).val();
+    $('#hidReSignYN input').val(val);
     if (val === 'Y') {
         $('#spanresign').show();
         $('#spansigntype').show();
@@ -81,4 +118,7 @@ function check(target) {
         $('#ddlSignYears select').val('');
         $('#ddlSignType select').val('');
     }
+}
+function SignYearsValueChange(val, e, target) {
+    return true;
 }

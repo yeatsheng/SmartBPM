@@ -21,6 +21,7 @@
         var srv = new FRM212Service(_dbSrv);
         var bpStation = GetBPstation();
         var Leaders = srv.GetLeader(formData.FRM212.CoCode, formData.FRM212.EmpNo, formData.FRM212.DeptNo);
+        hidLeaders.Text = Leaders;
 
         uceFormHeader.FormName = PageLangs.Get("EFormName_212", "劳动合同续签确认单");
         lblSignTimes1.Text = PageLangs.Get("eform212_SignTimes1", "现已即将届满，请贵部确认是否续签(第 ");
@@ -39,26 +40,47 @@
         lblCt_sdate.XDataBind = lblCt_sdate.GetBPMBindingString(masterTable);
         lblCt_edate.XDataBind = lblCt_edate.GetBPMBindingString(masterTable);
         lblSignTimes.XDataBind = lblSignTimes.GetBPMBindingString(masterTable);
+        hidReSignYN.XDataBind = hidReSignYN.GetBPMBindingString(masterTable);
+        ddlSignYears.XDataBind = ddlSignYears.GetBPMBindingString(masterTable);
         ddlSignType.XDataBind = ddlSignType.GetBPMBindingString(masterTable);
         lblSignTypeName.XDataBind = lblSignTypeName.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
-
-        lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
 
         if (Request["tid"] != null)
         {
             hidBpStation.Value = bpStation;
         }
 
-        if (bpStation.Equals("C") && Leaders.Contains(LoginUser.UserID))
+        if (bpStation.Equals("C"))
         {
-            spanresign.Visible = true;
-            spansigntype.Visible = true;
-            spanremark.Visible = true;
-            ddlSignType.Visible = true;
-            txtRemark.Visible = true;
+            if (Leaders.Contains(LoginUser.UserID))
+            {
+                spanresign.Visible = true;
+                spansigntype.Visible = true;
+                spanremark.Visible = true;
+                ddlSignType.Visible = true;
+                txtRemark.Visible = true;
+                lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
+            }
+            else
+            {
+                lblSignTypeName.Visible = true;
+                uctRemark.Visible = true;
+                ReSignYN1.Disabled = true;
+                ReSignYN2.Disabled = true;
+                ddlSignYears.DisableExpress = string.Format("javascript('SignYearsValueChange',{0})", ddlSignYears.XDataBind);
+            }
         }
+        else
+        {
+            lblSignTypeName.Visible = true;
+            uctRemark.Visible = true;
+            ReSignYN1.Disabled = true;
+            ReSignYN2.Disabled = true;
+            ddlSignYears.DisableExpress = string.Format("javascript('SignYearsValueChange',{0})", ddlSignYears.XDataBind);
+        }
+
     }
 
 </script>
@@ -140,10 +162,12 @@
                         <div class="col-2 Title bg-gray">
                             <span id="spanresign" class="font-red" runat="server" visible="false">*</span>
                             <aspxform:XLabel ID="lblReSignYNTitle" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidLeaders" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-1 Title">
                             <input type="radio" id="ReSignYN1" name="SignYN" value="Y" runat="server" onclick="check(this)" />
                             <aspxform:XLabel ID="lblReSignYN1" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidReSignYN" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 ContentB">
                             <aspxform:XDropDownList ID="ddlSignYears" runat="server" CssClass="w-100">

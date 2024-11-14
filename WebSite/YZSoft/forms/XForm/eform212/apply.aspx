@@ -229,6 +229,13 @@
             $('#dtpCt_sdate').val($('#hidCt_sdate input').val().substr(0, 4) + '-' + $('#hidCt_sdate input').val().substr(4, 2) + '-' + $('#hidCt_sdate input').val().substr(6, 2));
             $('#dtpCt_edate').val($('#hidCt_edate input').val().substr(0, 4) + '-' + $('#hidCt_edate input').val().substr(4, 2) + '-' + $('#hidCt_edate input').val().substr(6, 2));
         });
+            validateMsg = {
+                EmpValue: '<%= PageLangs.Get("eform212_validate_Emp","请选择姓名") %>',
+                SDateValue: '<%= PageLangs.Get("eform212_validate_SDate","请选择合同期限起日") %>',
+                EDateValue: '<%= PageLangs.Get("eform212_validate_EDate","请选择合同期限迄日") %>',
+                SignTimesValue: '<%= PageLangs.Get("eform212_validate_SignTimes","请选择续签次数") %>',
+
+            };
         </script>
     </form>
 </body>
