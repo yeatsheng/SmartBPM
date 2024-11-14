@@ -144,33 +144,31 @@ public class FRM116Service
         DataTable dt = new DataTable();
         DataTable dtUM = new DataTable();
         DataTable dtTT = new DataTable();
-        DataTable dtTemp = new DataTable();
+        DataTable dtListed = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"select CoCode from TOPCO_BPM.dbo.APP_COCODE_SETTINGS where IsOnTT=1");
-            dtTemp = ee.ExecuteDataTable(sql);
+            dtListed = ee.ExecuteDataTable(sql);
         }
         if (!(String.IsNullOrEmpty(empno)))
         {
-            if (dtTemp.Rows.Count > 0)
+            if (dtListed.Rows.Count > 0)
             {
-                dtUM = GetGreenData(dtTemp, empnamec, empno);
+                dtUM = GetGreenData(dtListed, empnamec, empno);
                 if (dtUM.Rows.Count > 0)
                 {
                     dt.Merge(dtUM);
                 }
             }
-            if (dtTemp.Rows.Count > 0)
+            if (dtListed.Rows.Count > 0)
             {
-                dtTT = GetTTData(dtTemp, empno);
+                dtTT = GetTTData(dtListed, empno);
                 if (dtTT.Rows.Count > 0)
                 {
                     dt.Merge(dtTT);
                 }
             }
-
-        }
-      
+        }    
         return dt;
     }
 
@@ -256,15 +254,16 @@ public class FRM116Service
                         }
                     }
                 }
-                catch
-                { 
+                catch (Exception ex)
+                {
+                    _logSrv.Log(LogLevel.Warning, ex, string.Format("資產交接單發單查詢綠色ERP資料失敗,{0}", ex.ToString()));
                 }
             }
             
         }
-        catch
+        catch (Exception ex)
         {
-
+            _logSrv.Log(LogLevel.Warning, ex, string.Format("資產交接單發單查詢綠色ERP資料失敗,{0}", ex.ToString()));
         }
         return dt;
     }
@@ -277,23 +276,21 @@ public class FRM116Service
     {
         DataTable dt = new DataTable();
         DataTable dtTT = new DataTable();
-        using (var t01prodee = _dbSrv.CreateExecutionEngine("TTConnString"))
+        try
         {
-
-            var Params = new { empno = empno };
-
-
-            for (int i = 0; i < dtTemp.Rows.Count; i++)
+            using (var t01prodee = _dbSrv.CreateExecutionEngine("TTConnString"))
             {
-                var sqlTemp = "";
-                var cocodeTemp = dtTemp.Rows[i]["CoCode"].ToString();
-                if (cocodeTemp == "L" || cocodeTemp == "H")
+                var Params = new { empno = empno };
+                for (int i = 0; i < dtTemp.Rows.Count; i++)
                 {
-                    cocodeTemp += "XX";
-                }
-
-
-                sqlTemp += string.Format(@" select substr(a.faj24,1,3) cocode, a.faj02 asno, a.faj19 keepuser, substr(a.faj20,4,5) keepdeptno, d.faf02 storage, '' astype, 
+                    var sqlTemp = "";
+                    dtTT.Clear();
+                    var cocodeTemp = dtTemp.Rows[i]["CoCode"].ToString();
+                    if (cocodeTemp == "L" || cocodeTemp == "H")
+                    {
+                        cocodeTemp += "XX";
+                    }
+                    sqlTemp += string.Format(@" select substr(a.faj24,1,3) cocode, a.faj02 asno, a.faj19 keepuser, substr(a.faj20,4,5) keepdeptno, d.faf02 storage, '' astype, 
                                                '' gltype, '' glsort, '' memo, '' spec2, a.faj06 asdesc, b.gem02 keepdeptnon, c.gen02 keepusern, '' asno_seq, 
                                                 '' c_asdesc, '' c_spec1, TO_CHAR(0) c_qty, a.faj18 c_unit, '' as Receriver, '' as ReceriverName, e.azp02 COABBV  
                                                from {0}.faj_file a 
@@ -306,22 +303,36 @@ public class FRM116Service
                                                AND NOT EXISTS( SELECT fbg00 FROM {0}.fbg_file, {0}.fbh_file WHERE fbg01 = fbh01 AND fbg00='1' AND fbh03 = a.faj02 AND fbgpost='Y') 
                                                AND NOT EXISTS( SELECT fbe01 FROM {0}.fbe_file, {0}.fbf_file WHERE fbe01 = fbf01 AND fbf03 = a.faj02 AND fbepost='Y') 
                                                and a.faj19 = :empno 
-                                               order by a.faj02", cocodeTemp);
-                try
-                {
-                    dtTT.Clear();
-                    dtTT = t01prodee.ExecuteDataTable(sqlTemp, Params);
+                                               order by a.faj02", cocodeTemp);                    
+                   
+                    try
+                    {
+                        if (cocodeTemp.Contains("H"))
+                        {
+                            using (var t02prodee = _dbSrv.CreateExecutionEngine("TT2ConnString"))
+                            {
+                                dtTT = t02prodee.ExecuteDataTable(sqlTemp, Params);
+                            }
+                        }
+                        else
+                        {
+                            dtTT = t01prodee.ExecuteDataTable(sqlTemp, Params);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logSrv.Log(LogLevel.Warning, ex, string.Format("資產交接單發單查詢TT資料失敗,{0}", ex.ToString()));
+                    }
                     if (dtTT.Rows.Count > 0)
                     {
                         dt.Merge(dtTT);
                     }
                 }
-                catch
-                {
-
-                }
-
             }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, string.Format("資產交接單發單查詢TT資料失敗,{0}", ex.ToString()));
         }
         return dt;
     }

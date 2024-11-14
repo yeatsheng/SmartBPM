@@ -201,7 +201,7 @@ function atcReceriverTempValueChange(e, row, text) {
     }
 }
 function atcQuitUserTempValueChange(e, row, text) {
-    //TOPCO.showLoading(true);
+    TOPCO.showLoading(true);
     var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&EMPNAMEC=' + row.EMPNAMEC + '&EMPNO=' + row.EMPNO);
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
     grid.clearBlocks();//清空
@@ -238,7 +238,7 @@ function atcQuitUserTempValueChange(e, row, text) {
     $('#hidQuitUserName input').val(row.EMPNAMEC);
     $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
     $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
-    //TOPCO.showLoading(false);
+    TOPCO.showLoading(false);
     return true;
 }
 function initD1AutoComplete() {
