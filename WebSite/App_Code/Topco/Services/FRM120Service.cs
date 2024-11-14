@@ -207,14 +207,14 @@ public class FRM120Service
 
 
             //排除輔導人員重複，與產生輔導人員輔導人數。
-            var AssiQtySourceData = filterSourceData.GroupBy(item => new { item.AssiEmpNo, item.EmpNo })  // 依據輔導人與員工GroupBy
-                                        .Select(group => group.First())
+            var AssiQtySourceData = filterSourceData
                                         .GroupBy(item => item.AssiEmpNo)
                                         .SelectMany(group =>
                                             group.Select((item, index) => new
                                             {
                                                 item.AssiEmpNo,
                                                 item.EmpNo,
+                                                item.Months,
                                                 item.CoCode,
                                                 AssiQty = index + 1  // 產生輔導人數流水號
                                             })
@@ -222,7 +222,7 @@ public class FRM120Service
                                         .ToList();
             //整理後的輔導人員資料(GroupBy和輔導人數) join 原始資料filterSourceData
             outResult = (from assiQtyData in AssiQtySourceData
-                         join item in filterSourceData on new { assiQtyData.AssiEmpNo, assiQtyData.EmpNo } equals new { item.AssiEmpNo, item.EmpNo }
+                         join item in filterSourceData on new { assiQtyData.AssiEmpNo, assiQtyData.EmpNo,assiQtyData.Months } equals new { item.AssiEmpNo, item.EmpNo,item.Months}
                          select new FRM120_D1
                          {
                              CoCode = item.CoCode,
@@ -298,7 +298,7 @@ public class FRM120Service
     /// <summary>
     ///退件給申請人 
     ///更新K2 SQL語法
-    ///更新BPM SQL語法 ok
+    ///更新BPM SQL語法
     /// </summary>
     /// <param name="cocode"></param>
     /// <param name="AssiEmpNo"></param>
@@ -377,7 +377,7 @@ public class FRM120Service
 
             var sql = string.Format(@"
                 select a.CoCode as cocode, CONVERT(nvarchar(6), GETDATE(), 112) as yyyymm, CONVERT(nvarchar(8), b.SDateTime, 112) as doc_date,
-                  a.FormInstID as doc_no, a.AssiEmpNo as empno,
+                  a.FormInstID as doc_no, a.AssiEmpNo,
                   a.AssiDeptNo as deptno, a.Amount as amount, CONVERT(nvarchar(8), b.XDateTime, 112) as xdate,
                   b.XUser as xuser, CONVERT(nvarchar(8), b.XDateTime, 24) as xtime
                 from TOPCO_BPM.dbo.FRM120_D1 a
@@ -410,7 +410,7 @@ public class FRM120Service
         {
             yyyymm = x.Field<string>("yyyymm"),
             cocode = x.Field<string>("cocode"),
-            empno = x.Field<string>("empno"),
+            assiempno = x.Field<string>("AssiEmpNo"),
             doc_type = "BPM120",
             doc_no = x.Field<string>("doc_no")
         })
@@ -418,7 +418,7 @@ public class FRM120Service
         {
             pYM = x.Key.yyyymm,
             pCocode = x.Key.cocode,
-            pEmpCode = x.Key.empno,
+            pEmpCode = x.Key.assiempno,
             pDoc_type = x.Key.doc_type,
             pDoc_no = x.Key.doc_no,
             pKeyValue = x.Sum(y => y.Field<int>("amount"))
@@ -444,7 +444,7 @@ public class FRM120Service
         string result = string.Empty;
         HRMWebService hRMWebService = new HRMWebService();
         bool checkType = hRMWebService.AddSalaryVarItem(listInputData, out result);
-        if (!checkType) return string.Empty;
+        if (!checkType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "AddSalaryVarItem", "取得JSON失敗!!")); result = string.Empty; }
 
         return result;
     }
@@ -472,7 +472,7 @@ public class FRM120Service
             AddSalaryDSB021 addSalaryDSB021Model = new AddSalaryDSB021
             {
                 pCocode = row["cocode"].ToString().PadRight(3, 'X'),
-                pEmpCode = row["empno"].ToString(),
+                pEmpCode = row["AssiEmpNo"].ToString(),
                 pYM = row["yyyymm"].ToString(),
                 pKeyValue = row["amount"].ToString()
             };
@@ -482,7 +482,7 @@ public class FRM120Service
         string result = string.Empty;
         HRMWebService hRMWebService = new HRMWebService();
         bool checkType = hRMWebService.AddSalaryDSB021(listInputData, out result);
-        if (!checkType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：{3}", FORM_Name, "AddSalaryDSB021", "取得JSON失敗!!")); result = string.Empty; }
+        if (!checkType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}", FORM_Name, "AddSalaryDSB021", "取得JSON失敗!!")); result = string.Empty; }
 
         return result;
     }
