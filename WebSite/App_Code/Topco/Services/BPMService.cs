@@ -624,7 +624,9 @@ public class BPMService
             }
 
             var fileinfo = new FileInfo(filePath);
-            result.Add(new System.Net.Mail.Attachment(fileinfo.FullName));
+            var att = new System.Net.Mail.Attachment(fileinfo.FullName);
+            att.Name = fileinfo.Name;
+            result.Add(att);
         }
 
         return result;
