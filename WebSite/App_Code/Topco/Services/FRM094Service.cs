@@ -593,8 +593,8 @@ public class FRM094Service
     /// <param name="content"></param> 電子郵件的內容
     /// <param name="listAttachments"></param> 附件列表
     /// <returns></returns>
-    //public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
-    public bool SendMailSMTP(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    //public bool SendMailSMTP(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
     {
         bool isSucceed = true;
         try
@@ -608,7 +608,8 @@ public class FRM094Service
 
             System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage
             {
-                From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
+                //From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
+                From = new System.Net.Mail.MailAddress("bpm.dev@topco-global.com"),
                 Subject = subject,
                 BodyEncoding = System.Text.Encoding.UTF8,
                 SubjectEncoding = System.Text.Encoding.UTF8,
@@ -617,7 +618,9 @@ public class FRM094Service
                 Priority = System.Net.Mail.MailPriority.Normal
             };
 
-            string[] recipients = "alfven.kuo@topco-global.com".Split(';'); //正式區使用toAddress
+            string[] recipients = "alfven.kuo@topco-global.com".Split(';'); 
+            //string[] recipients = toAddress.Split(';'); //正式區使用toAddress
+
             //string[] recipients = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com".Split(';');
 
             foreach (var recipient in recipients)

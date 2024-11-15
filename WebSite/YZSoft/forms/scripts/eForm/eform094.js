@@ -345,17 +345,17 @@ function ApproveTransaction(data) {
         } else {
             // 這裡可以加入當 result 為 false 時的其他邏輯處理
         }
-
+        //正式區
         if (data['FormData']['FRM094']['AnnounceRangeValue'] == '03' || data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
             sendmail();
         }
 
     }
 
-
-    if (data['FormData']['FRM094']['AnnounceRangeValue'] == '03' || data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
-        sendmail();
-    }
+    //測試
+    //if (data['FormData']['FRM094']['AnnounceRangeValue'] == '03' || data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
+    //    sendmail();
+    //}
 
     //將要寫入的資料補充進去
     TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
