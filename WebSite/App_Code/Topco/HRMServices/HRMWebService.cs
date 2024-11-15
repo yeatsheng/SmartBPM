@@ -78,7 +78,10 @@ public class HRMWebService
         {
             { "pCocode",x.pCocode },
             { "pEmpCode",x.pEmpCode },
+            { "pEmpDept",x.pEmpDept},
             { "pYM",x.pYM },
+            { "pDoc_type",x.pDoc_type},
+            { "pDoc_no",x.pDoc_no},
             { "pKeyValue",x.pKeyValue }
         }).ToList();
 
@@ -88,6 +91,51 @@ public class HRMWebService
 
         return jsonType;
     }
+    /// <summary>
+    /// GetEmployee
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetEmployee(List<GetEmployee> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "TSCIntegrationService.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmployeeCode",x.pEmployeeCode },
+            { "pStrWhere",x.pStrWhere }
+        }).ToList();
 
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "GetEmployee", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetEmployee", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
 
+        return jsonType;
+    }
+    /// <summary>
+    /// GetHighEducation
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetHighEducation(List<GetHighEducation> inputData, out string jsonResult)
+    {
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+        input = inputData.Select(x =>
+        new Dictionary<string, object>
+        {
+            { "pEmpCode",x.pEmpCode }
+        }).ToList();
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, "GetHighEducation", input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetHighEducation", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 }
