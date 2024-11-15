@@ -1,0 +1,97 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Remoting.Contexts;
+using System.Runtime.Remoting.Messaging;<%@ WebHandler Language = "C#" Class="eForm177" %>
+
+using System;
+using System.Web;
+using System.Text;
+using System.IO;
+using System.Web.UI;
+using System.Web.SessionState;
+using System.Collections.Generic;
+using System.Linq;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
+using System.Data;
+using Newtonsoft.Json.Linq;
+
+public class eForm177 : YZServiceHandler
+{
+    private readonly IDbService _dbSrv;
+    private readonly FRM177Service _frmSrv;
+    private readonly IMsgService _msgSrv;
+    private readonly ILogService _logSrv;
+    private readonly ProcessService _procSrv;
+
+    public eForm177()
+    {
+        _dbSrv = new DbService();
+        _frmSrv = new FRM177Service(_dbSrv);
+        _procSrv = new ProcessService();
+        _msgSrv = new MsgService();
+        _logSrv = new LogService();
+    }
+
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form177Data>();
+        var result = new FRM177DestinationUser();
+        var bpStation = GetBPstation();
+        switch (bpStation)
+        {
+            case "":
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "A":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "B":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "C":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "D":
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "E":
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "F":
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                break;
+            case "G":
+                break;
+            case "FINISH":
+                break;
+        }
+
+        return result;
+    }
+
+    #region UI Data
+
+    //autoComplete呼叫serivce重新取得來源資料 測試
+    public void initAtcAuditEmpNo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        AtcAuditEmpNoResult AtcAuditEmpNoResult = yzReq.GetFromPostData<AtcAuditEmpNoResult>();
+        DataTable dt = new DataTable();
+        dt = _frmSrv.GetAuditEmpNoData(AtcAuditEmpNoResult.CoCode, "");
+        HttpContext.Current.Session[AtcAuditEmpNoResult.cacheName] = dt;
+    } 
+    #endregion
+}
