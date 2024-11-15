@@ -14,9 +14,14 @@
             if (val != null) {
                 TOPCO.setFormValue('FRM116', key, val);
             }
-        }
-    
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM116.QuitUserName +" "+$('#uceFormHeader_lblFolio')[0].innerHTML);
+    }
+    var QuitDate = '';
+    if ($('#hidQuitDate input').val() != '') {
+        var QUITDate = new Date($('#hidQuitDate input').val().replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'));
+        QuitDate = '(' + formatInputDate(QUITDate) + ')';
+    }
+   
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', data.FormData.FRM116.QuitUserName + " " + $('#uceFormHeader_lblFolio')[0].innerHTML + QuitDate);
     return true;
 }
 function approveDoTransaction(data) {
@@ -201,45 +206,71 @@ function atcReceriverTempValueChange(e, row, text) {
     }
 }
 function atcQuitUserTempValueChange(e, row, text) {
+    if (row === undefined) {
+        return;
+    }
     TOPCO.showLoading(true);
-    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=Assets&EMPNAMEC=' + row.EMPNAMEC + '&EMPNO=' + row.EMPNO);
-    var grid = agent.findGridFromTableName('', 'FRM116_D1');  
-    grid.clearBlocks();//清空
-    $("#rowD1NoData").show();
-    if (resultData.length > 0) {
-        $("#rowD1NoData").hide();
-        for (var i = 0; i < resultData.length; i++) {
-            grid.appendBlock(0);//增加一行明細
-            let lblAsno = $("div[name=lblAsno] span");
-            let lblAsdesc = $("div[name=hidAsdesc] input");
-            let lblAsdescTemp = $("label[name=lblAsdescTemp]");
-            let lblCoabbv = $("div[name=lblCoabbv] span");
-            let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
-            let lblKeepusern = $("div[name=lblKeepusern] span");
-            let lblStorage = $("div[name=lblStorage] span");
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm116.ashx?method=Assets&EMPNAMEC='+ row.EMPNAMEC + '&EMPNO=' + row.EMPNO,
+        success: function (result) {
+            try {
+                var resultData = JSON.parse(result);
+                var grid = agent.findGridFromTableName('', 'FRM116_D1');
+                grid.clearBlocks();//清空
+                $("#rowD1NoData").show();
+                if (resultData.length > 0) {
+                    $("#rowD1NoData").hide();
+                    for (var i = 0; i < resultData.length; i++) {
+                        grid.appendBlock(0);//增加一行明細
+                        let lblAsno = $("div[name=lblAsno] span");
+                        let lblAsdesc = $("div[name=hidAsdesc] input");
+                        let lblAsdescTemp = $("label[name=lblAsdescTemp]");
+                        let lblCoabbv = $("div[name=lblCoabbv] span");
+                        let lblKeepdeptnon = $("div[name=lblKeepdeptnon] span");
+                        let lblKeepusern = $("div[name=lblKeepusern] span");
+                        let lblStorage = $("div[name=lblStorage] span");
 
-            lblAsno[i].innerText = resultData[i].ASNO;
-            lblAsdescTemp[i].innerText = resultData[i].ASDESC;
-            lblAsdesc[i].value = resultData[i].ASDESC;
-            lblCoabbv[i].innerText = resultData[i].COABBV;
-            lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
-            lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
-            lblStorage[i].innerText = resultData[i].STORAGE;
-            var $table = $('#tableD1').find('div#Receriver table').eq(i);
-            TOPCO.resetAutoComplete($table, (i + 1).toString());
-        }      
-    }
-    else {
-        var msg = '';
-        msg += validateMsg['NoFindDataValue'] + '\n';
-        if (msg != '') alert(msg);
-    }
-    $('#hidQuitUser input').val(row.EMPNO);
-    $('#hidQuitUserName input').val(row.EMPNAMEC);
-    $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
-    $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
-    TOPCO.showLoading(false);
-    return true;
+                        lblAsno[i].innerText = resultData[i].ASNO;
+                        lblAsdescTemp[i].innerText = resultData[i].ASDESC;
+                        lblAsdesc[i].value = resultData[i].ASDESC;
+                        lblCoabbv[i].innerText = resultData[i].COABBV;
+                        lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
+                        lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
+                        lblStorage[i].innerText = resultData[i].STORAGE;
+                        var $table = $('#tableD1').find('div#Receriver table').eq(i);
+                        TOPCO.resetAutoComplete($table, (i + 1).toString());
+                    }
+                }
+                else {
+                    var msg = '';
+                    msg += validateMsg['NoFindDataValue'] + '\n';
+                    if (msg != '') alert(msg);
+                }
+                $('#hidQuitUser input').val(row.EMPNO);
+                $('#hidQuitUserName input').val(row.EMPNAMEC);
+                $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
+                $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
+                if (row.QUITDATE !== null || row.QUITDATE !== undefined) {
+                    $('#hidQuitDate input').val(row.QUITDATE);
+                }
+            } catch (e) {
+               
+            }
+          
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+        }
+    });
+}
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 function initD1AutoComplete() {
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  

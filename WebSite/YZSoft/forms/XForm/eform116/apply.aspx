@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.js?20241114"></script>
+    <script src="../../scripts/eForm/eform116.js?20241115"></script>
 </head>
 <body>
     <form runat="server">
@@ -119,6 +119,7 @@
                                    <aspxform:XTextBox ID="hidQuitUserLeaderName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                   <aspxform:XTextBox ID="hidQuitUser" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                                   <aspxform:XTextBox ID="hidQuitUserName" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                                  <aspxform:XTextBox ID="hidQuitDate" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                              </div>
                         </div>
                     </div>
@@ -139,7 +140,7 @@
                                  </cc1:AutoComplete>
                               
                              </div>
-                            <button class="btn btn-secondary"  type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()"></button>
+                            <button class="btn btn-secondary"  type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()" style="margin-bottom: 5px;"></button>
                         </div>
                     </div>
 
