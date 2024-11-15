@@ -97,7 +97,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public bool GetEmployee(List<GetEmployee> inputData, out string jsonResult)
+    public bool GetEmployee(List<GetEmployeeModel> inputData, out string jsonResult)
     {
         jsonResult = string.Empty;
         List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();

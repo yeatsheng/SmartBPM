@@ -86,8 +86,8 @@ public class FRM123Service
     public string getTSC(string empno)
     {
         var respContent = string.Empty;
-        var listInputData = new List<GetEmployee>();
-        var getEmployee = new GetEmployee { pEmployeeCode = empno, pStrWhere = "" };
+        var listInputData = new List<GetEmployeeModel>();
+        var getEmployee = new GetEmployeeModel { pEmployeeCode = empno, pStrWhere = "" };
         listInputData.Add(getEmployee);
         var hRMWebService = new HRMWebService();
         var result = hRMWebService.GetEmployee(listInputData, out respContent);
