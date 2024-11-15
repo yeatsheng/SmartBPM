@@ -187,7 +187,7 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
     } else if (['B'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyScheduleDate'] == '') {//矯正指定完成日為必填！
-        msg += (validateMsg['lblRemedyScheduleDateTitleErrorValue'] + '\n');
+        msg += (validateMsg['lblRemedyScheduleDateTitle'] + '\n');
         result = false;
         $('#lblRemedyScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
@@ -195,37 +195,37 @@ function validation(data) {
     }
     //第三階段
     else if (['F'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyCheckDate'] == '') {//矯正覆查日期為必填！
-        msg += (validateMsg['lblRemedyCheckDateTitleError1Value'] + '\n');
+        msg += (validateMsg['lblRemedyCheckDateTitle1'] + '\n');
         result = false;
         $('#lblRemedyCheckDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyCheckDate)) {//矯正預定完成日不可小於簽核日期！
-        msg += (validateMsg['lblRemedyCheckDateTitleError2Value'] + '\n');
+        msg += (validateMsg['lblRemedyCheckDateTitle2'] + '\n');
         result = false;
         $('#lblRemedyCheckDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (['F'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyCheckExplain'] == '') {//矯正覆查說明為必填！
-        msg += (validateMsg['lblRemedyCheckExplainTitleErrorValue'] + '\n');
+        msg += (validateMsg['lblRemedyCheckExplainTitle'] + '\n');
         result = false;
         $('#lblRemedyCheckExplainTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (['F'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyCheckResult'] == '') {//矯正覆查結果為必填！
-        msg += (validateMsg['lblRemedyCheckResultTitleErrorValue'] + '\n');
+        msg += (validateMsg['lblRemedyCheckResultTitle'] + '\n');
         result = false;
         $('#lblRemedyCheckResultTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (['F'].some(value => $('#hidBpStation').val() == value) && frm177['PreventionScheduleDate'] == '') {//預計追蹤預防機制成效日期為必填！
-        msg += (validateMsg['lblPreventionScheduleDateTitleError1Value'] + '\n');
+        msg += (validateMsg['lblPreventionScheduleDateTitle1'] + '\n');
         result = false;
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($PreventionScheduleDate)) {//預計追蹤預防機制成效日期不可小於簽核日期！
-        msg += (validateMsg['lblPreventionScheduleDateTitleError2Value'] + '\n');
+        msg += (validateMsg['lblPreventionScheduleDateTitle2'] + '\n');
         result = false;
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
@@ -513,7 +513,7 @@ function initAtcAuditEmpNoInfoSource() {
             var AtcPostData = {
                 CoCode: YZSoft.LoginUser.CoCode,
                 cacheName: atcAuditEmpNoInfoCacheName,
-                type: 'apply'
+                Type: 'apply'
             };
             $.ajax({
                 type: 'POST',
@@ -533,7 +533,7 @@ function initAtcAuditEmpNoInfoSource() {
             var AtcPostData = {
                 CoCode: YZSoft.LoginUser.CoCode,
                 cacheName: atcAuditEmpNoInfoCacheName,
-                type: ' '
+                Type: ' '
             };
             $.ajax({
                 type: 'POST',

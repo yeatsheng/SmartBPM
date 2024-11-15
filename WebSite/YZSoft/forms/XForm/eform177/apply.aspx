@@ -672,14 +672,14 @@
                     lblAuditReplyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblAuditReplyTitleErrorValue", "受查說明為必填！") %>',
                     lblRemedyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyTitleErrorValue", "矯正措施為必填！") %>',
                     lblPreventionTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblPreventionTitleErrorValue", "預防機制為必填！") %>',
-                    lblRemedyScheduleDateTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitleErrorValue", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle", "矯正指定完成日為必填！") %>',
 
-                    lblRemedyCheckDateTitleError1Value: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitleError1Value", "矯正覆查日期為必填！") %>',
-                    lblRemedyCheckDateTitleError2Value: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitleError2Value", "矯正預定完成日不可小於簽核日期！") %>',
-                    lblRemedyCheckExplainTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckExplainTitleErrorValue", "矯正覆查說明為必填！") %>',
-                    lblRemedyCheckResultTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckResultTitleErrorValue", "矯正覆查結果為必填！") %>',
-                    lblPreventionScheduleDateTitleError1Value: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle1ErrorValue", "預計追蹤預防機制成效日期為必填！") %>',
-                    lblPreventionScheduleDateTitleError2Value: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle2ErrorValue", "預計追蹤預防機制成效日期不可小於簽核日期！") %>',
+                    lblRemedyCheckDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle1", "矯正覆查日期為必填！") %>',
+                    lblRemedyCheckDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
+                    lblRemedyCheckExplainTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckExplainTitle", "矯正覆查說明為必填！") %>',
+                    lblRemedyCheckResultTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckResultTitle", "矯正覆查結果為必填！") %>',
+                    lblPreventionScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle1", "預計追蹤預防機制成效日期為必填！") %>',
+                    lblPreventionScheduleDateTitle2: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle2", "預計追蹤預防機制成效日期不可小於簽核日期！") %>',
 
 
                 };

@@ -90,7 +90,7 @@ public class eForm177 : YZServiceHandler
         var yzReq = new YZRequest(context);
         AtcAuditEmpNoResult AtcAuditEmpNoResult = yzReq.GetFromPostData<AtcAuditEmpNoResult>();
         DataTable dt = new DataTable();
-        dt = _frmSrv.GetAuditEmpNoData(AtcAuditEmpNoResult.CoCode, "");
+        dt = _frmSrv.GetAuditEmpNoData(AtcAuditEmpNoResult.CoCode, AtcAuditEmpNoResult.Type);
         HttpContext.Current.Session[AtcAuditEmpNoResult.cacheName] = dt;
     } 
     #endregion
