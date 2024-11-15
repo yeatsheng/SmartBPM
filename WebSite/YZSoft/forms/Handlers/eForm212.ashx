@@ -34,7 +34,12 @@ public class eForm212 : YZServiceHandler
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
 
-        switch (GetBPstation())
+        if (bpStation.Equals("FINISH"))
+        {
+            _frmSrv.FinishHandle(formData.FRM212.CoCode, formData.FRM212.FormInstID, formData.FRM212.EmpNo, formData.FRM212.DeptNo, formData.FRM212.DutyScript, formData.FRM212.Ct_sdate, formData.FRM212.Ct_edate, LoginUser.UserID, formData.FRM212.SignType, formData.FRM212.SignYears);
+        }
+
+        switch (bpStation)
         {
             case "":
             case "A":

@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Org.BouncyCastle.Crypto.Tls;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
-using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM212Service 的摘要描述
@@ -12,11 +13,13 @@ using Topco.Utility.Service.Authentication;
 public class FRM212Service
 {
     private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
     private readonly ProcessService _procSrv;
     private const string FORM_ID = "212";
     public FRM212Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
+        _logSrv = new LogService();
         _procSrv = new ProcessService();
     }
     /// <summary>
@@ -60,7 +63,7 @@ public class FRM212Service
         var Leaders = string.Join(";", result.ToArray());
         return Leaders;
     }
-    public bool FinishHandle(string cocode,string empno,string deptno,string dutyscript,string ct_sdate,string ct_edate,string loginuser,string signtype,string signyears)
+    public bool FinishHandle(string cocode, string forminstid, string empno, string deptno, string dutyscript, string ct_sdate, string ct_edate, string loginuser, string signtype, string signyears)
     {
         var result = false;
         var dcd003data = GetDCD003Data(cocode, empno).FirstOrDefault();
@@ -77,9 +80,27 @@ public class FRM212Service
                            where cocode=:cocode and empno=:empno");
         var sqlParams003 = new { cocode = cocode, empno = empno, ct_sdate = newct_sdate, ct_edate = newct_edate };
         var data = GetDCD003Data(cocode, empno, "DHR102").FirstOrDefault();
-        var INSERTDHR102 = string.Format(@"insert into dhr102(cocode,empno,serino,trancode,valdate,deptno,workcls,dutyclass,dutylevel,dutyno,dutyscript,leader,agent1,agent2,agent3,signcode,fullabs,io,location,memo1,xdate,xtime,xuser,g_deptno,reason,dscripte,i_dutyno,i_dscriptc,i_dscripte,ct_sdate,ct_edate,sop_role,adm_rank,job_type)
-                           values (:cocode,:empno,:serino,:trancode,:valdate,:deptno,:workcls,:dutyclass,:dutylevel,:dutyno,:dutyscript,:leader,:agent1,:agent2,:agent3,:signcode,:fullabs,:io,:location,:memo1,:xdate,:xtime,:xuser,:g_deptno,:reason,:dscripte,:i_dutyno,:i_dscriptc,:i_dscripte,:ct_sdate,:ct_edate,:sop_role,:adm_rank,:job_type)");
-        var sqlParams102 = new { cocode = data.COCODE, empno = data.EMPNO, serino = "", trancode = 18, valdate = newct_sdate, deptno = data.DEPTNO, workcls = data.WORKCLS, dutyclass = data.DCLASS, dutylevel = data.DLEVEL, dutyno = data.DUTYNO, dutyscript = data.DUTYSCRIPT, leader = data.LEADER, agent1 = data.AGENT1, agent2 = data.AGENT2, agent3 = data.AGENT3, signcode = data.SIGNCODE, fullabs = data.FULLABS, io = data.IO, location = data.LOCATION, memo1 = "由勞動合同寫回",xdate=nowdate,xtime=nowtime,xuser=loginuser,g_deptno=data.G_DEPTNO,reason="",dscripte=data.DSCRIPTE, i_dutyno=data.I_DUTYNO, i_dscriptc=data.I_DSCRIPTC, i_dscripte=data.I_DSCRIPTE, ct_sdate = newct_sdate, ct_edate = newct_edate,sop_role=data.SOP_ROLE,adm_rank=data.ADM_RANK, job_type=data.JOB_TYPE };
+        var INSERTDHR102 = string.Format(@"insert into dhr102(cocode,empno,serino,trancode,valdate,deptno,workcls,dutyclass,dutylevel,dutyno,dutyscript,leader,agent1,agent2,agent3,signcode,fullabs,io,location,memo1,xdate,xtime,xuser,g_deptno,reason,dscripte,i_dutyno,i_dscriptc,i_dscripte,ct_sdate,ct_edate,sop_role,adm_rank,job_type,leader_pay,ins_leave,exp_date,certificate,leaveedm1,leaveedm2,leaveedm3,leavememo,cptransfer,assignment,settlement,is_insure,assi_sdate,assi_edate,updatedcd003,diary,diarymemo,estatus,chkip)
+                           values (:cocode,:empno,:serino,:trancode,:valdate,:deptno,:workcls,:dutyclass,:dutylevel,:dutyno,:dutyscript,:leader,:agent1,:agent2,:agent3,:signcode,:fullabs,:io,:location,:memo1,:xdate,:xtime,:xuser,:g_deptno,:reason,:dscripte,:i_dutyno,:i_dscriptc,:i_dscripte,:ct_sdate,:ct_edate,:sop_role,:adm_rank,:job_type,:leader_pay,:ins_leave,:exp_date:,certificate,:leaveedm1,:leaveedm2,:leaveedm3,:leavememo,:cptransfer,:assignment,:settlement,:is_insure,:assi_sdate,:assi_edate,:updatedcd003,:diary,:diarymemo,:estatus,:chkip)");
+        var sqlParams102 = new { cocode = data.COCODE, empno = data.EMPNO, serino = "", trancode = 18, valdate = newct_sdate, deptno = data.DEPTNO, workcls = data.WORKCLS, dutyclass = data.DCLASS, dutylevel = data.DLEVEL, dutyno = data.DUTYNO, dutyscript = data.DUTYSCRIPT, leader = data.LEADER, agent1 = data.AGENT1, agent2 = data.AGENT2, agent3 = data.AGENT3, signcode = data.SIGNCODE, fullabs = data.FULLABS, io = data.IO, location = data.LOCATION, memo1 = "由勞動合同寫回", xdate = nowdate, xtime = nowtime, xuser = loginuser, g_deptno = data.G_DEPTNO, reason = "", dscripte = data.DSCRIPTE, i_dutyno = data.I_DUTYNO, i_dscriptc = data.I_DSCRIPTC, i_dscripte = data.I_DSCRIPTE, ct_sdate = newct_sdate, ct_edate = newct_edate, sop_role = data.SOP_ROLE, adm_rank = data.ADM_RANK, job_type = data.JOB_TYPE, leader_pay = data.LEADER_PAY, ins_leave = "無", exp_date = "無", certificate = data.CERTIFICATE, leaveedm1 = data.LEAVEEFM1, leaveedm2 = data.LEAVEEFM2, leaveedm3 = data.LEAVEEFM3, leavememo = data.LEAVEMEMO, cptransfer = data.CPTRANSFER, assignment = data.ASSIGNMENT, settlement = "無", is_insure = "無", assi_sdate = data.ASSI_SDATE, assi_edate = data.ASSI_EDATE, updatedcd003 = DateTime.Now.ToString("yyyyMMdd HH:mm:ss"), diary = data.DIARY, diarymemo = data.DIARYMEMO, estatus = data.ESTATUS, chkip = data.CHKIP };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            try
+            {
+                ee.BeginTransaction();
+                ee.Execute(INSERTDHR116, sqlParams116);
+                ee.Execute(UPDATEDCD003, sqlParams003);
+                ee.Execute(INSERTDHR102, sqlParams102);
+                ee.Commit();
+                result = true;
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("劳动合同续签确认单资料写入失败,{0},{1}", forminstid, ex.ToString()));
+                result = false;
+            }
+        }
         return result;
     }
     public IEnumerable<DCD003Data> GetDCD003Data(string cocode, string empno, string dhr102 = "")

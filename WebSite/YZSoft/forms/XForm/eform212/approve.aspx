@@ -52,6 +52,12 @@
             hidBpStation.Value = bpStation;
         }
 
+        //除了收件匣，其他匣開啟表單隱藏意見欄
+        if (Request["pid"] == null)
+        {
+            uceFormComment.Visible = false;
+        }
+
         if (bpStation.Equals("C"))
         {
             if (Leaders.Contains(LoginUser.UserID))
