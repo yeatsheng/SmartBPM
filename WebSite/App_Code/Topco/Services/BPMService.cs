@@ -592,22 +592,27 @@ public class BPMService
     /// </summary>
     /// <param name="fileIds"></param>
     /// <returns></returns>
-    public List<System.Net.Mail.Attachment> FileIdToMailAttachments(string fileIds)
-    {
-        return FileIdToMailAttachments(fileIds: fileIds.Split(';').ToList());
-    }
+    //public List<System.Net.Mail.Attachment> FileIdToMailAttachments(string fileIds)
+    //{
+    //    return FileIdToMailAttachments(fileIds: fileIds.Split(';').ToList());
+    //}
+
+
     /// <summary>
     /// 透過表單附件編號取得寄信夾檔
     /// </summary>
     /// <param name="fileIds"></param>
     /// <returns></returns>
     /// <exception cref="Exception"></exception>
-    public List<System.Net.Mail.Attachment> FileIdToMailAttachments(List<string> fileIds)
+    public List<System.Net.Mail.Attachment> FileIdToMailAttachments(string[] fileIds, string[] fileNames)
     {
         var result = new List<System.Net.Mail.Attachment>();
 
-        foreach (var fileId in fileIds)
+        for (int i = 0; i < fileIds.Length; i++)
         {
+            string fileId = fileIds[i];
+            string fileName = fileNames.Length > i ? fileNames[i] : string.Empty; // 取得對應的檔名
+
             AttachmentInfo attachment;
             using (IYZDbProvider provider = YZDbProviderManager.DefaultProvider)
             using (IDbConnection cn = provider.OpenConnection())
@@ -625,10 +630,42 @@ public class BPMService
 
             var fileinfo = new FileInfo(filePath);
             var att = new System.Net.Mail.Attachment(fileinfo.FullName);
-            att.Name = fileinfo.Name;
+            att.Name = !string.IsNullOrEmpty(fileName) ? fileName : fileinfo.Name; // 使用提供的檔名
             result.Add(att);
         }
 
         return result;
     }
+
+    //public List<System.Net.Mail.Attachment> FileIdToMailAttachments(List<string> fileIds)
+    //{
+    //    var result = new List<System.Net.Mail.Attachment>();
+
+    //    foreach (var fileId in fileIds)
+    //    {
+    //        AttachmentInfo attachment;
+    //        using (IYZDbProvider provider = YZDbProviderManager.DefaultProvider)
+    //        using (IDbConnection cn = provider.OpenConnection())
+    //        {
+    //            attachment = AttachmentManager.GetAttachmentInfo(provider, cn, fileId);
+    //        }
+
+    //        var filePath = AttachmentInfo.FileIDToPath(fileId, AttachmentManager.AttachmentRootPath);
+
+    //        if (!System.IO.File.Exists(filePath))
+    //        {
+    //            _logSrv.Log(LogLevel.Warning, string.Format("找不到對應檔案:fileId={0},filePath={1}", fileId, filePath));
+    //            throw new Exception("夾帶寄信附件失敗");
+    //        }
+
+    //        var fileinfo = new FileInfo(filePath);
+    //        var att = new System.Net.Mail.Attachment(fileinfo.FullName);
+    //        att.Name = fileinfo.Name;
+    //        result.Add(att);
+    //    }
+
+    //    return result;
+    //}
+
+
 }
