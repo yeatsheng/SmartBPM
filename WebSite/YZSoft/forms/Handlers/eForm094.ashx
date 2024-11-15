@@ -90,6 +90,7 @@ public class eForm094 : YZServiceHandler
             var mailContent = GetEmailContent_094(formData);
             var content = mailContent.ToString();
             var subject = formData.FRM094.EmailAnnounceTopic;
+            //var toAddress = formData.FRM094.MailTo;//正式區使用
             var toAddress = context.Request.Form["toAddress"];
 
             // 檢查是否有 fileIds 查詢字符串參數
@@ -112,12 +113,17 @@ public class eForm094 : YZServiceHandler
             }
 
             // 如果 fileIds 為 null 或空陣列，則 attachments 設為 null
-            var attachments = (fileIds != null && fileIds.Length > 0)
-                ? _bpmSrv.FileIdToMailAttachments(fileIds, fileNames) // 傳遞 fileNames
-                : null;
+            List<System.Net.Mail.Attachment> attachments = null;
+            if (fileIds != null && fileIds.Length > 0)
+            {
+                // Adjust to pass fileIds as a semicolon-separated string for compatibility with FileIdToMailAttachments
+                string fileIdsString = string.Join(";", fileIds);
+                attachments = _bpmSrv.FileIdToMailAttachments(fileIdsString);
+            }
 
             // 呼叫 SendMailSMTP，傳遞附件列表（如果 attachments 為 null，SendMail22 仍可正常執行）
             bool val22 = _frmSrv.SendMailSMTP(formData, subject, content, attachments);
+                //bool val22 = _frmSrv.SendMailSMTP(toAddress, subject, content, attachments);//正式區使用
 
             return new { success = val22 };
         }
@@ -126,6 +132,53 @@ public class eForm094 : YZServiceHandler
             return new { success = false, errorMessage = ex.Message };
         }
     }
+
+
+
+    //private object SendSMTPEmail(HttpContext context)
+    //{
+    //    try
+    //    {
+    //        var formData = GetFormData<Form094Data>();
+    //        var mailContent = GetEmailContent_094(formData);
+    //        var content = mailContent.ToString();
+    //        var subject = formData.FRM094.EmailAnnounceTopic;
+    //        var toAddress = context.Request.Form["toAddress"];
+
+    //        // 檢查是否有 fileIds 查詢字符串參數
+    //        string queryStringFileIds = context.Request.QueryString["fileIds"];
+    //        string queryStringFileNames = context.Request.QueryString["fileNames"]; // 取得檔名
+    //        string[] fileIds = null;
+    //        string[] fileNames = null;
+
+    //        if (!string.IsNullOrEmpty(queryStringFileIds))
+    //        {
+    //            // 使用逗號分隔 queryStringFileIds 來取得 fileIds 陣列
+    //            fileIds = queryStringFileIds.Split(',');
+    //            fileNames = queryStringFileNames.Split(','); // 取得對應的檔名
+    //        }
+    //        else
+    //        {
+    //            // 如果 queryStringFileIds 為空，嘗試從 Form 獲取 fileIds[] 和 fileNames[] 值
+    //            fileIds = context.Request.Form.GetValues("fileIds[]");
+    //            fileNames = context.Request.Form.GetValues("fileNames[]");
+    //        }
+
+    //        // 如果 fileIds 為 null 或空陣列，則 attachments 設為 null
+    //        var attachments = (fileIds != null && fileIds.Length > 0)
+    //            ? _bpmSrv.FileIdToMailAttachments(fileIds, fileNames) // 傳遞 fileNames
+    //            : null;
+
+    //        // 呼叫 SendMailSMTP，傳遞附件列表（如果 attachments 為 null，SendMail22 仍可正常執行）
+    //        bool val22 = _frmSrv.SendMailSMTP(formData, subject, content, attachments);
+
+    //        return new { success = val22 };
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        return new { success = false, errorMessage = ex.Message };
+    //    }
+    //}
 
 
 

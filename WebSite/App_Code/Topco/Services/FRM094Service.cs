@@ -593,7 +593,7 @@ public class FRM094Service
     /// <param name="content"></param> 電子郵件的內容
     /// <param name="listAttachments"></param> 附件列表
     /// <returns></returns>
-    //private bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    //public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
     public bool SendMailSMTP(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
     {
         bool isSucceed = true;
