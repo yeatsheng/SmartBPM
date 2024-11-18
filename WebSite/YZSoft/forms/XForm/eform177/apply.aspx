@@ -21,9 +21,7 @@
         var masterTable = "FRM177";
 
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
-        var url = string.Format("{0}/{1}", preSiteURL, "RiskGradeReference");
-        url = string.Format("{0}/{1}", "https://dev170-1-206.topco-global.com", "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
-        //url = string.Format("{0}/{1}",preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        var url = string.Format("{0}/{1}", preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
         hidPreSiteURL.Value = preSiteURL;
         ReferenceUrl.HRef = url;
 
@@ -71,10 +69,10 @@
         dtpAuditPeriodStart.XDataBind = dtpAuditPeriodStart.GetBPMBindingString(masterTable);
         dtpAuditPeriodEnd.XDataBind = dtpAuditPeriodEnd.GetBPMBindingString(masterTable);
 
-        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人"); 
+        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人");
 
         atcAuditEmpNoInfo.XDataBindText = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpName");
-        atcAuditEmpNoInfo.XDataBindValue = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpNo"); 
+        atcAuditEmpNoInfo.XDataBindValue = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpNo");
         foreach (AutoCompleteColumn column in atcAuditEmpNoInfo.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform177_atcAuditEmpNoInfo_{0}", column.BaseFieldName), column.Title);
@@ -143,7 +141,7 @@
         {
             hidBpStation.Value = GetBPstation();
         }
-         
+
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
@@ -201,7 +199,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.js?20240806005"></script>
+    <script src="../../scripts/eForm/eform177.js?20241118001"></script>
 </head>
 <body>
     <form runat="server">
@@ -411,7 +409,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 d-flex align-items-center">
-                                        <a href="url" runat="server" id="ReferenceUrl"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
+                                        <a href="url" runat="server" id="ReferenceUrl" target="_blank"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
 
                                     </div>
                                 </div>
@@ -604,7 +602,7 @@
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
                 return applyDoTransaction(data);
-            } 
+            }
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 validateMsg = {

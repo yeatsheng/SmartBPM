@@ -19,12 +19,9 @@
     {
         var srv = new FRM177Service(_dbSrv);
         var masterTable = "FRM177";
-        
+
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
-        var url = string.Format("{0}/{1}", preSiteURL, "RiskGradeReference");
-        ///YZSoft/forms/XForm/eform177/RiskGradeReference.aspx
-        url = string.Format("{0}/{1}", "https://dev170-1-206.topco-global.com", "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
-        //url = string.Format("{0}/{1}",preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        var url = string.Format("{0}/{1}", preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
         hidPreSiteURL.Value = preSiteURL;
         ReferenceUrl.HRef = url;
 
@@ -47,7 +44,7 @@
         lblAuditDeptNoTitle.Text = PageLangs.Get("eform177_lblAuditDeptNoTitle", "受查部門");
         hidAuditDeptNo.XDataBind = hidAuditDeptNo.GetBPMBindingString(masterTable);
         lblAuditDeptName.XDataBind = lblAuditDeptName.GetBPMBindingString(masterTable);
-        
+
         lblAuditPeriodTitle.Text = PageLangs.Get("eform177_lblAuditPeriodTitle", "查核期間");
         hidAuditPeriodStart.XDataBind = hidAuditPeriodStart.GetBPMBindingString(masterTable);
         lblAuditPeriodStartInfo.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAuditPeriodStart.XDataBind);
@@ -55,10 +52,10 @@
         hidAuditPeriodEnd.XDataBind = hidAuditPeriodEnd.GetBPMBindingString(masterTable);
         lblAuditPeriodEndInfo.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAuditPeriodEnd.XDataBind);
 
-        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人"); 
-        hidAuditEmpNo.XDataBind = hidAuditEmpNo.GetBPMBindingString(masterTable); 
-        lblAuditEmpName.XDataBind = lblAuditEmpName.GetBPMBindingString(masterTable); 
-        lblAuditEmpNameNone.Text= PageLangs.Get("eform177_lblAuditEmpNameNull", "無");
+        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人");
+        hidAuditEmpNo.XDataBind = hidAuditEmpNo.GetBPMBindingString(masterTable);
+        lblAuditEmpName.XDataBind = lblAuditEmpName.GetBPMBindingString(masterTable);
+        lblAuditEmpNameNone.Text = PageLangs.Get("eform177_lblAuditEmpNameNull", "無");
 
         lblCycleTypeTitle.Text = PageLangs.Get("eform177_lblCycleTypeTitle", "循環別");
         hidCycleTypeName.XDataBind = hidCycleTypeName.GetBPMBindingString(masterTable);
@@ -205,7 +202,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.js?20240806006"></script>
+    <script src="../../scripts/eForm/eform177.js?20241118001"></script>
 </head>
 <body>
     <form runat="server">
@@ -328,7 +325,7 @@
                                 <aspxform:XTextBox ID="hidRiskGrade" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblRiskGradeName" runat="server" CssClass="text-break"></aspxform:XLabel>
                                 <div class="form-check form-check-inline m-0 d-flex align-items-center">
-                                    <a href="url" runat="server" id="ReferenceUrl"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
+                                    <a href="url" runat="server" id="ReferenceUrl" target="_blank"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
                                 </div>
                             </div>
                         </div>
@@ -525,7 +522,7 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
-                 <input type="hidden" id="hidPreSiteURL" runat="server">
+                <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
