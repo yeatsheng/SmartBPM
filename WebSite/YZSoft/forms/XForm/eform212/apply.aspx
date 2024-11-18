@@ -67,7 +67,6 @@
         lblDeptName.XDataBind = lblDeptName.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
         ddlSignTimes.XDataBind = ddlSignTimes.GetBPMBindingString(masterTable);
-        hidEmpNo.XDataBind = hidEmpNo.GetBPMBindingString(masterTable);
         hidEmpName.XDataBind = hidEmpName.GetBPMBindingString(masterTable);
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         hidCt_sdate.XDataBind = hidCt_sdate.GetBPMBindingString(masterTable);
@@ -100,7 +99,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform212.js"></script>
+    <script src="../../scripts/eForm/eform212.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -126,7 +125,6 @@
                             </cc1:AutoComplete>
                             <aspxform:XLabel ID="lblEmp" runat="server" Visible="false"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidEmpName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>

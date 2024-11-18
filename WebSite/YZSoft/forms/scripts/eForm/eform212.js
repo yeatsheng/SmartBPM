@@ -103,7 +103,6 @@ function validation(data) {
 }
 function atcEmpOnChange(e, row, text) {
     $('#hidDeptNo input').val(row.DEPTNO);
-    $('#hidEmpNo input').val(row.EMPNO);
     $('#hidEmpName input').val(row.EMPNAMEC);
     $('#lblDeptName span').text(row.DEPTABBV);
     $('#lblDutyScript span').text(row.DUTYSCRIPT);

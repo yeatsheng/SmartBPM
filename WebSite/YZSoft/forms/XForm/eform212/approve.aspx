@@ -105,7 +105,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform212.js"></script>
+    <script src="../../scripts/eForm/eform212.min.js"></script>
 </head>
 <body>
     <form runat="server">
@@ -258,10 +258,16 @@
 
             var resignyn = $('#hidReSignYN input').val();
             if (resignyn !== '' && resignyn !== undefined) {
-                if (resignyn === 'Y')
+                if (resignyn === 'Y') {
                     $('#ReSignYN1').attr('checked', true);
-                else
+                    $('#spanresign').show();
+                    $('#spansigntype').show();
+                }
+                else {
                     $('#ReSignYN2').attr('checked', true);
+                    $('#spanresign').hide();
+                    $('#spansigntype').hide();
+                }
             }
         });
             validateMsg = {
