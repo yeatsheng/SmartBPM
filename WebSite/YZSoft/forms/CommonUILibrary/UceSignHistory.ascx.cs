@@ -72,7 +72,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
 	            t.IsAgent,t.IsConSign,t.RecedeFromStep,t.StepID
             from t
             inner join BPMDB.dbo.BPMInstTasks tk on tk.TaskID = t.TaskID
-            left join (select distinct t.SignName,t.RisedConsignID from t) as ct on t.BelongConsignID = ct.RisedConsignID
+            left join (select distinct t.SignName,t.RisedConsignID,ROW_NUMBER() OVER(PARTITION BY RisedConsignID ORDER BY t.stepid) as 'rid' from t) as ct on t.BelongConsignID = ct.RisedConsignID and ct.rid = 1
             left join BPMDB.dbo.BPMSysUsers ori on ori.Account = ISNULL(t.ConsignOwnerAccount,t.OwnerAccount)
             left join p on t.StepID = p.StepID
             where LEN(ISNULL(t.SelAction,'')) > 0 and ((tk.State = 'Deleted' and t.FinishAt is not null) or tk.State <> 'Deleted')
