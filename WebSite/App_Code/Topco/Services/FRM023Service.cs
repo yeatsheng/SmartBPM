@@ -108,7 +108,12 @@ public class FRM023Service
         return results;
     }
 
-    // 查詢員工姓名的輔助方法
+    /// <summary>
+    /// 查詢員工姓名的輔助方法
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns>empnamec</returns>
     public string GetEmployeeName(string cocode, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
@@ -124,6 +129,48 @@ public class FRM023Service
         return ""; // 若查不到，則設為空字串
     }
 
+    /// <summary>
+    /// 查詢TOPCO_SYS CFO財務長角色(MemberEmpNo)
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    public string GetMemberEmpNo(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                                select MemberEmpNo from APP_BPROLE where CoCode = '{0}' and BPRoleID = 'CFO'
+        ", cocode);
+
+            var nameResult = ee.ExecuteDataTable(sql);
+
+            if (nameResult.Rows.Count > 0)
+            {
+                return nameResult.Rows[0]["MemberEmpNo"].ToString();
+            }
+        }
+        return ""; // 若查不到，則設為空字串
+    }
+    /// <summary>
+    /// 查詢TOPCO_SYS CFO_Keeper財務長印鑑實際保管人(MemberEmpNo)
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    public string GetCFOKeeperMemberEmpNo(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.SYSDBConnString))
+        {
+            var sql = string.Format(@"
+                                select MemberEmpNo from APP_BPROLE where CoCode = '{0}' and BPRoleID = 'CFO_Keeper'
+        ", cocode);
+
+            var nameResult = ee.ExecuteDataTable(sql);
+
+            if (nameResult.Rows.Count > 0)
+            {
+                return nameResult.Rows[0]["MemberEmpNo"].ToString();
+            }
+        }
+        return ""; // 若查不到，則設為空字串
+    }
 
     //public List<Dictionary<string, string>> GetERPKeeper(string cocode, string queryDesc, string keeper)
     //{
@@ -235,7 +282,6 @@ public class FRM023Service
     /// <param name="queryDesc">印鑑類別名稱</param>
     /// /// <param name="keeper">保管人腳色名稱</param>
     /// <returns>empnamec</returns>
-    /// 
     public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)
     {
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);//腳色取得工號

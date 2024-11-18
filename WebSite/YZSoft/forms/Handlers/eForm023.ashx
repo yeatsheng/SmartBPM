@@ -189,7 +189,65 @@ public class eForm023 : YZServiceHandler
         // 返回兩個名稱的物件
         return new { success = true, EmpName = empName, KeepUserName = keepUserName };
     }
+    //取得財務長CFO角色(MemberEmpNo)寫入主表CFO欄位
+    public object GetMemberEmpNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
 
+        // 獲取BPRoleID = 'CFO'的MemberEmpNo
+        var CFOmemberEmpNo = _frmSrv.GetMemberEmpNo(cocode);
+
+        // 獲取BPRoleID = 'CFO_Keeper'的MemberEmpNo
+        var CFOKeepermemberEmpNo = _frmSrv.GetCFOKeeperMemberEmpNo(cocode);
+
+        return new
+        {
+            success = true,
+            CFO = CFOmemberEmpNo,
+            CFO_Keeper = CFOKeepermemberEmpNo
+        };
+    }
+
+    ////取得財務長CFO角色(MemberEmpNo)寫入主表CFO欄位
+    //public object GetMemberCFO(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode");
+
+    //    // 獲取BPRoleID = 'CFO'的MemberEmpNo
+    //    var memberEmpNo = _frmSrv.GetMemberEmpNo(cocode);
+
+    //    // 獲取該工號對應的員工名稱
+    //    string memberEmpName = string.IsNullOrEmpty(memberEmpNo) 
+    //        ? "" 
+    //        : _frmSrv.GetEmployeeName(cocode, memberEmpNo);//如果頻繁查詢CFO工號及姓名則在SERVICE.CS RETURN會比較好
+
+    //    // 返回物件，包含工號和名稱
+    //    return new 
+    //    {
+    //        success = true,
+    //        EmpNo = memberEmpNo,
+    //        EmpName = memberEmpName
+    //    };
+    //}
+
+    //public object GetMemberCFO(HttpContext context) {
+
+    //    var yz = new YZRequest(context);
+    //    var formData = yz.GetFromPostData<Form023Data>();
+    //    var cocode = yz.GetString("cocode");
+    //    //var empno = yz.GetString("Empno");
+
+    //    var MemberEmpNo = _frmSrv.GetMemberEmpNo(cocode);//獲取BPRoleID = 'CFO'的MemberEmpNo
+    //    //var empName = _frmSrv.GetEmployeeName(cocode, empno); // 獲取員工名稱
+    //    //var keepUserName = _frmSrv.GetEmployeeName(cocode, keepuser); // 獲取保管員名稱
+
+    //    // 返回兩個名稱的物件
+    //    //return new { success = true, EmpName = MemberEmpNo, EMPNAME = MemberEmpName };
+    //    return new { success = true, EmpName = MemberEmpNo };
+
+    //}
 
     //public object GetUserName(HttpContext context)
     //{
@@ -255,7 +313,7 @@ public class eForm023 : YZServiceHandler
         string InChargePersonNoVal = _frmSrv.GetInChargePersonNo_R2(departmentID);
 
         // 使用取得的 SealNo 和 cocode 檢查 FRM023_R3 中是否有符合的資料
-       // string existenceResult = _frmSrv.GetInChargePersonNo_R2(sealNo, cocode);
+        // string existenceResult = _frmSrv.GetInChargePersonNo_R2(sealNo, cocode);
 
         return new
         {
@@ -280,7 +338,7 @@ public class eForm023 : YZServiceHandler
         {
             success = true,
             //result = existenceResult, // "Y" 或 "N"
-            NewCompanyUse = newCompanyUse 
+            NewCompanyUse = newCompanyUse
         };
     }
 

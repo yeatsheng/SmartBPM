@@ -1,5 +1,4 @@
 ﻿var formId = "FRM023";
-debugger;
 $(document).ready(function () {
 
 
@@ -9,7 +8,7 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
-
+    var cocodeval = YZSoft.LoginUser.CoCode;
     //if (!validation(data)) return false;
 
     //TOPCO.showLoading();
@@ -57,7 +56,6 @@ function applyDoTransaction(data) {
     else {
         TOPCO.setFormValue('FRM023', 'isControl', "N");
     }
-    debugger;
     //判斷該印鑑是否多保管人，如有資料請將multiCustodians寫入Y，若查無資料multiCustodians寫入N
     var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm023['ApplySealType'] + '&sealname=' + frm023['ApplySealName'] );
     TOPCO.setFormValue('FRM023', 'ApplySeal', resultValue.sealNo);//前端DDL儲存ApplySealType，所以在這裏塞入印鑑類別代號
@@ -72,8 +70,14 @@ function applyDoTransaction(data) {
     if (InChargePersonNoVal.InChargePersonNo != "") {
         TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
     }
+    debugger;
     //撈取財務長角色(MemberEmpNo)寫入主表CFO欄位(CFO工號/CFO_Keeper姓名)
-    
+    var resultCFOEMP = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetMemberEmpNo&cocode=' + cocodeval);
+    var CFO = resultCFOEMP.CFO;
+    var CFO_Keeper = resultCFOEMP.CFO_Keeper;
+    TOPCO.setFormValue('FRM023', 'CFO', CFO);
+    TOPCO.setFormValue('FRM023', 'CFOKeeper', CFO_Keeper);
+
 
     //申請原因若選擇[重製]、[註銷申請]原保管人可提供選擇並塞入欄位顯示，需在送單塞入db欄位(txtK01=>OldAsno_Ex)
     var txtK01 = $('#txtK01 input').val();
@@ -143,6 +147,17 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data, action) {//簽核加上
+    var bpStation = $("#hidBpStation").val();
+
+    //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
+
+    //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「註銷」時(OldSealUsage註銷=0)，將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
+
+    if (bpStation == 'J') {
+
+    }
+
+    
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
@@ -308,7 +323,6 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //var sealType = document.getElementById("ext-element-15").value;
     //var selectElement = document.getElementById("ext-element-15");
     //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
-    debugger;
     var selectedOption = $('#ddlApplySealType select option:selected');
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
@@ -628,7 +642,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
     //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
     //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
-    debugger;
+
     //checkDuplicateSeal();//觸發重複印鑑明細撈取
     
     
