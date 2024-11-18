@@ -26,14 +26,10 @@ function validation(data) {
     var msg = '';
     var frm212 = data['FormData']['FRM212'];
     if ($('#hidIsBatchHandler input').val() != 'true') {
+        $("div[id=lblEmpTitle]").find('span').removeClass('font-red');
+        $("div[id=lblCtDateTitle]").find('span').removeClass('font-red');
+        $("div[id=lblSignTimesTitle]").find('span').removeClass('font-red');
         if (frm212['EmpNo'] == '') {
-            msg += (validateMsg['EmpValue'] + '\n');
-            result = false;
-            $("div[id=lblEmpTitle]").find('span').addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm212['Emp'] == '') {
             msg += (validateMsg['EmpValue'] + '\n');
             result = false;
             $("div[id=lblEmpTitle]").find('span').addClass('font-red');
@@ -63,6 +59,8 @@ function validation(data) {
         return false;
     }
     if ($('#hidBpStation').val() === 'C') {
+        $("div[id=lblReSignYNTitle]").find('span').removeClass('font-red');
+        $("div[id=lblRemarkTitle]").find('span').removeClass('font-red');
         if ($('#hidLeaders input').val().indexOf(YZSoft.LoginUser.Account) != -1) {
             if (frm212['ReSignYN'] == '') {
                 msg += (validateMsg['ReSignYNValue'] + '\n');
