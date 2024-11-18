@@ -24,7 +24,6 @@ function approveDoTransaction(data) {
 
     return true;
 }
-
 function validation(data) {
     var msg = '';
     var frm019 = data['FormData']['FRM019'];
