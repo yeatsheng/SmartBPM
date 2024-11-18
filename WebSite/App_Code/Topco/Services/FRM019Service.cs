@@ -40,6 +40,15 @@ public class FRM019Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form019Data formData)
     {
-        return _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
+        string Welfare_Admin=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
+        var nextUsers = Welfare_Admin;
+        if (formData.APP_EFORM_COMMON.Cocode.Contains("M"))
+        {
+            BPMService bpmService = new BPMService();
+            var bpChainId = "super1";            
+            var DeptNo = bpmService.GetDeptno(formData.APP_EFORM_COMMON.Cocode, Welfare_Admin);
+            nextUsers = string.Join(";", Welfare_Admin, _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, DeptNo, Welfare_Admin));
+        }   
+        return nextUsers;
     }
 }
