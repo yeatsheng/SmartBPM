@@ -1,5 +1,4 @@
 ﻿var Proj_Name = 'FRM177';
-var logData = [];
 function applyDoTransaction(data, action) {
     var frm177 = data['FormData']['FRM177'];
 
@@ -21,7 +20,7 @@ function applyDoTransaction(data, action) {
 
         //取得radioButton 風險等級
         TOPCO.setFormValue('FRM177', 'RiskGrade', getCheckBoxValues('rblRiskGrade'));
-        TOPCO.setFormValue('FRM177', 'RiskGradeName', getCheckBoxTexts('chkRiskGrade'));
+        TOPCO.setFormValue('FRM177', 'RiskGradeName', getCheckBoxTexts('rblRiskGrade'));
 
     } else if (['F'].some(value => $('#hidBpStation').val() == value)) {
         //取得radioButton 矯正覆查結果
@@ -80,7 +79,7 @@ function validation(data) {
     var $AuditPeriodStart = moment(frm177['AuditPeriodStart']);
     var $AuditPeriodEnd = moment(frm177['AuditPeriodEnd']);
     var $PreventionScheduleDate = moment(frm177['PreventionScheduleDate']);
-    var $RemedyCheckDate = moment(frm177['RemedyCheckDate']);
+    var $RemedyScheduleDate = moment(frm177['RemedyScheduleDate']);
 
     if ([''].some(value => $('#hidBpStation').val() == value) && frm177['Topic'] == '') {//主旨為必填！
         msg += (validateMsg['lblTopicTitleError1Value'] + '\n');
@@ -187,21 +186,21 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
     } else if (['B'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyScheduleDate'] == '') {//矯正指定完成日為必填！
-        msg += (validateMsg['lblRemedyScheduleDateTitle'] + '\n');
+        msg += (validateMsg['lblRemedyScheduleDateTitle1'] + '\n');
         result = false;
         $('#lblRemedyScheduleDateTitle').addClass('font-red');
+        if (msg != '') alert(msg);
+        return result;
+    } else if (['B'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyScheduleDate)) {//矯正預定完成日不可小於簽核日期！
+        msg += (validateMsg['lblRemedyScheduleDateTitle'] + '\n');
+        result = false;
+        $('#lblRemedyCheckDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     }
     //第三階段
     else if (['F'].some(value => $('#hidBpStation').val() == value) && frm177['RemedyCheckDate'] == '') {//矯正覆查日期為必填！
         msg += (validateMsg['lblRemedyCheckDateTitle1'] + '\n');
-        result = false;
-        $('#lblRemedyCheckDateTitle').addClass('font-red');
-        if (msg != '') alert(msg);
-        return result;
-    } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyCheckDate)) {//矯正預定完成日不可小於簽核日期！
-        msg += (validateMsg['lblRemedyCheckDateTitle2'] + '\n');
         result = false;
         $('#lblRemedyCheckDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
@@ -244,12 +243,7 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
     $('#atcAuditDeptNoInfo input').val('');
     $('#atcAuditEmpNoInfo input').val('');
     if (row != null) {
-        //$($this).parent().parent().find('#lblEmpNameInfo span').text(row.EMPNAMEC);
-        //$($this).parent().parent().find('#lblHireDateInfo span').text(moment(row.HIREDATE).format('YYYY/MM/DD'));
     } else {
-        //$($this).parent().parent().find('#lblEmpNameInfo span').text('');
-        //$($this).parent().parent().find('#lblHireDateInfo span').text('');
-
     }
 }
 /// 自動完成-取得受查部門
@@ -263,26 +257,14 @@ function atcAuditDeptNoInfoValueChange(e, row, text) {
     }
 
     if (row != null) {
-        //$($this).parent().parent().find('#lblAssiEmpNameInfo span').text(row.EMPNAMEC);
-        //$($this).parent().parent().find('#hidAssiDeptNoInfo input').val(row.DEPTNO);
-        //$($this).parent().parent().find('#hidAssiHireDateInfo input').val(moment(row.HIREDATE).add(-row.STARTYEAR, 'd').format('YYYY/MM/DD'));
     } else {
-        //$($this).parent().parent().find('#lblAssiEmpNameInfo span').text('');
-        //$($this).parent().parent().find('#hidAssiDeptNoInfo input').val('');
-        //$($this).parent().parent().find('#hidAssiHireDateInfo input').val('');
     }
 }
 /// 自動完成-取得指定人員
 function atcAuditEmpNoInfoValueChange(e, row, text) {
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
-        //$($this).parent().parent().find('#lblAssiEmpNameInfo span').text(row.EMPNAMEC);
-        //$($this).parent().parent().find('#hidAssiDeptNoInfo input').val(row.DEPTNO);
-        //$($this).parent().parent().find('#hidAssiHireDateInfo input').val(moment(row.HIREDATE).add(-row.STARTYEAR, 'd').format('YYYY/MM/DD'));
     } else {
-        //$($this).parent().parent().find('#lblAssiEmpNameInfo span').text('');
-        //$($this).parent().parent().find('#hidAssiDeptNoInfo input').val('');
-        //$($this).parent().parent().find('#hidAssiHireDateInfo input').val('');
     }
 }
 //RadioButton - 受查部門之回覆人
@@ -295,24 +277,6 @@ function GetAuditEmpNo() {
     } else if (val == '1') {
         $('#atcAuditEmpNoInfo').removeClass('d-none');
     }
-}
-
-//格式化千分位
-function formatNum(number) {
-    return numeral(number).format('0,0');
-}
-function GetFormatNumber(val, stre, el) {
-    $(el).find('span').append(formatNum(val));
-    return false;
-}
-
-//判斷是否為數字
-function IsNaN(val, str, el) {
-    if (isNaN(val) == true) {
-        alert(str + '\n');
-        $(el).find('input').val('');
-    }
-    return false;
 }
 
 ////格式化日期字串為yyyy/MM/dd
@@ -328,13 +292,17 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 function GetFormatSymbol(val, stre, el) {
-    $(el).find('span').append(val.replace(';', '、'));
+    $(el).find('span').append(val.replace(/;/g, '、'));
+    return false;
+}
+function GetFormatNewLine(val, stre, el) {
+    $(el).find('span').append(val.replace(/;/g, "<br>"));
     return false;
 }
 // 初始化 
 function init(type) {
     //控制UI
-    //起單頁面、暫存葉面
+    //起單頁面、暫存頁面
     //載入預設值
     if (type == 'apply') {
         initAtcAuditEmpNoInfoSource();//初始化Autocomplete
@@ -356,10 +324,7 @@ function init(type) {
 
     }
 
-
-
     //UI 起單、簽核都適用
-    //	預設隱藏，若簽核人員的公司別為崇越(A)且部門為稽核室(00020)，即為稽核室人員才顯示此欄位
     if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00020') {
         $('#trCycleType').removeClass('d-none');//循環別
         $('#trOpMethod').removeClass('d-none');//作業別
@@ -367,33 +332,32 @@ function init(type) {
         $('#trRiskType').removeClass('d-none');//風險類型
     }
 
-    //簽核頁(退回開始關卡)
-    //若“受查部門之回覆人”未指定，不顯示第二階段及第三階段區塊
-    //若“受查部門之回覆人”有指定，依關卡顯示各區塊
     if (agent.FormTablesByName['FRM177'].Rows.length > 0) {
-        var $AudiEmpNo = null;
-        if (agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != null) $AudiEmpNo = agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'];
+        var $AudiEmpNo = '';
 
-        if ($AudiEmpNo == null) {
+        if (agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != '') {
+            $AudiEmpNo = agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'];
+        }
+        if (agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpName'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpName'] == '') {
+            $('#lblAuditEmpNameNone').removeClass('d-none');
+        }
+
+        if ($AudiEmpNo == '') {
             $('#divSecondStage').addClass('d-none');//第二階段
             $('#divThirdStage').addClass('d-none');//第三階段
-        } else if (['B'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != null && $AudiEmpNo != '') {
+        } else if (['B'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != '') {
             $('#SecondStage').removeClass('d-none');
             $('#spanlblAuditReply').removeClass('d-none');
             $('#spanlblRemedy').removeClass('d-none');
             $('#spanPrevention').removeClass('d-none');
             $('#spanRemedyScheduleDate').removeClass('d-none');
-        } else if (['C', 'D', 'E'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != null && $AudiEmpNo != '') {
-            $('#divSecondStage').removeClass('d-none');//第二階段
-        } else if (['F'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != null && $AudiEmpNo != '') {
+        } else if (['F'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != '') {
             $('#spanThirdStage').removeClass('d-none');
             $('#spanRemedyCheckDate').removeClass('d-none');
             $('#spanRemedyCheckExplain').removeClass('d-none');
             $('#spanRemedyCheckResult').removeClass('d-none');
             $('#spanPreventionScheduleDate').removeClass('d-none');
             $('#divRemedyCheckResult').removeClass('d-none');
-        } else if (['G', 'FINISH'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != null && $AudiEmpNo != '') {
-            $('#divRemedyCheckResult').addClass('d-none');
         }
     }
 
@@ -451,7 +415,6 @@ function initRadioButton() {
 
     if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined) {//發單、暫存解鎖
         disabledType = false;
-        //} else if (['C', 'F'].some(value => $('#hidBpStation').val()) == value && TOPCO.RecedeStep == '') {//特殊關卡解鎖-退件
     } else if (['C', 'F'].some(value => $('#hidBpStation').val() == value)) {//特殊關卡解鎖-退件
         disabledType = false;
     }
@@ -482,12 +445,12 @@ function initRadioButtonValue(data, name, disabledType) {
 function initReturnSteps() {
 
     var start = ['退回發起人', '开始', 'Start'];//開始節點
-
     //顯示指定退件人：只顯示與允許退件至“F-發起人”
     //-	G - 稽核室階層主管
-
     if (['G'].some(value => $('#hidBpStation').val() == value)) {
         setReturnSteps(['F'], ['F']);
+    } else if (['A'].some(value => $('#hidBpStation').val() != value) && $('#hidAuditEmpNo input').val() == '') {
+        $('#Custom_RecedeBack_XButton').addClass('d-none');
     }
 }
 
@@ -515,41 +478,28 @@ function initAtcAuditEmpNoInfoSource() {
                 cacheName: atcAuditEmpNoInfoCacheName,
                 Type: 'apply'
             };
-            $.ajax({
-                type: 'POST',
-                url: '../../Handlers/eForm177.ashx?method=initAtcAuditEmpNo',
-                data: JSON.stringify(AtcPostData),
-                cache: false,
-                async: true,
-            }).done(function (data) {//上傳成功
-                //console.log(JSON.parse(data)); 
-                //var result = JSON.parse(data);
-            }).fail(function (xhr, status, error) {
-                var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
-                TOPCO.log(TOPCO.LogLevel.Information, msg);
-                return;
-            });
         } else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//退件
             var AtcPostData = {
                 CoCode: YZSoft.LoginUser.CoCode,
                 cacheName: atcAuditEmpNoInfoCacheName,
-                Type: ' '
+                Type: ''
             };
-            $.ajax({
-                type: 'POST',
-                url: '../../Handlers/eForm177.ashx?method=initAtcAuditEmpNo',
-                data: JSON.stringify(AtcPostData),
-                cache: false,
-                async: true,
-            }).done(function (data) {//上傳成功
-                //console.log(JSON.parse(data)); 
-                //var result = JSON.parse(data);
-            }).fail(function (xhr, status, error) {
-                var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
-                TOPCO.log(TOPCO.LogLevel.Information, msg);
-                return;
-            });
         }
+
+        $.ajax({
+            type: 'POST',
+            url: '../../Handlers/eForm177.ashx?method=initAtcAuditEmpNo',
+            data: JSON.stringify(AtcPostData),
+            cache: false,
+            async: true,
+        }).done(function (data) {//成功
+            //console.log(JSON.parse(data)); 
+            //var result = JSON.parse(data);
+        }).fail(function (xhr, status, error) {
+            var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            TOPCO.log(TOPCO.LogLevel.Information, msg);
+            return;
+        });
 
     } catch (e) {
         var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;

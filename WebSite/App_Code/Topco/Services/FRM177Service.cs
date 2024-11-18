@@ -57,9 +57,10 @@ public class FRM177Service
     /// <returns></returns>
     public string GetAllUsersInStationC(Form177Data formData)
     {
+        if (string.IsNullOrEmpty(formData.FRM177.AuditCoCode) || string.IsNullOrEmpty(formData.FRM177.AuditEmpNo)) return string.Empty;
         BPMService bpmService = new BPMService();
         string DeptNo = bpmService.GetDeptno(formData.FRM177.AuditCoCode, formData.FRM177.AuditEmpNo);
-        var bpChainId = "super1";//supers-4 層級取得上一階主管
+        var bpChainId = "super1";//super1 層級取得上一階主管
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, DeptNo, formData.FRM177.AuditEmpNo).Split(';').ToList();
 
         var nextUsers = string.Join(";", Users.ToArray());
@@ -86,6 +87,7 @@ public class FRM177Service
     /// <returns></returns>
     public string GetAllUsersInStationE(Form177Data formData)
     {
+        string cocode = formData.APP_EFORM_COMMON.Cocode;
         var bpChainId = "supers-5";//supers-5 簽到協理等級
         if (formData.FRM177.RiskGrade == "1")
         {
@@ -103,14 +105,11 @@ public class FRM177Service
         {
             bpChainId = "supers-3";//supers-3 簽到總經理等級
         }
+        
+        var directLeader = _procSrv.GetLeader(formData.FRM177.AuditCoCode, formData.FRM177.AuditDeptNo);
 
-        BPMService bpmService = new BPMService();
-        string DeptNo = bpmService.GetDeptno(formData.FRM177.AuditCoCode, formData.FRM177.AuditEmpNo);
-        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, DeptNo, formData.FRM177.AuditEmpNo).Split(';').ToList();
+        List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, formData.FRM177.AuditDeptNo, directLeader).Split(';').ToList();
 
-        string cocode = formData.APP_EFORM_COMMON.Cocode;
-        string applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var directLeader = _procSrv.GetLeaderFromEmployee(cocode, applyEmpNo); // 2024 test
         var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集董
         if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && formData.FRM177.RiskGrade != "1"
             && Array.IndexOf(new string[] { "J07", "J10" }, formData.FRM177.AuditCoCode) != -1)
@@ -229,7 +228,7 @@ public class FRM177Service
     }
 
     /// <summary>
-    /// 自動完成-取得指定人員的SQL語法 2024 test
+    /// 自動完成-取得指定人員的SQL語法  
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns>
@@ -242,9 +241,10 @@ public class FRM177Service
             {
                 CoCode = cocode
             };
-            //1.人員離職條件：預設不帶入，若表單為暫存 / 發起，查詢條件帶入人員離職條件“ and a.quitdate is null” 2024 test
+            //為了解決退件時如果該員工已離職，autocomplete會選不到無法顯示的問題
+            //1.人員離職條件：預設不帶入，若表單為暫存 / 發起，查詢條件帶入人員離職條件“ and a.quitdate is null” 
             string QuitEmpNoCondition = "";
-            if (Array.IndexOf(new string[] { "apply", "draft" }, formType) != -1) QuitEmpNoCondition = " and a.quitdate is null";
+            if (Array.IndexOf(new string[] { "apply" }, formType) != -1) QuitEmpNoCondition = " and a.quitdate is null";
 
             var sql = string.Format(@"
                 select b.deptabbv, a.empno, a.empnamec

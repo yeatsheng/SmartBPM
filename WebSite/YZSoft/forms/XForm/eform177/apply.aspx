@@ -20,9 +20,16 @@
         var srv = new FRM177Service(_dbSrv);
         var masterTable = "FRM177";
 
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        var url = string.Format("{0}/{1}", preSiteURL, "RiskGradeReference");
+        url = string.Format("{0}/{1}", "https://dev170-1-206.topco-global.com", "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        //url = string.Format("{0}/{1}",preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        hidPreSiteURL.Value = preSiteURL;
+        ReferenceUrl.HRef = url;
+
         uceFormHeader.FormName = PageLangs.Get("eform177_FormName", "稽核結果通知單");
         hidFormName.Value = PageLangs.Get("eform177_FormName", "稽核結果通知單");
-         
+
         lblFirstStageTitle.Text = PageLangs.Get("eform177_lblFirstStageTitle", "第一階段：稽核室填寫區塊");
 
         lblTopicTitle.Text = PageLangs.Get("eform177_lblTopicTitle", "主旨");
@@ -64,20 +71,10 @@
         dtpAuditPeriodStart.XDataBind = dtpAuditPeriodStart.GetBPMBindingString(masterTable);
         dtpAuditPeriodEnd.XDataBind = dtpAuditPeriodEnd.GetBPMBindingString(masterTable);
 
-        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人");//變數名稱待確認 2024 test
-
+        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人"); 
 
         atcAuditEmpNoInfo.XDataBindText = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpName");
-        atcAuditEmpNoInfo.XDataBindValue = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpNo");
-
-        // 自動完成-取得指定人員的SQL語法
-        //string formType = "";//預設不帶入，若表單為暫存/發起，查詢條件帶入人員離職條件
-        //為了解決退件時如果該員工已離職，autocomplete會選不到的問題，需確認如何在後端取得退件狀態//2024 test
-        //if (Request["did"] != null) formType = "draft";
-        //if (Request["tid"] == null && Request["pid"] == null) formType = "apply";
-
-        //atcAuditEmpNoInfo.DataSource = srv.GetAuditEmpNoData(CoCode, formType);//2024 test delete
-        //atcAuditEmpNoInfo.DataBind();//2024 test delete
+        atcAuditEmpNoInfo.XDataBindValue = atcAuditEmpNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditEmpNo"); 
         foreach (AutoCompleteColumn column in atcAuditEmpNoInfo.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform177_atcAuditEmpNoInfo_{0}", column.BaseFieldName), column.Title);
@@ -146,10 +143,7 @@
         {
             hidBpStation.Value = GetBPstation();
         }
-        //除了收件匣，其他匣開啟表單隱藏意見欄
-        if (Request["pid"] == null)
-        {
-        }
+         
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
@@ -183,8 +177,10 @@
 
         //取得風險等級
         System.Data.DataTable dtRiskType = srv.GetRiskTypeData();
+        dtRiskType.Columns["CatItemName"].MaxLength = 500;
         foreach (System.Data.DataRow row in dtRiskType.Rows)
         {
+
             row["CatItemName"] = PageLangs.Get(row["TitleKey"].ToString(), row["CatItemName"].ToString()).ToString();
         }
         rptRiskType.DataSource = dtRiskType;
@@ -248,21 +244,15 @@
                                 <%--AuditType--%>
                                 <asp:Repeater ID="rptAuditType" runat="server">
                                     <HeaderTemplate>
-                                        <%--<table>--%>
-                                        <%--<tr>--%>
                                     </HeaderTemplate>
                                     <ItemTemplate>
-                                        <%--  <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">--%>
                                         <div class="form-check form-check-inline d-flex align-items-center ">
-                                            <input class="form-check-input" type="checkbox" <%--id='<%# "chkWorkScopeApplyType1_1_" + Container.ItemIndex %>'--%>
+                                            <input class="form-check-input" type="checkbox"
                                                 name='<%# "chkAuditType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
                                             <label class="mr-2" for='<%# "chkAuditType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
                                         </div>
-                                        <%--</td>--%>
                                     </ItemTemplate>
                                     <FooterTemplate>
-                                        <%--</tr>--%>
-                                        <%--</table>--%>
                                     </FooterTemplate>
                                 </asp:Repeater>
                             </div>
@@ -355,21 +345,15 @@
                                 <%--CycleType--%>
                                 <asp:Repeater ID="rptCycleType" runat="server">
                                     <HeaderTemplate>
-                                        <%--<table>--%>
-                                        <%--<tr>--%>
                                     </HeaderTemplate>
                                     <ItemTemplate>
-                                        <%--  <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">--%>
                                         <div class="form-check form-check-inline d-flex align-items-center ">
-                                            <input class="form-check-input" type="checkbox" <%--id='<%# "chkWorkScopeApplyType1_1_" + Container.ItemIndex %>'--%>
+                                            <input class="form-check-input" type="checkbox"
                                                 name='<%# "chkCycleType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
                                             <label class="mr-2" for='<%# "chkCycleType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
                                         </div>
-                                        <%--</td>--%>
                                     </ItemTemplate>
                                     <FooterTemplate>
-                                        <%--</tr>--%>
-                                        <%--</table>--%>
                                     </FooterTemplate>
                                 </asp:Repeater>
                             </div>
@@ -449,7 +433,7 @@
                                         <tr>
                                             <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                 <div class="form-check form-check-inline d-flex align-items-center ">
-                                                    <input class="form-check-input" type="checkbox" <%--id='<%# "chkWorkScopeApplyType1_1_" + Container.ItemIndex %>'--%>
+                                                    <input class="form-check-input" type="checkbox"
                                                         name='<%# "chkRiskType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
                                                     <label class="mr-2" for='<%# "chkRiskType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
                                                 </div>
@@ -509,7 +493,6 @@
                             </div>
                             <div class="col-10 ContentB p-1">
                                 <uc3:ucHtmlText ID="uctAuditReply" runat="server" />
-                                <%--<aspxform:XTextBox ID="txtAuditReply" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--矯正措施--%>
@@ -519,7 +502,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucHtmlText ID="uctRemedy" runat="server" />
-                                <%--<aspxform:XTextBox ID="txtRemedy" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--預防機制--%>
@@ -529,7 +511,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <uc3:ucHtmlText ID="uctPrevention" runat="server" />
-                                <%--<aspxform:XTextBox ID="txtPrevention" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--矯正指定完成日--%>
@@ -539,7 +520,6 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblRemedyScheduleDate" runat="server"></aspxform:XLabel>
-                                <%--<aspxform:XDateTimePicker ID="dtpRemedyScheduleDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                             </div>
                         </div>
 
@@ -563,7 +543,6 @@
                             <div class="col-10 ContentB p-1">
                                 <aspxform:XLabel ID="lblRemedyCheckDateInfo" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidRemedyCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <%--<aspxform:XDateTimePicker ID="dtpRemedyCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                             </div>
                         </div>
                         <%--矯正覆查說明--%>
@@ -573,7 +552,6 @@
                             </div>
                             <div class="col-10 ContentB p-1">
                                 <uc3:ucHtmlText ID="uctRemedyCheckExplain" runat="server" />
-                                <%--<aspxform:XTextBox ID="txtRemedyCheckExplain" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>--%>
                             </div>
                         </div>
                         <%--矯正覆查結果--%>
@@ -583,22 +561,6 @@
                             </div>
                             <div class="col-10 ContentB p-1">
                                 <aspxform:XLabel ID="lblRemedyCheckResultName" runat="server"></aspxform:XLabel>
-
-                                <%--  <div name="divL" class="col-12 tr-box">
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="N" id="rblRemedyCheckResultValueN" name="rblRemedyCheckResult">
-                                        <label class="form-check-label" for="rblRemedyCheckResultValueN">
-                                            <%= PageLangs.Get("eform177_rblRemedyCheckResultValueN","未結案") %>
-                                        </label>
-                                    </div>
-                                    <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="Y" id="rblRemedyCheckResultValueY" name="rblRemedyCheckResult">
-                                        <label class="form-check-label" for="rblRemedyCheckResultValueY">
-                                            <%= PageLangs.Get("eform177_rblRemedyCheckResultValueY","已結案") %>
-                                        </label>
-                                    </div>
-
-                                </div>--%>
                             </div>
                         </div>
                         <%--預計追蹤預防機制成效日期--%>
@@ -609,7 +571,6 @@
                             <div class="col-10 ContentB p-1">
                                 <aspxform:XLabel ID="lblPreventionScheduleDateInfo" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidPreventionScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <%--<aspxform:XDateTimePicker ID="dtpPreventionScheduleDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />--%>
                             </div>
                         </div>
 
@@ -630,6 +591,7 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -642,12 +604,7 @@
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
                 return applyDoTransaction(data);
-            }
-            //TOPCO.FnAttachmentsReady = function () {
-            //    //if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined) {//退件
-            //    TOPCO.showAllAttachDel(false);//關閉刪除檔案
-            //    //}
-            //}
+            } 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 validateMsg = {
@@ -672,10 +629,10 @@
                     lblAuditReplyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblAuditReplyTitleErrorValue", "受查說明為必填！") %>',
                     lblRemedyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyTitleErrorValue", "矯正措施為必填！") %>',
                     lblPreventionTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblPreventionTitleErrorValue", "預防機制為必填！") %>',
-                    lblRemedyScheduleDateTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle1", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
 
                     lblRemedyCheckDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle1", "矯正覆查日期為必填！") %>',
-                    lblRemedyCheckDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
                     lblRemedyCheckExplainTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckExplainTitle", "矯正覆查說明為必填！") %>',
                     lblRemedyCheckResultTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckResultTitle", "矯正覆查結果為必填！") %>',
                     lblPreventionScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle1", "預計追蹤預防機制成效日期為必填！") %>',

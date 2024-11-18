@@ -19,6 +19,14 @@
     {
         var srv = new FRM177Service(_dbSrv);
         var masterTable = "FRM177";
+        
+        var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
+        var url = string.Format("{0}/{1}", preSiteURL, "RiskGradeReference");
+        ///YZSoft/forms/XForm/eform177/RiskGradeReference.aspx
+        url = string.Format("{0}/{1}", "https://dev170-1-206.topco-global.com", "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        //url = string.Format("{0}/{1}",preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
+        hidPreSiteURL.Value = preSiteURL;
+        ReferenceUrl.HRef = url;
 
         uceFormHeader.FormName = PageLangs.Get("eform177_FormName", "稽核結果通知單");
         hidFormName.Value = PageLangs.Get("eform177_FormName", "稽核結果通知單");
@@ -37,8 +45,9 @@
         lblAuditCoName.XDataBind = lblAuditCoName.GetBPMBindingString(masterTable);
 
         lblAuditDeptNoTitle.Text = PageLangs.Get("eform177_lblAuditDeptNoTitle", "受查部門");
+        hidAuditDeptNo.XDataBind = hidAuditDeptNo.GetBPMBindingString(masterTable);
         lblAuditDeptName.XDataBind = lblAuditDeptName.GetBPMBindingString(masterTable);
-
+        
         lblAuditPeriodTitle.Text = PageLangs.Get("eform177_lblAuditPeriodTitle", "查核期間");
         hidAuditPeriodStart.XDataBind = hidAuditPeriodStart.GetBPMBindingString(masterTable);
         lblAuditPeriodStartInfo.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAuditPeriodStart.XDataBind);
@@ -46,9 +55,10 @@
         hidAuditPeriodEnd.XDataBind = hidAuditPeriodEnd.GetBPMBindingString(masterTable);
         lblAuditPeriodEndInfo.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidAuditPeriodEnd.XDataBind);
 
-        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人");//變數名稱待確認 2024 test
-        hidAuditEmpNo.XDataBind = hidAuditEmpNo.GetBPMBindingString(masterTable);//2024 test 需另外處理
-        lblAuditEmpName.XDataBind = lblAuditEmpName.GetBPMBindingString(masterTable);//2024 test 需另外處理
+        lblAuditEmpNoTitle.Text = PageLangs.Get("eform177_lblAuditEmpNoTitle", "受查部門之回覆人"); 
+        hidAuditEmpNo.XDataBind = hidAuditEmpNo.GetBPMBindingString(masterTable); 
+        lblAuditEmpName.XDataBind = lblAuditEmpName.GetBPMBindingString(masterTable); 
+        lblAuditEmpNameNone.Text= PageLangs.Get("eform177_lblAuditEmpNameNull", "無");
 
         lblCycleTypeTitle.Text = PageLangs.Get("eform177_lblCycleTypeTitle", "循環別");
         hidCycleTypeName.XDataBind = hidCycleTypeName.GetBPMBindingString(masterTable);
@@ -66,7 +76,8 @@
         lblRiskGradeName.XDataBind = lblRiskGradeName.GetBPMBindingString(masterTable);
 
         lblRiskTypeTitle.Text = PageLangs.Get("eform177_lblRiskTypeTitle", "風險類型");
-        lblRiskTypeName.XDataBind = lblRiskTypeName.GetBPMBindingString(masterTable);
+        hidRiskTypeName.XDataBind = hidRiskTypeName.GetBPMBindingString(masterTable);
+        lblRiskTypeNameInfo.HiddenExpress = string.Format("javascript('GetFormatNewLine',{0})", hidRiskTypeName.XDataBind);
 
         lblReferenceClauseTitle.Text = PageLangs.Get("eform177_lblReferenceClauseTitle", "參照條款");
         uctReferenceClause.XDataBind = uctReferenceClause.GetBPMBindingString(masterTable);
@@ -171,11 +182,6 @@
             hidBpStation.Value = GetBPstation();
         }
 
-        //除了收件匣，其他匣開啟表單隱藏意見欄
-        if (Request["pid"] == null)
-        {
-        }
-
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
         if (Array.IndexOf(new string[] { "D" }, GetBPstation()) != -1)
@@ -199,7 +205,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.js?20240806005"></script>
+    <script src="../../scripts/eForm/eform177.js?20240806006"></script>
 </head>
 <body>
     <form runat="server">
@@ -256,6 +262,7 @@
                                 <aspxform:XLabel ID="lblAuditDeptNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-4 ContentB">
+                                <aspxform:XTextBox ID="hidAuditDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblAuditDeptName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -279,6 +286,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <aspxform:XTextBox ID="hidAuditEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblAuditEmpNameNone" runat="server" CssClass="text-break d-none"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblAuditEmpName" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
@@ -331,7 +339,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <%--RiskType--%>
-                                <aspxform:XLabel ID="lblRiskTypeName" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidRiskTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XLabel ID="lblRiskTypeNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
                             </div>
                         </div>
                         <%--參照條款--%>
@@ -465,7 +474,7 @@
                             </div>
                             <div class="col-10 ContentB p-1">
                                 <aspxform:XLabel ID="lblRemedyCheckResultName" runat="server" CssClass="text-break"></aspxform:XLabel>
-                                <div id="divRemedyCheckResult" name="divL" class="col-12 tr-box">
+                                <div id="divRemedyCheckResult" name="divL" class="col-12 tr-box d-none">
                                     <div class="form-check form-check-inline m-0 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="N" id="rblRemedyCheckResultValueN" name="rblRemedyCheckResult">
                                         <label class="form-check-label" for="rblRemedyCheckResultValueN">
@@ -516,6 +525,7 @@
             <div>
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
+                 <input type="hidden" id="hidPreSiteURL" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -554,10 +564,10 @@
                     lblAuditReplyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblAuditReplyTitleErrorValue", "受查說明為必填！") %>',
                     lblRemedyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyTitleErrorValue", "矯正措施為必填！") %>',
                     lblPreventionTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblPreventionTitleErrorValue", "預防機制為必填！") %>',
-                    lblRemedyScheduleDateTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle1", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
 
                     lblRemedyCheckDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle1", "矯正覆查日期為必填！") %>',
-                    lblRemedyCheckDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
                     lblRemedyCheckExplainTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckExplainTitle", "矯正覆查說明為必填！") %>',
                     lblRemedyCheckResultTitle: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckResultTitle", "矯正覆查結果為必填！") %>',
                     lblPreventionScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblPreventionScheduleDateTitle1", "預計追蹤預防機制成效日期為必填！") %>',
