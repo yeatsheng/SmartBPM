@@ -51,6 +51,10 @@ public partial class YZSoft_forms_CommonUILibrary_UcSelectCoSign : BaseUserContr
     public bool ReadOnly { get; set; }
     public string TitleName { get; set; }
     public int ColSize { get; set; }
+    /// <summary>
+    /// 依照該欄位順序顯示會簽人員
+    /// </summary>
+    public string AssignDestinationUserColName { get; set; }
     protected void Page_Load(object sender, EventArgs e)
     {
         _logSrv.Log(LogLevel.Information, string.Format("開始 Page_Load:{0} {1}", ControlName, tid));
