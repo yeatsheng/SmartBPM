@@ -34,6 +34,11 @@
 function validation(data) {
     var msg = '';
     var frm123 = data['FormData']['FRM123'];
+    $("div[id=lblRecomEmpTitle]").find('span').removeClass('font-red');
+    $("div[id=lblNewEmpTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRecomTypeTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRecomClassTitle]").find('span').removeClass('font-red');
+    $("div[id=lblRecomAmtTitle]").find('span').removeClass('font-red');
     if (frm123['RecomEmpNo'] == '') {
         msg += (validateMsg['RecomEmpValue'] + '\n');
         result = false;
