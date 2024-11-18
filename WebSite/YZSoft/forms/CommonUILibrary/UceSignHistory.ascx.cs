@@ -37,7 +37,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                     s.AgentAccount,s.ConsignOwnerAccount,s.HandlerAccount,s.StepID,s.OwnerAccount,
 		            case when LEN(isnull(s.HandlerAccount,'')) > 0 then s.HandlerAccount
 			            when ISNULL(s.AgentAccount,'') = ISNULL(s.ConsignOwnerAccount,'') then ISNULL(s.ConsignOwnerAccount,s.OwnerAccount) 			
-			            else ISNULL(s.ConsignOwnerAccount,ISNULL(s.AgentAccount,s.OwnerAccount)) end as 'SignAccount',
+			            else ISNULL(s.ConsignOwnerAccount,s.OwnerAccount) end as 'SignAccount',
                     case when CHARINDEX(s.SelAction,'sysRecedeBack;sysRecedeRestart') > 0 then 'Y' 
 			            else 'N' end as 'IsReject',s.RecedeFromStep
                 from BPMDB.dbo.BPMInstProcSteps s
