@@ -1,0 +1,778 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Web;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Service.Authentication;
+using Oracle.ManagedDataAccess.Client;
+using Topco.Utility.Services;
+
+/// <summary>
+/// FRM014Service 的摘要描述
+/// </summary>
+public class FRM014Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ILogService _logSrv;
+    private readonly ProcessService _procSrv;
+    private const string FORM_ID = "014";
+
+    public FRM014Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _logSrv = new LogService();
+        _procSrv = new ProcessService();
+    }
+
+    //public DataTable GetDeptData(string cocode)//需求部門
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sqlParams = new { CoCode = cocode };
+    //        var sql = string.Format(@"
+    //                      select a.cocode, a.deptno, a.deptabbv, a.leader, b.EMPNAMEC as leaderName, a.c_deptno, a.g_deptno,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+    //                                  else nvl(to_char(c.deptno), '') end) || ' ' ||
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+    //                                  else nvl(to_char(c.deptabbv), '') end) || ' ' || a.deptno || ' ' || a.deptabbv as newFiled,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L') then to_char(a.cocode || '0000')
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then 'A0000'
+    //                                  else nvl(to_char(c.deptno), '') end) as GroupNo,
+    //                              (case when a.cocode in ('T', 'Z', 'M', 'H', 'K', 'P', 'L', 'J07') then to_char(d.coabbv)
+    //                                  when substr(a.g_deptno, 1, 2) = '00' then '幕僚'
+    //                                  else nvl(to_char(c.deptabbv), '') end) as GroupName
+    //                     from dcd002$master a
+    //                     inner join dcd003$master b on a.cocode = b.cocode and a.leader = b.EMPNO
+    //                     inner join dcd001$master d on a.cocode = d.cocode 
+    //                     left join 
+    //                     (
+    //                        select deptno, deptabbv from dcd002$master
+    //                        where dept_level  = '1' and status = '1' and cocode = :CoCode
+    //                     ) c on substr(c.deptno, 1, 2) = substr(a.g_deptno, 1, 2)
+    //                     where a.cocode = :CoCode and a.status = '1' and a.deptno <> '00000'   
+    //                     order by a.g_deptno");
+    //        dt = ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+
+    //    return dt;
+    //}
+
+
+
+    //public DataTable GetDeptData(string cocode)
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sqlParams = new { CoCode = cocode };
+    //        var sqla = @"
+    //        select deptno, deptabbv, 
+    //               deptno || ' ' || deptabbv as CombinedField
+    //        from dcd002$master
+    //        where cocode = :CoCode and status = '1'
+    //        order by deptno";
+    //        dt = ee.ExecuteDataTable(sqla, sqlParams);
+    //    }
+    //    return dt;
+    //}
+
+
+    /// <summary>
+    /// 取得招募人員
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable GetOD(string cocode, string empno)
+    {
+        string sql = "";
+        if (cocode == "H")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            string H_HRAssist = _procSrv.GetBPRoleUser("H", "HR_Assist2");
+            string HRList = "'" + H_HRAssist + "'";
+            if (DateTime.Compare(DateTime.Now, Convert.ToDateTime("2021/09/01")) >= 0)
+            {
+                HRList = "'" + H_HRAssist + "','02050'";
+            }
+
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = 'A' 
+            and quitdate is null 
+            and estatus <> '3' 
+            and empno in ({0}) 
+            order by empno", HRList);
+        }
+        else if (cocode == "X" || cocode == "J23" || cocode == "J21")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = '{0}'  
+            and quitdate is null
+            and empno = '{1}'", cocode, HR_Assist);
+        }
+        else if (cocode == "J25")
+        {
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from dcd003$master 
+            where cocode = '{0}'  
+            and quitdate is null
+            and empno = '{1}' or empno = '{2}'", cocode, empno, HR_Assist);
+            
+        }
+        else
+        {
+            string OOODOHRAssist = _procSrv.GetBPRoleUser("A", "000D0_HRAssist");
+            string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
+            string H_HRAssist = _procSrv.GetBPRoleUser("H", "HR_Assist2");
+            string HRList = "'" + H_HRAssist + "'";
+            if (DateTime.Compare(DateTime.Now, Convert.ToDateTime("2021/09/01")) >= 0)
+            {
+                HRList = "'" + H_HRAssist + "','02050'";
+            }
+
+            sql = string.Format(@"
+            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            from (select cocode, empno, empnamec, empnamee from dcd003$master 
+where cocode='A' and quitdate is null and estatus <> '3' 
+and deptno in ('00230','00231','00232','00233') and empno not in '{0}'
+  union
+select cocode, empno, empnamec, empnamee from dcd003$master where cocode = 'A' and empno = '{1}' and quitdate is null and estatus <> '3')
+order by empno
+", empno, OOODOHRAssist);
+
+        }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+
+    /// <summary>
+    /// 取得需求部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable GetDeptData(string cocode)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            string sqla;
+
+            // 檢查是否符合指定公司別
+            if (new[] { "M", "H", "K", "P", "L", "R" }.Contains(cocode))
+            {
+                // 使用指定的部門號碼進行查詢
+                var deptnos = new[] { "06100", "06200", "06300", "06400", "06500", "06600" };
+
+                foreach (var deptno in deptnos)
+                {
+                    sqla = @"
+                select :DeptNo deptno, b.coabbv as deptabbv, 
+                       :DeptNo || ' ' || b.coabbv as CombinedField, 
+                       b.coabbv as deptnamec 
+                from dcd002$master a 
+                inner join dcd001$master b on a.cocode = b.cocode 
+                where a.cocode = :CoCode and rownum = 1";
+
+                    var sqlParams = new { DeptNo = deptno, CoCode = cocode };
+                    Console.WriteLine("Executing SQL: " + sqla); // 輸出查詢語句以檢查
+                    DataTable tempDt = ee.ExecuteDataTable(sqla, sqlParams);
+                    dt.Merge(tempDt);
+                }
+            }
+            else
+            {
+                // 如果不符合指定公司別，使用常規查詢
+                sqla = @"
+                select deptno, deptabbv, 
+                       deptno || ' ' || deptabbv as CombinedField
+                from dcd002$master
+                where cocode = :CoCode and status = '1'
+                order by deptno";
+                dt = ee.ExecuteDataTable(sqla, new { CoCode = cocode });
+            }
+        }
+
+        return dt;
+    }
+
+
+    //取得內部職稱資料清單:公司別(T、Z)SQL
+    public DataTable GetR2TYPE(string cocode)//改成取得A、B..
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select* from FRM014_R2 where cocode = '{0}'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    //取得內部職稱資料清單:公司別非(T、Z)SQL
+    public DataTable GetUseJobTypeToDutytype(string cocode,string duty_type)
+    {
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        {
+            var sql = string.Format(@"
+                        select dutyno,rank || '-' || dutyname as dutyname ,decode(duty_type,'1','A','2','B','3','C','4','D','5','E','') as duty_type,rank,duty_step 
+ from dcd004 
+ where cocode='{0}' and ducode='O' and isactive='1' 
+ and decode(duty_type,'1','A','2','B','3','C','4','D','5','E','')='{1}' 
+order by duty_type,dutyno 
+
+", cocode, duty_type);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+
+    public DataTable GetR3TYPE(string cocode)//取得電腦技能
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select ComputerSkill from FRM014_R3 where cocode = '{0}'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+    //取得內部職稱
+    public DataTable GetDutyScript(string cocode, string duty_type)
+    {
+        var sql = @"
+        SELECT dutyno,
+               rank || '-' || dutyname AS dutyname,
+               DECODE(duty_type, '1', 'A', '2', 'B', '3', 'C', '4', 'D', '5', 'E', '') AS duty_type,
+               rank,
+               duty_step
+        FROM dcd004
+        WHERE cocode = :cocode
+          AND ducode = 'O'
+          AND isactive = '1'
+          AND DECODE(duty_type, '1', 'A', '2', 'B', '3', 'C', '4', 'D', '5', 'E', '') = :duty_type
+        ORDER BY duty_type, dutyno";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var sqlParams = new[]
+            {
+            new OracleParameter("cocode", OracleDbType.Varchar2) { Value = cocode },
+            new OracleParameter("duty_type", OracleDbType.Varchar2) { Value = duty_type }
+        };
+
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+    public DataTable GetR1TYPE(string Cocode)
+    {
+        var sql = string.Format(@"
+                        SELECT MajorNo,MajorName FROM FRM014_R1
+                    WHERE CoCode  = '{0}' AND Status ='A' order by OrderSq
+", Cocode);
+
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form014Data formData)
+    {
+        var bpChainId = "";
+
+
+        //var bpChainId = "supers-0";
+        var gotoEList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
+        };
+
+
+        //var Grade = formData.APP_EFORM_COMMON.Dclass;
+        //var valGrade = formData.FRM014.DutyScript;
+        // 檢查 DutyScript 是否為 NULL，並給預設值
+        //var valGrade = formData.FRM014.DutyScript;
+        //var Grade = valGrade.Substring(0, 2);
+
+
+        // 初始化 Grade 為預設值 "06"（即 6）
+        var Grade = "01";
+
+        // 確保 DutyScript 不為 null 或空字串且長度足夠進行 Substring
+        if (!string.IsNullOrEmpty(formData.FRM014.DutyScript) && formData.FRM014.DutyScript.Length >= 2)
+        {
+            Grade = formData.FRM014.DutyScript.Substring(0, 2);
+        }
+
+        int gradeValue;
+        if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+        {
+            bpChainId = "supers-0";//董事長
+        }
+        else
+        {
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18"))
+        {
+            //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-3";//總經理
+            }
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
+        {
+            bpChainId = "supers-0";
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 5)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-1";//執行長級
+            }
+        }
+
+
+        ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
+        //if (formData.APP_EFORM_COMMON.Cocode != "M"
+        //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        if (gotoEList.Any(x => nextUsers.Contains(x)))
+        {
+            nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
+        }
+
+        return nextUsers;
+    }
+
+
+
+    /// <summary>
+    /// 取得所有高階主管簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationE(Form014Data formData)
+    {
+        var bpChainId = "";
+        //var Grade = formData.APP_EFORM_COMMON.Dclass;
+        //var valGrade = formData.FRM014.DutyScript;
+        //var Grade = valGrade.Substring(0, 2);
+        // 初始化 Grade 為預設值 "06"（即 6）
+        var Grade = "01";
+
+        // 確保 DutyScript 不為 null 或空字串且長度足夠進行 Substring
+        if (!string.IsNullOrEmpty(formData.FRM014.DutyScript) && formData.FRM014.DutyScript.Length >= 2)
+        {
+            Grade = formData.FRM014.DutyScript.Substring(0, 2);
+        }
+        int gradeValue;
+        if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+        {
+            bpChainId = "supers-0";//董事長
+        }
+        else
+        {
+            bpChainId = "supers-3";//總經理
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("A01") || formData.APP_EFORM_COMMON.Cocode.Equals("J18"))
+        {
+            //(A01和J18公司組織異動(發文編號:A11004002)，授權簽核至陳杰成總經理)
+            bpChainId = "supers-3";//總經理
+        }
+        //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)新進人員沒有職等可判斷
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
+        {
+
+            bpChainId = "supers-0";//董事長
+
+        }
+
+
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 6)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-3";//總經理
+            }
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        {
+            bpChainId = "supers-0";
+        }
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue >= 5)
+            {
+                bpChainId = "supers-0";//董事長
+            }
+            else
+            {
+                bpChainId = "supers-1";//執行長級
+            }
+        }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+
+        var signUsers = new List<string>();
+
+        // 如果nextUsers中包含這三個簽核人員，就把他們加到signUsers中
+        if (nextUsers.Contains(ceo)) signUsers.Add(ceo);
+        if (nextUsers.Contains(chairman)) signUsers.Add(chairman);
+        if (nextUsers.Contains(groupChairman)) signUsers.Add(groupChairman);
+        //預設公司別內部職等大於6職等+董事長
+        if (gradeValue >= 5)
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        //湛能科技(X)、上海崇誠(T)、蘇州崇越(Z)、新加坡(G)=>1. 集董不簽核(A-031.19.76)20240430 賴董於20240417代理集團董事長一職
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
+        {
+
+            if (signUsers.Contains(groupChairman))
+            {
+                signUsers.Remove(groupChairman);
+            }
+
+        }
+        // 在J10公司且生活職等大於等於5的情況下，將董事長加入簽核列表
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10") && gradeValue >= 5)
+        {
+            //下一位簽核主管為生活董事長且生活董事長不等於集董時，將一位簽核主管改為集董
+            // 如果 signUsers 中包含 chairman，則將其移除
+            if (signUsers.Contains(chairman))
+            {
+                signUsers.Remove(chairman);
+            }
+
+            // 確保 GroupChairman 存在於 signUsers 中
+            if (!signUsers.Contains(groupChairman))
+            {
+                signUsers.Add(groupChairman);
+            }
+            //if (!signUsers.Contains(chairman))
+            //{
+            //    signUsers.Add(chairman);
+            //}
+        }
+        //生技、樂活(J07、J17)+董事長
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17"))
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        //光宇工程(J23)+董事長
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J23") && gradeValue >= 5)
+        {
+            if (!signUsers.Contains(chairman))
+            {
+                signUsers.Add(chairman);
+            }
+        }
+        // 排除重複的簽核人員，並返回結果
+        var nextUser = string.Join(";", signUsers.Distinct());
+        //var nextUser = string.Join(";", signUsers);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+
+    }
+
+    /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGC(Form014Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-0";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form014Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //List<string> stationASigners = GetAllUsersInStationE(formData, loginUser).Split(';').ToList(); //高階主管簽核人員資料
+        List<string> stationASigners = GetAllUsersInStationE(formData).Split(';').ToList(); //高階主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
+
+    /// <summary>
+    /// 取得所有會簽人員資料
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationD(Form014Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+    }
+    /// <summary>
+    /// 取得招募人員分機
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="empno"></param>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public string GetExtNo(string empno, string cocode)
+    {
+        var sql = string.Format(@"
+                    select d003.ext_no from dcd003$master d003 where d003.empno='{0}' and cocode='{1}'
+", empno, cocode);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "";
+        }
+    }
+
+    /// <summary>
+    /// 寫入JPS的DRC010職缺維護檔
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string SetDataStationFinish(Form014Data formData)
+    {
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+        DateTime now = DateTime.Now;
+        // 定義 DateTime 變數
+        DateTime parsedDate;
+        var ctSDate = "";
+        var ctEDate = "";
+
+        if (DateTime.TryParse(formData.FRM014.CT_SDate, out parsedDate))
+        {
+            ctSDate = parsedDate.ToString("yyyyMMdd");
+        }
+        else
+        {
+             ctSDate = "00000000";
+        }
+        if (DateTime.TryParse(formData.FRM014.CT_EDate, out parsedDate))
+        {
+            ctEDate = parsedDate.ToString("yyyyMMdd");
+        }
+        else
+        {
+            ctEDate = "00000000";
+        }
+
+        // 執行資料庫操作，寫入drc010表格
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString)) // 設定為JPS的資料庫連線
+        {
+            try
+            {
+                ee.BeginTransaction();
+
+                // 取得applyempid
+                //var applyEmpId = Convert.ToInt32(ee.ExecuteScalar("SELECT MAX(applyempid) FROM drc010"));
+
+                // 取得applyempid並加1
+                var applyEmpId = Convert.ToInt32(ee.ExecuteScalar("SELECT MAX(applyempid) FROM drc010")) + 1;
+
+
+                // 取得g_deptno
+                var gDeptNo = ee.ExecuteScalar(string.Format("SELECT g_deptno FROM dcd002$master WHERE cocode='{0}' AND deptno='{1}'",
+                                                             formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO));
+
+                // 插入drc010
+                ee.Execute(string.Format(@"INSERT INTO drc010 
+                (COCODE, FORMINSTID, APPLYEMPID, APPLYEMPNO, APPLYEMP, APPLYDEPTNO, APPLYDEPT, APPLYDATE, JOBTYPE, DEPTNO, 
+                DEPTNAMEC, DUTYSCRIPT, NEEDQTY, LEAVEEMP, ITEM1, JOBADDRESS, AGE, SEX, EMPTYPE, ITEM2, EXPERIENCE, ABILITY, 
+                WORKDATE, EDUCATION, MAJORNO1, MAJORNO2, MAJORNO3, MAJORNAME1, MAJORNAME2, MAJORNAME3, ENGLISH, JAPANESE, OTHER, 
+                COMPUTESKILL, ITEM3, DEFECTIVEITEM1, DEFECTIVEITEM2, DEFECTIVEITEM3, DEFECTIVEITEM4, DEFECTIVEITEM5, DEFECTIVEITEM6, 
+                JOBSCRIPT, TRANSDATE, TRANSTIME, XUSER, XDATE, XTIME, G_DEPTNO, R_DEPTNO, RECRUITDEPT, RECRUITDUTY, EXTDUTYNO, 
+                EXTDUTYSCRIPT, CT_SDATE, CT_EDATE, EDUCATIONNAME, DUTYNO, LICENSES, MASTERLEADER, HRRECRUIT, ANNOUNCEDATE, STATUS)
+                VALUES 
+                ('{0}', '{1}', {2}, '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}', 
+                '{10}', '{11}', {12}, '{13}', '{14}', '{15}', '{16}', '{17}', '{18}', '{19}', '{20}', '{21}', 
+                '{22}', '{23}', '{24}', '{25}', '{26}', '{27}', '{28}', '{29}', '{30}', '{31}', '{32}', 
+                '{33}', '{34}', '{35}', '{36}', '{37}', '{38}', '{39}', '{40}', 
+                '{41}', '{42}', '{43}', '{44}', '{45}', '{46}', '{47}', '{48}', '{49}', '{50}', '{51}', 
+                '{52}', '{53}', '{54}', '{55}', '{56}', '{57}', '{58}', '{59}', '{60}', '{61}')
+                ",
+                    formData.APP_EFORM_COMMON.Cocode,
+                    formData.APP_EFORM_COMMON.FormInstID,
+                    applyEmpId,
+                    formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    formData.APP_EFORM_COMMON.ApplyEmpName,
+                    formData.APP_EFORM_COMMON.ApplyDeptNO,
+                    formData.APP_EFORM_COMMON.ApplyDeptName,
+                    formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
+                    formData.FRM014.JobType,
+                    formData.FRM014.DeptNo,
+
+
+                    formData.FRM014.DeptName,
+                    formData.FRM014.DutyScript,
+                    formData.FRM014.NeedQty,
+                    formData.FRM014.LeaveEmpName,
+                    formData.FRM014.Item1,
+                    formData.FRM014.JobAddress,
+                    formData.FRM014.AgeS,
+                    formData.FRM014.Sex,
+                    formData.FRM014.EmpType,
+                    formData.FRM014.Item2,
+                    formData.FRM014.Experience,
+                    formData.FRM014.Ability,
+
+
+                    formData.FRM014.WorkDate,
+                    formData.FRM014.Education,
+                    formData.FRM014.MajorNo1,
+                    formData.FRM014.MajorNo2,
+                    formData.FRM014.MajorNo3,
+                    formData.FRM014.MajorName1,
+                    formData.FRM014.MajorName2,
+                    formData.FRM014.MajorName3,
+                    formData.FRM014.EnglishID,
+                    formData.FRM014.JapaneseID,
+                    formData.FRM014.Others,
+
+
+                    formData.FRM014.ComputeSkill,
+                    formData.FRM014.Item3,
+                    formData.FRM014.DefectiveItem1,
+                    formData.FRM014.DefectiveItem2,
+                    formData.FRM014.DefectiveItem3,
+                    formData.FRM014.DefectiveItem4,
+                    formData.FRM014.DefectiveItem5,
+                    formData.FRM014.DefectiveItem6,
+
+
+                    formData.FRM014.JobScript,
+                    now.ToString("yyyyMMdd"),
+                    now.ToString("HH:mm:ss"),
+                    formData.APP_EFORM_COMMON.ApplyEmpNo,
+                    now.ToString("yyyyMMdd"),
+                    now.ToString("HH:mm:ss"),
+                    gDeptNo,
+                    formData.FRM014.RDeptNo,
+                    formData.FRM014.RecruitDept,
+                    formData.FRM014.RecruitDuty,
+                    formData.FRM014.ExtDutyNo,
+
+
+                    formData.FRM014.ExtDutyScript,
+                    //formData.FRM014.CT_SDate, 
+                    //formData.FRM014.CT_EDate,
+                    ctSDate,
+                    ctEDate,
+                    formData.FRM014.EducationName,
+                    formData.FRM014.DutyNo,
+                    formData.FRM014.Certificate, //Licenses
+                    formData.FRM014.MasterLeader,
+                    formData.FRM014.HRRecruit,
+                    formData.FRM014.AnnounceDate,//職缺公告日期
+                    formData.FRM014.Status
+                ));
+
+                ee.Commit();
+                return "true";
+            }
+            catch (Exception ex)
+            {
+                ee.Rollback();
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                return string.Empty;
+            }
+        }
+    }
+
+
+
+
+}
