@@ -265,7 +265,7 @@
                                 <cc1:AutoComplete ID="atcAuditCoCodeInfo" TextField="COABBV" ValueField="COCODE"
                                     runat="server" SearchField="COCODE,COABBV" OnClientSelectedValueChanged="atcAuditCoCodeInfoValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="COABBV" HorizontalAlign="Center" Width="100px" Title="公司簡稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="COABBV" HorizontalAlign="Center" Width="200px" Title="公司簡稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
@@ -278,8 +278,8 @@
                                 <cc1:AutoComplete ID="atcAuditDeptNoInfo" TextField="DEPTABBV" ValueField="DEPTNO"
                                     runat="server" SearchField="DEPTNO,DEPTABBV" OnClientSelectedValueChanged="atcAuditDeptNoInfoValueChange">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" HorizontalAlign="Center" Width="100px" Title="部門代碼" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="100px" Title="部門簡稱" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" HorizontalAlign="Center" Width="150px" Title="部門代碼" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
                                     </Columns>
                                 </cc1:AutoComplete>
                             </div>
@@ -322,7 +322,7 @@
                                             <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
                                                 runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC" OnClientSelectedValueChanged="atcAuditEmpNoInfoValueChange">
                                                 <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="100px" Title="部門簡稱" />
+                                                    <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
                                                     <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="100px" Title="工號" />
                                                     <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="100px" Title="姓名" />
                                                 </Columns>
