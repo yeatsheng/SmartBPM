@@ -92,7 +92,11 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                 if (string.IsNullOrEmpty(RecedeStep))
                 {
                     runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && x.NodeName == "開始");
-                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y")) RecedeStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y").NodeName;
+                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y"))
+                    {
+                        var matchStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y");
+                        RecedeStep = matchStep == null ? string.Empty : matchStep.NodeName;
+                    }
                 }
 
                 foreach (var item in data)
