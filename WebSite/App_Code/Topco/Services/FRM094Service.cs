@@ -12,6 +12,9 @@ using System.Text;
 //using Topco.Utility.Services;
 using System.Configuration;
 using System.Net.Mail;
+using Topco.Utility.Services;
+using System.Threading;
+using System.Windows.Forms;
 
 /// <summary>
 /// FRM094Service 的摘要描述
@@ -20,12 +23,15 @@ public class FRM094Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "094";
+    private const string SMTP_SERVER = "smtp.topco-global.com";
 
     public FRM094Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _logSrv = new LogService();
     }
     /// <summary>
     /// 取得所有會簽人員資料
@@ -63,7 +69,7 @@ public class FRM094Service
         //if (formData.APP_EFORM_COMMON.Cocode != "M"
         //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
@@ -76,15 +82,16 @@ public class FRM094Service
         int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
         var Welfare_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
         var Welfare_Leader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Leader");
-        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0") {
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+        {
 
             nextUsers = string.Empty;
             var welfareUsers = new List<string> { Welfare_Admin, Welfare_Leader };
             nextUsers = string.Join(";", new[] { nextUsers }.Concat(welfareUsers).Where(u => !string.IsNullOrEmpty(u)));
-        
+
         }
 
-            return nextUsers;
+        return nextUsers;
     }
     /// <summary>
     /// 取得所有高階主管簽核資訊
@@ -120,7 +127,8 @@ public class FRM094Service
         {
             nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
         }
-        else {
+        else
+        {
             nextUser = string.Join(";", signUsers);//預設
         }
 
@@ -593,79 +601,49 @@ public class FRM094Service
     /// <param name="content"></param> 電子郵件的內容
     /// <param name="listAttachments"></param> 附件列表
     /// <returns></returns>
-    //public bool SendMailSMTP(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
-    public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    public bool SendMailSMTP(string toAddress, string subject, string content, List<Attachment> listAttachments = null)
     {
-        bool isSucceed = true;
+        var isSucceed = false;
+        listAttachments = listAttachments ?? new List<Attachment>();
         try
-        {
-            // 撈取寄件者信箱
-            string fromAddress = GetSenderEmail();
-            if (string.IsNullOrEmpty(fromAddress))
+        {            
+            var fromAddress = GetSenderEmail();
+            using (var smtp = new SmtpClient(SMTP_SERVER))
+            using (var msg = new MailMessage())
             {
-                //throw new Exception("寄件者信箱為空，無法發送郵件");
-                System.Net.Mail.SmtpClient client = new System.Net.Mail.SmtpClient("smtp.topco-global.com")
-                {
-                    Timeout = 60000,
-                    Credentials = System.Net.CredentialCache.DefaultNetworkCredentials,
-                    DeliveryMethod = System.Net.Mail.SmtpDeliveryMethod.Network
-                };
+                msg.From = new MailAddress(fromAddress);
+                msg.Subject = subject;
+                msg.Body = content;
+                msg.To.Add(toAddress);
 
-                System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage
-                {
-                    //From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
-                    //From = new System.Net.Mail.MailAddress("bpm.dev@topco-global.com"),
-                    From = new System.Net.Mail.MailAddress(fromAddress),
-                    Subject = subject,
-                    BodyEncoding = System.Text.Encoding.UTF8,
-                    SubjectEncoding = System.Text.Encoding.UTF8,
-                    IsBodyHtml = true,
-                    DeliveryNotificationOptions = System.Net.Mail.DeliveryNotificationOptions.Never,
-                    Priority = System.Net.Mail.MailPriority.Normal
-                };
-
-                //string[] recipients = "alfven.kuo@topco-global.com".Split(';');
-                string[] recipients = toAddress.Split(';'); //正式區使用toAddress
-
-                //string[] recipients = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com".Split(';');
-
-                foreach (var recipient in recipients)
-                {
-                    message.To.Add(recipient.Trim());
-                }
-
-                // 添加郵件內容
-                System.Net.Mail.AlternateView htmlBody = System.Net.Mail.AlternateView.CreateAlternateViewFromString(content, Encoding.UTF8, "text/html");
-                message.AlternateViews.Add(htmlBody);
-
-                // 添加附件
-                if (listAttachments != null)
+                if (listAttachments.Any())
                 {
                     foreach (var attachment in listAttachments)
                     {
-                        message.Attachments.Add(attachment);
+                        msg.Attachments.Add(attachment);
                     }
                 }
 
-                client.Send(message);
+                #region 固定用法
+                smtp.Timeout = 60000;
+                smtp.Credentials = System.Net.CredentialCache.DefaultNetworkCredentials;
+                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
 
+                msg.BodyEncoding = Encoding.UTF8;
+                msg.SubjectEncoding = Encoding.UTF8;
+                msg.IsBodyHtml = true;
+                msg.Priority = MailPriority.Normal; 
+                #endregion
+
+                smtp.Send(msg);
             }
-
-
-
         }
         catch (Exception ex)
         {
-            isSucceed = false;
-            Console.WriteLine(ex.Message);
+            _logSrv.Log(LogLevel.Warning, ex, string.Format("寄信失敗，信件主旨:{0}", subject));
         }
         return isSucceed;
-
-
     }
-
-
-
     /// <summary>
     /// 取得寄件者郵件地址
     /// </summary>
@@ -674,37 +652,15 @@ public class FRM094Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = "SELECT SendEmailAdd FROM FRM094_R5 WHERE XStatus = 'Y'";
+            var fromMailAddr = Convert.ToString(ee.ExecuteScalar(sql));
 
-            var result = ee.ExecuteScalar(sql);
+            if (!string.IsNullOrEmpty(fromMailAddr)) return fromMailAddr;
 
-            if (result != null)
-            {
-                return result.ToString();
-            }
-            else
-            {
-                return null;
-            }
+            var msg = "查無寄信來源設定資料(FRM094_R5)";
+            _logSrv.Log(LogLevel.Warning, msg);
+            throw new Exception(msg);
         }
     }
-
-
-    //private string GetSenderEmail()
-    //{
-    //    string senderEmail = string.Empty;
-    //    //string connectionString = "YourConnectionStringHere"; // 填入您的資料庫連線字串
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        string query = "SELECT SendEmailAdd FROM FRM094_R5 WHERE XStatus = 'Y'";
-           
-
-    //    }
-
-    //    return senderEmail;
-    //}
-
-
 
     #region UI Data
     /// <summary>
