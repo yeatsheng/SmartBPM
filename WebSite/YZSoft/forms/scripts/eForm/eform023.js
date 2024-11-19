@@ -49,6 +49,14 @@ function applyDoTransaction(data) {
         return false;
     }
     //塞資料
+
+    var val33 = document.getElementById('atcKeeper_txt_Value').value;
+    var keeperuser = document.getElementById('atcKeeper_txt_Text').value;
+    TOPCO.setFormValue('FRM023', 'KeeperName', keeperuser);
+
+    if (frm023['ApplyScript'] == "0") {
+        TOPCO.setFormValue('FRM023', 'ApplyScriptName', "原始申請");
+    }
     //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N
     if (frm023['ApplySeal'] == "Control") {
         TOPCO.setFormValue('FRM023', 'isControl', "Y");
@@ -70,7 +78,6 @@ function applyDoTransaction(data) {
     if (InChargePersonNoVal.InChargePersonNo != "") {
         TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
     }
-    debugger;
     //撈取財務長角色(MemberEmpNo)寫入主表CFO欄位(CFO工號/CFO_Keeper姓名)
     var resultCFOEMP = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetMemberEmpNo&cocode=' + cocodeval);
     var CFO = resultCFOEMP.CFO;
@@ -147,9 +154,35 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data, action) {//簽核加上
+    debugger;
+    TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
+    
+    var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
+    var frm023 = data['FormData']['FRM023'];
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
+    var cocode = APP_EFORM_COMMON.Cocode;
+
+
+    var ApplyScriptVal =  frm023.ApplyScript;
+    var OldSealUsageVal = frm023.OldSealUsage;
+    var OldSealTypeNameVal = frm023.OldSealTypeName;
+    var OldASNOVal = frm023.OldAsno_Ex;
+    var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm023['ApplySealType'] + '&sealname=' + frm023['ApplySealName']);
+
+    var val66 = frm023.OldSealUsageName;
+    var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Update_dfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode);
+
+
 
     //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
+    if (frm023.ApplyScript == "1" || frm023.ApplyScript == "2") {
+        if (OldSealUsageVal == "1") {
+            var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Update_dfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode );
+            //var sealExclude = resultUpdate.SealExclude;
+        }
+
+    }
 
     //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「註銷」時(OldSealUsage註銷=0)，將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
 
@@ -936,7 +969,6 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 }
 //觸發重複印鑑明細撈取
 function checkDuplicateSeal() {
-    debugger;
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得印鑑類別選擇
     var selectedOption = $('#ddlApplySealType select option:selected');

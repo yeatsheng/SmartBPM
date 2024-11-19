@@ -47,6 +47,56 @@ public class FRM023Service
     //    }
 
 
+    /// <summary>
+    /// 更新 dfx075 管制印鑑類別
+    /// </summary>
+    /// <param name="OldSealTypeName">管制類別印鑑名稱</param>
+    /// <param name="cocode">公司別</param>
+    /// <param name="OldASNO">資產編號</param>
+    /// <returns>更新結果的訊息字串</returns>
+    public string Update_dfx075(string OldSealTypeName, string cocode, string OldASNO)
+    {
+        // 去除 "(管制)" 並修剪輸入字串
+        string cleanedSealTypeName = OldSealTypeName.Trim().Replace("(管制)", "");
+
+        // 建立 SQL 更新語法
+        string sql = @"
+        BEGIN
+            UPDATE dfx075
+            SET asdesc = :asdesc
+            WHERE asno = :asno
+              AND eip_cocode = :cocode;
+        END;";
+
+        // 使用參數化查詢以避免 SQL Injection
+        var parameters = new Dictionary<string, object>
+        {
+            { "asdesc", cleanedSealTypeName },
+            { "asno", OldASNO },
+            { "cocode", cocode }
+        };
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            {
+                // 嘗試執行查詢並假設執行成功
+                ee.ExecuteDataTable(sql, parameters);
+
+                // 返回成功訊息
+                return "更新成功";
+            }
+        }
+        catch (Exception ex)
+        {
+            // 處理異常並返回錯誤訊息
+            Console.WriteLine("Error updating dfx075: " + ex.Message);
+            return "";
+        }
+    }
+
+
+
 
     /// <summary>
     /// 取得erp保管人設定

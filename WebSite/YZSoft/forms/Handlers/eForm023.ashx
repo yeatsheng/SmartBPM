@@ -266,6 +266,34 @@ public class eForm023 : YZServiceHandler
     //    };
 
     //}
+
+    public object Update_dfx075 (HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var OldSealTypeName = yz.GetString("OldSealTypeName");
+        var OldASNO = yz.GetString("OldASNO");
+        //var sealName = yz.GetString("sealname");
+        //var keeper = yz.GetString("keeper");
+
+        //bool isUpdated = _frmSrv.Update_dfx075(OldSealTypeName, cocode, OldASNO);
+        //if (isUpdated)
+        //{
+        //    Console.WriteLine("更新成功！");
+        //}
+        //else
+        //{
+        //    Console.WriteLine("更新失敗！");
+        //}
+
+        string sealExclude = _frmSrv.Update_dfx075(OldSealTypeName, cocode, OldASNO);
+
+        return new
+        {
+            success = true,
+            SealExclude = sealExclude
+        };
+    }
     public object GetSealExclude(HttpContext context)
     {
         var yz = new YZRequest(context);

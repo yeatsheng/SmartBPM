@@ -32,11 +32,14 @@
 
         lblApplySealName.XDataBind = lblApplySealName.GetBPMBindingString(masterTable);
         lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
+        hidApplyScript.XDataBind = hidApplyScript.GetBPMBindingString(masterTable);
         lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
         lblSealDepartmentName.XDataBind = lblSealDepartmentName.GetBPMBindingString(masterTable);
 
         lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
         lblOldSealUsageName.XDataBind = lblOldSealUsageName.GetBPMBindingString(masterTable);
+        hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
+
         lblOldSealTypeName.XDataBind = lblOldSealTypeName.GetBPMBindingString(masterTable);
         //hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
 
@@ -138,7 +141,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105014"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105019"></script>
 </head>
 <body>
     <form runat="server">
@@ -168,6 +171,7 @@
                             <div class="col-10 ContentB">
                                 <aspxform:XLabel ID="lblApplyScriptName" runat="server"></aspxform:XLabel>
                             </div>
+                        
                         </div>
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
@@ -892,6 +896,8 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
+                <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
             </div>
             <div Style="display: none">
                 
