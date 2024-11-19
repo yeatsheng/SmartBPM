@@ -90,8 +90,8 @@ public class eForm094 : YZServiceHandler
             var mailContent = GetEmailContent_094(formData);
             var content = mailContent.ToString();
             var subject = formData.FRM094.EmailAnnounceTopic;
-            //var toAddress = formData.FRM094.MailTo;//正式區使用
-            var toAddress = context.Request.Form["toAddress"];
+            var toAddress = formData.FRM094.MailTo;//正式區使用
+            //var toAddress = context.Request.Form["toAddress"];
 
             // 檢查是否有 fileIds 查詢字符串參數
             string queryStringFileIds = context.Request.QueryString["fileIds"];

@@ -593,55 +593,66 @@ public class FRM094Service
     /// <param name="content"></param> 電子郵件的內容
     /// <param name="listAttachments"></param> 附件列表
     /// <returns></returns>
-    public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
     //public bool SendMailSMTP(Form094Data formData, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
+    public bool SendMailSMTP(string toAddress, string subject, string content, List<System.Net.Mail.Attachment> listAttachments)
     {
         bool isSucceed = true;
         try
         {
-            System.Net.Mail.SmtpClient client = new System.Net.Mail.SmtpClient("smtp.topco-global.com")
+            // 撈取寄件者信箱
+            string fromAddress = GetSenderEmail();
+            if (string.IsNullOrEmpty(fromAddress))
             {
-                Timeout = 60000,
-                Credentials = System.Net.CredentialCache.DefaultNetworkCredentials,
-                DeliveryMethod = System.Net.Mail.SmtpDeliveryMethod.Network
-            };
-
-            System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage
-            {
-                //From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
-                From = new System.Net.Mail.MailAddress("bpm.dev@topco-global.com"),
-                Subject = subject,
-                BodyEncoding = System.Text.Encoding.UTF8,
-                SubjectEncoding = System.Text.Encoding.UTF8,
-                IsBodyHtml = true,
-                DeliveryNotificationOptions = System.Net.Mail.DeliveryNotificationOptions.Never,
-                Priority = System.Net.Mail.MailPriority.Normal
-            };
-
-            string[] recipients = "alfven.kuo@topco-global.com".Split(';'); 
-            //string[] recipients = toAddress.Split(';'); //正式區使用toAddress
-
-            //string[] recipients = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com".Split(';');
-
-            foreach (var recipient in recipients)
-            {
-                message.To.Add(recipient.Trim());
-            }
-
-            // 添加郵件內容
-            System.Net.Mail.AlternateView htmlBody = System.Net.Mail.AlternateView.CreateAlternateViewFromString(content, Encoding.UTF8, "text/html");
-            message.AlternateViews.Add(htmlBody);
-
-            // 添加附件
-            if (listAttachments != null)
-            {
-                foreach (var attachment in listAttachments)
+                //throw new Exception("寄件者信箱為空，無法發送郵件");
+                System.Net.Mail.SmtpClient client = new System.Net.Mail.SmtpClient("smtp.topco-global.com")
                 {
-                    message.Attachments.Add(attachment);
+                    Timeout = 60000,
+                    Credentials = System.Net.CredentialCache.DefaultNetworkCredentials,
+                    DeliveryMethod = System.Net.Mail.SmtpDeliveryMethod.Network
+                };
+
+                System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage
+                {
+                    //From = new System.Net.Mail.MailAddress("admin.mail@topco-global.com"),
+                    //From = new System.Net.Mail.MailAddress("bpm.dev@topco-global.com"),
+                    From = new System.Net.Mail.MailAddress(fromAddress),
+                    Subject = subject,
+                    BodyEncoding = System.Text.Encoding.UTF8,
+                    SubjectEncoding = System.Text.Encoding.UTF8,
+                    IsBodyHtml = true,
+                    DeliveryNotificationOptions = System.Net.Mail.DeliveryNotificationOptions.Never,
+                    Priority = System.Net.Mail.MailPriority.Normal
+                };
+
+                //string[] recipients = "alfven.kuo@topco-global.com".Split(';');
+                string[] recipients = toAddress.Split(';'); //正式區使用toAddress
+
+                //string[] recipients = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com".Split(';');
+
+                foreach (var recipient in recipients)
+                {
+                    message.To.Add(recipient.Trim());
                 }
+
+                // 添加郵件內容
+                System.Net.Mail.AlternateView htmlBody = System.Net.Mail.AlternateView.CreateAlternateViewFromString(content, Encoding.UTF8, "text/html");
+                message.AlternateViews.Add(htmlBody);
+
+                // 添加附件
+                if (listAttachments != null)
+                {
+                    foreach (var attachment in listAttachments)
+                    {
+                        message.Attachments.Add(attachment);
+                    }
+                }
+
+                client.Send(message);
+
             }
 
-            client.Send(message);
+
+
         }
         catch (Exception ex)
         {
@@ -649,10 +660,49 @@ public class FRM094Service
             Console.WriteLine(ex.Message);
         }
         return isSucceed;
+
+
     }
 
 
-    
+
+    /// <summary>
+    /// 取得寄件者郵件地址
+    /// </summary>
+    public string GetSenderEmail()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "SELECT SendEmailAdd FROM FRM094_R5 WHERE XStatus = 'Y'";
+
+            var result = ee.ExecuteScalar(sql);
+
+            if (result != null)
+            {
+                return result.ToString();
+            }
+            else
+            {
+                return null;
+            }
+        }
+    }
+
+
+    //private string GetSenderEmail()
+    //{
+    //    string senderEmail = string.Empty;
+    //    //string connectionString = "YourConnectionStringHere"; // 填入您的資料庫連線字串
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        string query = "SELECT SendEmailAdd FROM FRM094_R5 WHERE XStatus = 'Y'";
+           
+
+    //    }
+
+    //    return senderEmail;
+    //}
 
 
 
