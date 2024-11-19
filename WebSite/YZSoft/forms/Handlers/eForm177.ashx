@@ -85,13 +85,21 @@ public class eForm177 : YZServiceHandler
     #region UI Data
 
     //autoComplete呼叫serivce重新取得來源資料 測試
-    public void initAtcAuditEmpNo(HttpContext context)
+    public void initAtcAuditData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        AtcAuditEmpNoResult AtcAuditEmpNoResult = yzReq.GetFromPostData<AtcAuditEmpNoResult>();
-        DataTable dt = new DataTable();
-        dt = _frmSrv.GetAuditEmpNoData(AtcAuditEmpNoResult.CoCode, AtcAuditEmpNoResult.Type);
-        HttpContext.Current.Session[AtcAuditEmpNoResult.cacheName] = dt;
-    } 
+        AtcAuditDataResult AtcAuditDataResult = yzReq.GetFromPostData<AtcAuditDataResult>();
+        
+        DataTable dtAuditDeptNoData = new DataTable();
+        dtAuditDeptNoData = _frmSrv.GetAuditDeptNoData(AtcAuditDataResult.CoCode);
+        HttpContext.Current.Session[AtcAuditDataResult.atcAuditDeptNoInfoCacheName] = dtAuditDeptNoData;
+
+        DataTable dtAuditEmpNoData = new DataTable();
+        dtAuditEmpNoData = _frmSrv.GetAuditEmpNoData(AtcAuditDataResult.CoCode, AtcAuditDataResult.Type);
+        HttpContext.Current.Session[AtcAuditDataResult.atcAuditEmpNoInfoCacheName] = dtAuditEmpNoData;
+
+      
+    }
+   
     #endregion
 }

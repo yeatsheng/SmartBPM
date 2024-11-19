@@ -105,10 +105,11 @@ public class FRM177Service
         {
             bpChainId = "supers-3";//supers-3 簽到總經理等級
         }
-        
+
         var directLeader = _procSrv.GetLeader(formData.FRM177.AuditCoCode, formData.FRM177.AuditDeptNo);
 
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, formData.FRM177.AuditDeptNo, directLeader).Split(';').ToList();
+        Users.Insert(0, directLeader);
 
         var groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman"); //集董
         if (Users.Contains(groupChairman) && !directLeader.Equals(groupChairman) && formData.FRM177.RiskGrade != "1"

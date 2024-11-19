@@ -192,9 +192,9 @@ function validation(data) {
         if (msg != '') alert(msg);
         return result;
     } else if (['B'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyScheduleDate)) {//矯正預定完成日不可小於簽核日期！
-        msg += (validateMsg['lblRemedyScheduleDateTitle'] + '\n');
+        msg += (validateMsg['lblRemedyScheduleDateTitle2'] + '\n');
         result = false;
-        $('#lblRemedyCheckDateTitle').addClass('font-red');
+        $('#lblRemedyScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
     }
@@ -243,7 +243,7 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
     $('#atcAuditDeptNoInfo input').val('');
     $('#atcAuditEmpNoInfo input').val('');
     if (row != null) {
-    } else {
+        initAtcAuditEmpNoInfoSource(row.COCODE); 
     }
 }
 /// 自動完成-取得受查部門
@@ -468,27 +468,31 @@ function setReturnSteps(allowedValues, selectedValues) {
 }
 
 //呼叫API取得資料並變更autoComplete資料來源
-function initAtcAuditEmpNoInfoSource() {
+function initAtcAuditEmpNoInfoSource(cocode) {
+    TOPCO.showLoading();
     try {
         var Proj_Name = 'FRM0177'
+        var atcAuditDeptNoInfoCacheName = atcAuditDeptNoInfo_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session 
         var atcAuditEmpNoInfoCacheName = atcAuditEmpNoInfo_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
         if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined && TOPCO.RecedeStep == '') {//起單、暫存
             var AtcPostData = {
-                CoCode: YZSoft.LoginUser.CoCode,
-                cacheName: atcAuditEmpNoInfoCacheName,
+                CoCode: cocode,
+                atcAuditDeptNoInfoCacheName: atcAuditDeptNoInfoCacheName,
+                atcAuditEmpNoInfoCacheName: atcAuditEmpNoInfoCacheName,
                 Type: 'apply'
             };
         } else if (agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//退件
             var AtcPostData = {
-                CoCode: YZSoft.LoginUser.CoCode,
-                cacheName: atcAuditEmpNoInfoCacheName,
+                CoCode: cocode,
+                atcAuditDeptNoInfoCacheName: atcAuditDeptNoInfoCacheName,
+                atcAuditEmpNoInfoCacheName: atcAuditEmpNoInfoCacheName,
                 Type: ''
             };
         }
 
         $.ajax({
             type: 'POST',
-            url: '../../Handlers/eForm177.ashx?method=initAtcAuditEmpNo',
+            url: '../../Handlers/eForm177.ashx?method=initAtcAuditData',
             data: JSON.stringify(AtcPostData),
             cache: false,
             async: true,
@@ -496,14 +500,16 @@ function initAtcAuditEmpNoInfoSource() {
             //console.log(JSON.parse(data)); 
             //var result = JSON.parse(data);
         }).fail(function (xhr, status, error) {
-            var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+            var msg = Proj_Name + ':' + 'initAtcAuditDataSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
             TOPCO.log(TOPCO.LogLevel.Information, msg);
+        TOPCO.showLoading(false);
             return;
         });
 
     } catch (e) {
-        var msg = Proj_Name + ':' + 'initAtcAuditEmpNoInfoSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
+        var msg = Proj_Name + ':' + 'initAtcAuditDataSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
         TOPCO.log(TOPCO.LogLevel.Information, msg);
     }
+    TOPCO.showLoading(false);
 
 } 

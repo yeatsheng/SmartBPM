@@ -54,12 +54,9 @@
         }
 
         lblAuditDeptNoTitle.Text = PageLangs.Get("eform177_lblAuditDeptNoTitle", "受查部門");
+
         atcAuditDeptNoInfo.XDataBindText = atcAuditDeptNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditDeptName");
         atcAuditDeptNoInfo.XDataBindValue = atcAuditDeptNoInfo.GetBPMBindingString(tableName: masterTable, colName: "AuditDeptNo");
-
-        // 自動完成-取得受查部門的SQL語法
-        atcAuditDeptNoInfo.DataSource = srv.GetAuditDeptNoData(CoCode);
-        atcAuditDeptNoInfo.DataBind();
         foreach (AutoCompleteColumn column in atcAuditDeptNoInfo.Columns)
         {
             column.Title = PageLangs.Get(string.Format("eform177_atcAuditDeptNoInfo_{0}", column.BaseFieldName), column.Title);
@@ -199,7 +196,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.js?20241118001"></script>
+    <script src="../../scripts/eForm/eform177.js?20241119003"></script>
 </head>
 <body>
     <form runat="server">
@@ -391,7 +388,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center">
-                                        <input class="form-check-input" type="radio" value="1" id="rblRiskGradeValue2" name="rblRiskGrade">
+                                        <input class="form-check-input" type="radio" value="2" id="rblRiskGradeValue2" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue2">
                                             <%= PageLangs.Get("eform177_rblRiskGradeValue2","中") %>
                                         </label>
