@@ -131,8 +131,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
         }
         catch (Exception ex)
         {
-            _logSrv.Log(Topco.Utility.Services.LogLevel.Information,
-                ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
         }
     }
 }
