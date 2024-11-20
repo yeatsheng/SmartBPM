@@ -86,13 +86,18 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
                 var data = ee.Query<SignHistoryVM>(sql, sqlParams);
 
                 var runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && !string.IsNullOrEmpty(x.RecedeFromStep));
-                if (runningStep != null) RecedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep).NodeName;//抓取退件的關卡(指定退件人)
+                var recedeStep = data.FirstOrDefault(x => x.StepID == runningStep.RecedeFromStep);
+                if (runningStep != null && recedeStep != null) RecedeStep = recedeStep.NodeName;//抓取退件的關卡(指定退件人)
 
                 //抓取退件的關卡(退回申請人)
                 if (string.IsNullOrEmpty(RecedeStep))
                 {
                     runningStep = data.FirstOrDefault(x => !x.FinishAt.HasValue && x.NodeName == "開始");
-                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y")) RecedeStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y").NodeName;
+                    if (runningStep != null && data.Any(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y"))
+                    {
+                        var matchStep = data.FirstOrDefault(x => x.rid == runningStep.rid - 1 && x.IsReject == "Y");
+                        RecedeStep = matchStep == null ? string.Empty : matchStep.NodeName;
+                    }
                 }
 
                 foreach (var item in data)
@@ -126,8 +131,7 @@ public partial class YZSoft_forms_CommonUILibrary_UceSignHistory : BaseUserContr
         }
         catch (Exception ex)
         {
-            _logSrv.Log(Topco.Utility.Services.LogLevel.Information,
-                ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
+            _logSrv.Log(Topco.Utility.Services.LogLevel.Warning, ex, string.Format("表單歷程資料取得失敗,sql:{0},sqlParams:{1}", sql, JsonConvert.SerializeObject(sqlParams)));
         }
     }
 }
