@@ -84,20 +84,19 @@ public class eForm177 : YZServiceHandler
 
     #region UI Data
 
-    //autoComplete呼叫serivce重新取得來源資料 測試
+    //autoComplete呼叫serivce重新取得來源資料  
     public void initAtcAuditData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         AtcAuditDataResult AtcAuditDataResult = yzReq.GetFromPostData<AtcAuditDataResult>();
-        
+        //取得受查部門
         DataTable dtAuditDeptNoData = new DataTable();
         dtAuditDeptNoData = _frmSrv.GetAuditDeptNoData(AtcAuditDataResult.CoCode);
         HttpContext.Current.Session[AtcAuditDataResult.atcAuditDeptNoInfoCacheName] = dtAuditDeptNoData;
-
+        //受查部門之回覆人
         DataTable dtAuditEmpNoData = new DataTable();
         dtAuditEmpNoData = _frmSrv.GetAuditEmpNoData(AtcAuditDataResult.CoCode, AtcAuditDataResult.Type);
         HttpContext.Current.Session[AtcAuditDataResult.atcAuditEmpNoInfoCacheName] = dtAuditEmpNoData;
-
       
     }
    

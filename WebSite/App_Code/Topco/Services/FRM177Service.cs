@@ -96,7 +96,7 @@ public class FRM177Service
         else if (formData.FRM177.RiskGrade == "2")
         {
             bpChainId = "supers-1";//supers-1 簽到執行長等級
-            if (Array.IndexOf(new string[] { "J07", "J10" }, formData.APP_EFORM_COMMON.Cocode) != -1)
+            if (Array.IndexOf(new string[] { "J07", "J10" }, formData.FRM177.AuditCoCode) != -1)
             {
                 bpChainId = "supers-3";//supers-3 簽到總經理等級
             }

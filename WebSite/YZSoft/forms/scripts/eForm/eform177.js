@@ -305,7 +305,6 @@ function init(type) {
     //起單頁面、暫存頁面
     //載入預設值
     if (type == 'apply') {
-        initAtcAuditEmpNoInfoSource();//初始化Autocomplete
 
         if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00020') {
         } else {
@@ -334,7 +333,9 @@ function init(type) {
 
     if (agent.FormTablesByName['FRM177'].Rows.length > 0) {
         var $AudiEmpNo = '';
-
+        if (agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode'] != '') {
+            initAtcAuditEmpNoInfoSource(agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode']);//初始化Autocomplete
+        }
         if (agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != '') {
             $AudiEmpNo = agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'];
         }
@@ -472,6 +473,8 @@ function initAtcAuditEmpNoInfoSource(cocode) {
     TOPCO.showLoading();
     try {
         var Proj_Name = 'FRM0177'
+        TOPCO.clearAutoComplete($('#atcAuditEmpNoInfo'));
+        TOPCO.clearAutoComplete($('#atcAuditDeptNoInfo'));
         var atcAuditDeptNoInfoCacheName = atcAuditDeptNoInfo_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session 
         var atcAuditEmpNoInfoCacheName = atcAuditEmpNoInfo_txt_Text_parameter.extraParams.cacheName;//取得autoComplete Session
         if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined && TOPCO.RecedeStep == '') {//起單、暫存
