@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Web;
 /// <summary>
 /// SignHistoryModel 的摘要描述
@@ -35,6 +36,7 @@ public class SignHistoryVM
     public DateTime? FinishAt { get; set; }
     public string IsReject { get; set; }
     public string IsAgent { get; set; }
+    public string IsConSign { get; set; }
     public string Comments { get; set; }
     public string FormatFinishAt
     {
@@ -48,14 +50,28 @@ public class SignHistoryVM
     {
         get
         {
-            return !string.IsNullOrEmpty(ExtraSignName) && IsAgent == "Y";
+            return IsAgent == "Y";
+        }
+    }
+    public string AgentExtraSignName
+    {
+        get
+        {
+            return ExtraSignName.Split('|').FirstOrDefault();
         }
     }
     public bool IsShowCoSignExtraSignName
     {
         get
         {
-            return !string.IsNullOrEmpty(ExtraSignName) && IsAgent != "Y";
+            return IsConSign == "Y";
+        }
+    }
+    public string CoSignExtraSignName
+    {
+        get
+        {
+            return ExtraSignName.Split('|').LastOrDefault();
         }
     }
     public string RecedeFromStep { get; set; }
