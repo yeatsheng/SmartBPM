@@ -46,6 +46,11 @@
         hidSignTypeName.XDataBind = hidSignTypeName.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
+        hidCoCode.XDataBind = hidCoCode.GetBPMBindingString(masterTable);
+        hidEmpNo.XDataBind = hidEmpNo.GetBPMBindingString(masterTable);
+        hidFormInstID.XDataBind = hidFormInstID.GetBPMBindingString(masterTable);
+        hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
+        hidSignType.XDataBind = hidSignType.GetBPMBindingString(masterTable);
 
         if (Request["tid"] != null)
         {
@@ -123,8 +128,10 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblEmp" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidIsBatchHandler" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidEmpNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XTextBox ID="hidDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidFormInstID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform212_Dept", "部门")%>
@@ -207,6 +214,7 @@
                             </aspxform:XDropDownList>
                             <aspxform:XLabel ID="lblSignTypeName" runat="server" Visible="false"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidSignTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSignType" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

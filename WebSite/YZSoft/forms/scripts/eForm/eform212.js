@@ -20,7 +20,7 @@
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + '(' + data['FormData']['FRM212']['EmpNo'] + ' ' + data['FormData']['FRM212']['EmpName'] + ')');
     }
 
-    return true;
+    return false;
 }
 function validation(data) {
     var msg = '';
@@ -60,6 +60,7 @@ function validation(data) {
     }
     if ($('#hidBpStation').val() === 'C') {
         $("div[id=lblReSignYNTitle]").find('span').removeClass('font-red');
+        $("div[id=lblSignTypeTitle]").find('span').removeClass('font-red');
         $("div[id=lblRemarkTitle]").find('span').removeClass('font-red');
         if ($('#hidLeaders input').val().indexOf(YZSoft.LoginUser.Account) != -1) {
             if (frm212['ReSignYN'] == '') {
@@ -103,6 +104,7 @@ function validation(data) {
 }
 function atcEmpOnChange(e, row, text) {
     $('#hidDeptNo input').val(row.DEPTNO);
+    $('#hidEmpNo input').val(row.EMPNO);
     $('#hidEmpName input').val(row.EMPNAMEC);
     $('#lblDeptName span').text(row.DEPTABBV);
     $('#lblDutyScript span').text(row.DUTYSCRIPT);
@@ -135,6 +137,7 @@ function formatInputDate(date, type) {
 }
 function SignTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
+    $('#hidSignType input').val(val);
     return true;
 }
 function SignTypeNameValue(val, e, target) {
