@@ -471,7 +471,7 @@ public class FRM120Service
             string postdata = string.Empty;
             AddSalaryDSB021 addSalaryDSB021Model = new AddSalaryDSB021
             {
-                pCocode = row["cocode"].ToString().PadRight(3, 'X'),
+                pCocode = row["cocode"].ToString(),
                 pEmpCode = row["AssiEmpNo"].ToString(),
                 pDoc_type = "BPM120",
                 pDoc_no = row["doc_no"].ToString(),
