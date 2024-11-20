@@ -378,7 +378,7 @@ public class FRM120Service
             var sql = string.Format(@"
                 select a.CoCode as cocode, CONVERT(nvarchar(6), GETDATE(), 112) as yyyymm, CONVERT(nvarchar(8), b.SDateTime, 112) as doc_date,
                   a.FormInstID as doc_no, a.AssiEmpNo,
-                  a.AssiDeptNo as deptno, a.Amount as amount, CONVERT(nvarchar(8), b.XDateTime, 112) as xdate,
+                  a.AssiDeptNo, a.Amount as amount, CONVERT(nvarchar(8), b.XDateTime, 112) as xdate,
                   b.XUser as xuser, CONVERT(nvarchar(8), b.XDateTime, 24) as xtime
                 from TOPCO_BPM.dbo.FRM120_D1 a
                 inner join TOPCO_BPM.dbo.APP_EFORM_COMMON b on b.TaskID = a.TaskID
@@ -473,6 +473,9 @@ public class FRM120Service
             {
                 pCocode = row["cocode"].ToString().PadRight(3, 'X'),
                 pEmpCode = row["AssiEmpNo"].ToString(),
+                pDoc_type = "BPM120",
+                pDoc_no = row["doc_no"].ToString(),
+                pEmpDept= row["AssiDeptNo"].ToString(),
                 pYM = row["yyyymm"].ToString(),
                 pKeyValue = row["amount"].ToString()
             };
