@@ -20,7 +20,7 @@
         TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', $('#uceFormHeader_lblFolio').text() + '(' + data['FormData']['FRM212']['EmpNo'] + ' ' + data['FormData']['FRM212']['EmpName'] + ')');
     }
 
-    return false;
+    return true;
 }
 function validation(data) {
     var msg = '';
