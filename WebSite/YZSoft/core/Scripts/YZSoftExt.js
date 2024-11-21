@@ -1648,7 +1648,7 @@ Ext.define('YZSoft.Ajax', {
                         var matchMethod = ['RecedeBack', 'ReturnToInitiator', 'Post'];//特定對象需要屏蔽的錯誤訊息
                         var iframe = document.getElementsByTagName('iframe')[0];
                         var window = iframe === undefined ? this : iframe.contentWindow;
-                        if (window.YZSoft.TOPCO.HiddenPostResultMessage === true && (matchMethod.indexOf(config.params.method) >= 0 || matchMethod.indexOf(config.params.Method) >= 0)) {
+                        if (window.YZSoft !== undefined && window.YZSoft.TOPCO.HiddenPostResultMessage === true && (matchMethod.indexOf(config.params.method) >= 0 || matchMethod.indexOf(config.params.Method) >= 0)) {
                             window.TOPCO.gotoInBox();
                             return;
                         }
