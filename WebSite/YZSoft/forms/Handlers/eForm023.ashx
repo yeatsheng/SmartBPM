@@ -165,15 +165,34 @@ public class eForm023 : YZServiceHandler
         var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
         var keeper = yz.GetString("keeper");
 
-        string KeeperUserName = _frmSrv.GetERPKeeperNo(cocode, queryDesc, keeper);
+        // 调用 SERVICE.CS 中的方法获取 KeeperInfo
+        var keeperInfo = _frmSrv.GetERPKeeperNo(cocode, queryDesc, keeper);
 
         return new
         {
             success = true,
-            keeperUserName = KeeperUserName
+            keeperUserName = keeperInfo.EmpName,
+            keeperVal = keeperInfo.KeeperVal
         };
-
     }
+
+    //public object GetERPKeeperNo(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var formData = yz.GetFromPostData<Form023Data>();
+    //    var cocode = yz.GetString("cocode");
+    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    //    var keeper = yz.GetString("keeper");
+
+    //    string KeeperUserName = _frmSrv.GetERPKeeperNo(cocode, queryDesc, keeper);
+
+    //    return new
+    //    {
+    //        success = true,
+    //        keeperUserName = KeeperUserName
+    //    };
+
+    //}
     // 伺服器端的 Handlers
     public object GetUserNames(HttpContext context) {
 
@@ -267,32 +286,28 @@ public class eForm023 : YZServiceHandler
 
     //}
 
-    public object Update_dfx075 (HttpContext context)
+    public object Updatedfx075 (HttpContext context)
     {
         var yz = new YZRequest(context);
         var cocode = yz.GetString("cocode");
         var OldSealTypeName = yz.GetString("OldSealTypeName");
         var OldASNO = yz.GetString("OldASNO");
-        //var sealName = yz.GetString("sealname");
-        //var keeper = yz.GetString("keeper");
 
-        //bool isUpdated = _frmSrv.Update_dfx075(OldSealTypeName, cocode, OldASNO);
-        //if (isUpdated)
-        //{
-        //    Console.WriteLine("更新成功！");
-        //}
-        //else
-        //{
-        //    Console.WriteLine("更新失敗！");
-        //}
+        _frmSrv.Updatedfx075(OldSealTypeName, cocode, OldASNO);
+        return "OK";
 
-        string sealExclude = _frmSrv.Update_dfx075(OldSealTypeName, cocode, OldASNO);
+    }
+    public object Updatedfx075Asstatus(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var FormInstID = yz.GetString("FormInstID");
+        var cocode = yz.GetString("cocode");
+        var OldSealTakeDate = yz.GetString("OldSealTakeDate");
+        var OldASNO = yz.GetString("OldASNO");
 
-        return new
-        {
-            success = true,
-            SealExclude = sealExclude
-        };
+        _frmSrv.UpdateSetAsstatus(FormInstID, cocode, OldASNO,OldSealTakeDate);
+        return "OK";
+
     }
     public object GetSealExclude(HttpContext context)
     {

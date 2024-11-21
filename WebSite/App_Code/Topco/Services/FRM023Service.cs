@@ -54,7 +54,7 @@ public class FRM023Service
     /// <param name="cocode">公司別</param>
     /// <param name="OldASNO">資產編號</param>
     /// <returns>更新結果的訊息字串</returns>
-    public string Update_dfx075(string OldSealTypeName, string cocode, string OldASNO)
+    public string Updatedfx075(string OldSealTypeName, string cocode, string OldASNO)
     {
         // 去除 "(管制)" 並修剪輸入字串
         string cleanedSealTypeName = OldSealTypeName.Trim().Replace("(管制)", "");
@@ -94,7 +94,56 @@ public class FRM023Service
             return "";
         }
     }
+    /// <summary>
+    /// (註銷) 舊印章資產狀態註記
+    /// </summary>
+    /// <param name="FormInstID">表單編號</param>
+    /// <param name="cocode">公司別</param>
+    /// <param name="OldASNO">資產編號</param>
+    /// <param name="OldSealTakeDate">資產處分日期</param>
+    public string UpdateSetAsstatus(string FormInstID, string cocode, string OldASNO,string OldSealTakeDate)
+    {
+        // 去除 "(管制)" 並修剪輸入字串
+        //string cleanedSealTypeName = OldSealTypeName.Trim().Replace("(管制)", "");
 
+        // 建立 SQL 更新語法
+        string sql = @"
+        BEGIN
+            UPDATE dfx075
+            SET asstatus  = :1
+            WHERE tak_no = :FormInstID
+              AND takdate = :OldSealTakeDate
+AND asno  = :asno
+AND eip_cocode = :cocode;
+        END;";
+
+        // 使用參數化查詢以避免 SQL Injection
+        var parameters = new Dictionary<string, object>
+        {
+            { "tak_no", FormInstID },
+            { "takdate", OldSealTakeDate },
+            { "asno", OldASNO },
+            { "cocode", cocode }
+        };
+
+        try
+        {
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+            {
+                // 嘗試執行查詢並假設執行成功
+                ee.ExecuteDataTable(sql, parameters);
+
+                // 返回成功訊息
+                return "更新成功";
+            }
+        }
+        catch (Exception ex)
+        {
+            // 處理異常並返回錯誤訊息
+            Console.WriteLine("Error updating dfx075: " + ex.Message);
+            return "";
+        }
+    }
 
 
 
@@ -332,18 +381,76 @@ public class FRM023Service
     /// <param name="queryDesc">印鑑類別名稱</param>
     /// /// <param name="keeper">保管人腳色名稱</param>
     /// <returns>empnamec</returns>
-    public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)
+    public KeeperInfo GetERPKeeperNo(string cocode, string queryDesc, string keeper)
     {
-        var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);//腳色取得工號
-        //工號取得姓名RETuRN
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        // 获取 KeeperVal（员工编号）
+        var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
+        // 如果 KeeperVal 为 null 或空，直接返回默认值
+        if (string.IsNullOrEmpty(KeeperVal))
         {
-            var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
-            var sqlParams = new { cocode = cocode, empno = KeeperVal };
-            return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
+            return new KeeperInfo
+            {
+                EmpName = "未找到对应员工",
+                KeeperVal = string.Empty
+            };
         }
 
+        // 查询员工姓名
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"SELECT empnamec 
+                    FROM dcd003$master 
+                    WHERE cocode = :cocode AND empno = :empno";
+
+            var sqlParams = new { cocode = cocode, empno = KeeperVal };
+            var dataTable = ee.ExecuteDataTable(sql, sqlParams);
+
+            // 检查数据是否存在
+            if (dataTable.Rows.Count > 0)
+            {
+                return new KeeperInfo
+                {
+                    EmpName = dataTable.Rows[0]["empnamec"].ToString(),
+                    KeeperVal = KeeperVal
+                };
+            }
+            else
+            {
+                // 返回 KeeperVal 和默认 empnamec
+                return new KeeperInfo
+                {
+                    EmpName = "员工姓名未找到",
+                    KeeperVal = KeeperVal
+                };
+            }
+        }
     }
+
+
+    public class KeeperInfo
+    {
+        public string EmpName { get; set; } // 默认值为空字符串
+        public string KeeperVal { get; set; } // 默认值为空字符串
+    }
+
+
+
+
+    //public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)
+    //{
+    //    var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);//腳色取得工號
+    //    //工號取得姓名RETuRN
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
+    //        var sqlParams = new { cocode = cocode, empno = KeeperVal };
+    //        return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
+    //    }
+
+    //}
+
+
     public DataTable GetFRM023R1(string cocode, string sealType, string sealName)
     {
         var sql = string.Format(@"

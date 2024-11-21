@@ -21,6 +21,7 @@
         var srv = new FRM023Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
+        hidBpStation.Value = GetBPstation();
         var hidCocode = LoginUser.CoCode;
 
         var formData = GetFormData<Form023Data>();
@@ -58,14 +59,14 @@
 
         txtNewASNO.XDataBind = txtNewASNO.GetBPMBindingString(masterTable);
         rblAsstatus.XDataBind = rblAsstatus.GetBPMBindingString(masterTable);
-        txtOldSealTakeDate.XDataBind = txtOldSealTakeDate.GetBPMBindingString(masterTable);
+        dtpOldSealTakeDate.XDataBind = dtpOldSealTakeDate.GetBPMBindingString(masterTable);
         if (Request["did"] != null)//草稿
         {
 
 
         }
 
-
+        hidApplyScript.HiddenExpress = string.Format("javascript('hidApplyScriptValueChange',{0})", hidApplyScript.XDataBind);
         //hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
         //hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
         //hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
@@ -91,6 +92,14 @@
         {
             spanOldSealType.Visible = true;
         }
+
+        //dtpOldSealTakeDate.Enabled = true;
+        //txtNewASNO.Enabled = true;
+        if (bpStation == "J") {
+            dtpOldSealTakeDate.Enabled = true;
+            txtNewASNO.Enabled = true;
+        }
+
 
         XLabel1.Text= PageLangs.Get("EForm217_Interviewee", "管制類別");
         InitializeLang();
@@ -141,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105019"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105030"></script>
 </head>
 <body>
     <form runat="server">
@@ -797,11 +806,11 @@
                     <br />
 
                     <div class="mt-4">
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" IsShowUploader="true"/>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"/>
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                             <div class="not007" id="DesignRemark" >
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%> <aspxform:XTextBox ID="txtNewASNO" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%> <aspxform:XTextBox ID="txtNewASNO" Style="width: 121px;" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
                                 </h2>                        
                             </div>
                         <div class="not007" id="DesignRemark1" >
@@ -815,7 +824,7 @@
                                     
                                 </h2>     
                             
-                            <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "資產處分日期：")%><aspxform:XTextBox ID="txtOldSealTakeDate" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
+                            <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "資產處分日期：")%><aspxform:XDateTimePicker ID="dtpOldSealTakeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
                                 </h2>
                             </div>
                         <div class="not007" id="DesignRemark2">
@@ -898,6 +907,7 @@
                 <input type="hidden" id="hidCocode" runat="server">
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
+                
             </div>
             <div Style="display: none">
                 
@@ -912,13 +922,21 @@
             return approveDoTransaction(data);
 		};
 
-		TOPCO.FnBeforeSubmit = function (data) {
+            TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
 			//送件前事件
             return approveDoTransaction(data);
 		};
 		
         TOPCO.FnsReady.push(function (data) {
             //表單載入後事件
+            debugger;
+            var bpStation = $("#hidBpStation").val();
+            //$("#txtOldSealTakeDate").prop("disabled", false);
+            //if (bpStation == 'J') {
+            //    $("#txtOldSealTakeDate").prop("disabled", false);
+                    
+            //}
 
         });
 		TOPCO.FnAfterPost = function (data) {
@@ -929,7 +947,24 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
+            };
+
+        //必填欄位
+            validateMsg = {
+            dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform023_dtpOldSealTakeDateValue","管制印鑑資產編號必填") %>',
+            NewASNOValue: '<%= PageLangs.Get("eform023_NewASNOValue","印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時管制印鑑資產編號必填") %>',
+            NewASNOValuelength: '<%= PageLangs.Get("eform023_NewASNOValuelength","編號應大於10碼") %>',
+
+
+
+        };
+        valueText = {
+            titleText: '<%= PageLangs.Get("eform023_titleText", "印章制廢申請")%>',
+            yes: '<%= PageLangs.Get("eform023_yes", "是")%>',
+            no: '<%= PageLangs.Get("eform023_no", "否")%>',
+
+        };
+
         </script>
     </form>
 </body>
