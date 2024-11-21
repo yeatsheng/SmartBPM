@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-public partial class YZSoft_forms_XForm_eform177_RiskGradeReference :BaseForm// System.Web.UI.Page
+public partial class YZSoft_forms_XForm_eform177_RiskGradeReference :BaseForm 
 {
     protected void Page_Load(object sender, EventArgs e)
     {

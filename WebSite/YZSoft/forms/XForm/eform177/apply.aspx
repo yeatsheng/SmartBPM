@@ -142,7 +142,7 @@
         uceFormFileUpload.IsShowUploader = true;
         uceFormFileUpload.IsShowUploadTime = true;
 
-        Bind(srv);//資料綁定autoComplete
+        Bind(srv);//資料綁定
 
     }
     /// <summary>

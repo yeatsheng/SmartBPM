@@ -249,15 +249,10 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
 /// 自動完成-取得受查部門
 function atcAuditDeptNoInfoValueChange(e, row, text) {
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
-
     if ($('#atcAuditCoCodeInfo input').val() == '') {
         $('#atcAuditDeptNoInfo input').val('');
         alert(validateMsg['atcAuditDeptNoError1Value'] + '\n');
         return false;
-    }
-
-    if (row != null) {
-    } else {
     }
 }
 /// 自動完成-取得指定人員
@@ -444,8 +439,6 @@ function initRadioButtonValue(data, name, disabledType) {
 
 //初始化-條件控制可退回的指定關卡
 function initReturnSteps() {
-
-    var start = ['退回發起人', '开始', 'Start'];//開始節點
     //顯示指定退件人：只顯示與允許退件至“F-發起人”
     //-	G - 稽核室階層主管
     if (['G'].some(value => $('#hidBpStation').val() == value)) {
