@@ -14,7 +14,7 @@ namespace Topco.Process
     {
         private static readonly ILogService _logSrv = new APLogService();
         private static readonly IConfigService _configSrv = new ConfigService();
-        
+
         /// <summary>
         /// 取得對應的語系文字
         /// </summary>
@@ -147,22 +147,20 @@ namespace Topco.Process
                         var action = step.SelAction.Replace("送件", agree).Replace("上呈", reportTo).Replace("瞭解", understand).Replace("sysRecedeRestart", reject).Replace("sysRecedeBack", reject);
                         var ownerName = LangManager.GetUserName(cocode, step.OwnerAccount, Convert.ToString(lang)) ?? step.OwnerName;
                         var consignOwnerName = LangManager.GetUserName(cocode, step.ConsignOwnerAccount, Convert.ToString(lang)) ?? step.ConsignOwnerName;
-                        var agentOwnerName1 = LangManager.GetUserName(cocode, step.AgentAccount, Convert.ToString(lang)) ?? step.AgentName;
+                        var agentOwnerName = LangManager.GetUserName(cocode, step.AgentAccount, Convert.ToString(lang)) ?? step.AgentName;
 
-                        var name = ownerName;
+                        var name = !string.IsNullOrEmpty(consignOwnerName) ? consignOwnerName : ownerName;
 
-                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}<div>{1} by {2}</div>", consignOwnerName, consignName, ownerName);
+                        if (step.HandlerAccount == step.AgentAccount && step.AgentAccount != step.ConsignOwnerAccount)
+                        {
+                            name = string.Format("{0}({1}:{2})", agentOwnerName, agentName, name);
+                        }
 
-                        if (!string.IsNullOrEmpty(step.HandlerAccount) && step.HandlerAccount != step.AgentAccount) agentOwnerName1 = string.Empty;//如果簽核人不是代理人，就不用標註代理人員相關資訊出來
+                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}<div>{1} by {2}</div>", name, consignName, ownerName);
 
-                        if (!string.IsNullOrEmpty(agentOwnerName1) && string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}({1}:{2})", agentOwnerName1, agentName, ownerName);
-
-                        if (step.IsSelConsign) action += string.Format("<div>{0}</div>", consignName);
+                        if (step.IsSelConsign) action += string.Format("<div>({0})</div>", consignName);
 
                         if (step.NodeName == "開始") action = send;
-
-                        if (!string.IsNullOrEmpty(consignOwnerName)) name = string.Format("{0}({1}:{2})", consignOwnerName, consignName, ownerName);
-                        if (string.IsNullOrEmpty(consignOwnerName) && !string.IsNullOrEmpty(agentOwnerName1)) name = string.Format("{0}({1}:{2})", agentOwnerName1, agentName, ownerName);
 
                         html.Append("<tr>");
                         html.AppendFormat("<td>{0}</td>", name);
