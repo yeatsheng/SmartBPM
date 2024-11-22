@@ -396,7 +396,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
     //取得印鑑類別選擇
-
+    debugger;
     var cocodeVal = YZSoft.LoginUser.CoCode;
 
 
@@ -558,7 +558,8 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
         //申請原因選擇[原始申請]開啟[重複印鑑資訊]明細(DuplicateSeal_div)
         $("#DuplicateSeal_div").show();
-        
+        //開啟就給原始申請
+        updateDuplicateInformationlbl(selectedText, "原始申請")
         checkDuplicateSeal();
     }
     else {
@@ -911,7 +912,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //當申請原因等於原始申請、重製、註銷申請(申請原因=0、1、2) 且舊印章處理方式 = 保留(ddlOldSealUsage=1)=>去呼叫handler執行sql，取得r1表的SealExclude 如果是Y，去撈取 dfx075的SQL將值取回塞入
     //if (ddlOldSealUsageValue === "1") {
     //    if (selectedValue == "0" || selectedValue == "1" || selectedValue == "2") {
-            
+
     //        //var resultData = TOPCO.ajax('../../Handlers/eForm218.ashx?method=GetEmpName&newcocode=' + remitEmpNo + '&cocode=' + cocodeVal);
     //        //var empName = resultData.EmpName;
     //        debugger;
@@ -930,7 +931,12 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //    }
 
     //}
-    
+    debugger;
+
+    //ApplySealNameText = (管制)財務印鑑(小)
+    //selectedText = 原始申請
+    updateDuplicateInformationlbl(ApplySealNameText, selectedText)
+
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
@@ -1255,3 +1261,41 @@ function ddlOldSealTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {
+    // 取得 lblDuplicateSeal 元素
+    var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
+    if (!lblDuplicateSeal) {
+        console.error("元素 lblDuplicateSeal 不存在！");
+        return;
+    }
+
+    // 確認 ApplySealNameText 和 selectedText 不為 undefined
+    if (ApplySealNameText === undefined || selectedText === undefined) {
+        //console.warn("參數 ApplySealNameText 或 selectedText 為 undefined，內容不變更。");
+        return;
+    }
+
+    // 組合顯示文字
+    var displayText =
+        `(印鑑類別：${ApplySealNameText}，申請原因：[${selectedText}])\n` +
+        `重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]`;
+
+    // 更新內容
+    lblDuplicateSeal.innerText = displayText;
+}
+
+//function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {
+//    // 取得 lblDuplicateSeal 元素
+//    var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
+//    if (lblDuplicateSeal) {
+//        // 組合顯示文字
+//        var displayText =
+//            `(印鑑類別：${ApplySealNameText}，申請原因：[${selectedText}])\n` +
+//            `重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]`;
+
+//        // 更新內容
+//        lblDuplicateSeal.innerText = displayText;
+//    } else {
+//        console.error("元素 lblDuplicateSeal 不存在！");
+//    }
+//}
