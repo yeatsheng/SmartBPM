@@ -33,11 +33,16 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
+    debugger;
     var bpStation = $("#hidBpStation").val();
-    ClassAmtUpdate(data);
-    ClassAttributeRadioUpdate(data);
-    if (!Confirm(data, bpStation)) return false;
+
+   
+    UpdateScore(data);
+//    ClassAmtUpdate(data);
+//    ClassAttributeRadioUpdate(data);
+ //   if (!Confirm(data, bpStation)) return false;
     if (!validationApprove(data, bpStation)) return false;
+
     TOPCO.tempData = data;
     var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=DoTransaction', data['FormData']);
     if (resultData == null) {
@@ -158,33 +163,32 @@ function validation(data) {
 function validationApprove(data, bpStation) {
     var msg = '';
     var frm131 = data['FormData']['FRM131'];
-    $("label[id=lblClassAttributeTitle]").removeClass('font-red');
-    $("label[id=lblClassTypeTitle]").removeClass('font-red');
+    $("label[id=lblScoreTitle]").removeClass('font-red');
     $("label[id=lblQuitScriptTitle]").removeClass('font-red');
 
-    if (bpStation == "G") {
-        if (frm131['ClassAttribute'] == '' || frm131['ClassAttribute'].trim().length == 0) {
-            msg += validateMsg['NoClassAttributeValue'] + '\n';
-            $("label[id=lblClassAttributeTitle]").addClass('font-red');
+
+    if (bpStation == "A" || bpStation == "C") {
+        if (frm131['Score'] == '' || frm131['Score'].trim().length == 0) {
+            msg += validateMsg['NoScoreValue'] + '\n';
+            $("label[id=lblScoreTitle]").addClass('font-red');
             if (msg != '') alert(msg);
             return false;
-        }
-        if (frm131['ClassType'] == '' || frm131['ClassType'].trim().length == 0 || (frm131['ClassType'] == '5' && frm131['ClassTypeDesc'] == '' )) {
-            msg += validateMsg['NoClassTypeValue'] + '\n';
-            $("label[id=lblClassTypeTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
-        if (frm131['QuitScript'] == '' || frm131['QuitScript'].trim().length == 0) {
+        }      
+    }   
+    if (bpStation == "FINISH") {
+        if (frm131['BackDateFirst'] == '' || frm131['BackDateFirst'].trim().length == 0
+            || frm131['BackDateSecond'] == '' || frm131['BackDateSecond'].trim().length == 0
+            || frm131['BackPercentageFirst'] == '' || frm131['BackPercentageFirst'].trim().length == 0
+            || frm131['BackPercentageSecond'] == '' || frm131['BackPercentageSecond'].trim().length == 0) {
             msg += validateMsg['NoQuitScriptValue'] + '\n';
             $("label[id=lblQuitScriptTitle]").addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
-    }   
+    }
     return true;
 }
-function ApplyShowUI() {
+function ApplyShowUI() { 
     var now = new Date();
     var Today = formatInputDate(now);
 
@@ -205,14 +209,14 @@ function ApplyShowUI() {
     var count = grid.Blocks.length;
     if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
         agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
-        //var Aaron = new Person({
-        //    cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
-        //    empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
-        //    empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
-        //    deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
-        //    deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
-        //});
-        //AddD1Data(Aaron);
+        var Aaron = new Person({
+            cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
+            empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
+            empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
+            deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
+            deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
+        });
+        AddD1Data(Aaron);
     }
     CalNumberOfPeople();//計算受訓總人數
     IsShowDeferNote();
@@ -222,11 +226,11 @@ function ApplyShowUI() {
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
-    if ($("#hidArea input").val() == "1") {
-        $("#rdoArea1").prop('checked', true);
-    }
-    else if ($("#hidArea input").val() == "2") {
-        $("#rdoArea2").prop('checked', true);
+    $("#lblAttach").attr("href", $("#hidFormUrl input").val());
+    $("#lblAttach").text($("#hidFormName input").val());
+    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+    if ($("#hidClassAttribute input").val() == "1") {
+        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
     }
     var SClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].SClassDate);
     var SClassDate = formatInputDate(SClassDateTemp);
@@ -234,31 +238,63 @@ function ApproveShowUI() {
     var EClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].EClassDate);
     var EClassDate = formatInputDate(EClassDateTemp);
     $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
-    $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
+    $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
+    if ($("#hidArea input").val() == "1") {
+        $("#rdoArea1").prop('checked', true);
+    }
+    else if ($("#hidArea input").val() == "2") {
+        $("#rdoArea2").prop('checked', true);
+    }
     var d1length = agent.FormTablesByName.FRM131_D1.Rows.length;
     for (var i = 0; i < d1length; i++) {
-        $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM131.Rows[0].Subsidy;
+        $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM131.Rows[0].Subsidy).format('0,0');
     }
     $("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
-    $("input[name='rdoClassAttribute']").removeAttr("disabled");
+    $("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
 
-    if (bpStation != 'G') {
-        $("#lblClassAttributeTitle").prev()[0].innerText = '';
-        $("#lblClassTypeTitle").prev()[0].innerText = '';
-        $("#lblQuitScriptTitle").prev()[0].innerText = '';
-        if ($("#hidClassAttribute input").val() == "0") {
-            $("#rdoClassAttribute1").prop('checked', true);
-        }
-        else if ($("#hidClassAttribute input").val() == "1") {
-            $("#rdoClassAttribute2").prop('checked', true);
-        }
-        $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
-        $("div[name ='CaseG']").addClass('d-none');
-        $("div[name ='CaseOther']").removeClass('d-none');
+    if (bpStation == 'A' || bpStation == 'C') {
+        $("#ScoreStar").removeClass('d-none');
+        $("div[name ='CaseAC']").removeClass('d-none');
+        $("div[name ='CaseOther']").addClass('d-none');
+    }
+    if (bpStation == 'Finish') {
+
     }
     IsShowDeferNote();
-    ProcessQuitScript();
+    //var bpStation = $("#hidBpStation").val();
+    //if ($("#hidArea input").val() == "1") {
+    //    $("#rdoArea1").prop('checked', true);
+    //}
+    //else if ($("#hidArea input").val() == "2") {
+    //    $("#rdoArea2").prop('checked', true);
+    //}
+   
+    //$("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
+
+    //var d1length = agent.FormTablesByName.FRM131_D1.Rows.length;
+    //for (var i = 0; i < d1length; i++) {
+    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM131.Rows[0].Subsidy;
+    //}
+    //$("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
+    //$("input[name='rdoClassAttribute']").removeAttr("disabled");
+
+    //if (bpStation != 'G') {
+    //    $("#lblClassAttributeTitle").prev()[0].innerText = '';
+    //    $("#lblClassTypeTitle").prev()[0].innerText = '';
+    //    $("#lblQuitScriptTitle").prev()[0].innerText = '';
+    //    if ($("#hidClassAttribute input").val() == "0") {
+    //        $("#rdoClassAttribute1").prop('checked', true);
+    //    }
+    //    else if ($("#hidClassAttribute input").val() == "1") {
+    //        $("#rdoClassAttribute2").prop('checked', true);
+    //    }
+    //    $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
+    //    $("div[name ='CaseG']").addClass('d-none');
+    //    $("div[name ='CaseOther']").removeClass('d-none');
+    //}
+    //IsShowDeferNote();
+    //ProcessQuitScript();
 }
 function IsShowDeferNote() {
     if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
@@ -573,5 +609,34 @@ function TrainAmtUpdate(data) {
     var count = data.FormData.FRM131_D1.length;
     for (var i = 0; i < count; i++) {
         data.FormData.FRM131_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
+    }
+}
+function ScoreChange(val, str, el) {
+    if ($("#txtScore input").val() != '') {
+        var realval = Number($("#txtScore input").val());
+        if (isNaN(realval) == true || realval < 0) {
+            alert(validateMsg['NanNumberValue'] + '\n');
+            $("#txtScore input").val('');
+            return;
+        }
+
+        var original = numeral(realval).value();
+        var parts = original.toString().split('.');
+        var integerPart = parts[0].replace(/\D/g, ''); // 只保留整数部分数字
+        var decimalPart = parts[1] ? parts[1].replace(/\D/g, '') : '';
+        if (integerPart.length > 5 || decimalPart.length > 1 || integerPart.length + decimalPart.length > 5) {
+            alert(validateMsg['MaxNumberValue'] + '\n');
+            $("#txtScore input").val('');
+            return;
+        }
+    }
+}
+function UpdateScore(data){
+    var bpStation = $("#hidBpStation").val();
+    if (bpStation == 'A' || bpStation == 'C') {
+        if ($("#txtScore input").val() != '') {
+            var formatted = numeral($("#txtScore input").val()).format('0.0');
+            data.FormData.FRM131.Score = formatted;
+        }
     }
 }

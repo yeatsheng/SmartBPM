@@ -21,7 +21,7 @@
         var formData = GetFormData<Form131Data>();
         var srv = new FRM131Service(_dbSrv);
         var BPstation=GetBPstation();
-                uceFormHeader.FormName = PageLangs.Get("eform131_FormName", "集體教育訓練報告書");
+        uceFormHeader.FormName = PageLangs.Get("eform131_FormName", "集體教育訓練報告書");
         lblTableTitle.InnerText = PageLangs.Get("eform131_ClassName", "教育訓練申請表");
         lblClassAttributeTitle.InnerText = PageLangs.Get("eform131_ClassName", "訓練屬性");
         lblClassTypeTitle.InnerText = PageLangs.Get("eform131_ClassName", "訓練類別");
@@ -41,7 +41,7 @@
 
 
         lblTo.Text= PageLangs.Get("eform131_To", "至");
-    
+
         lblcocodeTitle.InnerText=PageLangs.Get("eform131_Cocode", "公司別");
         lblempnoTitle.InnerText=PageLangs.Get("eform131_Empno", "員工編號");
         lblempnamecTitle.InnerText=PageLangs.Get("eform131_Empname", "員工姓名");
@@ -56,6 +56,53 @@
         lblDeferNote3.InnerText = PageLangs.Get("eform131_DeferNote3", "3.請檢附課程簽到表、課程講義、課程成效評估(測驗、報告或作業，擇一)。");
         lblDeferNote4.InnerText = PageLangs.Get("eform131_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
         lblDeferNote5.InnerText = PageLangs.Get("eform131_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
+
+        Label1.InnerText = PageLangs.Get("eform131_DeferNote5", "第一組");
+        Label2.InnerText = PageLangs.Get("eform131_DeferNote5", "第二組");
+
+        hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
+        hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
+
+        hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
+        hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
+        lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
+        lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
+        hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
+        lblTeacher.XDataBind = lblTeacher.GetBPMBindingString(masterTable);
+        lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
+        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
+        lblAreaDesc.XDataBind = lblAreaDesc.GetBPMBindingString(masterTable);
+        lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
+        lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
+        lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
+        uctQuitScript.XDataBind = uctQuitScript.GetBPMBindingString(masterTable);
+        if (BPstation == "A"|| BPstation == "C")
+        {
+            txtScore.XDataBind = txtScore.GetBPMBindingString(masterTable);
+        }
+        else
+        {
+            lblScore.XDataBind = lblScore.GetBPMBindingString(masterTable);
+        }
+        hidCalScore.XDataBind = hidCalScore.GetBPMBindingString(masterTable);
+
+        tableD1.SetGridAttr(d1Table);
+        lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
+        lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
+        lblTrainEmpname.XDataBind = lblTrainEmpname.GetBPMBindingString(d1Table);
+        lblTrainDeptno.XDataBind = lblTrainDeptno.GetBPMBindingString(d1Table);
+        lblTrainDeptname.XDataBind = lblTrainDeptname.GetBPMBindingString(d1Table);
+        lblTrainAmt.XDataBind = lblTrainAmt.GetBPMBindingString(d1Table);
+
+        if (BPstation == "A" || BPstation == "C")
+        {
+            hidCalScore.Express = string.Format("javascript('ScoreChange',{0})", txtScore.XDataBind);
+        }
+
+        if (Request["tid"] != null && Request["pid"] != null)
+        {
+            hidBpStation.Value = BPstation;
+        }
 
     }
 
@@ -73,6 +120,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
+    <script src="../../scripts/eForm/Numeral.js"></script>
+   <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
+     <script src="../../scripts/eForm/eform131.js?1121332222232"></script>
 </head>
 <body>
     <form runat="server">
@@ -86,20 +136,12 @@
                     <!-- 各表單內容 -->
                     <div class="row TBborder mt-4">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblTableTitle" runat="server" />
                         </div>
-                        <div class="col-10 ContentB BrText">
-                            <div class="w100-btn">
-                                <aspxform:XDropDownList ID="ddlForm" DataTextField="name" DataValueField="value" runat="server"></aspxform:XDropDownList>
-
-                                <aspxform:XTextBox ID="hidFormID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <div class="col-10 ContentA AlignL">                          
+                                <a id="lblAttach" runat="server" target="_blank"/>  
                                 <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            </div>
-                            <p class="ListText font-red w-100" runat="server">
-                                <label id="lblFormNote" runat="server" style="margin-left: 14px;" />
-                            </p>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -131,21 +173,18 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblClassDateTitle" runat="server" />
 
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                            <aspxform:XLabel ID="lblSClassDate" runat="server"></aspxform:XLabel>                                                     
                             <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
-                            <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-
+                             <aspxform:XLabel ID="lblEClassDate" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblClassEmpnoTitle" runat="server" />
 
                         </div>
@@ -233,33 +272,30 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblTeacherTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtTeacher" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XLabel ID="lblTeacher" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblUnitTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblAreaTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentB align-items-center">
                             <div class="col-12 tr-box">
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea1">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea1" disabled>
                                     <label class="form-check-label" runat="server" id="Area1Text" for="rdoArea1"></label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea2">
+                                    <input class="form-check-input" runat="server" type="radio" name="rdoArea" id="rdoArea2" disabled>
                                     <label class="form-check-label" runat="server" id="Area2Text" for="rdoArea2"></label>
                                 </div>
                             </div>
@@ -267,21 +303,19 @@
 
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblAreaDescTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtAreaDesc" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblAreaDesc" runat="server"></aspxform:XLabel>
+                           
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblClassAmtTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidCalClassAmt" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                           <aspxform:XLabel ID="lblClassAmt" runat="server"></aspxform:XLabel>   
                         </div>
                         <div class="col-2 Title bg-gray">
                             <label id="lblSubsidyTitle" runat="server" />
@@ -293,34 +327,48 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblClassTimeTitle" runat="server" />
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                           <aspxform:XLabel ID="lblClassTime" runat="server">：</aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
+                             <span  id="ScoreStar" class="font-red d-none">*</span>
                             <label id="lblScoreTitle" runat="server" />
                         </div>
-                        <div class="col-4 ContentB">
+                        <div name="CaseAC" class="col-4 ContentA AlignL d-none">
+                             <aspxform:XTextBox ID="txtScore" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidCalScore" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                        <div name="CaseOther" class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblScore" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <label id="lblQuitScriptTitle" runat="server" />
                         </div>
-
-                        <div class="col-10 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtQuitScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+                     
+                        <div class="col-10 ContentB BrText" >
+                            <div class="w100-btn">
+                                <label id="Label1" runat="server" />
+                                 <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                 <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
+                            </div>
+                             <div class="w100-btn">
+                                 <label id="Label2" runat="server" />
+                                  <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                  <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
+                             </div>
+                              <uc3:ucHtmlText ID="uctQuitScript" runat="server" />   
                         </div>
+
 
                     </div>
 
                     <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                     <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-
+                     <input type="hidden" id="hidBpStation" runat="server">
 
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
@@ -364,10 +412,12 @@
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
+            return approveDoTransaction(data);
 		};
 		
 		TOPCO.FnsReady.push(function () {
 			//表單載入後事件
+            ApproveShowUI();
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -377,8 +427,32 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
-    </script>
+        };
+            validateMsg = {
+                NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","核定學分數需為數字！") %>",
+                ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
+                ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
+                MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","核定學分數範圍超出上限！") %>",
+                NoScoreValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","核定學分數為必填！") %>",  
+                NoQuitScriptValue: "<%= PageLangs.Get("eform130_NoQuitScript","離職扣款說明為必填！") %>",
+
+                       
+             NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
+             DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
+             NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
+             EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
+             NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
+             NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
+             NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
+             NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","訓練地點為必填！") %>",
+             NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","訓練地點說明為必填！") %>",
+             NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","實際訓練總費用為必填！") %>",
+
+            
+             NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","實際訓練時數為必填！") %>",
+            
+         };
+        </script>
     </form>
 </body>
 </html>

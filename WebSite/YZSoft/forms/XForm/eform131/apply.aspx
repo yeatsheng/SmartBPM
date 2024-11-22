@@ -147,7 +147,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?20326433332223333331233343433"></script>
+    <script src="../../scripts/eForm/eform131.min.js"></script>
 </head>
 <body>
     <form runat="server">
