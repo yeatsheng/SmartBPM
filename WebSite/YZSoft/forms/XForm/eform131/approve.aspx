@@ -57,8 +57,8 @@
         lblDeferNote4.InnerText = PageLangs.Get("eform131_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
         lblDeferNote5.InnerText = PageLangs.Get("eform131_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
 
-        Label1.InnerText = PageLangs.Get("eform131_DeferNote5", "第一組");
-        Label2.InnerText = PageLangs.Get("eform131_DeferNote5", "第二組");
+        Label1.InnerText = PageLangs.Get("eform131_DeferNote5", "第一組：");
+        Label2.InnerText = PageLangs.Get("eform131_DeferNote5", "第二組：");
 
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
@@ -350,16 +350,29 @@
                         </div>
                      
                         <div class="col-10 ContentB BrText" >
-                            <div class="w100-btn">
-                                <label id="Label1" runat="server" />
-                                 <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
-                                 <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
-                            </div>
-                             <div class="w100-btn">
-                                 <label id="Label2" runat="server" />
-                                  <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
-                                  <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
-                             </div>
+                            <div class="w-100">
+                               
+                                    <table class="table" style="border:1px solid #ffffff">
+                                        <tbody>
+                                                 <tr class="text-left">
+                                                            <td style="border-top:1px solid #ffffff;padding-left: 4px">
+                                                                <label id="Label1" runat="server" />
+                                                                 <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                                               
+                                                                 <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
+
+                                                            </td>
+                                                 </tr>
+                                                 <tr class="text-left">
+                                                             <td style="padding-left: 4px">
+                                                                  <label id="Label2" runat="server" />
+                                                                  <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                                                  <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-15"></aspxform:XTextBox>
+                                                             </td>
+                                                 </tr>
+                                        </tbody>
+                                    </table>
+                                  </div>
                               <uc3:ucHtmlText ID="uctQuitScript" runat="server" />   
                         </div>
 
