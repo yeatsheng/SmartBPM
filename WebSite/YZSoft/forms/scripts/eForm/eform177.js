@@ -243,7 +243,7 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
     $('#atcAuditDeptNoInfo input').val('');
     $('#atcAuditEmpNoInfo input').val('');
     if (row != null) {
-        initAtcAuditEmpNoInfoSource(row.COCODE); 
+        initAtcAuditEmpNoInfoSource(row.COCODE);
     }
 }
 /// 自動完成-取得受查部門
@@ -418,6 +418,7 @@ function initRadioButton() {
     if (agent.FormTablesByName['FRM177'].Rows.length > 0) {
 
         //若主表的“受查部門之回覆人工號(AuditEmpNo)”欄位為空時，顯示“無”；不為空時，顯示主表的“受查部門之回覆人姓名(AuditEmpName)”欄位
+        initRadioButtonValue('0', 'rblAuditEmpNo', disabledType);
         if (agent.FormTablesByName['FRM177'].Rows[0].AuditEmpNo != null && agent.FormTablesByName['FRM177'].Rows[0].AuditEmpNo != '') {
             initRadioButtonValue('1', 'rblAuditEmpNo', disabledType);
             $('#atcAuditEmpNoInfo').removeClass('d-none');
@@ -498,7 +499,7 @@ function initAtcAuditEmpNoInfoSource(cocode) {
         }).fail(function (xhr, status, error) {
             var msg = Proj_Name + ':' + 'initAtcAuditDataSource' + ':' + e.ErrorMessage + '\r\n' + e.stack;
             TOPCO.log(TOPCO.LogLevel.Information, msg);
-        TOPCO.showLoading(false);
+            TOPCO.showLoading(false);
             return;
         });
 
