@@ -73,6 +73,7 @@
                 ddlSignType.Visible = true;
                 txtRemark.Visible = true;
                 hidSignTypeName.HiddenExpress = string.Format("javascript('SignTypeValueChange',{0})", ddlSignType.XDataBind);
+                ReSignYN1.Checked = true;
             }
             else
             {
@@ -92,6 +93,15 @@
             ReSignYN2.Disabled = true;
             ddlSignYears.DisableExpress = string.Format("javascript('SignYearsValueChange',{0})", ddlSignYears.XDataBind);
             lblSignTypeName.HiddenExpress = string.Format("javascript('SignTypeNameValue',{0})", hidSignTypeName.XDataBind);
+        }
+
+        foreach (ListItem listItem in ddlSignYears.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform212_SignYears_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlSignType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("eform212_SignType_{0}", listItem.Value), listItem.Text);
         }
 
     }
@@ -276,6 +286,9 @@
                     $('#spanresign').hide();
                     $('#spansigntype').hide();
                 }
+            }
+            else {
+                $('#hidReSignYN input').val('Y');
             }
         });
             validateMsg = {

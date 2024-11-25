@@ -73,7 +73,7 @@ public class FRM212Service
         var nowtime116 = DateTime.Now.ToString("HH:mm:ss");
         var nowtime102 = DateTime.Now.ToString("HH-mm-ss");
         var newct_sdate = GetDate(ct_edate).AddDays(1).ToString("yyyyMMdd");
-        var newct_edate = signyears.Equals("0") ? "" : GetDate(ct_edate).AddYears(Convert.ToInt32(signyears)).ToString("yyyyMMdd");
+        var newct_edate = string.IsNullOrEmpty(signyears) || signyears.Equals("0") ? "" : GetDate(ct_edate).AddYears(Convert.ToInt32(signyears)).ToString("yyyyMMdd");
         var INSERTDHR116 = string.Format(@"insert into dhr116(cocode,empno,deptno,dutyscript,empid,add1,isnew,t_period,salary,signdate,ct_sdate,ct_edate,xdate,xtime,xuser,type,trial_salary) 
                            values (:cocode,:empno,:deptno,:dutyscript,:empid,:add1,'N','0','0',:signdate,:ct_sdate,:ct_edate,:xdate,:xtime,:xuser,:signtype,'0')");
         var sqlParams116 = new { cocode = cocode, empno = empno, deptno = deptno, dutyscript = dutyscript, empid = empid, add1 = add1, signdate = nowdate, ct_sdate = newct_sdate, ct_edate = newct_edate, xdate = nowdate, xtime = nowtime116, xuser = loginuser, signtype = signtype };
