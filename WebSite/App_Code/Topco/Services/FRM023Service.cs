@@ -640,12 +640,19 @@ order by A.cocode,A.deptno,A.empno
 
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
+        //    var sql = string.Format(@"
+        //SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
+        //FROM dfx075
+        //WHERE eip_cocode='{0}' 
+        //  AND asdesc='{1}' AND keepuser = '{2}'",
+        //        cocode, queryDesc, KeeperVal);
+
         var sql = string.Format(@"
     SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
     FROM dfx075
     WHERE eip_cocode='{0}' 
       AND asdesc='{1}' AND keepuser = '{2}'",
-            cocode, queryDesc, KeeperVal);
+            cocode, queryDesc, keeper);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             return ee.ExecuteDataTable(sql);

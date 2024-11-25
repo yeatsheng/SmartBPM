@@ -90,6 +90,7 @@
         atcOldKeeper.XDataBindValue = atcOldKeeper.GetBPMBindingString(tableName: masterTable, colName: "OldKeeperID");
         atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "asno", Title = PageLangs.Get("eform217_deptno", "資產編號") });
         atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "memo", Title = PageLangs.Get("eform217_deptabbv", "印鑑內容") });
+
         //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
         //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
         InitializeLang();
@@ -139,8 +140,9 @@
         atcKeeper.DataBind();
 
         //atcOldKeeper.DataSource = srv.GetOldKeeperChange(LoginUser.CoCode, string.Empty,string.Empty);
-        atcOldKeeper.DataSource = srv.GetOldKeeper(LoginUser.CoCode); //"A", "(管制)登錄印鑑(小)","CFO"
-        atcOldKeeper.DataBind();
+
+        //atcOldKeeper.DataSource = srv.GetOldKeeper(LoginUser.CoCode); //"A", "(管制)登錄印鑑(小)","CFO"
+        //atcOldKeeper.DataBind();
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
@@ -178,7 +180,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241118012"></script>
+    <script src="../../scripts/eForm/eform023.js?20241118023"></script>
 
 </head>
 <body>
@@ -253,7 +255,7 @@
                                 <aspxform:XTextBox ID="hidSealDepartment" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    <div class="row TBborder" id="OldKeeper_div" style="display: none;">
+                    <div class="row TBborder" id="OldKeeper_div" >
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm217_Interviewee", "原保管人")%>

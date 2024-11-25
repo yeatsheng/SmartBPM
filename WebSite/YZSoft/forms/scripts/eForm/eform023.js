@@ -488,7 +488,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
             if (sealExclude == "Y") {
-                // 去撈取 dfx075 的 SQL 將值取回塞入
+                // 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)
                 var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
                 var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
@@ -594,6 +594,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
 
 function populateOldKeeperOptions(resultdfxData) {
+    debugger;
     // 確保 resultdfxData 正常取值
     if (resultdfxData && resultdfxData.data && resultdfxData.data.length > 0) {
         //var data = resultdfxData.data;
@@ -869,6 +870,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             var inputSealUsageName = document.getElementById('ext-element-31');
             inputSealUsageName.value = '註銷';
 
+            
+
         }
         else {
             document.getElementById('ext-element-21').value = '行政（台北）';
@@ -879,8 +882,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         getKeepUser();
     }
     else if (val === 'NotControl') {
-        $("#OldKeeper_div").hide();
-        $("#OldSealUsage_div").hide();
+        //$("#OldKeeper_div").hide();
+        //$("#OldSealUsage_div").hide();
         
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         getKeepUser();
@@ -935,7 +938,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
     //ApplySealNameText = (管制)財務印鑑(小)
     //selectedText = 原始申請
-    updateDuplicateInformationlbl(ApplySealNameText, selectedText)
+    updateDuplicateInformationlbl(ApplySealNameText, selectedText);
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -1143,8 +1146,80 @@ function getKeepUser() {
         document.getElementById('atcKeeper_txt_Text').value = keeperuser;
         document.getElementById('atcKeeper_txt_Value').value = keeperVal;
 
+        debugger;
+        // 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)改寫到明細getKeepUser
+        //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperuser);
+        //var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
+      
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
     }
 }
+
+//更新原保管人下拉選項列表
+function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
+    // 使用 AJAX 獲取新的資料
+    var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+
+    // 確認是否成功返回數據
+    if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
+        // 取第一筆資料作為範例 (根據需求可以修改)
+        var firstData = resultdfxData.data[0];
+
+        if (firstData) {
+            // 更新 `txt_Value` 和 `txt_Text` 的值
+            $('input[id*=atcOldKeeper_txt_Value]').val(firstData.asno); // 資產編號
+            $('input[id*=atcOldKeeper_txt_Text]').val(firstData.memo);  // 資產內容
+        } else {
+            console.warn("No data found in result.");
+            // 如果沒有找到數據，可以清空現有值
+            $('input[id*=atcOldKeeper_txt_Value]').val('');
+            $('input[id*=atcOldKeeper_txt_Text]').val('');
+        }
+    } else {
+        console.error("Failed to load data for atcOldKeeper.");
+    }
+}
+
+//function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
+//    debugger;
+//    // 触发 AJAX 请求获取新的选项数据
+//    var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+
+//    // 检查是否返回了有效数据
+//    if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
+//        //// 清空现有选项
+//        ////atcOldKeeper.Clear();
+
+//        //// 遍历新数据并添加到控件中
+//        //resultdfxData.data.forEach(function (item) {
+//        //    atcOldKeeper.AddItem({
+//        //        Value: item.asno, // 对应 ValueField
+//        //        Text: item.showtext // 对应 TextField
+//        //    });
+//        //});
+
+//        //document.getElementById('<%= atcOldKeeper_xtxt_Text.ClientID %> input').textContent = '新資料';
+//        $('input[id*=atcOldKeeper_txt_Value]').val('新資料');
+//        $('input[id*=atcOldKeeper_txt_Text]').val('新資料111');
+
+//        //// 清空現有的選項 (AutoComplete)
+//        //var autoCompleteInstance = $find('<%= atcOldKeeper.ClientID %>'); // 確保此控件實例已正確綁定
+//        //if (autoCompleteInstance) {
+//        //    autoCompleteInstance.get_items().clear();
+
+//        //    // 加入新的選項
+//        //    resultdfxData.forEach(function (item) {
+//        //        autoCompleteInstance.get_items().add({ value: item.asno, text: item.memo });
+//        //    });
+//        //}
+
+//        // 更新控件的视图（如果需要）
+//        //atcOldKeeper.Refresh();
+//    } else {
+//        console.error("Failed to load data for atcOldKeeper.");
+//    }
+//}
+
 
 function SealDepartmentValueChange(val, e, target) {//承辦刻印單位
     
@@ -1233,6 +1308,7 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
 }
 
 function atcOldKeeperOnChange(e, row, text) { //原保管人
+    debugger;
     if (!row) { return; } //// 如果 row 為空，則跳出函式
     //這裡需要將所選資料值塞入底下顯示
     var ASNO = row.ASNO;
@@ -1261,7 +1337,7 @@ function ddlOldSealTypeValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {
+function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取得重複印鑑資訊lbl紅字
     // 取得 lblDuplicateSeal 元素
     var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
     if (!lblDuplicateSeal) {
