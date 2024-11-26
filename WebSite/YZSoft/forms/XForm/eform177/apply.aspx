@@ -258,7 +258,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditCoCodeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-4 ContentB  d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcAuditCoCodeInfo" TextField="COABBV" ValueField="COCODE"
                                     runat="server" SearchField="COCODE,COABBV" OnClientSelectedValueChanged="atcAuditCoCodeInfoValueChange">
                                     <Columns>
@@ -271,7 +271,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditDeptNoTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-4 ContentB  d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcAuditDeptNoInfo" TextField="DEPTABBV" ValueField="DEPTNO"
                                     runat="server" SearchField="DEPTNO,DEPTABBV" OnClientSelectedValueChanged="atcAuditDeptNoInfoValueChange">
                                     <Columns>
@@ -287,7 +287,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditPeriodTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB tr-box">
                                 <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <span class="d-flex align-items-center pl-2 pr-2">~</span>
                                 <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
@@ -301,13 +301,13 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div name="divL" class="col-12 tr-box">
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 d-flex align-items-center pr-5">
                                         <input class="form-check-input" type="radio" value="0" id="rblAuditEmpNo0" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                         <label class="form-check-label" for="rblAuditEmpNo0" id="rblAuditEmpNo0Title">
                                             <%= PageLangs.Get("eform177_rblAuditEmpNo0","無") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center  ">
+                                    <div class="form-check form-check-inline m-0 d-flex align-items-center pl-2">
                                         <div class="col-auto">
                                             <input class="form-check-input" type="radio" value="1" id="rblAuditEmpNo1" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                             <label class="form-check-label" for="rblAuditEmpNo1">
@@ -315,7 +315,7 @@
                                             </label>
                                         </div>
                                         <%--指定人員AutoComplete--%>
-                                        <div class="col-7">
+                                        <div class="col-7  d-flex align-items-center">
                                             <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
                                                 runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC" OnClientSelectedValueChanged="atcAuditEmpNoInfoValueChange">
                                                 <Columns>
@@ -381,31 +381,31 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div name="divL" class="col-12 tr-box">
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblRiskGradeValue1" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue1">
                                             <%= PageLangs.Get("eform177_rblRiskGradeValue1","高") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="2" id="rblRiskGradeValue2" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue2">
                                             <%= PageLangs.Get("eform177_rblRiskGradeValue2","中") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="3" id="rblRiskGradeValue3" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue3">
                                             <%= PageLangs.Get("eform177_rblRiskGradeValue3","低") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-5 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="4" id="rblRiskGradeValue4" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue4">
                                             <%= PageLangs.Get("eform177_rblRiskGradeValue4","提醒") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 d-flex align-items-center pl-1">
                                         <a href="url" runat="server" id="ReferenceUrl" target="_blank"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
 
                                     </div>
@@ -427,7 +427,7 @@
                                     <ItemTemplate>
                                         <tr>
                                             <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
-                                                <div class="form-check form-check-inline d-flex align-items-center ">
+                                                <div class="form-check form-check-inline ">
                                                     <input class="form-check-input" type="checkbox"
                                                         name='<%# "chkRiskType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
                                                     <label class="mr-2" for='<%# "chkRiskType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
