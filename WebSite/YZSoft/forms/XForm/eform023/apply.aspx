@@ -180,7 +180,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241118023"></script>
+    <script src="../../scripts/eForm/eform023.js?20241118024"></script>
 
 </head>
 <body>
@@ -988,6 +988,8 @@
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
+
+                //updateAtcOldKeeper("A","財務印鑑(大)","00003");
             });
             //必填欄位
             validateMsg = {

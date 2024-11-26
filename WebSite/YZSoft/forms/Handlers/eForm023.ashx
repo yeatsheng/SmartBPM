@@ -81,6 +81,18 @@ public class eForm023 : YZServiceHandler
 
 
     }
+    public void GetOldKeeperTest(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+            var cacheName = yz.GetString("cacheName", "");
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        var keeper = yz.GetString("keeper");
+
+        var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+        HttpContext.Current.Session[cacheName] = dt;
+    }
+
     public object GetOldKeeper(HttpContext context)
     {
         var yz = new YZRequest(context);

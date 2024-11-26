@@ -488,55 +488,18 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
             if (sealExclude == "Y") {
-                // 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)
-                var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+                //// 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)
+                //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
-                var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
-                autoCompleteElement.value = ''; // 清空輸入框的值
+                //var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
+                //autoCompleteElement.value = ''; // 清空輸入框的值
 
-                // 如果需要清空下拉選單中的選項（假設有選項）
-                autoCompleteElement.innerHTML = ''; // 清空下拉選項
+                //// 如果需要清空下拉選單中的選項（假設有選項）
+                //autoCompleteElement.innerHTML = ''; // 清空下拉選項
 
-                // 同樣地，也清空隱藏的 Value 部分（假設這是控制項對應的隱藏欄位）
-                var hiddenValueElement = document.getElementById('atcOldKeeper_txt_Value');
-                hiddenValueElement.value = ''; // 清空隱藏的值
-                //var selectElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是下拉選單的 ID
-                //selectElement.innerHTML = ''; // 清空之前的選項
-                //document.getElementById('atcOldKeeper_txt_Text').value = '';
-                //document.getElementById('atcOldKeeper_txt_Value').value = '';
-                //$('input[id*=atcOldKeeper_txt_Text]').val('')
-                //$('input[id*=atcOldKeeper_txt_Value]').val('')
-
-
-
-                if (resultdfxData && resultdfxData.success) {
-                    var data = resultdfxData.data; // 確保使用小寫的 data
-                    if (data && data.length > 0) {
-                        // 生成下拉選項，asno 和 memo 對應顯示
-                        data.forEach(item => {
-                            var option = document.createElement('option');
-                            option.value = item.asno; // 設置 option 的 value 為 asno
-                            option.text = item.asno + ' - ' + item.memo; // 顯示 asno - memo
-                            autoCompleteElement.appendChild(option); // 將選項加入到下拉選單中
-                        });
-
-                        //// 將每一筆 asno 和 memo 配對並組合顯示
-                        //var displayText = data.map(item => item.asno + ' - ' + item.memo).join(', ');
-                        //// 將所有的 asno 用逗號分隔連接起來
-                        //var value = data.map(item => item.asno).join(', ');
-                        //// 將值賦給輸入框
-                        //document.getElementById('atcOldKeeper_txt_Text').value = displayText;
-                        //document.getElementById('atcOldKeeper_txt_Value').value = value; // 將隱藏輸入框的值設置為 asno
-                    } else {
-                        console.log('無資料');
-                    }
-
-                    
-
-
-                }
-
-
+                //// 同樣地，也清空隱藏的 Value 部分（假設這是控制項對應的隱藏欄位）
+                //var hiddenValueElement = document.getElementById('atcOldKeeper_txt_Value');
+                //hiddenValueElement.value = ''; // 清空隱藏的值
 
             }
         }
@@ -1156,69 +1119,105 @@ function getKeepUser() {
 }
 
 //更新原保管人下拉選項列表
-function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
-    // 使用 AJAX 獲取新的資料
-    var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+//function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
+//    // 清空輸入框與隱藏欄位
+//    $('input[id*=atcOldKeeper_txt_Text]').val('');
+//    $('input[id*=atcOldKeeper_txt_Value]').val('');
 
-    // 確認是否成功返回數據
-    if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
-        // 取第一筆資料作為範例 (根據需求可以修改)
-        var firstData = resultdfxData.data[0];
+//    // 清空舊的選項
+//    $('#atcOldKeeper_xtxt_Text .yz-xform-field-content-wrap2').empty();
 
-        if (firstData) {
-            // 更新 `txt_Value` 和 `txt_Text` 的值
-            $('input[id*=atcOldKeeper_txt_Value]').val(firstData.asno); // 資產編號
-            $('input[id*=atcOldKeeper_txt_Text]').val(firstData.memo);  // 資產內容
-        } else {
-            console.warn("No data found in result.");
-            // 如果沒有找到數據，可以清空現有值
-            $('input[id*=atcOldKeeper_txt_Value]').val('');
-            $('input[id*=atcOldKeeper_txt_Text]').val('');
-        }
-    } else {
-        console.error("Failed to load data for atcOldKeeper.");
-    }
-}
+//    // 動態新增選項
+//    resultData.forEach(function (item) {
+//        $('#atcOldKeeper_xtxt_Text .yz-xform-field-content-wrap2').append(
+//            `<li data-value="${item.asno}">${item.memo}</li>`
+//        );
+//    });
+
+//    // 綁定點擊事件
+//    $(document).on('click', '#atcOldKeeper_xtxt_Text li', function () {
+//        var value = $(this).data('value');
+//        var text = $(this).text();
+
+//        $('input[id*=atcOldKeeper_txt_Text]').val(text);
+//        $('input[id*=atcOldKeeper_txt_Value]').val(value);
+//    });
+//}
+
+//// 測試資料
+//var resultData = [
+//    { asno: "001", memo: "第一筆資料" },
+//    { asno: "002", memo: "第二筆資料" },
+//    { asno: "003", memo: "第三筆資料" }
+//];
+
+//// 更新控件
+//updateAtcOldKeeper(resultData);
+
 
 //function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
-//    debugger;
-//    // 触发 AJAX 请求获取新的选项数据
+//    // 使用 AJAX 獲取新的資料
 //    var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
-//    // 检查是否返回了有效数据
+//    // 清空舊的選項
+//    //$('#atcOldKeeper_xtxt_Text .yz-xform-field-content-wrap2').empty();
+
+//    // 確認是否成功返回數據
 //    if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
-//        //// 清空现有选项
-//        ////atcOldKeeper.Clear();
+//        // 動態新增選項
+//        resultdfxData.data.forEach(function (item) {
+//            $('#atcOldKeeper_xtxt_Text .yz-xform-field-content-wrap2').append(
+//                `<li data-value="${item.asno}">${item.memo}</li>`
+//            );
+//        });
 
-//        //// 遍历新数据并添加到控件中
-//        //resultdfxData.data.forEach(function (item) {
-//        //    atcOldKeeper.AddItem({
-//        //        Value: item.asno, // 对应 ValueField
-//        //        Text: item.showtext // 对应 TextField
-//        //    });
-//        //});
 
-//        //document.getElementById('<%= atcOldKeeper_xtxt_Text.ClientID %> input').textContent = '新資料';
-//        $('input[id*=atcOldKeeper_txt_Value]').val('新資料');
-//        $('input[id*=atcOldKeeper_txt_Text]').val('新資料111');
+//        //// 取第一筆資料作為範例 (根據需求可以修改)
+//        //var firstData = resultdfxData.data[0];
 
-//        //// 清空現有的選項 (AutoComplete)
-//        //var autoCompleteInstance = $find('<%= atcOldKeeper.ClientID %>'); // 確保此控件實例已正確綁定
-//        //if (autoCompleteInstance) {
-//        //    autoCompleteInstance.get_items().clear();
-
-//        //    // 加入新的選項
-//        //    resultdfxData.forEach(function (item) {
-//        //        autoCompleteInstance.get_items().add({ value: item.asno, text: item.memo });
-//        //    });
+//        //if (firstData) {
+//        //    // 更新 `txt_Value` 和 `txt_Text` 的值
+//        //    $('input[id*=atcOldKeeper_txt_Value]').val(firstData.asno); // 資產編號
+//        //    $('input[id*=atcOldKeeper_txt_Text]').val(firstData.memo);  // 資產內容
+//        //} else {
+//        //    console.warn("No data found in result.");
+//        //    // 如果沒有找到數據，可以清空現有值
+//        //    $('input[id*=atcOldKeeper_txt_Value]').val('');
+//        //    $('input[id*=atcOldKeeper_txt_Text]').val('');
 //        //}
-
-//        // 更新控件的视图（如果需要）
-//        //atcOldKeeper.Refresh();
 //    } else {
 //        console.error("Failed to load data for atcOldKeeper.");
 //    }
 //}
+
+
+function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
+
+    debugger;
+    var $table = $('#atcOldKeeper');
+    TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
+
+    // 使用 AJAX 獲取新的資料
+    //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+
+    var cacheName = atcOldKeeper_txt_Text_parameter.extraParams.cacheName;
+    var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal;
+    TOPCO.ajax(url);
+
+    //// 檢查返回的數據
+    //if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
+    //    // 重新設置 AutoComplete 控件的 source 屬性
+    //    var data = resultdfxData.data.map(function (item) {
+    //        return { label: item.memo, value: item.asno };  // AutoComplete 控件顯示為 label，選中後返回 value
+    //    });
+
+    //    // 設置 AutoComplete 控件的 source
+    //    $('#atcOldKeeper').autocomplete('option', 'source', data);
+    //}
+}
+
+
+
 
 
 function SealDepartmentValueChange(val, e, target) {//承辦刻印單位

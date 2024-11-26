@@ -631,7 +631,7 @@ order by A.cocode,A.deptno,A.empno
     /// 取得原保管人者資料
     /// </summary>
     /// <returns>原保管人資料</returns>
-    public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper)
+    public DataTable GetOldKeeperChangeTest(string cocode, string queryDesc, string keeper)
     {
         //    var sql = string.Format(@"SELECT  asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
         //    FROM dfx075
@@ -656,6 +656,22 @@ order by A.cocode,A.deptno,A.empno
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             return ee.ExecuteDataTable(sql);
+        }
+    }
+
+    public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sql = @"
+SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
+    FROM dfx075
+    WHERE eip_cocode=:CoCode
+      AND asdesc=:QueryDesc AND keepuser =:Keeper
+";
+
+            var sqlParams = new { CoCode = cocode, QueryDesc = queryDesc, Keeper = keeper };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
 
