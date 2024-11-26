@@ -274,8 +274,36 @@ function validation(data) {
     var result = true;
     var frm023 = data['FormData']['FRM023'];
 
-    
+    if (frm023['ApplySealType'] == '') {
+        msg += (validateMsg['ddlApplySealTypeValue'] + '\n');
+        result = false;
+    }
+    if (frm023['ApplyScript'] == '') {
+        msg += (validateMsg['ddlApplyScriptValue'] + '\n');
+        result = false;
+    }
+    if (frm023['Keeper'] == '') {
+        msg += (validateMsg['atcKeeperValue'] + '\n');
+        result = false;
+    }
+    if (frm023['SealDepartmentName'] == '') {
+        msg += (validateMsg['ddlSealDepartmentNameValue'] + '\n');
+        result = false;
+    }
+    if (frm023['ApplyReason'] == '') {
+        msg += (validateMsg['txtApplyReasonValue'] + '\n');
+        result = false;
+    }
+    if (frm023['SealContent'] == '') {
+        msg += (validateMsg['txtSealContentValue'] + '\n');
+        result = false;
+    }
+    if (frm023['Description'] == '') {
+        msg += (validateMsg['txtDescriptionValue'] + '\n');
+        result = false;
+    }
 
+    
     if (msg != '') alert(msg);
 
     return result;
@@ -840,8 +868,9 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             document.getElementById('ext-element-21').value = '行政（台北）';
             document.getElementById('ext-element-21').disabled = true;
             document.getElementById('ext-element-22').value = '1';
-            checkDuplicateSeal();//觸發重複印鑑明細撈取
+            /*checkDuplicateSeal();//觸發重複印鑑明細撈取 不管申請原因選擇甚麼都需要更新明細*/
         }
+        checkDuplicateSeal();//觸發重複印鑑明細撈取
         getKeepUser();
     }
     else if (val === 'NotControl') {
