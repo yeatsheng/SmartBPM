@@ -175,39 +175,26 @@ function approveDoTransaction(data) {//簽核加上
 
     //var val66 = frm023.OldSealUsageName;
 
-        //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
-    if (frm023.ApplyScript == "1" || frm023.ApplyScript == "2") {
-        if (OldSealUsageVal == "1") {//舊印章處理方式為「保留」時(OldSealUsage保留=1)
-            //將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
-            var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode);
-
-        }
-        if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
-            //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
-            var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + oldSealTakeDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
-
-            
-        }
-
-
-    }
-    
-
-
-
-    if (frm023.ApplyScript == "1" || frm023.ApplyScript == "2") {
-        if (OldSealUsageVal == "1") {
-            //var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Update_dfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode );
-            //var sealExclude = resultUpdate.SealExclude;
-        }
-
-    }
-
-    //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「註銷」時(OldSealUsage註銷=0)，將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
 
     if (bpStation == 'J') {
+        //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
+        if (frm023.ApplyScript == "1" || frm023.ApplyScript == "2") {
+            if (OldSealUsageVal == "1") {//舊印章處理方式為「保留」時(OldSealUsage保留=1)
+                //將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
+                var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode);
 
+            }
+            if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
+                //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
+                var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + oldSealTakeDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
+
+
+            }
+        }
     }
+    
+    
+
 
     
     //action為送件則略過集董簽核

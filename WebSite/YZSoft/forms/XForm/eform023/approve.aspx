@@ -21,14 +21,15 @@
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
-        var hidCocode = LoginUser.CoCode;
+        //var hidCocode = LoginUser.CoCode;
+        
 
         var formData = GetFormData<Form023Data>();
         //var OldSealUsageVal = formData.FRM023.OldSealUsage;
         //if (OldSealUsageVal == "1") { 
         //lblOldSealTypeName.Visible = true;
         //}
-
+        hidCocode.Value = formData.FRM023.CoCode;
 
         lblApplySealName.XDataBind = lblApplySealName.GetBPMBindingString(masterTable);
         lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
@@ -210,36 +211,36 @@
                                 <div class=" w-100">
                                     <aspxform:XLabel ID="lblOldKeeper" runat="server"></aspxform:XLabel>
 
-                                    <div class="row TBborder" id="OldSealUsageF_div" style="display: none;">
+                                    <div class="row TBborder" id="OldSealUsageF_div" >
                                 <div class="row TBborder">
                             <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_asno", "資產編號")%></div>
                                 <div class="col-6 ContentB BrText">           
-                                    <aspxform:XTextBox ID="txtK01" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblOldAsno_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
 
                             <div class="row TBborder">
                                 <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK02", "印鑑類別")%></div>
                                 <div class="col-6 ContentB BrText">
-                                    <aspxform:XTextBox ID="txtK02" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblOldAsDesc_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
                                 <div class="row TBborder">
                                 <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK03", "印鑑內容")%></div>
                                 <div class="col-6 ">
-                                    <aspxform:XTextBox ID="txtK03" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblOldMemo_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
                                 <div class="row TBborder">
                                 <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK04", "原保管人")%></div>
                                 <div class="col-6 ContentB BrText">
-                                    <aspxform:XTextBox ID="txtK04" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
                                 <div class="row TBborder">
                                 <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
                                 <div class="col-6 ContentB BrText">
-                                    <aspxform:XTextBox ID="txtK05" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                                    <aspxform:XLabel ID="lblOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
 
@@ -271,47 +272,7 @@
 
                     <br />
                     
-                    <%--重複印鑑資訊--%>
-                    <div class="table-responsive-sm" id="DuplicateSeal_div">
-                      <div class="row TBborder">
-                        <div class="col-12 TitleTleft bg-gray ">
-                            <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
-                        </div>
-                      </div>
-                   
-
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "資產編號")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldAsno_Ex" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-
-                    <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑類別")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldAsDesc_Ex" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "印鑑內容")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldMemo_Ex" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原保管人")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_DocumentTypeId", "原盤點人")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                </div>
+                    
 
                     <br />
 
@@ -454,6 +415,12 @@
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
                 
+                <%--重複印鑑資訊--%>
+<%--                <input type="hidden" id="lblOldAsno_Ex" runat="server">
+                <input type="hidden" id="lblOldAsDesc_Ex" runat="server">
+                <input type="hidden" id="lblOldMemo_Ex" runat="server">
+                <input type="hidden" id="lblOldKeepUser_Ex" runat="server">
+                <input type="hidden" id="lblOldErpEmpno_Ex" runat="server">--%>
             </div>
             <div Style="display: none">
                 
@@ -480,6 +447,18 @@
             //表單載入後事件
             debugger;
             var bpStation = $("#hidBpStation").val();
+
+            var Cocode = $("#hidCocode").val();
+            if (Cocode == "Z") {
+                $("#div_DesignRemarkZ").show();
+                $("#div_DesignRemarkA").hide();
+
+            }
+            else {
+                $("#div_DesignRemarkZ").hide();
+                $("#div_DesignRemarkA").show();
+            }
+
             //$("#txtOldSealTakeDate").prop("disabled", false);
             //if (bpStation == 'J') {
             //    $("#txtOldSealTakeDate").prop("disabled", false);

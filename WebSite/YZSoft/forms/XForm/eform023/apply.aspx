@@ -22,8 +22,8 @@
         var srv = new FRM023Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
         var bpStation = GetBPstation();
-        var hidCocode = LoginUser.CoCode;
-
+        var Cocode = LoginUser.CoCode;
+        hidCocode.Value = Cocode;
 
         //ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
         ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
@@ -238,7 +238,7 @@
                             </cc1:AutoComplete>
                                     </div>
                                 <div class=" w-50">     
-                                    <a href="javascript:void(0);" onclick="ShowKeeperTable()">印鑑保管人參考表</a>
+                                    <a href="javascript:void(0);" onclick="ShowKeeperTable()">＊印鑑保管人參考表</a>
                                     </div>
                             </div>
                             
@@ -912,7 +912,7 @@
                                 </tr>
                             </table>
                         </div>
-                        <div class="not007" id="DesignRemarkA" >
+                        <div class="not007" id="div_DesignRemarkA" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
@@ -936,7 +936,7 @@
                         
                     </div>
 
-                        <div class="not007" id="DesignRemarkZ" >
+                        <div class="not007" id="div_DesignRemarkZ" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
                         </h2>
 
@@ -988,6 +988,17 @@
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
+                debugger;
+                var LoginUserCocode = $("#hidCocode").val();
+                if (LoginUserCocode == "Z") {
+                    $("#div_DesignRemarkZ").show();
+                    $("#div_DesignRemarkA").hide();
+                    
+                }
+                else {
+                    $("#div_DesignRemarkZ").hide();
+                    $("#div_DesignRemarkA").show();
+                }
 
                 //updateAtcOldKeeper("A","財務印鑑(大)","00003");
             });
