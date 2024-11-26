@@ -249,8 +249,8 @@ function atcQuitUserTempValueChange(e, row, text) {
                 }
                 $('#hidQuitUser input').val(row.EMPNO);
                 $('#hidQuitUserName input').val(row.EMPNAMEC);
-                $('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
-                $('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
+                //$('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
+                //$('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
                 if (row.QUITDATE !== null || row.QUITDATE !== undefined) {
                     $('#hidQuitDate input').val(row.QUITDATE);
                 }
