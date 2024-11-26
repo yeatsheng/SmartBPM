@@ -313,7 +313,7 @@
                                  </table>
 
                              </div>
-                              <div class="w-100">
+                              <div class="w-100" style="display: none">
                                   <table id="tableTemp" runat="server" class="table table-bordered">
                                      
                                       <tbody>
