@@ -188,23 +188,34 @@ function validationApprove(data, bpStation) {
     }
     return true;
 }
-function ApplyShowUI() { 
+function ApplyShowUI() {
+    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
-
-    if ($("#hidArea input").val() == "1") {
-        $("#rdoArea1").prop('checked', true);
+    //教育訓練申請表
+    if (!IsNullOrEmpty($("#hidFormUrl input").val())) {
+        $('#ddlForm option[formurl="' + $("#hidFormUrl input").val() + '"]').prop('selected', true);
     }
-    else if ($("#hidArea input").val() == "2") {
-        $("#rdoArea2").prop('checked', true);
+    //訓練屬性
+    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+    if ($("#hidClassAttribute input").val() == "1") {
+        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute2Value'];
     }
-
+    //上課日期
     if ($("#dtpSClassDate input").val() == "") {
         $("#dtpSClassDate input").val(Today);
     }
     if ($("#dtpEClassDate input").val() == "") {
         $("#dtpEClassDate input").val(Today);
     }
+    //訓練地點
+    if ($("#hidArea input").val() == "1") {
+        $("#rdoArea1").prop('checked', true);
+    }
+    else if ($("#hidArea input").val() == "2") {
+        $("#rdoArea2").prop('checked', true);
+    }
+    //實際受訓學員名單
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
@@ -218,14 +229,18 @@ function ApplyShowUI() {
         });
         AddD1Data(Aaron);
     }
-    CalNumberOfPeople();//計算受訓總人數
+    //計算受訓總人數
+    CalNumberOfPeople();
+    //注意事項
     IsShowDeferNote();
+
     if (TOPCO.RecedeStep != '') {//針對退件
-        $("a[name='DelD1Link']").removeAttr('onclick');
+        $("a[name='DelD1Link']").removeAttr('onclick');       
     }
 }
 function ApproveShowUI() {
     var bpStation = $("#hidBpStation").val();
+    $("#CaseFinish").hide();
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
     $("#lblAttach").text($("#hidFormName input").val());
     $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
@@ -259,7 +274,7 @@ function ApproveShowUI() {
         $("div[name ='CaseOther']").addClass('d-none');
     }
     if (bpStation == 'Finish') {
-
+        $("#CaseFinish").show();
     }
     IsShowDeferNote();
     //var bpStation = $("#hidBpStation").val();
@@ -443,7 +458,7 @@ function Confirm(data, bpStation) {
     }
     return true;
 }
-
+//載入教育訓練申請表相關資料
 function FormIDValueChange(val, e, target) {
     debugger;
     var formid = $(target).parent().find('select option:selected').attr('value');
@@ -488,12 +503,12 @@ function FormIDValueChange(val, e, target) {
             agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();//清除預設131D1資料
             for (var i = 0; i < resultData['Table2'].length; i++) {
                 var Aaron = new Person({
-                    cocode: resultData['Table2'][i]['TrainCocode'].toString(),
-                    empno: resultData['Table2'][i]['TrainEmpno'].toString(),
-                    empname: resultData['Table2'][i]['TrainEmpname'].toString(),
-                    deptno: resultData['Table2'][i]['TrainDeptno'].toString(),
-                    deptname: resultData['Table2'][i]['TrainDeptname'].toString(),
-                    Amt: resultData['Table2'][i]['TrainAmt'].toString()
+                    cocode: IsNullOrEmpty(resultData['Table2'][i]['TrainCocode']) === true ? "" : resultData['Table2'][i]['TrainCocode'].toString(),
+                    empno: IsNullOrEmpty(resultData['Table2'][i]['TrainEmpno']) === true ? "" : resultData['Table2'][i]['TrainEmpno'].toString(),
+                    empname: IsNullOrEmpty(resultData['Table2'][i]['TrainEmpname']) === true ? "" : resultData['Table2'][i]['TrainEmpname'].toString(),
+                    deptno: IsNullOrEmpty(resultData['Table2'][i]['TrainDeptno']) === true ? "" : resultData['Table2'][i]['TrainDeptno'].toString(),
+                    deptname: IsNullOrEmpty(resultData['Table2'][i]['TrainDeptname']) === true ? "" : resultData['Table2'][i]['TrainDeptname'].toString(),
+                    Amt: IsNullOrEmpty(resultData['Table2'][i]['TrainAmt']) === true ? "" : resultData['Table2'][i]['TrainAmt'].toString()
                 });
                 AddDetailsData(Aaron);
             }
@@ -510,6 +525,8 @@ function FormNameValueChange(val, e, target) {
 function FormUrlValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').attr('FormUrl');
 }
+
+
 function calScore(totalHours) {
     let quotient = Math.floor(totalHours/3);//商數
     let remainder = totalHours % 3;//餘數
@@ -531,7 +548,7 @@ function calScore(totalHours) {
     }
 }
 
-//附加新增人員至使用人員名單列表
+//使用人員名單列表新增人員
 function addD1Row() {
     var empno = $("#hidempno input").val();
     var star = "";
@@ -556,6 +573,7 @@ function addD1Row() {
     }
 
 }
+//使用人員名單列表移除人員
 function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
