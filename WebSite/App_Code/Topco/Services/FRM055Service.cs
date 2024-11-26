@@ -60,12 +60,12 @@ public class FRM055Service
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = "select cocode, deptno, deptabbv, count(empno) as deptcount from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf ";
+            var sql = "select group_id, cocode, deptno, deptabbv, count(empno) as deptcount from frm055_employees where suvisor = :suvisor and year = :year and helf = :helf ";
             if (group != null && group.Length > 0)
             {
                 sql += "and group_id = :group_id ";
             }
-            sql += "group by cocode, deptno, deptabbv order by cocode, deptno";
+            sql += "group by group_id, cocode, deptno, deptabbv order by cocode, deptno";
             var sqlParas = new
             {
                 year = year,
