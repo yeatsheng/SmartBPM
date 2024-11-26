@@ -845,8 +845,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         getKeepUser();
     }
     else if (val === 'NotControl') {
-        //$("#OldKeeper_div").hide();
-        //$("#OldSealUsage_div").hide();
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
         
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         getKeepUser();
