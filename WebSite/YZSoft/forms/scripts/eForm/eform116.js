@@ -219,9 +219,9 @@ function atcQuitUserTempValueChange(e, row, text) {
                 var grid = agent.findGridFromTableName('', 'FRM116_D1');
                 grid.clearBlocks();//清空
                 $("#rowD1NoData").show();
-                if (resultData.length > 0) {
+                if (resultData['Table1'].length > 0) {
                     $("#rowD1NoData").hide();
-                    for (var i = 0; i < resultData.length; i++) {
+                    for (var i = 0; i < resultData['Table1'].length; i++) {
                         grid.appendBlock(0);//增加一行明細
                         let lblAsno = $("div[name=lblAsno] span");
                         let lblAsdesc = $("div[name=hidAsdesc] input");
@@ -231,13 +231,13 @@ function atcQuitUserTempValueChange(e, row, text) {
                         let lblKeepusern = $("div[name=lblKeepusern] span");
                         let lblStorage = $("div[name=lblStorage] span");
 
-                        lblAsno[i].innerText = resultData[i].ASNO;
-                        lblAsdescTemp[i].innerText = resultData[i].ASDESC;
-                        lblAsdesc[i].value = resultData[i].ASDESC;
-                        lblCoabbv[i].innerText = resultData[i].COABBV;
-                        lblKeepdeptnon[i].innerText = resultData[i].KEEPDEPTNON;
-                        lblKeepusern[i].innerText = resultData[i].KEEPUSERN;
-                        lblStorage[i].innerText = resultData[i].STORAGE;
+                        lblAsno[i].innerText = resultData['Table1'][i].ASNO;
+                        lblAsdescTemp[i].innerText = resultData['Table1'][i].ASDESC;
+                        lblAsdesc[i].value = resultData['Table1'][i].ASDESC;
+                        lblCoabbv[i].innerText = resultData['Table1'][i].COABBV;
+                        lblKeepdeptnon[i].innerText = resultData['Table1'][i].KEEPDEPTNON;
+                        lblKeepusern[i].innerText = resultData['Table1'][i].KEEPUSERN;
+                        lblStorage[i].innerText = resultData['Table1'][i].STORAGE;
                         var $table = $('#tableD1').find('div#Receriver table').eq(i);
                         TOPCO.resetAutoComplete($table, (i + 1).toString());
                     }
@@ -249,8 +249,11 @@ function atcQuitUserTempValueChange(e, row, text) {
                 }
                 $('#hidQuitUser input').val(row.EMPNO);
                 $('#hidQuitUserName input').val(row.EMPNAMEC);
-                //$('#hidQuitUserLeader input').val(row.QUITUSERLEADER);
-                //$('#hidQuitUserLeaderName input').val(row.QUITUSERLEADERNAME);
+                if (resultData['Table2'].length > 0) {
+                    $('#hidQuitUserLeader input').val(resultData['Table2'][i].QUITUSERLEADER);
+                    $('#hidQuitUserLeaderName input').val(resultData['Table2'][i].QUITUSERLEADERNAME);
+                }
+                
                 if (row.QUITDATE !== null || row.QUITDATE !== undefined) {
                     $('#hidQuitDate input').val(row.QUITDATE);
                 }

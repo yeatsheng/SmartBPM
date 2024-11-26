@@ -172,7 +172,23 @@ public class FRM116Service
         }    
         return dt;
     }
-
+    /// <summary>
+    /// 取得離職主管資料
+    /// </summary>
+    /// <param></param>
+    /// <returns></returns>
+    public DataTable GetLeader(string cocode, string empno)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sqlParams = new { cocode = cocode, empno= empno };
+            var sql = string.Format(@"select distinct empno,empnamec from DCD003$Master
+                     where empno in( select leader from DCD003$Master where cocode= :cocode and empno= :empno)");
+            dt = ee.ExecuteDataTable(sql, sqlParams);
+        }
+        return dt;
+    }
     /// <summary>
     /// 取得綠色ERP資產資料
     /// </summary>
