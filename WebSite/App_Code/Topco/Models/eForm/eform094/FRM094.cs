@@ -25,5 +25,6 @@
 		public bool? IsTheMan { get; set; }
 		public string ApplyType { get; set; }
 		public string NoticeType { get; set; }
-	}
+	public string MailTo { get; set; }
+}
 

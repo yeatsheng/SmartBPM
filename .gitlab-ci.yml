@@ -24,6 +24,8 @@ dev publish:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:      
     - echo "==================================== website deploy ===================================="    
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco\*" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms\\XForm\*" -Recurse -Force
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"    
   
@@ -42,6 +44,8 @@ uat publish:
     URL: "http://10.129.8.62:5010/v3/index.json" 
   script:        
     - echo "==================================== website deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco\*" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms\\XForm\*" -Recurse -Force
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force        
     - powershell -Command "Robocopy 'WebSite' '$env:TARGET_PATH\\WebSite' /NFL /NDL /NS /NC /NP /E /MOVE /MT:8 /IS /IT; if ($LASTEXITCODE -lt 8) { exit 0 } else { exit $LASTEXITCODE }"    
 
@@ -72,6 +76,8 @@ stage 10.129.1.92:
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - echo "==================================== website deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco\*" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms\\XForm\*" -Recurse -Force
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -Force -Recurse
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
@@ -108,6 +114,8 @@ new stage publish:
     - $CurrentPath = Get-Location
     - D:\BPMFileDeploy\BPMFileDeploy.exe $CurrentPath
     - echo "==================================== website deploy ===================================="
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco\*" -Recurse -Force
+    - Remove-Item -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms\\XForm\*" -Recurse -Force
     - Copy-Item -Path "$env:TARGET_PATH\\WebSite\\web.config" "WebSite" -Force
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\App_Code\\Topco" -Recurse | remove-Item -Force -Recurse
     - Get-ChildItem -Path "$env:TARGET_PATH\\WebSite\\YZSoft\\forms" -Recurse | Remove-Item -Force -Recurse
