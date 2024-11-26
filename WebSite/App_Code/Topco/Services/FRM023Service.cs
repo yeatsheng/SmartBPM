@@ -434,7 +434,64 @@ AND eip_cocode = :cocode;
         public string KeeperVal { get; set; } // 默认值为空字符串
     }
 
+    /// <summary>
+    /// 取得dfx075Keepuser工號
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="queryDesc">印鑑類別名稱</param>
+    /// <returns>empnamec</returns>
+    public KeeperInfoNo Getdfx075Keepuser(string cocode, string queryDesc)
+    {
+        // 获取 KeeperVal（员工编号）
+        //var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
+        // 如果 queryDesc 为 null 或空，直接返回默认值
+        if (string.IsNullOrEmpty(queryDesc))
+        {
+            return new KeeperInfoNo
+            {
+                Keepuser = "未找到对应员工",
+                //QueryDesc = string.Empty
+            };
+        }
+
+        // 查詢工號
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            var sql = @"SELECT keepuser 
+                    FROM dfx075 
+                    WHERE eip_cocode = :Cocode AND asdesc = :QueryDesc";
+
+            var sqlParams = new { Cocode = cocode, QueryDesc = queryDesc };
+            var dataTable = ee.ExecuteDataTable(sql, sqlParams);
+
+            // 检查数据是否存在
+            if (dataTable.Rows.Count > 0)
+            {
+                return new KeeperInfoNo
+                {
+                    Keepuser = dataTable.Rows[0]["keepuser"].ToString(),
+                    //KeeperVal = KeeperVal
+                };
+            }
+            else
+            {
+                // 返回 KeeperVal 和默认 empnamec
+                return new KeeperInfoNo
+                {
+                    Keepuser = "员工姓名未找到",
+                    //KeeperVal = KeeperVal
+                };
+            }
+        }
+    }
+
+
+    public class KeeperInfoNo
+    {
+        //public string EmpName { get; set; } // 默认值为空字符串
+        public string Keepuser { get; set; } // 默认值为空字符串
+    }
 
 
     //public string GetERPKeeperNo(string cocode, string queryDesc, string keeper)

@@ -1113,9 +1113,17 @@ function getKeepUser() {
         // 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)改寫到明細getKeepUser
         //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperuser);
         //var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
-      
+
         updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
     }
+    else {
+        //保管人欄位為空使用印鑑類別取得dfx075保管人撈取相關原保管人資訊提供下拉選項選擇
+        var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPdfx075Keepuser&cocode=' + cocodeVal + '&queryDesc=' + sealName);
+        var keeperVal = resultdfxData.keeperVal;
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
+
+    }
+
 }
 
 //更新原保管人下拉選項列表
@@ -1204,16 +1212,21 @@ function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
     var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal;
     TOPCO.ajax(url);
 
-    //// 檢查返回的數據
-    //if (resultdfxData && resultdfxData.data && Array.isArray(resultdfxData.data)) {
-    //    // 重新設置 AutoComplete 控件的 source 屬性
-    //    var data = resultdfxData.data.map(function (item) {
-    //        return { label: item.memo, value: item.asno };  // AutoComplete 控件顯示為 label，選中後返回 value
-    //    });
+    //// 使用 AJAX 獲取資料
+    //TOPCO.ajax(url, function (result) {
+    //    // 在此處檢查返回的結果
+    //    if (!result || result.length === 0) {
+    //        console.log('沒有返回資料，DataTable 為空');
+    //        alert('查無相關資料，請重新檢查條件。');
+    //        return;
+    //    }
 
-    //    // 設置 AutoComplete 控件的 source
-    //    $('#atcOldKeeper').autocomplete('option', 'source', data);
-    //}
+    //    // 如果有資料，執行處理邏輯
+    //    console.log('有返回資料', result);
+    //    // 例如：更新 autocomplete 選項
+    //    //TOPCO.populateAutoComplete($table, result);
+    //});
+
 }
 
 

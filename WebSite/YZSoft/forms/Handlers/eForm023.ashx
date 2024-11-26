@@ -84,13 +84,26 @@ public class eForm023 : YZServiceHandler
     public void GetOldKeeperTest(HttpContext context)
     {
         var yz = new YZRequest(context);
-            var cacheName = yz.GetString("cacheName", "");
+        var cacheName = yz.GetString("cacheName", "");
         var cocode = yz.GetString("cocode");
         var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
         var keeper = yz.GetString("keeper");
 
         var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+        // 將 DataTable 存入 Session，便於後續操作
         HttpContext.Current.Session[cacheName] = dt;
+
+
+        //// 返回 JSON 結構給前端
+        //context.Response.ContentType = "application/json";
+        //if (dt == null || dt.Rows.Count == 0)
+        //{
+        //    context.Response.Write("[]"); // 資料為空時返回空陣列
+        //}
+        //else
+        //{
+        //    context.Response.Write(JsonConvert.SerializeObject(dt)); // 返回查詢結果
+        //}
     }
 
     public object GetOldKeeper(HttpContext context)
@@ -185,6 +198,24 @@ public class eForm023 : YZServiceHandler
             success = true,
             keeperUserName = keeperInfo.EmpName,
             keeperVal = keeperInfo.KeeperVal
+        };
+    }
+    public object GetERPdfx075Keepuser(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var formData = yz.GetFromPostData<Form023Data>();
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        //var keeper = yz.GetString("keeper");
+
+        // 调用 SERVICE.CS 中的方法获取 KeeperInfo
+        var keeperInfoNo = _frmSrv.Getdfx075Keepuser(cocode, queryDesc);
+
+        return new
+        {
+            success = true,
+            //keeperUserName = keeperInfoNo.EmpName,
+            keeperVal = keeperInfoNo.Keepuser
         };
     }
 
