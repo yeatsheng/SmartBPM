@@ -29,6 +29,36 @@ public class FRM023Service
         _projSrv = new ProjectService();
     }
 
+    // <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationC(Form023Data formData)
+    {
+        var bpChainId = "";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        //去撈r1CheckLeader 的bpChainId
+        var ApplySealName = formData.FRM023.ApplySealName;
+        var COCODE = formData.APP_EFORM_COMMON.Cocode;
+
+        var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
+        var ddlApplyScript = formData.FRM023.ApplyScript;//等於3、4
+        if (ddlApplyScript == "3" || ddlApplyScript == "4")
+        {
+            bpChainId = ddlApplyScript;
+        }
+        else {
+            bpChainId = "supers-0";
+        }
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+
     /// <summary>
     /// 檢查印鑑的唯一屬性
     /// </summary>
@@ -566,6 +596,26 @@ AND eip_cocode = :cocode;
           AND sealtype='{1}' 
           AND sealname='{2}'",
             cocode, sealType, sealName);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : null; // 若無結果回傳 null
+        }
+    }
+
+    /// <summary>
+    /// 取得印鑑簽核層級
+    /// </summary>
+    /// <returns>CheckLeader印鑑簽核層級 </returns>
+    public string GetCheckLeader(string cocode, string ApplySealName)
+    {
+        var sql = string.Format(@"
+        SELECT CheckLeader  
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND SealName='{1}'",
+            cocode, ApplySealName);
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {

@@ -227,7 +227,7 @@
                             </div>
                                 <div class="row TBborder">
                                 <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK03", "印鑑內容")%></div>
-                                <div class="col-6 ">
+                                <div class="col-6 ContentB BrText">
                                     <aspxform:XLabel ID="lblOldMemo_Ex" runat="server"></aspxform:XLabel>
                                 </div>
                             </div>
@@ -358,7 +358,7 @@
                                 </tr>
                             </table>
                         </div>
-                        <div class="not007" id="DesignRemarkA" >
+                        <div class="not007" id="div_DesignRemarkA" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
                         </h2>
                         <p class="ListText font-red" style="color:#831E16">
@@ -382,7 +382,7 @@
                         
                     </div>
 
-                        <div class="not007" id="DesignRemarkZ" >
+                        <div class="not007" id="div_DesignRemarkZ" style="display: none;">
                         <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
                         </h2>
 
@@ -415,12 +415,6 @@
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
                 
-                <%--重複印鑑資訊--%>
-<%--                <input type="hidden" id="lblOldAsno_Ex" runat="server">
-                <input type="hidden" id="lblOldAsDesc_Ex" runat="server">
-                <input type="hidden" id="lblOldMemo_Ex" runat="server">
-                <input type="hidden" id="lblOldKeepUser_Ex" runat="server">
-                <input type="hidden" id="lblOldErpEmpno_Ex" runat="server">--%>
             </div>
             <div Style="display: none">
                 
@@ -429,69 +423,69 @@
             </div>
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
-        
-    </form>
-    <script type="text/javascript">
-        TOPCO.FnBeforeDraft = function (data) {
-            //暫存前事件
-            return approveDoTransaction(data);
-        };
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+                return approveDoTransaction(data);
+            };
 
-        TOPCO.FnBeforeSubmit = function (data) {
-            debugger;
-            //送件前事件
-            return approveDoTransaction(data);
-        };
+            TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
+                //送件前事件
+                return approveDoTransaction(data);
+            };
 
-        TOPCO.FnsReady.push(function (data) {
-            //表單載入後事件
-            debugger;
-            var bpStation = $("#hidBpStation").val();
+            TOPCO.FnsReady.push(function (data) {
+                //表單載入後事件
+                debugger;
+                var bpStation = $("#hidBpStation").val();
 
-            var Cocode = $("#hidCocode").val();
-            if (Cocode == "Z") {
-                $("#div_DesignRemarkZ").show();
-                $("#div_DesignRemarkA").hide();
+                var Cocode = $("#hidCocode").val();
+                if (Cocode == "Z") {
+                    $("#div_DesignRemarkZ").show();
+                    $("#div_DesignRemarkA").hide();
 
-            }
-            else {
-                $("#div_DesignRemarkZ").hide();
-                $("#div_DesignRemarkA").show();
-            }
+                }
+                else {
+                    $("#div_DesignRemarkZ").hide();
+                    $("#div_DesignRemarkA").show();
+                }
 
-            //$("#txtOldSealTakeDate").prop("disabled", false);
-            //if (bpStation == 'J') {
-            //    $("#txtOldSealTakeDate").prop("disabled", false);
+                //$("#txtOldSealTakeDate").prop("disabled", false);
+                //if (bpStation == 'J') {
+                //    $("#txtOldSealTakeDate").prop("disabled", false);
 
-            //}
+                //}
 
-        });
-        TOPCO.FnAfterPost = function (data) {
-            //送件提交後事件              
-        };
-        TOPCO.FnAfterRecedeApply = function (data) {
-            //退件給申請人事件  
-        };
-        TOPCO.FnAfterRecedeOther = function (data) {
-            //退件給非申請人事件
-        };
+            });
+            TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件              
+            };
+            TOPCO.FnAfterRecedeApply = function (data) {
+                //退件給申請人事件  
+            };
+            TOPCO.FnAfterRecedeOther = function (data) {
+                //退件給非申請人事件
+            };
 
-        //必填欄位
-        validateMsg = {
-            dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform023_dtpOldSealTakeDateValue","管制印鑑資產編號必填") %>',
+            //必填欄位
+            validateMsg = {
+                dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform023_dtpOldSealTakeDateValue","管制印鑑資產編號必填") %>',
             NewASNOValue: '<%= PageLangs.Get("eform023_NewASNOValue","印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時管制印鑑資產編號必填") %>',
             NewASNOValuelength: '<%= PageLangs.Get("eform023_NewASNOValuelength","編號應大於10碼") %>',
 
 
 
-        };
-        valueText = {
-            titleText: '<%= PageLangs.Get("eform023_titleText", "印章制廢申請")%>',
-            yes: '<%= PageLangs.Get("eform023_yes", "是")%>',
-            no: '<%= PageLangs.Get("eform023_no", "否")%>',
+            };
+            valueText = {
+                titleText: '<%= PageLangs.Get("eform023_titleText", "印章制廢申請")%>',
+                yes: '<%= PageLangs.Get("eform023_yes", "是")%>',
+                no: '<%= PageLangs.Get("eform023_no", "否")%>',
 
-        };
+            };
 
-    </script>
+        </script>
+    </form>
+    
 </body>
 </html>

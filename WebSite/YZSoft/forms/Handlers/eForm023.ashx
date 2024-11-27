@@ -9,13 +9,9 @@ using Topco.DAL.Services.Encrypt;
 using System.Linq;
 using System.Text;
 using Topco.DAL;
-using System.Text;
 using System.IO;
 using System.Web.UI;
 using System.Web.SessionState;
-using System.Collections.Generic;
-using System.Linq;
-using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
 using System.Data;
 
@@ -29,6 +25,27 @@ public class eForm023 : YZServiceHandler
     {
         _frmSrv = new FRM023Service(_dbSrv);
     }
+    //public object DoTransaction(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form023Data>();
+    //    //var ApplySeal = formData.FRM023.ApplySeal;
+    //    //var COCODE = formData.FRM023.CoCode;
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        DestinationUserC = _frmSrv.GetAllUsersInStationC(formData),
+    //        // DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
+    //    };
+    //}
+    //class RespData
+    //{
+    //    public bool success { get; set; }
+    //    public string DestinationUserC { get; set; }
+    //    //public string DestinationUserE { get; set; }
+    //}
+
+
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -38,31 +55,32 @@ public class eForm023 : YZServiceHandler
         switch (bpStation)
         {
             case "":
-                //result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
                 break;
+            case "B":
+            case "G":
             case "A":
-                //result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, LoginUser);
+            case "F":
+            case "H":
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
                 break;
             case "P":
-                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
                 break;
-            //case "D":
-            //    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
-            //    break;
-            case "F":
-                break;
+
             case "Finish":
                 break;
         }
 
         return result;
     }
+
+
     //取得erp保管人設定
     public object GetERPKeeper(HttpContext context)
     {

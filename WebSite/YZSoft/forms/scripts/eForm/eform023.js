@@ -22,7 +22,7 @@ function applyDoTransaction(data) {
     //            var data = JSON.parse(result);
 
     //            //將要寫入的資料補充進去
-    //            //TOPCO.setFormValue('FRM147', 'DestinationUserA', data.DestinationUserA);
+    //            TOPCO.setFormValue('FRM023', 'DestinationUserC', data.DestinationUserC);
     //            //TOPCO.setFormValue('FRM147', 'DestinationUserE', data.DestinationUserE);
     //            //setValue();
     //            setD1Value();
@@ -40,7 +40,7 @@ function applyDoTransaction(data) {
     //    }
     //});
 
-    
+    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
     var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
@@ -48,6 +48,8 @@ function applyDoTransaction(data) {
         return false;
     }
     //塞資料
+    TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
+    TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
 
     var val33 = document.getElementById('atcKeeper_txt_Value').value;
     var keeperuser = document.getElementById('atcKeeper_txt_Text').value;
@@ -128,13 +130,6 @@ function applyDoTransaction(data) {
 
 
 
-   
-
-    //TOPCO.setFormValue('FRM023', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
-    //TOPCO.setFormValue('FRM023', 'DestinationUserP', resultData.DestinationUserP);
-
-
 
     var titleText = valueText["titleText"];
 
@@ -155,7 +150,6 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {//簽核加上
-    debugger;
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
     
@@ -391,7 +385,7 @@ function ShowKeeperTable() {
     
 }
 function hidApplyScriptValueChange(val, e, target) {//申請原因approve
-    debugger;
+
     if (val == "0") {
 
         //隱藏 原保管人、舊印章處理方式
@@ -411,7 +405,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
     //取得印鑑類別選擇
-    debugger;
+
     var cocodeVal = YZSoft.LoginUser.CoCode;
 
 
@@ -913,7 +907,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //    }
 
     //}
-    debugger;
+
 
     //ApplySealNameText = (管制)財務印鑑(小)
     //selectedText = 原始申請
@@ -1078,7 +1072,7 @@ function checkDuplicateSeal() {
 }
 
 function getKeepUser() {
-    debugger;
+
     // 設置註銷職務於 ddlOldSealUsage (select 元素)
     var selectSealUsage = document.getElementById('ext-element-30');
     var ddlOldSealUsageValue = selectSealUsage.value;
@@ -1125,7 +1119,6 @@ function getKeepUser() {
         document.getElementById('atcKeeper_txt_Text').value = keeperuser;
         document.getElementById('atcKeeper_txt_Value').value = keeperVal;
 
-        debugger;
         // 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)改寫到明細getKeepUser
         //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperuser);
         //var autoCompleteElement = document.getElementById('atcOldKeeper_txt_Text'); // 假設這是 AutoComplete 對應的 HTML 元素 ID
@@ -1217,7 +1210,6 @@ function getKeepUser() {
 
 function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
 
-    debugger;
     var $table = $('#atcOldKeeper');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
 
@@ -1336,7 +1328,7 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
 }
 
 function atcOldKeeperOnChange(e, row, text) { //原保管人
-    debugger;
+
     if (!row) { return; } //// 如果 row 為空，則跳出函式
     //這裡需要將所選資料值塞入底下顯示
     var ASNO = row.ASNO;
