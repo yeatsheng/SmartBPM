@@ -39,6 +39,7 @@
         hidQuitUserName.XDataBind = hidQuitUserName.GetBPMBindingString(masterTable);
         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
         hidQuitUserLeaderName.XDataBind = hidQuitUserLeaderName.GetBPMBindingString(masterTable);
+        hidQuitDate.XDataBind = hidQuitDate.GetBPMBindingString(masterTable);
         hidiseMail.XDataBind = hidiseMail.GetBPMBindingString(masterTable);
 
         tableD1.SetGridAttr(d1Table);
