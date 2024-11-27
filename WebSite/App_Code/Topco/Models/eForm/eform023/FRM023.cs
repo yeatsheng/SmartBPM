@@ -22,6 +22,7 @@ public class FRM023
     public string DocumentTypeId { get; set; }
 
     public string OldSealUsage { get; set; }
+    public string Asstatus { get; set; }
     public string isControl { get; set; }
     public string inchargepersonno { get; set; }
     public string OldErpEmpno { get; set; }

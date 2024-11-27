@@ -150,7 +150,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105030"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105031"></script>
 </head>
 <body>
     <form runat="server">
@@ -322,13 +322,17 @@
                             </div>
                         <div class="not007" id="DesignRemark1" >
                                 <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "原印鑑註銷：")%>
-                                    <aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-                                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                    <asp:ListItem Value="1" id="rblAsstatus_1" type="radio" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
+                <%--                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" >
+                                    <asp:ListItem Value="1" id="rblAsstatus_1" type="radio" name="AsstatusOptions" Text="尚未註銷" checked="checked"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblAsstatus_2" type="radio" name="AsstatusOptions" Text="已註銷"></asp:ListItem>
-                                </aspxform:XRadioButtonList>
+                                </aspxform:XRadioButtonList>--%>
          
-                                    
+<aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                    <asp:ListItem Value="1" id="rblAsstatus_1" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
+                                    <asp:ListItem Value="2" id="rblAsstatus_2" name="AsstatusOptions" Text="已註銷" ></asp:ListItem>
+                                </aspxform:XRadioButtonList>
+
                                 </h2>     
                             
                             <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "資產處分日期：")%><aspxform:XDateTimePicker ID="dtpOldSealTakeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
@@ -456,6 +460,7 @@
                 //    $("#txtOldSealTakeDate").prop("disabled", false);
 
                 //}
+
 
             });
             TOPCO.FnAfterPost = function (data) {

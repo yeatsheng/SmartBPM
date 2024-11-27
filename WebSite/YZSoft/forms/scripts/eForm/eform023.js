@@ -60,8 +60,8 @@ function applyDoTransaction(data) {
     if (frm023['ApplyScript'] == "0") {
         TOPCO.setFormValue('FRM023', 'ApplyScriptName', "原始申請");
     }
-    //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N
-    if (frm023['ApplySeal'] == "Control") {
+    //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N ApplySealType
+    if (frm023['ApplySeal'] == "Control" || frm023['ApplySealType'] == "Control") {
         TOPCO.setFormValue('FRM023', 'isControl', "Y");
     }
     else {
@@ -76,6 +76,16 @@ function applyDoTransaction(data) {
     else {
         TOPCO.setFormValue('FRM023', 'multiCustodians', 'N');
     }
+    if (frm023['ApplyScript'] != '0') {
+        //當舊印章處理方式(OldSealUsage=1(保留))為保留時，原印鑑註銷請帶入尚未註銷，當舊印章處理方式為註銷時，原印鑑註銷請帶入已註銷
+        if (frm023['OldSealUsage'] == "1") {
+            TOPCO.setFormValue('FRM023', 'Asstatus', "1");
+        }
+        else { //OldSealUsageVal=0註銷
+            TOPCO.setFormValue('FRM023', 'Asstatus', "2");
+        }
+    }
+    
     //寫入承辦刻印單位的負責人從r2表由部門取得工號(流程使用)    
     var InChargePersonNoVal = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetInChargePersonNo&DepartmentID=' + frm023['SealDepartment']);
     if (InChargePersonNoVal.InChargePersonNo != "") {
@@ -152,7 +162,9 @@ function applyDoTransaction(data) {
 function approveDoTransaction(data) {//簽核加上
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
-    
+    var cocode = $("#hidCocode").val();
+    var cocodeval = YZSoft.LoginUser.CoCode;
+
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
@@ -169,7 +181,11 @@ function approveDoTransaction(data) {//簽核加上
 
     //var val66 = frm023.OldSealUsageName;
 
-
+    //塞資料
+    TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
+    TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
+    
+    
     if (bpStation == 'J') {
         //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
         if (frm023.ApplyScript == "1" || frm023.ApplyScript == "2") {

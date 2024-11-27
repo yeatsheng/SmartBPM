@@ -54,27 +54,24 @@ public class eForm023 : YZServiceHandler
         var bpStation = GetBPstation();
         switch (bpStation)
         {
-            case "":
+            default:
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
-                break;
-            case "B":
-            case "G":
-            case "A":
-            case "F":
-            case "H":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
-                result.DestinationUserP = _frmSrv.GetAllUsersInStationP(formData, formData.APP_EFORM_COMMON.ApplyEmpNo, result.DestinationUserD);
-                break;
-            case "P":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, LoginUser);
+                //result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+
+                var usersInStationC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, usersInStationC);
+
+
+                //result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
                 break;
 
-            case "Finish":
-                break;
+                //case "":
+                //    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                //    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                //    break;
+
+                //case "Finish":
+                //    break;
         }
 
         return result;
