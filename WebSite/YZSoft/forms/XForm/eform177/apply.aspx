@@ -19,6 +19,10 @@
     {
         var srv = new FRM177Service(_dbSrv);
         var masterTable = "FRM177";
+        //清除session暫存避免取得上回資料
+        HttpContext.Current.Session["/BPM/YZSoft/Forms/XForm/eform177/apply.aspx_pn=eform177_cocode=A_version=1.0_atcAuditCoCodeInfo"] = null;
+        HttpContext.Current.Session["/BPM/YZSoft/Forms/XForm/eform177/apply.aspx_pn=eform177_cocode=A_version=1.0_atcAuditDeptNoInfo"] = null;
+        HttpContext.Current.Session["/BPM/YZSoft/Forms/XForm/eform177/apply.aspx_pn=eform177_cocode=A_version=1.0_atcAuditEmpNoInfo"] = null;
 
         var preSiteURL = new Topco.DAL.ConfigService().GetSetting("PreSiteURL");
         var url = string.Format("{0}/{1}", preSiteURL, "BPM/YZSoft/Forms/XForm/eform177/RiskGradeReference.aspx");
@@ -143,7 +147,6 @@
         uceFormFileUpload.IsShowUploadTime = true;
 
         Bind(srv);//資料綁定
-
     }
     /// <summary>
     /// 資料繫結
@@ -196,7 +199,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.js?20241119005"></script>
+    <script src="../../scripts/eForm/eform177.js?20241119006"></script>
 </head>
 <body>
     <form runat="server">
@@ -273,7 +276,7 @@
                             </div>
                             <div class="col-4 ContentB  d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcAuditDeptNoInfo" TextField="DEPTABBV" ValueField="DEPTNO"
-                                    runat="server" SearchField="DEPTNO,DEPTABBV" OnClientSelectedValueChanged="atcAuditDeptNoInfoValueChange">
+                                    runat="server" SearchField="DEPTNO,DEPTABBV">
                                     <Columns>
                                         <cc1:AutoCompleteColumn BaseFieldName="DEPTNO" HorizontalAlign="Center" Width="150px" Title="部門代碼" />
                                         <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
@@ -317,7 +320,7 @@
                                         <%--指定人員AutoComplete--%>
                                         <div class="col-7  d-flex align-items-center">
                                             <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
-                                                runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC" OnClientSelectedValueChanged="atcAuditEmpNoInfoValueChange">
+                                                runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC">
                                                 <Columns>
                                                     <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
                                                     <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="100px" Title="工號" />
@@ -639,6 +642,24 @@
                 initRadioButton();
                 initCheckBox();
                 TOPCO.lockRejectForm();//須放在最後避免被解鎖
+                $('#atcAuditDeptNoInfo input').blur(function () {
+                    if ($('#atcAuditCoCodeInfo input').val() == '') {
+                        initAutoCompleteSource('');
+                        $('#atcAuditDeptNoInfo input').val('');
+                        alert(validateMsg['atcAuditDeptNoError1Value'] + '\n');
+                        return false;
+                    }
+                });
+                $('#atcAuditEmpNoInfo input').blur(function () {
+                    if ($('#atcAuditCoCodeInfo input').val() == '') {
+                        initAutoCompleteSource('');
+                        $('#atcAuditEmpNoInfo input').val('');
+                        alert(validateMsg['atcAuditDeptNoError1Value'] + '\n');
+                        return false;
+                    }
+                });
+
+
 
             });
         </script>

@@ -243,25 +243,9 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
     $('#atcAuditDeptNoInfo input').val('');
     $('#atcAuditEmpNoInfo input').val('');
     if (row != null) {
-        initAtcAuditEmpNoInfoSource(row.COCODE);
+        initAutoCompleteSource(row.COCODE);
     }
-}
-/// 自動完成-取得受查部門
-function atcAuditDeptNoInfoValueChange(e, row, text) {
-    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
-    if ($('#atcAuditCoCodeInfo input').val() == '') {
-        $('#atcAuditDeptNoInfo input').val('');
-        alert(validateMsg['atcAuditDeptNoError1Value'] + '\n');
-        return false;
-    }
-}
-/// 自動完成-取得指定人員
-function atcAuditEmpNoInfoValueChange(e, row, text) {
-    var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
-    if (row != null) {
-    } else {
-    }
-}
+}  
 //RadioButton - 受查部門之回覆人
 function GetAuditEmpNo() {
     var text = $('input:radio[name^="rblAuditEmpNo"]:checked').parent().text().trim();
@@ -329,7 +313,7 @@ function init(type) {
     if (agent.FormTablesByName['FRM177'].Rows.length > 0) {
         var $AudiEmpNo = '';
         if (agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode'] != '') {
-            initAtcAuditEmpNoInfoSource(agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode']);//初始化Autocomplete
+            initAutoCompleteSource(agent.FormTablesByName['FRM177'].Rows[0]['AuditCoCode']);//初始化Autocomplete
         }
         if (agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != null && agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'] != '') {
             $AudiEmpNo = agent.FormTablesByName['FRM177'].Rows[0]['AuditEmpNo'];
@@ -463,7 +447,7 @@ function setReturnSteps(allowedValues, selectedValues) {
 }
 
 //呼叫API取得資料並變更autoComplete資料來源
-function initAtcAuditEmpNoInfoSource(cocode) {
+function initAutoCompleteSource(cocode) {
     TOPCO.showLoading();
     try {
         var Proj_Name = 'FRM0177'

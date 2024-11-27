@@ -89,6 +89,12 @@ public class eForm177 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         AtcAuditDataResult AtcAuditDataResult = yzReq.GetFromPostData<AtcAuditDataResult>();
+        if (  AtcAuditDataResult.CoCode == "")
+        {
+            HttpContext.Current.Session[AtcAuditDataResult.atcAuditDeptNoInfoCacheName] = null;
+            HttpContext.Current.Session[AtcAuditDataResult.atcAuditEmpNoInfoCacheName] = null;
+            return;
+        }
         //取得受查部門
         DataTable dtAuditDeptNoData = new DataTable();
         dtAuditDeptNoData = _frmSrv.GetAuditDeptNoData(AtcAuditDataResult.CoCode);
@@ -97,8 +103,8 @@ public class eForm177 : YZServiceHandler
         DataTable dtAuditEmpNoData = new DataTable();
         dtAuditEmpNoData = _frmSrv.GetAuditEmpNoData(AtcAuditDataResult.CoCode, AtcAuditDataResult.Type);
         HttpContext.Current.Session[AtcAuditDataResult.atcAuditEmpNoInfoCacheName] = dtAuditEmpNoData;
-      
+
     }
-   
+
     #endregion
 }
