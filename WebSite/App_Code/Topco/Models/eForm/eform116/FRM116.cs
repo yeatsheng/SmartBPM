@@ -35,3 +35,7 @@ public class FRM116_Computer
     public string empno { get; set; }
     public string empnamec { get; set; }
 }
+public class FRM116_LeaveDate
+{
+    public string LeaveDate { get; set; }
+}

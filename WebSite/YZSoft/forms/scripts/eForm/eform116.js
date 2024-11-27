@@ -1,6 +1,5 @@
-﻿function applyDoTransaction(data,idx) {
+﻿function applyDoTransaction(data, idx) {
     MailSave(data);
-
     if (!validation(data)) return false;
     TOPCO.tempData = data;
     var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=DoTransaction', data['FormData']);
@@ -212,16 +211,16 @@ function atcQuitUserTempValueChange(e, row, text) {
     TOPCO.showLoading(true);
     $.ajax({
         type: 'Get',
-        url: '../../Handlers/eForm116.ashx?method=Assets&EMPNAMEC='+ row.EMPNAMEC + '&EMPNO=' + row.EMPNO,
+        url: '../../Handlers/eForm116.ashx?method=Assets&COCODE=' + row.COCODE + '&EMPNO=' + row.EMPNO + '&EMPNAMEC=' + row.EMPNAMEC,
         success: function (result) {
             try {
                 var resultData = JSON.parse(result);
                 var grid = agent.findGridFromTableName('', 'FRM116_D1');
                 grid.clearBlocks();//清空
                 $("#rowD1NoData").show();
-                if (resultData['Table1'].length > 0) {
+                if (resultData['Assets'].length > 0) {
                     $("#rowD1NoData").hide();
-                    for (var i = 0; i < resultData['Table1'].length; i++) {
+                    for (var i = 0; i < resultData['Assets'].length; i++) {
                         grid.appendBlock(0);//增加一行明細
                         let lblAsno = $("div[name=lblAsno] span");
                         let lblAsdesc = $("div[name=hidAsdesc] input");
@@ -231,13 +230,13 @@ function atcQuitUserTempValueChange(e, row, text) {
                         let lblKeepusern = $("div[name=lblKeepusern] span");
                         let lblStorage = $("div[name=lblStorage] span");
 
-                        lblAsno[i].innerText = resultData['Table1'][i].ASNO;
-                        lblAsdescTemp[i].innerText = resultData['Table1'][i].ASDESC;
-                        lblAsdesc[i].value = resultData['Table1'][i].ASDESC;
-                        lblCoabbv[i].innerText = resultData['Table1'][i].COABBV;
-                        lblKeepdeptnon[i].innerText = resultData['Table1'][i].KEEPDEPTNON;
-                        lblKeepusern[i].innerText = resultData['Table1'][i].KEEPUSERN;
-                        lblStorage[i].innerText = resultData['Table1'][i].STORAGE;
+                        lblAsno[i].innerText = resultData['Assets'][i].ASNO;
+                        lblAsdescTemp[i].innerText = resultData['Assets'][i].ASDESC;
+                        lblAsdesc[i].value = resultData['Assets'][i].ASDESC;
+                        lblCoabbv[i].innerText = resultData['Assets'][i].COABBV;
+                        lblKeepdeptnon[i].innerText = resultData['Assets'][i].KEEPDEPTNON;
+                        lblKeepusern[i].innerText = resultData['Assets'][i].KEEPUSERN;
+                        lblStorage[i].innerText = resultData['Assets'][i].STORAGE;
                         var $table = $('#tableD1').find('div#Receriver table').eq(i);
                         TOPCO.resetAutoComplete($table, (i + 1).toString());
                     }
@@ -249,13 +248,12 @@ function atcQuitUserTempValueChange(e, row, text) {
                 }
                 $('#hidQuitUser input').val(row.EMPNO);
                 $('#hidQuitUserName input').val(row.EMPNAMEC);
-                if (resultData['Table2'].length > 0) {
-                    $('#hidQuitUserLeader input').val(resultData['Table2'][i].QUITUSERLEADER);
-                    $('#hidQuitUserLeaderName input').val(resultData['Table2'][i].QUITUSERLEADERNAME);
+                if (resultData['Leader'].length > 0) {
+                    $('#hidQuitUserLeader input').val(resultData['Leader'][0].EMPNO);
+                    $('#hidQuitUserLeaderName input').val(resultData['Leader'][0].EMPNAMEC);
                 }
-                
-                if (row.QUITDATE !== null || row.QUITDATE !== undefined) {
-                    $('#hidQuitDate input').val(row.QUITDATE);
+                if (resultData['LeaveDate'].length > 0) {
+                    $('#hidQuitDate input').val(resultData['LeaveDate'][0].LeaveDate);              
                 }
             } catch (e) {
                

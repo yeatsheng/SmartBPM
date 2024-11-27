@@ -64,14 +64,20 @@ public class eForm116 : YZServiceHandler
         var yzReq = new YZRequest(context);
         System.Data.DataTable dt1 = new System.Data.DataTable();
         System.Data.DataTable dt2 = new System.Data.DataTable();
+        System.Data.DataTable dt3 = new System.Data.DataTable();
+
         dt1 = _frmSrv.GetAssets(yzReq.GetString("EMPNAMEC").ToString(),yzReq.GetString("EMPNO").ToString());
         dt2 = _frmSrv.GetLeader(yzReq.GetString("COCODE").ToString(),yzReq.GetString("EMPNO").ToString());
-       // var Assets = new System.Data.DataTable();
-       // Assets=_frmSrv.GetAssets(yzReq.GetString("EMPNAMEC").ToString(),yzReq.GetString("EMPNO").ToString());
+        dt3.Columns.Add("LeaveDate", typeof(string));
+        dt3.Rows.Add(_frmSrv.GetLeaveDate(yzReq.GetString("COCODE").ToString(),yzReq.GetString("EMPNO").ToString()));
+
+        dt1.TableName = "Assets";
+        dt2.TableName = "Leader";
+        dt3.TableName = "LeaveDate";
         System.Data.DataSet dataSet = new System.Data.DataSet();
         dataSet.Tables.Add(dt1);
         dataSet.Tables.Add(dt2);
-
+        dataSet.Tables.Add(dt3);
         return dataSet;
     }
 }

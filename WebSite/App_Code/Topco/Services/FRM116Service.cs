@@ -20,9 +20,9 @@ public class FRM116Service
     {
         _dbSrv = dbSrv;
         _logSrv = new LogService();
-        _procSrv = new ProcessService();    
+        _procSrv = new ProcessService();
     }
-   
+
     /// <summary>
     /// 取得離職同仁及行政承辦資訊
     /// </summary>
@@ -44,7 +44,7 @@ public class FRM116Service
     public string GetAllUsersInStationC(Form116Data formData)
     {
         var nextUser = string.Join(";", formData.FRM116_D1.Select(u => u.Receriver).Distinct());
-      
+
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
@@ -58,7 +58,7 @@ public class FRM116Service
     public string GetAllUsersInStationD(Form116Data formData)
     {
         var nextUsers = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Computer_Admin");
-        
+
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
@@ -169,7 +169,7 @@ public class FRM116Service
                     dt.Merge(dtTT);
                 }
             }
-        }    
+        }
         return dt;
     }
     /// <summary>
@@ -182,9 +182,9 @@ public class FRM116Service
         DataTable dt = new DataTable();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var sqlParams = new { cocode = cocode, empno= empno };
+            var sqlParams = new { cocode = cocode, empno = empno };
             var sql = string.Format(@"select distinct empno,empnamec from DCD003$Master
-                     where empno in( select leader from DCD003$Master where cocode= :cocode and empno= :empno)");
+                     where cocode= :cocode and empno in( select leader from DCD003$Master where cocode= :cocode and empno= :empno)");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
         return dt;
@@ -194,14 +194,14 @@ public class FRM116Service
     /// </summary>
     /// <param></param>
     /// <returns></returns>
-    public DataTable GetGreenData(DataTable dtTemp, string empnamec,string empno)
+    public DataTable GetGreenData(DataTable dtTemp, string empnamec, string empno)
     {
         DataTable dt = new DataTable();
         DataTable dtUM = new DataTable();
         try
         {
             string[] cocode = new string[] { "A", "J07", "S", "L" };
-            for(int i = 0; i < cocode.Length; i++)
+            for (int i = 0; i < cocode.Length; i++)
             {
                 try
                 {
@@ -276,7 +276,7 @@ public class FRM116Service
                     _logSrv.Log(LogLevel.Warning, ex, string.Format("資產交接單發單查詢綠色ERP資料失敗,{0}", ex.ToString()));
                 }
             }
-            
+
         }
         catch (Exception ex)
         {
@@ -320,8 +320,8 @@ public class FRM116Service
                                                AND NOT EXISTS( SELECT fbg00 FROM {0}.fbg_file, {0}.fbh_file WHERE fbg01 = fbh01 AND fbg00='1' AND fbh03 = a.faj02 AND fbgpost='Y') 
                                                AND NOT EXISTS( SELECT fbe01 FROM {0}.fbe_file, {0}.fbf_file WHERE fbe01 = fbf01 AND fbf03 = a.faj02 AND fbepost='Y') 
                                                and a.faj19 = :empno 
-                                               order by a.faj02", cocodeTemp);                    
-                   
+                                               order by a.faj02", cocodeTemp);
+
                     try
                     {
                         if (cocodeTemp.Contains("H"))
@@ -369,13 +369,13 @@ public class FRM116Service
 
         if (!string.IsNullOrEmpty(Computer_Admin))
         {
-            TempArray=TempArray.Concat(Computer_Admin.Split(';')).ToArray();        
+            TempArray = TempArray.Concat(Computer_Admin.Split(';')).ToArray();
         }
         if (!string.IsNullOrEmpty(Computer))
         {
-            TempArray=TempArray.Concat(Computer.Split(';')).ToArray();
+            TempArray = TempArray.Concat(Computer.Split(';')).ToArray();
         }
-        if(TempArray!=null && TempArray.Length > 0)
+        if (TempArray != null && TempArray.Length > 0)
         {
             MisArray = TempArray.Distinct().ToArray();
             string userTemp = string.Join(",", MisArray.Select(s => String.Format("'{0}'", s)));
@@ -389,5 +389,46 @@ public class FRM116Service
         }
         return result;
     }
-}
 
+    public string GetLeaveDate(string cocode, string empno)
+    {
+        string LeaveDate = "";
+        var Params = new { cocode = cocode, empno = empno };
+       
+        string sqlMain = @" SELECT TOP 1 CONVERT(NVARCHAR,LeaveDate,111) AS LeaveDate FROM [TOPCO_EFORM].[dbo].[FRM141]
+                        WHERE Status <> 'DELETED' AND (YEAR(LeaveDate) >= YEAR(GETDATE())
+                        OR (LeaveDate BETWEEN DATEADD(MM,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0)) AND DATEADD(DAY,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0))))
+                        AND Cocode=@Cocode AND QuitEmpno=@Empno ORDER BY LeaveDate DESC ";
+        
+        string sqlOther = @" SELECT TOP 1 LeaveDate FROM
+                    (SELECT CONVERT(NVARCHAR,StopDate,111) AS LeaveDate FROM [TOPCO_EFORM].[dbo].[FRM026]
+                    WHERE (Status <> 'DELETED' AND  Status <> 'TEMPORARY') AND Action <> 'REJECT' AND (YEAR(StopDate) >= YEAR(GETDATE())
+                    OR (StopDate BETWEEN DATEADD(MM,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0)) AND DATEADD(DAY,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0))))
+                    AND Cocode=@Cocode AND QuitEmpno=@Empno
+                    UNION
+                    SELECT CONVERT(NVARCHAR,NetStopDate,111) AS LeaveDate FROM [TOPCO_EFORM].[dbo].[FRM042]
+                    WHERE (Status <> 'DELETED' AND Status <> 'TEMPORARY') AND Action <> 'REJECT' AND (YEAR(NetStopDate) >= YEAR(GETDATE())
+                    OR (NetStopDate BETWEEN DATEADD(MM,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0)) AND DATEADD(DAY,-1,DATEADD(YY,DATEDIFF(YY,0,GETDATE()),0))))
+                    AND Cocode=@Cocode AND LeaveEmpno=@Empno) M
+                    ORDER BY LeaveDate DESC ";
+        
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var MainResult = new List<FRM116_LeaveDate>().AsEnumerable();
+            var OtherResult = new List<FRM116_LeaveDate>().AsEnumerable();
+            MainResult = ee.Query<FRM116_LeaveDate>(sqlMain, Params);
+            if (MainResult.Count() >0)
+            {
+                LeaveDate = MainResult.FirstOrDefault().LeaveDate;
+                return LeaveDate;
+            }
+            OtherResult = ee.Query<FRM116_LeaveDate>(sqlOther, Params);
+            if (OtherResult.Count() > 0)
+            {
+                LeaveDate = OtherResult.FirstOrDefault().LeaveDate;
+                return LeaveDate;
+            }
+        }
+        return LeaveDate;
+    }
+}
