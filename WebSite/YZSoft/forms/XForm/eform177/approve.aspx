@@ -100,7 +100,7 @@
         txtPrevention.XDataBind = txtPrevention.GetBPMBindingString(masterTable);//預防機制
         uctPrevention.XDataBind = uctPrevention.GetBPMBindingString(masterTable);//預防機制
 
-        lblRemedyScheduleDateTitle.Text = PageLangs.Get("eform177_lblRemedyScheduleDateTitle", "矯正指定完成日");
+        lblRemedyScheduleDateTitle.Text = PageLangs.Get("eform177_lblRemedyScheduleDateTitle", "矯正預定完成日");
         if (Array.IndexOf(new string[] { "B" }, GetBPstation()) != -1)
         {
             txtAuditReply.Visible = true;
@@ -113,7 +113,7 @@
             uctPrevention.Visible = false;
 
             dtpRemedyScheduleDate.Visible = true;
-            dtpRemedyScheduleDate.XDataBind = dtpRemedyScheduleDate.GetBPMBindingString(masterTable);//矯正指定完成日
+            dtpRemedyScheduleDate.XDataBind = dtpRemedyScheduleDate.GetBPMBindingString(masterTable);//矯正預定完成日
         }
         else
         {
@@ -414,7 +414,7 @@
                                 <uc3:ucHtmlText ID="uctPrevention" runat="server" />
                             </div>
                         </div>
-                        <%--矯正指定完成日--%>
+                        <%--矯正預定完成日--%>
                         <div class="row TBborder" runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span id="spanRemedyScheduleDate" class="font-red d-none">*</span>
@@ -561,7 +561,7 @@
                     lblAuditReplyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblAuditReplyTitleErrorValue", "受查說明為必填！") %>',
                     lblRemedyTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblRemedyTitleErrorValue", "矯正措施為必填！") %>',
                     lblPreventionTitleErrorValue: '<%= PageLangs.Get("eform177_validate_lblPreventionTitleErrorValue", "預防機制為必填！") %>',
-                    lblRemedyScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle1", "矯正指定完成日為必填！") %>',
+                    lblRemedyScheduleDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle1", "矯正預定完成日為必填！") %>',
                     lblRemedyScheduleDateTitle2: '<%= PageLangs.Get("eform177_validate_lblRemedyScheduleDateTitle2", "矯正預定完成日不可小於簽核日期！") %>',
 
                     lblRemedyCheckDateTitle1: '<%= PageLangs.Get("eform177_validate_lblRemedyCheckDateTitle1", "矯正覆查日期為必填！") %>',
