@@ -5,6 +5,16 @@ using System.Linq;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+//using System.Configuration;
+//using Newtonsoft.Json;
+//using Topco.DAL.Services.Encrypt;
+using System.Text;
+//using Topco.Utility.Services;
+using System.Configuration;
+using System.Net.Mail;
+using Topco.Utility.Services;
+using System.Threading;
+using System.Windows.Forms;
 
 /// <summary>
 /// FRM094Service 的摘要描述
@@ -13,12 +23,15 @@ public class FRM094Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "094";
+    private const string SMTP_SERVER = "smtp.topco-global.com";
 
     public FRM094Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _logSrv = new LogService();
     }
     /// <summary>
     /// 取得所有會簽人員資料
@@ -56,7 +69,7 @@ public class FRM094Service
         //if (formData.APP_EFORM_COMMON.Cocode != "M"
         //    && new List<string> { "01", "02" }.Any(x => formData.FRM094.AnnounceRangeClassValue == x)) bpChainId = "supers-5";
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId,formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
@@ -69,15 +82,16 @@ public class FRM094Service
         int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
         var Welfare_Admin = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Admin");
         var Welfare_Leader = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Welfare_Leader");
-        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0") {
+        if (EIPAnnounceDeptValue == 10 || formData.FRM094.RoutineAnnounceDeptno == "0")
+        {
 
             nextUsers = string.Empty;
             var welfareUsers = new List<string> { Welfare_Admin, Welfare_Leader };
             nextUsers = string.Join(";", new[] { nextUsers }.Concat(welfareUsers).Where(u => !string.IsNullOrEmpty(u)));
-        
+
         }
 
-            return nextUsers;
+        return nextUsers;
     }
     /// <summary>
     /// 取得所有高階主管簽核資訊
@@ -113,7 +127,8 @@ public class FRM094Service
         {
             nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
         }
-        else {
+        else
+        {
             nextUser = string.Join(";", signUsers);//預設
         }
 
@@ -578,33 +593,74 @@ public class FRM094Service
         // 如果都匹配，則返回 false，表示不是跨公司公告
         return false;
     }
+    /// <summary>
+    /// 發送Email
+    /// </summary>
+    /// <param name="toAddress"></param> 收件人的電子郵件地址
+    /// <param name="subject"></param> 電子郵件的標題
+    /// <param name="content"></param> 電子郵件的內容
+    /// <param name="listAttachments"></param> 附件列表
+    /// <returns></returns>
+    public bool SendMailSMTP(string toAddress, string subject, string content, List<Attachment> listAttachments = null)
+    {
+        var isSucceed = false;
+        listAttachments = listAttachments ?? new List<Attachment>();
+        try
+        {            
+            var fromAddress = GetSenderEmail();
+            using (var smtp = new SmtpClient(SMTP_SERVER))
+            using (var msg = new MailMessage())
+            {
+                msg.From = new MailAddress(fromAddress);
+                msg.Subject = subject;
+                msg.Body = content;
+                msg.To.Add(toAddress);
 
+                if (listAttachments.Any())
+                {
+                    foreach (var attachment in listAttachments)
+                    {
+                        msg.Attachments.Add(attachment);
+                    }
+                }
 
-    //private bool IsCrossCo(Form094Data formData)
-    //{
-    //    if (!string.IsNullOrEmpty(formData.FRM094.EIPAnnounceCocodeList)
-    //        && formData.FRM094.EIPAnnounceCocodeList != formData.APP_EFORM_COMMON.Cocode) return true;
+                #region 固定用法
+                smtp.Timeout = 60000;
+                smtp.Credentials = System.Net.CredentialCache.DefaultNetworkCredentials;
+                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
 
-    //    if (!string.IsNullOrEmpty(formData.FRM094.EmailAnnounceCocodeList))
-    //    {
-    //        var sql = @"
-    //            select sum(case when SUBSTRING(GroupEmails,0,CHARINDEX('-',GroupEmails)) = CoCode then 1 else -1 end)
-    //            from FRM094_R4 
-    //            WHERE CoCode=@Cocode AND XStatus='Y' and CHARINDEX(EmailID,@EmailID) > 0
-    //        ";
-    //        var sqlParams = new {
-    //            Cocode = formData.APP_EFORM_COMMON.Cocode,
-    //            EmailID = formData.FRM094.EmailAnnounceCocodeList
-    //        };
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //        {
-    //            var score = -1;
-    //            if (int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out score) && score != 1) return true; 
-    //        }
-    //    }
+                msg.BodyEncoding = Encoding.UTF8;
+                msg.SubjectEncoding = Encoding.UTF8;
+                msg.IsBodyHtml = true;
+                msg.Priority = MailPriority.Normal; 
+                #endregion
 
-    //    return false;
-    //}
+                smtp.Send(msg);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Warning, ex, string.Format("寄信失敗，信件主旨:{0}", subject));
+        }
+        return isSucceed;
+    }
+    /// <summary>
+    /// 取得寄件者郵件地址
+    /// </summary>
+    public string GetSenderEmail()
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = "SELECT SendEmailAdd FROM FRM094_R5 WHERE XStatus = 'Y'";
+            var fromMailAddr = Convert.ToString(ee.ExecuteScalar(sql));
+
+            if (!string.IsNullOrEmpty(fromMailAddr)) return fromMailAddr;
+
+            var msg = "查無寄信來源設定資料(FRM094_R5)";
+            _logSrv.Log(LogLevel.Warning, msg);
+            throw new Exception(msg);
+        }
+    }
 
     #region UI Data
     /// <summary>

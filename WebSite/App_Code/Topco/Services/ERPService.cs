@@ -75,10 +75,11 @@ public class ERPService
         try
         {
             var sql = string.Format(@"
-                select a.*,b.deptnamec,b.deptnamee,d.telephone
+                select a.*,b.deptnamec,b.deptnamee,d.telephone,c.CURR as LOCAL_CURRENCY
                 from DCD003 a 
                 left join DCD002 b on a.COCODE = b.COCODE and a.DEPTNO = b.DEPTNO
                 left join DHR008 d on a.cocode = d.cocode and d.location = a.location
+                left join DCD001 c on a.COCODE=c.COCODE
                 where a.COCODE=:COCODE and a.EMPNO in ({0})
             ", string.Join(",", empnos.Select(x => string.Format("'{0}'", x))));
             var sqlParams = new
