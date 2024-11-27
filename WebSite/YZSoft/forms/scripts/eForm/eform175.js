@@ -124,30 +124,6 @@ function validationApprove(data, bpStation) {
             return false;
         }
     }
-    if (bpStation == "G") {
-        if (frm175['ESGFile'] == '' || frm175['ESGFile'].trim().length == 0) {
-            msg += validateMsg['NoFileValue'] + '\n';
-            $("label[id=lblEvalResultsTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-
-            return false;
-        }
-        if (frm175['VerificationFile'] == '' || frm175['VerificationFile'].trim().length == 0) {
-            msg += validateMsg['NoFileValue'] + '\n';
-            $("label[id=lblEvalResultsTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-
-            return false;
-        }
-        if (frm175['BusinessType'] == '' || frm175['BusinessType'].trim().length == 0) {
-            msg += validateMsg['NoFileValue'] + '\n';
-            $("label[id=lblEvalResultsTitle]").addClass('font-red');
-            if (msg != '') alert(msg);
-
-            return false;
-        }
-    }
-
     return true;
 }
 function SaveESG(data) {
@@ -804,9 +780,6 @@ function ShowStage5(Case) {
         $("#txtBusinessTypeRemark input").attr('disabled', true);
     }
     else {
-            $("span[name='Stage5_Star']").each(function () {
-                $(this).text($(this).text() + '*');
-            });
             $("#txtAdditionalRemark").find('input').attr('disabled', false);
     }
 }

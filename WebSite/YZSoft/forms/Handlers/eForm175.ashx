@@ -52,9 +52,13 @@ public class eForm175 : YZServiceHandler
                 break;         
              case "G":
                  result.DestinationUserN = _frmSrv.GetAllUsersInStationN(formData);
+                 result.MailReceiver = _frmSrv.GetMailReceiver(formData);
                  break;
              case "N":
                  result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                 break;
+             case "H":
+                 result.MailReceiver = _frmSrv.GetMailReceiver(formData);
                  break;
             default:
                 break;
