@@ -291,6 +291,10 @@
                 $('#hidReSignYN input').val('Y');
             }
         });
+            TOPCO.FnBeforeRecede = function (data) {
+                //退件到核決層級第一位簽核人
+                $('#divRecedeBack').find('select option:first').prop('selected', true);
+            };
             validateMsg = {
                 ReSignYNValue: '<%= PageLangs.Get("eform212_validate_ReSignYN","请选择用人单位回覆") %>',
                 SignYearsValue: '<%= PageLangs.Get("eform212_validate_SignYears","请选择用人单位回覆續簽几年") %>',
