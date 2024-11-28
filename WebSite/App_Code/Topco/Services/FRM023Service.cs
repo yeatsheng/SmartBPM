@@ -44,7 +44,7 @@ public class FRM023Service
     }
 
 
-    // <summary>
+    /// <summary>
     /// 取得階層主管的簽核資訊
     /// </summary>
     /// <param name="formData"></param>
@@ -86,6 +86,44 @@ public class FRM023Service
 
         return nextUsers;
     }
+
+    //public string GetCgotoCList(Form023Data formData)
+    //{
+    //    var bpChainId = "";
+    //    var appendUserId = "";
+    //    var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+    //    //去撈r1CheckLeader 的bpChainId
+    //    var ApplySealName = formData.FRM023.ApplySealName;
+    //    var COCODE = formData.APP_EFORM_COMMON.Cocode;
+
+    //    var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
+    //    var ddlApplyScript = formData.FRM023.ApplyScript;//等於3、4
+    //    if (ddlApplyScript == "3" || ddlApplyScript == "4")
+    //    {
+    //        bpChainId = ddlApplyScript;
+    //    }
+    //    else
+    //    {
+    //        bpChainId = "supers-0";
+    //    }
+
+    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+
+    //    var gotoCList = new List<string>
+    //    {
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
+    //    };
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+    //    // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
+    //    if (gotoCList.Any(x => nextUsers.Contains(x)))
+    //    {
+    //        nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
+    //    }
+
+    //    return nextUsers;
+    //}
 
 
     /// <summary>
