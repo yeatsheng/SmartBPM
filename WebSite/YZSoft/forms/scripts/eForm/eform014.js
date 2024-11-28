@@ -29,7 +29,13 @@ function applyDoTransaction(data) {
     debugger;
     //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195 
     var newDUTYNO = data['FormData']['FRM014']['ExtDutyScript'] + '-' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + '-' + data['FormData']['APP_EFORM_COMMON']['FormInstID'] + '-' + data['FormData']['FRM014']['DutyNo'] + data['FormData']['FRM014']['DeptNo'];
-    TOPCO.setFormValue('FRM014', 'JobCode', newDUTYNO);
+    if (bpStation == "FINISH") {
+        TOPCO.setFormValue('FRM014', 'JobCode', data['FormData']['FRM014']['JobCode']);
+    }
+    else{
+        TOPCO.setFormValue('FRM014', 'JobCode', newDUTYNO);
+    }
+    
 
     //if (LoginUserCocode != "T" || LoginUserCocode != "Z") {
     //    if (bpStation == "") {

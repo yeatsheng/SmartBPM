@@ -104,7 +104,7 @@
 
         #region BPM綁定主表資料欄位
         //hidODEmpNo.XDataBind = hidODEmpNo.GetBPMBindingString(masterTable);
-        lblJobCode.XDataBind = lblJobCode.GetBPMBindingString(masterTable);
+        txtJobCode.XDataBind = txtJobCode.GetBPMBindingString(masterTable);
         txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
         hidJobType.XDataBind = hidJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
@@ -248,7 +248,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241128001"></script>
+    <script src="../../scripts/eForm/eform014.js?20241128003"></script>
 </head>
 <body>
     <form runat="server">
@@ -303,7 +303,8 @@
                             <%=PageLangs.Get("EForm014_JobCode", "職務代碼")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                            <aspxform:XLabel ID="lblJobCode" runat="server" Text=""></aspxform:XLabel>
+                            <%--<aspxform:XLabel ID="lblJobCode" runat="server" Text=""></aspxform:XLabel>--%>
+                            <aspxform:XTextBox ID="txtJobCode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                      </div>
                     <div class="row TBborder">
@@ -737,10 +738,12 @@
             }
 
             if (bpStation == "C") {
-                
+
+                $("#div_h2").show();
+    
             }
-            //職務代碼顯示 
-            if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH") {
+            //職務代碼顯示 if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH")
+            if (bpStation == "FINISH") {
                 $("#div_JobCode").show();
                 
             }
@@ -751,11 +754,11 @@
 		//送件提交後事件   
             if (data.success === false) return false;
 
-            //if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
-            //    //sendHR(data);
-            //    return FinishHandle(TOPCO.tempData);
-            //}
-            if (agent.StepName.split('-')[0] === 'B') {
+            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+                //sendHR(data);
+                return FinishHandle(TOPCO.tempData);
+            }
+            if (agent.StepName.split('-')[0] === 'C') {
                 //sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }

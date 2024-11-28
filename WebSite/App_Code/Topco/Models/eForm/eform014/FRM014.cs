@@ -9,7 +9,8 @@ public class FRM014
     public string Title { get; set; } // 申請人職稱
     public string DeptNo { get; set; }
     public string DeptName { get; set; }
-
+    public string JobCode { get; set; }
+    
     // 新增的欄位
     public string NeedQty { get; set; }
     public string LeaveEmpName { get; set; }
