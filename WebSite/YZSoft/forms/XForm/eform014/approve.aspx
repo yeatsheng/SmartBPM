@@ -104,6 +104,7 @@
 
         #region BPM綁定主表資料欄位
         //hidODEmpNo.XDataBind = hidODEmpNo.GetBPMBindingString(masterTable);
+        lblJobCode.XDataBind = lblJobCode.GetBPMBindingString(masterTable);
         txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
         hidJobType.XDataBind = hidJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
@@ -297,6 +298,14 @@
 
                         </div>
                     </div>
+                    <div class="row TBborder" id="div_JobCode" style="display: none;">
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm014_JobCode", "職務代碼")%>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblJobCode" runat="server" Text=""></aspxform:XLabel>
+                        </div>
+                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">	
                             <span class="font-red">*</span>
@@ -730,7 +739,9 @@
             if (bpStation == "C") {
                 $("#div_h2").show();
             }
-            
+            //職務代碼顯示 
+            if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH") {
+            }
               
         });
         TOPCO.FnAfterPost = function (data) {

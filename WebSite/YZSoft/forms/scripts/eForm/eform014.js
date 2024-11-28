@@ -14,7 +14,7 @@ function applyDoTransaction(data) {
 
     var ODExtNo = $("#hfODExtNo").val();
 
-    if (!validation(data)) return false;
+    /*if (!validation(data)) return false;*/
 
     
 
@@ -26,6 +26,10 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
+    debugger;
+    //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195 
+    var newDUTYNO = data['FormData']['FRM014']['ExtDutyScript'] + '-' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + '-' + data['FormData']['APP_EFORM_COMMON']['FormInstID'] + '-' + data['FormData']['FRM014']['DutyNo'] + data['FormData']['FRM014']['DeptNo'];
+    TOPCO.setFormValue('FRM014', 'JobCode', newDUTYNO);
 
     //if (LoginUserCocode != "T" || LoginUserCocode != "Z") {
     //    if (bpStation == "") {
@@ -53,7 +57,7 @@ function applyDoTransaction(data) {
     }
     
     
-
+    if (!validation(data)) return false;//避免內部職稱尚未塞入就控卡
     return true;
 }
 function FinishHandle(tempData) {
