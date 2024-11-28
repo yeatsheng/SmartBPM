@@ -4,7 +4,7 @@ public class FRM014
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
     public string JobType { get; set; }
-    public string DutyNo { get; set; } // 內部職稱ID
+    public string DutyNo { get; set; } // 內部職稱ID 職務代碼
     public string DutyScript { get; set; }
     public string Title { get; set; } // 申請人職稱
     public string DeptNo { get; set; }
@@ -93,10 +93,10 @@ public class FRM014
 
     //規格沒有的欄位
     public string RDeptNo { get; set; }
-    public string RecruitDept { get; set; }
-    public string RecruitDuty { get; set; }
+    public string RecruitDept { get; set; }//招募部門
+    public string RecruitDuty { get; set; } //招募職稱
     public string MasterLeader { get; set; }
-    public string HRRecruit { get; set; }
+    public string HRRecruit { get; set; } //招募人員
     public string AnnounceDate { get; set; }
     public string Status { get; set; }
     public string ODExtNo { get; set; }

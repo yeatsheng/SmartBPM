@@ -668,6 +668,26 @@ order by duty_type,dutyno
                 var gDeptNo = ee.ExecuteScalar(string.Format("SELECT g_deptno FROM dcd002$master WHERE cocode='{0}' AND deptno='{1}'",
                                                              formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO));
 
+                //組合招募部門,單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)
+                var RECRUITDEPT = formData.APP_EFORM_COMMON.FormInstID + '-' + formData.FRM014.DutyNo + formData.FRM014.DeptNo;
+                //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195 
+                var newDUTYNO = formData.FRM014.ExtDutyScript + '-' + formData.APP_EFORM_COMMON.Cocode + '-' + formData.APP_EFORM_COMMON.FormInstID + '-' + formData.FRM014.DutyNo + formData.FRM014.DeptNo;
+
+                //招募職稱 DutyScript(內部職稱) 可能需要去除 "06-"
+                var newDutyScript = "";
+                // 確保 formData.FRM014.DutyScript 不為 null 或空值
+                if (!string.IsNullOrEmpty(formData.FRM014.DutyScript))
+                {
+                    // 找到 "-" 的索引位置
+                    int dashIndex = formData.FRM014.DutyScript.IndexOf('-');
+                    // 如果 "-" 存在於字串中，則截取 "-" 後的文字
+                    if (dashIndex >= 0)
+                    {
+                        formData.FRM014.DutyScript = formData.FRM014.DutyScript.Substring(dashIndex + 1);
+                        newDutyScript = formData.FRM014.DutyScript;
+                    }
+                }
+
                 // 插入drc010
                 ee.Execute(string.Format(@"INSERT INTO drc010 
                 (COCODE, FORMINSTID, APPLYEMPID, APPLYEMPNO, APPLYEMP, APPLYDEPTNO, APPLYDEPT, APPLYDATE, JOBTYPE, DEPTNO, 
@@ -741,12 +761,12 @@ order by duty_type,dutyno
                     now.ToString("HH:mm:ss"),
                     gDeptNo,
                     formData.FRM014.RDeptNo,
-                    formData.FRM014.RecruitDept,
-                    formData.FRM014.RecruitDuty,
+                    RECRUITDEPT, //招募部門
+                    newDutyScript,//招募職稱
                     formData.FRM014.ExtDutyNo,
 
 
-                    formData.FRM014.ExtDutyScript,
+                    newDUTYNO,//職務代碼
                     //formData.FRM014.CT_SDate, 
                     //formData.FRM014.CT_EDate,
                     ctSDate,
@@ -754,8 +774,8 @@ order by duty_type,dutyno
                     formData.FRM014.EducationName,
                     formData.FRM014.DutyNo,
                     formData.FRM014.Certificate, //Licenses
-                    formData.FRM014.MasterLeader,
-                    formData.FRM014.HRRecruit,
+                    formData.APP_EFORM_COMMON.ApplyEmpNo, //主試官抓申請人移除MasterLeader
+                    formData.FRM014.ODEmpNo,//formData.FRM014.HRRecruit,//招募人員
                     formData.FRM014.AnnounceDate,//職缺公告日期
                     formData.FRM014.Status
                 ));

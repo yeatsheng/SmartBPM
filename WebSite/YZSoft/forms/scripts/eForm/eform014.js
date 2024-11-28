@@ -477,10 +477,10 @@ function validation(data) { //必填欄位控卡
         result = false;
     }
     
-    //if (frm014['DutyNo'] == '') {
-    //    msg += (validateMsg['ddlDutyNoValue'] + '\n');
-    //    result = false;
-    //}
+    if (frm014['DutyNo'] == '') {
+        msg += (validateMsg['ddlDutyNoValue'] + '\n');
+        result = false;
+    }
     if (frm014['NeedQty'] == '') {
         msg += (validateMsg['txtNeedQtyValue'] + '\n');
         result = false;

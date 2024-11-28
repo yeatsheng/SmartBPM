@@ -181,6 +181,7 @@
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
+        hidDutyNo.XDataBind = hidDutyNo.GetBPMBindingString(masterTable);
 
         atcOD.XDataBindText = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpName");
         atcOD.XDataBindValue = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpNo");
@@ -246,7 +247,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241024001"></script>
+    <script src="../../scripts/eForm/eform014.js?20241128001"></script>
 </head>
 <body>
     <form runat="server">
@@ -340,6 +341,7 @@
                          <div class="col-10 ContentB BrText AlignL">
                              <aspxform:XLabel ID="lblDutyScript" runat="server"></aspxform:XLabel>
                          </div>
+                        <aspxform:XTextBox ID="hidDutyNo" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
@@ -734,15 +736,16 @@
         TOPCO.FnAfterPost = function (data) {
             debugger;
 		//送件提交後事件   
-        if (data.success === false) return false;
-            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+            if (data.success === false) return false;
+
+            //if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
+            //    //sendHR(data);
+            //    return FinishHandle(TOPCO.tempData);
+            //}
+            if (agent.StepName.split('-')[0] === 'B') {
                 //sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }
-            //if (agent.StepName.split('-')[0] === 'A') { //FINISH
-            //    sendHR(data);
-            //}
-
 
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
