@@ -769,13 +769,13 @@ order by duty_type,dutyno
                     formData.FRM014.ExtDutyNo,
 
 
-                    newDUTYNO,//職務代碼
+                    formData.FRM014.ExtDutyScript,//對外職務名稱 //newDUTYNO,//職務代碼
                     //formData.FRM014.CT_SDate, 
                     //formData.FRM014.CT_EDate,
                     ctSDate,
                     ctEDate,
                     formData.FRM014.EducationName,
-                    formData.FRM014.DutyNo,
+                    newDUTYNO,//formData.FRM014.DutyNo,//職務代碼
                     formData.FRM014.Certificate, //Licenses
                     formData.APP_EFORM_COMMON.ApplyEmpNo, //主試官抓申請人移除MasterLeader
                     formData.FRM014.ODEmpNo,//formData.FRM014.HRRecruit,//招募人員
