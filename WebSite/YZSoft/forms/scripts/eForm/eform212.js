@@ -156,6 +156,7 @@ function check(target) {
         $('#spansigntype').hide();
         $('#ddlSignYears select').val('');
         $('#ddlSignType select').val('');
+        $('#hidSignTypeName input').val('');
     }
 }
 function SignYearsValueChange(val, e, target) {
