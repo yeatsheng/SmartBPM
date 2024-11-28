@@ -270,11 +270,11 @@ public class FRM175Service
             var sql = string.Format(@"SELECT * FROM FRM175_R2 WHERE XStatus = 'Y' and CoCode=@CoCode ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
         }
-        foreach (DataRow od in dt.Rows)
+        var filteredt = dt.AsEnumerable().Where(row => !_procSrv.IsEmployeeQuit((string)row["CoCode"], (string)row["Empno"]));
+        foreach (var row in filteredt)
         {
-            Users.Add(od["Empno"].ToString());
+            Users.Add(row["Empno"].ToString());
         }
-        
         var nextUser = string.Join(";", Users.ToArray());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;

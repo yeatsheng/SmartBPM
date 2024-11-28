@@ -6,6 +6,8 @@ public class EmpInfoModel : DCD003
     public string DEPTNAMEC { get; set; }
     public string DEPTNAMEE { get; set; }
     public string TELEPHONE { get; set; }
+    public string LOCAL_CURRENCY { get; set; }
+
     public string EMPNAMEE_WITH_EMPNO
     {
         get
