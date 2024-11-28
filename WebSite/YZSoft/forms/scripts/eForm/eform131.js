@@ -218,8 +218,9 @@ function ApplyShowUI() {
     //實際受訓學員名單
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
-    if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
-        agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
+    agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
+    if (count >= 1 && grid.Blocks[0].Eles[1].getValue() != '') {
+        
         var Aaron = new Person({
             cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
             empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
