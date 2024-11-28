@@ -274,8 +274,18 @@ function ApproveShowUI() {
         $("div[name ='CaseAC']").removeClass('d-none');
         $("div[name ='CaseOther']").addClass('d-none');
     }
-    if (bpStation == 'Finish') {
+    if (bpStation == '' || bpStation == 'Finish') {
         $("#CaseFinish").show();
+    }
+    if (bpStation == 'Finish') {     
+        if ($("#hidClassType input").val() == '1') {//一般短期外訓
+            let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
+            let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
+            $("#dtpBackDateFirst input").val(formatInputDate(ThreeMonth));
+            $("#dtpBackDateSecond input").val(formatInputDate(SixMonth));
+            $("#txtBackPercentageFirst input").val('100');
+            $("#txtBackPercentageSecond input").val('50');
+        }
     }
     IsShowDeferNote();
     //var bpStation = $("#hidBpStation").val();

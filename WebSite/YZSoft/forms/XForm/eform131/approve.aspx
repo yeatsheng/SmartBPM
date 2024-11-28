@@ -62,7 +62,6 @@
 
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
-
         hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
         hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
         lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
@@ -75,6 +74,10 @@
         lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
+        dtpBackDateFirst.XDataBind = dtpBackDateFirst.GetBPMBindingString(masterTable);
+        dtpBackDateSecond.XDataBind = dtpBackDateSecond.GetBPMBindingString(masterTable);
+        txtBackPercentageFirst.XDataBind = txtBackPercentageFirst.GetBPMBindingString(masterTable);
+        txtBackPercentageSecond.XDataBind = txtBackPercentageSecond.GetBPMBindingString(masterTable);
         uctQuitScript.XDataBind = uctQuitScript.GetBPMBindingString(masterTable);
         if (BPstation == "A"|| BPstation == "C")
         {
@@ -103,9 +106,7 @@
         {
             hidBpStation.Value = BPstation;
         }
-
     }
-
 </script>
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
@@ -122,7 +123,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
    <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
-     <script src="../../scripts/eForm/eform131.js?1121332222232"></script>
+     <script src="../../scripts/eForm/eform131.js?11213322223232"></script>
 </head>
 <body>
     <form runat="server">
@@ -357,17 +358,17 @@
                                                  <tr class="text-left">
                                                             <td style="border-top:1px solid #ffffff;padding-left: 4px">
                                                                 <label id="lbl1" runat="server" />
-                                                                 <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                                                 <aspxform:XDateTimePicker ID="dtpBackDateFirst" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
                                                                
-                                                                 <aspxform:XTextBox ID="XTextBox1" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                 <aspxform:XTextBox ID="txtBackPercentageFirst" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                  %
                                                             </td>
                                                  </tr>
                                                  <tr class="text-left">
                                                              <td style="padding-left: 4px">
                                                                   <label id="lbl2" runat="server" />
-                                                                  <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
-                                                                  <aspxform:XTextBox ID="XTextBox2" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                                  <aspxform:XDateTimePicker ID="dtpBackDateSecond" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                                                                  <aspxform:XTextBox ID="txtBackPercentageSecond" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                                                  %
                                                              </td>
                                                  </tr>
