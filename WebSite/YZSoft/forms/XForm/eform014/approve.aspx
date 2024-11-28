@@ -737,10 +737,12 @@
             }
 
             if (bpStation == "C") {
-                $("#div_h2").show();
+                
             }
             //職務代碼顯示 
             if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH") {
+                $("#div_JobCode").show();
+                
             }
               
         });
