@@ -743,7 +743,7 @@
     
             }
             //職務代碼顯示 if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH")
-            if (bpStation == "FINISH") {
+            if (bpStation == "FINISH" || bpStation == "B") {
                 $("#div_JobCode").show();
                 
             }
@@ -758,7 +758,7 @@
                 //sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }
-            if (agent.StepName.split('-')[0] === 'C') {
+            if (agent.StepName.split('-')[0] === 'B') {
                 //sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }
