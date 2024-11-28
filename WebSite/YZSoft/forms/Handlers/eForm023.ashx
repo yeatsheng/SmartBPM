@@ -56,8 +56,6 @@ public class eForm023 : YZServiceHandler
         {
             default:
                 result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                //result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-
                 var usersInStationC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData, usersInStationC);
 

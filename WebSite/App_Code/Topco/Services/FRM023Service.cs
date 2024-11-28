@@ -70,12 +70,13 @@ public class FRM023Service
         }
 
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
-
+        var supers0NO6 = "00006";
         var gotoCList = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"),
+            supers0NO6
         };
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
@@ -87,43 +88,62 @@ public class FRM023Service
         return nextUsers;
     }
 
-    //public string GetCgotoCList(Form023Data formData)
-    //{
-    //    var bpChainId = "";
-    //    var appendUserId = "";
-    //    var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-    //    //去撈r1CheckLeader 的bpChainId
-    //    var ApplySealName = formData.FRM023.ApplySealName;
-    //    var COCODE = formData.APP_EFORM_COMMON.Cocode;
+    /// <summary>
+    /// 取得階層主管C的高階主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string GetCgotoCList(Form023Data formData)
+    {
+        var bpChainId = "";
+        var appendUserId = "";
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
 
-    //    var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
-    //    var ddlApplyScript = formData.FRM023.ApplyScript;//等於3、4
-    //    if (ddlApplyScript == "3" || ddlApplyScript == "4")
-    //    {
-    //        bpChainId = ddlApplyScript;
-    //    }
-    //    else
-    //    {
-    //        bpChainId = "supers-0";
-    //    }
+        // 去撈 r1CheckLeader 的 bpChainId
+        var ApplySealName = formData.FRM023.ApplySealName;
+        var COCODE = formData.APP_EFORM_COMMON.Cocode;
 
-    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
+        var ddlApplyScript = formData.FRM023.ApplyScript; // 等於3、4
+        if (ddlApplyScript == "3" || ddlApplyScript == "4")
+        {
+            bpChainId = ddlApplyScript;
+        }
+        else
+        {
+            bpChainId = "supers-0";
+        }
 
-    //    var gotoCList = new List<string>
-    //    {
-    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
-    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
-    //        _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
-    //    };
-    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-    //    // 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
-    //    if (gotoCList.Any(x => nextUsers.Contains(x)))
-    //    {
-    //        nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoCList.Contains(u)));
-    //    }
+        var nextUsers = _procSrv.GetFoodChainAllUsers(
+            FORM_ID,
+            formData.APP_EFORM_COMMON.Cocode,
+            bpChainId,
+            formData.APP_EFORM_COMMON.ApplyDeptNO,
+            formData.APP_EFORM_COMMON.ApplyEmpNo,
+            appendUserId
+        );
 
-    //    return nextUsers;
-    //}
+        // 定義 gotoCList 名單
+        var supers0NO6 = "00006";
+        var gotoCList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"),
+            supers0NO6
+        };
+
+        // 如果 nextUsers 為空，直接返回空字串
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        // 分割 nextUsers，並只保留在 gotoCList 中的使用者
+        nextUsers = string.Join(";", nextUsers
+            .Split(';')
+            .Where(u => !string.IsNullOrEmpty(u) && gotoCList.Contains(u)));
+
+        return nextUsers;
+    }
+
 
 
     /// <summary>
@@ -133,8 +153,16 @@ public class FRM023Service
     /// <param name="LoginUser"></param>
     /// <param name="bpStation"></param>
     /// <returns></returns> 
+    /// <summary>
+    /// 取得印鑑類別核准主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="excludeUsers"></param>
+    /// <returns></returns>
     public string GetAllUsersInStationD(Form023Data formData, string excludeUsers)
     {
+        // 取得 gotocList，並初始化為 HashSet，避免重複
+        var gotocList = new HashSet<string>(GetCgotoCList(formData).Split(';').Where(u => !string.IsNullOrEmpty(u)));
         var bpChainId = "supers-0";
         var appendUserId = "";
         var nextUsers = "";
@@ -161,13 +189,53 @@ public class FRM023Service
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
         }
 
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        //if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
-        // 使用 RemoveDuplicateUsers 排除重複工號
-        nextUsers = RemoveDuplicateUsers(nextUsers, excludeUsers);
+        // 合併 nextUsers 和 gotocList，並移除重複工號
+        var combinedUsers = string.Join(";", nextUsers, string.Join(";", gotocList));
+        combinedUsers = RemoveDuplicateUsers(combinedUsers, excludeUsers);
 
-        return nextUsers;
+        return combinedUsers;
     }
+
+
+    //public string GetAllUsersInStationD(Form023Data formData, string excludeUsers)
+    //{
+
+    //    var gotocList = GetCgotoCList(Form023Data formData);
+    //    var bpChainId = "supers-0";
+    //    var appendUserId = "";
+    //    var nextUsers = "";
+    //    var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+
+    //    var ApplySealName = formData.FRM023.ApplySealName;
+    //    var COCODE = formData.APP_EFORM_COMMON.Cocode;
+
+    //    var ApproveTypeBPROLE = GetApproveTypeBPROLE(COCODE, ApplySealName);
+    //    bpChainId = ApproveTypeBPROLE;
+
+    //    if (!string.IsNullOrEmpty(ApproveTypeBPROLE) && ApproveTypeBPROLE.Contains("BPROLE"))
+    //    {
+    //        var parts = ApproveTypeBPROLE.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+    //        if (parts.Length > 0)
+    //        {
+    //            var roleName = parts[0].Trim();
+    //            appendUserId = _procSrv.GetBPRoleUser(COCODE, roleName);
+    //            nextUsers = appendUserId;
+    //        }
+    //    }
+    //    else
+    //    {
+    //        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+    //    }
+
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+    //    // 使用 RemoveDuplicateUsers 排除重複工號
+    //    nextUsers = RemoveDuplicateUsers(nextUsers, excludeUsers);
+
+    //    return nextUsers;
+    //}
 
     //public string GetAllUsersInStationD(Form023Data formData)
     //{
