@@ -480,7 +480,7 @@ order by duty_type,dutyno
         if (nextUsers.Contains(chairman)) signUsers.Add(chairman);
         if (nextUsers.Contains(groupChairman)) signUsers.Add(groupChairman);
         //預設公司別內部職等大於6職等+董事長
-        if (gradeValue >= 5)
+        if (gradeValue >= 6)
         {
             if (!signUsers.Contains(chairman))
             {

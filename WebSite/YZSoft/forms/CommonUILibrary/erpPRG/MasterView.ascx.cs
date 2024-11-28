@@ -51,11 +51,10 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
         lblCURRAMT1.Text = masterData.CURRAMT1.HasValue
             ? string.Format("{0} {1}", masterData.CURR, masterData.CURRAMT1.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.CURR)))
             : "";
-        lblAmt1.Text = masterData.AMT1.HasValue
-            ? string.Format("{0} {1}", masterData.CURR, masterData.AMT1.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.CURR)))
-            : "";
-        lblAmt1_Value.Text = masterData.AMT1.HasValue ? masterData.AMT1.Value.ToString() : string.Empty;
 
+        lblEXRATE.Text = masterData.EXRATE.HasValue
+            ? masterData.EXRATE.Value.FormatDecimal(_erpSrv.GetDecimalPoint(masterData.CURR))
+            : string.Empty;
 
         if (!string.IsNullOrEmpty(masterData.DOC_DEPTNO))
         {
@@ -80,6 +79,11 @@ public partial class YZSoft_forms_CommonUILibrary_erpPRG_MasterView : BaseUserCo
         lblREQ_DEPTNO.Text = LoginUser.Language == "en_US" ? reqUserInfo.DEPTNAMEE_WITH_DEPTNO : reqUserInfo.DEPTNAMEC_WITH_DEPTNO;
         lblREQ_TEL.Text = reqUserInfo.TELEPHONE;
         lblREQ_EXT_NO.Text = reqUserInfo.EXT_NO;
+
+        lblAmt1.Text = masterData.AMT1.HasValue
+            ? string.Format("{0} {1}", reqUserInfo.LOCAL_CURRENCY, masterData.AMT1.Value.FormatDecimal(_erpSrv.GetDecimalPoint(reqUserInfo.LOCAL_CURRENCY)))
+            : string.Empty;
+        lblAmt1_Value.Text = masterData.AMT1.HasValue ? masterData.AMT1.Value.ToString() : string.Empty;
 
         var signUserInfo = userInfos.FirstOrDefault(x => x.EMPNO == masterData.SIGN_EMPNO) ?? new EmpInfoModel();
         lblSIGN_EMPNO.Text = LoginUser.Language == "en_US" ? signUserInfo.EMPNAMEE_WITH_EMPNO : signUserInfo.EMPNAMEC_WITH_EMPNO;

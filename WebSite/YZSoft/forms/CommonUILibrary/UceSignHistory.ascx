@@ -36,8 +36,8 @@
                             <td class="StepNameCell" style="display: none;"><%# DataBinder.Eval(Container.DataItem, "NodeName") %></td>
                             <td class="SignCell">
                                 <%# DataBinder.Eval(Container.DataItem, "SignName") %>
-                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowAgentExtraSignName")) ? string.Format("<span class=\"Owner\">{0}</span>",DataBinder.Eval(Container.DataItem, "ExtraSignName")) : "" %>
-                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowCoSignExtraSignName")) ? string.Format("<div>{0}</div>",DataBinder.Eval(Container.DataItem, "ExtraSignName")) :"" %>                                                               
+                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowAgentExtraSignName")) ? string.Format("<span class=\"Owner\">{0}</span>",DataBinder.Eval(Container.DataItem, "AgentExtraSignName")) : "" %>
+                                <%# ((bool)DataBinder.Eval(Container.DataItem, "IsShowCoSignExtraSignName")) ? string.Format("<div>{0}</div>",DataBinder.Eval(Container.DataItem, "CoSignExtraSignName")) :"" %>                                                               
                             </td>
                             <td class="ActionCell <%# Convert.ToString(DataBinder.Eval(Container.DataItem, "IsReject")) == "Y" ? "reject" : "" %>">
                                 <%# DataBinder.Eval(Container.DataItem, "SelAction") %>
