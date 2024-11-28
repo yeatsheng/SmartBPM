@@ -216,10 +216,8 @@
                     <div class="mt-4">
                         <%--第一階段：稽核室填寫區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-6 Title bg-gray d-flex justify-content-start">
+                            <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblFirstStageTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            </div>
-                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--主旨--%>
@@ -228,7 +226,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB ">
                                 <aspxform:XTextBox ID="txtTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -291,17 +289,9 @@
                                 <aspxform:XLabel ID="lblAuditPeriodTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB tr-box">
-                                <div class="d-flex flex-wrap align-items-center align-content-center">
-                                    <div class="mt-1 mb-1">
-                                        <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
-                                    </div>
-                                    <div class="ml-2 mr-2">
-                                        <span class="d-flex align-items-center">~</span>
-                                    </div>
-                                    <div class="mt-1 mb-1">
-                                        <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
-                                    </div>
-                                </div>
+                                <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mt-1 mb-1" Height="42.6px" />
+                                <span class="d-flex align-items-center ml-2 mr-2 w-auto">~</span>
+                                <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mt-1 mb-1" Height="42.6px" />
                             </div>
                         </div>
                         <%--受查部門之回覆人--%>
@@ -486,10 +476,8 @@
                     <div id="divSecondStage" class="mt-4 d-none">
                         <%--第二階段：受查單位填寫區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-6 Title bg-gray d-flex justify-content-start">
+                            <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblSecondStageTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            </div>
-                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--受查說明--%>
@@ -535,10 +523,8 @@
                     <div id="divThirdStage" class="mt-4 d-none">
                         <%--第三階段：稽核室填寫區塊--%>
                         <div class="row TBborder " runat="server">
-                            <div class="col-6 Title bg-gray d-flex justify-content-start">
+                            <div class="col-12 Title bg-gray d-flex justify-content-start">
                                 <aspxform:XLabel ID="lblThirdStageTitle" runat="server" CssClass="fw-bold"></aspxform:XLabel>
-                            </div>
-                            <div class="col-6 ContentB d-flex align-items-center bg-gray">
                             </div>
                         </div>
                         <%--矯正覆查日期--%>
@@ -601,6 +587,11 @@
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
+        <style>
+            .tbAuto {
+                height: 38px !important
+            }  
+        </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
                 //暫存前事件

@@ -245,7 +245,7 @@ function atcAuditCoCodeInfoValueChange(e, row, text) {
     if (row != null) {
         initAutoCompleteSource(row.COCODE);
     }
-}  
+}
 //RadioButton - 受查部門之回覆人
 function GetAuditEmpNo() {
     var text = $('input:radio[name^="rblAuditEmpNo"]:checked').parent().text().trim();
@@ -295,9 +295,11 @@ function init(type) {
         if (agent.urlParams.pid == undefined && agent.urlParams.tid == undefined && TOPCO.RecedeStep == '') {//起單代入預設值
             initRadioButtonValue('0', 'rblAuditEmpNo', false);
             $('#atcAuditEmpNoInfo').addClass('d-none');
-            var nowVal = formatInputDate(new Date());
-            $('#dtpAuditPeriodStart input').val(nowVal);
-            $('#dtpAuditPeriodEnd input').val(nowVal);
+            if (agent.urlParams.did == undefined) {
+                var nowVal = formatInputDate(new Date());
+                $('#dtpAuditPeriodStart input').val(nowVal);
+                $('#dtpAuditPeriodEnd input').val(nowVal);
+            }
         }
 
     }
