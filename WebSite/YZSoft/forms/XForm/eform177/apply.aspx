@@ -291,9 +291,17 @@
                                 <aspxform:XLabel ID="lblAuditPeriodTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB tr-box">
-                                <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <span class="d-flex align-items-center pl-2 pr-2">~</span>
-                                <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <div class="d-flex flex-wrap align-items-center align-content-center">
+                                    <div class="mt-1 mb-1">
+                                        <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                    </div>
+                                    <div class="ml-2 mr-2">
+                                        <span class="d-flex align-items-center">~</span>
+                                    </div>
+                                    <div class="mt-1 mb-1">
+                                        <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <%--受查部門之回覆人--%>
@@ -303,31 +311,31 @@
                                 <aspxform:XLabel ID="lblAuditEmpNoTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB">
-                                <div name="divL" class="col-12 tr-box">
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center pr-5">
+                                <div name="divL" class="col-12 d-flex flex-wrap align-items-center align-content-center pl-0">
+                                    <div class="form-check form-check-inline m-0 pr-2">
                                         <input class="form-check-input" type="radio" value="0" id="rblAuditEmpNo0" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                         <label class="form-check-label" for="rblAuditEmpNo0" id="rblAuditEmpNo0Title">
                                             <%= PageLangs.Get("eform177_rblAuditEmpNo0","無") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 d-flex align-items-center pl-2">
+                                    <div class="form-check form-check-inline m-0 pl-2">
                                         <div class="col-auto">
                                             <input class="form-check-input" type="radio" value="1" id="rblAuditEmpNo1" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                             <label class="form-check-label" for="rblAuditEmpNo1">
                                                 <%= PageLangs.Get("eform177_rblAuditEmpNo1","指定人員") %>
                                             </label>
                                         </div>
-                                        <%--指定人員AutoComplete--%>
-                                        <div class="col-7  d-flex align-items-center">
-                                            <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
-                                                runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC">
-                                                <Columns>
-                                                    <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
-                                                    <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="100px" Title="工號" />
-                                                    <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="100px" Title="姓名" />
-                                                </Columns>
-                                            </cc1:AutoComplete>
-                                        </div>
+                                    </div>
+                                    <%--指定人員AutoComplete--%>
+                                    <div class="form-check form-check-inline m-0 pl-2">
+                                        <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
+                                            runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC">
+                                            <Columns>
+                                                <cc1:AutoCompleteColumn BaseFieldName="DEPTABBV" HorizontalAlign="Center" Width="200px" Title="部門簡稱" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="EMPNO" HorizontalAlign="Center" Width="100px" Title="工號" />
+                                                <cc1:AutoCompleteColumn BaseFieldName="EMPNAMEC" HorizontalAlign="Center" Width="100px" Title="姓名" />
+                                            </Columns>
+                                        </cc1:AutoComplete>
                                     </div>
                                 </div>
 
@@ -642,6 +650,15 @@
                 initRadioButton();
                 initCheckBox();
                 TOPCO.lockRejectForm();//須放在最後避免被解鎖
+
+                $('#atcAuditCoCodeInfo  input').blur(function () {
+                    if ($('#atcAuditCoCodeInfo input').val() == '') {
+                        initAutoCompleteSource('');
+                        $('#atcAuditDeptNoInfo input').val('');
+                        $('#atcAuditEmpNoInfo input').val('');
+                        return false;
+                    }
+                });
                 $('#atcAuditDeptNoInfo input').blur(function () {
                     if ($('#atcAuditCoCodeInfo input').val() == '') {
                         initAutoCompleteSource('');
