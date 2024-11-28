@@ -10,7 +10,7 @@
 }
 function applyDoTransaction(data) {
     debugger;
-    TrainAmtUpdate(data);
+   // TrainAmtUpdate(data);
     AreaRadioUpdate(data);
 
 
@@ -39,8 +39,7 @@ function approveDoTransaction(data) {
    
     UpdateScore(data);
 //    ClassAmtUpdate(data);
-//    ClassAttributeRadioUpdate(data);
- //   if (!Confirm(data, bpStation)) return false;
+
     if (!validationApprove(data, bpStation)) return false;
 
     TOPCO.tempData = data;
@@ -58,13 +57,7 @@ function approveDoTransaction(data) {
     }
     return true;
 }
-function FinishHandle(tempData) {
-    var resultData = TOPCO.ajax('../../Handlers/eForm130.ashx?method=FinishHandle', tempData['FormData']);
-    if (resultData.DestinationFinish == "") {
-        return false;
-    }
-    return true;
-}
+
 function validation(data) {
     var msg = '';
     var frm131 = data['FormData']['FRM131'];
@@ -188,6 +181,13 @@ function validationApprove(data, bpStation) {
     }
     return true;
 }
+function FinishHandle(tempData) {
+    var resultData = TOPCO.ajax('../../Handlers/eForm131.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
 function ApplyShowUI() {
     debugger;
     var now = new Date();
@@ -240,6 +240,7 @@ function ApplyShowUI() {
     }
 }
 function ApproveShowUI() {
+    debugger;
     var bpStation = $("#hidBpStation").val();
     $("#CaseFinish").hide();
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
@@ -288,52 +289,9 @@ function ApproveShowUI() {
         }
     }
     IsShowDeferNote();
-    //var bpStation = $("#hidBpStation").val();
-    //if ($("#hidArea input").val() == "1") {
-    //    $("#rdoArea1").prop('checked', true);
-    //}
-    //else if ($("#hidArea input").val() == "2") {
-    //    $("#rdoArea2").prop('checked', true);
-    //}
-   
-    //$("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
-
-    //var d1length = agent.FormTablesByName.FRM131_D1.Rows.length;
-    //for (var i = 0; i < d1length; i++) {
-    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = agent.FormTablesByName.FRM131.Rows[0].Subsidy;
-    //}
-    //$("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
-    //$("input[name='rdoClassAttribute']").removeAttr("disabled");
-
-    //if (bpStation != 'G') {
-    //    $("#lblClassAttributeTitle").prev()[0].innerText = '';
-    //    $("#lblClassTypeTitle").prev()[0].innerText = '';
-    //    $("#lblQuitScriptTitle").prev()[0].innerText = '';
-    //    if ($("#hidClassAttribute input").val() == "0") {
-    //        $("#rdoClassAttribute1").prop('checked', true);
-    //    }
-    //    else if ($("#hidClassAttribute input").val() == "1") {
-    //        $("#rdoClassAttribute2").prop('checked', true);
-    //    }
-    //    $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
-    //    $("div[name ='CaseG']").addClass('d-none');
-    //    $("div[name ='CaseOther']").removeClass('d-none');
-    //}
-    //IsShowDeferNote();
-    //ProcessQuitScript();
-}
-function IsShowDeferNote() {
-    if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
-        $("#DeferNote").hide();
-    }
-}
-function formatInputDate(date) {
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
-    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
 
+//受訓學員選取
 function atcUserTempValueChange(e, row, text) {
     var $this = $('#' + e.target.id).parent().parent().parent().parent().parent().parent();
     if (row != null) {
@@ -350,16 +308,18 @@ function atcUserTempValueChange(e, row, text) {
         $($this).find('#hiddeptabbv input').val('');
     }
 }
-
+//計算人數
 function CalNumberOfPeople() {
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var count = grid.Blocks.length;
     $("#lblTempTotalEmpno span")[0].innerText = count.toString() + " " + validateMsg['NumberOfPeopleValue'];
     $("#hidTotalEmpno input").val(count.toString());
 }
+
 function ClassAmtChange(val, str, el) {
     calSubsidy();
 }
+//依上課時數來算實際訓練總費用
 function calSubsidy() {
     if ($("#txtClassAmt input").val() != '') {
         var realval = Number($("#txtClassAmt input").val());
@@ -389,11 +349,7 @@ function calSubsidy() {
 
     }
 }
-function IsNullOrEmpty(val) {
-    if (val === null || val === undefined) return true;
-    if ((val + '').length === 0) return true;
-    return false;
-}
+//訓練地點更新
 function AreaRadioUpdate(data) {
     if ($("#rdoArea1").prop("checked")) {
         data.FormData.FRM131.Area = '1';
@@ -402,73 +358,7 @@ function AreaRadioUpdate(data) {
         data.FormData.FRM131.Area = '2';
     }  
 }
-function ClassAttributeRadioUpdate(data) {
-    if ($("#rdoClassAttribute1").prop("checked")) {
-        data.FormData.FRM131.ClassAttribute = '0';
-    }
-    if ($("#rdoClassAttribute2").prop("checked")) {
-        data.FormData.FRM131.ClassAttribute = '1';
-    }
-}
-function ClassAmtUpdate(data) {
-    data.FormData.FRM131.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
-}
-function ClassTypeChange(val, str, el) {
-    ProcessQuitScript();
-    $("#hidClassTypeDesc").removeClass('d-none');
-    if (val != '5') {
-        $("#hidClassTypeDesc").addClass('d-none');     
-        $("#hidClassTypeDesc input").val($("#ddlClassType").find('select option:selected').text());
-    }     
-    return $("#ddlClassType").find('select option:selected').val();
-}
-function ProcessQuitScript() {
-    if ($("#lblClassAmt span")[0].innerText == '0') {
-        $("#txtQuitScript textarea")[0].value = validateMsg['FreeValue']; 
-    }
-    else {
-        if ($("#ddlClassType").find('select option:selected').val() == '1') {
-            let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
-            let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
-            let languageState = false;
-            if (validateMsg['Pay100PValue'].includes("扣回")) {//中文語系
-                languageState = true;
-            }          
-            $("#txtQuitScript textarea")[0].value = formatDate(ThreeMonth, languageState) + validateMsg['Pay100PValue'] + "\r\n" + formatDate(SixMonth, languageState) + validateMsg['Pay50PValue'];
-        }
-        else {
-            $("#txtQuitScript textarea")[0].value = "";
-        }
-    }
-}
-function addMonths(date, months) {
-    let DateTemp = new Date(date);
-    let result = new Date(date);
-    result.setMonth(result.getMonth() + months);
-    if (result.getDate() < DateTemp.getDate()) {
-        result.setDate(0);
-    }
-    return result;
-}
-function formatDate(date, languageState) {
-    let year = date.getFullYear();
-    let month = (date.getMonth() + 1).toString().padStart(2, '0'); 
-    let day = date.getDate().toString().padStart(2, '0'); 
-    if (languageState)
-        return `${year}年${month}月${day}日`;
-    return `${year}/${month}/${day} `;
-}
-function Confirm(data, bpStation) {
-    if (bpStation == "FINISH") {
-        var CocodeReminder = validateMsg['Reminders'];
-        if (data['FormData']['APP_EFORM_COMMON']['Cocode'].startsWith('T')) {
-            CocodeReminder = validateMsg['TReminders'];
-        }
-        var isConfirm = confirm(CocodeReminder);
-        if (!isConfirm) return false;     
-    }
-    return true;
-}
+
 //載入教育訓練申請表相關資料
 function FormIDValueChange(val, e, target) {
     debugger;
@@ -488,8 +378,14 @@ function FormIDValueChange(val, e, target) {
             if (resultData['Table1'][0]['ClassAttribute'].toString() == "1") {
                 $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
             }
-            //訓練類別
-
+            
+            const Types = ["一般短期外訓", "出國受訓", "長期進修", "專案培訓", "其他"];
+            for (var i = 0; i < Types.length; i++) {
+                if (resultData['Table1'][0]['ClassType'].toString().includes(Types[i])) {
+                    $("#hidClassType input").val((i+1).toString());
+                }
+            }
+           
             $("#lblClassTypeDesc span")[0].innerText = resultData['Table1'][0]['ClassType'].toString();
             $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
             $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
@@ -537,7 +433,7 @@ function FormUrlValueChange(val, e, target) {
     return $(target).parent().find('select option:selected').attr('FormUrl');
 }
 
-
+//核定學分數
 function calScore(totalHours) {
     let quotient = Math.floor(totalHours/3);//商數
     let remainder = totalHours % 3;//餘數
@@ -584,13 +480,13 @@ function addD1Row() {
     }
 
 }
-//使用人員名單列表移除人員
+//使用人員名單相關
 function delD1Row(obj) {
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
-    CalNumberOfPeople();//計算受訓總人數
+    CalNumberOfPeople();//計算受訓總人數TrainAmt
     calSubsidy();
 }
 function AddDetailsData(Aaron) {
@@ -626,7 +522,6 @@ function AddTempData(classData) {
     newRow.append('<td>' + classData["Amt"] + '</td>');
     $('#tableTemp').append(newRow);
 }
-
 function checkIfNewEntry(empno) {
    
     return !$('#tableTemp tr').filter(function () {
@@ -634,12 +529,14 @@ function checkIfNewEntry(empno) {
     }).length;
 }
 
-function TrainAmtUpdate(data) {
-    var count = data.FormData.FRM131_D1.length;
-    for (var i = 0; i < count; i++) {
-        data.FormData.FRM131_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
-    }
-}
+//更新明細每人訓練費用//
+//function TrainAmtUpdate(data) {
+//    var count = data.FormData.FRM131_D1.length;
+//    for (var i = 0; i < count; i++) {
+//        data.FormData.FRM131_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
+//    }
+//}
+//檢核核定學分數
 function ScoreChange(val, str, el) {
     if ($("#txtScore input").val() != '') {
         var realval = Number($("#txtScore input").val());
@@ -660,6 +557,7 @@ function ScoreChange(val, str, el) {
         }
     }
 }
+//變更核定學分數
 function UpdateScore(data){
     var bpStation = $("#hidBpStation").val();
     if (bpStation == 'A' || bpStation == 'C') {
@@ -669,6 +567,7 @@ function UpdateScore(data){
         }
     }
 }
+//變更上課時數(同步計算學分數)
 function ClassTimeChange(val, str, el) {
     if ($("#txtClassTime input").val() != '') {
         var realval = Number($("#txtClassTime input").val());
@@ -679,4 +578,41 @@ function ClassTimeChange(val, str, el) {
         }
         $("#lblScore span")[0].innerText = calScore($("#txtClassTime input").val());
     }
+}
+//共用
+function addMonths(date, months) {
+    let DateTemp = new Date(date);
+    let result = new Date(date);
+    result.setMonth(result.getMonth() + months);
+    if (result.getDate() < DateTemp.getDate()) {
+        result.setDate(0);
+    }
+    return result;
+}
+function formatDate(date, languageState) {
+    let year = date.getFullYear();
+    let month = (date.getMonth() + 1).toString().padStart(2, '0');
+    let day = date.getDate().toString().padStart(2, '0');
+    if (languageState)
+        return `${year}年${month}月${day}日`;
+    return `${year}/${month}/${day} `;
+}
+function IsShowDeferNote() {
+    if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
+        $("#DeferNote").hide();
+    }
+}
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+function IsNullOrEmpty(val) {
+    if (val === null || val === undefined) return true;
+    if ((val + '').length === 0) return true;
+    return false;
+}
+function ClassAmtUpdate(data) {
+    data.FormData.FRM131.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
 }

@@ -38,10 +38,7 @@
         lblClassTimeTitle.InnerText = PageLangs.Get("eform131_ClassNumber", "實際訓練時數");
         lblScoreTitle.InnerText = PageLangs.Get("eform131_ClassNumber", "核定學分數");
         lblQuitScriptTitle.InnerText = PageLangs.Get("eform131_QuitScript", "離職扣款說明");
-
-
         lblTo.Text= PageLangs.Get("eform131_To", "至");
-
         lblcocodeTitle.InnerText=PageLangs.Get("eform131_Cocode", "公司別");
         lblempnoTitle.InnerText=PageLangs.Get("eform131_Empno", "員工編號");
         lblempnamecTitle.InnerText=PageLangs.Get("eform131_Empname", "員工姓名");
@@ -56,7 +53,6 @@
         lblDeferNote3.InnerText = PageLangs.Get("eform131_DeferNote3", "3.請檢附課程簽到表、課程講義、課程成效評估(測驗、報告或作業，擇一)。");
         lblDeferNote4.InnerText = PageLangs.Get("eform131_DeferNote4", "4.外訓分攤費用登錄至個人每年度教育訓練累計補助金額。");
         lblDeferNote5.InnerText = PageLangs.Get("eform131_DeferNote5", "5.*號表示該同仁於申請書無列舉者。");
-
         lbl1.InnerText = PageLangs.Get("eform131_DeferNote5", "第一組：");
         lbl2.InnerText = PageLangs.Get("eform131_DeferNote5", "第二組：");
 
@@ -123,7 +119,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
    <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
-     <script src="../../scripts/eForm/eform131.js?11213322223232"></script>
+     <script src="../../scripts/eForm/eform131.js?1121332223323232"></script>
 </head>
 <body>
     <form runat="server">
@@ -444,28 +440,13 @@
 			//退件給非申請人事件
         };
             validateMsg = {
-                NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","核定學分數需為數字！") %>",
-                ClassAttribute1Value: "<%= PageLangs.Get("eform130_NumberOfPeople","內訓") %>",
-                ClassAttribute2Value: "<%= PageLangs.Get("eform130_NumberOfPeople","外訓(費用分攤人於個人)") %>",
-                MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","核定學分數範圍超出上限！") %>",
-                NoScoreValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","核定學分數為必填！") %>",  
-                NoQuitScriptValue: "<%= PageLangs.Get("eform130_NoQuitScript","離職扣款說明為必填！") %>",
-
-                       
-             NoClassDateValue: "<%= PageLangs.Get("eform130_NoClassDate","上課日期為必填！") %>",
-             DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期晚於結束日期！") %>",
-             NoTotalEmpnoValue: "<%= PageLangs.Get("eform130_NoTotalEmpno","請選擇受訓學員名單！") %>",
-             EmpnoExistsValue: "<%= PageLangs.Get("eform130_EmpnoExists","該受訓人員已存在！") %>",
-             NumberOfPeopleValue: "<%= PageLangs.Get("eform130_NumberOfPeople","人") %>",
-             NoTeacherValue: "<%= PageLangs.Get("eform130_NoTeacher","講師姓名為必填！") %>",
-             NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
-             NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","訓練地點為必填！") %>",
-             NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","訓練地點說明為必填！") %>",
-             NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","實際訓練總費用為必填！") %>",
-
-            
-             NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","實際訓練時數為必填！") %>",
-            
+                NanNumberValue: "<%= PageLangs.Get("eform131_NanNumber","核定學分數需為數字！") %>",
+                ClassAttribute1Value: "<%= PageLangs.Get("eform131_NumberOfPeople","內訓") %>",
+                ClassAttribute2Value: "<%= PageLangs.Get("eform131_NumberOfPeople","外訓(費用分攤人於個人)") %>",
+                MaxNumberValue: "<%= PageLangs.Get("eform131_MaxNumber","核定學分數範圍超出上限！") %>",
+                NoScoreValue: "<%= PageLangs.Get("eform131_NoClassTimeNumber","核定學分數為必填！") %>",  
+                NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>",
+                NumberOfPeopleValue: "<%= PageLangs.Get("eform131_NumberOfPeople","人") %>",
          };
         </script>
     </form>
