@@ -659,3 +659,14 @@ function UpdateScore(data){
         }
     }
 }
+function ClassTimeChange(val, str, el) {
+    if ($("#txtClassTime input").val() != '') {
+        var realval = Number($("#txtClassTime input").val());
+        if (isNaN(realval) == true || realval < 0) {
+            alert(validateMsg['NanClassTimeNumberValue'] + '\n');
+            $("#txtClassTime input").val('');
+            return;
+        }
+        $("#lblScore span")[0].innerText = calScore($("#txtClassTime input").val());
+    }
+}

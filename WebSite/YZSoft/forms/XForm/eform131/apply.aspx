@@ -80,7 +80,8 @@
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         lblScore.XDataBind = lblScore.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
-        
+        hidTempClassTime.XDataBind = hidTempClassTime.GetBPMBindingString(masterTable);
+
         tableD1.SetGridAttr(d1Table);
         lblTrainCocode.XDataBind = lblTrainCocode.GetBPMBindingString(d1Table);
         lblTrainEmpno.XDataBind = lblTrainEmpno.GetBPMBindingString(d1Table);
@@ -93,7 +94,7 @@
         hidFormName.Express = string.Format("javascript('FormNameValueChange',{0})", ddlForm.XDataBind);
         hidFormUrl.Express = string.Format("javascript('FormUrlValueChange',{0})", ddlForm.XDataBind);
         hidCalClassAmt.Express = string.Format("javascript('ClassAmtChange',{0})", txtClassAmt.XDataBind);
-
+        hidTempClassTime.Express = string.Format("javascript('ClassTimeChange',{0})", txtClassTime.XDataBind);
         FormBind(srv);
         UserBind(srv);
     }
@@ -147,7 +148,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?1233323313"></script>
+    <script src="../../scripts/eForm/eform131.js?12333233313"></script>
 </head>
 <body>
     <form runat="server">
@@ -424,6 +425,7 @@
                          </div>
                          <div class="col-4 ContentA AlignL">
                               <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidTempClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                          </div>
                          <div class="col-2 Title bg-gray">
                               <label id="lblScoreTitle" runat="server"/>                            
@@ -511,6 +513,7 @@
                 NoUnitValue: "<%= PageLangs.Get("eform130_NoUnit","主辦單位為必填！") %>",
                 NoAreaValue: "<%= PageLangs.Get("eform130_NoArea","訓練地點為必填！") %>",
                 NoAreaDescValue: "<%= PageLangs.Get("eform130_NoAreaDesc","訓練地點說明為必填！") %>",
+                NanClassTimeNumberValue: "<%= PageLangs.Get("eform130_ClassTimeNanNumber","實際訓練時數需為數字！") %>",
                 NoClassAmtValue: "<%= PageLangs.Get("eform130_NoClassAmt","實際訓練總費用為必填！") %>",
                 NanNumberValue: "<%= PageLangs.Get("eform130_NanNumber","實際訓練總費用需為數字！") %>",
                 MaxNumberValue: "<%= PageLangs.Get("eform130_MaxNumber","實際訓練總費用金額超出上限！") %>",
