@@ -670,9 +670,9 @@ order by duty_type,dutyno
 
                 //組合招募部門,單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)
                 var RECRUITDEPT = formData.APP_EFORM_COMMON.FormInstID + '-' + formData.FRM014.DutyNo + formData.FRM014.DeptNo;
-                //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-職務類別(DutyNo)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195 
-                //var newDUTYNO = formData.FRM014.ExtDutyScript + '-' + formData.APP_EFORM_COMMON.Cocode + '-' + formData.APP_EFORM_COMMON.FormInstID + '-' + formData.FRM014.DutyNo + formData.FRM014.DeptNo;
-                
+                //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-內部職稱(JobType)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195 
+                //var newDUTYNO = formData.FRM014.ExtDutyScript + '-' + formData.APP_EFORM_COMMON.Cocode + '-' + formData.APP_EFORM_COMMON.FormInstID + '-' + formData.FRM014.JobType + formData.FRM014.DeptNo;
+
                 //組合代碼在finish關卡單獨寫回一次並寫到主表
                 var newDUTYNO = formData.FRM014.JobCode;
 

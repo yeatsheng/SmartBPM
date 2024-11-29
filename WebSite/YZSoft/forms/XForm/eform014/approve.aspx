@@ -29,6 +29,11 @@
         var cocode = formData.FRM014.CoCode;
         hfcocode.Value = cocode;
 
+        var ODEmpNo = formData.FRM014.ODEmpNo;
+        hfODEmpNo.Value = ODEmpNo;
+
+        var loginuserEmpmo = LoginUser.UserID;
+        hfloginuserEmpmo.Value = loginuserEmpmo;
         //hfLoginUserCocode.Value = cocode;
         if (cocode == "T" || cocode == "Z")
         {
@@ -248,7 +253,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241128003"></script>
+    <script src="../../scripts/eForm/eform014.js?20241129001"></script>
 </head>
 <body>
     <form runat="server">
@@ -686,6 +691,8 @@
 
             <div>
                 <input type="hidden" id="hfcocode" runat="server">
+                <input type="hidden" id="hfODEmpNo" runat="server">
+                <input type="hidden" id="hfloginuserEmpmo" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
@@ -724,6 +731,11 @@
             //表單載入後事件
             var cocode = $("#hfcocode").val();
             var bpStation = $("#hfBpStation").val();
+            var loginuserEmpmo = $("#hfloginuserEmpmo").val();
+            var ODEmpNo = $("#hfODEmpNo").val();
+
+            
+
             if (cocode == "T" || cocode == "Z") {
                 $("#div_TraitsTZcocode").show();
                 $("#div_AbilityForTZ").show();
@@ -742,8 +754,9 @@
                 $("#div_h2").show();
     
             }
+            debugger;
             //職務代碼顯示 if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH")
-            if (bpStation == "FINISH" || bpStation == "B") {
+            if (bpStation == "FINISH" || bpStation == "B" || (loginuserEmpmo == ODEmpNo)) {
                 $("#div_JobCode").show();
                 
             }
