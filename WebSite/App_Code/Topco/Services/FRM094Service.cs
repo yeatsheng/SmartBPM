@@ -123,11 +123,15 @@ public class FRM094Service
         // 動態取得 CEO 的工號
         string ceoUserId = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
         int ceoIndex = nextUser.IndexOf(ceoUserId);
-        if (ceoIndex > 0)
+        if (ceoIndex > 0)//大於 0，表示 ceoUserId 存在於 nextUser，且不是在第一個位置。
         {
             nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
         }
-        else
+        else if (ceoIndex == 0)
+        { //返回值等於 0，表示 ceoUserId 是 nextUser 的開頭。
+            nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
+        }
+        else //小於 0，表示 nextUser 不包含 ceoUserId。
         {
             nextUser = string.Join(";", signUsers);//預設
         }
