@@ -92,7 +92,10 @@
         {
             spanOldSealType.Visible = true;
         }
-
+        if (bpStation == "E") {//E-行政人員，需要上傳印鑑圖檔
+            uceFormFileUpload.ReadOnly = false;
+        }
+        
         //dtpOldSealTakeDate.Enabled = true;
         //txtNewASNO.Enabled = true;
         if (bpStation == "J") {
