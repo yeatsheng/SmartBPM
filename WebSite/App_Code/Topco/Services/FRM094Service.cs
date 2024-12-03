@@ -261,6 +261,27 @@ public class FRM094Service
         var remainingUsers = nextUser.Split(';').Where(u => !orderedUsers.Contains(u)).ToList();
         orderedUsers.AddRange(remainingUsers);
 
+
+        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
+        orderedUsers = orderedUsers.OrderBy(x =>
+        {
+            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == ceo) return 1;
+            if (x == supers0NO6) return 3;
+            //if (x == chairmanBranch) return 4;
+            if (x == chairman) return 4;
+            return 2; // 其他成員
+
+        }).ToList();
+        // 再次確認 groupChairman 在最後
+        if (orderedUsers.Contains(groupChairman))
+        {
+            orderedUsers.Remove(groupChairman);
+            orderedUsers.Add(groupChairman);
+        }
+
+
+
         //nextUser = string.Join(";", orderedUsers);
         // 過濾掉重複值
         nextUser = string.Join(";", orderedUsers.Distinct());
