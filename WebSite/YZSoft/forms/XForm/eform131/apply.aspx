@@ -148,7 +148,8 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.js?1233323443233232323232322232242323222322333313"></script>
+       <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
+    <script src="../../scripts/eForm/eform131.js?123332344323323232323232223322423323222322333313"></script>
 </head>
 <body>
     <form runat="server">
@@ -518,7 +519,7 @@
                 NanNumberValue: "<%= PageLangs.Get("eform131_ClassAmtNanNumber","實際訓練總費用需為數字！") %>",
                 MaxNumberValue: "<%= PageLangs.Get("eform131_ClassAmtMaxNumber","實際訓練總費用金額超出上限！") %>",
                 NoClassTimeNumberValue: "<%= PageLangs.Get("eform131_NoClassTimeNumber","實際訓練時數為必填！") %>",
-                NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>",           
+                NoQuitScriptValue: "<%= PageLangs.Get("eform131_NoQuitScript","離職扣款說明為必填！") %>", 
             };
         </script>
     </form>

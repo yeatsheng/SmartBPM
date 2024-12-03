@@ -119,7 +119,7 @@
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
    <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
-     <script src="../../scripts/eForm/eform131.js?1121332223323232"></script>
+     <script src="../../scripts/eForm/eform131.js?112133222332323232"></script>
 </head>
 <body>
     <form runat="server">
@@ -343,6 +343,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                             <span  id="QuitScriptStar" class="font-red d-none">*</span>
                             <label id="lblQuitScriptTitle" runat="server" />
                         </div>
                      

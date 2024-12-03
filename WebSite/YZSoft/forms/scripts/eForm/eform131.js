@@ -9,7 +9,6 @@
     }
 }
 function applyDoTransaction(data) {
-    debugger;
     SubsidyUpdate(data);
     ScoreUpdate(data);
     AreaRadioUpdate(data);
@@ -34,12 +33,7 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {
-    debugger;
     var bpStation = $("#hidBpStation").val();
-
-   
-   // UpdateScore(data);
-//    ClassAmtUpdate(data);
 
     if (!validationApprove(data, bpStation)) return false;
 
@@ -155,6 +149,7 @@ function validation(data) {
     return true;
 }
 function validationApprove(data, bpStation) {
+    debugger;
     var msg = '';
     var frm131 = data['FormData']['FRM131'];
     $("label[id=lblScoreTitle]").removeClass('font-red');
@@ -190,7 +185,6 @@ function FinishHandle(tempData) {
     return true;
 }
 function ApplyShowUI() {
-    debugger;
     var now = new Date();
     var Today = formatInputDate(now);
     //教育訓練申請表
@@ -224,8 +218,6 @@ function ApplyShowUI() {
         agent.findGridFromTableName('', 'FRM131_D1').deleteBlocks(0, 1);
         $("#D1_UI").hide();
     }
-   //agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();
-    //$("#D1_UI")$("#D1_UI").hide();
     if (count >= 1 && grid.Blocks[0].Eles[1].getValue() != '') {
         for (var i = 0; i < count; i++) {
             
@@ -240,8 +232,6 @@ function ApplyShowUI() {
         });
             AddTempData(Aaron);
         }
-       // AddD1Data(Aaron);
-       // $("#D1_UI").show();
     }
     //計算受訓總人數
     CalNumberOfPeople();
@@ -253,7 +243,7 @@ function ApplyShowUI() {
     }
 }
 function ApproveShowUI() {
-    debugger;
+
     var bpStation = $("#hidBpStation").val();
     $("#CaseFinish").hide();
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
@@ -291,7 +281,8 @@ function ApproveShowUI() {
     if (bpStation == '' || bpStation == 'Finish') {
         $("#CaseFinish").show();
     }
-    if (bpStation == 'Finish') {     
+    if (bpStation == 'Finish') { 
+        $("#QuitScriptStar").removeClass('d-none');
         if ($("#hidClassType input").val() == '1') {//一般短期外訓
             let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
             let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
@@ -334,7 +325,7 @@ function ClassAmtChange(val, str, el) {
 }
 //依上課時數來算實際訓練總費用
 function calSubsidy() {
-    debugger;
+
     if ($("#txtClassAmt input").val() != '') {
         var realval = Number($("#txtClassAmt input").val());
         if (isNaN(realval) == true || realval < 0 ) {          
@@ -375,7 +366,7 @@ function AreaRadioUpdate(data) {
 
 //載入教育訓練申請表相關資料
 function FormIDValueChange(val, e, target) {
-    debugger;
+
     var formid = $(target).parent().find('select option:selected').attr('value');
     if (formid != '') {
         var ClassDataInfo = {
@@ -420,7 +411,7 @@ function FormIDValueChange(val, e, target) {
             $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
             $("#lblScore span").text(calScore(resultData['Table1'][0]['ClassTime'].toString()));
         }
-        //$("#D1_UI").hide();
+
         if (resultData['Table2'].length > 0) {
             $('#tableTemp').find('tr').remove();//清除預設130D1資料
             agent.findGridFromTableName('', 'FRM131_D1').clearBlocks();//清除預設131D1資料
@@ -474,7 +465,7 @@ function calScore(totalHours) {
 
 //使用人員名單列表新增人員
 function addD1Row() {
-    debugger;
+
     var empno = $("#hidempno input").val();
     var star = "";
     if (empno != null) {
@@ -501,7 +492,7 @@ function addD1Row() {
 }
 //使用人員名單相關
 function delD1Row(obj) {
-    debugger;
+
     var grid = agent.findGridFromTableName('', 'FRM131_D1');
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
@@ -552,14 +543,6 @@ function checkIfNewEntry(empno) {
         return $(this).find('td').eq(1).text().trim() === empno && !$(this).find('td').eq(2).text().trim().includes('*');
     }).length>0;
 }
-
-//更新明細每人訓練費用//
-//function TrainAmtUpdate(data) {
-//    var count = data.FormData.FRM131_D1.length;
-//    for (var i = 0; i < count; i++) {
-//        data.FormData.FRM131_D1[i].TrainAmt = numeral($("#lblSubsidy span")[0].innerText).value();
-//    }
-//}
 //檢核核定學分數
 function ScoreChange(val, str, el) {
     if ($("#txtScore input").val() != '') {
@@ -581,16 +564,7 @@ function ScoreChange(val, str, el) {
         }
     }
 }
-//變更核定學分數
-//function UpdateScore(data){
-//    var bpStation = $("#hidBpStation").val();
-//    if (bpStation == 'A' || bpStation == 'C') {
-//        if ($("#txtScore input").val() != '') {
-//            var formatted = numeral($("#txtScore input").val()).format('0.0');
-//            data.FormData.FRM131.Score = formatted;
-//        }
-//    }
-//}
+
 //變更上課時數(同步計算學分數)
 function ClassTimeChange(val, str, el) {
     if ($("#txtClassTime input").val() != '') {
@@ -613,14 +587,6 @@ function addMonths(date, months) {
     }
     return result;
 }
-function formatDate(date, languageState) {
-    let year = date.getFullYear();
-    let month = (date.getMonth() + 1).toString().padStart(2, '0');
-    let day = date.getDate().toString().padStart(2, '0');
-    if (languageState)
-        return `${year}年${month}月${day}日`;
-    return `${year}/${month}/${day} `;
-}
 function IsShowDeferNote() {
     if ($("#uceFormApplyInfoHR_hidCoCode input").val().startsWith('T')) {
         $("#DeferNote").hide();
@@ -636,9 +602,6 @@ function IsNullOrEmpty(val) {
     if (val === null || val === undefined) return true;
     if ((val + '').length === 0) return true;
     return false;
-}
-function ClassAmtUpdate(data) {
-    data.FormData.FRM131.ClassAmt = numeral($("#lblClassAmt span")[0].innerText).value();
 }
 function SubsidyUpdate(data) {
     data.FormData.FRM131.Subsidy = $("#lblSubsidy span").text();
