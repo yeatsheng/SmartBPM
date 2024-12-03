@@ -44,18 +44,18 @@ public class eForm177 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.AuditEmpDirector = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "A":
-                result.AuditEmpDirector = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "B":
-                result.AuditEmpDirector = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
