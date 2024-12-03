@@ -8,7 +8,7 @@ function applyDoTransaction(data) {
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
-    //if (!validation(data)) return false;
+    if (!validation(data)) return false;
 
     //TOPCO.showLoading();
     //$.ajax({
@@ -169,6 +169,7 @@ function approveDoTransaction(data) {//簽核加上
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
+    if (!ValidationApprove(data)) return false;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
@@ -177,6 +178,10 @@ function approveDoTransaction(data) {//簽核加上
     var formInstID = frm023.FormInstID;
     var oldSealTakeDate = frm023.OldSealTakeDate;
 
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
 
     var ApplyScriptVal =  frm023.ApplyScript;
     var OldSealUsageVal = frm023.OldSealUsage;
@@ -208,7 +213,12 @@ function approveDoTransaction(data) {//簽核加上
         }
     }
     
-    
+    if (bpStation == 'E') {
+        if (attachmentCount < 1) {//附件數量
+            msg += (validateMsg['AttachFilesValue'] + '\n');
+            result = false;
+        }
+    }
 
 
     
@@ -223,7 +233,7 @@ function approveDoTransaction(data) {//簽核加上
 
     //TOPCO.tempData = data;
 
-    if (!approveValidation(data)) return false;
+    //if (!approveValidation(data)) return false;
 
     //doTransactionresult = false;
 
@@ -305,6 +315,7 @@ function validation(data) {
         result = false;
     }
 
+
     
     if (msg != '') alert(msg);
 
@@ -313,17 +324,16 @@ function validation(data) {
 }
 
 
-function approveValidation(data) {
+function ValidationApprove(data) {
+    debugger;
     var bpStation = $("#hidBpStation").val();
-
-    if (validateMsg === undefined) return true;
-
     var msg = '';
+    var result = true;
     var frm023 = data['FormData']['FRM023'];
     if (bpStation === 'J') {
         //申請原因為重製或註銷申請時資產處分日期必填
         if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
-            if (frm023['dtpOldSealTakeDate'] == '') {
+            if (frm023['OldSealTakeDate'] == '') {
                 msg += (validateMsg['dtpOldSealTakeDateValue'] + '\n');
                 result = false;
 
@@ -345,7 +355,7 @@ function approveValidation(data) {
 
     if (msg != '') alert(msg);
 
-    return msg == '';
+    return result;
 
 }
 
