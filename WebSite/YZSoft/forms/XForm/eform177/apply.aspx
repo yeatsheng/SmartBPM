@@ -226,7 +226,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblTopicTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB ">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtTopic" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
+                            <div class="col-10 ContentB p-2 tr-box">
                                 <%--AuditType--%>
                                 <asp:Repeater ID="rptAuditType" runat="server">
                                     <HeaderTemplate>
@@ -259,7 +259,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditCoCodeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB  d-flex align-items-center">
+                            <div class="col-4 ContentB p-2  d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcAuditCoCodeInfo" TextField="COABBV" ValueField="COCODE"
                                     runat="server" SearchField="COCODE,COABBV" OnClientSelectedValueChanged="atcAuditCoCodeInfoValueChange">
                                     <Columns>
@@ -272,7 +272,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditDeptNoTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-4 ContentB  d-flex align-items-center">
+                            <div class="col-4 ContentB p-2  d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcAuditDeptNoInfo" TextField="DEPTABBV" ValueField="DEPTNO"
                                     runat="server" SearchField="DEPTNO,DEPTABBV">
                                     <Columns>
@@ -288,7 +288,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditPeriodTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
+                            <div class="col-10 ContentB p-2 tr-box">
                                 <aspxform:XDateTimePicker ID="dtpAuditPeriodStart" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mt-1 mb-1" Height="42.6px" />
                                 <span class="d-flex align-items-center ml-2 mr-2 w-auto">~</span>
                                 <aspxform:XDateTimePicker ID="dtpAuditPeriodEnd" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-auto mt-1 mb-1" Height="42.6px" />
@@ -300,15 +300,15 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblAuditEmpNoTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <div name="divL" class="col-12 d-flex flex-wrap align-items-center align-content-center pl-0">
-                                    <div class="form-check form-check-inline m-0 pr-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 pl-4 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="0" id="rblAuditEmpNo0" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                         <label class="form-check-label" for="rblAuditEmpNo0" id="rblAuditEmpNo0Title">
                                             <%= PageLangs.Get("eform177_rblAuditEmpNo0","無") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pr-3 pl-2 d-flex align-items-center">
                                         <div class="col-auto">
                                             <input class="form-check-input" type="radio" value="1" id="rblAuditEmpNo1" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                             <label class="form-check-label" for="rblAuditEmpNo1">
@@ -317,7 +317,7 @@
                                         </div>
                                     </div>
                                     <%--指定人員AutoComplete--%>
-                                    <div class="form-check form-check-inline m-0 pl-2 d-flex align-items-center">
+                                    <div class="form-check form-check-inline m-0 pl-0 d-flex align-items-center">
                                         <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
                                             runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC">
                                             <Columns>
@@ -337,7 +337,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCycleTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
+                            <div class="col-10 ContentB p-2 tr-box">
                                 <%--CycleType--%>
                                 <asp:Repeater ID="rptCycleType" runat="server">
                                     <HeaderTemplate>
@@ -360,7 +360,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblOpMethodTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtOpMethod" runat="server" Rows="3" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -370,7 +370,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblReasonConfirmTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtReasonConfirm" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -380,7 +380,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblRiskGradeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <div name="divL" class="col-12 tr-box">
                                     <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblRiskGradeValue1" name="rblRiskGrade">
@@ -419,7 +419,7 @@
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblRiskTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB tr-box">
+                            <div class="col-10 ContentB p-2 tr-box">
                                 <%--RiskType--%>
                                 <asp:Repeater ID="rptRiskType" runat="server">
                                     <HeaderTemplate>
@@ -447,7 +447,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblReferenceClauseTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtReferenceClause" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -456,7 +456,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblProposedImprovementTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtProposedImprovement" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -465,7 +465,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblReferenceListTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XTextBox ID="txtReferenceList" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
                         </div>
@@ -485,7 +485,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblAuditReplyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB p-2">
                                 <uc3:ucHtmlText ID="uctAuditReply" runat="server" />
                             </div>
                         </div>
@@ -494,7 +494,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <uc3:ucHtmlText ID="uctRemedy" runat="server" />
                             </div>
                         </div>
@@ -503,7 +503,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblPreventionTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <uc3:ucHtmlText ID="uctPrevention" runat="server" />
                             </div>
                         </div>
@@ -512,7 +512,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyScheduleDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XLabel ID="lblRemedyScheduleDate" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -532,7 +532,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyCheckDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XLabel ID="lblRemedyCheckDateInfo" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidRemedyCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
@@ -542,7 +542,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyCheckExplainTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB p-2">
                                 <uc3:ucHtmlText ID="uctRemedyCheckExplain" runat="server" />
                             </div>
                         </div>
@@ -551,7 +551,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyCheckResultTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XLabel ID="lblRemedyCheckResultName" runat="server"></aspxform:XLabel>
                             </div>
                         </div>
@@ -560,7 +560,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblPreventionScheduleDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-1">
+                            <div class="col-10 ContentB p-2">
                                 <aspxform:XLabel ID="lblPreventionScheduleDateInfo" runat="server"></aspxform:XLabel>
                                 <aspxform:XTextBox ID="hidPreventionScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
