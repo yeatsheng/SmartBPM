@@ -137,7 +137,10 @@ public class FRM094Service
         }
         else //小於 0，表示 nextUser 不包含 ceoUserId。
         {
-            nextUser = string.Join(";", signUsers);//預設
+            //nextUser = string.Join(";", signUsers);//預設
+            // 合併 signUsers 和 nextUser，並去重
+            var combinedUsers = signUsers.Concat(nextUser.Split(';')).Distinct();
+            nextUser = string.Join(";", combinedUsers);
         }
 
         if (isCross)  // 跨公司公告
@@ -226,13 +229,26 @@ public class FRM094Service
         {
             orderedUsers.Add(ceo);
 
-            // 如果 CEO 的值為 "00103"，將 supers0NO6 排在其後
-            if (ceo == "00103")
+            //// 如果 CEO 的值為 "00103"，將 supers0NO6 排在其後
+            //if (ceo == "00103")
+            //{
+            //    //orderedUsers.Add(supers0NO6);
+            //}
+        }
+        if (nextUser.Contains(supers0NO6))
+        {
+            // 如果 CEO 是 "00103"，將 supers0NO6 緊跟在其後
+            if (ceo == "00103" && orderedUsers.Contains(ceo))
+            {
+                orderedUsers.Add(supers0NO6);
+            }
+            else if (!orderedUsers.Contains(supers0NO6)) // 防止重複添加
             {
                 orderedUsers.Add(supers0NO6);
             }
         }
-        if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        //if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        
         //if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
         // 如果 chairman 和 groupChairman 相等，就不加入 chairman
         if (!string.Equals(chairman, groupChairman) && nextUser.Contains(chairman))
