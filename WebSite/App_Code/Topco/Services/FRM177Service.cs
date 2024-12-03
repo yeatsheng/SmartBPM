@@ -55,14 +55,20 @@ public class FRM177Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns>
-    public string GetAllUsersInStationC(Form177Data formData)
+    public string GetAllUsersInStationC(Form177Data formData, string DestinationUserE)
     {
         if (string.IsNullOrEmpty(formData.FRM177.AuditCoCode) || string.IsNullOrEmpty(formData.FRM177.AuditEmpNo)) return string.Empty;
         BPMService bpmService = new BPMService();
         string DeptNo = bpmService.GetDeptno(formData.FRM177.AuditCoCode, formData.FRM177.AuditEmpNo);
         var bpChainId = "super1";//super1 層級取得上一階主管
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, DeptNo, formData.FRM177.AuditEmpNo).Split(';').ToList();
-
+       
+        //若取得的上一階主管已存在於"E-受查公司階層主管"，則移除此主管，改至"E-受查公司階層主管"簽核
+        if (!string.IsNullOrEmpty(DestinationUserE))
+        {
+            List<string> UsersE = DestinationUserE.Split(';').ToList();
+            Users = Users.Where(x => !UsersE.Contains(x)).Select(x => x).Distinct().ToList();
+        }
         var nextUsers = string.Join(";", Users.ToArray());
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;

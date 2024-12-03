@@ -44,19 +44,19 @@ public class eForm177 : YZServiceHandler
         {
             case "":
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//先取得E關卡再傳入C關卡排除重複簽核主管
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, result.DestinationUserE);
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "A":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//先取得E關卡再傳入C關卡排除重複簽核主管
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, result.DestinationUserE);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "B":
-                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
-                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);
+                result.DestinationUserE = _frmSrv.GetAllUsersInStationE(formData);//先取得E關卡再傳入C關卡排除重複簽核主管
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData, result.DestinationUserE);
                 result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
                 break;
             case "C":
