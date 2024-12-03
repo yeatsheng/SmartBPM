@@ -294,8 +294,8 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <%--CycleType--%>
-                                <aspxform:XTextBox ID="hidCycleTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XLabel ID="lblCycleTypeNameInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidCycleTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <%--作業別--%>
@@ -303,8 +303,8 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblOpMethodTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
-                                <uc3:ucHtmlText ID="uctOpMethod" runat="server" />
+                            <div class="col-10 ContentB d-flex align-items-center">
+                                <uc3:ucHtmlText ID="uctOpMethod" runat="server"  />
                             </div>
                         </div>
                         <%--查核發現與原因確認--%>
@@ -312,7 +312,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblReasonConfirmTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctReasonConfirm" runat="server" />
                             </div>
                         </div>
@@ -345,7 +345,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblReferenceClauseTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctReferenceClause" runat="server" />
                             </div>
                         </div>
@@ -354,7 +354,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblProposedImprovementTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB">
+                            <div class="col-10 ContentB d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctProposedImprovement" runat="server" />
                             </div>
                         </div>
@@ -387,7 +387,7 @@
                                 <span id="spanlblAuditReply" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblAuditReplyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB  pl-2 pt-1 pb-1">
+                            <div class="col-10 ContentB  pl-2 pt-1 pb-1 d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtAuditReply" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 <uc3:ucHtmlText ID="uctAuditReply" runat="server" />
                             </div>
@@ -398,7 +398,7 @@
                                 <span id="spanlblRemedy" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblRemedyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1 d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtRemedy" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 <uc3:ucHtmlText ID="uctRemedy" runat="server" />
                             </div>
@@ -409,7 +409,7 @@
                                 <span id="spanPrevention" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblPreventionTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1 d-flex align-items-center">
                                 <aspxform:XTextBox ID="txtPrevention" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                                 <uc3:ucHtmlText ID="uctPrevention" runat="server" />
                             </div>
@@ -420,10 +420,10 @@
                                 <span id="spanRemedyScheduleDate" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblRemedyScheduleDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-0 pt-1 pb-1">
-                                <aspxform:XTextBox ID="hidRemedyScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblRemedyScheduleDateInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
                                 <aspxform:XDateTimePicker ID="dtpRemedyScheduleDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblRemedyScheduleDateInfo" runat="server" CssClass="text-break"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidRemedyScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
 
@@ -446,10 +446,10 @@
                                 <span id="spanRemedyCheckDate" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblRemedyCheckDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-0 pt-1 pb-1">
-                                <aspxform:XTextBox ID="hidRemedyCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblRemedyCheckDateInfo" runat="server" CssClass="text-break pl-0"></aspxform:XLabel>
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
                                 <aspxform:XDateTimePicker ID="dtpRemedyCheckDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblRemedyCheckDateInfo" runat="server" CssClass="text-break pl-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidRemedyCheckDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                         <%--矯正覆查說明--%>
@@ -458,7 +458,7 @@
                                 <span id="spanRemedyCheckExplain" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblRemedyCheckExplainTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1 d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctRemedyCheckExplain" runat="server" />
                                 <aspxform:XTextBox ID="txtRemedyCheckExplain" runat="server" Rows="5" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                             </div>
@@ -494,10 +494,10 @@
                                 <span id="spanPreventionScheduleDate" class="font-red d-none">*</span>
                                 <aspxform:XLabel ID="lblPreventionScheduleDateTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB pl-0 pt-1 pb-1">
-                                <aspxform:XTextBox ID="hidPreventionScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XLabel ID="lblPreventionScheduleDateInfo" runat="server" CssClass="text-break pl-0"></aspxform:XLabel>
+                            <div class="col-10 ContentB pl-2 pt-1 pb-1">
                                 <aspxform:XDateTimePicker ID="dtpPreventionScheduleDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                                <aspxform:XLabel ID="lblPreventionScheduleDateInfo" runat="server" CssClass="text-break pl-0"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidPreventionScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
 

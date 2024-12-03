@@ -302,13 +302,13 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div name="divL" class="col-12 d-flex flex-wrap align-items-center align-content-center pl-0">
-                                    <div class="form-check form-check-inline m-0 pr-2">
+                                    <div class="form-check form-check-inline m-0 pr-2 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="0" id="rblAuditEmpNo0" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                         <label class="form-check-label" for="rblAuditEmpNo0" id="rblAuditEmpNo0Title">
                                             <%= PageLangs.Get("eform177_rblAuditEmpNo0","無") %>
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline m-0 pl-2">
+                                    <div class="form-check form-check-inline m-0 pl-2 d-flex align-items-center">
                                         <div class="col-auto">
                                             <input class="form-check-input" type="radio" value="1" id="rblAuditEmpNo1" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                             <label class="form-check-label" for="rblAuditEmpNo1">
@@ -317,7 +317,7 @@
                                         </div>
                                     </div>
                                     <%--指定人員AutoComplete--%>
-                                    <div class="form-check form-check-inline m-0 pl-2">
+                                    <div class="form-check form-check-inline m-0 pl-2 d-flex align-items-center">
                                         <cc1:AutoComplete ID="atcAuditEmpNoInfo" TextField="EMPNAMEC" ValueField="EMPNO"
                                             runat="server" SearchField="DEPTABBV,EMPNO,EMPNAMEC">
                                             <Columns>
