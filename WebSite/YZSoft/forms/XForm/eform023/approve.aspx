@@ -160,7 +160,7 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
 
                     <div class="row TBborder">
@@ -416,12 +416,12 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
-                <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
-                <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
+                
                 
             </div>
             <div Style="display: none">
-                
+                <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
             </div>
             <div>
             </div>

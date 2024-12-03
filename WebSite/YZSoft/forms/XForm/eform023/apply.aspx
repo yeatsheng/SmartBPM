@@ -48,7 +48,9 @@
         lblOldAsDesc_Ex.XDataBind = lblOldAsDesc_Ex.GetBPMBindingString(masterTable);
         lblOldMemo_Ex.XDataBind = lblOldMemo_Ex.GetBPMBindingString(masterTable);
         lblOldKeepUser_Ex.XDataBind = lblOldKeepUser_Ex.GetBPMBindingString(masterTable);
+        hidOldKeeper.XDataBind = hidOldKeeper.GetBPMBindingString(masterTable);
         lblOldErpEmpno_Ex.XDataBind = lblOldErpEmpno_Ex.GetBPMBindingString(masterTable);
+        hidOldErpEmpno.XDataBind = hidOldErpEmpno.GetBPMBindingString(masterTable);
         if (Request["did"] != null)//草稿
         {
 
@@ -180,7 +182,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126007"></script>
+    <script src="../../scripts/eForm/eform023.js?20241126011"></script>
 
 </head>
 <body>
@@ -594,7 +596,7 @@
                     <br />
                     
                     <%--重複印鑑資訊--%>
-                    <div class="table-responsive-sm" id="DuplicateSeal_div">
+                    <div class="table-responsive-sm" id="DuplicateSeal_div" style="display: none;">
                       <div class="row TBborder">
                         <div class="col-12 TitleTleft bg-gray ">
                             <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
@@ -626,12 +628,14 @@
                         <div class="col-6 ContentB BrText">
                             <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel> 
                         </div> <%--OldKeeperName--%>
+                            <aspxform:XTextBox ID="hidOldKeeper" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                         <div class="row TBborder">
                         <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
                         <div class="col-6 ContentB BrText">
                             <aspxform:XLabel ID="lblOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
                         </div>
+                            <aspxform:XTextBox ID="hidOldErpEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                 </div>
 

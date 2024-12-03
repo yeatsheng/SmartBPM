@@ -110,12 +110,17 @@ function applyDoTransaction(data) {
     var lblOldMemo_Ex = $('#lblOldMemo_Ex').text();
     var lblOldKeepUser_Ex = $('#lblOldKeepUser_Ex').text();
     var lblOldErpEmpno_Ex = $('#lblOldErpEmpno_Ex').text();
+    var hidOldKeeper = $('#hidOldKeeper').text();
+    var hidOldErpEmpno = $('#hidOldErpEmpno').text();
+
     if (txtK01 == "") {
         TOPCO.setFormValue('FRM023', 'OldAsno_Ex', lblOldAsno_Ex);
         TOPCO.setFormValue('FRM023', 'OldAsDesc_Ex', lblOldAsDesc_Ex);
         TOPCO.setFormValue('FRM023', 'OldMemo_Ex', lblOldMemo_Ex);
         TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', lblOldKeepUser_Ex);
         TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', lblOldErpEmpno_Ex);
+        TOPCO.setFormValue('FRM023', 'OldKeeper', hidOldKeeper);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpno', hidOldErpEmpno);
     } else {
         TOPCO.setFormValue('FRM023', 'OldAsno_Ex', txtK01);
         TOPCO.setFormValue('FRM023', 'OldAsDesc_Ex', txtK02);
@@ -728,6 +733,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
     if (val === 'Control') {
+        $("#DuplicateSeal_div").show();
         //到R1表檢查印鑑資料是否是原始申請-新創公司，以NewCompanyUse欄位判斷，NewCompanyUse=Y則為新創公司
         var selApplySealName = document.getElementById("ext-element-15").value;
         var ApplySealName = document.getElementById("ext-element-15");
@@ -842,7 +848,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         if (selectedValue == "1" || selectedValue == "2") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
-
+            
             //$('#ddlSealDepartmentName input').attr('disabled', true);
             //$('#ddlSealDepartmentName select').val("行政（台北）");
 
@@ -873,7 +879,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     else if (val === 'NotControl') {
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
-        
+        $("#DuplicateSeal_div").show();
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         getKeepUser();
     } else if (val === '') {
@@ -884,7 +890,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
-
+        $("#DuplicateSeal_div").hide();
     }
 
 
@@ -1047,7 +1053,7 @@ function checkDuplicateSeal() {
         var sealNo = sealNo;
         var sealName = selectedText;
         var keeperVal = keeperVal;
-
+        debugger;
         if (keeperVal != "") {
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
@@ -1065,8 +1071,10 @@ function checkDuplicateSeal() {
                     document.getElementById("lblOldAsno_Ex").innerHTML = dataItem.asno;
                     document.getElementById("lblOldAsDesc_Ex").innerHTML = dataItem.asdesc;
                     document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
-                    document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;
-                    document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno;
+                    document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;//resultdfxData.data[1].keepuser
+                    document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno; //empno
+                    document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
+                    document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
                 } else {
                     $("#OldSealUsageF_div").hide();
                     document.getElementById("lblOldAsno_Ex").innerHTML = "";
@@ -1363,8 +1371,8 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
     $('#txtK01 input').val(ASNO);
     $('#txtK02 input').val(ASDESC);
     $('#txtK03 input').val(MEMO);
-    $('#txtK04 input').val(EMPNAME);
-    $('#txtK05 input').val(KEEPUSERNAME);
+    $('#txtK04 input').val(KEEPUSERNAME);//KEEPUSERNAME
+    $('#txtK05 input').val(EMPNAME);
 }
 
 
