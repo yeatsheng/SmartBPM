@@ -86,12 +86,16 @@ public class FRM131Service
                 //檢查是否已有新增資料
                 var checksqlParams = new
                 {
-                    FormInstID = formData.APP_EFORM_COMMON.FormInstID
+                    FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                    Cocode = formData.APP_EFORM_COMMON.Cocode
                 };
-                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where doc_no=@FormInstID");
+                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
                 var CheckCnt = ee.Execute(checksql, checksqlParams);
-                if(CheckCnt > 0) return "true";
-
+                if (CheckCnt > 0)
+                {
+                    checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+                    ee.Execute(checksql, checksqlParams);
+                }
                 //擷取學員資料
                 ee.BeginTransaction();
                 var SQLTEMP = "";
