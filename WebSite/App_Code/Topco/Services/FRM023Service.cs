@@ -458,6 +458,63 @@ AND eip_cocode = :cocode;
     }
 
     /// <summary>
+    /// 取得舊印章處理方式(保留)管制類別所選明細
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="queryDesc">印鑑類別名稱</param>
+    public List<Dictionary<string, string>> GetOldSealTypeDetail(string cocode, string queryDesc)
+    {
+        //var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
+
+        var sql = string.Format(@"
+    SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
+    FROM dfx075
+    WHERE eip_cocode='{0}' 
+      AND asdesc='{1}'",
+            cocode, queryDesc);
+
+        var results = new List<Dictionary<string, string>>();
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        {
+            using (var result = ee.ExecuteReader(sql))
+            {
+                while (result != null && result.Read())
+                {
+                    var row = new Dictionary<string, string>
+                {
+                    { "asno", result["asno"].ToString() },
+                    { "asdesc", result["asdesc"].ToString() },
+                    { "memo", result["memo"].ToString() },
+                    { "get_memo", result["get_memo"].ToString() },
+                    { "keepuser", result["keepuser"].ToString() },
+                    { "empno", result["empno"].ToString() },
+                    { "eip_cocode", result["eip_cocode"].ToString() },
+                    { "showtext", result["showtext"].ToString() }
+                };
+
+                    // 查詢 empno 的中文姓名
+                    var empno = result["empno"].ToString();
+                    if (!string.IsNullOrEmpty(empno))
+                    {
+                        row.Add("empnamec_empno", GetEmployeeName(cocode, empno));
+                    }
+
+                    // 查詢 keepuser 的中文姓名
+                    var keepuser = result["keepuser"].ToString();
+                    if (!string.IsNullOrEmpty(keepuser))
+                    {
+                        row.Add("empnamec_keepuser", GetEmployeeName(cocode, keepuser));
+                    }
+
+                    results.Add(row);
+                }
+            }
+        }
+
+        return results;
+    }
+    /// <summary>
     /// 查詢員工姓名的輔助方法
     /// </summary>
     /// <param name="cocode">公司別</param>
@@ -796,6 +853,36 @@ AND eip_cocode = :cocode;
         {
             sql += string.Format(" AND keeper='{0}' ORDER BY sealno", keeper);
         }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return result != null ? result.ToString() : "N";
+        }
+    }
+    /// <summary>
+    /// 檢查舊印處理-管制類別所選印鑑的唯一
+    /// </summary>
+    /// <returns>Y/N</returns>
+    public string GetSealExcludeOldSealTypeUse(string cocode, string sealType, string sealNo)
+    {
+        var sql = string.Format(@"
+        SELECT SealExclude 
+        FROM frm023_r1 
+        WHERE cocode='{0}' 
+          AND sealtype='{1}' 
+          AND sealno='{2}'
+",
+            cocode, sealType, sealNo);
+
+        //if (string.IsNullOrWhiteSpace(keeper))
+        //{
+        //    sql += " AND keeper IS NULL ORDER BY sealno";
+        //}
+        //else
+        //{
+        //    sql += string.Format(" AND keeper='{0}' ORDER BY sealno", keeper);
+        //}
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {

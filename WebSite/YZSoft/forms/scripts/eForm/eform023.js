@@ -527,7 +527,8 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         if (keeperVal != "") {
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
-            if (sealExclude == "Y") {
+            if (sealExclude == "Y") {//是唯一屬性請顯示重複印鑑資訊
+
                 //// 去撈取 dfx075 的 SQL 將值取回塞入(原保管人下拉atc選單)
                 //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
@@ -584,8 +585,9 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         var selectSealUsage = document.getElementById('ext-element-30');
         var ddlOldSealUsageValue = selectSealUsage.value;
         if (ddlOldSealUsageValue === "1") { //舊印章是保留
-
-            
+            //當申請原因等於原始申請 、 重製、註銷申請 且舊印章處理方式 = 保留時需再檢查印鑑是否唯一屬性則將ERP保管人設定中的印鑑類別標題、資產編號、印鑑類別、印鑑內容、原保管人、原盤點人，帶入重複印鑑資訊表中，並寫入所對應欄位
+            //移除原因，申請原因重新撈取時，就印處理方式自動變更為註銷
+            //checkDuplicateSeal();
            
         }
 
@@ -873,7 +875,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             selectSealUsage.value = '0'; // '0' 代表註銷
             var inputSealUsageName = document.getElementById('ext-element-31');
             inputSealUsageName.value = '註銷';
-
+            $("#ddlOldSealType_div").hide();
             
 
         }
@@ -882,6 +884,8 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             document.getElementById('ext-element-21').disabled = true;
             document.getElementById('ext-element-22').value = '1';
             /*checkDuplicateSeal();//觸發重複印鑑明細撈取 不管申請原因選擇甚麼都需要更新明細*/
+
+            
         }
         checkDuplicateSeal();//觸發重複印鑑明細撈取
         getKeepUser();
@@ -1067,7 +1071,8 @@ function checkDuplicateSeal() {
         if (keeperVal != "") {
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
-            if (sealExclude == "Y") {
+            if (sealExclude == "Y") {//是唯一屬性請顯示重複印鑑資訊
+
                 //去撈取 dfx075的SQL將值取回塞入
                 var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
                 //var asnoVal = resultdfxData.data.asno;
@@ -1102,6 +1107,14 @@ function checkDuplicateSeal() {
 
     }
 
+
+    if (ddlApplyScriptValue == "0") {
+        //只要申請原因不是重製、註銷申請就要隱藏舊印DIV一併讓下拉選項設置為空
+        $("#OldSealUsage_div").hide();//舊印章處理方式
+    }
+    else {
+
+    }
 
 }
 
@@ -1285,8 +1298,8 @@ function SealDepartmentValueChange(val, e, target) {//承辦刻印單位
 
 
 function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
-
-    //選擇保留=>顯示管理類別
+    debugger;
+    //選擇保留=>顯示管制類別
     if (val == "1") {
         $("#ddlOldSealType_div").show();
 
@@ -1339,8 +1352,16 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
                         document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
                         document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.keepuser;
                         document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empno;
+                        document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
+                        document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
                     } else {
-                        console.error("取得的資料無效或為空");
+                        //console.error("取得的資料無效或為空");
+                        $("#OldSealUsageF_div").hide();
+                        document.getElementById("lblOldAsno_Ex").innerHTML = "";
+                        document.getElementById("lblOldAsDesc_Ex").innerHTML = "";
+                        document.getElementById("lblOldMemo_Ex").innerHTML = "";
+                        document.getElementById("lblOldKeepUser_Ex").innerHTML = "";
+                        document.getElementById("lblOldErpEmpno_Ex").innerHTML = "";
                     }
 
                 }
@@ -1386,7 +1407,99 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
 }
 
 
-function ddlOldSealTypeValueChange(val, e, target) {
+function ddlOldSealTypeValueChange(val, e, target) {//舊印=>管制類別
+
+    debugger;
+
+    //取得舊印章處理方式ddlOldSealUsage
+    var selectedOption = $('#ddlOldSealUsage select option:selected');
+    var OldSealUsage = selectedOption.val(); // 取得選中的值 (value)
+    var OldSealUsageText = selectedOption.text(); // 取得選中的顯示文字 (text)
+    if (OldSealUsage == "1") {//保留
+        
+        var cocodeVal = YZSoft.LoginUser.CoCode;
+        //這裡使用舊印=>管制類別所選值
+        var OldSealTypeOption = $('#ddlOldSealType select option:selected');
+        var OldSealType = OldSealTypeOption.val(); // 取得選中的值 (value)
+        var OldSealTypeText = OldSealTypeOption.text(); // 取得選中的顯示文字 (text)
+
+        //取得申請原因ddlApplyScript
+        var ApplyScriptOption = $('#ddlApplyScript select option:selected');
+        var ApplyScript = ApplyScriptOption.val(); // 取得選中的值 (value)
+        var ApplyScriptText = ApplyScriptOption.text(); // 取得選中的顯示文字 (text)
+
+
+        //當申請原因等於原始申請、重製、註銷申請 且舊印章處理方式 = 保留再檢查管制類別印鑑的唯一屬性是Y
+        if (ApplyScript == "0" || ApplyScript == "1" || ApplyScript == "2") {
+
+
+            //////根據所選印鑑先去r1取回值
+            //var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + 'Control' + '&sealname=' + OldSealTypeText);
+            //// 確保 resultData.data 是一個數組
+            //if (resultData && resultData.Data && resultData.Data.length > 0) {
+            //    var sealNo = resultData.Data[0].SealNo; // 取得 SealNo
+            //    //var keeperVal = resultData.Data[0].Keeper; // 取得 Keeper
+
+            //    //// 檢查 Keeper 是否為 null 或空字串，並設置對應的值
+            //    //var keeperVal = (resultData.Data[0].Keeper !== null && resultData.Data[0].Keeper.trim() !== "")
+            //    //    ? resultData.Data[0].Keeper
+            //    //    : 'NULL';
+
+            //} else {
+            //    //keeperVal = 'NULL'; // 使用預設值
+            //}
+
+
+            var cocodeVal = cocodeVal;
+            var sealType = 'Control';
+            var sealNo = OldSealType;//sealNo;
+            var sealName = OldSealTypeText;
+            //var keeperVal = keeperVal;
+            debugger;
+            //檢查舊印處理-管制類別所選印鑑的唯一
+            var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldSealTypeUseSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo);
+            var sealExclude = resultDataNew.SealExclude;
+            if (sealExclude == "Y") {//是唯一屬性請顯示重複印鑑資訊
+
+                //去撈取 dfx075的SQL將值取回塞入底下明細DuplicateSeal_div
+                var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldSealTypeDetails&cocode=' + cocodeVal + '&queryDesc=' + sealName);
+
+                if (resultdfxData.success && Array.isArray(resultdfxData.data) && resultdfxData.data.length > 0) {
+                    // 取得第一筆資料
+                    var dataItem = resultdfxData.data[0];
+                    /*$("#OldSealUsageF_div").show();*/
+
+                    // 將各欄位的值設置到對應的 HTML 元素
+                    document.getElementById("lblOldAsno_Ex").innerHTML = dataItem.asno;
+                    document.getElementById("lblOldAsDesc_Ex").innerHTML = dataItem.asdesc;
+                    document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
+                    document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;//resultdfxData.data[1].keepuser
+                    document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno; //empno
+                    document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
+                    document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
+
+                    $("#DuplicateSeal_div").show();
+                    updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSealUsageText);//(管制類別,申請原因,舊印處理方式)
+                } else {
+                    /*$("#OldSealUsageF_div").hide();*/
+
+                    $("#DuplicateSeal_div").hide();
+                    document.getElementById("lblOldAsno_Ex").innerHTML = "";
+                    document.getElementById("lblOldAsDesc_Ex").innerHTML = "";
+                    document.getElementById("lblOldMemo_Ex").innerHTML = "";
+                    document.getElementById("lblOldKeepUser_Ex").innerHTML = "";
+                    document.getElementById("lblOldErpEmpno_Ex").innerHTML = "";
+
+
+                }
+
+            }
+
+        }
+
+    }
+
+
 
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -1409,6 +1522,29 @@ function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取�
     var displayText =
         `(印鑑類別：${ApplySealNameText}，申請原因：[${selectedText}])\n` +
         `重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]`;
+
+    // 更新內容
+    lblDuplicateSeal.innerText = displayText;
+}
+
+function updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSealUsageText) {//取得重複印鑑資訊lbl紅字
+    // 取得 lblDuplicateSeal 元素
+    var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
+    if (!lblDuplicateSeal) {
+        console.error("元素 lblDuplicateSeal 不存在！");
+        return;
+    }
+
+    // 確認 ApplySealNameText 和 selectedText 不為 undefined
+    if (OldSealTypeText === undefined || ApplyScriptText === undefined) {
+        //console.warn("參數 ApplySealNameText 或 selectedText 為 undefined，內容不變更。");
+        return;
+    }
+
+    // 組合顯示文字
+    var displayText =
+        `(管制類別：${OldSealTypeText}，申請原因：[${ApplyScriptText}]，舊印章處理方式：[${OldSealUsageText}]。)\n` +
+        `重複印鑑資訊`;
 
     // 更新內容
     lblDuplicateSeal.innerText = displayText;

@@ -94,6 +94,24 @@ public class eForm023 : YZServiceHandler
 
 
     }
+    //取得舊印章處理方式(保留)管制類別所選明細
+    public object GetOldSealTypeDetails(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+        //var keeper = yz.GetString("keeper");
+
+        var result = _frmSrv.GetOldSealTypeDetail(cocode, queryDesc);
+
+        return new
+        {
+            success = true,
+            data = result,
+        };
+
+
+    }
     public void GetOldKeeperTest(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -375,6 +393,23 @@ public class eForm023 : YZServiceHandler
         var keeper = yz.GetString("keeper");
 
         string sealExclude = _frmSrv.GetSealExclude(cocode, sealType, sealNo, sealName, keeper);
+
+        return new
+        {
+            success = true,
+            SealExclude = sealExclude
+        };
+    }
+    public object GetOldSealTypeUseSealExclude(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var sealType = yz.GetString("sealtype");
+        var sealNo = yz.GetString("sealno");
+        //var sealName = yz.GetString("sealname");
+        //var keeper = yz.GetString("keeper");
+
+        string sealExclude = _frmSrv.GetSealExcludeOldSealTypeUse(cocode, sealType, sealNo);
 
         return new
         {
