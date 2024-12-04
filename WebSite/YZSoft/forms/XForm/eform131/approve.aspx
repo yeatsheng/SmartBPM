@@ -70,6 +70,8 @@
         lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
         lblSubsidy.XDataBind = lblSubsidy.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
+        hidSClassDate.XDataBind = hidSClassDate.GetBPMBindingString(masterTable);
+        hidEClassDate.XDataBind = hidEClassDate.GetBPMBindingString(masterTable);
         dtpBackDateFirst.XDataBind = dtpBackDateFirst.GetBPMBindingString(masterTable);
         dtpBackDateSecond.XDataBind = dtpBackDateSecond.GetBPMBindingString(masterTable);
         txtBackPercentageFirst.XDataBind = txtBackPercentageFirst.GetBPMBindingString(masterTable);
@@ -118,8 +120,8 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-   <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
-     <script src="../../scripts/eForm/eform131.js?112133222332323232"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20141204"></script>
+
 </head>
 <body>
     <form runat="server">
@@ -378,8 +380,8 @@
 
                     </div>
 
-                    <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                    <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidSClassDate" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="hidEClassDate" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                      <input type="hidden" id="hidBpStation" runat="server">
 
                     <div class="mt-4">
@@ -434,7 +436,7 @@
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件  
             if (data.success === false) return false;
-            if (agent.StepName.split('-')[0] === 'FINISH') {
+            if (agent.StepName.split('-')[0] === 'Finish') {
                 return FinishHandle(TOPCO.tempData);
             }
         };

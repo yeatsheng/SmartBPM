@@ -67,8 +67,6 @@
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
         dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
-        hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
-        hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
         hidTotalEmpno.XDataBind = hidTotalEmpno.GetBPMBindingString(masterTable);
         txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
@@ -148,8 +146,8 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-       <%-- <script src="../../scripts/eForm/eform131.min.js"></script>--%>
-    <script src="../../scripts/eForm/eform131.js?123332344323323232323232223322423323222322333313"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20141204"></script>
+
 </head>
 <body>
     <form runat="server">
@@ -447,8 +445,7 @@
                          
                     </div>
 
-                      <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                      <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+
 
                     <div class="mt-4">
                     <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>

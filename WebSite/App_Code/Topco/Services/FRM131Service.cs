@@ -102,7 +102,7 @@ public class FRM131Service
                     {
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
                         FormInstID = formData.APP_EFORM_COMMON.FormInstID,
-                        Time = formData.APP_EFORM_COMMON.ApplyDate,
+                        Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         ClassName = formData.FRM131.ClassName,
                         Unit = formData.FRM131.Unit,
                         ClassTime = formData.FRM131.ClassTime,

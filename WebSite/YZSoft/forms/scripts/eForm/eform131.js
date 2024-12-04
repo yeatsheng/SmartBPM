@@ -53,7 +53,6 @@ function approveDoTransaction(data) {
     }
     return true;
 }
-
 function validation(data) {
     var msg = '';
     var frm131 = data['FormData']['FRM131'];
@@ -150,7 +149,6 @@ function validation(data) {
     return true;
 }
 function validationApprove(data, bpStation) {
-    debugger;
     var msg = '';
     var frm131 = data['FormData']['FRM131'];
     $("label[id=lblScoreTitle]").removeClass('font-red');
@@ -165,7 +163,7 @@ function validationApprove(data, bpStation) {
             return false;
         }      
     }   
-    if (bpStation == "FINISH") {
+    if (bpStation == "Finish") {
         if (frm131['BackDateFirst'] == '' || frm131['BackDateFirst'].trim().length == 0
             || frm131['BackDateSecond'] == '' || frm131['BackDateSecond'].trim().length == 0
             || frm131['BackPercentageFirst'] == '' || frm131['BackPercentageFirst'].trim().length == 0
@@ -251,7 +249,7 @@ function ApproveShowUI() {
     $("#lblAttach").text($("#hidFormName input").val());
     $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
     if ($("#hidClassAttribute input").val() == "1") {
-        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute2Value'];
     }
     var SClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].SClassDate);
     var SClassDate = formatInputDate(SClassDateTemp);
@@ -314,14 +312,9 @@ function atcUserTempValueChange(e, row, text) {
         $($this).find('#hiddeptabbv input').val('');
     }
 }
-
-
 function ClassAmtChange(val, str, el) {
     calSubsidy();
 }
-
-
-
 //載入教育訓練申請表相關資料
 function FormIDValueChange(val, e, target) {
 
@@ -473,6 +466,7 @@ function delD1Row(obj) {
     CalNumberOfPeople();//計算受訓總人數TrainAmt
     calSubsidy();
 }
+
 //-----簽核-----//
 //檢核核定學分數
 function ScoreChange(val, str, el) {
