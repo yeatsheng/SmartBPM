@@ -370,6 +370,7 @@ function addD1Row() {
             deptname: $("#hiddeptabbv input").val()
         });
         AddD1Data(User);
+        $("#D1_UI").show();
         CalNumberOfPeople();//計算受訓總人數
         calSubsidy();
     }
@@ -380,6 +381,10 @@ function delD1Row(obj) {
     var index = parseInt($(obj).parent().parent().find('td span').first().html());
     if (isNaN(index)) return;
     grid.deleteBlocks(index - 1, 1);
+    var count = grid.Blocks.length;
+    if (count < 1) {
+        $("#D1_UI").hide();
+    }
     CalNumberOfPeople();//計算受訓總人數
     calSubsidy();
 }

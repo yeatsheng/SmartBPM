@@ -116,8 +116,8 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.js?20241111"></script>
+    <script src="../../scripts/eForm/Numeral.js"></script>
+    <script src="../../scripts/eForm/eform130.min.js?20141204"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -268,7 +268,7 @@
                             </div>
                             <p class="TableText font-red" runat="server" id="lblEmpnoNote"></p>
                             <br />
-                            <div class="w-100">
+                            <div id="D1_UI" class="w-100">
                                  <table id="tableD1" runat="server" class="table table-bordered">
                                      <thead>
                                          <tr class="text-center table-secondary">
