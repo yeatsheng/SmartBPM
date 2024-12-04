@@ -406,6 +406,11 @@ AND eip_cocode = :cocode;
     /// <returns>SealExclude(Y/N)</returns>
     public List<Dictionary<string, string>> GetERPKeeper(string cocode, string queryDesc, string keeper)
     {
+        // 決定使用的連線字串
+        var connString = cocode.Equals("Z", StringComparison.OrdinalIgnoreCase)
+            ? ConnStringEnum.SJDBConnString
+            : ConnStringEnum.TPDBConnString;
+
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
         var sql = string.Format(@"
@@ -417,7 +422,8 @@ AND eip_cocode = :cocode;
 
         var results = new List<Dictionary<string, string>>();
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(connString))
         {
             using (var result = ee.ExecuteReader(sql))
             {
@@ -466,6 +472,11 @@ AND eip_cocode = :cocode;
     {
         //var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
+        // 決定使用的連線字串
+        var connString = cocode.Equals("Z", StringComparison.OrdinalIgnoreCase)
+            ? ConnStringEnum.SJDBConnString
+            : ConnStringEnum.TPDBConnString;
+
         var sql = string.Format(@"
     SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
     FROM dfx075
@@ -475,7 +486,8 @@ AND eip_cocode = :cocode;
 
         var results = new List<Dictionary<string, string>>();
 
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(connString))
         {
             using (var result = ee.ExecuteReader(sql))
             {
@@ -749,6 +761,11 @@ AND eip_cocode = :cocode;
     /// <returns>empnamec</returns>
     public KeeperInfoNo Getdfx075Keepuser(string cocode, string queryDesc)
     {
+        // 決定使用的連線字串
+        var connString = cocode.Equals("Z", StringComparison.OrdinalIgnoreCase)
+            ? ConnStringEnum.SJDBConnString
+            : ConnStringEnum.TPDBConnString;
+
         // 获取 KeeperVal（员工编号）
         //var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
@@ -763,7 +780,8 @@ AND eip_cocode = :cocode;
         }
 
         // 查詢工號
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        //using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(connString))
         {
             var sql = @"SELECT keepuser 
                     FROM dfx075 
