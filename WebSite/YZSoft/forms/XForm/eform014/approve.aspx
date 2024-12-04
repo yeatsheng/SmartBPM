@@ -29,6 +29,11 @@
         var cocode = formData.FRM014.CoCode;
         hfcocode.Value = cocode;
 
+        var ODEmpNo = formData.FRM014.ODEmpNo;
+        hfODEmpNo.Value = ODEmpNo;
+
+        var loginuserEmpmo = LoginUser.UserID;
+        hfloginuserEmpmo.Value = loginuserEmpmo;
         //hfLoginUserCocode.Value = cocode;
         if (cocode == "T" || cocode == "Z")
         {
@@ -104,6 +109,7 @@
 
         #region BPM綁定主表資料欄位
         //hidODEmpNo.XDataBind = hidODEmpNo.GetBPMBindingString(masterTable);
+        txtJobCode.XDataBind = txtJobCode.GetBPMBindingString(masterTable);
         txtYearQty.XDataBind = txtYearQty.GetBPMBindingString(masterTable);
         hidJobType.XDataBind = hidJobType.GetBPMBindingString(masterTable);
         lblJobTypeName.XDataBind = lblJobTypeName.GetBPMBindingString(masterTable);
@@ -181,6 +187,7 @@
         hidDeptNo.XDataBind = hidDeptNo.GetBPMBindingString(masterTable);
         lblExtDutyScript.XDataBind = lblExtDutyScript.GetBPMBindingString(masterTable);
         lblDutyScript.XDataBind = lblDutyScript.GetBPMBindingString(masterTable);
+        hidDutyNo.XDataBind = hidDutyNo.GetBPMBindingString(masterTable);
 
         atcOD.XDataBindText = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpName");
         atcOD.XDataBindValue = atcOD.GetBPMBindingString(tableName: masterTable, colName: "ODEmpNo");
@@ -246,7 +253,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241024001"></script>
+    <script src="../../scripts/eForm/eform014.js?20241129001"></script>
 </head>
 <body>
     <form runat="server">
@@ -296,6 +303,15 @@
 
                         </div>
                     </div>
+                    <div class="row TBborder" id="div_JobCode" style="display: none;">
+                        <div class="col-2 Title bg-gray">	
+                            <%=PageLangs.Get("EForm014_JobCode", "職務代碼")%>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <%--<aspxform:XLabel ID="lblJobCode" runat="server" Text=""></aspxform:XLabel>--%>
+                            <aspxform:XTextBox ID="txtJobCode" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                        </div>
+                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">	
                             <span class="font-red">*</span>
@@ -340,6 +356,7 @@
                          <div class="col-10 ContentB BrText AlignL">
                              <aspxform:XLabel ID="lblDutyScript" runat="server"></aspxform:XLabel>
                          </div>
+                        <aspxform:XTextBox ID="hidDutyNo" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                      </div>
                     <div class="row TBborder">
                          <div class="col-2 Title bg-gray">
@@ -674,6 +691,8 @@
 
             <div>
                 <input type="hidden" id="hfcocode" runat="server">
+                <input type="hidden" id="hfODEmpNo" runat="server">
+                <input type="hidden" id="hfloginuserEmpmo" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
@@ -712,6 +731,11 @@
             //表單載入後事件
             var cocode = $("#hfcocode").val();
             var bpStation = $("#hfBpStation").val();
+            var loginuserEmpmo = $("#hfloginuserEmpmo").val();
+            var ODEmpNo = $("#hfODEmpNo").val();
+
+            
+
             if (cocode == "T" || cocode == "Z") {
                 $("#div_TraitsTZcocode").show();
                 $("#div_AbilityForTZ").show();
@@ -726,23 +750,31 @@
             }
 
             if (bpStation == "C") {
+
                 $("#div_h2").show();
+    
             }
-            
+            debugger;
+            //職務代碼顯示 if (bpStation == "C" || bpStation == "E" || bpStation == "B" || bpStation == "FINISH")
+            if (bpStation == "FINISH" || bpStation == "B" || (loginuserEmpmo == ODEmpNo)) {
+                $("#div_JobCode").show();
+                
+            }
               
         });
         TOPCO.FnAfterPost = function (data) {
             debugger;
 		//送件提交後事件   
-        if (data.success === false) return false;
+            if (data.success === false) return false;
+
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 //sendHR(data);
                 return FinishHandle(TOPCO.tempData);
             }
-            //if (agent.StepName.split('-')[0] === 'A') { //FINISH
-            //    sendHR(data);
-            //}
-
+            if (agent.StepName.split('-')[0] === 'B') {
+                //sendHR(data);
+                return FinishHandle(TOPCO.tempData);
+            }
 
         };
 		TOPCO.FnAfterRecedeApply = function (data) {
