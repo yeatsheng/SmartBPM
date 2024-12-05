@@ -212,11 +212,21 @@ public class FRM131Service
         {
             var sqlParams = new
             {
+                CoCode = formData.cocode,
                 FormId = formData.formid
             };
-            var sql = string.Format(@"SELECT TrainCocode,TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname,TrainAmt
-                                    FROM [TOPCO_BPM].[dbo].[FRM130_D1]
-                                    where FormInstID=@FormId");
+            var sql = string.Format(@"WITH BPM as(
+                                    SELECT TrainCocode,TrainEmpno,TrainEmpname,TrainDeptno,TrainDeptname,TrainAmt,DocSeq FROM TOPCO_BPM.dbo.FRM130_D1 
+                                    WHERE CoCode=@CoCode AND FormInstID=@FormId
+                                    ),
+                                    K2 as(
+                                    SELECT Train_Cocode TrainCocode,Train_Empno TrainEmpno,Train_Empname TrainEmpname,Train_Deptno TrainDeptno,Train_Deptname TrainDeptname,Train_Amt TrainAmt,DocSeq FROM TOPCO_EFORM.dbo.FRM130_D1 
+                                    WHERE CoCode=@CoCode AND FormInstID=@FormId)
+                                    SELECT * FROM BPM
+                                    UNION
+                                    SELECT * FROM K2
+                                    ORDER BY DocSeq
+                                    ");
             dt = ee.ExecuteDataTable(sql, sqlParams);
 
         }
