@@ -19,7 +19,7 @@
         var formData = GetFormData<Form123Data>();
         var masterTable = "FRM123";
         var srv = new FRM123Service(_dbSrv);
-        var cocode = formData.APP_EFORM_COMMON.Cocode;
+        var cocode = formData.FRM123.NewCoCode;
         var bpStation = GetBPstation();
         uceFormHeader.FormName = PageLangs.Get("EFormName_123", "人才推薦獎金單");
         lblRecomAmtTitle.Text = PageLangs.Get("eform123_RecomAmt", "推薦獎金");
