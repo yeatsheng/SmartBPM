@@ -135,28 +135,28 @@
                     </tr>
                     <tr class="text-center">
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_RiskGrade","提醒") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_RiskGrade_Remind","提醒") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_CoCode","全集團") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Remind","全集團") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Level","協理") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Level_Remind","協理") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Procedures","一次性缺失，控制點完全有效") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Procedures_Remind","一次性缺失，控制點完全有效") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Reliability","-") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Reliability_Remind","-") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules","Y") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Rules_Remind","Y") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency","-") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_Efficiency_Remind","-") %>
                         </td>
                         <td class=" align-middle">
-                            <%= PageLangs.Get("eform177_RiskGradeReference_AssetsSafe","-") %>
+                            <%= PageLangs.Get("eform177_RiskGradeReference_AssetsSafe_Remind","-") %>
                         </td>
                     </tr>
                 </tbody>
