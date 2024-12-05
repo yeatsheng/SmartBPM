@@ -702,6 +702,18 @@ AND eip_cocode = :cocode;
     /// <returns>empnamec</returns>
     public KeeperInfo GetERPKeeperNo(string cocode, string queryDesc, string keeper)
     {
+        // 如果 cocode 或 keeper 为 null、空或 "undefined"，直接返回默认值
+        if (string.IsNullOrEmpty(cocode) || string.IsNullOrEmpty(keeper) || cocode == "undefined" || keeper == "undefined")
+        {
+            return new KeeperInfo
+            {
+                EmpName = "参数无效",
+                KeeperVal = string.Empty
+            };
+        }
+
+
+
         // 获取 KeeperVal（员工编号）
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 

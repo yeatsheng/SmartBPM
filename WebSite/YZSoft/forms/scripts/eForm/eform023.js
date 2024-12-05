@@ -178,11 +178,6 @@ function approveDoTransaction(data) {//簽核加上
     var formInstID = frm023.FormInstID;
     var oldSealTakeDate = frm023.OldSealTakeDate;
 
-    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-    // 計算數量
-    var attachmentCount = attachmentItems.length;
-
     var ApplyScriptVal =  frm023.ApplyScript;
     var OldSealUsageVal = frm023.OldSealUsage;
     var OldSealTypeNameVal = frm023.OldSealTypeName;
@@ -192,6 +187,11 @@ function approveDoTransaction(data) {//簽核加上
     //var val66 = frm023.OldSealUsageName;
 
     //塞資料
+    if (oldSealTakeDate !== "" ) {
+        var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
+        TOPCO.setFormValue('FRM023', 'OldSealTakeDate', formattedDate);
+    }
+
     TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
     
@@ -213,13 +213,7 @@ function approveDoTransaction(data) {//簽核加上
         }
     }
     
-    if (bpStation == 'E') {
-        if (attachmentCount < 1) {//附件數量
-            msg += (validateMsg['AttachFilesValue'] + '\n');
-            result = false;
-        }
-    }
-
+    
 
     
     //action為送件則略過集董簽核
@@ -352,6 +346,21 @@ function ValidationApprove(data) {
             }
         }
     }
+
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+   
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
+    if (bpStation == 'F') {
+        if (frm023['ApplyScript'] !== '2') { //申請原因非[註銷申請]需上傳
+            if (attachmentCount < 1) {//附件數量
+                msg += (validateMsg['AttachFilesValue'] + '\n');
+                result = false;
+            }
+        }
+    }
+
 
     if (msg != '') alert(msg);
 
@@ -1068,7 +1077,8 @@ function checkDuplicateSeal() {
         var sealName = selectedText;
         var keeperVal = keeperVal;
         debugger;
-        if (keeperVal != "") {
+        //if (keeperVal != "")
+        if (keeperVal && keeperVal.trim() !== "" && keeperVal !== "undefined" && keeperVal !== "NULL") {
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
             var sealExclude = resultDataNew.SealExclude;
             if (sealExclude == "Y") {//是唯一屬性請顯示重複印鑑資訊
@@ -1155,9 +1165,10 @@ function getKeepUser() {
     var sealType = sealType;
     var sealNo = sealNo;
     var sealName = selectedText;
-    var keeperVal = keeperVal;
+    var keeperVal = keeperVal;//腳色名
 
-    if (keeperVal != "") {
+    //if (keeperVal != "")
+    if (keeperVal && keeperVal.trim() !== "" && keeperVal !== "undefined" && keeperVal !== "NULL") {
         //使用腳色名稱取得保管人工號
         var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeperNo&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
         var keeperuser = resultdfxData.keeperUserName;

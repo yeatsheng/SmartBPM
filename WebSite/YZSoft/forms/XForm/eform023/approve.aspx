@@ -22,7 +22,7 @@
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
-        
+
 
         var formData = GetFormData<Form023Data>();
         //var OldSealUsageVal = formData.FRM023.OldSealUsage;
@@ -37,7 +37,7 @@
         lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
         lblSealDepartmentName.XDataBind = lblSealDepartmentName.GetBPMBindingString(masterTable);
 
-        lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
+        //lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
         lblOldSealUsageName.XDataBind = lblOldSealUsageName.GetBPMBindingString(masterTable);
         hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
 
@@ -92,10 +92,10 @@
         {
             spanOldSealType.Visible = true;
         }
-        if (bpStation == "E") {//E-行政人員，需要上傳印鑑圖檔
+        if (bpStation == "F") {//F-行政人員，需要上傳印鑑圖檔
             uceFormFileUpload.ReadOnly = false;
         }
-        
+
         //dtpOldSealTakeDate.Enabled = true;
         //txtNewASNO.Enabled = true;
         if (bpStation == "J") {
@@ -153,7 +153,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105036"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105047"></script>
 </head>
 <body>
     <form runat="server">
@@ -212,7 +212,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-100">
-                                    <aspxform:XLabel ID="lblOldKeeper" runat="server"></aspxform:XLabel>
+                                    <%--<aspxform:XLabel ID="lblOldKeeper" runat="server"></aspxform:XLabel>--%>
 
                                     <div class="row TBborder" id="OldSealUsageF_div" >
                                 <div class="row TBborder">
@@ -480,8 +480,7 @@
             validateMsg = {
                 dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform023_dtpOldSealTakeDateValue","資產處分日期必填") %>',
                 NewASNOValue: '<%= PageLangs.Get("eform023_NewASNOValue","印鑑資產編號必填") %>',
-            <%--NewASNOValue: '<%= PageLangs.Get("eform023_NewASNOValue","印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時管制印鑑資產編號必填") %>',--%>
-            NewASNOValuelength: '<%= PageLangs.Get("eform023_NewASNOValuelength","編號應大於10碼") %>',
+                NewASNOValuelength: '<%= PageLangs.Get("eform023_NewASNOValuelength","編號應大於10碼") %>',
                 AttachFilesValue: '<%= PageLangs.Get("eform023_AttachFilesValue","需上傳印鑑圖檔") %>',
 
             };
