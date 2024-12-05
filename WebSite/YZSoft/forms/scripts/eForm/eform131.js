@@ -191,8 +191,10 @@ function ApplyShowUI() {
         $('#ddlForm option[formurl="' + $("#hidFormUrl input").val() + '"]').prop('selected', true);
     }
     //訓練屬性
-    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
-    if ($("#hidClassAttribute input").val() == "1") {
+    if ($("#hidClassAttribute input").val() == "0") {
+        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+    }
+    else if ($("#hidClassAttribute input").val() == "1") {
         $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute2Value'];
     }
     //上課日期
@@ -247,8 +249,10 @@ function ApproveShowUI() {
     $("#CaseFinish").hide();
     $("#lblAttach").attr("href", $("#hidFormUrl input").val());
     $("#lblAttach").text($("#hidFormName input").val());
-    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
-    if ($("#hidClassAttribute input").val() == "1") {
+    if ($("#hidClassAttribute input").val() == "0") {
+        $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+    }
+    else if ($("#hidClassAttribute input").val() == "1") {
         $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute2Value'];
     }
     var SClassDateTemp = new Date(agent.FormTablesByName.FRM131.Rows[0].SClassDate);
