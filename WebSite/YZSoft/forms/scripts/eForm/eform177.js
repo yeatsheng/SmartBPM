@@ -223,7 +223,7 @@ function validation(data) {
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($PreventionScheduleDate,'day')) {//預計追蹤預防機制成效日期不可小於簽核日期！
+    } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($PreventionScheduleDate, 'day')) {//預計追蹤預防機制成效日期不可小於簽核日期！
         msg += (validateMsg['lblPreventionScheduleDateTitle2'] + '\n');
         result = false;
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
@@ -327,6 +327,9 @@ function init(type) {
         if ($AudiEmpNo == '') {
             $('#divSecondStage').addClass('d-none');//第二階段
             $('#divThirdStage').addClass('d-none');//第三階段
+        } else if ($AudiEmpNo != '' && agent.urlParams.pid != undefined && agent.urlParams.tid != undefined && TOPCO.RecedeStep != '') {//退件且受查部門之回覆人不為空，顯示
+            $('#divSecondStage').removeClass('d-none');//第二階段
+            $('#divThirdStage').removeClass('d-none');//第三階段
         } else if (['B'].some(value => $('#hidBpStation').val() == value) && $AudiEmpNo != '') {
             $('#SecondStage').removeClass('d-none');
             $('#spanlblAuditReply').removeClass('d-none');
