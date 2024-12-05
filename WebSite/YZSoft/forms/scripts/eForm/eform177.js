@@ -191,7 +191,7 @@ function validation(data) {
         $('#lblRemedyScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (['B'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyScheduleDate)) {//矯正預定完成日不可小於簽核日期！
+    } else if (['B'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($RemedyScheduleDate, 'day')) {//矯正預定完成日不可小於簽核日期！
         msg += (validateMsg['lblRemedyScheduleDateTitle2'] + '\n');
         result = false;
         $('#lblRemedyScheduleDateTitle').addClass('font-red');
@@ -223,7 +223,7 @@ function validation(data) {
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
         if (msg != '') alert(msg);
         return result;
-    } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($PreventionScheduleDate)) {//預計追蹤預防機制成效日期不可小於簽核日期！
+    } else if (['F'].some(value => $('#hidBpStation').val() == value) && moment().isAfter($PreventionScheduleDate,'day')) {//預計追蹤預防機制成效日期不可小於簽核日期！
         msg += (validateMsg['lblPreventionScheduleDateTitle2'] + '\n');
         result = false;
         $('#lblPreventionScheduleDateTitle').addClass('font-red');
