@@ -128,6 +128,15 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', txtK04);
         TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', txtK05);
     }
+
+    //原保管人若為空，送單變更申請原因為[原始申請]，ApplyScript=0，ApplyScriptName=原始申請
+    var OldAsno_ExValue = frm023['OldAsno_Ex'];
+    if (OldAsno_ExValue == "") {
+        TOPCO.setFormValue('FRM023', 'ApplyScript', "0");
+        TOPCO.setFormValue('FRM023', 'ApplyScriptName', "原始申請");
+    }
+
+
     //參考
     //// 用陣列收集 txtK 和 lblOld 值的 ID
     //var txtFields = ['#txtK01 input', '#txtK02 input', '#txtK03 input', '#txtK04 input', '#txtK05 input'];
@@ -175,8 +184,9 @@ function approveDoTransaction(data) {//簽核加上
     var frm023 = data['FormData']['FRM023'];
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
     var cocode = APP_EFORM_COMMON.Cocode;
-    var formInstID = frm023.FormInstID;
+    var formInstID = APP_EFORM_COMMON.FormInstID;
     var oldSealTakeDate = frm023.OldSealTakeDate;
+    var testDate = "20241206";
 
     var ApplyScriptVal =  frm023.ApplyScript;
     var OldSealUsageVal = frm023.OldSealUsage;
@@ -205,15 +215,24 @@ function approveDoTransaction(data) {//簽核加上
 
             }
             if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
-                //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
-                var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + oldSealTakeDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
+                if (oldSealTakeDate !== "") {
+                    var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
+                    //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
+                    var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + formattedDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
 
+                }
+                
 
             }
         }
     }
-    
-    
+    debugger;
+    if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
+        //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
+        var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + testDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
+
+
+    }
 
     
     //action為送件則略過集董簽核
@@ -1415,6 +1434,11 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
     $('#txtK03 input').val(MEMO);
     $('#txtK04 input').val(KEEPUSERNAME);//KEEPUSERNAME
     $('#txtK05 input').val(EMPNAME);
+
+    //選擇先存工號，後續其他變更會自行更新hidOldKeeper
+    $('#hidOldKeeper input').val(KEEPUSER);
+    $('#hidOldErpEmpno input').val(EMPNO);
+
 }
 
 

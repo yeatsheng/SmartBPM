@@ -351,36 +351,34 @@ public class FRM023Service
     /// <param name="cocode">公司別</param>
     /// <param name="OldASNO">資產編號</param>
     /// <param name="OldSealTakeDate">資產處分日期</param>
-    public string UpdateSetAsstatus(string FormInstID, string cocode, string OldASNO,string OldSealTakeDate)
+    public string UpdateSetAsstatus(string FormInstID, string cocode, string OldASNO, string OldSealTakeDate)
     {
-        // 去除 "(管制)" 並修剪輸入字串
-        //string cleanedSealTypeName = OldSealTypeName.Trim().Replace("(管制)", "");
-
         // 建立 SQL 更新語法
         string sql = @"
-        BEGIN
-            UPDATE dfx075
-            SET asstatus  = :1
-            WHERE tak_no = :FormInstID
-              AND takdate = :OldSealTakeDate
-AND asno  = :asno
-AND eip_cocode = :cocode;
-        END;";
+    BEGIN
+        UPDATE dfx075
+        SET tak_no = :tak_no,
+            takdate = :takdate,
+            asstatus = :status
+        WHERE asno = :asno
+          AND eip_cocode = :cocode;
+    END;";
 
         // 使用參數化查詢以避免 SQL Injection
         var parameters = new Dictionary<string, object>
         {
-            { "tak_no", FormInstID },
-            { "takdate", OldSealTakeDate },
-            { "asno", OldASNO },
-            { "cocode", cocode }
+            { "tak_no", FormInstID },          // 新的 tak_no
+            { "takdate", OldSealTakeDate },    // 新的 takdate
+            { "status", 1 },                   // 將 asstatus 設定為 1
+            { "asno", OldASNO },               // 條件中的 asno
+            { "cocode", cocode }               // 條件中的 eip_cocode
         };
 
         try
         {
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
             {
-                // 嘗試執行查詢並假設執行成功
+                // 執行查詢
                 ee.ExecuteDataTable(sql, parameters);
 
                 // 返回成功訊息
@@ -391,9 +389,56 @@ AND eip_cocode = :cocode;
         {
             // 處理異常並返回錯誤訊息
             Console.WriteLine("Error updating dfx075: " + ex.Message);
-            return "";
+            return "更新失敗: {ex.Message}";
         }
     }
+
+
+
+    //    public string UpdateSetAsstatus(string FormInstID, string cocode, string OldASNO,string OldSealTakeDate)
+    //    {
+    //        // 去除 "(管制)" 並修剪輸入字串
+    //        //string cleanedSealTypeName = OldSealTypeName.Trim().Replace("(管制)", "");
+
+    //        // 建立 SQL 更新語法
+    //        string sql = @"
+    //        BEGIN
+    //            UPDATE dfx075
+    //            SET asstatus  = :status
+    //            WHERE tak_no = :FormInstID
+    //              AND takdate = :OldSealTakeDate
+    //AND asno  = :asno
+    //AND eip_cocode = :cocode;
+    //        END;";
+
+    //        // 使用參數化查詢以避免 SQL Injection
+    //        var parameters = new Dictionary<string, object>
+    //        {
+    //            { "status", 1 }, // 將 asstatus 設定為 1
+    //            { "tak_no", FormInstID },
+    //            { "takdate", OldSealTakeDate },
+    //            { "asno", OldASNO },
+    //            { "cocode", cocode }
+    //        };
+
+    //        try
+    //        {
+    //            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+    //            {
+    //                // 嘗試執行查詢並假設執行成功
+    //                ee.ExecuteDataTable(sql, parameters);
+
+    //                // 返回成功訊息
+    //                return "更新成功";
+    //            }
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            // 處理異常並返回錯誤訊息
+    //            Console.WriteLine("Error updating dfx075: " + ex.Message);
+    //            return "";
+    //        }
+    //    }
 
 
 
