@@ -145,6 +145,26 @@ function atcNewEmpOnChange(e, row, text, newcocode, newempno) {
     $('#lblNewDClass span').text(dclass);
     $('#lblNewHireDate span').text(hiredate);
     GetRecomType(cocode, soprole);
+
+    if (cocode === 'A') {
+        $('#divA').show();
+        $('#divJXX').hide();
+        $('#divA01').hide();
+        $('#divH').hide();
+        $('#divJ23').hide();
+    }
+    else {
+        $('#divA').hide();
+        if (cocode === 'J07' || cocode === 'J10' || cocode === 'J17') {
+            $('#divJXX').show();
+        }
+        if (cocode === 'A01' || cocode === 'J18')
+            $('#divA01').show();
+        if (cocode === 'H' || cocode === 'H01')
+            $('#divH').show();
+        if (cocode === 'J23')
+            $('#divJ23').show();
+    }
 }
 function GetHighEducation(empno) {
     var data = TOPCO.ajax('../../Handlers/eForm123.ashx?method=getHighEducation&EmpNo=' + empno);

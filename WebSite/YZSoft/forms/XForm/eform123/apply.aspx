@@ -77,29 +77,6 @@
             hidBpStation.Value = GetBPstation();
         }
 
-        if (cocode.Equals("A"))
-        {
-            divA.Visible = true;
-            divJXX.Visible = false;
-            divA01.Visible = false;
-            divH.Visible = false;
-            divJ23.Visible = false;
-        }
-        else
-        {
-            divA.Visible = false;
-            if (new List<string> { "J07", "J10", "J17" }.Any(x => cocode == x))
-            {
-                divJXX.Visible = true;
-            }
-            if (new List<string> { "A01", "J18" }.Any(x => cocode == x))
-                divA01.Visible = true;
-            if (new List<string> { "H", "H01" }.Any(x => cocode == x))
-                divH.Visible = true;
-            if (new List<string> { "J23" }.Any(x => cocode == x))
-                divJ23.Visible = true;
-        }
-
         atcRecomEmp.DataSource = srv.GetEmp(cocode);
         atcNewEmp.DataSource = srv.GetEmp();
 
@@ -131,7 +108,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform123.min.js?20241127001"></script>
+    <script src="../../scripts/eForm/eform123.min.js?20241205001"></script>
 </head>
 <body>
     <form runat="server">
@@ -282,11 +259,11 @@
                         <div class="col-12">
                             <h2 class="SubTitle"><%=PageLangs.Get("eform123_Desc", "注意事項")%>：
                             </h2>
-                            <div id="divJXX" runat="server" visible="false">
+                            <div id="divJXX">
                                 <p id="pJXXExp1" class="ListText font-red">
                                 </p>
                             </div>
-                            <div id="divA01" runat="server" visible="false">
+                            <div id="divA01">
                                 <p class="ListText font-red">
                                     <%=PageLangs.Get("eform123_A01_Exp1", "1.被推薦人經試用考核通過正式任用，人力資源處申請發予推薦人第一次獎勵金新臺幣壹仟元整。")%>
                                 </p>
@@ -294,7 +271,7 @@
                                     <%=PageLangs.Get("eform123_A01_Exp2", "2.被推薦人經於公司服務滿一年後，人力資源處申請發予推薦人第二次獎勵金新臺幣貳仟元整。")%>
                                 </p>
                             </div>
-                            <div id="divA" runat="server">
+                            <div id="divA">
                                 <p class="ListText font-red">
                                     <%=PageLangs.Get("eform123_A_Exp1", "1.推薦獎金發放額度與時程：")%>
                                 </p>
@@ -354,7 +331,7 @@
                                     <%=PageLangs.Get("eform123_A_Exp2", "2.推薦獎金以被推薦人到職時之職類及職等核計。")%>
                                 </p>
                             </div>
-                            <div id="divJ23" runat="server" visible="false">
+                            <div id="divJ23">
                                 <p class="ListText font-red">
                                     <%=PageLangs.Get("eform123_J23_Exp1", "職類及發放標準")%>
                                 </p>
@@ -420,7 +397,7 @@
                                     </tr>
                                 </table>
                             </div>
-                            <div id="divH" runat="server" visible="false">
+                            <div id="divH">
                                  <p class="ListText font-red">
                                     <%=PageLangs.Get("eform123_A_Exp1", "1.推薦獎金發放額度與時程：")%>
                                 </p>
@@ -529,6 +506,12 @@
 		}
 		
         TOPCO.FnsReady.push(function () {
+            $('#divA').hide();
+            $('#divJXX').hide();
+            $('#divA01').hide();
+            $('#divH').hide();
+            $('#divJ23').hide();
+
             if ($('#hidIsBatchHandler input').val() != 'true')
                 TOPCO.lockRejectForm();
             else if ($('#hidIsBatchHandler input').val() == 'true') {
