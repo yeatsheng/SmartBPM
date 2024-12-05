@@ -117,7 +117,8 @@
 
 
         lblRemedyScheduleDateTitle.Text = PageLangs.Get("eform177_lblRemedyScheduleDateTitle", "矯正預定完成日");
-        lblRemedyScheduleDate.XDataBind = lblRemedyScheduleDate.GetBPMBindingString(masterTable);
+        hidRemedyScheduleDate.XDataBind = hidRemedyScheduleDate.GetBPMBindingString(masterTable);
+        lblRemedyScheduleDateInfo.HiddenExpress = string.Format("javascript('GetFormatDate',{0})", hidRemedyScheduleDate.XDataBind);
 
 
         lblThirdStageTitle.Text = PageLangs.Get("eform177_lblThirdStageTitle", "第三階段：稽核室填寫區塊");
@@ -513,7 +514,8 @@
                                 <aspxform:XLabel ID="lblRemedyScheduleDateTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB p-2">
-                                <aspxform:XLabel ID="lblRemedyScheduleDate" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblRemedyScheduleDateInfo" runat="server"></aspxform:XLabel>
+                                <aspxform:XTextBox ID="hidRemedyScheduleDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
 
