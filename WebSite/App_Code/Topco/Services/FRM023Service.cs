@@ -752,14 +752,14 @@ public class FRM023Service
         {
             return new KeeperInfo
             {
-                EmpName = "参数无效",
+                EmpName = "參數無效",
                 KeeperVal = string.Empty
             };
         }
 
 
 
-        // 获取 KeeperVal（员工编号）
+        // 獲取 KeeperVal（員工編號）
         var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
         // 如果 KeeperVal 为 null 或空，直接返回默认值
@@ -767,7 +767,7 @@ public class FRM023Service
         {
             return new KeeperInfo
             {
-                EmpName = "未找到对应员工",
+                EmpName = "未找到對應員工",
                 KeeperVal = string.Empty
             };
         }
@@ -806,8 +806,8 @@ public class FRM023Service
 
     public class KeeperInfo
     {
-        public string EmpName { get; set; } // 默认值为空字符串
-        public string KeeperVal { get; set; } // 默认值为空字符串
+        public string EmpName { get; set; } // 默認值為空字符串
+        public string KeeperVal { get; set; } // 默認值為空字符串
     }
 
     /// <summary>
@@ -823,15 +823,15 @@ public class FRM023Service
             ? ConnStringEnum.SJDBConnString
             : ConnStringEnum.TPDBConnString;
 
-        // 获取 KeeperVal（员工编号）
+        // 获取 KeeperVal（員工編號）
         //var KeeperVal = _procSrv.GetBPRoleUser(cocode, keeper);
 
-        // 如果 queryDesc 为 null 或空，直接返回默认值
+        // 如果 queryDesc 为 null 或空，直接返回默認值
         if (string.IsNullOrEmpty(queryDesc))
         {
             return new KeeperInfoNo
             {
-                Keepuser = "未找到对应员工",
+                Keepuser = "未找到對應員工",
                 //QueryDesc = string.Empty
             };
         }
@@ -861,7 +861,7 @@ public class FRM023Service
                 // 返回 KeeperVal 和默认 empnamec
                 return new KeeperInfoNo
                 {
-                    Keepuser = "员工姓名未找到",
+                    Keepuser = "員工姓名未找到",
                     //KeeperVal = KeeperVal
                 };
             }

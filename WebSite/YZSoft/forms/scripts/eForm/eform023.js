@@ -226,13 +226,13 @@ function approveDoTransaction(data) {//簽核加上
             }
         }
     }
-    debugger;
-    if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
-        //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
-        var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + testDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
+    //debugger;
+    //if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
+    //    //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
+    //    var resultUpdate = TOPCO.ajax('../../Handlers/eForm023.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + testDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
 
 
-    }
+    //}
 
     
     //action為送件則略過集董簽核
@@ -352,18 +352,21 @@ function ValidationApprove(data) {
 
             }
         }
-        
-        if (frm023['NewASNO'] == '') {
-            msg += (validateMsg['NewASNOValue'] + '\n');
-            result = false;
-
-        }
-        else {
-            if (frm023['NewASNO'].length <= 9) {
-                msg += (validateMsg['NewASNOValuelength'] + '\n');
+        //印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時
+        if (frm023['ApplyScript'] !== '2' && frm023['ApplySealType'] == 'Control') {
+            if (frm023['NewASNO'] == '') {
+                msg += (validateMsg['NewASNOValue'] + '\n');
                 result = false;
+
+            }
+            else {
+                if (frm023['NewASNO'].length <= 9) {
+                    msg += (validateMsg['NewASNOValuelength'] + '\n');
+                    result = false;
+                }
             }
         }
+        
     }
 
     var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
