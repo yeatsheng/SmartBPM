@@ -25,6 +25,8 @@
         var Cocode = LoginUser.CoCode;
         hidCocode.Value = Cocode;
 
+
+
         //ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
         ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
         hidApplySealName.XDataBind = hidApplySealName.GetBPMBindingString(masterTable);
@@ -56,6 +58,14 @@
 
 
         }
+
+        if (Request["tid"] != null) //退件
+        {
+            var formData = GetFormData<Form023Data>();
+            hidCocodeformData.Value = formData.FRM023.CoCode;
+
+        }
+
         //hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", hidApplyScriptName.XDataBind);
 
 
@@ -115,14 +125,14 @@
             ddlSealDepartmentName.SelectedValue = "蘇州";
 
             // 同步隱藏欄位值
-            hidSealDepartment.Text = "蘇州";
+            hidSealDepartment.Text = "5";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else if (LoginUser.CoCode == "M") {
             ddlSealDepartmentName.Items.Clear();
             ddlSealDepartmentName.Items.Add(new ListItem("敏盛", "敏盛"));
             ddlSealDepartmentName.SelectedValue = "敏盛";
-            hidSealDepartment.Text = "敏盛";
+            hidSealDepartment.Text = "6";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else
@@ -182,7 +192,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126041"></script>
+    <script src="../../scripts/eForm/eform023.js?20241126054"></script>
 
 </head>
 <body>
@@ -970,6 +980,7 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
+                <input type="hidden" id="hidCocodeformData" runat="server">
             </div>
             <div Style="display: none">
                 
@@ -993,8 +1004,10 @@
                 //表單載入後事件
                 TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
                 debugger;
+
                 var LoginUserCocode = $("#hidCocode").val();
-                if (LoginUserCocode == "Z") {
+                var CocodeformData = $("#hidCocodeformData").val();
+                if (LoginUserCocode == "Z" || CocodeformData =="Z") {
                     $("#div_DesignRemarkZ").show();
                     $("#div_DesignRemarkA").hide();
                     

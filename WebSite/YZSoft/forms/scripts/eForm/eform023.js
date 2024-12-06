@@ -1,6 +1,7 @@
 ﻿var formId = "FRM023";
 
 $(document).ready(function () {
+    
 
 });
 function applyDoTransaction(data) {
@@ -40,7 +41,6 @@ function applyDoTransaction(data) {
     //    }
     //});
 
-    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
     var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
@@ -85,12 +85,18 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM023', 'Asstatus', "2");
         }
     }
-    
-    //寫入承辦刻印單位的負責人從r2表由部門取得工號(流程使用)    
-    var InChargePersonNoVal = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetInChargePersonNo&DepartmentID=' + frm023['SealDepartment']);
-    if (InChargePersonNoVal.InChargePersonNo != "") {
-        TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
+
+    if (Cocode == "Z" || Cocode == "T" || Cocode == "M") { //R2表沒有蘇州崇岳敏盛負責人
+       
     }
+    else {
+        //寫入承辦刻印單位的負責人從r2表由部門取得工號(流程使用)    
+        var InChargePersonNoVal = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetInChargePersonNo&DepartmentID=' + frm023['SealDepartment']);
+        if (InChargePersonNoVal.InChargePersonNo != "") {
+            TOPCO.setFormValue('FRM023', 'inchargepersonno', InChargePersonNoVal.InChargePersonNo);
+        }
+    }
+    
     //撈取財務長角色(MemberEmpNo)寫入主表CFO欄位(CFO工號/CFO_Keeper姓名)
     var resultCFOEMP = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetMemberEmpNo&cocode=' + cocodeval);
     var CFO = resultCFOEMP.CFO;
@@ -530,9 +536,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         }
 
 
-
-
-
+        debugger;
         ////根據所選印鑑先去r1取回值
         var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
         // 確保 resultData.data 是一個數組
@@ -595,6 +599,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         $("#DuplicateSeal_div").show();
         //開啟就給原始申請
         updateDuplicateInformationlbl(selectedText, "原始申請")
+        getKeepUser();
         checkDuplicateSeal();
     }
     else {
@@ -630,7 +635,6 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
 
 function populateOldKeeperOptions(resultdfxData) {
-    debugger;
     // 確保 resultdfxData 正常取值
     if (resultdfxData && resultdfxData.data && resultdfxData.data.length > 0) {
         //var data = resultdfxData.data;
@@ -680,11 +684,21 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     document.getElementById("ddlSealDepartmentName").disabled = true;
+    if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
         if (sealType == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
+            //// 找到下拉選單 (select 元素) 並設置值
+            //var SealDepartmentElement = document.getElementById('ext-element-21');
+            //SealDepartmentElement.value = '上海、蘇州'; // 這裡設置為其中一個選項，你可以根據需求更改
+            //document.getElementById('ext-element-21').disabled = true;
+            //// 找到隱藏的輸入框 (input 元素) 並設置值
+            //var inputSealDepartmentElement = document.getElementById('ext-element-22');
+            //inputSealDepartmentElement.value = '5';
+
+
 
             // 設置註銷職務於 ddlOldSealUsage (select 元素)
             var selectSealUsage = document.getElementById('ext-element-30');
@@ -715,10 +729,12 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
 
 function ApplyScriptFORMValueChange(val, e, target) {//申請原因
+    debugger;
     var selectedOption = $('#ddlApplySealType select option:selected');
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     document.getElementById("ddlSealDepartmentName").disabled = true;
+    if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
         if (sealType == "Control") {
@@ -755,7 +771,7 @@ function ApplyScriptFORMValueChange(val, e, target) {//申請原因
 
 
 function ApplySealValueChange(val, e, target) {//印鑑類別
-    debugger;
+
     //印鑑類別選擇需重新撈取原保管人
     //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
 
@@ -1000,6 +1016,7 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
         }
         else {//原始申請
+            getKeepUser();
             checkDuplicateSeal();//觸發重複印鑑明細撈取
         }
     }
@@ -1026,8 +1043,6 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
 function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 
-    checkDuplicateSeal();//觸發重複印鑑明細撈取
-
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;
     var selectElement = document.getElementById("ext-element-17");
@@ -1039,9 +1054,11 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
             $("#OldSealUsage_div").show();//舊印章處理方式
 
         }
-        else {
-
+        else {//原始申請
+            getKeepUser();
+            checkDuplicateSeal();//觸發重複印鑑明細撈取
         }
+        
     }
     else if (val === 'NotControl') {
         $("#OldKeeper_div").hide();
@@ -1080,7 +1097,7 @@ function checkDuplicateSeal() {
 
     if (ddlApplyScriptValue == "0" || ddlApplyScriptValue == "1" || ddlApplyScriptValue == "2") {
 
-
+        debugger;
         ////根據所選印鑑先去r1取回值
         var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
         // 確保 resultData.data 是一個數組
@@ -1098,10 +1115,17 @@ function checkDuplicateSeal() {
         var sealNo = sealNo;
         var sealName = selectedText;
         var keeperVal = keeperVal;
-        debugger;
+
         //if (keeperVal != "")
         if (keeperVal && keeperVal.trim() !== "" && keeperVal !== "undefined" && keeperVal !== "NULL") {
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo + '&sealname=' + sealName + '&keeper=' + keeperVal);
+            //debugger;
+            ////1206新增取得保管人，先不明細
+            //var resultdfxDataT = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPKeeper&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
+
+
+
+
             var sealExclude = resultDataNew.SealExclude;
             if (sealExclude == "Y") {//是唯一屬性請顯示重複印鑑資訊
 
@@ -1172,7 +1196,7 @@ function getKeepUser() {
 
 
     }
-
+    debugger;
     //取得r1表保管人腳色名稱
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
     if (resultData && resultData.Data && resultData.Data.length > 0) {
@@ -1346,8 +1370,8 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
         var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
 
         if (ddlApplyScriptValue == "0" || ddlApplyScriptValue == "1" || ddlApplyScriptValue == "2") {
-            
 
+            debugger;
             ////根據所選印鑑先去r1取回值
             var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetFRM023R1Value&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealname=' + selectedText);
             // 確保 resultData.data 是一個數組
@@ -1447,8 +1471,6 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
 
 function ddlOldSealTypeValueChange(val, e, target) {//舊印=>管制類別
 
-    debugger;
-
     //取得舊印章處理方式ddlOldSealUsage
     var selectedOption = $('#ddlOldSealUsage select option:selected');
     var OldSealUsage = selectedOption.val(); // 取得選中的值 (value)
@@ -1493,7 +1515,7 @@ function ddlOldSealTypeValueChange(val, e, target) {//舊印=>管制類別
             var sealNo = OldSealType;//sealNo;
             var sealName = OldSealTypeText;
             //var keeperVal = keeperVal;
-            debugger;
+
             //檢查舊印處理-管制類別所選印鑑的唯一
             var resultDataNew = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldSealTypeUseSealExclude&cocode=' + cocodeVal + '&sealtype=' + sealType + '&sealno=' + sealNo);
             var sealExclude = resultDataNew.SealExclude;
