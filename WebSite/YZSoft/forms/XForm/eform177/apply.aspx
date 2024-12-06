@@ -486,7 +486,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblAuditReplyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-2">
+                            <div class="col-10 ContentB p-2 d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctAuditReply" runat="server" />
                             </div>
                         </div>
@@ -495,7 +495,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-2">
+                            <div class="col-10 ContentB p-2 d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctRemedy" runat="server" />
                             </div>
                         </div>
@@ -504,7 +504,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblPreventionTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-2">
+                            <div class="col-10 ContentB p-2 d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctPrevention" runat="server" />
                             </div>
                         </div>
@@ -544,7 +544,7 @@
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblRemedyCheckExplainTitle" runat="server"></aspxform:XLabel>
                             </div>
-                            <div class="col-10 ContentB p-2">
+                            <div class="col-10 ContentB p-2 d-flex align-items-center">
                                 <uc3:ucHtmlText ID="uctRemedyCheckExplain" runat="server" />
                             </div>
                         </div>
