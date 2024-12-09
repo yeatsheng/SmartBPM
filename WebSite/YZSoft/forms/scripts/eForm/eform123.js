@@ -181,28 +181,37 @@ function GetRecomType(cocode, soprole) {
     var tech = ['002', '007']; //工程主管、技術同仁
     var admin = ['008', '009', '012', '003']; //秘書、幕僚、其他、行政幕僚主管
     if (cocode === 'H' || cocode === 'H01') {
+        $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomType3']));
+        $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
+        $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
         if (business.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomType3']));
+            $('#ddlRecomType select').val('3');
         else if (tech.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
+            $('#ddlRecomType select').val('4');
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
+            $('#ddlRecomType select').val('6');
     }
     else if (cocode === 'J23') {
+        $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
+        $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
         if (tech.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomType4']));
+            $('#ddlRecomType select').val('4');
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
+            $('#ddlRecomType select').val('6');
     }
     else {
+        $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomTypeA3']));
+        $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomTypeA4']));
+        $('#ddlRecomType select').append($('<option>').val('5').text(validateMsg['RecomTypeA5']));
+        $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
         if (business.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('3').text(validateMsg['RecomTypeA3']));
+            $('#ddlRecomType select').val('3');
         else if (soprole === '002')
-            $('#ddlRecomType select').append($('<option>').val('4').text(validateMsg['RecomTypeA4']));
+            $('#ddlRecomType select').val('4');
         else if (soprole === '007')
-            $('#ddlRecomType select').append($('<option>').val('5').text(validateMsg['RecomTypeA5']));
+            $('#ddlRecomType select').val('5');
         else if (admin.includes(soprole))
-            $('#ddlRecomType select').append($('<option>').val('6').text(validateMsg['RecomType6']));
+            $('#ddlRecomType select').val('6');
     }
 }
 function showAmt(val, str, el) {

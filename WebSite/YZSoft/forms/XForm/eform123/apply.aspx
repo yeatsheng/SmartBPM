@@ -25,7 +25,6 @@
             if(formData.APP_EFORM_COMMON.IsBatchHandler == true)
             {
                 hidIsBatchHandler.Text = "true";
-                uceFormApply.HasSave = true;
                 uceFormApply.HasApprove = false;
             }
             cocode = formData.APP_EFORM_COMMON.Cocode;
