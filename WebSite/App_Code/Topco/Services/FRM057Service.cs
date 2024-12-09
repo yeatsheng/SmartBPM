@@ -170,7 +170,7 @@ order by a.cocode, a.empno, a.xlevel";
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = @"select * from dmb002 where cocode = :cocode and empno = :empno and status = 'N' and memo2 = '績效主管評分表(高階)'";
+            var sql = @"select * from dmb002 where cocode = :cocode and empno = :empno and status = 'N' and form_role is not null ";
             var sqlParams = new
             {
                 cocode = cocode,

@@ -17,6 +17,7 @@
     private string helf;
     private string cocode;
     private string empno;
+    private string formrole;
     protected void Page_Load(object sender, EventArgs e)
     {
         var srv = new FRM057Service(_dbSrv);
@@ -46,6 +47,7 @@
         helf = Request["Helf"] ?? "";
         cocode = Request["previewcocode"] ?? "";
         empno = Request["previewempno"] ?? "";
+        formrole = Request["previewformrole"] ?? "";
 
         var infoHR = srv.GetDirectLeaderInfo(cocode, empno).FirstOrDefault();
 
@@ -97,7 +99,7 @@
             dtD1.Rows.Add(dr);
         }
 
-        System.Data.DataTable dtD2 = srv.GetScoringItems(year, helf, "High_01");
+        System.Data.DataTable dtD2 = srv.GetScoringItems(year, helf, formrole);
 
         if (srv.IsHighRole(cocode, empno))
         {
