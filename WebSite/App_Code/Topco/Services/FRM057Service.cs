@@ -116,11 +116,11 @@ order by a.cocode, a.empno, a.xlevel";
             DutyScript = s.dutyscript
         }).ToList();
     }
-    public IEnumerable<FRM057_D2> GetFRM057_D2s(string cocode, string empno, string obj_year, string obj_ver)
+    public IEnumerable<FRM057_D2> GetFRM057_D2s(string cocode, string empno, string obj_year, string obj_ver, string formrole)
     {
         var groupfoodchn = GetGroupfoodchn_Extra(cocode, empno, obj_year, obj_ver);
         var skippedManager = GetFRM057_R1s("SkippedSupervisor");
-        var scoringItems = GetFRM057_R2(obj_year, obj_ver, "High_01");
+        var scoringItems = GetFRM057_R2(obj_year, obj_ver, formrole);
         var d2s = new List<FRM057_D2>();
         foreach (var supervisor in groupfoodchn.Where(w => !skippedManager.Select(s => s.empno).Contains(w.suvisor)))
         {
