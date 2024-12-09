@@ -203,7 +203,7 @@
             dtItemScores.Columns.Add("Doc_seq");
             dtItemScores.Columns.Add("Item_signuser");
             dtItemScores.Columns.Add("Item_score");
-            var d2s = srv.GetFRM057_D2s(cocode, empno, year, helf);
+            var d2s = srv.GetFRM057_D2s(cocode, empno, year, helf, formrole);
             foreach (var item in d2s.Where(w => w.Item_no == itemNo).OrderBy(o => o.Doc_seq))
             {
                 System.Data.DataRow dr = dtItemScores.NewRow();
