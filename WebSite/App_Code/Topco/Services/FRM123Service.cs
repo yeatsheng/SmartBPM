@@ -107,10 +107,10 @@ public class FRM123Service
     {
         var respContent = string.Empty;
         var listInputDataH = new List<AddSalaryVarItemModel>();
-        var addSalaryVarItem = new AddSalaryVarItemModel { pCocode = cocode.PadRight(3, 'X'), pEmpCode = empno, pYM = applydate, pDoc_type = "ODMES123", pDoc_no = forminstid, pKeyValue = amt };
+        var addSalaryVarItem = new AddSalaryVarItemModel { pCocode = cocode.PadRight(3, 'X'), pEmpCode = empno, pYM = applydate, pDoc_type = "BPM123", pDoc_no = forminstid, pKeyValue = amt };
         listInputDataH.Add(addSalaryVarItem);
         var listInputDataA = new List<AddSalaryDSB021>();
-        var addSalaryDSB021 = new AddSalaryDSB021 { pCocode = cocode, pEmpCode = empno, pEmpDept = applydeptno, pYM = applydate, pDoc_type = "ODMES123", pDoc_no = forminstid, pKeyValue = amt };
+        var addSalaryDSB021 = new AddSalaryDSB021 { pCocode = cocode, pEmpCode = empno, pEmpDept = applydeptno, pYM = applydate, pDoc_type = "BPM123", pDoc_no = forminstid, pKeyValue = amt };
         listInputDataA.Add(addSalaryDSB021);
         var hRMWebService = new HRMWebService();
         var result = new List<string> { "H", "H01", "J23" }.Any(x => cocode == x) ? hRMWebService.AddSalaryVarItem(listInputDataH, out respContent) : hRMWebService.AddSalaryDSB021(listInputDataA, out respContent);
