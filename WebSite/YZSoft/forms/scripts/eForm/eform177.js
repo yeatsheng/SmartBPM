@@ -303,9 +303,14 @@ function init(type) {
         }
 
     }
-
+    var isFromBackEnd = window.parent.location.href.indexOf('.aspx') < 0
     //UI 起單、簽核都適用
     if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00020') {
+        $('#trCycleType').removeClass('d-none');//循環別
+        $('#trOpMethod').removeClass('d-none');//作業別
+        $('#trRiskGrade').removeClass('d-none');//風險等級
+        $('#trRiskType').removeClass('d-none');//風險類型
+    } else if (isFromBackEnd) {
         $('#trCycleType').removeClass('d-none');//循環別
         $('#trOpMethod').removeClass('d-none');//作業別
         $('#trRiskGrade').removeClass('d-none');//風險等級
