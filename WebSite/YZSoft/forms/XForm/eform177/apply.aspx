@@ -644,11 +644,11 @@
                 initCheckBox();
                 TOPCO.lockRejectForm();//須放在最後避免被解鎖
 
-                $('#atcAuditCoCodeInfo  input').blur(function () {
+                $('#atcAuditCoCodeInfo  input').on('change', function () {
                     if ($('#atcAuditCoCodeInfo input').val() == '') {
-                        initAutoCompleteSource('');
                         $('#atcAuditDeptNoInfo input').val('');
                         $('#atcAuditEmpNoInfo input').val('');
+                        initAutoCompleteSource('');
                         return false;
                     }
                 });
