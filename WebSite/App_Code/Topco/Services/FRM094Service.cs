@@ -58,12 +58,15 @@ public class FRM094Service
     public string GetAllUsersInStationA(Form094Data formData)
     {
         var bpChainId = "supers-1";
+        var supers0NO6 = "00006";
         var gotoCList = new List<string>
         {
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
             _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
-            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman")
-        };
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"),
+            supers0NO6
+
+    };
 
         ////表單公司別非敏盛且公告種類為例行性公告或簽呈類公告簽核至協理(supers-5)
         //if (formData.APP_EFORM_COMMON.Cocode != "M"
@@ -105,6 +108,7 @@ public class FRM094Service
         int? EIPAnnounceDeptValue = formData.FRM094.EIPAnnounceDeptValue;
         var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        //var supers0NO6 = "00006";
 
         var isCross = IsCrossCo(formData);
 
@@ -123,13 +127,20 @@ public class FRM094Service
         // 動態取得 CEO 的工號
         string ceoUserId = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
         int ceoIndex = nextUser.IndexOf(ceoUserId);
-        if (ceoIndex > 0)
+        if (ceoIndex > 0)//大於 0，表示 ceoUserId 存在於 nextUser，且不是在第一個位置。
         {
             nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
         }
-        else
+        else if (ceoIndex == 0)
+        { //返回值等於 0，表示 ceoUserId 是 nextUser 的開頭。
+            nextUser = nextUser.Substring(ceoIndex); // 保留全部取得後从 CEO 工號开始的部分
+        }
+        else //小於 0，表示 nextUser 不包含 ceoUserId。
         {
-            nextUser = string.Join(";", signUsers);//預設
+            //nextUser = string.Join(";", signUsers);//預設
+            // 合併 signUsers 和 nextUser，並去重
+            var combinedUsers = signUsers.Concat(nextUser.Split(';')).Distinct();
+            nextUser = string.Join(";", combinedUsers);
         }
 
         if (isCross)  // 跨公司公告
@@ -217,8 +228,27 @@ public class FRM094Service
         if (!string.Equals(ceo, groupChairman) && nextUser.Contains(ceo))
         {
             orderedUsers.Add(ceo);
+
+            //// 如果 CEO 的值為 "00103"，將 supers0NO6 排在其後
+            //if (ceo == "00103")
+            //{
+            //    //orderedUsers.Add(supers0NO6);
+            //}
         }
-        if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        if (nextUser.Contains(supers0NO6))
+        {
+            // 如果 CEO 是 "00103"，將 supers0NO6 緊跟在其後
+            if (ceo == "00103" && orderedUsers.Contains(ceo))
+            {
+                orderedUsers.Add(supers0NO6);
+            }
+            else if (!orderedUsers.Contains(supers0NO6)) // 防止重複添加
+            {
+                orderedUsers.Add(supers0NO6);
+            }
+        }
+        //if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
+        
         //if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
         // 如果 chairman 和 groupChairman 相等，就不加入 chairman
         if (!string.Equals(chairman, groupChairman) && nextUser.Contains(chairman))
@@ -231,9 +261,30 @@ public class FRM094Service
         var remainingUsers = nextUser.Split(';').Where(u => !orderedUsers.Contains(u)).ToList();
         orderedUsers.AddRange(remainingUsers);
 
-        nextUser = string.Join(";", orderedUsers);
+
+        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
+        orderedUsers = orderedUsers.OrderBy(x =>
+        {
+            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == ceo) return 1;
+            if (x == supers0NO6) return 3;
+            //if (x == chairmanBranch) return 4;
+            if (x == chairman) return 4;
+            return 2; // 其他成員
+
+        }).ToList();
+        // 再次確認 groupChairman 在最後
+        if (orderedUsers.Contains(groupChairman))
+        {
+            orderedUsers.Remove(groupChairman);
+            orderedUsers.Add(groupChairman);
+        }
 
 
+
+        //nextUser = string.Join(";", orderedUsers);
+        // 過濾掉重複值
+        nextUser = string.Join(";", orderedUsers.Distinct());
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
 
         return nextUser;
