@@ -292,7 +292,7 @@
                         </div>
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm217_ApplyReason", "刻印內容")%>
+                                 ■<%=PageLangs.Get("EForm023_SealContent", "刻印內容")%>
                             </div> 
                         </div>
                         <div class="row TBborder " runat="server">
@@ -302,7 +302,7 @@
                         </div>
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm217_remark", "刻印格式說明")%>
+                                 ■<%=PageLangs.Get("EForm023_Description", "刻印格式說明")%>
                             </div> 
                         </div>
                         <div class="row TBborder " runat="server">
@@ -324,7 +324,7 @@
                                 </h2>                        
                             </div>
                         <div class="not007" id="DesignRemark1" >
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "原印鑑註銷：")%>
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption2", "原印鑑註銷：")%>
                 <%--                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" >
                                     <asp:ListItem Value="1" id="rblAsstatus_1" type="radio" name="AsstatusOptions" Text="尚未註銷" checked="checked"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblAsstatus_2" type="radio" name="AsstatusOptions" Text="已註銷"></asp:ListItem>
@@ -356,7 +356,7 @@
                                 <tr>
                                     <td style="width: 197px; height: 21px" align="center">
                                         <asp:Label ID="lblSign4_Title" runat="server"  Font-Underline="False"
-                                            Text=""/><%=PageLangs.Get("EForm217_remark", "保管人簽名")%></td>
+                                            Text=""/><%=PageLangs.Get("EForm023_Sign4_Name", "保管人簽名")%></td>
                                 </tr>
                                 <tr>
                                     <td style="width: 197px; height: 18px">
@@ -378,13 +378,13 @@
                             &nbsp;<%=PageLangs.Get("EForm023_caption_12", "(2)由工地以零用金自行刻印者，需將完成簽核流程的表單附於零用金報支單後，以供核對。")%>
                         </p>
                             <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_2", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
+                            <%=PageLangs.Get("EForm023_caption_2", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
                         </p>
                             <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_3", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
+                            <%=PageLangs.Get("EForm023_caption_3", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
                         </p>
                             <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_caption_4", "4、如欲購買現成(毋需刻製)便章，請使用「文具用品請購單」。")%>
+                            <%=PageLangs.Get("EForm023_caption_4", "4、如欲購買現成(毋需刻製)便章，請使用「文具用品請購單」。")%>
                         </p>
                         
                     </div>
@@ -394,13 +394,13 @@
                         </h2>
 
                         <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_captionZ_2", "1、驗收與請款： 表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
+                            <%=PageLangs.Get("EForm023_captionZ_2", "1、驗收與請款： 表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
                         </p>
                             <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_captionZ_3", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
+                            <%=PageLangs.Get("EForm023_captionZ_3", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
                         </p>
                             <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm112_captionZ_4", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
+                            <%=PageLangs.Get("EForm023_captionZ_4", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
                         </p>
                         
                     </div>
