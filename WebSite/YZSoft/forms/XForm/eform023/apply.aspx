@@ -172,8 +172,35 @@
     /// </summary>
     private void InitializeLang()
     {
+        //foreach (ListItem listItem in ddlApplySealType.Items)
+        //{
+        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
+        //}
+
+        //foreach (ListItem listItem in ddlApplySealType.Items)
+        //{
+        //    // 使用 SealType 作為選項值
+        //    string sealTypeValue = listItem.Value;
+
+        //    // 使用多國語系翻譯的文字作為選項顯示
+        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
+
+        //    //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
+        //}
 
 
+        foreach (ListItem listItem in ddlApplyScript.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplyScript_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlSealDepartmentName.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm023_SealDepartmentName_{0}", listItem.Value), listItem.Text);
+        }
+        foreach (ListItem listItem in ddlOldSealUsage.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm023_OldSealUsage_{0}", listItem.Value), listItem.Text);
+        }
 
     }
 
