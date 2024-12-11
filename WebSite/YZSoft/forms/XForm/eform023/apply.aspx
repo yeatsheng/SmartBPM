@@ -204,7 +204,7 @@
 
         lblShowSealTypeTableTitle.Text = PageLangs.Get("EForm023_lblShowSealTypeTableTitle", "＊印鑑類別選擇說明(顯示於下方)");
         lblShowKeeperTableTitle.Text = PageLangs.Get("EForm023_lblShowKeeperTableTitle", "＊印鑑保管人參考表");
-
+        lblTableTitle.Text = PageLangs.Get("EForm023_lblTableTitle", "印鑑類別選擇說明");
     }
 
 
@@ -394,7 +394,7 @@
                     <table id="tbSealType" runat="server" style="display: none;">
                         <tr>
                             <td align="center" colspan="2" style="height: 24px">
-                                <strong><span style="font-size: 14pt; color: #000099">印鑑類別選擇說明</span></strong></td>
+                                <strong><span style="font-size: 14pt; color: #000099"><aspxform:XLabel ID="lblTableTitle" runat="server"></aspxform:XLabel></span></strong></td>
                         </tr>
                         <tr style="background-color: #f1f1f1;">
                             <td class="text-left" style="height: 24px">

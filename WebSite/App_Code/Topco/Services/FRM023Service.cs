@@ -1248,7 +1248,7 @@ SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             var sql = string.Format(@"
-                                select * from FRM023_R1 where CoCode = '{0}' order by  sealNo
+                                select SealType, SealNo, SealName from FRM023_R1 where CoCode = '{0}' order by  sealNo
         ", cocode);
 
             return ee.ExecuteDataTable(sql);
