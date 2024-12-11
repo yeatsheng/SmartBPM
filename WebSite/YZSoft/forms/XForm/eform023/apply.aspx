@@ -177,16 +177,16 @@
         //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
         //}
 
-        //foreach (ListItem listItem in ddlApplySealType.Items)
-        //{
-        //    // 使用 SealType 作為選項值
-        //    string sealTypeValue = listItem.Value;
+        foreach (ListItem listItem in ddlApplySealType.Items)
+        {
+            // 使用 SealType 作為選項值
+            string sealTypeValue = listItem.Value;
 
-        //    // 使用多國語系翻譯的文字作為選項顯示
-        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
+            // 使用多國語系翻譯的文字作為選項顯示
+            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
 
-        //    //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
-        //}
+            //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
+        }
 
 
         foreach (ListItem listItem in ddlApplyScript.Items)
@@ -201,6 +201,9 @@
         {
             listItem.Text = PageLangs.Get(string.Format("EForm023_OldSealUsage_{0}", listItem.Value), listItem.Text);
         }
+
+        lblShowSealTypeTableTitle.Text = PageLangs.Get("EForm023_lblShowSealTypeTableTitle", "＊印鑑類別選擇說明(顯示於下方)");
+        lblShowKeeperTableTitle.Text = PageLangs.Get("EForm023_lblShowKeeperTableTitle", "＊印鑑保管人參考表");
 
     }
 
@@ -245,7 +248,7 @@
                                         <aspxform:XTextBox ID="hidApplySealName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                                 <div class=" w-50"> 
-                                    <a href="javascript:void(0);" onclick="ShowSealTypeTable()">＊印鑑類別選擇說明(顯示於下方)</a>
+                                    <a href="javascript:void(0);" onclick="ShowSealTypeTable()" style="text-decoration: underline;"><aspxform:XLabel ID="lblShowSealTypeTableTitle" runat="server" ></aspxform:XLabel></a>
                                 </div>
                                 
                             </div>
@@ -276,9 +279,16 @@
                                     <cc1:AutoComplete ID="atcKeeper" TextField="empnamec" ValueField="empno" runat="server" SearchField="empno,empnamec" >
                             </cc1:AutoComplete>
                                     </div>
-                                <div class=" w-50">     
-                                    <a href="javascript:void(0);" onclick="ShowKeeperTable()">＊印鑑保管人參考表</a>
-                                    </div>
+                            <div class="w-50">     
+                                <a href="javascript:void(0);" onclick="ShowKeeperTable()" style="text-decoration: underline;">
+                                    <aspxform:XLabel ID="lblShowKeeperTableTitle" runat="server"></aspxform:XLabel>
+                                </a>
+                            </div>
+
+
+                                <%--<div class=" w-50">     
+                                    <a href="javascript:void(0);" onclick="ShowKeeperTable()" style="text-decoration: underline;"><aspxform:XLabel ID="lblShowKeeperTableTitle" runat="server" ></aspxform:XLabel></a>
+                                    </div>--%>
                             </div>
                             
                         </div>
