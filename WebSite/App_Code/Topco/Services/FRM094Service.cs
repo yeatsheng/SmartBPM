@@ -785,7 +785,8 @@ public class FRM094Service
         }
         if (cocode.StartsWith("Z") || cocode == "T02" || cocode == "G04")
         {
-            sql = "SELECT COCODE,COABBV FROM DCD001$MASTER WHERE COCODE='T02' OR COCODE='Z' OR COCODE='G04'";
+            sql = "SELECT COCODE, COABBV FROM DCD001$MASTER WHERE COCODE = 'T02' OR COCODE = 'G04' OR COCODE LIKE '%Z%'";
+            
         }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
