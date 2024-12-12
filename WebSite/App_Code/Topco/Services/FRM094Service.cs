@@ -775,7 +775,7 @@ public class FRM094Service
         object sqlParams = null;
 
         //電腦程式需求單(J23-031.22.3)：表單公司別為J23(光宇工程)，發單，EIP公告公司別預設光宇工程，資料來源
-        if (cocode == "J23" || cocode == "ZXX" || cocode == "Z" || cocode == "T02" || cocode == "G04")
+        if (cocode == "J23")
         {
             sql = "SELECT COCODE,COABBV FROM DCD001$MASTER WHERE COCODE=:COCODE";
             sqlParams = new
@@ -783,7 +783,10 @@ public class FRM094Service
                 COCODE = cocode
             };
         }
-
+        if (cocode == "ZXX" || cocode == "Z" || cocode == "T02" || cocode == "G04")
+        {
+            sql = "SELECT COCODE,COABBV FROM DCD001$MASTER WHERE COCODE='T02' OR COCODE='Z' OR COCODE='G04'";
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             return ee.ExecuteDataTable(sql, sqlParams);
