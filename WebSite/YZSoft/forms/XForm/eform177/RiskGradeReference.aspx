@@ -19,11 +19,11 @@
         <div>
             <table class="table table-bordered">
                 <thead>
-                    <tr class="text-center" style="background-color:#C2FFC2">
+                    <tr class="text-center" style="background-color: #C2FFC2">
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_RiskGrade","風險等級") %>
                         </td>
-                       <td class=" align-middle">
+                        <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_CoCode","公司別") %>
                         </td>
                         <td class=" align-middle">
@@ -77,7 +77,7 @@
                         <td class=" align-middle" rowspan="2">
                             <%= PageLangs.Get("eform177_RiskGradeReference_RiskGrade_Middle1","中") %>
                         </td>
-                        <td class=" align-middle" style="color:blue">
+                        <td class=" align-middle" style="color: blue">
                             <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Middle1","非安永生活/生技") %>
                         </td>
                         <td class=" align-middle">
@@ -100,12 +100,12 @@
                         </td>
                     </tr>
                     <tr class="text-center">
-                        <td class=" align-middle"style="color:blue">
+                        <td class=" align-middle" style="color: blue">
                             <%= PageLangs.Get("eform177_RiskGradeReference_CoCode_Middle2","安永生活/生技") %>
                         </td>
                         <td class=" align-middle">
                             <%= PageLangs.Get("eform177_RiskGradeReference_Level_Middle2","總經理") %>
-                        </td> 
+                        </td>
                     </tr>
                     <tr class="text-center">
                         <td class=" align-middle">
