@@ -1580,8 +1580,13 @@ function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取�
 
     // 組合顯示文字
     var displayText =
-        `(印鑑類別：${ApplySealNameText}，申請原因：[${selectedText}])\n` +
-        `重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]`;
+        `${valMsg['lblplayText1']}${ApplySealNameText}${valMsg['lblplayText2']}[${selectedText}]\n` +
+        `${valMsg['lblplayText3']}`;
+
+    //var displayText =
+    //    `(印鑑類別：${ApplySealNameText}，申請原因：[${selectedText}])\n` +
+    //    `重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]`;
+
 
     // 更新內容
     lblDuplicateSeal.innerText = displayText;
@@ -1603,8 +1608,12 @@ function updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSe
 
     // 組合顯示文字
     var displayText =
-        `(管制類別：${OldSealTypeText}，申請原因：[${ApplyScriptText}]，舊印章處理方式：[${OldSealUsageText}]。)\n` +
-        `重複印鑑資訊`;
+        `${valMsg['lblplayText1']}${OldSealTypeText}${valMsg['lblplayText2']}[${ApplyScriptText}]\n` +
+        `${valMsg['lblplayText4']}[${OldSealUsageText}]`;
+
+    //var displayText =
+    //    `(管制類別：${OldSealTypeText}，申請原因：[${ApplyScriptText}]，舊印章處理方式：[${OldSealUsageText}]。)\n` +
+    //    `重複印鑑資訊`;
 
     // 更新內容
     lblDuplicateSeal.innerText = displayText;

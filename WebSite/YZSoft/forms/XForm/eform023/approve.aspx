@@ -490,7 +490,12 @@
                 no: '<%= PageLangs.Get("eform023_no", "否")%>',
 
             };
-
+      <%--      valMsg = {
+                lblplayText1: '<%= PageLangs.Get("eform023_lblplayText1", "(印鑑類別：")%>',
+                lblplayText2: '<%= PageLangs.Get("eform023_lblplayText2", "，申請原因：")%>',
+                lblplayText3: '<%= PageLangs.Get("eform023_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
+                lblplayText4: '<%= PageLangs.Get("eform023_lblplayText4", "，舊印章處理方式：")%>',
+            };--%>
         </script>
     </form>
     
