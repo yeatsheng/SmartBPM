@@ -773,14 +773,22 @@ function ApplyScriptFORMValueChange(val, e, target) {//申請原因
 function ApplySealValueChange(val, e, target) {//印鑑類別
 
     //印鑑類別選擇需重新撈取原保管人
-    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨   
+    //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨
 
     //印鑑類別非管制章(SealType!=Control)時，隱藏原保管人、舊印章處理方式欄位
     //印鑑類別空白，清空保管人，承辦刻印單位可供選擇
 
     //checkDuplicateSeal();//觸發重複印鑑明細撈取
-    
-    
+
+    debugger;
+    // 選中的選項
+    var selectedOption = $(target).parent().find('select option:selected');
+
+    // 取得 SealName 和 SealNo
+    var sealName = selectedOption.text(); // SealName 是選項的文字
+    var sealNo = selectedOption.data('sealno'); // SealNo 是自訂屬性
+
+
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;

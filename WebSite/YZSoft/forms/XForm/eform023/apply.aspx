@@ -110,8 +110,26 @@
     }
     private void Bind(FRM023Service srv)
     {
-        ddlApplySealType.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        //ddlApplySealType.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
+        //ddlApplySealType.DataBind();
+
+        var data = srv.GetR1TYPE(LoginUser.CoCode);
+        ddlApplySealType.DataSource = data;
+        ddlApplySealType.DataTextField = "SealName";
+        ddlApplySealType.DataValueField = "SealType"; // 保留 SealType 作為 Value
         ddlApplySealType.DataBind();
+
+        for (int i = 0; i < data.Rows.Count; i++)
+        {
+            string sealNo = data.Rows[i]["SealNo"].ToString();
+            ddlApplySealType.Items[i].Attributes.Add("data-sealno", sealNo); // 添加 SealNo 作為自訂屬性
+        }
+
+        foreach (ListItem listItem in ddlApplySealType.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
+        }
+
         //承辦刻印單位
         ddlSealDepartmentName.DataSource = srv.GetR12YPE();
         ddlSealDepartmentName.DataBind();
@@ -172,21 +190,21 @@
     /// </summary>
     private void InitializeLang()
     {
-        //foreach (ListItem listItem in ddlApplySealType.Items)
-        //{
-        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
-        //}
-
         foreach (ListItem listItem in ddlApplySealType.Items)
         {
-            // 使用 SealType 作為選項值
-            string sealTypeValue = listItem.Value;
-
-            // 使用多國語系翻譯的文字作為選項顯示
-            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
-
-            //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
+            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
         }
+
+        //foreach (ListItem listItem in ddlApplySealType.Items)
+        //{
+        //    // 使用 SealType 作為選項值
+        //    string sealTypeValue = listItem.Value;
+
+        //    // 使用多國語系翻譯的文字作為選項顯示
+        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
+
+        //    //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
+        //}
 
 
         foreach (ListItem listItem in ddlApplyScript.Items)
@@ -222,7 +240,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126057"></script>
+    <script src="../../scripts/eForm/eform023.js?20241126060"></script>
 
 </head>
 <body>
