@@ -783,7 +783,7 @@ public class FRM094Service
                 COCODE = cocode
             };
         }
-        if (cocode == "ZXX" || cocode == "Z" || cocode == "T02" || cocode == "G04")
+        if (cocode.StartsWith("Z") || cocode == "T02" || cocode == "G04")
         {
             sql = "SELECT COCODE,COABBV FROM DCD001$MASTER WHERE COCODE='T02' OR COCODE='Z' OR COCODE='G04'";
         }
