@@ -780,21 +780,6 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
     //checkDuplicateSeal();//觸發重複印鑑明細撈取
 
-    debugger;
-    var sealType = val; // SealType
-    $.ajax({
-        url: '/Handlers/GetSealNameByType.ashx',
-        type: 'GET',
-        data: { sealType: sealType },
-        success: function (response) {
-            $(target).find('input').val(response.SealName);
-        },
-        error: function () {
-            console.error('Failed to fetch SealName.');
-        }
-    });
-
-
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;
