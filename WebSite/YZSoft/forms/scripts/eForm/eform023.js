@@ -781,12 +781,18 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //checkDuplicateSeal();//觸發重複印鑑明細撈取
 
     debugger;
-    // 選中的選項
-    var selectedOption = $(target).parent().find('select option:selected');
-
-    // 取得 SealName 和 SealNo
-    var sealName = selectedOption.text(); // SealName 是選項的文字
-    var sealNo = selectedOption.data('sealno'); // SealNo 是自訂屬性
+    var sealType = val; // SealType
+    $.ajax({
+        url: '/Handlers/GetSealNameByType.ashx',
+        type: 'GET',
+        data: { sealType: sealType },
+        success: function (response) {
+            $(target).find('input').val(response.SealName);
+        },
+        error: function () {
+            console.error('Failed to fetch SealName.');
+        }
+    });
 
 
     var cocodeVal = YZSoft.LoginUser.CoCode;

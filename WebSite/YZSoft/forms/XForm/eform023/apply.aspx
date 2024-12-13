@@ -240,7 +240,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126060"></script>
+    <script src="../../scripts/eForm/eform023.js?20241126061"></script>
 
 </head>
 <body>
@@ -317,7 +317,7 @@
                             </div>
                         <%--取用R2表--%>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlSealDepartmentName" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="Department">
+                                <aspxform:XDropDownList ID="ddlSealDepartmentName" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="DepartmentID">
                             </aspxform:XDropDownList>
                                 <aspxform:XTextBox ID="hidSealDepartment" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>

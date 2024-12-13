@@ -338,11 +338,11 @@
 
                                 </h2>     
                             
-                            <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "資產處分日期：")%><aspxform:XDateTimePicker ID="dtpOldSealTakeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
+                            <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption5", "資產處分日期：")%><aspxform:XDateTimePicker ID="dtpOldSealTakeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
                                 </h2>
                             </div>
                         <div class="not007" id="DesignRemark2">
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "戳印欄位")%>
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption6", "戳印欄位")%>
                                 </h2>                        
                             </div>
                         <div class="not007" id="DesignRemar3" >
