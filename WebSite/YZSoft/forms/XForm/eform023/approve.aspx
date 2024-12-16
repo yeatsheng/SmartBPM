@@ -154,6 +154,22 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/eform023.js?20241105066"></script>
+
+    <style>
+    .not00777 .SubTitle {
+        display: flex;
+        align-items: center;
+    }
+
+    .not00777 .SubTitle .label {
+        margin-right: 10px;
+        white-space: nowrap; /* 確保文字不會換行 */
+    }
+
+    .not00777 .SubTitle .radioList {
+        display: inline-block;
+    }
+</style>
 </head>
 <body>
     <form runat="server">
@@ -362,21 +378,25 @@
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
                             <div class="not007" id="DesignRemark" >
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%> <aspxform:XTextBox ID="txtNewASNO" Style="width: 121px;" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
+                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%> <aspxform:XTextBox ID="txtNewASNO" Style="width: 242px;" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
                                 </h2>                        
                             </div>
-                        <div class="not007" id="DesignRemark1" >
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption2", "原印鑑註銷：")%>
-                <%--                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" >
-                                    <asp:ListItem Value="1" id="rblAsstatus_1" type="radio" name="AsstatusOptions" Text="尚未註銷" checked="checked"></asp:ListItem>
-                                    <asp:ListItem Value="2" id="rblAsstatus_2" type="radio" name="AsstatusOptions" Text="已註銷"></asp:ListItem>
-                                </aspxform:XRadioButtonList>--%>
-         
-<aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                        <div class="not00777" id="DesignRemark1" >
+                                <h2 class="SubTitle" >
+                                    <span><%=PageLangs.Get("EForm023_caption2", "原印鑑註銷：")%></span>
+                                    <aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
+        <span class="radioList">
+            <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                <asp:ListItem Value="1" id="rblAsstatus_1" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
+                <asp:ListItem Value="2" id="rblAsstatus_2" name="AsstatusOptions" Text="已註銷"></asp:ListItem>
+            </aspxform:XRadioButtonList>
+        </span>
+                                    
+<%--<aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                                 <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                     <asp:ListItem Value="1" id="rblAsstatus_1" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
                                     <asp:ListItem Value="2" id="rblAsstatus_2" name="AsstatusOptions" Text="已註銷" ></asp:ListItem>
-                                </aspxform:XRadioButtonList>
+                                </aspxform:XRadioButtonList>--%>
 
                                 </h2>     
                             
