@@ -153,7 +153,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105058"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105066"></script>
 </head>
 <body>
     <form runat="server">
@@ -214,7 +214,7 @@
                                 <div class=" w-100">
                                     <%--<aspxform:XLabel ID="lblOldKeeper" runat="server"></aspxform:XLabel>--%>
 
-                                    <div class="row TBborder" id="OldSealUsageF_div" >
+                                    <div class="row TBborder" id="OldSealUsageF_div">
                                 <div class="row TBborder">
                             <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_asno", "資產編號")%></div>
                                 <div class="col-6 ContentB BrText">           
@@ -275,7 +275,49 @@
 
                     <br />
                     
-                    
+                    <%--重複印鑑資訊--%>
+                    <div class="table-responsive-sm" id="DuplicateSeal_div" style="display: none;">
+                      <div class="row TBborder">
+                        <div class="col-12 TitleTleft bg-gray ">
+                            <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
+                        </div>
+                      </div>
+                   
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_asno", "資產編號")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblRedOldAsno_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK02", "印鑑類別")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblRedOldAsDesc_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK03", "印鑑內容")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblRedOldMemo_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK04", "原保管人")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblRedOldKeepUser_Ex" runat="server"></aspxform:XLabel> 
+                        </div> <%--OldKeeperName--%>
+                            <aspxform:XTextBox ID="hidOldKeeper" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    </div>
+                        <div class="row TBborder">
+                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
+                        <div class="col-6 ContentB BrText">
+                            <aspxform:XLabel ID="lblRedOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
+                        </div>
+                            <aspxform:XTextBox ID="hidOldErpEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    </div>
+                </div>
 
                     <br />
 
@@ -446,7 +488,8 @@
                 //表單載入後事件
                 debugger;
                 var bpStation = $("#hidBpStation").val();
-
+                
+                $("#OldSealUsageF_div").show();
                 var Cocode = $("#hidCocode").val();
                 if (Cocode == "Z") {
                     $("#div_DesignRemarkZ").show();
@@ -490,12 +533,12 @@
                 no: '<%= PageLangs.Get("eform023_no", "否")%>',
 
             };
-      <%--      valMsg = {
+            valMsg = {
                 lblplayText1: '<%= PageLangs.Get("eform023_lblplayText1", "(印鑑類別：")%>',
                 lblplayText2: '<%= PageLangs.Get("eform023_lblplayText2", "，申請原因：")%>',
                 lblplayText3: '<%= PageLangs.Get("eform023_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
                 lblplayText4: '<%= PageLangs.Get("eform023_lblplayText4", "，舊印章處理方式：")%>',
-            };--%>
+            };
         </script>
     </form>
     

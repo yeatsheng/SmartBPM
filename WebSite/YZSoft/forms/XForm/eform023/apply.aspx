@@ -28,13 +28,16 @@
 
 
         //ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
-        ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
+        //ddlApplySealType.XDataBind = ddlApplySealType.GetBPMBindingString(masterTable);
+        //hidApplySealName.XDataBind = hidApplySealName.GetBPMBindingString(masterTable);
+
+        ddlApplySeal.XDataBind = ddlApplySeal.GetBPMBindingString(masterTable);
         hidApplySealName.XDataBind = hidApplySealName.GetBPMBindingString(masterTable);
         ddlApplyScript.XDataBind = ddlApplyScript.GetBPMBindingString(masterTable);
         hidApplyScriptName.XDataBind = hidApplyScriptName.GetBPMBindingString(masterTable);
 
-        ddlSealDepartmentName.XDataBind = ddlSealDepartmentName.GetBPMBindingString(masterTable);
-        hidSealDepartment.XDataBind = hidSealDepartment.GetBPMBindingString(masterTable);
+        ddlSealDepartment.XDataBind = ddlSealDepartment.GetBPMBindingString(masterTable);
+        hidSealDepartmentName.XDataBind = hidSealDepartmentName.GetBPMBindingString(masterTable);
         ddlOldSealUsage.XDataBind = ddlOldSealUsage.GetBPMBindingString(masterTable);
         hidOldSealUsageName.XDataBind = hidOldSealUsageName.GetBPMBindingString(masterTable);
         ddlOldSealType.XDataBind = ddlOldSealType.GetBPMBindingString(masterTable);
@@ -71,21 +74,21 @@
 
         hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
         hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
-        hidSealDepartment.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartmentName.XDataBind);//承辦刻印單位
+        hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySealType.XDataBind);
+            //hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySealType.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
 
         }
         else if (LoginUser.CoCode == "M") {
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySealType.XDataBind);
+            //hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySealType.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
         }
         else
         {
-            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySealType.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
         }
 
@@ -103,6 +106,105 @@
         atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "asno", Title = PageLangs.Get("eform023_asno", "資產編號") });
         atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "memo", Title = PageLangs.Get("eform023_memo", "印鑑內容") });
 
+
+
+
+        //var getVal = srv.GetR1TYPE(LoginUser.CoCode);
+        //ddlApplySeal.Items.Add(new ListItem("", ""));
+
+        //ddlApplySeal.DataSource = getVal;
+        //ddlApplySeal.DataTextField = "SealName";
+        //ddlApplySeal.DataValueField = "SealNo";
+        //ddlApplySeal.DataBind();
+
+        //if (getVal == null || !getVal.Any())
+        //{
+        //    throw new Exception("getVal 返回為空，請檢查 GetR1TYPE 是否正確執行");
+        //}
+
+
+        //foreach (var item in getVal)
+        //{
+
+        //    // 選項文字
+        //    var optionText = item.ApplySeal ?? string.Empty;
+        //    // 選項值
+        //    var optionValue = item.ApplySealName ?? string.Empty;
+
+        //    // 創建選項並設置屬性
+        //    var listItem = new ListItem(optionText, optionValue);
+
+        //    // 增加 SealType 屬性
+        //    if (!string.IsNullOrEmpty(item.SealType))
+        //    {
+        //        listItem.Attributes.Add("sealtype", item.SealType); // 只保留 sealtype
+        //    }
+
+        //    // 將選項加入到下拉清單
+        //    ddlApplySeal.Items.Add(listItem);
+
+        //    //var listitem = new ListItem
+        //    //{
+        //    //    Text = item.ApplySeal ?? string.Empty,
+        //    //    Value = item.ApplySealName ?? string.Empty
+        //    //};
+        //    //if (!string.IsNullOrEmpty(item.SealType))
+        //    //{
+        //    //    // 添加 SealType 作為 data-* 屬性
+        //    //    listitem.Attributes.Add("data-sealtype", item.SealType);
+        //    //}
+        //    ////ddlApplySeal.Items.Add(listitem);
+
+        //    ////ListItem listitem = new ListItem(item.ApplySeal, item.ApplySealName);
+        //    //var SealType = !string.IsNullOrEmpty(item.SealType) ? item.SealType : "";
+        //    //var SealNo = !string.IsNullOrEmpty(item.SealNo) ? item.SealNo : "";
+        //    //listitem.Attributes.Add("SealType", PageLangs.Get(SealNo, SealType));
+        //    ////listitem.Attributes.Add("tiptitlekey", tiptitlekey);
+        //    //listitem.Attributes.Add("SealType", item.SealType);
+        //    //listitem.Attributes.Add("SealNo", item.SealNo);
+        //    //ddlApplySeal.Items.Add(listitem);
+        //}
+
+        // 獲取資料來源
+        var getVal = srv.GetR1TYPE(LoginUser.CoCode);
+        if (getVal == null || !getVal.Any())
+        {
+            throw new Exception("getVal 返回為空，請檢查 GetR1TYPE 是否正確執行");
+        }
+
+        //// 清空下拉清單
+        //ddlApplySeal.Items.Clear();
+
+        //// 新增一個空白選項
+        //ddlApplySeal.Items.Add(new ListItem("", ""));
+
+        // 動態生成選項
+        foreach (var item in getVal)
+        {
+            // 選項文字與值
+            var optionText = item.SealName ?? string.Empty; // 綁定顯示文字
+            var optionValue = item.SealNo ?? string.Empty;  // 綁定值
+
+            // 創建選項並設置屬性
+            var listItem = new ListItem(optionText, optionValue);
+
+            // 增加 SealType 屬性（如有必要）
+            if (!string.IsNullOrEmpty(item.SealType))
+            {
+                listItem.Attributes.Add("sealtype", item.SealType);
+            }
+
+            // 將選項加入到下拉清單
+            ddlApplySeal.Items.Add(listItem);
+        }
+        //類別選單多語化
+        //foreach (ListItem listItem in ddlApplySeal.Items)
+        //{
+        //    if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
+        //        listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
+        //}
+
+
         //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform217_empno", "工號") });
         //atcOldKeeper.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform217_empnamec", "中文姓名") });
         InitializeLang();
@@ -113,51 +215,55 @@
         //ddlApplySealType.DataSource = srv.GetR1TYPE(LoginUser.CoCode);
         //ddlApplySealType.DataBind();
 
-        var data = srv.GetR1TYPE(LoginUser.CoCode);
-        ddlApplySealType.DataSource = data;
-        ddlApplySealType.DataTextField = "SealName";
-        ddlApplySealType.DataValueField = "SealType"; // 保留 SealType 作為 Value
-        ddlApplySealType.DataBind();
 
-        for (int i = 0; i < data.Rows.Count; i++)
-        {
-            string sealNo = data.Rows[i]["SealNo"].ToString();
-            ddlApplySealType.Items[i].Attributes.Add("data-sealno", sealNo); // 添加 SealNo 作為自訂屬性
-        }
+        //var applytype = srv.GetApplyType(LoginUser.CoCode);
+        //ddlApplyType.Items.Add(new ListItem("", ""));
+        //foreach (var item in applytype)
+        //{
+        //    ListItem listitem = new ListItem(item.ApplyTypeName, item.ApplyType);
+        //    var applytypetip = !string.IsNullOrEmpty(item.ApplyTypeTip) ? item.ApplyTypeTip : "";
+        //    var tiptitlekey = !string.IsNullOrEmpty(item.TipTitleKey) ? item.TipTitleKey : "";
+        //    listitem.Attributes.Add("applytypetip", PageLangs.Get(tiptitlekey, applytypetip));
+        //    listitem.Attributes.Add("tiptitlekey", tiptitlekey);
+        //    listitem.Attributes.Add("titlekey", item.TitleKey);
+        //    ddlApplyType.Items.Add(listitem);
+        //}
 
-        foreach (ListItem listItem in ddlApplySealType.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
-        }
+        ////類別選單多語化
+        //foreach (ListItem listItem in ddlApplyType.Items)
+        //{
+        //    if (!string.IsNullOrEmpty(listItem.Attributes["titlekey"]))
+        //        listItem.Text = PageLangs.Get(listItem.Attributes["titlekey"], listItem.Text);
+        //}
 
         //承辦刻印單位
-        ddlSealDepartmentName.DataSource = srv.GetR12YPE();
-        ddlSealDepartmentName.DataBind();
+        ddlSealDepartment.DataSource = srv.GetR12YPE();
+        ddlSealDepartment.DataBind();
 
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
             // 預設顯示"蘇州"
-            ddlSealDepartmentName.Items.Clear();
-            ddlSealDepartmentName.Items.Add(new ListItem("蘇州", "蘇州"));
-            ddlSealDepartmentName.SelectedValue = "蘇州";
+            ddlSealDepartment.Items.Clear();
+            ddlSealDepartment.Items.Add(new ListItem("蘇州", "蘇州"));
+            ddlSealDepartment.SelectedValue = "蘇州";
 
             // 同步隱藏欄位值
-            hidSealDepartment.Text = "5";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
+            ddlSealDepartment.Text = "5";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else if (LoginUser.CoCode == "M") {
-            ddlSealDepartmentName.Items.Clear();
-            ddlSealDepartmentName.Items.Add(new ListItem("敏盛", "敏盛"));
-            ddlSealDepartmentName.SelectedValue = "敏盛";
-            hidSealDepartment.Text = "6";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
+            ddlSealDepartment.Items.Clear();
+            ddlSealDepartment.Items.Add(new ListItem("敏盛", "敏盛"));
+            ddlSealDepartment.SelectedValue = "敏盛";
+            ddlSealDepartment.Text = "6";//hidSealDepartment.Text = "敏盛"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
             //ddlSealDepartment.Enabled = false;
         }
         else
         {
             //承辦刻印單位
-            ddlSealDepartmentName.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-            ddlSealDepartmentName.SelectedIndex = 0;
+            ddlSealDepartment.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+            ddlSealDepartment.SelectedIndex = 0;
         }
 
 
@@ -177,9 +283,10 @@
         //ddlCategoryId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
 
         //印鑑類別選擇
-        ddlApplySealType.Items.Insert(0, new ListItem(string.Empty, string.Empty));
-        ddlApplySealType.SelectedIndex = 0;
-
+        //ddlApplySealType.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        //ddlApplySealType.SelectedIndex = 0;
+        ddlApplySeal.Items.Insert(0, new ListItem(string.Empty, string.Empty));
+        ddlApplySeal.SelectedIndex = 0;
 
         //ddlRequiredTypeId.Items.Insert(0, new ListItem("", ""));//下拉選單起始空
     }
@@ -190,28 +297,12 @@
     /// </summary>
     private void InitializeLang()
     {
-        foreach (ListItem listItem in ddlApplySealType.Items)
-        {
-            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
-        }
-
-        //foreach (ListItem listItem in ddlApplySealType.Items)
-        //{
-        //    // 使用 SealType 作為選項值
-        //    string sealTypeValue = listItem.Value;
-
-        //    // 使用多國語系翻譯的文字作為選項顯示
-        //    listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", sealTypeValue), listItem.Text);
-
-        //    //listItem.Text = PageLangs.Get($"EForm023_ApplySealType_{sealTypeValue}", listItem.Text);
-        //}
-
 
         foreach (ListItem listItem in ddlApplyScript.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm023_ApplyScript_{0}", listItem.Value), listItem.Text);
         }
-        foreach (ListItem listItem in ddlSealDepartmentName.Items)
+        foreach (ListItem listItem in ddlSealDepartment.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm023_SealDepartmentName_{0}", listItem.Value), listItem.Text);
         }
@@ -240,7 +331,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126061"></script>
+    <script src="../../scripts/eForm/eform023.js?20241126079"></script>
 
 </head>
 <body>
@@ -261,7 +352,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-50"> 
-                                    <aspxform:XDropDownList ID="ddlApplySealType" runat="server" DataTextField="SealName" DataValueField="SealType" >
+                                    <aspxform:XDropDownList ID="ddlApplySeal" runat="server" DataTextField="SealName" DataValueField="SealNo" >
                                         </aspxform:XDropDownList>
                                         <aspxform:XTextBox ID="hidApplySealName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
@@ -317,9 +408,9 @@
                             </div>
                         <%--取用R2表--%>
                             <div class="col-10 ContentB">
-                                <aspxform:XDropDownList ID="ddlSealDepartmentName" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="DepartmentID">
+                                <aspxform:XDropDownList ID="ddlSealDepartment" runat="server" CssClass="w-50 dllH" DataTextField="Department" DataValueField="DepartmentID">
                             </aspxform:XDropDownList>
-                                <aspxform:XTextBox ID="hidSealDepartment" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     <div class="row TBborder" id="OldKeeper_div" >

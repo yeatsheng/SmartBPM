@@ -60,6 +60,12 @@ function applyDoTransaction(data) {
     if (frm023['ApplyScript'] == "0") {
         TOPCO.setFormValue('FRM023', 'ApplyScriptName', "原始申請");
     }
+
+    //因為ddlApplySeal改了DataValueField="SealNo"所已另外塞資料
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (value)
+    TOPCO.setFormValue('FRM023', 'ApplySealType', sealType);
+
     //如SealType=Control則將isControl寫入Y,SealType!=Control寫入N ApplySealType
     if (frm023['ApplySeal'] == "Control" || frm023['ApplySealType'] == "Control") {
         TOPCO.setFormValue('FRM023', 'isControl', "Y");
@@ -455,14 +461,40 @@ function ShowKeeperTable() {
 function hidApplyScriptValueChange(val, e, target) {//申請原因approve
 
     if (val == "0") {
-
+        debugger;
         //隱藏 原保管人、舊印章處理方式
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
+
+        $("#DuplicateSeal_div").show();
+        //塞資料顯示底下紅字明細
+        var lblOldAsno_ExVal = $("#lblOldAsno_Ex").text();
+        var lblOldAsDesc_ExVal = $("#lblOldAsDesc_Ex").text();
+        var lblOldMemo_ExVal = $("#lblOldMemo_Ex").text();
+        var lblOldKeepUser_ExVal = $("#lblOldKeepUser_Ex").text();
+        var lblOldErpEmpno_ExVal = $("#lblOldErpEmpno_Ex").text();
+        //var lblApplySealName = $("#lblApplySealName").text();
+        //var lblApplyScriptName = $("#lblApplyScriptName").text();
+        // 同时去除首尾空白并规范中间空白
+        var lblApplySealName = $("#lblApplySealName").text().trim().replace(/\s+/g, " ");
+        var lblApplyScriptName = $("#lblApplyScriptName").text().trim().replace(/\s+/g, " ");
+
+
+        $("#lblRedOldAsno_Ex .yz-xform-field-label").text(lblOldAsno_ExVal);
+        $("#lblRedOldAsDesc_Ex .yz-xform-field-label").text(lblOldAsDesc_ExVal);
+        $("#lblRedOldMemo_Ex .yz-xform-field-label").text(lblOldMemo_ExVal);
+        $("#lblRedOldKeepUser_Ex .yz-xform-field-label").text(lblOldKeepUser_ExVal);
+        $("#lblRedOldErpEmpno_Ex .yz-xform-field-label").text(lblOldErpEmpno_ExVal);
+        updateDuplicateInformationlbl(lblApplySealName, lblApplyScriptName); //取得重複印鑑資訊lbl紅字
+
     }
     else {
         $("#OldKeeper_div").show();
         $("#OldSealUsage_div").show();
+
+        $("#DuplicateSeal_div").hide();
+        
+
     }
     //$(target).find('input').val($(target).parent().find('select option:selected').text());
     //return true;
@@ -473,7 +505,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //變更申請原因時，由所選擇的印鑑類別在frm023_r1 資料表Keeper欄位得到保管人角色=>去變更保管人列表
     //申請原因選擇重製或註銷申請，請顯示原保管人、舊印章處理方式欄位=>舊印章處理方式自動選擇註銷
     //取得印鑑類別選擇
-
+    debugger;
     var cocodeVal = YZSoft.LoginUser.CoCode;
 
 
@@ -481,8 +513,8 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
     //var sealType = document.getElementById("ext-element-15").value;
     //var selectElement = document.getElementById("ext-element-15");
     //var selectedText = selectElement.options[selectElement.selectedIndex].text;//印鑑類別text
-    var selectedOption = $('#ddlApplySealType select option:selected');
-    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
 
     if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
@@ -494,13 +526,20 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         if (sealType == "Control") {
             $("#OldKeeper_div").show();//原保管人
             $("#OldSealUsage_div").show();//舊印章處理方式
-            // 找到下拉選單 (select 元素) 並設置值
-            var SealDepartmentElement = document.getElementById('ext-element-21');
-            SealDepartmentElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
-            document.getElementById('ext-element-21').disabled = true;
-            // 找到隱藏的輸入框 (input 元素) 並設置值
-            var inputSealDepartmentElement = document.getElementById('ext-element-22');
-            inputSealDepartmentElement.value = '1';
+
+            var selectElement = document.getElementById('ext-element-21');// 設置 select 的值為選項的 value          
+            selectElement.value = '1'; // '1' 對應於 "行政（台北）"
+            document.getElementById('ext-element-22').value = '行政（台北）';// 更新對應的 input 值
+            //document.getElementById('ext-element-22').disabled = true;
+            selectElement.disabled = true;
+
+            //// 找到下拉選單 (select 元素) 並設置值
+            //var SealDepartmentElement = document.getElementById('ext-element-21');
+            //SealDepartmentElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
+            //document.getElementById('ext-element-21').disabled = true;
+            //// 找到隱藏的輸入框 (input 元素) 並設置值
+            //var inputSealDepartmentElement = document.getElementById('ext-element-22');
+            //inputSealDepartmentElement.value = '1';
 
 
 
@@ -521,18 +560,19 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
             //var ddlOldSealUsage = $('#<%= ddlOldSealUsage.ClientID %>');
 
 
-            $('#ddlSealDepartmentName input').attr('disabled', true);
+            $('#ddlSealDepartment input').attr('disabled', true);
 
 
             // 讓 select 保持 disabled（不可選擇）
-            document.getElementById("ddlSealDepartmentName").disabled = true;
+            document.getElementById("ddlSealDepartment").disabled = true;
             
             
         }
         else {
             $("#OldKeeper_div").hide();
             $("#OldSealUsage_div").hide();
-            document.getElementById('ext-element-21').disabled = false;;
+            //document.getElementById('ext-element-22').disabled = false;
+            document.getElementById('ext-element-21').disabled = false;
         }
 
 
@@ -592,6 +632,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
 
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
+        //document.getElementById('ext-element-22').disabled = true;
         document.getElementById('ext-element-21').disabled = true;
         //checkDuplicateSeal();//觸發重複印鑑明細撈取
 
@@ -603,6 +644,7 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         checkDuplicateSeal();
     }
     else {
+        //document.getElementById('ext-element-22').disabled = true;
         document.getElementById('ext-element-21').disabled = true;
     }
 
@@ -680,10 +722,10 @@ function populateOldKeeperOptions(resultdfxData) {
 
 function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
-    var selectedOption = $('#ddlApplySealType select option:selected');
-    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
-    document.getElementById("ddlSealDepartmentName").disabled = true;
+    document.getElementById("ddlSealDepartment").disabled = true;
     if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
@@ -722,6 +764,7 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
     else {
 
     }
+    //document.getElementById('ext-element-22').disabled = true;
     document.getElementById('ext-element-21').disabled = true;
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
@@ -730,10 +773,10 @@ function ApplyScriptFORTZValueChange(val, e, target) {//申請原因
 
 function ApplyScriptFORMValueChange(val, e, target) {//申請原因
     debugger;
-    var selectedOption = $('#ddlApplySealType select option:selected');
+    var selectedOption = $('#ddlApplySeal select option:selected');
     var sealType = selectedOption.val(); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
-    document.getElementById("ddlSealDepartmentName").disabled = true;
+    document.getElementById("ddlSealDepartment").disabled = true;
     if (!sealType) { return; }//避免選擇後抓不到印鑑類別跳錯
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式、舊印章處理方式自動選擇註銷
     if (val == "1" || val == "2") {
@@ -772,6 +815,38 @@ function ApplyScriptFORMValueChange(val, e, target) {//申請原因
 
 function ApplySealValueChange(val, e, target) {//印鑑類別
 
+    debugger;   
+    //// 找到選中的 option
+    //var selectedOption = $('#ext-element-15 option:selected');
+
+    //// 取得 sealtype 屬性
+    //var sealType = selectedOption.attr('sealtype');
+
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (sealTypevalue)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+
+    //if (!selectedOption || selectedOption.length === 0) {
+    //    console.error("Selected option not found.");
+    //    return;
+    //}
+
+    //const selectedText = selectedOption.text();
+    //console.log("Selected text:", selectedText);
+
+    //$(target).find('input').val(selectedText);
+
+
+
+    //if (val != '' && $(target).parent().parent().find('select option:selected').attr('ApplySealType') != '') {
+    //    //$('#divExp').removeClass('d-none');
+    //}
+    //else {
+    //    //$('#divExp').addClass('d-none');
+    //}
+    //$(target).find('span').text($(target).parent().parent().find('select option:selected').attr('ApplySealType'));
+    //return false;
+
     //印鑑類別選擇需重新撈取原保管人
     //印鑑類別是管制章(SealType=Control)時，承辦刻印單位顯示行政（台北）選項，並設定唯讀else關閉唯獨
 
@@ -788,7 +863,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
     //公司別是(J10)申請原因請顯示原始申請－新設門市選項供選擇
     
 
-
+    val = sealType;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
     if (val === 'Control') {
         $("#DuplicateSeal_div").show();
@@ -826,6 +901,7 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             {
                 if (ApplySealNameText === '(管制)發票章')
                 {
+                    debugger;
                     var ddlApplyScriptElement = document.getElementById("ext-element-17");
                     // 清空目前的選項（如果需要）
                     ddlApplyScriptElement.innerHTML = "";
@@ -910,11 +986,17 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
             //$('#ddlSealDepartmentName input').attr('disabled', true);
             //$('#ddlSealDepartmentName select').val("行政（台北）");
 
-            // 設定選項顯示為"行政（台北）"
-            //document.getElementById("ddlSealDepartmentName").value = "行政（台北）";//無效
-            var selectElement = document.getElementById('ext-element-21');
-            selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
-            document.getElementById('ext-element-22').value = '1';
+            //// 設定選項顯示為"行政（台北）"
+            ////document.getElementById("ddlSealDepartmentName").value = "行政（台北）";//無效
+            //var selectElement = document.getElementById('ext-element-21');
+            //selectElement.value = '行政（台北）'; // 這裡設置為其中一個選項，你可以根據需求更改
+            //document.getElementById('ext-element-22').value = '1';
+
+            var selectElement = document.getElementById('ext-element-21');// 設置 select 的值為選項的 value          
+            selectElement.value = '1'; // '1' 對應於 "行政（台北）"
+            document.getElementById('ext-element-22').value = '行政（台北）';// 更新對應的 input 值
+
+
 
             //管制章[舊印處理方式]自動選註銷
             var selectSealUsage = document.getElementById('ext-element-30');
@@ -926,9 +1008,15 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
         }
         else {
-            document.getElementById('ext-element-21').value = '行政（台北）';
-            document.getElementById('ext-element-21').disabled = true;
-            document.getElementById('ext-element-22').value = '1';
+            var selectElement = document.getElementById('ext-element-21');// 設置 select 的值為選項的 value          
+            selectElement.value = '1'; // '1' 對應於 "行政（台北）"
+            document.getElementById('ext-element-22').value = '行政（台北）';// 更新對應的 input 值
+            //document.getElementById('ext-element-22').disabled = true;
+            selectElement.disabled = true;
+
+            //document.getElementById('ext-element-21').value = '行政（台北）';
+            //document.getElementById('ext-element-21').disabled = true;
+            //document.getElementById('ext-element-22').value = '1';
             /*checkDuplicateSeal();//觸發重複印鑑明細撈取 不管申請原因選擇甚麼都需要更新明細*/
 
             
@@ -940,14 +1028,27 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
         $("#DuplicateSeal_div").show();
-        document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
+        //document.getElementById('ext-element-22').disabled = false;//承辦刻印單位
+        // 使用 ddlSealDepartment 找到內部的 select 元素
+        var selectElement = document.querySelector('#ddlSealDepartment select');
+        if (selectElement) {
+            selectElement.disabled = true; // 禁用 select
+        }
+
+
         getKeepUser();
     } else if (val === '') {
 
         //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
         document.getElementById('atcKeeper_txt_Text').value = '';
         document.getElementById('atcKeeper_txt_Value').value = '';
-        document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
+        //document.getElementById('ext-element-22').disabled = false;//承辦刻印單位
+        // 使用 ddlSealDepartment 找到內部的 select 元素
+        var selectElement = document.querySelector('#ddlSealDepartment select');
+        if (selectElement) {
+            selectElement.disabled = true; // 禁用 select
+        }
+
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
         $("#DuplicateSeal_div").hide();
@@ -1030,7 +1131,13 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
         //印鑑類別為空時清空保管人，承辦刻印單位可供選擇
         document.getElementById('atcKeeper_txt_Text').value = '';
         document.getElementById('atcKeeper_txt_Value').value = '';
-        document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
+        //document.getElementById('ext-element-22').disabled = false;//承辦刻印單位
+        // 使用 ddlSealDepartment 找到內部的 select 元素
+        var selectElement = document.querySelector('#ddlSealDepartment select');
+        if (selectElement) {
+            selectElement.disabled = false; // 禁用 select
+        }
+
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
 
@@ -1071,7 +1178,13 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
         //印鑑類別為空時清空保管人承辦刻印單位可供選擇
         document.getElementById('atcKeeper_txt_Text').value = '';
         document.getElementById('atcKeeper_txt_Value').value = '';
-        document.getElementById('ext-element-21').disabled = false;//承辦刻印單位
+        //document.getElementById('ext-element-22').disabled = false;//承辦刻印單位
+        // 使用 ddlSealDepartment 找到內部的 select 元素
+        var selectElement = document.querySelector('#ddlSealDepartment select');
+        if (selectElement) {
+            selectElement.disabled = false;
+        }
+
         $("#OldKeeper_div").hide();
         $("#OldSealUsage_div").hide();
 
@@ -1082,10 +1195,12 @@ function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 }
 //觸發重複印鑑明細撈取
 function checkDuplicateSeal() {
+    debugger;
     var cocodeVal = YZSoft.LoginUser.CoCode;
+
     //取得印鑑類別選擇
-    var selectedOption = $('#ddlApplySealType select option:selected');
-    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     //var sealType = document.getElementById("ext-element-15").value;
     //var selectElement = document.getElementById("ext-element-15");
@@ -1174,14 +1289,14 @@ function checkDuplicateSeal() {
 }
 
 function getKeepUser() {
-
+    debugger;
     // 設置註銷職務於 ddlOldSealUsage (select 元素)
     var selectSealUsage = document.getElementById('ext-element-30');
     var ddlOldSealUsageValue = selectSealUsage.value;
     var cocodeVal = YZSoft.LoginUser.CoCode;
     //取得印鑑類別選擇
-    var selectedOption = $('#ddlApplySealType select option:selected');
-    var sealType = selectedOption.val(); // 取得選中的值 (value)
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (value)
     var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
     //var sealType = document.getElementById("ext-element-15").value;
     //var selectElement = document.getElementById("ext-element-15");
@@ -1211,7 +1326,7 @@ function getKeepUser() {
     var sealNo = sealNo;
     var sealName = selectedText;
     var keeperVal = keeperVal;//腳色名
-
+    debugger;
     //if (keeperVal != "")
     if (keeperVal && keeperVal.trim() !== "" && keeperVal !== "undefined" && keeperVal !== "NULL") {
         //使用腳色名稱取得保管人工號
