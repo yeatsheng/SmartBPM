@@ -783,7 +783,11 @@ public class FRM094Service
                 COCODE = cocode
             };
         }
-
+        if (cocode.StartsWith("Z") || cocode == "T02" || cocode == "G04")
+        {
+            sql = "SELECT COCODE, COABBV FROM DCD001$MASTER WHERE COCODE = 'T02' OR COCODE = 'G04' OR COCODE LIKE '%Z%'";
+            
+        }
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             return ee.ExecuteDataTable(sql, sqlParams);
@@ -801,23 +805,70 @@ public class FRM094Service
         {
             using (var innerEe = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
-                //var sql = @"select distinct Item, ItemName, Proportion from FRM061_R1 where cocode = @cocode";
-                var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE Cocode=@Cocode AND XStatus='Y'";
+                DataTable dt;
+                string sql;
                 var sqlParams = new
                 {
                     Cocode = cocode
                 };
-                DataTable dt = innerEe.ExecuteDataTable(sql, sqlParams);
-                if (dt.Rows.Count == 0)
+
+                // 特定條件處理
+                if (cocode.StartsWith("Z") || cocode == "T02" || cocode == "G04")
                 {
-                    sql = @"select EmailID , DisplayText from FRM094_R4 where cocode = '*'";
-                    dt = innerEe.ExecuteDataTable(sql);
+                    sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y' AND GroupEmails LIKE 'SJ-ALL%'";
+                    dt = innerEe.ExecuteDataTable(sql, sqlParams);
+
+                    // 如果找不到資料則帶入 *
+                    if (dt.Rows.Count == 0)
+                    {
+                        sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode='*' AND XStatus='Y' AND GroupEmails LIKE 'SJ-ALL%'";
+                        dt = innerEe.ExecuteDataTable(sql);
+                    }
+                }
+                else
+                {
+                    // 原始邏輯處理
+                    sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode=@Cocode AND XStatus='Y'";
+                    dt = innerEe.ExecuteDataTable(sql, sqlParams);
+
+                    if (dt.Rows.Count == 0)
+                    {
+                        sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE CoCode='*'";
+                        dt = innerEe.ExecuteDataTable(sql);
+                    }
                 }
 
                 return dt;
             }
         }
     }
+
+
+    //public DataTable GetEmailAnnounceCocode(IExecutionEngine ee, string cocode)
+    //{
+    //    using (var executionEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        using (var innerEe = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            //var sql = @"select distinct Item, ItemName, Proportion from FRM061_R1 where cocode = @cocode";
+    //            var sql = "SELECT EmailID, DisplayText FROM FRM094_R4 WHERE Cocode=@Cocode AND XStatus='Y'";
+    //            var sqlParams = new
+    //            {
+    //                Cocode = cocode
+    //            };
+    //            DataTable dt = innerEe.ExecuteDataTable(sql, sqlParams);
+    //            if (dt.Rows.Count == 0)
+    //            {
+    //                sql = @"select EmailID , DisplayText from FRM094_R4 where cocode = '*'";
+    //                dt = innerEe.ExecuteDataTable(sql);
+    //            }
+
+    //            return dt;
+    //        }
+    //    }
+    //}
+
+
     /// <summary>
     /// 取得最後的資料
     /// </summary>
