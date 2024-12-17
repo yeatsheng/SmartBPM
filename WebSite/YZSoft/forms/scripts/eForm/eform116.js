@@ -120,17 +120,24 @@ function approvevalidation(data, bpStation) {
     return result;
 }
 function ApplyShowUI() {
+    debugger;
     var username = $('#hidQuitUserName input').val();
     var user = $('#hidQuitUser input').val();
     if (user != '' && username != '') {
         var UserName = user + ' ' + username;
         TOPCO.setAutoComplete('atcQuitUserTemp', UserName, user);
     }
-    initD1AutoComplete();
+
+    
 
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     var count = grid.Blocks.length;
     if (count > 0) {
+        if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
+            agent.findGridFromTableName('', 'FRM116_D1').clearBlocks();
+            return;
+        }
+        initD1AutoComplete();
         let lblAsdescTemp = $("label[name=lblAsdescTemp]");
         for (var i = 0; i < count; i++) {
                 lblAsdescTemp[i].innerText = grid.rows[i]['bpmformdbconnstring:frm116_d1.asdesc'];
@@ -277,23 +284,17 @@ function initD1AutoComplete() {
     var grid = agent.findGridFromTableName('', 'FRM116_D1');  
     var count = grid.Blocks.length;
     if (count > 0) {
-        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=hidAsdesc] input")[0].value != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
-            $("#rowD1NoData").hide();
-            for (var i = 0; i < count; i++) {
-                var $table = $('#tableD1').find('div#Receriver table').eq(i);
-                TOPCO.resetAutoComplete($table, (i + 1).toString());
-                var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;
-                var receriver = grid.rows[i]['bpmformdbconnstring:frm116_d1.receriver'];
-                var recerivername = grid.rows[i]['bpmformdbconnstring:frm116_d1.recerivername'];
-                if (recerivername.indexOf(receriver) == -1) {
-                    recerivername = receriver + " " + recerivername;
-                }
-                TOPCO.setAutoComplete(tableid, recerivername, receriver);
+        for (var i = 0; i < count; i++) {
+            var $table = $('#tableD1').find('div#Receriver table').eq(i);
+            TOPCO.resetAutoComplete($table, (i + 1).toString());
+            var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;
+            var receriver = grid.rows[i]['bpmformdbconnstring:frm116_d1.receriver'];
+            var recerivername = grid.rows[i]['bpmformdbconnstring:frm116_d1.recerivername'];            
+            if (recerivername.indexOf(receriver) == -1) {
+                recerivername = receriver + " " + recerivername;
             }
+            TOPCO.setAutoComplete(tableid, recerivername, receriver);           
         }
-        else {
-            grid.clearBlocks();//清空
-        }  
     }
 }
 //一鍵指派交接人
@@ -301,20 +302,17 @@ function DoingSendUser() {
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     var count = grid.Blocks.length;
     if (count > 0) {
-        if ($("div[name=lblAsno] span")[0].innerText != "" && $("div[name=hidAsdesc] input")[0].value != "" && $("div[name=lblCoabbv] span")[0].innerText != "" && $("div[name=lblKeepdeptnon] span")[0].innerText != "" && $("div[name=lblKeepusern] span")[0].innerText != "" && $("div[name=lblStorage] span")[0].innerText != "") {
-
-            let hidReceriver = $("div[name=hidReceriver] input");
-            let hidReceriverName = $("div[name=hidReceriverName] input");
-            var userName = $("#atcDesignee input")[0].value;
-            if (userName != "") {
-                for (var i = 0; i < count; i++) {
-                    var user = $("#atcDesignee input")[0].value.split(' ');
-                    var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;                    
-                    hidReceriver[i].value = user[0];
-                    hidReceriverName[i].value = user[1];
-                    TOPCO.setAutoComplete(tableid, userName, user[0]);
-                }             
-            }
+        let hidReceriver = $("div[name=hidReceriver] input");
+        let hidReceriverName = $("div[name=hidReceriverName] input");
+        var userName = $("#atcDesignee input")[0].value;
+        if (userName != "") {
+            for (var i = 0; i < count; i++) {
+                var user = $("#atcDesignee input")[0].value.split(' ');
+                var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;                    
+                hidReceriver[i].value = user[0];
+                hidReceriverName[i].value = user[1];
+                TOPCO.setAutoComplete(tableid, userName, user[0]);
+            }             
         }
     }
 }
