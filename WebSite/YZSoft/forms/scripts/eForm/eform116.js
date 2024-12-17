@@ -120,7 +120,6 @@ function approvevalidation(data, bpStation) {
     return result;
 }
 function ApplyShowUI() {
-    debugger;
     var username = $('#hidQuitUserName input').val();
     var user = $('#hidQuitUser input').val();
     if (user != '' && username != '') {
@@ -128,14 +127,21 @@ function ApplyShowUI() {
         TOPCO.setAutoComplete('atcQuitUserTemp', UserName, user);
     }
 
-    
-
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     var count = grid.Blocks.length;
     if (count > 0) {
-        if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
-            agent.findGridFromTableName('', 'FRM116_D1').clearBlocks();
-            return;
+        if (count == 1) {
+            var state = true;
+            for (var i = 1; i <= 6; i++) {
+                if (grid.Blocks[0].Eles[i].getValue() != '') {
+                    state = false;
+                    break;
+                }               
+            }  
+            if (state) {
+                agent.findGridFromTableName('', 'FRM116_D1').clearBlocks();
+                return;
+            }
         }
         initD1AutoComplete();
         let lblAsdescTemp = $("label[name=lblAsdescTemp]");
