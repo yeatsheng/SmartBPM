@@ -297,6 +297,10 @@
     /// </summary>
     private void InitializeLang()
     {
+        foreach (ListItem listItem in ddlApplySeal.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm023_ApplySealType_{0}", listItem.Value), listItem.Text);
+        }
 
         foreach (ListItem listItem in ddlApplyScript.Items)
         {
