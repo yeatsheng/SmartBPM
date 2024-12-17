@@ -32,6 +32,7 @@
         hidCocode.Value = formData.FRM023.CoCode;
 
         lblApplySealName.XDataBind = lblApplySealName.GetBPMBindingString(masterTable);
+        hidApplySealType.XDataBind = hidApplySealType.GetBPMBindingString(masterTable);
         lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
         hidApplyScript.XDataBind = hidApplyScript.GetBPMBindingString(masterTable);
         lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
@@ -153,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105066"></script>
+    <script src="../../scripts/eForm/eform023.js?20241105067"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -487,6 +488,7 @@
             <div Style="display: none">
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidApplySealType" runat="server" style="display: none;"></aspxform:XLabel>
             </div>
             <div>
             </div>
