@@ -15,12 +15,14 @@ namespace Topco.Handler
         private readonly SharedService _sharedSrv;
         private readonly ProcessService _procSrv;
         private readonly ProjectService _projSrv;
+        private readonly BPMService _bpmSrv;
 
         public Shared()
         {
             _sharedSrv = new SharedService();
             _procSrv = new ProcessService();
             _projSrv = new ProjectService();
+            _bpmSrv = new BPMService();
         }
         /// <summary>
         /// 取得簽核腳色
@@ -385,9 +387,10 @@ namespace Topco.Handler
                 var data = yzReq.GetFromPostData<TaskInfoModel>();
 
                 taskId = Convert.ToString(data.TaskID.Value);
-                stepId = Convert.ToString(data.StepID.Value);
 
-                if (_bpmSrv.StepRollBack(data.TaskID.Value, data.StepID.Value)) return new Result { success = true };
+                if (data.StepID.HasValue) stepId = Convert.ToString(data.StepID.Value);
+
+                if (_bpmSrv.StepRollBack(data.TaskID, data.StepID)) return new Result { success = true };
 
             }
             catch (Exception ex)
@@ -421,6 +424,20 @@ namespace Topco.Handler
                 _logSrv.Log(Topco.Utility.Services.LogLevel.Information, ex);
                 throw ex;
             }
+        }
+        /// <summary>
+        /// 將關卡轉交給當前登入人員
+        /// </summary>
+        /// <param name="context"></param>
+        /// <returns></returns>
+        public object TransferLoginUser(HttpContext context)
+        {
+            var nextStepId = _bpmSrv.Transfer(stepId: int.Parse(pid));
+            return new
+            {
+                success = true,
+                pid = nextStepId
+            };
         }
     }
 }

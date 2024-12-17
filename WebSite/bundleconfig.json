@@ -57,12 +57,30 @@
     "outputFileName": "YZSoft/forms/scripts/eForm/eform036.min.js",
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/eform036.js"
-	]
+    ]
   },
   {
     "outputFileName": "YZSoft/forms/scripts/eForm/eform106.min.js",
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/eform106.js"
+    ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform175.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform175.js"
+   ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform019.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform019.js"
+   ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform116.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform116.js"
     ]
   }
 ]

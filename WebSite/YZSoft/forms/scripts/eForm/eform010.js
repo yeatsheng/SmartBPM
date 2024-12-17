@@ -6,7 +6,6 @@
     var coCode = YZSoft.LoginUser.CoCode;
     var frm010 = data['FormData']['FRM010'];
     var bpStation = $("#hidBpStation").val();
-    TOPCO.setFormValue('APP_EFORM_COMMON', 'IsCosignByAdd', true);
     
     $.ajax({
         type: 'Post',
@@ -29,7 +28,7 @@
                 TOPCO.setFormValue('FRM010', 'DestinationUserB', data.DestinationUserB);
                 TOPCO.setFormValue('FRM010', 'DestinationUserP', data.DestinationUserP);
                 TOPCO.setFormValue('FRM010', 'SignFinManager', data.SignFinManager);
-                
+            
             } catch (e) {
                 return false;
             }
@@ -1360,7 +1359,7 @@ function ReturnOriginalContractId(val, e, target) {
 }
 
 function linkContractCode(val, e, target) {
-
+   
     $('#divhidContractCode').hide();
     var ContractuseTimes = '';
     var tempData = $("#hfTempData").val();

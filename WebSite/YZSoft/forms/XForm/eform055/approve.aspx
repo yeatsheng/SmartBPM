@@ -78,14 +78,6 @@
                 rptDept.DataSource = dt;
                 rptDept.DataBind();
             }
-
-            Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
-            dt = srv.GetApproveSettingByEmpNo(cocode, year, helf, formData.FRM055.LeaderNo, group.ToString());
-            if (dt.Rows.Count > 0)
-            {
-                rptLeaderJobTitle.DataSource = dt;
-                rptLeaderJobTitle.DataBind();
-            }
         }
     }
     /// <summary>
@@ -103,6 +95,7 @@
             System.Data.DataRowView rowv = (System.Data.DataRowView)e.Item.DataItem;
             var cocode = rowv["cocode"];
             var deptno = rowv["deptno"];
+            var group = rowv["group_id"];
             System.Data.DataTable dt = srv.GetEmployeesUnderSupervisorByDeptno(year, helf, cocode.ToString(), deptno.ToString(), formData.FRM055.LeaderNo);
             dt.Columns.Add("BPMTaskId");
 
@@ -114,6 +107,14 @@
                 }
                 rptEmp.DataSource = dt;
                 rptEmp.DataBind();
+            }
+
+            Repeater rptLeaderJobTitle = e.Item.FindControl("rptLeaderJobTitle") as Repeater;
+            dt = srv.GetApproveSettingByEmpNo(cocode.ToString(), year, helf, formData.FRM055.LeaderNo, group.ToString());
+            if (dt.Rows.Count > 0)
+            {
+                rptLeaderJobTitle.DataSource = dt;
+                rptLeaderJobTitle.DataBind();
             }
         }
     }
@@ -489,32 +490,33 @@
                         <asp:Repeater ID="rptGroups" runat="server" OnItemDataBound="rptGroups_ItemDataBound">
                             <ItemTemplate>
                                 <div name="deptlist" id="deptlist_<%#Eval("groupid") %>">
-                                    <div class="row TBborder bg-light-gray">
-                                        <div class="col-2 Title"><%=PageLangs.Get("eform055_unit", "單位")%></div>
-                                        <div class="col-2 Title TBborder"><%=PageLangs.Get("eform055_name", "姓名")%></div>
-                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_manager_score", "主管初評")%></div>
-                                        <div class="col-5">
-                                            <div class="row TBNOborder">
-                                                <asp:Repeater ID="rptLeaderJobTitle" runat="server">
-                                                    <ItemTemplate>
-                                                        <div class="col Title TBborder"><%#Eval("jobtitle") %></div>
-                                                    </ItemTemplate>
-                                                </asp:Repeater>
-                                            </div>
-                                        </div>
-                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
-                                        <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_adjust_comment", "調整說明")%></div>
-                                    </div>
                                     <asp:Repeater ID="rptDept" runat="server" OnItemDataBound="rptDept_ItemDataBound">
                                         <ItemTemplate>
                                             <div class="TBborder" id="emplist_<%#Eval("deptno") %>" name="emplist">
+
+                                                <div class="row TBborder bg-light-gray">
+                                                    <div class="col-2 Title"><%=PageLangs.Get("eform055_unit", "單位")%></div>
+                                                    <div class="col-2 Title TBborder"><%=PageLangs.Get("eform055_name", "姓名")%></div>
+                                                    <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_manager_score", "主管初評")%></div>
+                                                    <div class="col-5">
+                                                        <div class="row TBNOborder">
+                                                            <asp:Repeater ID="rptLeaderJobTitle" runat="server">
+                                                                <ItemTemplate>
+                                                                    <div class="col Title TBborder"><%#Eval("jobtitle") %></div>
+                                                                </ItemTemplate>
+                                                            </asp:Repeater>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_evaluation_grade", "考核評等")%></div>
+                                                    <div class="col-1 Title TBborder"><%=PageLangs.Get("eform055_adjust_comment", "調整說明")%></div>
+                                                </div>
                                                 <%--單一同仁--%>
                                                 <asp:Repeater ID="rptEmp" runat="server" OnItemDataBound="rptEmp_ItemDataBound">
                                                     <ItemTemplate>
                                                         <div name="empscore" id="score_<%#Eval("empno") %>">
                                                             <div class="row TBNOborder">
                                                                 <div class="col-2 Title TBborder" name="deptinfo" title="<%#Eval("deptno") %>"><%#Eval("deptabbv") %></div>
-                                                                <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>                                                                
+                                                                <%--<div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../eForm/HR/eForm/eform048_approve.aspx?FormStatus=FILED&FormInstSN=<%#Eval("v_serino") %>&doc_type=&cocode=<%#Eval("cocode") %>&empnoFor055=true"><%#Eval("empnamec") %></a></div>--%>
                                                                 <div class="col-2 ContentA AlignC TBborder" name="empinfo" title="<%#Eval("empno") %>"><a target="_blank" href="../../../../../BPM/yzsoft/forms/Read.aspx?tid=<%#Eval("BPMTaskId") %>"><%#Eval("empnamec") %></a></div>
                                                                 <div class="col-1 ContentA AlignC TBborder"><%#Eval("last_sign") != null && Eval("last_sign").ToString().IndexOf("-") > -1 ? Eval("last_sign").ToString().Split('-')[1] : "-" %></div>
                                                                 <div class="col-5">
@@ -553,7 +555,7 @@
                                                     </ItemTemplate>
                                                 </asp:Repeater>
                                                 <%--部門總計--%>
-                                                <div name="deptTotal" class="row TBNOborder">
+                                                <div name="deptTotal" class="row TBNOborder" style="margin-top: 0px; margin-bottom: 1rem; border: solid 3px;">
                                                     <div class="col-5 TBborder Title bg-light-blue"><%=PageLangs.Get("eform055_dept_grade_count", "部門評等人數")%></div>
                                                     <div class="col-5">
                                                         <div class="row">
@@ -600,7 +602,7 @@
                     <uc3:uceSignHistory ID="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment ID="uceFormComment" runat="server"></uc3:uceFormComment>
                     <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
-                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True" ></uc3:uceFormApply>
+                    <uc3:uceFormApply ID="uceFormApply" runat="server" HasSave="True"></uc3:uceFormApply>
                 </div>
             </section>
             <footer>

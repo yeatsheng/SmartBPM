@@ -116,11 +116,11 @@ order by a.cocode, a.empno, a.xlevel";
             DutyScript = s.dutyscript
         }).ToList();
     }
-    public IEnumerable<FRM057_D2> GetFRM057_D2s(string cocode, string empno, string obj_year, string obj_ver)
+    public IEnumerable<FRM057_D2> GetFRM057_D2s(string cocode, string empno, string obj_year, string obj_ver, string formrole)
     {
         var groupfoodchn = GetGroupfoodchn_Extra(cocode, empno, obj_year, obj_ver);
         var skippedManager = GetFRM057_R1s("SkippedSupervisor");
-        var scoringItems = GetFRM057_R2(obj_year, obj_ver, "High_01");
+        var scoringItems = GetFRM057_R2(obj_year, obj_ver, formrole);
         var d2s = new List<FRM057_D2>();
         foreach (var supervisor in groupfoodchn.Where(w => !skippedManager.Select(s => s.empno).Contains(w.suvisor)))
         {
@@ -170,13 +170,43 @@ order by a.cocode, a.empno, a.xlevel";
     {
         using (var ee = GetExecutionEngineByCococde(cocode))
         {
-            var sql = @"select * from dmb002 where cocode = :cocode and empno = :empno and status = 'N' and memo2 = '績效主管評分表(高階)'";
+            var sql = @"select * from dmb002 where cocode = :cocode and empno = :empno and status = 'N' and form_role is not null ";
             var sqlParams = new
             {
                 cocode = cocode,
                 empno = empno
             };
             return ee.ExecuteDataTable(sql, sqlParams).Rows.Count > 0;
+        }
+    }
+    public DataTable GetDHR623Rewards(string year, string helf, string cocode, string empno)
+    {
+        using (var ee = GetExecutionEngineByCococde(cocode))
+        {
+            var sql = @"select * from frm048_dhr623_rewards where year = :year and helf = :helf and empno = :empno";
+            var sqlParams = new
+            {
+                year = year,
+                helf = helf,
+                cocode = cocode,
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    public DataTable GetDHR624AttendRecords(string year, string helf, string cocode, string empno)
+    {
+        using (var ee = GetExecutionEngineByCococde(cocode))
+        {
+            var sql = @"select * from frm048_dhr624_attendrecords  where year = :year and helf = :helf and empno = :empno";
+            var sqlParams = new
+            {
+                year = year,
+                helf = helf,
+                cocode = cocode,
+                empno = empno
+            };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
 }

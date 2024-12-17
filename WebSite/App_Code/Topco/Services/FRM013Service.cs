@@ -47,8 +47,9 @@ public class FRM013Service
         var bpChainId = "supers-1";//(執行長級)
         var originalChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");//所屬公司董事長      
         var appendUserId = "";
-        
-        if (formData.APP_EFORM_COMMON.Cocode == "J23")
+
+        //公司別非崇越(A)和安永生活(J10)：簽核至董事長(簽核角色：Chairman)
+        if (formData.APP_EFORM_COMMON.Cocode != "A" && formData.APP_EFORM_COMMON.Cocode != "J10")
         {
             bpChainId = "supers-0";
             appendUserId += originalChairman + ";";

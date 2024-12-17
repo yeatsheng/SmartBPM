@@ -233,9 +233,9 @@ public class FRM061Service
     }
     public List<string> GetCocodeUseHRM()
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
-            var sql = @"select Cocode from FRM061_R4";
+            var sql = @"select cocode from dgl900 where HRM_ACTIVE='Y' and eip_active='Y'";
             return ee.Query<string>(sql, null).ToList();
             //return new string[] { "A", "A01", "J08", "003", "M", "P", "K", "J09", "J13", "H", "H01", "J07", "J10", "J13" }.ToList();
         }

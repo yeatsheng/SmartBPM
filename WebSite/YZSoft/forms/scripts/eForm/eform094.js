@@ -197,7 +197,6 @@ function minusCoCodes(leftCtl, rightCtl) {
 }
 
 function zoneInit(val, stru, el) {
-    debugger;
     if (val == '') return true;
 
     var $select = $(el).next();
@@ -322,9 +321,8 @@ function doTransaction(data) {
 }
 
 function ApproveTransaction(data) {
-
-    TOPCO.tempData = data;
     debugger;
+    TOPCO.tempData = data;
     var resultData = TOPCO.ajax('../../Handlers/eForm094.ashx?method=DoTransaction', data['FormData']);
     if (resultData == null) {
         return false;
@@ -347,15 +345,27 @@ function ApproveTransaction(data) {
         } else {
             // 這裡可以加入當 result 為 false 時的其他邏輯處理
         }
+        //正式區
+        if (data['FormData']['FRM094']['AnnounceRangeValue'] == '03' || data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
+            sendmail();
+        }
+
     }
 
+    ////測試
+    //if (data['FormData']['FRM094']['AnnounceRangeValue'] == '03' || data['FormData']['FRM094']['AnnounceRangeValue'] == '02') {
+    //    sendmail();
+    //}
 
     //將要寫入的資料補充進去
     TOPCO.setFormValue('FRM094', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM094', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM094', 'DestinationUserC', resultData.DestinationUserC);
-    TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);
+    /*TOPCO.setFormValue('FRM094', 'MailTo', resultData.MailTo);*/
 
+ 
+
+    
     return true;
 }
 
@@ -411,3 +421,65 @@ function windowsconfrim(data) {
 
 
 }
+function sendmail() {
+    var tid = $("#hfDataTid").val();
+    var toAddress = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com";
+    var subject = "測試標題094";
+    var content = "測試文件內容094";
+
+    debugger;
+
+    // Locate the div with id uceFormFileUpload_attAttachFiles
+    var attachmentContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var fileidString = "";
+    var filenames = "";
+
+    if (attachmentContainer) {
+        // Find all child divs with a fileid attribute
+        var fileDivs = attachmentContainer.querySelectorAll("div[fileid]");
+
+        // Extract fileid and filename for each file div
+        var attachments = Array.from(fileDivs).map(div => {
+            var fileid = div.getAttribute("fileid");
+            var filename = div.getAttribute("filename");
+            return { fileid, filename };
+        });
+
+        // Join fileids and filenames with commas
+        fileidString = attachments.map(a => a.fileid).join(",");
+        filenames = attachments.map(a => a.filename).join(",");
+    }
+
+    // Call the AJAX function with fileIds and filenames
+    var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileIds=' + fileidString + '&fileNames=' + filenames);
+}
+
+
+//function sendmail() {
+//    var tid = $("#hfDataTid").val();
+//    var toAddress = "alfven.kuo@topco-global.com;barbara.lien@topco-global.com;ricky.cho@topco-global.com";
+//    var subject = "測試標題094";
+//    var content = "測試文件內容094";
+
+//    debugger;
+//    //// 檢查是否存在附件
+//    //let attachmentsContainer = document.querySelector('#uceFormFileUpload_attAttachFiles');
+//    //let attachments = attachmentsContainer.querySelectorAll('.yz-xform-field-attachments-item');
+
+//    // 找到 id 為 uceFormFileUpload_attAttachFiles 的 div
+//    var attachmentContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+//    if (attachmentContainer) {
+//        // 查找所有具有 fileid 屬性的子 div
+//        var fileDivs = attachmentContainer.querySelectorAll("div[fileid]");
+
+//        // 提取所有 fileid 值並用逗號隔開
+//        var fileidValues = Array.from(fileDivs).map(div => div.getAttribute("fileid"));
+//        var fileidString = fileidValues.join(",");
+
+//    } else {
+
+//    }
+//    var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail&fileIds=' + fileidString);
+//    //var resultVal22 = TOPCO.ajax('../../Handlers/eForm094.ashx?method=SendSMTPEmail');
+
+//}
