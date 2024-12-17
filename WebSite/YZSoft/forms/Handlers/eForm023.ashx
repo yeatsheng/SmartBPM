@@ -25,26 +25,6 @@ public class eForm023 : YZServiceHandler
     {
         _frmSrv = new FRM023Service(_dbSrv);
     }
-    //public object DoTransaction(HttpContext context)
-    //{
-    //    var yzReq = new YZRequest(context);
-    //    var formData = yzReq.GetFromPostData<Form023Data>();
-    //    //var ApplySeal = formData.FRM023.ApplySeal;
-    //    //var COCODE = formData.FRM023.CoCode;
-    //    return new RespData
-    //    {
-    //        success = true,
-    //        DestinationUserC = _frmSrv.GetAllUsersInStationC(formData),
-    //        // DestinationUserE = _frmSrv.GetAllUsersInStationE(formData),
-    //    };
-    //}
-    //class RespData
-    //{
-    //    public bool success { get; set; }
-    //    public string DestinationUserC { get; set; }
-    //    //public string DestinationUserE { get; set; }
-    //}
-
 
     public object DoTransaction(HttpContext context)
     {
@@ -123,18 +103,6 @@ public class eForm023 : YZServiceHandler
         var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
         // 將 DataTable 存入 Session，便於後續操作
         HttpContext.Current.Session[cacheName] = dt;
-
-
-        //// 返回 JSON 結構給前端
-        //context.Response.ContentType = "application/json";
-        //if (dt == null || dt.Rows.Count == 0)
-        //{
-        //    context.Response.Write("[]"); // 資料為空時返回空陣列
-        //}
-        //else
-        //{
-        //    context.Response.Write(JsonConvert.SerializeObject(dt)); // 返回查詢結果
-        //}
     }
 
     public object GetOldKeeper(HttpContext context)
@@ -161,56 +129,6 @@ public class eForm023 : YZServiceHandler
             data = data,
         };
     }
-
-
-    //public object GetOldKeeper(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("cocode");
-    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-    //    var keeper = yz.GetString("keeper");
-
-    //    var result = _frmSrv.GetOldKeeper(cocode, queryDesc, keeper);
-
-    //    //return new
-    //    //{
-    //    //    success = true,
-    //    //    data = result,
-    //    //};
-
-    //    return new
-    //    {
-    //        success = true,
-    //        data = new[]
-    //    {
-    //            new { asno = "001", memo = "備註1" },
-    //            new { asno = "002", memo = "備註2" }
-    //        }
-    //    };
-
-
-    //}
-
-
-    //public object GetERPKeeper(HttpContext context)
-    //{
-    //    //var yzReq = new YZRequest(context);
-
-
-    //    var yz = new YZRequest(context);
-    //    var formData = yz.GetFromPostData<Form023Data>();
-    //    var cocode = yz.GetString("cocode");
-    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-    //    var keeper = yz.GetString("keeper");
-
-    //    string sealExclude = _frmSrv.GetERPKeeper(cocode, queryDesc, keeper);
-
-    //    return new
-    //    {
-    //        success = true,
-    //        SealExclude = sealExclude
-    //    };
-    //}
 
     //取得erp保管人姓名
     public object GetERPKeeperNo(HttpContext context)
@@ -250,23 +168,6 @@ public class eForm023 : YZServiceHandler
         };
     }
 
-    //public object GetERPKeeperNo(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var formData = yz.GetFromPostData<Form023Data>();
-    //    var cocode = yz.GetString("cocode");
-    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-    //    var keeper = yz.GetString("keeper");
-
-    //    string KeeperUserName = _frmSrv.GetERPKeeperNo(cocode, queryDesc, keeper);
-
-    //    return new
-    //    {
-    //        success = true,
-    //        keeperUserName = KeeperUserName
-    //    };
-
-    //}
     // 伺服器端的 Handlers
     public object GetUserNames(HttpContext context) {
 
@@ -301,64 +202,6 @@ public class eForm023 : YZServiceHandler
             CFO_Keeper = CFOKeepermemberEmpNo
         };
     }
-
-    ////取得財務長CFO角色(MemberEmpNo)寫入主表CFO欄位
-    //public object GetMemberCFO(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cocode = yz.GetString("cocode");
-
-    //    // 獲取BPRoleID = 'CFO'的MemberEmpNo
-    //    var memberEmpNo = _frmSrv.GetMemberEmpNo(cocode);
-
-    //    // 獲取該工號對應的員工名稱
-    //    string memberEmpName = string.IsNullOrEmpty(memberEmpNo) 
-    //        ? "" 
-    //        : _frmSrv.GetEmployeeName(cocode, memberEmpNo);//如果頻繁查詢CFO工號及姓名則在SERVICE.CS RETURN會比較好
-
-    //    // 返回物件，包含工號和名稱
-    //    return new 
-    //    {
-    //        success = true,
-    //        EmpNo = memberEmpNo,
-    //        EmpName = memberEmpName
-    //    };
-    //}
-
-    //public object GetMemberCFO(HttpContext context) {
-
-    //    var yz = new YZRequest(context);
-    //    var formData = yz.GetFromPostData<Form023Data>();
-    //    var cocode = yz.GetString("cocode");
-    //    //var empno = yz.GetString("Empno");
-
-    //    var MemberEmpNo = _frmSrv.GetMemberEmpNo(cocode);//獲取BPRoleID = 'CFO'的MemberEmpNo
-    //    //var empName = _frmSrv.GetEmployeeName(cocode, empno); // 獲取員工名稱
-    //    //var keepUserName = _frmSrv.GetEmployeeName(cocode, keepuser); // 獲取保管員名稱
-
-    //    // 返回兩個名稱的物件
-    //    //return new { success = true, EmpName = MemberEmpNo, EMPNAME = MemberEmpName };
-    //    return new { success = true, EmpName = MemberEmpNo };
-
-    //}
-
-    //public object GetUserName(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var formData = yz.GetFromPostData<Form023Data>();
-    //    var cocode = yz.GetString("cocode");
-    //    //var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-    //    var empno = yz.GetString("Empno");
-
-    //    string UserName = _frmSrv.GetEmployeeName(cocode, empno);
-
-    //    return new
-    //    {
-    //        success = true,
-    //        UserName = UserName
-    //    };
-
-    //}
 
     public object Updatedfx075 (HttpContext context)
     {
@@ -510,24 +353,5 @@ public class eForm023 : YZServiceHandler
             return new { Status = "NoData", Message = "No matching records found." };
         }
     }
-
-
-    //public object GetEmpName(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cacheName = yz.GetString("cacheName", "");
-    //    var val = yz.GetString("newcocode");
-    //        var cocode = yz.GetString("cocode");
-    //    return new d1EmpName
-    //    {
-    //        success = true,
-    //        EmpName = _frmSrv.GetRemitEmpName(val,cocode),
-    //    };
-    //}
-    //class d1EmpName
-    //{
-    //    public bool success { get; set; }
-    //    public string EmpName { get; set; }
-    //}
 
 }
