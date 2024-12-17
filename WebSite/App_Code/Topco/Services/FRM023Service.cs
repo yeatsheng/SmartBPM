@@ -55,30 +55,83 @@ public class FRM023Service
         var bpChainId = "";
         var appendUserId = "";
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        //去撈r1CheckLeader 的bpChainId
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var supers0NO6 = "00006"; // 直接指定值
+
+        // 去撈 r1CheckLeader 的 bpChainId
         var ApplySealName = formData.FRM023.ApplySealName;
         var COCODE = formData.APP_EFORM_COMMON.Cocode;
-
         var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
-        var ddlApplyScript = formData.FRM023.ApplyScript;//等於3、4
+        var ddlApplyScript = formData.FRM023.ApplyScript; // 等於3、4
+
         if (ddlApplyScript == "3" || ddlApplyScript == "4")
         {
             bpChainId = "supers-0";
         }
-        else {
+        else
+        {
             bpChainId = CheckLeader;
         }
+
         // 若 bpChainId 為 supers-0，則執行 supers-1，高階移至D
         if (bpChainId == "supers-0")
         {
             bpChainId = "supers-1";
         }
 
+        // 取得所有人員
+        var nextUsers = _procSrv.GetFoodChainAllUsers(
+            FORM_ID,
+            formData.APP_EFORM_COMMON.Cocode,
+            bpChainId,
+            formData.APP_EFORM_COMMON.ApplyDeptNO,
+            formData.APP_EFORM_COMMON.ApplyEmpNo,
+            appendUserId);
 
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        // 過濾掉指定人員
+        var filteredUsers = nextUsers
+            .Split(';') // 假設 nextUsers 是用分號分隔的字串
+            .Where(user => user != ceo &&
+                           user != supers0NO6 &&
+                           user != chairman &&
+                           user != groupChairman)
+            .ToArray();
 
-        return nextUsers;
+        // 組合回字串並回傳
+        return string.Join(";", filteredUsers);
     }
+
+
+    //public string GetAllUsersInStationC(Form023Data formData)
+    //{
+    //    var bpChainId = "";
+    //    var appendUserId = "";
+    //    var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+    //    //去撈r1CheckLeader 的bpChainId
+    //    var ApplySealName = formData.FRM023.ApplySealName;
+    //    var COCODE = formData.APP_EFORM_COMMON.Cocode;
+
+    //    var CheckLeader = GetCheckLeader(COCODE, ApplySealName);
+    //    var ddlApplyScript = formData.FRM023.ApplyScript;//等於3、4
+    //    if (ddlApplyScript == "3" || ddlApplyScript == "4")
+    //    {
+    //        bpChainId = "supers-0";
+    //    }
+    //    else {
+    //        bpChainId = CheckLeader;
+    //    }
+    //    // 若 bpChainId 為 supers-0，則執行 supers-1，高階移至D
+    //    if (bpChainId == "supers-0")
+    //    {
+    //        bpChainId = "supers-1";
+    //    }
+
+
+    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+
+    //    return nextUsers;
+    //}
 
     /// <summary>
     /// 取得印鑑類別核准主管
@@ -1257,81 +1310,6 @@ SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' 
         return nextUsers;
     }
 
-
-    /// <summary>
-    /// 取得專案簽核的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationP(Form023Data formData, params string[] removeValues)
-    {
-        var nextUser = _projSrv.GetSignUsers(new ProjectQueryModel
-        {
-            CoCode = formData.APP_EFORM_COMMON.Cocode,
-            ProjId = formData.FRM023.ProjNo
-        }, FORM_ID);
-
-        return nextUser.RemoveRepeatSigner(removeValues);
-    }
-
-/// <summary>
-/// 取得專案簽核人員資料
-/// </summary>
-/// <param name="formData"></param>
-/// <returns></returns> 
-private string GetProjectData(Form023Data formData, UserInfoModel loginUser)
-    {
-        var empnos = "";
-        var msg = "";
-        var msgresult = "";
-        List<string> list = new List<string>();
-        var result = string.Empty;
-        var _commonSrv = new CommonService();
-        var _configSrv = new ConfigService();
-        var url = string.Format("{0}/CommonApi/EIP/{1}", _configSrv.GetSetting("PreSiteURL"), "GetProjEmpNo");
-        object postdata = new { ProjNo = formData.FRM023.ProjNo };
-        try
-        {
-            var postapi = _commonSrv.PostAPI(formData.APP_EFORM_COMMON.ApplyEmpNo, loginUser.UserPwd, url, JsonConvert.SerializeObject(postdata), out result);
-            if (postapi)
-            {
-                JsonTextReader jsonTextReader = new JsonTextReader(new StringReader(result));
-                jsonTextReader.SupportMultipleContent = true;
-                if (jsonTextReader.Read())
-                {
-                    var data = JsonConvert.DeserializeObject<Dictionary<string, object>>(result);
-                    if (data["ResponseData"] != null)
-                    {
-                        var responsedata = data["ResponseData"].ToString();
-                        var ProjEmpNoData = JsonConvert.DeserializeObject<ProjEmpNoObj[]>(responsedata);
-                        foreach (var item in ProjEmpNoData)
-                        {
-                            list.Add(item.EmpNo);
-                        }
-                        empnos = string.Join(";", list);
-                    }
-                }
-            }
-            else
-            {
-                msg = result;
-                _logSrv.Log(LogLevel.Information, result);
-            }
-        }
-        catch (Exception ex)
-        {
-            msg = ex.Message;
-            _logSrv.Log(LogLevel.Information, ex);
-        }
-
-        if (!string.IsNullOrEmpty(msg))
-            msgresult = empnos + "_" + msg;
-        else
-            msgresult = empnos;
-
-        return msgresult;
-    }
-
     /// <summary>
     /// 取得相關會簽人員的簽核資訊A
     /// </summary>
@@ -1362,6 +1340,24 @@ private string GetProjectData(Form023Data formData, UserInfoModel loginUser)
         }
         return reporttopresigner;
     }
+    /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGC(Form023Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-1";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
 
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
 
 }

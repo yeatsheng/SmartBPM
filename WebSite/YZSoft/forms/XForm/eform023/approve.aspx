@@ -87,6 +87,11 @@
         //    hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySealType.XDataBind);
         //    hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
         //}
+        if(FormSetting.IsShowReportTo && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser)) 
+        { 
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO";
+        }
 
         var OldSealUsageVal = formData.FRM023.OldSealUsage;
         if (OldSealUsageVal == "1")
@@ -154,7 +159,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241105067"></script>
+    <script src="../../scripts/eForm/eform023.js?20241217001"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -482,8 +487,8 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
-                
-                
+                <input type="hidden" id="hidIsReportToChairman" runat="server" />
+                <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
             <div Style="display: none">
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>

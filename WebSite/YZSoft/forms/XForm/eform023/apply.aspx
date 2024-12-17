@@ -245,8 +245,8 @@
         {
             // 預設顯示"蘇州"
             ddlSealDepartment.Items.Clear();
-            ddlSealDepartment.Items.Add(new ListItem("蘇州", "蘇州"));
-            ddlSealDepartment.SelectedValue = "蘇州";
+            ddlSealDepartment.Items.Add(new ListItem("上海、蘇州", "上海、蘇州"));
+            ddlSealDepartment.SelectedValue = "上海、蘇州";
 
             // 同步隱藏欄位值
             ddlSealDepartment.Text = "5";//hidSealDepartment.Text = "蘇州"; //改存數字避免撈取R2表時轉換錯誤，R2表沒有TZM公司資料
@@ -335,7 +335,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241126079"></script>
+    <script src="../../scripts/eForm/eform023.js?20241216001"></script>
 
 </head>
 <body>
@@ -601,7 +601,7 @@
                         </tr>
                         <tr>
                             <td colspan="2" style="height: 22px">
-                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
+                                <%=PageLangs.Get("EForm023_Details99", "若有任何問題，歡迎洽詢稽核室！謝謝！")%></td>
                         </tr>
                     </table>
 
@@ -800,209 +800,6 @@
                 </div>
 
                     <br />
-                    <%--k2樣式--%>
-                    <table id="tbKeeper" style="display: none;">
-                                        <tr>
-                                            <td align="center" colspan="2" style="height: 22px">
-                                                印鑑保管人參考表</td>
-                                        </tr>
-                                        <tr style="background-color: #f1f1f1;">
-                                            <td class="text-left">
-                                                類別</td>
-                                            <td class="text-left">
-                                                保管單位</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                保險印鑑</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                人事主辦</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                進出口印鑑</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                進出口部</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                發票章</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                會計部</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                收發章</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                總機櫃台</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                收款章</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                部門祕書</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                單位用章</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                部門祕書或個人</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                其他</td>
-                                            <td class="text-left" style="border: 1px solid #808080;">
-                                                申請人指定</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2" style="height: 22px">
-                                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
-                                        </tr>
-                                    </table>
-                    <table id="tbKeeperForM" style="width: 295px; display: none; border: #000000" class="s9lh14ls1"
-                        border="1" cellpadding="2" cellspacing="0">
-                        <tr>
-                            <td align="center" colspan="2" style="height: 22px">
-                                印鑑保管人參考表</td>
-                        </tr>
-                        <tr style="background-color: #f1f1f1;">
-                            <td>
-                                類別</td>
-                            <td>
-                                保管單位</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                保險印鑑</td>
-                            <td>
-                                母公司 - 人事主辦</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                進出口印鑑</td>
-                            <td>
-                                母公司 - 進出口部</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                發票章</td>
-                            <td>
-                                母公司 - 會計部</td>
-                        </tr>
-                        <tr>
-                            <td style="height: 21px">
-                                收發章</td>
-                            <td style="height: 21px">
-                                管理單位</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                收款章</td>
-                            <td>
-                                部門祕書</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                單位用章</td>
-                            <td>
-                                部門祕書或個人</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                其他</td>
-                            <td>
-                                申請人指定</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
-                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
-                        </tr>
-                    </table>
-                    <table id="tbKeeperForZ" style="width: 295px; display: none; border: #000000" class="s9lh14ls1"
-                        border="1" cellpadding="2" cellspacing="0">
-                        <tr>
-                            <td align="center" colspan="2" style="height: 22px">
-                                印鑑保管人參考表</td>
-                        </tr>
-                        <tr style="background-color: #f1f1f1;">
-                            <td>
-                                類別</td>
-                            <td>
-                                保管單位</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                財務章</td>
-                            <td>
-                                財務部主管</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                公章</td>
-                            <td>
-                                副總經理</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                法人章</td>
-                            <td>
-                                副總經理</td>
-                        </tr>
-                        <tr>
-                            <td style="height: 21px">
-                                合同專用章</td>
-                            <td style="height: 21px">
-                                副總經理</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                發票專用章</td>
-                            <td>
-                                財務部主管</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                總經理章</td>
-                            <td>
-                                副總經理</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                收發章</td>
-                            <td>
-                                行政部主管</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                單位印章</td>
-                            <td>
-                                行政部主管</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                工地專用章</td>
-                            <td>
-                                工地主任</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                竣工圖章</td>
-                            <td>
-                                工地主任</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                其他</td>
-                            <td>
-                                申請人指定</td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
-                                若有任何問題，歡迎洽詢稽核室！謝謝！</td>
-                        </tr>
-                    </table>
-                    <%--k2樣式--%>
-
 
                     <div class="row TBborder " runat="server">
                             <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
