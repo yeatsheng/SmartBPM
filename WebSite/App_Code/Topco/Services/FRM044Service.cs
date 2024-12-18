@@ -1,0 +1,759 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using Topco.DAL.Services.DB;
+using System.Linq;
+using Topco.Utility.Services;
+
+/// <summary>
+/// FRM044Service 的摘要描述
+/// </summary>
+public class FRM044Service
+{
+    private readonly IDbService _dbSrv;
+    private readonly ProcessService _procSrv;
+    private readonly SharedService _sharedSrv;
+    private const string FORM_ID = "044";
+    private readonly ILogService _logSrv;
+    public FRM044Service(IDbService dbSrv)
+    {
+        _dbSrv = dbSrv;
+        _procSrv = new ProcessService();
+        _sharedSrv = new SharedService();
+    }
+    /// <summary>
+    /// 取得階層主管的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationA(Form044Data formData)
+    {
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        var bpChainId = "";
+
+        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
+        {
+            if (formData.FRM044.AreaId.Equals("1"))
+            {
+                bpChainId = "supers-3";
+            }
+            else if (formData.FRM044.AreaId.Equals("2"))
+            {
+                bpChainId = "supers-1";
+            }
+        }
+        else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
+        {
+            bpChainId = "supers-3";
+        }
+        else
+        {
+            bpChainId = "supers-1";
+        }
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+
+
+    /// <summary>
+    /// 取得相關會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form044Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+        return nextUser;
+    }
+
+    public DataTable GetAttachForm042(string empno, string cocode)
+    {
+        return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "042" });
+    }
+    public DataTable GetForm042Service(string empno, string cocode)
+    {
+        return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042" });
+    }
+    public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
+    {
+        var dt = new DataTable();
+
+        var foodchnList = string.Empty;
+        var foodchnList_QuitNot = string.Empty;
+        DataTable dtFoodchn = new DataTable();
+        DataTable dtLeaveFormInstID = new DataTable();
+
+        var extraBPMSQL = string.Empty;
+        var extraK2SQL = string.Empty;
+        var extraEFSQL = string.Empty;
+
+        if (assignForms != null && assignForms.Any())
+        {
+            var formatData = string.Join(",", assignForms.Select(x => string.Format("'{0}'", x)));
+            extraBPMSQL += " and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in (" + formatData + ")";
+            extraK2SQL += " and DocID in (" + formatData + ")";
+            extraEFSQL += " and 1 <> 1 ";
+        }
+
+        using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        using (var exeEngineEForm = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            // 查詢發起主管下所有人員（不排除已離職）
+            var sql = @"
+            SELECT DISTINCT a.empno 
+            FROM groupfoodchn a, dcd003$master b
+            WHERE a.supervisor =:empno AND a.cocode =:cocode AND a.cocode = b.cocode AND a.empno = b.empno AND b.estatus <> '3'";
+            dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno = empno, cocode = cocode });
+
+            foodchnList = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
+
+            // 查詢發起主管下所有在職人員
+            sql = @"
+            SELECT DISTINCT a.empno 
+            FROM groupfoodchn a, dcd003$master b
+            WHERE a.supervisor =:empno AND a.cocode =:cocode AND a.cocode = b.cocode AND a.empno = b.empno AND b.estatus <> '3' AND a.quitdate IS NULL";
+            dtFoodchn = exeEngine.ExecuteDataTable(sql, new { Empno = empno, Cocode = cocode });
+
+            foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
+
+            // 整理留停表單資料
+            sql = string.Format(@"
+    SELECT t1.* 
+    FROM (
+        SELECT 
+            cocode + '_' + forminstid AS selectvalue, 
+            forminstid, 
+            leaveempno AS empno, 
+            leaveempname AS empnamec, 
+            folio, 
+            cocode, 
+            LeaveScript, 
+            AccountReserved, 
+            LeavesReserved, 
+            SLeaveDate, 
+            ELeaveDate, 
+            HireDate, 
+            LeaveDClass, 
+            LeaveDutyScript
+        FROM frm042 
+        WHERE cocode = @Cocode 
+          AND (applyempno = @Empno OR applyempno IN ({0})) 
+          AND status = 'FILED' 
+          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+        
+        UNION 
+        
+        SELECT 
+            cocode + '_' + forminstid AS selectvalue, 
+            forminstid, 
+            applyempno AS empno, 
+            applyempname AS empnamec, 
+            folio, 
+            cocode, 
+            QuitScript, 
+            Account_Reserved, 
+            Leaves_Reserved, 
+            SstopDate, 
+            EstopDate, 
+            hiredate, 
+            Dclass, 
+            Title
+        FROM frm026 
+        WHERE cocode = @Cocode 
+          AND applyempno IN ({0}) 
+          AND quittype = '3' 
+          AND status = 'FILED' 
+          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
+          AND applyempno NOT IN ({1})
+        
+        UNION 
+        
+        SELECT 
+            a2.selectvalue, 
+            a2.forminstid, 
+            a2.empno, 
+            a2.empnamec, 
+            a2.folio, 
+            a2.cocode, 
+            NULL AS LeaveScript, 
+            NULL AS AccountReserved, 
+            NULL AS LeavesReserved, 
+            NULL AS SLeaveDate, 
+            NULL AS ELeaveDate, 
+            NULL AS HireDate, 
+            NULL AS LeaveDClass, 
+            NULL AS LeaveDutyScript
+        FROM FRM044_R1 a1
+        INNER JOIN (
+            SELECT DISTINCT 
+                cocode + '_' + forminstid AS selectvalue, 
+                forminstid, 
+                applyempno AS empno, 
+                applyempname AS empnamec, 
+                folio, 
+                cocode,
+                QuitScript, 
+                Account_Reserved, 
+                Leaves_Reserved, 
+                SstopDate, 
+                EstopDate, 
+                hiredate, 
+                Dclass, 
+                Title
+            FROM frm026 
+            WHERE status = 'FILED'
+            
+            UNION 
+            
+            SELECT DISTINCT 
+                cocode + '_' + forminstid AS selectvalue, 
+                forminstid, 
+                applyempno AS empno, 
+                applyempname AS empnamec, 
+                folio, 
+                cocode,
+                LeaveScript, 
+                AccountReserved, 
+                LeavesReserved, 
+                SLeaveDate, 
+                ELeaveDate, 
+                HireDate, 
+                LeaveDClass, 
+                LeaveDutyScript
+            FROM frm042 
+            WHERE status = 'FILED'
+        ) a2 
+        ON a1.cocode = @Cocode 
+           AND a1.empno = @Empno 
+           AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
+           AND a1.assigncocode = a2.cocode 
+           AND a1.assignforminstid = a2.forminstid
+    ) t1 
+    WHERE NOT (
+        SELECT COUNT(*) 
+        FROM frm044 t2 
+        WHERE t2.leaveForminstid = t1.selectvalue AND t2.status <> 'DELETED'
+    ) > 0 
+    ORDER BY empno", foodchnList, foodchnList_QuitNot);
+
+
+
+            //sql = string.Format(@"
+            //SELECT t1.* FROM (
+            //    SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, leaveempname AS empnamec, folio, cocode 
+            //    FROM frm042 
+            //    WHERE cocode = @Cocode AND (applyempno = @Empno OR applyempno IN ({0})) AND status = 'FILED' 
+            //          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+            //    UNION 
+            //    SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
+            //    FROM frm026 
+            //    WHERE cocode = @Cocode AND applyempno IN ({0}) AND quittype = '3' AND status = 'FILED' 
+            //          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) AND applyempno NOT IN ({1})
+            //    UNION 
+            //    SELECT a2.* 
+            //    FROM FRM044_R1 a1
+            //    INNER JOIN (
+            //        SELECT DISTINCT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
+            //        FROM frm026 WHERE status = 'FILED'
+            //        UNION 
+            //        SELECT DISTINCT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
+            //        FROM frm042 WHERE status = 'FILED'
+            //    ) a2 
+            //    ON a1.cocode = @Cocode AND a1.empno = @Empno 
+            //       AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
+            //       AND a1.assigncocode = a2.cocode AND a1.assignforminstid = a2.forminstid
+            //) t1 
+            //WHERE NOT (
+            //    SELECT COUNT(*) 
+            //    FROM frm044 t2 
+            //    WHERE t2.leaveForminstid = t1.selectvalue AND t2.status <> 'DELETED'
+            //) > 0 
+            //ORDER BY empno", foodchnList, foodchnList_QuitNot);
+
+            dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
+        }
+
+        // 合併查詢結果
+        if (dtLeaveFormInstID != null && dtLeaveFormInstID.Rows.Count > 0)
+        {
+            dt.Merge(dtLeaveFormInstID);
+        }
+
+        return dt;
+    }
+
+
+
+    //public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
+    //{
+    //    var extraBPMSQL = string.Empty;
+    //    var extraK2SQL = string.Empty;
+    //    var extraEFSQL = string.Empty;
+    //    var dt = new DataTable();
+
+    //    // 新增：定義所需的資料表與查詢變數
+    //    DataTable dtFoodchn = new DataTable();
+    //    DataTable dtLeaveFormInstID = new DataTable();
+    //    string foodchnList = string.Empty;
+    //    string foodchnList_QuitNot = string.Empty;
+
+    //    if (assignForms != null && assignForms.Any())
+    //    {
+    //        var formatData = assignForms.Select(x => string.Format("'{0}'", x));
+    //        extraBPMSQL += string.Format(" and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in ({0})", string.Join(",", formatData));
+    //        extraK2SQL += string.Format(" and DocID in ({0})", string.Join(",", formatData));
+    //        extraEFSQL += " and 1 <> 1 ";
+    //    }
+
+    //    var sql = string.Empty;
+
+    //    try
+    //    {
+    //        // 新增：取得留停表單資料的邏輯
+    //        using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        using (var exeEngineEForm = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+    //        //using (var exeEngine = ExecutionEngine.CreateNewExecutionEngine(AppSetting.JPSServer, AppSetting.JPSConnString))
+    //        //using (var exeEngineEForm = ExecutionEngine.CreateNewExecutionEngine(AppSetting.EFORMDBServer, AppSetting.EFORMDBConnString))
+    //        {
+    //            var eQuery = new ExecutionQuery();
+    //            var sbQuery = new StringBuilder();
+
+    //            // 取得發起主管下的所有人員，不排除已離職人員
+    //            sbQuery.Append(" select distinct a.empno from groupfoodchn a,dcd003$master b ")
+    //                   .Append(string.Format(" where a.supervisor='{0}' and a.cocode='{1}' and a.cocode=b.cocode and a.empno=b.empno and b.estatus<>'3' ", empno, cocode));
+    //            eQuery.Query = sbQuery.ToString();
+    //            dtFoodchn = exeEngine.ExecuteDataTable(eQuery);
+    //            if (dtFoodchn != null && dtFoodchn.Rows.Count > 0)
+    //                foreach (DataRow dr in dtFoodchn.Rows)
+    //                    foodchnList += dr["empno"].ToString() + ",";
+    //            if (!string.IsNullOrEmpty(foodchnList))
+    //                foodchnList = foodchnList.TrimEnd(',');
+
+    //            // 取得發起主管下的所有在職人員
+    //            sbQuery.Clear();
+    //            sbQuery.Append(" select distinct a.empno from groupfoodchn a,dcd003$master b ")
+    //                   .Append(string.Format(" where a.supervisor='{0}' and a.cocode='{1}' and a.cocode=b.cocode and a.empno=b.empno and b.estatus<>'3' and a.quitdate is null ", empno, cocode));
+    //            eQuery.Query = sbQuery.ToString();
+    //            dtFoodchn = exeEngine.ExecuteDataTable(eQuery);
+    //            if (dtFoodchn != null && dtFoodchn.Rows.Count > 0)
+    //                foreach (DataRow dr in dtFoodchn.Rows)
+    //                    foodchnList_QuitNot += dr["empno"].ToString() + ",";
+    //            if (!string.IsNullOrEmpty(foodchnList_QuitNot))
+    //                foodchnList_QuitNot = foodchnList_QuitNot.TrimEnd(',');
+
+    //            // 整理留停表單資料
+    //            sbQuery.Clear();
+    //            sbQuery.Append(" select t1.* from ( ")
+    //                   .Append(" select cocode+'_'+forminstid as selectvalue, forminstid,leaveempno as empno,leaveempname as empnamec,folio, cocode ")
+    //                   .Append(" from frm042 ")
+    //                   .Append(string.Format(" where cocode='{0}' and (applyempno='{1}' or applyempno in ('{2}') ) and status='FILED' and CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112) ",
+    //                           cocode, empno, foodchnList.Replace(",", "','")))
+    //                   .Append(" union ")
+    //                   .Append(" select cocode+'_'+forminstid as selectvalue, forminstid,applyempno as empno,applyempname as empnamec,folio, cocode ")
+    //                   .Append(" from frm026 ")
+    //                   .Append(string.Format(" where cocode='{0}' and applyempno in ('{1}') and quittype='3' and status='FILED' and CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) and applyempno not in ('{2}') ",
+    //                           cocode, foodchnList.Replace(",", "','"), foodchnList_QuitNot.Replace(",", "','")))
+    //                   .Append(" ) t1 ");
+    //            eQuery.Query = sbQuery.ToString();
+    //            dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(eQuery);
+    //        }
+
+    //        // 原始的BPM & K2邏輯
+    //        #region BPM & K2
+    //        sql = string.Format(@"
+    //        set transaction isolation level snapshot;
+    //        with BPM_BASE as (
+    //         SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
+    //         FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+    //         inner join BPMInstTasks t on t.TaskID = e.TaskID
+    //         WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
+    //        ),
+    //        BPM_STEP as (
+    //         select s.TaskID,max(s.StepID) as StepID
+    //         from BPM_BASE
+    //         inner join BPMInstProcSteps s on BPM_BASE.TaskID = s.TaskID
+    //         group by s.TaskID
+    //        ),
+    //        BPM as (
+    //         select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
+    //         from BPM_BASE
+    //         inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
+    //        ),
+    //        K2 as (
+    //         SELECT CoCode,eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime,ItemClient + '?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as 'ItemClient'
+    //         FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+    //         WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser {1}
+    //        )
+    //        select * from BPM
+    //        union
+    //        select * from K2
+    //    ", extraBPMSQL, extraK2SQL);
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+    //        {
+    //            dt = ee.ExecuteDataTable(sql, new
+    //            {
+    //                Cocode = cocode,
+    //                SUser = empno
+    //            });
+
+    //            if (!dt.Columns.Contains("SDateTime"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, string.Format("附加表單BPM & K2查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}", cocode, empno, sql));
+    //            }
+    //        }
+    //        #endregion
+
+
+    //        #region EF 原始的EF邏輯
+    //        sql = string.Format(@"
+    //                    with A as (
+    //                     SELECT DISTINCT 
+    //                            replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak1.resak015 else resda.resda065 END,1,3),'XX','') as cocode,
+    //                      resdd001 DocID,
+    //                      CASE WHEN substring(resdd001, 1, 3) = 'TEI' THEN resda031 ELSE resda031 END eFormInstFolio,
+    //                      resdd002 eFormInstID,
+    //                      replace(replace(replace(replace(replace(replace(resdd001,'TEI',''),'_ODMHXX1','H'),'_ODMHXX','H'),'_ODM1','J'),'_ODM','J'),'ODM','')+'.'+SUBSTRING(resdd.CREATE_DATE,3,2)+'.'+SUBSTRING(resdd002,len(resdd002)-7,8) as formatEFormInstID,
+    //                      resdd003 flowNo,
+    //                      resdd004 branchNo,
+    //                      resdd005 serialNo,
+    //                      resdd006 ApproveNo,
+    //                            resak1.resak002 AS SUserName,
+    //                      Convert(DateTime, resda015) SDateTime
+    //                     FROM resdd AS resdd with(nolock)    
+    //                     INNER JOIN resda AS resda ON resdd001 = resda001 AND resdd002 = resda002
+    //                     LEFT JOIN resak AS resak1 ON resda016 = resak1.resak001
+    //                     WHERE (resak1.resak001 = @USERID) AND (resda021 IN ('2','3','4')) {0}
+    //                    )
+    //                    SELECT 
+    //                    cocode as CoCode,formatEFormInstID AS 'FormInstID' ,CONVERT(varchar(20), max(SDateTime), 120)+' '+max(SUserName)+'::'+max(A.eFormInstFolio) AS 'Folio' ,
+    //                    max(SDateTime) AS 'SDateTime','/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+max(A.DocID)+'&SheetNo='+eFormInstID as 'ItemClient'
+    //                    FROM A
+    //                    where LEN(isnull(formatEFormInstID,'')) > 0 AND A.cocode = @Cocode
+    //                    GROUP BY A.DocID,A.eFormInstID,A.formatEFormInstID,cocode  
+    //                ", extraEFSQL);
+
+    //        using (var ee = _dbSrv.CreateExecutionEngine("EasyFlowConnString"))
+    //        {
+    //            var dtEF = ee.ExecuteDataTable(sql, new
+    //            {
+    //                Cocode = cocode,
+    //                USERID = empno
+    //            });
+
+    //            dt.Columns["FormInstID"].MaxLength = 200;
+    //            dt.Columns["ItemClient"].MaxLength = 500;
+    //            dt.Merge(dtEF);
+
+    //            if (!dt.Columns.Contains("SDateTime"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, string.Format("附加表單EasyFlow查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}",
+    //                    cocode, empno, sql));
+    //            }
+    //        }
+    //        #endregion
+
+    //        // 合併留停表單資料
+    //        if (dtLeaveFormInstID != null && dtLeaveFormInstID.Rows.Count > 0)
+    //        {
+    //            dt.Merge(dtLeaveFormInstID);
+    //        }
+
+    //        var dv = dt.DefaultView;
+    //        if (dt.Columns.Contains("SDateTime")) dv.Sort = "SDateTime DESC";
+
+    //        return dv.ToTable();
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    return dt;
+    //}
+
+
+
+    //public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
+    //{
+    //    var extraBPMSQL = string.Empty;
+    //    var extraK2SQL = string.Empty;
+    //    var extraEFSQL = string.Empty;
+    //    var dt = new DataTable();
+
+    //    if (assignForms != null && assignForms.Any())
+    //    {
+    //        var formatData = assignForms.Select(x => string.Format("'{0}'", x));
+    //        extraBPMSQL += string.Format(" and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in ({0})", string.Join(",", formatData));
+    //        extraK2SQL += string.Format(" and DocID in ({0})", string.Join(",", formatData));
+    //        //extraEFSQL += string.Format(" and resdd001 in ({0})", string.Join(",", formatData));
+    //        extraEFSQL += " and 1 <> 1 ";
+    //    }
+
+    //    var sql = string.Empty;
+
+    //    try
+    //    {
+    //        #region BPM & K2
+    //        sql = string.Format(@"
+    //        set transaction isolation level snapshot;
+    //        with BPM_BASE as (
+    //         SELECT e.TaskID,e.Cocode, e.FormInstID,CONVERT(varchar(20), SDateTime, 120) + ' ' + e.ApplyEmpName+':: '+ + e.Folio as Folio,SDateTime
+    //         FROM [TOPCO_BPM].[dbo].[APP_EFORM_COMMON] e
+    //         inner join BPMInstTasks t on t.TaskID = e.TaskID
+    //         WHERE e.Cocode = @Cocode and e.SUser = @SUser and t.State=N'Approved' {0}
+    //        ),
+    //        BPM_STEP as (
+    //         select s.TaskID,max(s.StepID) as StepID
+    //         from BPM_BASE
+    //         inner join BPMInstProcSteps s on BPM_BASE.TaskID = s.TaskID
+    //         group by s.TaskID
+    //        ),
+    //        BPM as (
+    //         select BPM_BASE.Cocode as 'CoCode',BPM_BASE.FormInstID,BPM_BASE.Folio,BPM_BASE.SDateTime,'/BPM/yzsoft/forms/Read.aspx?tid=' + Convert(varchar,BPM_BASE.TaskID)  as 'ItemClient'
+    //         from BPM_BASE
+    //         inner join BPM_STEP on BPM_BASE.TaskID = BPM_STEP.TaskID
+    //        ),
+    //        K2 as (
+    //         SELECT CoCode,eFormInstID as 'FormInstID', CONVERT(varchar(20), SDateTime, 120) + ' ' + eFormInstFolio  AS 'Folio',SDateTime,ItemClient + '?FormStatus=FILED&FormInstSN='+eFormInstID+'&cocode='+CoCode as 'ItemClient'
+    //         FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+    //         WHERE eFormAction = 'START' AND eFormStatus = 'FILED' AND CoCode = @Cocode AND SUser = @SUser {1}
+    //        )
+    //        select * from BPM
+    //        union
+    //        select * from K2
+    //    ", extraBPMSQL, extraK2SQL);
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+    //        {
+    //            dt = ee.ExecuteDataTable(sql, new
+    //            {
+    //                Cocode = cocode,
+    //                SUser = empno
+    //            });
+
+    //            if (!dt.Columns.Contains("SDateTime"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, string.Format("附加表單BPM & K2查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}", cocode, empno, sql));
+    //            }
+    //        }
+    //        #endregion
+
+    //        #region EF
+    //        sql = string.Format(@"
+    //            with A as (
+    //             SELECT DISTINCT 
+    //                    replace(substring(case when resda.resda065 is null or resda.resda065 ='' then resak1.resak015 else resda.resda065 END,1,3),'XX','') as cocode,
+    //              resdd001 DocID,
+    //              CASE WHEN substring(resdd001, 1, 3) = 'TEI' THEN resda031 ELSE resda031 END eFormInstFolio,
+    //              resdd002 eFormInstID,
+    //              replace(replace(replace(replace(replace(replace(resdd001,'TEI',''),'_ODMHXX1','H'),'_ODMHXX','H'),'_ODM1','J'),'_ODM','J'),'ODM','')+'.'+SUBSTRING(resdd.CREATE_DATE,3,2)+'.'+SUBSTRING(resdd002,len(resdd002)-7,8) as formatEFormInstID,
+    //              resdd003 flowNo,
+    //              resdd004 branchNo,
+    //              resdd005 serialNo,
+    //              resdd006 ApproveNo,
+    //                    resak1.resak002 AS SUserName,
+    //              Convert(DateTime, resda015) SDateTime
+    //             FROM resdd AS resdd with(nolock)    
+    //             INNER JOIN resda AS resda ON resdd001 = resda001 AND resdd002 = resda002
+    //             LEFT JOIN resak AS resak1 ON resda016 = resak1.resak001
+    //             WHERE (resak1.resak001 = @USERID) AND (resda021 IN ('2','3','4')) {0}
+    //            )
+    //            SELECT 
+    //            cocode as CoCode,formatEFormInstID AS 'FormInstID' ,CONVERT(varchar(20), max(SDateTime), 120)+' '+max(SUserName)+'::'+max(A.eFormInstFolio) AS 'Folio' ,
+    //            max(SDateTime) AS 'SDateTime','/EFNET/sso/sso_entry.aspx?Action=EIP&FormStatus=Display&ProgramId='+max(A.DocID)+'&SheetNo='+eFormInstID as 'ItemClient'
+    //            FROM A
+    //            where LEN(isnull(formatEFormInstID,'')) > 0 AND A.cocode = @Cocode
+    //            GROUP BY A.DocID,A.eFormInstID,A.formatEFormInstID,cocode  
+    //        ", extraEFSQL);
+    //        using (var ee = _dbSrv.CreateExecutionEngine("EasyFlowConnString"))
+    //        {
+    //            var dtEF = ee.ExecuteDataTable(sql, new
+    //            {
+    //                Cocode = cocode,
+    //                USERID = empno
+    //            });
+
+    //            dt.Columns["FormInstID"].MaxLength = 200;
+    //            dt.Columns["ItemClient"].MaxLength = 500;
+    //            dt.Merge(dtEF);
+
+    //            if (!dt.Columns.Contains("SDateTime"))
+    //            {
+    //                _logSrv.Log(LogLevel.Information, string.Format("附加表單EasyFlow查無SDateTime紀錄 Cocode:{0} SUser:{1} {2}",
+    //                    cocode, empno, sql));
+    //            }
+    //        }
+    //        #endregion
+
+    //        var dv = dt.DefaultView;
+
+    //        if (dt.Columns.Contains("SDateTime")) dv.Sort = "SDateTime DESC";
+
+    //        return dv.ToTable();
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        _logSrv.Log(LogLevel.Information, ex);
+    //    }
+
+    //    return dt;
+    //}
+
+
+
+    /// <summary>
+    /// 取得復職部門資訊
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable GetDeptData(string cocode)
+    {
+        DataTable dt = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            string sqla;
+
+            // 檢查是否符合指定公司別
+            if (new[] { "M", "H", "K", "P", "L", "R" }.Contains(cocode))
+            {
+                // 使用指定的部門號碼進行查詢
+                var deptnos = new[] { "06100", "06200", "06300", "06400", "06500", "06600" };
+
+                foreach (var deptno in deptnos)
+                {
+                    sqla = @"
+                select :DeptNo deptno, b.coabbv as deptabbv, 
+                       :DeptNo || ' ' || b.coabbv as CombinedField, 
+                       b.coabbv as deptnamec 
+                from dcd002$master a 
+                inner join dcd001$master b on a.cocode = b.cocode 
+                where a.cocode = :CoCode and rownum = 1";
+
+                    var sqlParams = new { DeptNo = deptno, CoCode = cocode };
+                    Console.WriteLine("Executing SQL: " + sqla); // 輸出查詢語句以檢查
+                    DataTable tempDt = ee.ExecuteDataTable(sqla, sqlParams);
+                    dt.Merge(tempDt);
+                }
+            }
+            else
+            {
+                // 如果不符合指定公司別，使用常規查詢
+                sqla = @"
+                select deptno, deptabbv, 
+                       deptno || ' ' || deptabbv as CombinedField
+                from dcd002$master
+                where cocode = :CoCode and status = '1'
+                order by deptno";
+                dt = ee.ExecuteDataTable(sqla, new { CoCode = cocode });
+            }
+        }
+
+        return dt;
+    }
+    public DataTable GetFiler(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"
+                                SELECT SbookingDate,EbookingDate,Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
+        ", cocode, FORMINSTID);
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new {cocode = cocode, FormInstID = FORMINSTID};
+            return ee.ExecuteDataTable(sql, sqlParams); ;
+            //return ee.ExecuteDataTable(sql);
+        }
+    }
+    //sql為空執行sql2
+    public string GetALLDate(string cocode, string FORMINSTID)
+    {
+        var sql = string.Format(@"SELECT SbookingDate FROM [TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
+                                 cocode, FORMINSTID);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            if (result == null) // 判断结果是否为空 || result == DBNull.Value
+            {
+                var sql2 = string.Format(@"SELECT SbookingDate FROM [TOPCO_BPM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'",
+                                 cocode, FORMINSTID);
+                var result2 = ee.ExecuteScalar(sql2, sqlParams);
+                return result2.ToString();
+            }
+
+            return result.ToString();
+        }
+    }
+
+
+    public string GetSDate(string cocode, string FORMINSTID)
+    {
+        var sql = "SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+
+    }
+    public string GetEDate(string cocode, string FORMINSTID)
+    {
+        var sql = "SELECT EbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+
+    }
+    public string GetEArea(string cocode, string FORMINSTID)
+    {
+
+        var sql = "SELECT AreaId FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+            var result = ee.ExecuteScalar(sql, sqlParams);
+            return result.ToString();
+        }
+    }
+
+    /// <summary>
+    /// 取得班別行事曆資料
+    /// </summary>
+    /// <param name="Cocode">公司別</param>
+    /// <param name="Empno">工號</param>
+    /// <param name="Date">日期(格式:yyyyMMdd)</param>
+    //private Topco_HR_WorkSchedule_Info GetWorkSchedule(string Cocode, string Empno, string Date)
+    //{
+    //    try
+    //    {
+    //        Topco_HR_Method hrMethod;
+    //        Topco_HR_WorkSchedule_Info info;
+    //        string date;
+
+    //        //hrMethod1 = new Topco_HR_Method(AppSetting.UMDBServer, DBHelper.GetUMDBConnString(Cocode));
+    //        hrMethod = new Topco_HR_Method(Cocode,Empno);
+            
+    //        date = Date.Replace("/", "");
+
+    //        if (!hrMethod.Get_WorkScheduleInfo(Cocode, Empno, date, out info))
+    //        {
+    //            //throw new Exception(PageLangs.GetText("EForm004_alert31", "取得班別行事曆資料失敗"));
+    //        }
+
+    //        return info;
+    //    }
+    //    catch (Exception EX)
+    //    {
+    //        throw new Exception(EX.Message);
+    //    }
+    //}
+
+}
