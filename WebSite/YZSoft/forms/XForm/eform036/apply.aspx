@@ -216,7 +216,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform036.min.js?20240926001"></script>
+    <script src="../../scripts/eForm/eform036.min.js?20241216001"></script>
 
     <style>
         .btnStyle{
@@ -275,7 +275,7 @@
                             <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="50"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -284,7 +284,7 @@
                             <aspxform:XLabel ID="lblRemarkTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="1000"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div id="divStep3" class="row TBborder mt-4 d-none">
@@ -685,6 +685,8 @@
                 ddlNoDataValue: '<%= PageLangs.Get("eform039_validate_NoData","無資料！") %>',
                 NoChangeName: '<%= PageLangs.Get("eform036_validate_NoChangeName","異動欄位為必填！") %>',
                 SameChangeName: '<%= PageLangs.Get("eform036_validate_SameChangeName","異動欄位不能重複！") %>',
+                gistMaxLen: '<%= PageLangs.Get("eform036_validate_gistMaxLen","主旨的輸入上限為100，您目前的輸入為：") %>',
+                remarkMaxLen: '<%= PageLangs.Get("eform036_validate_remarkMaxLen","原因說明的輸入上限為1000，您目前的輸入為：") %>'
             };
         </script>
     </form>
