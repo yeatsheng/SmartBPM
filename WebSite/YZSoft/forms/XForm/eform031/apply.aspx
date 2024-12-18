@@ -86,7 +86,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform031.js?20240306001"></script>
+    <script src="../../scripts/eForm/eform031.min.js?20241216001"></script>
 </head>
 <body>
     <form runat="server">
@@ -146,7 +146,7 @@
                             <aspxform:XLabel ID="lblGistTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtGist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -155,7 +155,7 @@
                             <aspxform:XLabel ID="lblRequireListTitle" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtRequireList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtRequireList" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="1000"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -222,6 +222,8 @@
                 txtRequireListValue: '<%= PageLangs.Get("eform031_validate_txtRequireList","請填寫需求說明") %>',
                 txtBenefitValue: '<%= PageLangs.Get("eform031_validate_txtBenefit","請填寫效益說明") %>',
                 CosignUserIndexOfValue: '<%= PageLangs.Get("eform031_validate_CosignUserIndexOf","提醒，您選擇的會簽人員包含階層主管，請確認是否仍要會簽？") %>',
+                gistMaxLen: '<%= PageLangs.Get("eform031_validate_gistMaxLen","主旨的輸入上限為100，您目前的輸入為：") %>',
+                requireListMaxLen: '<%= PageLangs.Get("eform031_validate_requireListMaxLen","需求說明的輸入上限為1000，您目前的輸入為：") %>'
             };
         </script>
     </form>
