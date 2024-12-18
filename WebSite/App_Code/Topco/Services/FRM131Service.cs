@@ -190,10 +190,10 @@ public class FRM131Service
                 FormId = formData.formid
             };
             var sql = string.Format(@"WITH BPM as
-                                    (SELECT ClassAttribute, ClassTypeDesc ClassType,ClassName,SClassDate,EClassDate,TotalEmpno,Teacher,Unit,Area,AreaDesc,ClassAmt,Subsidy,ClassTime,QuitScript FROM TOPCO_BPM.dbo.FRM130 
+                                    (SELECT ClassAttribute,ClassTypeDesc, ClassType,ClassName,SClassDate,EClassDate,TotalEmpno,Teacher,Unit,Area,AreaDesc,ClassAmt,Subsidy,ClassTime,QuitScript FROM TOPCO_BPM.dbo.FRM130 
                                     WHERE CoCode=@CoCode AND FormInstID=@FormId),
                                     K2 as
-                                    (SELECT Class_Attribute ClassAttribute,Class_Type ClassType,ClassName,SClassDate,EClassDat EClassDate,TotalEmpno,Teacher,Unit,Area,AreaDesc,ClassAmt,Subsidy3 Subsidy,ClassTime,Quit_Script QuitScript FROM TOPCO_EFORM.dbo.FRM130 
+                                    (SELECT Class_Attribute ClassAttribute,Class_Type ClassTypeDesc ,Class_TypeID Class_Type ,ClassName,SClassDate,EClassDat EClassDate,TotalEmpno,Teacher,Unit,Area,AreaDesc,ClassAmt,Subsidy3 Subsidy,ClassTime,Quit_Script QuitScript FROM TOPCO_EFORM.dbo.FRM130 
                                     WHERE CoCode=@CoCode AND FormInstID=@FormId)
                                     SELECT * FROM BPM
                                     UNION

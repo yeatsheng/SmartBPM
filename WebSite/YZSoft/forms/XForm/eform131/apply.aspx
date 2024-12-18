@@ -146,7 +146,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20141205"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20141218"></script>
 
 </head>
 <body>
@@ -503,7 +503,7 @@
                 ClassAttribute1Value: "<%= PageLangs.Get("eform131_ClassAttribute1","內訓") %>",
                 ClassAttribute2Value: "<%= PageLangs.Get("eform131_ClassAttribute2","外訓(費用分攤人於個人)") %>",
                 NoClassDateValue: "<%= PageLangs.Get("eform131_NoClassDate","上課日期為必填！") %>",
-                DateLateValue: "<%= PageLangs.Get("eform131_DateLate","上課開始日期晚於結束日期！") %>",
+                DateLateValue: "<%= PageLangs.Get("eform131_DateLate","上課開始日期不可晚於結束日期！") %>",
                 NoTotalEmpnoValue: "<%= PageLangs.Get("eform131_NoTotalEmpno","請選擇受訓學員名單！") %>",
                 EmpnoExistsValue: "<%= PageLangs.Get("eform131_EmpnoExists","該受訓人員已存在！") %>",
                 NumberOfPeopleValue: "<%= PageLangs.Get("eform131_NumberOfPeople","人") %>",

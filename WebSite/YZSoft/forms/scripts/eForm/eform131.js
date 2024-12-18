@@ -321,7 +321,6 @@ function ClassAmtChange(val, str, el) {
 }
 //載入教育訓練申請表相關資料
 function FormIDValueChange(val, e, target) {
-
     var formid = $(target).parent().find('select option:selected').attr('value');
     if (formid != '') {
         var ClassDataInfo = {
@@ -333,38 +332,57 @@ function FormIDValueChange(val, e, target) {
         TOPCO.showLoading(false);
         if (resultData['Table1'].length > 0) {
             //訓練屬性
-            $("#hidClassAttribute input").val(resultData['Table1'][0]['ClassAttribute'].toString());
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassAttribute'])) {
+                $("#hidClassAttribute input").val(resultData['Table1'][0]['ClassAttribute'].toString());
+            }
+            
             $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute1Value'];
             if (resultData['Table1'][0]['ClassAttribute'].toString() == "1") {
                 $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
             }
-            $("#hidClassType input").val('5');//預設
-            const Types = ["一般短期外訓", "出國受訓", "長期進修", "專案培訓"];
-            for (var i = 0; i < Types.length; i++) {
-                if (resultData['Table1'][0]['ClassType'].toString().includes(Types[i])) {
-                    $("#hidClassType input").val((i + 1).toString());
-                    break;
-                }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassType'])) {
+                $("#hidClassType input").val(resultData['Table1'][0]['ClassType'].toString());
             }
-           
-            $("#lblClassTypeDesc span")[0].innerText = resultData['Table1'][0]['ClassType'].toString();
-            $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
-            $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
-            $("#lblTempTotalEmpno span")[0].innerText = resultData['Table1'][0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
-            $("#txtTeacher input").val(resultData['Table1'][0]['Teacher'].toString());
-            $("#txtUnit input").val(resultData['Table1'][0]['Unit'].toString());
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassType'])) {
+                $("#lblClassTypeDesc span")[0].innerText = resultData['Table1'][0]['ClassTypeDesc'].toString();
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassName'])) {
+                $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['TotalEmpno'])) {
+                $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
+                $("#lblTempTotalEmpno span")[0].innerText = resultData['Table1'][0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['Teacher'])) {
+                $("#txtTeacher input").val(resultData['Table1'][0]['Teacher'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['Unit'])) {
+                $("#txtUnit input").val(resultData['Table1'][0]['Unit'].toString());
+            }
             if (resultData['Table1'][0]['Area'].toString() == "1") {
                 $("#rdoArea1").prop('checked', true);
             }
             else if (resultData['Table1'][0]['Area'].toString() == "2") {
                 $("#rdoArea2").prop('checked', true);
             }
-            $("#txtAreaDesc input").val(resultData['Table1'][0]['AreaDesc'].toString());
-            $("#txtClassAmt input").val(resultData['Table1'][0]['ClassAmt'].toString());
-            $("#lblSubsidy span").text(resultData['Table1'][0]['Subsidy'].toString());
-            $("#txtClassTime input").val(resultData['Table1'][0]['ClassTime'].toString());
-            $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
-            $("#lblScore span").text(calScore(resultData['Table1'][0]['ClassTime'].toString()));
+            if (!IsNullOrEmpty(resultData['Table1'][0]['AreaDesc'])) {
+                $("#txtAreaDesc input").val(resultData['Table1'][0]['AreaDesc'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassAmt'])) {
+                $("#txtClassAmt input").val(resultData['Table1'][0]['ClassAmt'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['Subsidy'])) {
+                $("#lblSubsidy span").text(resultData['Table1'][0]['Subsidy'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassTime'])) {
+                $("#txtClassTime input").val(resultData['Table1'][0]['ClassTime'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['QuitScript'])) {
+                $("#txtQuitScript textarea").val(resultData['Table1'][0]['QuitScript'].toString());
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['ClassTime'])) {
+                $("#lblScore span").text(calScore(resultData['Table1'][0]['ClassTime'].toString()));
+            }
         }
 
         if (resultData['Table2'].length > 0) {
@@ -450,6 +468,7 @@ function addD1Row() {
             deptname: $("#hiddeptabbv input").val()
         });
         AddD1Data(User);
+        $("#atcUserTemp").find('input').val('');
         $("#D1_UI").show();
         CalNumberOfPeople();//計算受訓總人數
         calSubsidy();

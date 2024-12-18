@@ -44,7 +44,7 @@
         lblempnamecTitle.InnerText=PageLangs.Get("eform131_Empname", "員工姓名");
         lbldeptnoTitle.InnerText=PageLangs.Get("eform131_Deptno", "部門編號");
         lbldeptabbvTitle.InnerText=PageLangs.Get("eform131_Deptname", "部門名稱");
-        lblTrainAmtTitle.InnerText=PageLangs.Get("eform131_Deptname", "受訓金額");
+        lblTrainAmtTitle.InnerText=PageLangs.Get("eform131_TrainAmt", "受訓金額");
         Area1Text.InnerText = PageLangs.Get("eform131_Area1", "國內");
         Area2Text.InnerText = PageLangs.Get("eform131_Area2", "國外");
         lblDeferNote.InnerText = PageLangs.Get("eform131_Note", "注意事項：");
@@ -120,7 +120,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform131.min.js?20141205"></script>
+    <script src="../../scripts/eForm/eform131.min.js?20141218"></script>
 
 </head>
 <body>
