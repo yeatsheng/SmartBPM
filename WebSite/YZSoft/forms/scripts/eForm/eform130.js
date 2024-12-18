@@ -370,6 +370,7 @@ function addD1Row() {
             deptname: $("#hiddeptabbv input").val()
         });
         AddD1Data(User);
+        $("#atcUserTemp").find('input').val('');
         $("#D1_UI").show();
         CalNumberOfPeople();//計算受訓總人數
         calSubsidy();
