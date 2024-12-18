@@ -70,8 +70,22 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
+        if (frm036['Gist'].length > 100) {
+            msg += (validateMsg['gistMaxLen'] + frm036['Gist'].length +'\n');
+            result = false;
+            $("div[id=lblGistTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm036['Remark'] == '' || frm036['Remark'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtRemarkValue'] + '\n');
+            result = false;
+            $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm036['Remark'].length > 1000) {
+            msg += (validateMsg['remarkMaxLen'] + frm036['Remark'].length +'\n');
             result = false;
             $("div[id=lblRemarkTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
