@@ -62,6 +62,8 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 170 });
 
+        atcEmpCocode.XDataBindText = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "CocodeName");
+        atcEmpCocode.XDataBindValue = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "EmpCocode");
         atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
@@ -77,6 +79,10 @@
     /// </summary>
     private void InitializeLang()
     {
+        foreach (AutoCompleteColumn column in atcEmpCocode.Columns)
+        {
+            column.Title = PageLangs.Get(string.Format("EForm049_ChangeEmpCocode_{0}", column.BaseFieldName), column.Title);
+        }
         foreach (ListItem listItem in rblPrepareComputer.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm044_PrepareComputer_{0}", listItem.Value), listItem.Text);
@@ -87,6 +93,8 @@
         atcAttachList.DataSource = srv.GetForm042Service(LoginUser.UserID, LoginUser.CoCode);
         //atcAttachList.DataSource = srv.GetAttachForm042(LoginUser.UserID, LoginUser.CoCode);
         atcAttachList.DataBind();
+        atcEmpCocode.DataSource = srv.GetCocodeDataTable();
+        atcEmpCocode.DataBind();
         atcBackDeptno.DataSource = srv.GetDeptData(LoginUser.CoCode);
         atcBackDeptno.DataBind();
     }
@@ -245,19 +253,14 @@
                                 <%=PageLangs.Get("EForm044_Dept", "復職公司別")%>
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
-                                <cc1:AutoComplete ID="atcDept22" TextField="CombinedField" ValueField="deptno"
-                                    runat="server" SearchField="deptno,deptabbv,leader,leadername">
+                                <cc1:AutoComplete ID="atcEmpCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode">
                                     <Columns>
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptno" HorizontalAlign="Center" Width="120px" Title="部門編號" />
-                                        <cc1:AutoCompleteColumn BaseFieldName="deptabbv" HorizontalAlign="Center" Width="100px" Title="部門名稱" />
-
+                                        <cc1:AutoCompleteColumn BaseFieldName="cocode" Title="公司別" Width="50px" />
+                                        <cc1:AutoCompleteColumn BaseFieldName="coabbv" Title="公司名稱" Width="80px" />
                                     </Columns>
                                 </cc1:AutoComplete>
-                                <aspxform:XTextBox ID="txtDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidGroupDeptNo" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidGroupDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidLeader" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                <aspxform:XTextBox ID="hidLeaderName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
+                                
                             </div>
                         </div>
                     <div class="row TBborder">

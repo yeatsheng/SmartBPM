@@ -181,6 +181,47 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
     return true;
 }
+//復職公司別
+function atcSelectCocodeOnChange(e, row, text) {
+    var cocode = row.COCODE;
+    var $hfCacheName = $('#hfAcSelectCocodeCacheName');
+
+    if (cocode == "") return;
+
+    TOPCO.showLoading();
+    $.ajax({
+        type: 'Get',
+        url: '../../Handlers/eForm049.ashx?DateFormat=text&method=GetAcEmp&CoCode=' + cocode,
+        success: function (result) {
+            try {
+
+                if (result.indexOf('errorMessage') < 0) {
+                    var $divAtcSelectCocode = $('#divAtcSelectCocode');
+                    $divAtcSelectCocode.html(TOPCO.convertToHTML(result));
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+                //當handler處理過程中如果有例外錯誤，BPM會接手回傳對應格式錯誤資訊，這部分也可以自己try catch後自訂
+                var data = JSON.parse(result);
+                if (typeof (JSON.parse(result)) == 'object') {
+                    alert(data.errorMessage);
+                    TOPCO.showLoading(false);
+                    return;
+                }
+
+            } catch (e) {
+                console.log(result);
+            }
+
+            TOPCO.showLoading(false);
+        },
+        error: function (jqXHR, textStatus, errorThrown) {
+            TOPCO.showLoading(false);
+            alert(queryFormError);
+        }
+    });
+}
 
 //附加表單
 function atcAttachListOnChange(e, row, text) {
@@ -220,7 +261,7 @@ function atcAttachListOnChange(e, row, text) {
         if (num >= 1 && num <= 19) {
             return chineseNumbers[num - 1] + "職等"; // 對應中文數字並加上 "職等"
         } else {
-            return ""; // 超出範圍時的處理
+            return "零職等"; // 超出範圍時的處理
         }
     };
 

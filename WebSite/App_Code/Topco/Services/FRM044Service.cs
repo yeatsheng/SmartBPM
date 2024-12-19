@@ -604,6 +604,21 @@ public class FRM044Service
 
 
 
+
+    /// <summary>
+    /// 取得取得復職公司別資料
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetCocodeDataTable(string cocode = "")
+    {
+        var str = !string.IsNullOrEmpty(cocode) ? " AND COCODE=:COCODE " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y'" + str + "ORDER BY COCODE");
+            var sqlParams = new { COCODE = cocode };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
     /// <summary>
     /// 取得復職部門資訊
     /// </summary>
