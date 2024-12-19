@@ -194,18 +194,20 @@
                             <aspxform:XLabel ID="lblReSignYN1" runat="server"></aspxform:XLabel>
                             <aspxform:XTextBox ID="hidReSignYN" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
-                        <div class="col-2 ContentB">
-                            <aspxform:XDropDownList ID="ddlSignYears" runat="server" CssClass="w-100">
-                                <asp:ListItem Value="" Text=""></asp:ListItem>
-                                <asp:ListItem Value="1" Text="1"></asp:ListItem>
-                                <asp:ListItem Value="2" Text="2"></asp:ListItem>
-                                <asp:ListItem Value="3" Text="3"></asp:ListItem>
-                                <asp:ListItem Value="4" Text="4"></asp:ListItem>
-                                <asp:ListItem Value="5" Text="5"></asp:ListItem>
-                                <asp:ListItem Value="6" Text="6"></asp:ListItem>
-                                <asp:ListItem Value="7" Text="7"></asp:ListItem>
-                                <asp:ListItem Value="0" Text="无固定期"></asp:ListItem>
-                            </aspxform:XDropDownList>
+                        <div class="col-2 Title">
+                            <div style="width: 60%;">
+                                <aspxform:XDropDownList ID="ddlSignYears" runat="server" CssClass="w-100">
+                                    <asp:ListItem Value="" Text=""></asp:ListItem>
+                                    <asp:ListItem Value="1" Text="1"></asp:ListItem>
+                                    <asp:ListItem Value="2" Text="2"></asp:ListItem>
+                                    <asp:ListItem Value="3" Text="3"></asp:ListItem>
+                                    <asp:ListItem Value="4" Text="4"></asp:ListItem>
+                                    <asp:ListItem Value="5" Text="5"></asp:ListItem>
+                                    <asp:ListItem Value="6" Text="6"></asp:ListItem>
+                                    <asp:ListItem Value="7" Text="7"></asp:ListItem>
+                                    <asp:ListItem Value="0" Text="无固定期"></asp:ListItem>
+                                </aspxform:XDropDownList>
+                            </div>
                             <aspxform:XLabel ID="lblYear" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-1 Title">
