@@ -10,5 +10,6 @@ public class FRM212
 	public string Ct_edate { get; set; }
 	public string SignType { get; set; }
 	public string SignYears { get; set; }
+	public string ReSignYN { get; set; }
 }
 

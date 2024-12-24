@@ -147,18 +147,38 @@ function SignTypeNameValue(val, e, target) {
 function check(target) {
     var val = $(target).val();
     $('#hidReSignYN input').val(val);
+    $('#ddlSignYears select').val('');
+    $('#ddlSignType select').val('');
+    $('#hidSignTypeName input').val('');
     if (val === 'Y') {
         $('#spanresign').show();
         $('#spansigntype').show();
+        $('#ddlSignYears select').attr('disabled', false);
+        $('#ddlSignType select').attr('disabled', true);
     }
     else {
         $('#spanresign').hide();
         $('#spansigntype').hide();
-        $('#ddlSignYears select').val('');
-        $('#ddlSignType select').val('');
-        $('#hidSignTypeName input').val('');
+        $('#ddlSignYears select').attr('disabled', true);
+        $('#ddlSignType select').attr('disabled', false);
     }
 }
 function SignYearsValueChange(val, e, target) {
     return true;
+}
+function SignYearsValueChange1(val, e, target) {
+    $(target).find('select').attr('disabled', true);
+    if ($('#hidReSignYN input').val() === 'Y') {
+        if (val !== '') {
+            if (val === '0')
+                $(target).find('select').val('N');
+            else
+                $(target).find('select').val('Y');
+        }
+        else
+            $(target).find('select').val('');
+    }
+    else if ($('#hidReSignYN input').val() === 'N')
+        $('#ddlSignType select').attr('disabled', false);
+    return false;
 }
