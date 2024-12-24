@@ -127,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20240806045"></script>
+    <script src="../../scripts/eForm/eform044.js?20240806044"></script>
 <style>
 
 .disabled {
@@ -420,6 +420,34 @@
                 starE: '<%= PageLangs.Get("eform044_starE","出差結束日：") %>',
 
             };
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // 定義數字到中文職等的對應關係
+            var chineseNumbers = [
+                "零職等", "一職等", "二職等", "三職等", "四職等",
+                "五職等", "六職等", "七職等", "八職等", "九職等",
+                "十職等", "十一職等", "十二職等", "十三職等", "十四職等"
+            ];
+
+            // 獲取 select 元素
+            var selectElement = document.querySelector('#ddlBackDClass select');
+
+            // 檢查元素是否存在
+            if (selectElement) {
+                // 清空選項
+                selectElement.innerHTML = '';
+
+                // 遍歷中文職等並創建選項
+                chineseNumbers.forEach(function (text, index) {
+                    var option = document.createElement('option');
+                    option.value = index.toString(); // 設置值為索引
+                    option.textContent = text;      // 設置顯示文本
+                    selectElement.appendChild(option);
+                });
+            } else {
+                console.error('未找到 ID 為 ddlBackDClass 的 select 元素');
+            }
+        });
 
     </script>   
 </body>
