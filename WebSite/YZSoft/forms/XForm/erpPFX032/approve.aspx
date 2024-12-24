@@ -49,6 +49,7 @@
         txtStorage.XDataBind = txtStorage.GetBPMBindingString(d2Tb);
         txtMemo.XDataBind = txtMemo.GetBPMBindingString(d2Tb);
 
+        hidPid.Value = Request["pid"] ?? string.Empty;
         Bind();
     }
 
@@ -134,7 +135,7 @@
                         <thead>
                             <tr class="bg-gray">
                                 <th scope="col"><%= PageLangs.Get("erpPFX032_DocSeq","序號") %></th>
-                                <th scope="col"><%=PageLangs.Get("erpPFX032_STATUS", "盤點狀況")%></th>
+                                <th scope="col" style="width: 120px"><%=PageLangs.Get("erpPFX032_STATUS", "盤點狀況")%></th>
                                 <th scope="col"><%=PageLangs.Get("erpPFX032_STATUSMEMO", "盤點狀況說明")%></th>
                                 <th scope="col"><%=PageLangs.Get("erpPFX032_ASNO", "資產編號")%></th>
                                 <th scope="col"><%=PageLangs.Get("erpPFX032_ASDESC", "資產說明")%></th>
@@ -260,6 +261,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidPid" runat="server" />
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
@@ -272,7 +274,10 @@
             }
 
             TOPCO.FnsReady.push(function () {
-                delD2FirstRow(); //移除第一筆新增項目
+                //表單非歸檔時，移除第一筆新增項目
+                if ($('#hidPid').val() !== '') {
+                    delD2FirstRow();
+                }
             });
 
             TOPCO.FnAfterPost = function (data) {

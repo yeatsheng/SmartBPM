@@ -153,8 +153,22 @@ function validation(data, action) {
             if (msg != '') alert(msg);
             return false;
         }
+        if (frm031['Gist'].length > 100) {
+            msg += (validateMsg['gistMaxLen'] + frm031['Gist'].length + '\n');
+            result = false;
+            $("div[id=lblGistTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
         if (frm031['RequireList'] == '' || frm031['RequireList'].replace(/(^\s*)|(\s*$)/g, "").length == 0) {
             msg += (validateMsg['txtRequireListValue'] + '\n');
+            result = false;
+            $("div[id=lblRequireListTitle]").find('span').addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm031['RequireList'].length > 1000) {
+            msg += (validateMsg['requireListMaxLen'] + frm031['RequireList'].length +'\n');
             result = false;
             $("div[id=lblRequireListTitle]").find('span').addClass('font-red');
             if (msg != '') alert(msg);
