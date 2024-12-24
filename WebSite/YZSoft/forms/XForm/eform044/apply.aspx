@@ -35,7 +35,7 @@
         if (Request["tid"] != null)
         {
             atcAttachList.Enabled = false;
-            txtVisitCompany.Enabled = false;
+            //txtVisitCompany.Enabled = false;
             txtVisitCustomer.Enabled = false;
             txtBuisnessTripList.Enabled = false;
         }
@@ -62,15 +62,23 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 170 });
 
+        hidAuditCoCode.XDataBind = hidAuditCoCode.GetBPMBindingString(masterTable);
         atcEmpCocode.XDataBindText = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "CocodeName");
         atcEmpCocode.XDataBindValue = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "EmpCocode");
         atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
 
-
+        ddlBackDutyType.XDataBind = ddlBackDutyType.GetBPMBindingString(masterTable);
+        hidBackDutyTypeName.XDataBind = hidBackDutyTypeName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
+        ddlBackDutyNo.XDataBind = ddlBackDutyNo.GetBPMBindingString(masterTable);
+        hidBackDutyName.XDataBind = hidBackDutyName.GetBPMBindingString(masterTable);
         linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
+
+        hidBackDutyTypeName.HiddenExpress = string.Format("javascript('ddlBackDutyTypeChange',{0})", ddlBackDutyType.XDataBind);
+        hidBackDutyName.HiddenExpress = string.Format("javascript('ddlBackDutyNoChange',{0})", ddlBackDutyNo.XDataBind);
+
         Bind(srv);
     }
 
@@ -97,6 +105,10 @@
         atcEmpCocode.DataBind();
         atcBackDeptno.DataSource = srv.GetDeptData(LoginUser.CoCode);
         atcBackDeptno.DataBind();
+        //ddlBackDutyNo.DataSource = srv.GetBackDutyNo();
+        //ddlBackDutyNo.DataBind();
+
+
     }
 
 
@@ -104,7 +116,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:xform="xmlns:xform">
 <head runat="server">
-    <title><%=PageLangs.Get("EFormName_044", "出差報告書")%></title>
+    <title><%=PageLangs.Get("EFormName_044", "留職停薪復職申請表")%></title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
     <link rel="stylesheet" href="../../style/eForm/style.css?20220713044">
@@ -114,7 +126,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-     <script src="../../scripts/eForm/eform044.js?20240806008"></script>
+    <script src="../../scripts/eForm/eform044.js?20240806037"></script>
 <style>
 
 .disabled {
@@ -282,11 +294,32 @@
                         </div>
 
                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">	
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm044_JobType", "復職職務類別")%>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XDropDownList ID="ddlBackDutyType" runat="server">
+                                <asp:ListItem Value="" Text="請選擇.."></asp:ListItem>
+                                <asp:ListItem Value="1" Text="A管理類"></asp:ListItem>
+                                <asp:ListItem Value="2" Text="B業務類"></asp:ListItem>
+                                <asp:ListItem Value="3" Text="C工程/技術/資訊類"></asp:ListItem>
+                                <asp:ListItem Value="4" Text="D業務幕僚類"></asp:ListItem>
+                                <asp:ListItem Value="5" Text="E行政幕僚類"></asp:ListItem>
+                            </aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidBackDutyTypeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <input type="hidden" id="Hidden1" runat="server" />
+                        </div>
+                     </div>
+
+                    <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm044_VisitCompany", "復職職稱")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtVisitCompany" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+<%--<aspxform:XDropDownList ID="ddlBackDutyNo" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>--%>
+<aspxform:XDropDownList ID="ddlBackDutyNo" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidBackDutyName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm044_VisitCustomer", "復職職等")%>
@@ -353,6 +386,7 @@
             </div>
 
             <div>
+                <aspxform:XTextBox ID="hidAuditCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <input type="hidden" id="Hidden5" runat="server">
                 <input type="hidden" id="Hidden6" runat="server">
                 <input type="hidden" id="Hidden7" runat="server">

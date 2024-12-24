@@ -181,6 +181,70 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
     return true;
 }
+
+
+//function ddlBackDutyTypeChange(val, e, target) {//復職職務類別
+//    debugger;
+//    //取得cocode
+//    var cocode = $('#atcEmpCocode_xtxt_Value input').val;
+//    var cocode1 = document.getElementById('atcEmpCocode_txt_Value').value;
+//    var cocode2 = "A";
+//    var cocode3 = $('#atcEmpCocode input').val;
+
+
+//    //var element = document.getElementById('atcEmpCocode_txt_Value').val();
+//    //var cocode = element.value;
+//    //if (!cocode) {
+//    //    return; // 終止函數執行
+//    //}
+
+//    //復職職稱的DUTYTYPE就是復職職務類別的VALUE
+//    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyNo&COCODE=' + cocode2 +'&isactive=' + val);
+//    $('#ddlBackDutyNo input').val(resultData.DUTYNO);
+
+
+//    //$('#atcEmpCocode_txt_Text').val(resultData.COABBV);
+//    //ddlBackDutyNo
+
+
+//    $(target).find('input').val($('#ddlBackDutyType select option:selected').text());
+//    return true;
+//}
+
+function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
+    debugger;
+    if (val == "") return;
+
+    var cocode2 = $('#hidAuditCoCode input').val();
+    var cocode = cocode2 ? cocode2 : "A"; // 如果cocode2为空，使用值"A"
+    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyNo&COCODE=' + cocode + '&duty_type=' + val);
+
+    if (resultData.success) {
+        var ddl = document.getElementById('ext-element-36'); // 獲取<select>復職職稱
+        ddl.innerHTML = ''; // 清空選單
+
+        // 動態新增選項
+        resultData.data.forEach(function (item) {
+            var option = document.createElement('option');
+            option.value = item.DUTYNO;
+            option.text = item.NEWTYPE;
+            ddl.appendChild(option);
+        });
+    } else {
+        console.error(resultData.message);
+    }
+
+    return true;
+}
+
+
+function ddlBackDutyNoChange(val, e, target) {//復職職稱
+    debugger;
+
+    $(target).find('input').val($('#ddlBackDutyNo select option:selected').text());
+    return true;
+}
+
 //復職公司別
 function atcSelectCocodeOnChange(e, row, text) {
     var cocode = row.COCODE;
@@ -242,7 +306,10 @@ function atcAttachListOnChange(e, row, text) {
     var LEAVESCRIPT = row.LEAVESCRIPT;//原因說明
     var ACCOUNTRESERVED = row.ACCOUNTRESERVED;//留職其他事項
     var LEAVESRESERVED = row.LEAVESRESERVED;//留職其他事項
+    var LEAVEDEPTNO = row.LEAVEDEPTNO;//00252
+    var LEAVEDEPTNAME = row.LEAVEDEPTNAME;//應用系統部
 
+/*    $('#hidAuditCoCode input').val(row.COCODE);//給復職職稱使用*/
     // 申請留停期間格式轉換
     var formattedSLEAVEDATE = SLEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
     var formattedELEAVEDATE = ELEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
@@ -296,7 +363,22 @@ function atcAttachListOnChange(e, row, text) {
     $('#rblAccountReserved input').val(ACCOUNTRESERVED);
     $('#rblLEAVESRESERVED input').val(LEAVESRESERVED);
 
+    //$('#atcEmpCocode_txt_Text').val(COCODE);
+    //$('#atcEmpCocode_txt_Value').val(COCODE);
 
+
+
+    //組合復職部門
+    var BackDeptno = "(" + LEAVEDEPTNO + ")" + LEAVEDEPTNAME
+    $('#atcBackDeptno_txt_Text').val(BackDeptno);
+    //$('#atcBackDeptno_txt_Value').val(BackDeptno);
+    //$('#atcBackDeptno input').val(BackDeptno);//塞到atc，但這樣的寫法會讓BackDeptno儲存中文值
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetCOABBV&COCODE=' + COCODE);
+    $('#atcEmpCocode_xtxt_Value input').val(resultData.COCODE);
+    $('#atcEmpCocode_txt_Text').val(resultData.COABBV);
+
+    
 }
 
 

@@ -69,6 +69,88 @@ public class FRM044Service
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
         return nextUser;
     }
+    /// <summary>
+    /// 取得公司別資料
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetCocodeDataTable(string cocode = "")
+    {
+        var str = !string.IsNullOrEmpty(cocode) ? " AND COCODE=:COCODE " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y'" + str + "ORDER BY COCODE");
+            var sqlParams = new { COCODE = cocode };
+            //var result = ee.ExecuteScalar(sql, sqlParams);
+            //return result.ToString();
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+    
+
+
+    /// <summary>
+    /// 取得復職職稱
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetBackDutyNo()//pageload databind
+    {
+        var duty_type = "2";
+        var sql = @"
+            select DUTYNAME,DUTYNO,DUTYNO||'-'||DUTYNAME AS NEWTYPE 
+            from dcd004$master
+            where duty_type =: duty_type
+        ";
+        var sqlParams = new { duty_type = duty_type };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql, sqlParams);
+            //return ee.ExecuteDataTable(sql);
+        }
+    }
+    /// <summary>
+    /// 取得復職職稱
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetBackDutyNoDataTable(string cocode, string duty_type)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            //var sql = @"SELECT DUTYNO,DUTYNAME,DUTYNO||'-'||DUTYNAME AS NEWTYPE 
+            //        FROM dcd004$master 
+            //        WHERE isactive = :isactive AND cocode = :cocode";
+            var sql = @"SELECT DUTYNO,DUTYNAME,rank,DUTYNO||'-'||DUTYNAME AS NEWTYPE 
+                    FROM dcd004$master 
+                    WHERE duty_type = :duty_type AND cocode = :cocode
+and ducode='O' and isactive='1'
+
+                    order by dutyno,dutyname,rank
+";
+            var sqlParams = new { duty_type = duty_type, cocode = cocode };
+
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+
+
+    public DataTable GetBackDutyNo1()
+    {
+        var cocode = "A";
+        var empno = "00578";
+        var duty_type = "2";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            // 修正 SQL 語句，移除多餘的 AND 並正確使用占位符
+            var sql = @"SELECT *
+                    FROM dcd004$master 
+                    WHERE DUTY_TYPE = :DUTY_TYPE"; // 正確的 SQL 語法
+            var sqlParams = new { DUTY_TYPE = duty_type };
+
+            // 返回查詢結果的 DataTable
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
 
     public DataTable GetAttachForm042(string empno, string cocode)
     {
@@ -138,7 +220,10 @@ public class FRM044Service
             ELeaveDate, 
             HireDate, 
             LeaveDClass, 
-            LeaveDutyScript
+            LeaveDutyScript, 
+            LeaveDeptno, 
+            LeaveDeptName, 
+            LeaveDutyNo 
         FROM frm042 
         WHERE cocode = @Cocode 
           AND (applyempno = @Empno OR applyempno IN ({0})) 
@@ -161,7 +246,10 @@ public class FRM044Service
             EstopDate, 
             hiredate, 
             Dclass, 
-            Title
+            Title AS LeaveDutyScript, 
+            NULL AS LeaveDeptno, 
+            NULL AS LeaveDeptName, 
+            NULL AS LeaveDutyNo 
         FROM frm026 
         WHERE cocode = @Cocode 
           AND applyempno IN ({0}) 
@@ -186,7 +274,10 @@ public class FRM044Service
             NULL AS ELeaveDate, 
             NULL AS HireDate, 
             NULL AS LeaveDClass, 
-            NULL AS LeaveDutyScript
+            NULL AS LeaveDutyScript, 
+            NULL AS LeaveDeptno, 
+            NULL AS LeaveDeptName, 
+            NULL AS LeaveDutyNo 
         FROM FRM044_R1 a1
         INNER JOIN (
             SELECT DISTINCT 
@@ -203,7 +294,10 @@ public class FRM044Service
                 EstopDate, 
                 hiredate, 
                 Dclass, 
-                Title
+                Title AS LeaveDutyScript, 
+                NULL AS LeaveDeptno, 
+                NULL AS LeaveDeptName, 
+                NULL AS LeaveDutyNo 
             FROM frm026 
             WHERE status = 'FILED'
             
@@ -223,7 +317,10 @@ public class FRM044Service
                 ELeaveDate, 
                 HireDate, 
                 LeaveDClass, 
-                LeaveDutyScript
+                LeaveDutyScript, 
+                LeaveDeptno, 
+                LeaveDeptName, 
+                LeaveDutyNo 
             FROM frm042 
             WHERE status = 'FILED'
         ) a2 
@@ -242,30 +339,117 @@ public class FRM044Service
 
 
 
-            //sql = string.Format(@"
-            //SELECT t1.* FROM (
-            //    SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, leaveempname AS empnamec, folio, cocode 
+            //        sql = string.Format(@"
+            //SELECT t1.* 
+            //FROM (
+            //    SELECT 
+            //        cocode + '_' + forminstid AS selectvalue, 
+            //        forminstid, 
+            //        leaveempno AS empno, 
+            //        leaveempname AS empnamec, 
+            //        folio, 
+            //        cocode, 
+            //        LeaveScript, 
+            //        AccountReserved, 
+            //        LeavesReserved, 
+            //        SLeaveDate, 
+            //        ELeaveDate, 
+            //        HireDate, 
+            //        LeaveDClass, 
+            //        LeaveDutyScript
             //    FROM frm042 
-            //    WHERE cocode = @Cocode AND (applyempno = @Empno OR applyempno IN ({0})) AND status = 'FILED' 
-            //          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+            //    WHERE cocode = @Cocode 
+            //      AND (applyempno = @Empno OR applyempno IN ({0})) 
+            //      AND status = 'FILED' 
+            //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+
             //    UNION 
-            //    SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
+
+            //    SELECT 
+            //        cocode + '_' + forminstid AS selectvalue, 
+            //        forminstid, 
+            //        applyempno AS empno, 
+            //        applyempname AS empnamec, 
+            //        folio, 
+            //        cocode, 
+            //        QuitScript, 
+            //        Account_Reserved, 
+            //        Leaves_Reserved, 
+            //        SstopDate, 
+            //        EstopDate, 
+            //        hiredate, 
+            //        Dclass, 
+            //        Title
             //    FROM frm026 
-            //    WHERE cocode = @Cocode AND applyempno IN ({0}) AND quittype = '3' AND status = 'FILED' 
-            //          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) AND applyempno NOT IN ({1})
+            //    WHERE cocode = @Cocode 
+            //      AND applyempno IN ({0}) 
+            //      AND quittype = '3' 
+            //      AND status = 'FILED' 
+            //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
+            //      AND applyempno NOT IN ({1})
+
             //    UNION 
-            //    SELECT a2.* 
+
+            //    SELECT 
+            //        a2.selectvalue, 
+            //        a2.forminstid, 
+            //        a2.empno, 
+            //        a2.empnamec, 
+            //        a2.folio, 
+            //        a2.cocode, 
+            //        NULL AS LeaveScript, 
+            //        NULL AS AccountReserved, 
+            //        NULL AS LeavesReserved, 
+            //        NULL AS SLeaveDate, 
+            //        NULL AS ELeaveDate, 
+            //        NULL AS HireDate, 
+            //        NULL AS LeaveDClass, 
+            //        NULL AS LeaveDutyScript
             //    FROM FRM044_R1 a1
             //    INNER JOIN (
-            //        SELECT DISTINCT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
-            //        FROM frm026 WHERE status = 'FILED'
+            //        SELECT DISTINCT 
+            //            cocode + '_' + forminstid AS selectvalue, 
+            //            forminstid, 
+            //            applyempno AS empno, 
+            //            applyempname AS empnamec, 
+            //            folio, 
+            //            cocode,
+            //            QuitScript, 
+            //            Account_Reserved, 
+            //            Leaves_Reserved, 
+            //            SstopDate, 
+            //            EstopDate, 
+            //            hiredate, 
+            //            Dclass, 
+            //            Title
+            //        FROM frm026 
+            //        WHERE status = 'FILED'
+
             //        UNION 
-            //        SELECT DISTINCT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, applyempname AS empnamec, folio, cocode 
-            //        FROM frm042 WHERE status = 'FILED'
+
+            //        SELECT DISTINCT 
+            //            cocode + '_' + forminstid AS selectvalue, 
+            //            forminstid, 
+            //            applyempno AS empno, 
+            //            applyempname AS empnamec, 
+            //            folio, 
+            //            cocode,
+            //            LeaveScript, 
+            //            AccountReserved, 
+            //            LeavesReserved, 
+            //            SLeaveDate, 
+            //            ELeaveDate, 
+            //            HireDate, 
+            //            LeaveDClass, 
+            //            LeaveDutyScript
+            //        FROM frm042 
+            //        WHERE status = 'FILED'
             //    ) a2 
-            //    ON a1.cocode = @Cocode AND a1.empno = @Empno 
+            //    ON a1.cocode = @Cocode 
+            //       AND a1.empno = @Empno 
             //       AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
-            //       AND a1.assigncocode = a2.cocode AND a1.assignforminstid = a2.forminstid
+            //       AND a1.assigncocode = a2.cocode 
+            //       AND a1.assignforminstid = a2.forminstid
             //) t1 
             //WHERE NOT (
             //    SELECT COUNT(*) 
@@ -273,6 +457,10 @@ public class FRM044Service
             //    WHERE t2.leaveForminstid = t1.selectvalue AND t2.status <> 'DELETED'
             //) > 0 
             //ORDER BY empno", foodchnList, foodchnList_QuitNot);
+
+
+
+
 
             dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
         }
@@ -603,22 +791,6 @@ public class FRM044Service
     //}
 
 
-
-
-    /// <summary>
-    /// 取得取得復職公司別資料
-    /// </summary>
-    /// <returns></returns>
-    public DataTable GetCocodeDataTable(string cocode = "")
-    {
-        var str = !string.IsNullOrEmpty(cocode) ? " AND COCODE=:COCODE " : " ";
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-        {
-            var sql = string.Format(@"SELECT COCODE, COABBV FROM DCD001$MASTER WHERE EIP_ACTIVE='Y'" + str + "ORDER BY COCODE");
-            var sqlParams = new { COCODE = cocode };
-            return ee.ExecuteDataTable(sql, sqlParams);
-        }
-    }
     /// <summary>
     /// 取得復職部門資訊
     /// </summary>

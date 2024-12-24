@@ -9,14 +9,16 @@ using Topco.DAL.Services.Encrypt;
 using System.Linq;
 using System.Text;
 using Topco.DAL;
-using System.Text;
+
 using System.IO;
 using System.Web.UI;
 using System.Web.SessionState;
-using System.Collections.Generic;
-using System.Linq;
-using Topco.DAL.Services.DB;
+
 using Topco.Utility.Services;
+using System.Data; // 必須包含，否則 DataRow 和 DataTable 無法使用
+//using System.Data.DataSetExtensions; // 必須包含，否則 AsEnumerable 無法使用（如果有用 LINQ 查詢）
+//using System.Linq; // 如果有用 LINQ 方法，需包含此命名空間
+
 
 public class eForm044 : YZServiceHandler
 {
@@ -51,22 +53,6 @@ public class eForm044 : YZServiceHandler
             cosignusers = _frmSrv.GetAllUsersInStationB(formData),
         };
     }
-
-    public object GetSDate(HttpContext context)
-    {
-        var yzReq = new YZRequest(context);
-        var FORMINSTID = yzReq.GetString("FORMINSTID");
-        var cocode = yzReq.GetString("COCODE");
-
-
-        return new BookingInfo
-        {
-            success = true,
-            SbookingDate = _frmSrv.GetSDate(cocode,FORMINSTID),
-            EbookingDate = _frmSrv.GetEDate(cocode,FORMINSTID),
-            AreaId = _frmSrv.GetEArea(cocode,FORMINSTID)
-        };
-    }
     class RespData
     {
         public bool success { get; set; }
@@ -75,11 +61,144 @@ public class eForm044 : YZServiceHandler
 
     }
 
+    //public object GetEmpData(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var Cocode = yz.GetString("CoCode");
+    //    var Empno = yz.GetString("EmpNo");
+    //    var RespData = new RespData();
+
+    //    var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+    //        coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+    //        //deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
+    //        //deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+    //        //duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+    //        //dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+    //        ////dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+    //        //leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+    //        //leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+    //        //jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
+    //        //jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
+    //    };
+    //}
+
+    //取得公司別
+    public object GetCOABBV(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cocode = yzReq.GetString("COCODE");
+
+        // 使用 service 方法取得 DataTable
+        var dataTable = _frmSrv.GetCocodeDataTable(cocode);
+
+        // 確認 DataTable 中是否有資料並取出 COABBV 欄位的值
+        string coabbv = string.Empty;
+        if (dataTable.Rows.Count > 0)
+        {
+            coabbv = dataTable.Rows[0]["COABBV"].ToString();
+        }
+
+        return new BookingInfo
+        {
+            success = true,
+            COABBV = coabbv
+        };
+    }
+
     class BookingInfo
     {
         public bool success { get; set; }
-        public string SbookingDate { get; set; }
-        public string EbookingDate { get; set; }
-        public string AreaId { get; set; }
+        public string COABBV { get; set; }
     }
+
+    //取得復職職稱
+    public object GetBackDutyNo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cocode = yzReq.GetString("COCODE");
+        var duty_type = yzReq.GetString("duty_type");
+
+        // 使用 service 方法取得 DataTable
+        var dataTable = _frmSrv.GetBackDutyNoDataTable(cocode, duty_type); //duty_type
+
+        if (dataTable.Rows.Count > 0)
+        {
+            var result = new List<object>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                result.Add(new
+                {
+                    DUTYNO = row["DUTYNO"].ToString(),
+                    DUTYNAME = row["DUTYNAME"].ToString(),
+                    NEWTYPE = row["NEWTYPE"].ToString()
+                });
+            }
+
+            //foreach (DataRow row in dataTable.Rows)
+            //{
+            //    result.Add(new
+            //    {
+            //        DUTYNO = row["DUTYNO"].ToString(),
+            //        DUTYNAME = row["DUTYNAME"].ToString(),
+            //        NEWTYPE = row["NEWTYPE"].ToString()
+            //    });
+            //}
+
+            return new
+            {
+                success = true,
+                data = result
+            };
+        }
+        else
+        {
+            return new
+            {
+                success = false,
+                message = "沒有資料"
+            };
+        }
+
+
+    }
+
+
+    //public object GetBackDutyNo(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var cocode = yzReq.GetString("COCODE");
+    //    var isactive = yzReq.GetString("isactive");
+    //    // 使用 service 方法取得 DataTable
+    //    var dataTable = _frmSrv.GetBackDutyNoDataTable(cocode,isactive);
+
+    //    // 確認 DataTable 中是否有資料並取出 dutyno 欄位的值
+    //    string dutyno = string.Empty;
+    //        string dutyname = string.Empty;
+    //    if (dataTable.Rows.Count > 0)
+    //    {
+    //        dutyno = dataTable.Rows[0]["DUTYNO"].ToString();
+    //            dutyname = dataTable.Rows[0]["DUTYNAME"].ToString();
+    //    }
+
+    //    return new dutynoInfo
+    //    {
+    //        success = true,
+    //        DUTYNO = dutyno,
+    //        DUTYNAME = dutyname
+    //    };
+    //}
+
+    //class dutynoInfo
+    //{
+    //    public bool success { get; set; }
+    //    public string DUTYNO { get; set; }
+    //        public string DUTYNAME { get; set; }
+    //}
+
+
 }
