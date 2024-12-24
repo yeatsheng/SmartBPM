@@ -877,7 +877,7 @@ order by duty_type,dutyno
 
                 // 取得applyempid並加1
                 var applyEmpId = Convert.ToInt32(ee.ExecuteScalar("SELECT MAX(applyempid) FROM drc010")) + 1;
-
+                var Status = "N";
 
                 // 取得g_deptno
                 var gDeptNo = ee.ExecuteScalar(string.Format("SELECT g_deptno FROM dcd002$master WHERE cocode='{0}' AND deptno='{1}'",
@@ -1014,7 +1014,8 @@ order by duty_type,dutyno
                         formData.APP_EFORM_COMMON.ApplyEmpNo, //主試官抓申請人移除MasterLeader
                         formData.FRM014.ODEmpNo,//formData.FRM014.HRRecruit,//招募人員
                         formData.FRM014.AnnounceDate,//職缺公告日期
-                        formData.FRM014.Status
+                        //formData.FRM014.Status
+                        Status
                     ));
                 }
 
