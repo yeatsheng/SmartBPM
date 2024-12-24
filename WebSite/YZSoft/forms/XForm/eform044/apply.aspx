@@ -35,8 +35,7 @@
         if (Request["tid"] != null)
         {
             atcAttachList.Enabled = false;
-            //txtVisitCompany.Enabled = false;
-            txtVisitCustomer.Enabled = false;
+
             txtBuisnessTripList.Enabled = false;
         }
 
@@ -74,6 +73,8 @@
         hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
         ddlBackDutyNo.XDataBind = ddlBackDutyNo.GetBPMBindingString(masterTable);
         hidBackDutyName.XDataBind = hidBackDutyName.GetBPMBindingString(masterTable);
+        ddlBackDClass.XDataBind = ddlBackDClass.GetBPMBindingString(masterTable);
+        hidddlBackDClassName.XDataBind = hidddlBackDClassName.GetBPMBindingString(masterTable);
         linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
 
         hidBackDutyTypeName.HiddenExpress = string.Format("javascript('ddlBackDutyTypeChange',{0})", ddlBackDutyType.XDataBind);
@@ -126,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20240806037"></script>
+    <script src="../../scripts/eForm/eform044.js?20240806045"></script>
 <style>
 
 .disabled {
@@ -325,7 +326,8 @@
                             <%=PageLangs.Get("EForm044_VisitCustomer", "復職職等")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtVisitCustomer" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlBackDClass" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidddlBackDClassName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">

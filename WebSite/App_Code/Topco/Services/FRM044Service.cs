@@ -132,7 +132,25 @@ and ducode='O' and isactive='1'
         }
     }
 
+    /// <summary>
+    /// 取得復職職等
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetBackDClassDataTable(string cocode, string dutyno)//pageload databind
+    {
 
+        var sql = @"
+            select rank
+            from dcd004$master
+            where dutyno =: dutyno and cocode=:cocode
+        ";
+        var sqlParams = new { dutyno = dutyno, cocode = cocode };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql, sqlParams);
+            //return ee.ExecuteDataTable(sql);
+        }
+    }
     public DataTable GetBackDutyNo1()
     {
         var cocode = "A";

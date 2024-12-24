@@ -222,7 +222,11 @@ function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
     if (resultData.success) {
         var ddl = document.getElementById('ext-element-36'); // 獲取<select>復職職稱
         ddl.innerHTML = ''; // 清空選單
-
+        // 新增一個空白選項
+        var emptyOption = document.createElement('option');
+        emptyOption.value = ''; // 空值
+        emptyOption.text = ''; // 空文字
+        ddl.appendChild(emptyOption);
         // 動態新增選項
         resultData.data.forEach(function (item) {
             var option = document.createElement('option');
@@ -240,6 +244,55 @@ function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
 
 function ddlBackDutyNoChange(val, e, target) {//復職職稱
     debugger;
+    if (val == "") return;
+    //撈取職等
+    var cocode2 = $('#hidAuditCoCode input').val();
+    var cocode = cocode2 ? cocode2 : "A"; // 如果cocode2为空，使用值"A"
+    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDClass&COCODE=' + cocode + '&DUTYNO=' + val);
+    var RankValue = resultData.RANK;
+    // 獲取 select 元素
+    var selectElement = document.querySelector('#ddlBackDClass select');
+
+    // 定義數字到中文職等的對應關係
+    var chineseNumbers = [
+        "一", "二", "三", "四", "五", "六", "七", "八", "九",
+        "十", "十一", "十二", "十三", "十四", "十五", "十六",
+        "十七", "十八", "十九"
+    ];
+    var gradeMapping = function (leavedClass) {
+        var num = parseInt(leavedClass, 10); // 將字串轉換為數字
+        if (num >= 1 && num <= 19) {
+            return chineseNumbers[num - 1] + "職等"; // 對應中文數字並加上 "職等"
+        } else {
+            return "零職等"; // 超出範圍時的處理
+        }
+    };
+
+    // 取得對應的職等
+    var RANK = gradeMapping(RankValue);
+
+
+
+    // 檢查元素是否存在
+    if (selectElement) {
+        // 創建 "請選擇" 的選項
+        var option = document.createElement('option');
+        option.value = ''; // 設置為空值
+        option.textContent = RANK; // 設置顯示的文本
+        option.selected = true; // 設置為預設選項
+
+        // 將選項添加到 select 中
+        selectElement.appendChild(option);
+    } else {
+        console.error('未找到 ID 為 ddlBackDClass 的 select 元素');
+    }
+
+    //var selectedOption = $('#ddlBackDClass select option:selected');
+    //var BackDClass = selectedOption.val(); // 取得選中的值 (value)
+    //var BackDClassText = selectedOption.text();
+    //var BackDClassText = RankValue;
+
+    //ddlBackDClass
 
     $(target).find('input').val($('#ddlBackDutyNo select option:selected').text());
     return true;

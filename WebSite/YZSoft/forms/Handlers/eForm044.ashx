@@ -167,6 +167,34 @@ public class eForm044 : YZServiceHandler
 
     }
 
+    //取得復職職等
+    public object GetBackDClass(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cocode = yzReq.GetString("COCODE");
+            var dutyno = yzReq.GetString("DUTYNO");
+        // 使用 service 方法取得 DataTable
+        var dataTable = _frmSrv.GetBackDClassDataTable(cocode,dutyno);
+
+        // 確認 DataTable 中是否有資料並取出 COABBV 欄位的值
+        string RANK = string.Empty;
+        if (dataTable.Rows.Count > 0)
+        {
+            RANK = dataTable.Rows[0]["RANK"].ToString();
+        }
+
+        return new BackDClassInfo
+        {
+            success = true,
+            RANK = RANK
+        };
+    }
+
+    class BackDClassInfo
+    {
+        public bool success { get; set; }
+        public string RANK { get; set; }
+    }
 
     //public object GetBackDutyNo(HttpContext context)
     //{
