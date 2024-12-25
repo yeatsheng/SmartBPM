@@ -43,7 +43,7 @@
         //}
         //uctApproveType.BindTable = masterTable;
 
-        if (bpStation.Equals("C"))
+        if (bpStation.Equals("C") || bpStation.Equals("F"))
         {
             this.uceFormFileUpload.ReadOnly = false;
 
