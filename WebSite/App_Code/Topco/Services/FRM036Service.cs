@@ -1305,7 +1305,7 @@ public class FRM036Service
                 pps_deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 pps_date = "",
                 pps_time = "",
-                serino = formData.FRM036.FormInstID,
+                serino = formData.APP_EFORM_COMMON.FormInstID,
                 pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
                 plan_sub_1 = "",
                 plan_sub_2 = "",
