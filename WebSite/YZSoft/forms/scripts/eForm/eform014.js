@@ -7,26 +7,18 @@ $(document).ready(function () {
 });
 
 
-function applyDoTransaction(data) {
+function DoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
     var bpStation = $("#hfBpStation").val();
-
     var ODExtNo = $("#hfODExtNo").val();
-
     /*if (!validation(data)) return false;*/
-
-    
-
     //塞資料
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
     var frm014 = data['FormData']['FRM014'];
     var LoginUserCocode = $("#hfLoginUserCocode").val();
 
-    TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
-    TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
-    TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
-    debugger;
+    
     //組合職務代碼,對外職務名稱(ExtDutyScript)-公司別(CoCode)-單號(FormInstID)-內部職稱(JobType)+需求部門代碼(DeptNo)EX. A-A.014.24.58-E00195
     var newDUTYNO = data['FormData']['FRM014']['ExtDutyScript'] + '-' + data['FormData']['APP_EFORM_COMMON']['Cocode'] + '-' + data['FormData']['APP_EFORM_COMMON']['FormInstID'] + '-' + data['FormData']['FRM014']['JobType'] + data['FormData']['FRM014']['DeptNo'];
     if (bpStation == "FINISH") {
@@ -61,7 +53,11 @@ function applyDoTransaction(data) {
             TOPCO.setFormValue('FRM014', 'DutyNo', data['FormData']['FRM014']['DutyNo']);
         }
     }
-    
+
+    //避免職等尚未塞入就撈高階主管
+    TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
+    TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
+    TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
     
     if (!validation(data)) return false;//避免內部職稱尚未塞入就控卡
     return true;
