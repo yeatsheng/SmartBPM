@@ -185,7 +185,9 @@
         {
             uceFormApply.HasUnderstand = true;//顯示同意和瞭解按鈕
         }
-
+        //檢查是否為稽核人員
+        bool checkAuditType = srv.GetCheckAuditEmpNo(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo);
+        hidAuditType.Value = checkAuditType == true ? "true" : "false";
     }
 </script>
 <!DOCTYPE html>
@@ -202,7 +204,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.min.js?20241206002"></script>
+    <script src="../../scripts/eForm/eform177.min.js?20241206003"></script>
 </head>
 <body>
     <form runat="server">
@@ -288,7 +290,7 @@
                             </div>
                         </div>
                         <%--循環別--%>
-                        <div id="trCycleType" class="row TBborder d-none" runat="server">
+                        <div id="trCycleType" class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblCycleTypeTitle" runat="server"></aspxform:XLabel>
                             </div>
@@ -299,12 +301,12 @@
                             </div>
                         </div>
                         <%--作業別--%>
-                        <div id="trOpMethod" class="row TBborder d-none" runat="server">
+                        <div id="trOpMethod" class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
                                 <aspxform:XLabel ID="lblOpMethodTitle" runat="server"></aspxform:XLabel>
                             </div>
                             <div class="col-10 ContentB d-flex align-items-center">
-                                <uc3:ucHtmlText ID="uctOpMethod" runat="server"  />
+                                <uc3:ucHtmlText ID="uctOpMethod" runat="server" />
                             </div>
                         </div>
                         <%--查核發現與原因確認--%>
@@ -523,6 +525,7 @@
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidPreSiteURL" runat="server">
+                <input type="hidden" id="hidAuditType" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>

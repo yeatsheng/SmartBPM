@@ -184,6 +184,10 @@
         }
         rptRiskType.DataSource = dtRiskType;
         rptRiskType.DataBind();
+
+        //檢查是否為稽核人員
+        bool checkAuditType = srv.GetCheckAuditEmpNo(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserDeptNo);
+        hidAuditType.Value = checkAuditType == true ? "true" : "false";
     }
 </script>
 <!DOCTYPE html>
@@ -200,7 +204,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/moment.min.js"></script>
-    <script src="../../scripts/eForm/eform177.min.js?20241206002"></script>
+    <script src="../../scripts/eForm/eform177.min.js?20241206003"></script>
 </head>
 <body>
     <form runat="server">
@@ -245,8 +249,8 @@
                                     <ItemTemplate>
                                         <div class="form-check form-check-inline d-flex align-items-center ">
                                             <input class="form-check-input" type="checkbox"
-                                                name='<%# "chkAuditType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
-                                            <label class="mr-2" for='<%# "chkAuditType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
+                                                name='<%# "chkAuditType_" + (Container.ItemIndex + 1) %>' value='<%# Eval("CatItemValue") %>' />
+                                            <label class="mr-2" for='<%# "chkAuditType_" + (Container.ItemIndex + 1)%>'><%# Eval("CatItemName") %></label>
                                         </div>
                                     </ItemTemplate>
                                     <FooterTemplate>
@@ -306,14 +310,14 @@
                                     <div class="form-check form-check-inline m-0 pr-3 pl-4 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="0" id="rblAuditEmpNo0" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                         <label class="form-check-label" for="rblAuditEmpNo0" id="rblAuditEmpNo0Title">
-                                            <%= PageLangs.Get("eform177_rblAuditEmpNo0","無") %>
+                                            <%= PageLangs.Get("eform177_rblAuditEmpNo0", "無") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 pr-3 pl-2 d-flex align-items-center">
                                         <div class="col-auto">
                                             <input class="form-check-input" type="radio" value="1" id="rblAuditEmpNo1" name="rblAuditEmpNo" onclick="GetAuditEmpNo()">
                                             <label class="form-check-label" for="rblAuditEmpNo1">
-                                                <%= PageLangs.Get("eform177_rblAuditEmpNo1","指定人員") %>
+                                                <%= PageLangs.Get("eform177_rblAuditEmpNo1", "指定人員") %>
                                             </label>
                                         </div>
                                     </div>
@@ -333,7 +337,7 @@
                             </div>
                         </div>
                         <%--循環別--%>
-                        <div id="trCycleType" class="row TBborder d-none" runat="server">
+                        <div id="trCycleType" class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblCycleTypeTitle" runat="server"></aspxform:XLabel>
@@ -346,8 +350,8 @@
                                     <ItemTemplate>
                                         <div class="form-check form-check-inline d-flex align-items-center ">
                                             <input class="form-check-input" type="checkbox"
-                                                name='<%# "chkCycleType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
-                                            <label class="mr-2" for='<%# "chkCycleType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
+                                                name='<%# "chkCycleType_" + (Container.ItemIndex + 1) %>' value='<%# Eval("CatItemValue") %>' />
+                                            <label class="mr-2" for='<%# "chkCycleType_" + (Container.ItemIndex + 1)%>'><%# Eval("CatItemName") %></label>
                                         </div>
                                     </ItemTemplate>
                                     <FooterTemplate>
@@ -356,7 +360,7 @@
                             </div>
                         </div>
                         <%--作業別--%>
-                        <div id="trOpMethod" class="row TBborder d-none" runat="server">
+                        <div id="trOpMethod" class="row TBborder " runat="server">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <aspxform:XLabel ID="lblOpMethodTitle" runat="server"></aspxform:XLabel>
@@ -386,29 +390,29 @@
                                     <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="1" id="rblRiskGradeValue1" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue1">
-                                            <%= PageLangs.Get("eform177_rblRiskGradeValue1","高") %>
+                                            <%= PageLangs.Get("eform177_rblRiskGradeValue1", "高") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="2" id="rblRiskGradeValue2" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue2">
-                                            <%= PageLangs.Get("eform177_rblRiskGradeValue2","中") %>
+                                            <%= PageLangs.Get("eform177_rblRiskGradeValue2", "中") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="3" id="rblRiskGradeValue3" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue3">
-                                            <%= PageLangs.Get("eform177_rblRiskGradeValue3","低") %>
+                                            <%= PageLangs.Get("eform177_rblRiskGradeValue3", "低") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 pr-3 d-flex align-items-center">
                                         <input class="form-check-input" type="radio" value="4" id="rblRiskGradeValue4" name="rblRiskGrade">
                                         <label class="form-check-label" for="rblRiskGradeValue4">
-                                            <%= PageLangs.Get("eform177_rblRiskGradeValue4","提醒") %>
+                                            <%= PageLangs.Get("eform177_rblRiskGradeValue4", "提醒") %>
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline m-0 d-flex align-items-center pl-1">
-                                        <a href="url" runat="server" id="ReferenceUrl" target="_blank"><%= PageLangs.Get("eform177_ReferenceUrl","風險等級定義與對應呈報主管參照") %></a>
+                                        <a href="url" runat="server" id="ReferenceUrl" target="_blank"><%= PageLangs.Get("eform177_ReferenceUrl", "風險等級定義與對應呈報主管參照") %></a>
 
                                     </div>
                                 </div>
@@ -431,8 +435,8 @@
                                             <td class="align-middle text-left border-0 p-0" style="padding-left: 5px">
                                                 <div class="form-check form-check-inline ">
                                                     <input class="form-check-input" type="checkbox"
-                                                        name='<%# "chkRiskType_" + (Container.ItemIndex+1) %>' value='<%# Eval("CatItemValue") %>' />
-                                                    <label class="mr-2" for='<%# "chkRiskType_" + (Container.ItemIndex +1)%>'><%# Eval("CatItemName") %></label>
+                                                        name='<%# "chkRiskType_" + (Container.ItemIndex + 1) %>' value='<%# Eval("CatItemValue") %>' />
+                                                    <label class="mr-2" for='<%# "chkRiskType_" + (Container.ItemIndex + 1)%>'><%# Eval("CatItemName") %></label>
                                                 </div>
                                             </td>
                                         </tr>
@@ -586,13 +590,14 @@
                 <input type="hidden" id="hidFormName" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidPreSiteURL" runat="server">
+                <input type="hidden" id="hidAuditType" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server"></uc3:loading>
         <style>
             .tbAuto {
                 height: 38px !important
-            }  
+            }
         </style>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {

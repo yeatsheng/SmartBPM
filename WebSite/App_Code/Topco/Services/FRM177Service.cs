@@ -62,7 +62,7 @@ public class FRM177Service
         string DeptNo = bpmService.GetDeptno(formData.FRM177.AuditCoCode, formData.FRM177.AuditEmpNo);
         var bpChainId = "super1";//super1 層級取得上一階主管
         List<string> Users = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.FRM177.AuditCoCode, bpChainId, DeptNo, formData.FRM177.AuditEmpNo).Split(';').ToList();
-       
+
         //若取得的上一階主管已存在於"E-受查公司階層主管"，則移除此主管，改至"E-受查公司階層主管"簽核
         if (!string.IsNullOrEmpty(DestinationUserE))
         {
@@ -332,6 +332,108 @@ public class FRM177Service
 
         return dtResult;
     }
+
+
+    /// <summary>
+    /// 取得是否有稽核人員權限
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns>
+    public bool GetCheckAuditEmpNo(string cocode, string empno, string deptno)
+    {
+        DataTable dtResult = new DataTable();
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            int checkCount = 0;
+            int outCount = 0;
+            //取得指定公司的指定人員工號資料SQL語法
+            var sqlParamsCoCodeByEmpNo = new
+            {
+                CoCode = cocode,
+                EmpNo = empno
+            };
+
+            var sqlCoCodeByEmpNo = string.Format(@"
+                SELECT *
+                FROM FRM177_R5 
+                WHERE [Type] = 'AuditEmpNo' AND CoCode = @CoCode AND [Value] = @EmpNo
+		                AND ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+                ");
+            DataTable sqlCoCodeByEmpNoData = ee.ExecuteDataTable(sqlCoCodeByEmpNo, sqlParamsCoCodeByEmpNo);
+            checkCount = sqlCoCodeByEmpNoData != null ? sqlCoCodeByEmpNoData.Rows.Count : 0;
+            if (checkCount != 0) return true;
+
+            //取得一般公司的指定人員工號資料SQL語法
+            var sqlParamsByEmpNo = new
+            {
+                EmpNo = empno
+            };
+
+            var sqlByEmpNo = string.Format(@"
+                SELECT *
+                FROM FRM177_R5
+                WHERE [Type] = 'AuditEmpNo' AND CoCode = '*' AND [Value] = @EmpNo
+		                AND ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+
+                ");
+
+            DataTable sqlByEmpNoData = ee.ExecuteDataTable(sqlByEmpNo, sqlParamsByEmpNo);
+            checkCount = sqlByEmpNoData != null ? sqlByEmpNoData.Rows.Count : 0;
+            if (checkCount != 0) return true;
+
+            //取得指定公司的指定部門資料SQL語法
+            var sqlParamsCoCodeByDeptNo = new
+            {
+                CoCode = cocode,
+                DeptNo = deptno
+            };
+
+            var sqlCoCodeByDeptNo = string.Format(@"
+                SELECT *
+                FROM FRM177_R5
+                WHERE [Type] = 'AuditDeptNo' AND CoCode = @CoCode AND [Value] = @DeptNo
+		                AND ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+
+                ");
+
+            var sqlCoCodeByDeptNoData = ee.ExecuteDataTable(sqlCoCodeByDeptNo, sqlParamsCoCodeByDeptNo);
+            checkCount = sqlCoCodeByDeptNoData != null ? sqlCoCodeByDeptNoData.Rows.Count : 0;
+            if (checkCount != 0) return true;
+
+            //取得一般公司的指定部門資料SQL語法
+            var sqlParamsByDeptNo = new
+            {
+                DeptNo = deptno
+            };
+
+            var sqlByDeptNo = string.Format(@"
+                SELECT *
+                FROM FRM177_R5
+                WHERE [Type] = 'AuditDeptNo' AND CoCode = '*' AND [Value] = @DeptNo
+		                AND ((StartDate IS NULL AND EndDate IS NULL)
+		                  OR (StartDate IS NULL AND GETDATE() < EndDate)
+		                  OR (EndDate IS NULL AND GETDATE() > StartDate)
+		                  OR (StartDate IS NOT NULL AND EndDate IS NOT NULL AND GETDATE() BETWEEN StartDate AND EndDate))
+                ");
+
+            var sqlByDeptNoData = ee.ExecuteDataTable(sqlByDeptNo, sqlParamsByDeptNo);
+            checkCount = sqlByDeptNoData != null ? sqlByDeptNoData.Rows.Count : 0;
+            if (checkCount != 0) return true;
+
+            return false;
+        }
+
+    }
+
 
 
     #endregion

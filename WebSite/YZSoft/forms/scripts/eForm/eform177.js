@@ -283,9 +283,9 @@ function init(type) {
     //控制UI
     //起單頁面、暫存頁面
     //載入預設值
+    var auditType = $('#hidAuditType').val();
     if (type == 'apply') {
-
-        if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00020') {
+        if (YZSoft.LoginUser.CoCode == 'A' && auditType == 'true') {
         } else {
             TOPCO.OrigAlert(validateMsg['PermissionError1Value']);//提醒您，稽核結果通知單僅能由稽核室相關人員發起，謝謝！
             window.open('', '_self').close();
@@ -305,14 +305,10 @@ function init(type) {
     }
     var isFromBackEnd = window.parent.location.href.indexOf('.aspx') < 0
     //UI 起單、簽核都適用
-    if (YZSoft.LoginUser.CoCode == 'A' && YZSoft.LoginUser.DeptNo == '00020') {
-        $('#trCycleType').removeClass('d-none');//循環別
-        $('#trOpMethod').removeClass('d-none');//作業別
+    if (YZSoft.LoginUser.CoCode == 'A' && auditType == 'true') {
         $('#trRiskGrade').removeClass('d-none');//風險等級
         $('#trRiskType').removeClass('d-none');//風險類型
     } else if (isFromBackEnd) {
-        $('#trCycleType').removeClass('d-none');//循環別
-        $('#trOpMethod').removeClass('d-none');//作業別
         $('#trRiskGrade').removeClass('d-none');//風險等級
         $('#trRiskType').removeClass('d-none');//風險類型
     }
