@@ -285,7 +285,7 @@ function init(type) {
     //載入預設值
     var auditType = $('#hidAuditType').val();
     if (type == 'apply') {
-        if (YZSoft.LoginUser.CoCode == 'A' && auditType == 'true') {
+        if (auditType == 'true') {
         } else {
             TOPCO.OrigAlert(validateMsg['PermissionError1Value']);//提醒您，稽核結果通知單僅能由稽核室相關人員發起，謝謝！
             window.open('', '_self').close();
@@ -305,7 +305,7 @@ function init(type) {
     }
     var isFromBackEnd = window.parent.location.href.indexOf('.aspx') < 0
     //UI 起單、簽核都適用
-    if (YZSoft.LoginUser.CoCode == 'A' && auditType == 'true') {
+    if (auditType == 'true') {
         $('#trRiskGrade').removeClass('d-none');//風險等級
         $('#trRiskType').removeClass('d-none');//風險類型
     } else if (isFromBackEnd) {
