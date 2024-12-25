@@ -114,6 +114,45 @@ public class eForm044 : YZServiceHandler
         public bool success { get; set; }
         public string COABBV { get; set; }
     }
+    //取得復職職務類別
+    public object GetBackDutyType(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var cocode = yzReq.GetString("COCODE");
+        var dutyno = yzReq.GetString("DUTYNO");
+
+        // 使用 service 方法取得 DataTable
+        var dataTable = _frmSrv.GetBackBackDutyTypeDT(cocode, dutyno); //duty_type
+
+        if (dataTable.Rows.Count > 0)
+        {
+            var result = new List<object>();
+
+            foreach (DataRow row in dataTable.Rows)
+            {
+                result.Add(new
+                {
+                    DUTY_TYPE = row["DUTY_TYPE"].ToString(),
+
+                });
+            }
+
+            return new
+            {
+                success = true,
+                data = result
+            };
+        }
+        else
+        {
+            return new
+            {
+                success = false,
+                message = "沒有資料"
+            };
+        }
+
+    }
 
     //取得復職職稱
     public object GetBackDutyNo(HttpContext context)
@@ -139,16 +178,6 @@ public class eForm044 : YZServiceHandler
                 });
             }
 
-            //foreach (DataRow row in dataTable.Rows)
-            //{
-            //    result.Add(new
-            //    {
-            //        DUTYNO = row["DUTYNO"].ToString(),
-            //        DUTYNAME = row["DUTYNAME"].ToString(),
-            //        NEWTYPE = row["NEWTYPE"].ToString()
-            //    });
-            //}
-
             return new
             {
                 success = true,
@@ -164,7 +193,6 @@ public class eForm044 : YZServiceHandler
             };
         }
 
-
     }
 
     //取得復職職等
@@ -172,7 +200,7 @@ public class eForm044 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var cocode = yzReq.GetString("COCODE");
-            var dutyno = yzReq.GetString("DUTYNO");
+        var dutyno = yzReq.GetString("DUTYNO");
         // 使用 service 方法取得 DataTable
         var dataTable = _frmSrv.GetBackDClassDataTable(cocode,dutyno);
 

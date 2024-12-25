@@ -109,6 +109,27 @@ public class FRM044Service
         }
     }
     /// <summary>
+    /// 取得復職職務類別
+    /// </summary>
+    /// <returns></returns>
+    public DataTable GetBackBackDutyTypeDT(string cocode, string dutyno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+
+            var sql = @"SELECT duty_type
+                    FROM dcd004$master 
+                    WHERE dutyno = :dutyno AND cocode = :cocode
+and ducode='O' and isactive='1'
+
+                    order by dutyno,dutyname,rank
+";
+            var sqlParams = new { dutyno = dutyno, cocode = cocode };
+
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
+    /// <summary>
     /// 取得復職職稱
     /// </summary>
     /// <returns></returns>

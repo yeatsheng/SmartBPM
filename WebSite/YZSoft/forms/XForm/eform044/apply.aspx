@@ -36,7 +36,7 @@
         {
             atcAttachList.Enabled = false;
 
-            txtBuisnessTripList.Enabled = false;
+            //txtBuisnessTripList.Enabled = false;
         }
 
         #region BPM綁定主表資料欄位
@@ -60,12 +60,14 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名"), Width = 80 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 170 });
-
+        
+        
         hidAuditCoCode.XDataBind = hidAuditCoCode.GetBPMBindingString(masterTable);
         atcEmpCocode.XDataBindText = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "CocodeName");
         atcEmpCocode.XDataBindValue = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "EmpCocode");
         atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
+        hidBackDeptName.XDataBind = hidBackDeptName.GetBPMBindingString(masterTable);
 
         ddlBackDutyType.XDataBind = ddlBackDutyType.GetBPMBindingString(masterTable);
         hidBackDutyTypeName.XDataBind = hidBackDutyTypeName.GetBPMBindingString(masterTable);
@@ -73,8 +75,8 @@
         hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
         ddlBackDutyNo.XDataBind = ddlBackDutyNo.GetBPMBindingString(masterTable);
         hidBackDutyName.XDataBind = hidBackDutyName.GetBPMBindingString(masterTable);
-        ddlBackDClass.XDataBind = ddlBackDClass.GetBPMBindingString(masterTable);
-        hidddlBackDClassName.XDataBind = hidddlBackDClassName.GetBPMBindingString(masterTable);
+        hidBackDClass.XDataBind = hidBackDClass.GetBPMBindingString(masterTable);
+        ddlBackDClassName.XDataBind = ddlBackDClassName.GetBPMBindingString(masterTable);
         linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
 
         hidBackDutyTypeName.HiddenExpress = string.Format("javascript('ddlBackDutyTypeChange',{0})", ddlBackDutyType.XDataBind);
@@ -127,7 +129,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20240806044"></script>
+    <script src="../../scripts/eForm/eform044.js?20240806045"></script>
 <style>
 
 .disabled {
@@ -273,7 +275,7 @@
                                     </Columns>
                                 </cc1:AutoComplete>
                                 <input type="hidden" id="hfAcSelectCocodeCacheName" runat="server" />
-                                
+
                             </div>
                         </div>
                     <div class="row TBborder">
@@ -326,8 +328,8 @@
                             <%=PageLangs.Get("EForm044_VisitCustomer", "復職職等")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XDropDownList ID="ddlBackDClass" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidddlBackDClassName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
+                            <aspxform:XDropDownList ID="ddlBackDClassName" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>
+                            <aspxform:XTextBox ID="hidBackDClass" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -349,31 +351,23 @@
                         </div>
                     </div>
                     
-                    
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm044_TripList", "出差內容說明及建議事項")%></h2>
-                    <aspxform:XTextBox ID="txtBuisnessTripList" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-
                     <div class="not007">
-                        <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm044_caption", "備註")%>
-                        </h2>
+                        </br>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm044_caption_1", "1、國外出差者需於回國後一週內提出此報告書。")%>
-                        </p>
-
+                            <%=PageLangs.Get("EForm044_caption_1", "註1：復職後之職務、工作內容、職級與薪資，則視復職時之組織狀況而定，不以留職停薪前原職務職薪為限。")%>
+                        </p></br>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm044_caption_2", "2、需經部門主管，事業處主管簽核後，呈總經理核閱。")%>
+                            <%=PageLangs.Get("EForm044_caption_2", "註2：留職停薪之職位應予以保留待留職停薪員工復職，若有人力需求，應以臨時人員補充。")%>
                         </p>
-
-                        <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm044_caption_3", "3、檢附出差報告與出差憑證申報費用，送至財會處審核。")%>
-                        </p>
+                        
                     </div>
 
 
                     <div class="mt-4">
                         <!-- 各表單內容 -->
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>
+                        <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>--%>
                         <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
@@ -389,7 +383,7 @@
 
             <div>
                 <aspxform:XTextBox ID="hidAuditCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                <input type="hidden" id="Hidden5" runat="server">
+                <aspxform:XTextBox ID="hidBackDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <input type="hidden" id="Hidden6" runat="server">
                 <input type="hidden" id="Hidden7" runat="server">
                 <input type="hidden" id="Hidden8" runat="server">
@@ -402,13 +396,24 @@
 
     </form>
     <script type="text/javascript">
+        TOPCO.FnBeforeDraft = function (data) {
+            //暫存前事件
+            return DoTransaction(data);
+        }
+
+        TOPCO.FnBeforeSubmit = function (data) {
+            //送件前事件
+            return DoTransaction(data);
+        }
+
         TOPCO.FnsReady.push(function () {
+            //表單載入後事件
 
         });
 
         //必填欄位
         validateMsg = {
-            AttachListValue: '<%= PageLangs.Get("eform044_AttachLis","請附加出差申請表") %>',
+<%--            AttachListValue: '<%= PageLangs.Get("eform044_AttachLis","請附加出差申請表") %>',
                 dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert1","請填出差開始日期") %>',
                 dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert2","請填出差結束日期") %>',
                 rblAreaIdValue: '<%= PageLangs.Get("eform044_alert3","請選擇出差地區") %>',
@@ -417,7 +422,7 @@
                 isOverValue: '<%= PageLangs.Get("eform044_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
                 isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform044_alert7","出差啟程日期不可晚於出差回程日期!") %>',
                 starS: '<%= PageLangs.Get("eform044_starS","出差起始日：") %>',
-                starE: '<%= PageLangs.Get("eform044_starE","出差結束日：") %>',
+                starE: '<%= PageLangs.Get("eform044_starE","出差結束日：") %>',--%>
 
             };
 
@@ -436,7 +441,13 @@
             if (selectElement) {
                 // 清空選項
                 selectElement.innerHTML = '';
-
+                // 添加 "請選擇.." 選項
+                var defaultOption = document.createElement('option');
+                defaultOption.value = ''; // 設置值為空
+                defaultOption.textContent = '請選擇..'; // 設置顯示文本
+                //defaultOption.disabled = true; // 禁用該選項
+                //defaultOption.selected = true; // 設置為默認選中
+                selectElement.appendChild(defaultOption);
                 // 遍歷中文職等並創建選項
                 chineseNumbers.forEach(function (text, index) {
                     var option = document.createElement('option');

@@ -1,47 +1,21 @@
 ﻿var formId = "FRM044";
-$(document).ready(function () { 
-    TOPCO.FnBeforeDraft = function (data) {
-        //暫存前事件
-        return DoTransaction(data);
-    }
-    
-    TOPCO.FnBeforeSubmit = function (data) {
-        //送件前事件
-        return DoTransaction(data);
-    }
-});
+
 //移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
-    var links = document.querySelectorAll("a");
-    links.forEach(function (link) {
-        var href = link.getAttribute("href");
-        if (href) {
-            if (href.includes("/NoAuthCommonApi")) {
-                href = href.replace("/NoAuthCommonApi", "");
-            }
-            if (href.includes("WebERP2/tap1-64/")) {
-                href = href.replace("WebERP2/tap1-64/", "");
-            }
-            link.setAttribute("href", href);
-        }
-    });
+    //var links = document.querySelectorAll("a");
+    //links.forEach(function (link) {
+    //    var href = link.getAttribute("href");
+    //    if (href) {
+    //        if (href.includes("/NoAuthCommonApi")) {
+    //            href = href.replace("/NoAuthCommonApi", "");
+    //        }
+    //        if (href.includes("WebERP2/tap1-64/")) {
+    //            href = href.replace("WebERP2/tap1-64/", "");
+    //        }
+    //        link.setAttribute("href", href);
+    //    }
+    //});
 });
-
-////ERR
-//document.addEventListener("DOMContentLoaded", function () {
-//    var links = document.querySelectorAll("a.yz-xform-field-hyperlink"); // 选择具有特定类名的链接
-//    links.forEach(function (link) {
-//        var href = link.getAttribute("href");
-//        if (href) {
-//            //去掉 "eForm/HR/" 之前的部分，除非包含 "portal.topco-global.com"
-//            href = href.replace(/^(?!https:\/\/portal\.topco-global\.com).*?(eForm\/HR\/)/, '$1');
-//            var formInstSN = link.textContent.trim();
-//            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
-//            link.setAttribute("href", href);
-//        }
-//    });
-//});
-
 
 
 function DoTransaction(data) {
@@ -49,43 +23,34 @@ function DoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
-    if (!validation(data)) return false;
+    //if (!validation(data)) return false;
 
-    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
-    var labelText = '';
-    radioElements.forEach(radio => {
-        // 判断radio是否被選中
-        if (radio.checked) {
-            // 取得radio后面的label元素
-            var label = radio.nextElementSibling;
-            if (label && label.tagName === 'LABEL') {
-                labelText = label.textContent;
-            }
-        }
-    });
+
 
     var frm044 = data['FormData']['FRM044'];
-    var isOverValue = "";
-    isOverValue = isWorkingDaysGreaterThan5(frm044['SBuisnessTripDate'], frm044['EBuisnessTripDate']);
-
-    if (isOverValue === true) {//後續再開啟
-        //var starS = frm044['SBuisnessTripDate'];
-        //starS = starS.split(' ')[0];
-        //var starE = frm044['EBuisnessTripDate'];
-        //starE = starE.split(' ')[0];
-        //var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
-
-        //var isConfirm = confirm(msgTRUE);
-        //if (!isConfirm) return false;
-    }
-
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM044', 'DestinationUserA', resultData.DestinationUserA);
-    
-    TOPCO.setFormValue('FRM044', 'Area', labelText);
+    debugger;
+    var val1 = $('#atcBackDeptno_xtxt_Value input').val();
+    var val2 = $('#hidBackDeptName input').val();
+    TOPCO.setFormValue('FRM044', 'BackDeptno', $('#atcBackDeptno_xtxt_Value input').val());
+    TOPCO.setFormValue('FRM044', 'BackDeptName', $('#hidBackDeptName input').val());
+    //TOPCO.setFormValue('FRM044', 'BackEmpno', $('#txtBackEmpno input').val());
+    //TOPCO.setFormValue('FRM044', 'BackEmpName', $('#txtBackEmpName input').val());
 
-    if (bpStation === "") {
-        TOPCO.setFormValue('FRM044', 'DestinationUserB', resultData.cosignusers);
+    //txtSLeaveDate 2024 / 12 / 10 ~2025 / 02 / 28
+    const dateRange = $('#txtSLeaveDate input').val();
+    // 分割日期期間
+    const [startDateStr, endDateStr] = dateRange.split("~").map(date => date.trim());
+    // 轉換為 Date 物件
+    const startDate = new Date(startDateStr);
+    const endDate = new Date(endDateStr);
+    // 確保是有效日期
+    if (!isNaN(startDate) && !isNaN(endDate)) {
+        // 呼叫 TOPCO.setFormValue 儲存欄位值
+        TOPCO.setFormValue('FRM044', 'SLeaveDate', startDate.toISOString());
+        TOPCO.setFormValue('FRM044', 'ELeaveDate', endDate.toISOString());
+    } else {
+        //console.error("日期格式無效！");
     }
 
 
@@ -100,116 +65,18 @@ function validation(data) {
     var msgTRUE = '';
     var frm044 = data['FormData']['FRM044'];
 
-    if (frm044['AttachList'] == '') {
-        msg += (validateMsg['AttachListValue'] + '\n');
-        result = false;
-    }
+    //if (frm044['AttachList'] == '') {
+    //    msg += (validateMsg['AttachListValue'] + '\n');
+    //    result = false;
+    //}
 
-    var isWorkingDaysCONFIRM = WorkingDaysCONFIRM(frm044['SBuisnessTripDate'], frm044['EBuisnessTripDate']);
-    if (isWorkingDaysCONFIRM === false) {
-        msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
-        result = false;
-    }
-
-    if (frm044['SBuisnessTripDate'] == '') {
-        msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
-        result = false;
-    }
-
-    if (frm044['EBuisnessTripDate'] == '') {
-        msg += (validateMsg['dtpEBuisnessTripDateValue'] + '\n');
-        result = false;
-    }
-    if (frm044['AreaId'] == '') {
-        msg += (validateMsg['rblAreaIdValue'] + '\n');
-        result = false;
-    }
-    if (frm044['BuisnessTripLocation'] == '') {
-        msg += (validateMsg['txtBuisnessTripLocationValue'] + '\n');
-        result = false;
-    }
-    if (frm044['BuisnessTripList'] == '') {
-        msg += (validateMsg['txtBuisnessTripListValue'] + '\n');
-        result = false;
-    }
+    
   
 
     if (msg != '') alert(msg + msgTRUE);
 
     return msg == '' ;
 }
-
-function genBuisnessTripDate(val, stre, el) {
-
-    var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-    var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-
-    $(el).parent().append(sDate + '~' + eDate);
-
-    return true;
-}
-//檢查工作日
-function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
-
-    var count = 0;
-    var currentDate = new Date(SBuisnessTripDate);
-    var targetDate = new Date(EBuisnessTripDate);
-    if (currentDate > targetDate) {
-        return false;
-    }
-
-
-    while (currentDate <= targetDate) {
-        if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
-            count++;
-        }
-
-        currentDate.setDate(currentDate.getDate() + 1);
-    }
-    return count > 5;
-
-}
-
-
-function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
-    var count = 0;
-    var currentDate = new Date(SBuisnessTripDate);
-    var targetDate = new Date(EBuisnessTripDate);
-    if (currentDate > targetDate) {
-        return false;
-    }
-
-    return true;
-}
-
-
-//function ddlBackDutyTypeChange(val, e, target) {//復職職務類別
-//    debugger;
-//    //取得cocode
-//    var cocode = $('#atcEmpCocode_xtxt_Value input').val;
-//    var cocode1 = document.getElementById('atcEmpCocode_txt_Value').value;
-//    var cocode2 = "A";
-//    var cocode3 = $('#atcEmpCocode input').val;
-
-
-//    //var element = document.getElementById('atcEmpCocode_txt_Value').val();
-//    //var cocode = element.value;
-//    //if (!cocode) {
-//    //    return; // 終止函數執行
-//    //}
-
-//    //復職職稱的DUTYTYPE就是復職職務類別的VALUE
-//    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyNo&COCODE=' + cocode2 +'&isactive=' + val);
-//    $('#ddlBackDutyNo input').val(resultData.DUTYNO);
-
-
-//    //$('#atcEmpCocode_txt_Text').val(resultData.COABBV);
-//    //ddlBackDutyNo
-
-
-//    $(target).find('input').val($('#ddlBackDutyType select option:selected').text());
-//    return true;
-//}
 
 function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
     debugger;
@@ -235,70 +102,12 @@ function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
             ddl.appendChild(option);
         });
     } else {
-        console.error(resultData.message);
+        //console.error(resultData.message);
     }
 
     return true;
 }
 
-
-//function ddlBackDutyNoChange(val, e, target) {//復職職稱
-//    debugger;
-//    if (val == "") return;
-//    //撈取職等
-//    var cocode2 = $('#hidAuditCoCode input').val();
-//    var cocode = cocode2 ? cocode2 : "A"; // 如果cocode2为空，使用值"A"
-//    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDClass&COCODE=' + cocode + '&DUTYNO=' + val);
-//    var RankValue = resultData.RANK;
-//    // 獲取 select 元素
-//    var selectElement = document.querySelector('#ddlBackDClass select');
-
-//    // 定義數字到中文職等的對應關係
-//    var chineseNumbers = [
-//        "一", "二", "三", "四", "五", "六", "七", "八", "九",
-//        "十", "十一", "十二", "十三", "十四", "十五", "十六",
-//        "十七", "十八", "十九"
-//    ];
-//    var gradeMapping = function (leavedClass) {
-//        var num = parseInt(leavedClass, 10); // 將字串轉換為數字
-//        if (num >= 1 && num <= 19) {
-//            return chineseNumbers[num - 1] + "職等"; // 對應中文數字並加上 "職等"
-//        } else {
-//            return "零職等"; // 超出範圍時的處理
-//        }
-//    };
-
-//    // 取得對應的職等
-//    var RANK = gradeMapping(RankValue);
-
-
-
-//    // 檢查元素是否存在
-//    if (selectElement) {
-//        // 創建 "請選擇" 的選項
-//        var option = document.createElement('option');
-//        option.value = ''; // 設置為空值
-//        option.textContent = RANK; // 設置顯示的文本
-//        option.selected = true; // 設置為預設選項
-
-//        // 將選項添加到 select 中
-//        selectElement.appendChild(option);
-//    } else {
-//        console.error('未找到 ID 為 ddlBackDClass 的 select 元素');
-//    }
-
-//    //var selectedOption = $('#ddlBackDClass select option:selected');
-//    //var BackDClass = selectedOption.val(); // 取得選中的值 (value)
-//    //var BackDClassText = selectedOption.text();
-//    //var BackDClassText = RankValue;
-
-//    //ddlBackDClass
-
-//    $(target).find('input').val($('#ddlBackDutyNo select option:selected').text());
-//    return true;
-//}
-
-//復職公司別
 
 function ddlBackDutyNoChange(val, e, target) { // 復職職稱
     debugger;
@@ -353,7 +162,7 @@ function ddlBackDutyNoChange(val, e, target) { // 復職職稱
             selectElement.appendChild(option);
         }
     } else {
-        console.error('未找到 ID 為 ddlBackDClass 的 select 元素');
+        
     }
 
     // 更新隱藏輸入框的值
@@ -412,6 +221,7 @@ function atcAttachListOnChange(e, row, text) {
 
     var FOLIO = row.FOLIO;
     var COCODE = row.COCODE;
+    var LEAVEDUTYNO = row.LEAVEDUTYNO; //J81
     var LEAVEDUTYSCRIPT = row.LEAVEDUTYSCRIPT;//職稱 "資深經理"
     var LEAVEDCLASS = row.LEAVEDCLASS;//職等 "08"
     var HIREDATE = row.HIREDATE;//到職日期
@@ -423,6 +233,7 @@ function atcAttachListOnChange(e, row, text) {
     var LEAVESRESERVED = row.LEAVESRESERVED;//留職其他事項
     var LEAVEDEPTNO = row.LEAVEDEPTNO;//00252
     var LEAVEDEPTNAME = row.LEAVEDEPTNAME;//應用系統部
+
 
 /*    $('#hidAuditCoCode input').val(row.COCODE);//給復職職稱使用*/
     // 申請留停期間格式轉換
@@ -488,107 +299,54 @@ function atcAttachListOnChange(e, row, text) {
     $('#atcBackDeptno_txt_Text').val(BackDeptno);
     //$('#atcBackDeptno_txt_Value').val(BackDeptno);
     //$('#atcBackDeptno input').val(BackDeptno);//塞到atc，但這樣的寫法會讓BackDeptno儲存中文值
+    $('#atcBackDeptno_xtxt_Value input').val(LEAVEDEPTNO);
+    $('#hidBackDeptName input').val(LEAVEDEPTNAME);
 
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetCOABBV&COCODE=' + COCODE);
     $('#atcEmpCocode_xtxt_Value input').val(resultData.COCODE);
     $('#atcEmpCocode_txt_Text').val(resultData.COABBV);
 
-    
-}
+    //復職職務類別 使用LEAVEDUTYNO去dcd004$master取得duty_type
+    var resultDutyTypeData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyType&COCODE=' + COCODE + '&DUTYNO=' + LEAVEDUTYNO); 
+    if (resultDutyTypeData.success && resultDutyTypeData.data && resultDutyTypeData.data.length > 0) {
+        var dutyType = resultDutyTypeData.data[0].DUTY_TYPE; // 提取 DDTY_TYPE 的值
+        //var ddlBackDutyType = document.getElementById('ext-element-34');
+        var $ddlBackDutyType = $('#ext-element-34');
+        if ($ddlBackDutyType.length) {
+            $ddlBackDutyType.val(dutyType); // 設置值為 1
+            var selectedText = $ddlBackDutyType.find('option:selected').text();//中文
+            //console.log("選擇的文字是：" + selectedText); // 顯示選擇的文字
 
-
-function atcAttachListOnChange1(e, row, text) {
-    debugger;
-    TOPCO.tempData = e;
-    var COCODE = row.COCODE;
-    var FORMINSTID = row.FORMINSTID;
-    var FOLIO = row.FOLIO;
-    var ITEMCLIENT = row.ITEMCLIENT;
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
-    var isDomestic = resultData.AreaId == "1";
-    $('#rblAreaId_1 input').prop('checked', isDomestic);
-    $('#rblAreaId_2 input').prop('checked', !isDomestic);
-
-    //$('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
-    //$('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
-
-    var SBuisnessTripDateValue = resultData.SbookingDate;
-    var EBuisnessTripDateValue = resultData.EbookingDate;
-
-    var formatSDate = formatTripDate(SBuisnessTripDateValue);
-    var formatEDate = formatTripDate(EBuisnessTripDateValue);
-
-    $('#dtpSBuisnessTripDate input').val(formatSDate);
-    $('#dtpEBuisnessTripDate input').val(formatEDate);
-
-    //新增URL塞到hidFormUrl欄位 EXE格式 /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
-    // FORMINSTID 028.11.360
-    //FOLIO 2024-07-18 15:43:55 陳藝中::出差申請表
-    //ITEMCLIENT /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
-    $('#hidFormUrl input').val(ITEMCLIENT);
-
-}
-
-function formatTripDate(dateValue) {
-    var date = new Date(dateValue);
-    var year = date.getFullYear();
-    var month = String(date.getMonth() + 1).padStart(2, '0');
-    var day = String(date.getDate()).padStart(2, '0');
-    return year + '/' + month + '/' + day;
-}
-
-//格式化日期字串為yyyy-MM-dd
-function formatInputDate(date) {
-    var year = date.getFullYear();
-    var mon = date.getMonth() + 1;
-    var day = date.getDate();
-
-    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
-}
-function GetFormatDate(val, stre, el) {
-    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
-    return false;
-}
-
-function AreaIdValueChange(val, e, target) {
-
-    // 获取所有的radio元素
-    const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
-
-    // 遍历每个radio元素
-    radioElements.forEach(radio => {
-        // 判断radio是否被选中
-        if (radio.checked) {
-            // 获取radio后面的label文本内容
-            const label = radio.nextElementSibling;
-            if (label && label.tagName === 'LABEL') {
-                const labelText = label.textContent;
-                //console.log(labelText); // 输出"國內"或"國外"
-            }
-        }
-    });
-
-    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
-    return true;
-}
-
-function setAttachLink(val, constructor, dom) {
-    debugger;
-    var $a = $(dom).find('a');
-
-    if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
-
-    var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
-
-    if (text === undefined) return false;
-
-    if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
-        text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+            // 顯示在畫面上，例如設置到輸入框
+            //$('#ext-element-35').val(selectedText);
+        } 
     }
 
-    $a.attr('href', val);
-    $a.html(text);
 
-    return false;
+    //復職職稱
+    $('#hidBackDutyName input').val(LEAVEDUTYSCRIPT);//name
+    $('#hidBackDutyName').hide();
+    var BackDutyVal = LEAVEDUTYNO + "-" + LEAVEDUTYSCRIPT; // 构造值
+    var $SelectddlBackDuty = $('#ddlBackDutyNo select'); // 选择 select 元素
+
+    // 清空 select 元素并动态添加一个新选项
+    $SelectddlBackDuty.empty();
+    $SelectddlBackDuty.append($('<option>', {
+        value: LEAVEDUTYNO, // 设置选项的值
+        text: BackDutyVal   // 设置选项的显示文本
+    }));
+    // 设置新选项为选中状态
+    //$SelectddlBackDuty.val(BackDutyVal);
+
+    //復職職等
+    let $SELBackDClass = $('#ddlBackDClassName select');
+    if ($SELBackDClass.find(`option[value='${jobGrade}']`).length === 0) {
+        // 动态添加选项
+        $SELBackDClass.append(new Option(jobGrade, jobGrade));
+    }
+    // 设置选中的值
+    $SELBackDClass.val(jobGrade);
+    $('#hidBackDClass input').val(LEAVEDCLASS);//name
+    $('#hidBackDClass').hide();
+    
 }
