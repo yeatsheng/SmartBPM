@@ -253,7 +253,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241129001"></script>
+    <script src="../../scripts/eForm/eform014.js?20241220001"></script>
 </head>
 <body>
     <form runat="server">
@@ -719,12 +719,12 @@
         <script type="text/javascript">
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            return applyDoTransaction(data)
+            return DoTransaction(data)
 		};
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            return applyDoTransaction(data)
+            return DoTransaction(data)
 		};
 		
         TOPCO.FnsReady.push(function () {
