@@ -40,6 +40,7 @@
         }
 
         #region BPM綁定主表資料欄位
+        hidLeaveFormInstID.XDataBind = hidLeaveFormInstID.GetBPMBindingString(masterTable);
         txtBackEmpName.XDataBind = txtBackEmpName.GetBPMBindingString(masterTable);
         txtBackEmpno.XDataBind = txtBackEmpno.GetBPMBindingString(masterTable);
         txtLeaveDutyScript.XDataBind = txtLeaveDutyScript.GetBPMBindingString(masterTable);
@@ -56,6 +57,8 @@
 
         atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
         atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
+
+
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("DocNo", "員工編號"), Width = 80 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名"), Width = 80 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
@@ -68,6 +71,7 @@
         atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
         atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
         hidBackDeptName.XDataBind = hidBackDeptName.GetBPMBindingString(masterTable);
+        hidBackDeptno.XDataBind = hidBackDeptno.GetBPMBindingString(masterTable);
 
         ddlBackDutyType.XDataBind = ddlBackDutyType.GetBPMBindingString(masterTable);
         hidBackDutyTypeName.XDataBind = hidBackDutyTypeName.GetBPMBindingString(masterTable);
@@ -81,7 +85,7 @@
 
         hidBackDutyTypeName.HiddenExpress = string.Format("javascript('ddlBackDutyTypeChange',{0})", ddlBackDutyType.XDataBind);
         hidBackDutyName.HiddenExpress = string.Format("javascript('ddlBackDutyNoChange',{0})", ddlBackDutyNo.XDataBind);
-
+        hidBackDClass.HiddenExpress = string.Format("javascript('hidBackDClassChange',{0})", hidBackDClass.XDataBind);
         Bind(srv);
     }
 
@@ -384,6 +388,8 @@
             <div>
                 <aspxform:XTextBox ID="hidAuditCoCode" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <aspxform:XTextBox ID="hidBackDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidBackDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidLeaveFormInstID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <input type="hidden" id="Hidden6" runat="server">
                 <input type="hidden" id="Hidden7" runat="server">
                 <input type="hidden" id="Hidden8" runat="server">

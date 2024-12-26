@@ -23,19 +23,22 @@ function DoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
-    //if (!validation(data)) return false;
-
-
+    if (!validation(data)) return false;
 
     var frm044 = data['FormData']['FRM044'];
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=DoTransaction', data['FormData']);
     debugger;
     var val1 = $('#atcBackDeptno_xtxt_Value input').val();
     var val2 = $('#hidBackDeptName input').val();
-    TOPCO.setFormValue('FRM044', 'BackDeptno', $('#atcBackDeptno_xtxt_Value input').val());
+
+    frm044['EmpCocode'] = $('#atcEmpCocode_xtxt_Value input').val();
+    var atcEmpCocodeNameVal = $('#atcEmpCocode_xtxt_Text input').val();
+
+    frm044['BackDeptno'] = $('#atcBackDeptno_xtxt_Value input').val();
+
+    TOPCO.setFormValue('FRM044', 'BackDeptno', $('#hidBackDeptno input').val());
     TOPCO.setFormValue('FRM044', 'BackDeptName', $('#hidBackDeptName input').val());
-    //TOPCO.setFormValue('FRM044', 'BackEmpno', $('#txtBackEmpno input').val());
-    //TOPCO.setFormValue('FRM044', 'BackEmpName', $('#txtBackEmpName input').val());
+
 
     //txtSLeaveDate 2024 / 12 / 10 ~2025 / 02 / 28
     const dateRange = $('#txtSLeaveDate input').val();
@@ -53,7 +56,7 @@ function DoTransaction(data) {
         //console.error("日期格式無效！");
     }
 
-
+    setValue();
     return true;
 }
 
@@ -64,7 +67,8 @@ function validation(data) {
     var msg = '';
     var msgTRUE = '';
     var frm044 = data['FormData']['FRM044'];
-
+    frm044['EmpCocode'] = $('#atcEmpCocode_xtxt_Value input').val();
+    frm044['BackDeptno'] = $('#atcBackDeptno_xtxt_Value input').val();
     //if (frm044['AttachList'] == '') {
     //    msg += (validateMsg['AttachListValue'] + '\n');
     //    result = false;
@@ -76,6 +80,19 @@ function validation(data) {
     if (msg != '') alert(msg + msgTRUE);
 
     return msg == '' ;
+}
+
+function setValue() {
+    debugger;
+    var val9 = $('#hidBackDeptName input').val();
+    var val8 = $('#hidBackDeptno input').val();
+    var val7 = $('#atcBackDeptno_xtxt_Value input').val();
+    var val6 = $('#atcEmpCocode_xtxt_Value input').val();
+    TOPCO.setFormValue('FRM044', 'EmpCocode', $('#atcEmpCocode_xtxt_Value input').val());
+    TOPCO.setFormValue('FRM044', 'CocodeName', $('#atcEmpCocode_txt_Text').val());
+    TOPCO.setFormValue('FRM044', 'BackDeptno', $('#hidBackDeptno input').val());
+    TOPCO.setFormValue('FRM044', 'BackDeptName', $('#hidBackDeptName input').val());
+    
 }
 
 function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
@@ -170,6 +187,60 @@ function ddlBackDutyNoChange(val, e, target) { // 復職職稱
     return true;
 }
 
+
+function hidBackDClassChange(val, e, target) { // 復職職等
+    debugger;
+    if (val == "") return;
+
+
+    // 獲取 select 元素
+    var selectElement = document.querySelector('#ddlBackDClassName select');
+
+    // 定義數字到中文職等的對應關係
+    var chineseNumbers = [
+        "一", "二", "三", "四", "五", "六", "七", "八", "九",
+        "十", "十一", "十二", "十三", "十四", "十五", "十六",
+        "十七", "十八", "十九"
+    ];
+    var gradeMapping = function (leavedClass) {
+        var num = parseInt(leavedClass, 10); // 將字串轉換為數字
+        if (num >= 1 && num <= 19) {
+            return chineseNumbers[num - 1] + "職等"; // 對應中文數字並加上 "職等"
+        } else {
+            return "零職等"; // 超出範圍時的處理
+        }
+    };
+
+    // 取得對應的職等
+    var RANK = gradeMapping(val);
+
+    // 確保元素存在
+    if (selectElement) {
+        // **清空下拉選單的選項**
+        selectElement.innerHTML = "";
+
+        // **添加預設選項**
+        var defaultOption = document.createElement('option');
+        defaultOption.value = ''; // 設置為空值
+        defaultOption.textContent = "請選擇"; // 設置顯示的文本
+        selectElement.appendChild(defaultOption);
+
+        // **動態添加所有職等選項**
+        for (let i = 0; i <= 14; i++) { // 根據需求調整範圍
+            var option = document.createElement('option');
+            option.value = i.toString(); // 設置值為數字字串
+            option.textContent = (i === 0 ? "零" : chineseNumbers[i - 1]) + "職等";
+            if (option.textContent === RANK) {
+                option.selected = true; // 預設選中動態撈取的職等
+            }
+            selectElement.appendChild(option);
+        }
+    } 
+
+    
+    $(target).find('input').val($('#hidBackDClass select option:selected').text());
+    return true;
+}
 function atcSelectCocodeOnChange(e, row, text) {
     var cocode = row.COCODE;
     var $hfCacheName = $('#hfAcSelectCocodeCacheName');
@@ -218,7 +289,7 @@ function atcAttachListOnChange(e, row, text) {
     //切換人員塞入值
     var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
-
+    var SELECTVALUE = row.SELECTVALUE;//原留停表單
     var FOLIO = row.FOLIO;
     var COCODE = row.COCODE;
     var LEAVEDUTYNO = row.LEAVEDUTYNO; //J81
@@ -234,6 +305,8 @@ function atcAttachListOnChange(e, row, text) {
     var LEAVEDEPTNO = row.LEAVEDEPTNO;//00252
     var LEAVEDEPTNAME = row.LEAVEDEPTNAME;//應用系統部
 
+
+    $('#hidLeaveFormInstID input').val(SELECTVALUE);
 
 /*    $('#hidAuditCoCode input').val(row.COCODE);//給復職職稱使用*/
     // 申請留停期間格式轉換
@@ -301,6 +374,7 @@ function atcAttachListOnChange(e, row, text) {
     //$('#atcBackDeptno input').val(BackDeptno);//塞到atc，但這樣的寫法會讓BackDeptno儲存中文值
     $('#atcBackDeptno_xtxt_Value input').val(LEAVEDEPTNO);
     $('#hidBackDeptName input').val(LEAVEDEPTNAME);
+    $('#hidBackDeptno input').val(LEAVEDEPTNO);
 
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetCOABBV&COCODE=' + COCODE);
     $('#atcEmpCocode_xtxt_Value input').val(resultData.COCODE);
@@ -349,4 +423,25 @@ function atcAttachListOnChange(e, row, text) {
     $('#hidBackDClass input').val(LEAVEDCLASS);//name
     $('#hidBackDClass').hide();
     
+}
+
+
+function setAttachLink(val, constructor, dom) {
+    debugger;
+    var $a = $(dom).find('a');
+
+    if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
+
+    var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+
+    if (text === undefined) return false;
+
+    if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
+        text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+    }
+
+    $a.attr('href', val);
+    $a.html(text);
+
+    return false;
 }
