@@ -289,6 +289,7 @@ function atcAttachListOnChange(e, row, text) {
     //切換人員塞入值
     var EMPNO = row.EMPNO;
     var EMPNAMEC = row.EMPNAMEC;
+    var FORMINSTID = row.FORMINSTID;
     var SELECTVALUE = row.SELECTVALUE;//原留停表單
     var FOLIO = row.FOLIO;
     var COCODE = row.COCODE;
@@ -304,7 +305,7 @@ function atcAttachListOnChange(e, row, text) {
     var LEAVESRESERVED = row.LEAVESRESERVED;//留職其他事項
     var LEAVEDEPTNO = row.LEAVEDEPTNO;//00252
     var LEAVEDEPTNAME = row.LEAVEDEPTNAME;//應用系統部
-
+    var ITEMCLIENT = row.ITEMCLIENT;
 
     $('#hidLeaveFormInstID input').val(SELECTVALUE);
 
@@ -361,6 +362,11 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtLeaveScript input').val(LEAVESCRIPT);//原因說明
     $('#rblAccountReserved input').val(ACCOUNTRESERVED);
     $('#rblLEAVESRESERVED input').val(LEAVESRESERVED);
+
+
+    var FormUrlVal = ITEMCLIENT + '?FormStatus=FILED&FormInstSN=' + FORMINSTID + '&cocode=' + COCODE;
+    $('#linkAttach input').val(FORMINSTID);
+    $('#hidFormUrl input').val(FormUrlVal);
 
     //$('#atcEmpCocode_txt_Text').val(COCODE);
     //$('#atcEmpCocode_txt_Value').val(COCODE);
