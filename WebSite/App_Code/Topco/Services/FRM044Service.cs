@@ -242,142 +242,6 @@ and ducode='O' and isactive='1'
             foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
 
             // 整理留停表單資料
-            sql = string.Format(@"
-    SELECT t1.* 
-    FROM (
-        SELECT 
-            cocode + '_' + forminstid AS selectvalue, 
-            forminstid, 
-            leaveempno AS empno, 
-            leaveempname AS empnamec, 
-            folio, 
-            cocode, 
-            LeaveScript, 
-            AccountReserved, 
-            LeavesReserved, 
-            SLeaveDate, 
-            ELeaveDate, 
-            HireDate, 
-            LeaveDClass, 
-            LeaveDutyScript, 
-            LeaveDeptno, 
-            LeaveDeptName, 
-            LeaveDutyNo 
-        FROM frm042 
-        WHERE cocode = @Cocode 
-          AND (applyempno = @Empno OR applyempno IN ({0})) 
-          AND status = 'FILED' 
-          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-        
-        UNION 
-        
-        SELECT 
-            cocode + '_' + forminstid AS selectvalue, 
-            forminstid, 
-            applyempno AS empno, 
-            applyempname AS empnamec, 
-            folio, 
-            cocode, 
-            QuitScript, 
-            Account_Reserved, 
-            Leaves_Reserved, 
-            SstopDate, 
-            EstopDate, 
-            hiredate, 
-            Dclass, 
-            Title AS LeaveDutyScript, 
-            NULL AS LeaveDeptno, 
-            NULL AS LeaveDeptName, 
-            NULL AS LeaveDutyNo 
-        FROM frm026 
-        WHERE cocode = @Cocode 
-          AND applyempno IN ({0}) 
-          AND quittype = '3' 
-          AND status = 'FILED' 
-          AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-          AND applyempno NOT IN ({1})
-        
-        UNION 
-        
-        SELECT 
-            a2.selectvalue, 
-            a2.forminstid, 
-            a2.empno, 
-            a2.empnamec, 
-            a2.folio, 
-            a2.cocode, 
-            NULL AS LeaveScript, 
-            NULL AS AccountReserved, 
-            NULL AS LeavesReserved, 
-            NULL AS SLeaveDate, 
-            NULL AS ELeaveDate, 
-            NULL AS HireDate, 
-            NULL AS LeaveDClass, 
-            NULL AS LeaveDutyScript, 
-            NULL AS LeaveDeptno, 
-            NULL AS LeaveDeptName, 
-            NULL AS LeaveDutyNo 
-        FROM FRM044_R1 a1
-        INNER JOIN (
-            SELECT DISTINCT 
-                cocode + '_' + forminstid AS selectvalue, 
-                forminstid, 
-                applyempno AS empno, 
-                applyempname AS empnamec, 
-                folio, 
-                cocode,
-                QuitScript, 
-                Account_Reserved, 
-                Leaves_Reserved, 
-                SstopDate, 
-                EstopDate, 
-                hiredate, 
-                Dclass, 
-                Title AS LeaveDutyScript, 
-                NULL AS LeaveDeptno, 
-                NULL AS LeaveDeptName, 
-                NULL AS LeaveDutyNo 
-            FROM frm026 
-            WHERE status = 'FILED'
-            
-            UNION 
-            
-            SELECT DISTINCT 
-                cocode + '_' + forminstid AS selectvalue, 
-                forminstid, 
-                applyempno AS empno, 
-                applyempname AS empnamec, 
-                folio, 
-                cocode,
-                LeaveScript, 
-                AccountReserved, 
-                LeavesReserved, 
-                SLeaveDate, 
-                ELeaveDate, 
-                HireDate, 
-                LeaveDClass, 
-                LeaveDutyScript, 
-                LeaveDeptno, 
-                LeaveDeptName, 
-                LeaveDutyNo 
-            FROM frm042 
-            WHERE status = 'FILED'
-        ) a2 
-        ON a1.cocode = @Cocode 
-           AND a1.empno = @Empno 
-           AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
-           AND a1.assigncocode = a2.cocode 
-           AND a1.assignforminstid = a2.forminstid
-    ) t1 
-    WHERE NOT (
-        SELECT COUNT(*) 
-        FROM frm044 t2 
-        WHERE t2.leaveForminstid = t1.selectvalue AND t2.status <> 'DELETED'
-    ) > 0 
-    ORDER BY empno", foodchnList, foodchnList_QuitNot);
-
-
-
             //        sql = string.Format(@"
             //SELECT t1.* 
             //FROM (
@@ -395,7 +259,10 @@ and ducode='O' and isactive='1'
             //        ELeaveDate, 
             //        HireDate, 
             //        LeaveDClass, 
-            //        LeaveDutyScript
+            //        LeaveDutyScript, 
+            //        LeaveDeptno, 
+            //        LeaveDeptName, 
+            //        LeaveDutyNo 
             //    FROM frm042 
             //    WHERE cocode = @Cocode 
             //      AND (applyempno = @Empno OR applyempno IN ({0})) 
@@ -418,7 +285,10 @@ and ducode='O' and isactive='1'
             //        EstopDate, 
             //        hiredate, 
             //        Dclass, 
-            //        Title
+            //        Title AS LeaveDutyScript, 
+            //        NULL AS LeaveDeptno, 
+            //        NULL AS LeaveDeptName, 
+            //        NULL AS LeaveDutyNo 
             //    FROM frm026 
             //    WHERE cocode = @Cocode 
             //      AND applyempno IN ({0}) 
@@ -443,7 +313,10 @@ and ducode='O' and isactive='1'
             //        NULL AS ELeaveDate, 
             //        NULL AS HireDate, 
             //        NULL AS LeaveDClass, 
-            //        NULL AS LeaveDutyScript
+            //        NULL AS LeaveDutyScript, 
+            //        NULL AS LeaveDeptno, 
+            //        NULL AS LeaveDeptName, 
+            //        NULL AS LeaveDutyNo 
             //    FROM FRM044_R1 a1
             //    INNER JOIN (
             //        SELECT DISTINCT 
@@ -460,7 +333,10 @@ and ducode='O' and isactive='1'
             //            EstopDate, 
             //            hiredate, 
             //            Dclass, 
-            //            Title
+            //            Title AS LeaveDutyScript, 
+            //            NULL AS LeaveDeptno, 
+            //            NULL AS LeaveDeptName, 
+            //            NULL AS LeaveDutyNo 
             //        FROM frm026 
             //        WHERE status = 'FILED'
 
@@ -480,7 +356,10 @@ and ducode='O' and isactive='1'
             //            ELeaveDate, 
             //            HireDate, 
             //            LeaveDClass, 
-            //            LeaveDutyScript
+            //            LeaveDutyScript, 
+            //            LeaveDeptno, 
+            //            LeaveDeptName, 
+            //            LeaveDutyNo 
             //        FROM frm042 
             //        WHERE status = 'FILED'
             //    ) a2 
@@ -496,6 +375,157 @@ and ducode='O' and isactive='1'
             //    WHERE t2.leaveForminstid = t1.selectvalue AND t2.status <> 'DELETED'
             //) > 0 
             //ORDER BY empno", foodchnList, foodchnList_QuitNot);
+
+
+
+            sql = string.Format(@"
+            SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
+FROM (
+    -- 原始查詢代碼
+	    SELECT 
+        cocode + '_' + forminstid AS selectvalue, 
+        forminstid, 
+        leaveempno AS empno, 
+        leaveempname AS empnamec, 
+        folio, 
+        cocode, 
+        LeaveScript, 
+        AccountReserved, 
+        LeavesReserved, 
+        SLeaveDate, 
+        ELeaveDate, 
+        HireDate, 
+        LeaveDClass, 
+        LeaveDutyScript, 
+        LeaveDeptno, 
+        LeaveDeptName, 
+        LeaveDutyNo 
+    FROM TOPCO_EFORM.dbo.frm042 
+    WHERE cocode = @Cocode
+      AND (applyempno = @Empno OR applyempno IN ({0})) 
+      AND status = 'FILED' 
+      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+
+    UNION 
+
+    SELECT 
+        cocode + '_' + forminstid AS selectvalue, 
+        forminstid, 
+        applyempno AS empno, 
+        applyempname AS empnamec, 
+        folio, 
+        cocode, 
+        QuitScript, 
+        Account_Reserved, 
+        Leaves_Reserved, 
+        SstopDate, 
+        EstopDate, 
+        hiredate, 
+        Dclass, 
+        Title AS LeaveDutyScript, 
+        NULL AS LeaveDeptno, 
+        NULL AS LeaveDeptName, 
+        NULL AS LeaveDutyNo 
+    FROM TOPCO_EFORM.dbo.frm026 
+    WHERE cocode = @Cocode
+      AND applyempno IN ({0}) 
+      AND quittype = '3' 
+      AND status = 'FILED' 
+      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
+      AND applyempno NOT IN ({0})
+
+    UNION 
+
+    SELECT 
+        a2.selectvalue, 
+        a2.forminstid, 
+        a2.empno, 
+        a2.empnamec, 
+        a2.folio, 
+        a2.cocode, 
+        NULL AS LeaveScript, 
+        NULL AS AccountReserved, 
+        NULL AS LeavesReserved, 
+        NULL AS SLeaveDate, 
+        NULL AS ELeaveDate, 
+        NULL AS HireDate, 
+        NULL AS LeaveDClass, 
+        NULL AS LeaveDutyScript, 
+        NULL AS LeaveDeptno, 
+        NULL AS LeaveDeptName, 
+        NULL AS LeaveDutyNo 
+    FROM TOPCO_EFORM.dbo.FRM044_R1 a1
+    INNER JOIN (
+        SELECT DISTINCT 
+            cocode + '_' + forminstid AS selectvalue, 
+            forminstid, 
+            applyempno AS empno, 
+            applyempname AS empnamec, 
+            folio, 
+            cocode,
+            QuitScript, 
+            Account_Reserved, 
+            Leaves_Reserved, 
+            SstopDate, 
+            EstopDate, 
+            hiredate, 
+            Dclass, 
+            Title AS LeaveDutyScript, 
+            NULL AS LeaveDeptno, 
+            NULL AS LeaveDeptName, 
+            NULL AS LeaveDutyNo 
+        FROM TOPCO_EFORM.dbo.frm026 
+        WHERE status = 'FILED'
+
+        UNION 
+
+        SELECT DISTINCT 
+            cocode + '_' + forminstid AS selectvalue, 
+            forminstid, 
+            applyempno AS empno, 
+            applyempname AS empnamec, 
+            folio, 
+            cocode,
+            LeaveScript, 
+            AccountReserved, 
+            LeavesReserved, 
+            SLeaveDate, 
+            ELeaveDate, 
+            HireDate, 
+            LeaveDClass, 
+            LeaveDutyScript, 
+            LeaveDeptno, 
+            LeaveDeptName, 
+            LeaveDutyNo 
+        FROM TOPCO_EFORM.dbo.frm042 
+        WHERE status = 'FILED'
+    ) a2 
+    ON a1.cocode = @Cocode 
+       AND a1.empno = @Empno 
+       AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
+       AND a1.assigncocode = a2.cocode 
+       AND a1.assignforminstid = a2.forminstid
+) t1 
+LEFT JOIN (
+    SELECT 
+        ItemClient, 
+        eFormInstID, 
+        CoCode, 
+        eFormStatus, 
+        eFormAction, 
+        SUser 
+    FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+    WHERE eFormAction = 'START' 
+      AND eFormStatus = 'FILED'
+) hist 
+ON hist.CoCode = t1.cocode 
+   AND hist.eFormInstID = t1.forminstid 
+   AND hist.SUser = t1.empno 
+ORDER BY t1.empno
+
+
+
+", foodchnList, foodchnList_QuitNot);
 
 
 
