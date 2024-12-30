@@ -368,13 +368,13 @@
                 txtCarCCValue: '<%= PageLangs.Get("EForm054_CarCCValue","請填寫排氣量") %>',
                 txtCarNOValue: '<%= PageLangs.Get("EForm054_CarNOValue","請填車輛牌照號碼") %>',
                 txtCarColorValue: '<%= PageLangs.Get("EForm054_CarColorValue","請填寫顏色") %>',
-
+                alerttODAYValue: '<%= PageLangs.Get("EForm054_alerttODAYValue","所選日期必須在今天之後！") %>',
             };
 
 
         });
 
     </script>
-    <script src="../../scripts/eForm/eform054.js?20231121001"></script>
+    <script src="../../scripts/eForm/eform054.js?20241224004"></script>
 </body>
 </html>
