@@ -141,7 +141,7 @@ public class FRM014Service
             }
 
             // 動態取得 DeptNo
-            string deptnoSql = "SELECT DeptNo FROM FRM014_R4";
+            string deptnoSql = "SELECT DeptNo FROM FRM014_R4 WHERE State ='Y' AND Cocode ='*' AND DeptType ='HR'";
             List<string> deptNos = new List<string>();
             using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
             {
