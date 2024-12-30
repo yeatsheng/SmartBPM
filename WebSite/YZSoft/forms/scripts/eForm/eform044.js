@@ -451,3 +451,35 @@ function setAttachLink(val, constructor, dom) {
 
     return false;
 }
+
+
+function ApproveBackDClassVal(val, e, target) { // 復職職稱
+    debugger;
+    if (val == "") return;
+
+    // 定義數字到中文職等的對應關係
+    var chineseNumbers = [
+        "一", "二", "三", "四", "五", "六", "七", "八", "九",
+        "十", "十一", "十二", "十三", "十四", "十五", "十六",
+        "十七", "十八", "十九"
+    ];
+    var gradeMapping = function (leavedClass) {
+        var num = parseInt(leavedClass, 10); // 將字串轉換為數字
+        if (num >= 1 && num <= 19) {
+            return chineseNumbers[num - 1] + "職等"; // 對應中文數字並加上 "職等"
+        } else {
+            return "零職等"; // 超出範圍時的處理
+        }
+    };
+
+    // 獲取對應的職等名稱
+    var rank = gradeMapping(val);
+
+    // 更新 lblBackDClass 的顯示文字
+    var lblElement = document.getElementById("lblBackDClass");
+    if (lblElement) {
+        lblElement.querySelector(".yz-xform-field-label").innerText = rank; // 更新顯示的文字
+    }
+    //return true;
+
+}

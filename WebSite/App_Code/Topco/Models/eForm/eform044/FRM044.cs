@@ -9,8 +9,10 @@ public class FRM044
     public string LeaveDutyScript { get; set; }
     public string LeaveDClass { get; set; }
     //public DateTime? HireDate { get; set; }
-    //public DateTime? SLeaveDate { get; set; }
-    //public DateTime? ELeaveDate { get; set; }
+    public string BackDate { get; set; }
+    public string HireDate { get; set; }
+    public string SLeaveDate { get; set; }
+    public string ELeaveDate { get; set; }
     public string LeaveScript { get; set; }
     public string AccountReserved { get; set; }
     public string LeavesReserved { get; set; }

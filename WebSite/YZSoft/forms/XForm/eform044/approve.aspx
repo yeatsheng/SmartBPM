@@ -31,18 +31,21 @@
         txtBackEmpno.XDataBind = txtBackEmpno.GetBPMBindingString(masterTable);
         txtLeaveDutyScript.XDataBind = txtLeaveDutyScript.GetBPMBindingString(masterTable);
         txtLeaveDClass.XDataBind = txtLeaveDClass.GetBPMBindingString(masterTable);
-        txtHireDate.XDataBind = txtHireDate.GetBPMBindingString(masterTable);
-        txtSLeaveDate.XDataBind = txtSLeaveDate.GetBPMBindingString(masterTable);
+        hidHireDate.XDataBind = hidHireDate.GetBPMBindingString(masterTable);
+        //txtSLeaveDate.XDataBind = txtSLeaveDate.GetBPMBindingString(masterTable);
+        hidSLeaveDate.XDataBind = hidSLeaveDate.GetBPMBindingString(masterTable);
+        hidELeaveDate.XDataBind = hidELeaveDate.GetBPMBindingString(masterTable);
         txtLeaveScript.XDataBind = txtLeaveScript.GetBPMBindingString(masterTable);
         //lblAccountReserved.XDataBind = lblAccountReserved.GetBPMBindingString(masterTable);
         //lblLeavesReserved.XDataBind = lblLeavesReserved.GetBPMBindingString(masterTable);
-        lblBackDate.XDataBind = lblBackDate.GetBPMBindingString(masterTable);
+        hidBackDate.XDataBind = hidBackDate.GetBPMBindingString(masterTable);
 
         lblCocodeName.XDataBind = lblCocodeName.GetBPMBindingString(masterTable);
         //hidBackDeptno.XDataBind = hidBackDeptno.GetBPMBindingString(masterTable);
         //hidBackDeptName.XDataBind = hidBackDeptName.GetBPMBindingString(masterTable);
         lblBackDutyName.XDataBind = lblBackDutyName.GetBPMBindingString(masterTable);
         lblBackDClass.XDataBind = lblBackDClass.GetBPMBindingString(masterTable);
+        //hidBackDClass.XDataBind = hidBackDClass.GetBPMBindingString(masterTable);
         PrepareComputerVal.XDataBind = PrepareComputerVal.GetBPMBindingString(masterTable);
         //BackEmpno, BackEmpName
 
@@ -68,6 +71,15 @@
         var deptVal = "(" + formData.FRM044.BackDeptno + ")" + formData.FRM044.BackDeptName;
         deptV.Text = deptVal;
 
+        var BackDateV = DateTime.Parse(formData.FRM044.BackDate).ToString("yyyy/MM/dd");
+        BackDateVal.Text = BackDateV;
+        var SLeaveDate = DateTime.Parse(formData.FRM044.SLeaveDate).ToString("yyyy/MM/dd");
+        var ELeaveDate = DateTime.Parse(formData.FRM044.ELeaveDate).ToString("yyyy/MM/dd");
+        var DateVal = SLeaveDate + "~" + ELeaveDate;
+        SEDateVal.Text = DateVal;
+
+        var HireDateV = DateTime.Parse(formData.FRM044.HireDate).ToString("yyyy/MM/dd");
+        HireDateVal.Text = HireDateV;
 
         // 呼叫 SetLabelText 方法設定各個標籤的文字
         SetLabelText(lblAccountReservedVal, formData.FRM044.AccountReserved);
@@ -97,6 +109,8 @@
         //else { 
         //PrepareComputerVal.Text = PageLangs.Get("EForm044_lblLang2", "否");
         //}
+
+        lblBackDClass.HiddenExpress = string.Format("javascript('ApproveBackDClassVal',{0})", lblBackDClass.XDataBind);
 
     }
     /// <summary>
@@ -134,7 +148,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20241227001"></script>
+    <script src="../../scripts/eForm/eform044.js?20241227008"></script>
 </head>
     
 <body>
@@ -193,13 +207,17 @@
                             <%=PageLangs.Get("EForm044_ServiceUnit", "到職日期")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtHireDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="HireDateVal" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidHireDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
                             <%=PageLangs.Get("EForm044_JobTitle", "申請留停期間")%>
                         </div>
                         <div class="col-4 ContentB">
-                            <aspxform:XTextBox ID="txtSLeaveDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="SEDateVal" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidSLeaveDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidELeaveDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <%--<aspxform:XTextBox ID="txtSLeaveDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>--%>
                         </div>  <%--ELeaveDate--%>
                     </div>
                     <div class="row TBborder">
@@ -237,7 +255,8 @@
                             <%=PageLangs.Get("EForm044_TripDate", "復職日期")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblBackDate" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="BackDateVal" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidBackDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -269,6 +288,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XLabel ID="lblBackDClass" runat="server"></aspxform:XLabel>
+                            
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -330,24 +350,47 @@
         </div>
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         
+        <script type="text/javascript">
+            TOPCO.FnBeforeDraft = function (data) {
+                //暫存前事件
+            };
+
+            TOPCO.FnBeforeSubmit = function (data) {
+                //送件前事件
+                return DoTransaction(data);
+            };
+
+            TOPCO.FnsReady.push(function (data) {
+                //表單載入後事件
+
+
+            });
+
+
+            TOPCO.FnAfterPost = function (data) {
+                //送件提交後事件   
+                
+            };
+            TOPCO.FnAfterRecedeApply = function (data) {
+                //退件給申請人事件                    
+            };
+            TOPCO.FnAfterRecedeOther = function (data) {
+                //退件給非申請人事件
+            };
+            TOPCO.FnBeforeRecede = function (data) {
+                //退件前觸發事件
+                //return RecedValidation(data);
+            };
+            TOPCO.FnAttachmentsReady = function () {
+                
+            };
+
+
+        </script>
+
     </form>
 
-    <script type="text/javascript">
-        //必填欄位
-        validateMsg = {
-            <%--AttachListValue: '<%= PageLangs.Get("eform044_AttachLis","請附加出差申請表") %>',
-            dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert1","請填出差開始日期") %>',
-            dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert2","請填出差結束日期") %>',
-            rblAreaIdValue: '<%= PageLangs.Get("eform044_alert3","請選擇出差地區") %>',
-            txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform044_alert4","請填寫出差地點") %>',
-            txtBuisnessTripListValue: '<%= PageLangs.Get("eform044_alert5","請填寫出差內容及建議事項") %>',
-            isOverValue: '<%= PageLangs.Get("eform044_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
-            isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform044_alert7","出差啟程日期不可晚於出差回程日期!") %>',
-            starS: '<%= PageLangs.Get("eform044_starS","出差起始日：") %>',
-            starE: '<%= PageLangs.Get("eform044_starE","出差結束日：") %>',--%>
 
-        };
-    </script>
     
 </body>
 </html>
