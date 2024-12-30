@@ -335,7 +335,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241216001"></script>
+    <script src="../../scripts/eForm/eform023.js?20241230006"></script>
 
 </head>
 <body>
@@ -417,7 +417,7 @@
                                 <aspxform:XTextBox ID="hidSealDepartmentName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
-                    <div class="row TBborder" id="OldKeeper_div" >
+                    <div class="row TBborder" id="OldKeeper_div" style="display: none;">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm023_OldKeeper", "原保管人")%>
@@ -970,6 +970,7 @@
             validateMsg = {
                 ddlApplySealTypeValue: '<%= PageLangs.Get("eform023_SealTypeIdValue","請選擇印鑑類別") %>',
                 ddlApplyScriptValue: '<%= PageLangs.Get("eform023_ApplyScriptValueValue","請選擇申請原因") %>',
+                atcOldKeeperValue: '<%= PageLangs.Get("eform023_atcOldKeeperValueValue","請選擇原保管人") %>',
                 atcKeeperValue: '<%= PageLangs.Get("eform023_KeeperValue","請選擇保管人") %>',
                 ddlSealDepartmentNameValue: '<%= PageLangs.Get("eform023_SealDepartmentNameValue","請選擇承辦刻印單位") %>',
                 txtApplyReasonValue: '<%= PageLangs.Get("eform023_ApplyReasonValue","申請事由及用途說明必填") %>',

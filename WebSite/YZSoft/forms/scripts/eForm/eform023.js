@@ -9,7 +9,7 @@ function applyDoTransaction(data) {
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
-    if (!validation(data)) return false;
+    /*if (!validation(data)) return false;*/
 
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
@@ -129,6 +129,8 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
 
+    //塞完資料再檢查
+    if (!validation(data)) return false;
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -229,6 +231,19 @@ function validation(data) {
         msg += (validateMsg['ddlApplyScriptValue'] + '\n');
         result = false;
     }
+
+    var txtK01 = $('#txtK01 input').val();//原保管人資產編號顯示欄位
+    //申請原因為重製或註銷申請時需選擇原保管人
+    if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
+        if (frm023['ApplySealType'] == 'Control') {
+            if (txtK01 == '') {
+                msg += (validateMsg['atcOldKeeperValue'] + '\n');
+                result = false;
+
+            }
+        }
+        
+    }
     if (frm023['Keeper'] == '') {
         msg += (validateMsg['atcKeeperValue'] + '\n');
         result = false;
@@ -266,14 +281,23 @@ function ValidationApprove(data) {
     var result = true;
     var frm023 = data['FormData']['FRM023'];
     if (bpStation === 'J') {
-        //申請原因為重製或註銷申請時資產處分日期必填
-        if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
-            if (frm023['OldSealTakeDate'] == '') {
-                msg += (validateMsg['dtpOldSealTakeDateValue'] + '\n');
-                result = false;
-
-            }
+        //申請原因為重製或註銷申請時資產處分日期必填；新增條件舊印處理方式=註銷rblAsstatus_1
+        if ((frm023['ApplyScript'] === "1" || frm023['ApplyScript'] === "2") &&
+            frm023['Asstatus'] === '2' &&
+            frm023['OldSealTakeDate'] === '') {
+            msg += validateMsg['dtpOldSealTakeDateValue'] + '\n';
+            result = false;
         }
+
+        //if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
+        //    if (frm023['Asstatus'] == '2') {
+        //        if (frm023['OldSealTakeDate'] == '') {
+        //            msg += (validateMsg['dtpOldSealTakeDateValue'] + '\n');
+        //            result = false;
+        //        }
+        //    }
+        //}
+
         //印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時
         if (frm023['ApplyScript'] !== '2') {
             if (frm023['ApplySealType'] == 'Control') {
@@ -534,6 +558,9 @@ function ApplyScriptValueChange(val, e, target) {//申請原因
         checkDuplicateSeal();
     }
     else {
+
+        $("#OldKeeper_div").hide();
+        $("#OldSealUsage_div").hide();
         //document.getElementById('ext-element-22').disabled = true;
         document.getElementById('ext-element-21').disabled = true;
     }
