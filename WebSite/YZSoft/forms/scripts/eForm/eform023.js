@@ -306,12 +306,12 @@ function ValidationApprove(data) {
                     result = false;
 
                 }
-                else {
-                    if (frm023['NewASNO'].length <= 9) {
-                        msg += (validateMsg['NewASNOValuelength'] + '\n');
-                        result = false;
-                    }
-                }
+                //else {
+                //    if (frm023['NewASNO'].length <= 9) {
+                //        msg += (validateMsg['NewASNOValuelength'] + '\n');
+                //        result = false;
+                //    }
+                //}
             }
         }
         
