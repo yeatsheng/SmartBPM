@@ -335,7 +335,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241230006"></script>
+    <script src="../../scripts/eForm/eform023.js?20241230009"></script>
 
 </head>
 <body>
@@ -988,6 +988,9 @@
                 lblplayText2: '<%= PageLangs.Get("eform023_lblplayText2", "，申請原因：")%>',
                 lblplayText3: '<%= PageLangs.Get("eform023_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
                 lblplayText4: '<%= PageLangs.Get("eform023_lblplayText4", "，舊印章處理方式：")%>',
+
+                lblplayText5: '<%= PageLangs.Get("eform023_lblplayText5", "(管制類別：")%>',
+                lblplayText6: '<%= PageLangs.Get("eform023_lblplayText6", "重複印鑑資訊")%>',
             };
         </script>
     </form>

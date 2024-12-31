@@ -1441,7 +1441,7 @@ function ddlOldSealTypeValueChange(val, e, target) {//舊印=>管制類別
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
-function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取得重複印鑑資訊lbl紅字
+function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取得重複印鑑資訊lbl[印鑑類別]紅字
     // 取得 lblDuplicateSeal 元素
     var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
     if (!lblDuplicateSeal) {
@@ -1469,7 +1469,7 @@ function updateDuplicateInformationlbl(ApplySealNameText, selectedText) {//取�
     lblDuplicateSeal.innerText = displayText;
 }
 
-function updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSealUsageText) {//取得重複印鑑資訊lbl紅字
+function updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSealUsageText) {//取得重複印鑑資訊lbl[管制類別]紅字
     // 取得 lblDuplicateSeal 元素
     var lblDuplicateSeal = document.getElementById("lblDuplicateSeal");
     if (!lblDuplicateSeal) {
@@ -1485,8 +1485,12 @@ function updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSe
 
     // 組合顯示文字
     var displayText =
-        `${valMsg['lblplayText1']}${OldSealTypeText}${valMsg['lblplayText2']}[${ApplyScriptText}]\n` +
-        `${valMsg['lblplayText4']}[${OldSealUsageText}]`;
+        `${valMsg['lblplayText5']}${OldSealTypeText}${valMsg['lblplayText2']}[${ApplyScriptText}]${valMsg['lblplayText4']}[${OldSealUsageText}]。)\n` +
+        `${valMsg['lblplayText6']}`;
+
+    //var displayText =
+    //    `${valMsg['lblplayText5']}${OldSealTypeText}${valMsg['lblplayText2']}[${ApplyScriptText}]\n` +
+    //    `${valMsg['lblplayText4']}[${OldSealUsageText}]`;
 
     //var displayText =
     //    `(管制類別：${OldSealTypeText}，申請原因：[${ApplyScriptText}]，舊印章處理方式：[${OldSealUsageText}]。)\n` +
