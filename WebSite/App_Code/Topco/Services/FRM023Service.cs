@@ -360,7 +360,7 @@ public class FRM023Service
     SELECT asno, asdesc, memo, get_memo, keepuser, empno, eip_cocode, '(' || asno || ')' || memo as showtext
     FROM dfx075
     WHERE eip_cocode='{0}' 
-      AND asdesc='{1}'",
+     AND ASSTATUS='0' AND asdesc='{1}'",
             cocode, queryDesc);
 
         var results = new List<Dictionary<string, string>>();
@@ -1084,7 +1084,7 @@ order by A.cocode,A.deptno,A.empno
     SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
     FROM dfx075
     WHERE eip_cocode='{0}' 
-      AND asdesc='{1}' AND keepuser = '{2}'",
+     AND ASSTATUS='0' AND asdesc='{1}' AND keepuser = '{2}'",
             cocode, queryDesc, keeper);
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
@@ -1099,7 +1099,7 @@ order by A.cocode,A.deptno,A.empno
             var sql = @"
 SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
     FROM dfx075
-    WHERE eip_cocode=:CoCode
+    WHERE eip_cocode=:CoCode AND ASSTATUS='0'
       AND asdesc=:QueryDesc AND keepuser =:Keeper
 ";
 
