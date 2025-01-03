@@ -43,23 +43,44 @@ public class eForm044 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form044Data>();
         var result = new FRM044DestinationUser();
-        var bpStation = GetBPstation();
-        result.BpStation = bpStation;
+        //var StationD = !string.IsNullOrEmpty( _frmSrv.GetAllUsersInStationD(formData, LoginUser)) ?  _frmSrv.GetAllUsersInStationD(formData, LoginUser) : ""; //階層主管關卡簽核人
+        //var UserD = StationD.Split(';').ToList();
+        //var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
 
-        return new RespData
+        switch (GetBPstation())
         {
-            success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
-        };
-    }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
+            
+            default:
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
 
+                break;
+        }
+
+        return result;
     }
+
+    //public object DoTransaction(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form044Data>();
+    //    var result = new FRM044DestinationUser();
+    //    var bpStation = GetBPstation();
+    //    result.BpStation = bpStation;
+
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+    //        //cosignusers = _frmSrv.GetAllUsersInStationB(formData),
+    //    };
+    //}
+    //class RespData
+    //{
+    //    public bool success { get; set; }
+    //    public string DestinationUserA { get; set; }
+    //    //public string cosignusers { get; set; }
+
+    //}
 
     //public object GetEmpData(HttpContext context)
     //{

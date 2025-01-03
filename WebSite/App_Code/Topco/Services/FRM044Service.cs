@@ -4,6 +4,15 @@ using System.Data;
 using Topco.DAL.Services.DB;
 using System.Linq;
 using Topco.Utility.Services;
+using Topco.Utility.Service.Authentication;
+
+using Newtonsoft.Json;
+using System.Web;
+using System.IO;
+using Topco.DAL;
+using System.Web.UI.DataVisualization.Charting;
+
+
 
 /// <summary>
 /// FRM044Service 的摘要描述
@@ -29,33 +38,198 @@ public class FRM044Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form044Data formData)
     {
-        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
         var bpChainId = "";
+        var nextUser = "";
+        //var nextUsers = "";
+        var nextUsersList = new List<string>();
 
-        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var supers0NO6 = "00006";
+        var masterChairman = _procSrv.GetBPRoleUser("A", "Chairman"); //崇越董事長
+        var Grade = "01";
+
+        var appendUserId = "";
+        var currentUser = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var bpchainnextuser = "";
+
+        // 確保 BackDClass 不為 null 或空字串且長度足夠進行 Substring
+        if (!string.IsNullOrEmpty(formData.FRM044.BackDClass) && formData.FRM044.BackDClass.Length >= 2)
         {
-            if (formData.FRM044.AreaId.Equals("1"))
-            {
-                bpChainId = "supers-3";
-            }
-            else if (formData.FRM044.AreaId.Equals("2"))
-            {
-                bpChainId = "supers-1";
-            }
+            Grade = formData.FRM044.BackDClass.Substring(0, 2);
         }
-        else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
+
+        int gradeValue;
+        if (int.TryParse(Grade, out gradeValue) && gradeValue > 6)
         {
-            bpChainId = "supers-3";
+            bpChainId = "supers-0"; // 董事長
         }
         else
         {
-            bpChainId = "supers-1";
+            bpChainId = "supers-3"; // 總經理
         }
 
+        if (formData.APP_EFORM_COMMON.Cocode.Equals("J10") || formData.APP_EFORM_COMMON.Cocode.Equals("J07"))
+        {
+            if (int.TryParse(Grade, out gradeValue) && gradeValue > 6)
+            {
+                bpChainId = "supers-0"; // 董事長
+            }
+            else
+            {
+                bpChainId = "supers-3"; // 總經理
+            }
+        }
+
+        // 獲取 nextUsers
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        // 將 nextUsers 分割為列表
+        var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        // 加入 chairman 和 groupChairman
+        if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman);
+        if (!string.IsNullOrEmpty(groupChairman)) userList.Add(groupChairman);
+
+        // 去除重複的使用者
+        userList = userList.Distinct().ToList();
+
+        //// 確保 groupChairman 在最後
+        //if (!string.IsNullOrEmpty(groupChairman))
+        //{
+        //    userList.Remove(groupChairman); // 移除現有位置的 groupChairman
+        //    userList.Add(groupChairman);   // 將 groupChairman 加到最後
+        //}
+
+
+        //撈取原本要簽核的人
+        //var foodchainuser = userList;
+        //List<string> foodchainuserlist = foodchainuser.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+        //var foodchainuser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo, appendUserId);
+        //List<string> foodchainuserlist = foodchainuser.Split(';').ToList();
+        List<string> foodchainuserlist = userList.ToList();
+
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+
+        //將撈取的人重新排序，這作法為了確保集董在最後一個簽核
+        if (foodchainuserlist.Contains(groupChairman))
+        {
+            foodchainuserlist.RemoveAll(x => x == groupChairman);
+            foodchainuserlist.Add(groupChairman);
+        }
+
+
+        //策略長室流程，先帶入申請人和階層主管原本簽核人的第一位
+        bpchainnextuser = foodchainuserlist[0];
+        nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
+        nextUsersList.Add(nextUser);
+        for (var i = 0; i < foodchainuserlist.Count(); i++)
+        {
+            //原本簽核人非最後一位簽核人，假設有ABC三個簽核人，就是要跑AB、再跑BC，一個是現在簽核人currentuser，另一個是下一位簽核人bpchainnextuser
+            if (!i.Equals(foodchainuserlist.Count() - 1))
+            {
+                currentUser = foodchainuserlist[i];
+                bpchainnextuser = foodchainuserlist[i + 1];
+            }
+            //原本簽核人為最後一位簽核人
+            else
+            {
+                currentUser = foodchainuserlist[i];
+                bpchainnextuser = "";
+            }
+            //將上述的值帶入跑策略長室流程
+            nextUser = _procSrv.ChangeToGChairman(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo, currentUser, bpchainnextuser, masterChairman, groupChairman);
+
+            //跑完後有下一位簽核人就加入
+            if (!string.IsNullOrEmpty(nextUser))
+            {
+                nextUsersList.Add(nextUser);
+            }
+            //若無下一位簽核人，依照下列判斷加入對應的簽核人
+            else
+            {
+
+            }
+        }
+
+
+        //然後將簽核人list做重複過濾
+        nextUsersList = nextUsersList.Distinct().ToList();
+        //再將列表做重新排序，集董一定要在最後一個
+        if (nextUsersList.Contains(groupChairman))
+        {
+
+            // 安永除了直屬郭董的同仁外，一律不給郭董簽核
+            if (new List<string> { "J07", "J10", "J17" }.Any(x => formData.APP_EFORM_COMMON.Cocode == x))
+            {
+                if (foodchainuserleaderlist[0].Contains(groupChairman))
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                    nextUsersList.Add(groupChairman);
+                }
+                else
+                {
+                    nextUsersList.RemoveAll(x => x == groupChairman);
+                }
+            }
+            else
+            {
+                nextUsersList.RemoveAll(x => x == groupChairman);
+                nextUsersList.Add(groupChairman);
+            }
+        }
+
+        //再將過濾完的簽核人list加上分號並組成字串，就是階層主管簽核人的資料
+        nextUsers = string.Join(";", nextUsersList.ToArray());
+
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+
         return nextUsers;
+
+
+
+
+        // 合併為字串返回
+        //return string.Join(";", userList);
     }
+
+
+
+    //public string GetAllUsersInStationA(Form044Data formData)
+    //{
+    //    var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+    //    var bpChainId = "";
+
+    //    if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
+    //    {
+    //        if (formData.FRM044.AreaId.Equals("1"))
+    //        {
+    //            bpChainId = "supers-3";
+    //        }
+    //        else if (formData.FRM044.AreaId.Equals("2"))
+    //        {
+    //            bpChainId = "supers-1";
+    //        }
+    //    }
+    //    else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
+    //    {
+    //        bpChainId = "supers-3";
+    //    }
+    //    else
+    //    {
+    //        bpChainId = "supers-1";
+    //    }
+
+    //    var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+    //    if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+    //    return nextUsers;
+    //}
 
 
     /// <summary>

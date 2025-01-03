@@ -27,6 +27,7 @@ function DoTransaction(data) {
 
     var frm044 = data['FormData']['FRM044'];
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM044', 'DestinationUserA', resultData.DestinationUserA);
     debugger;
     var val1 = $('#atcBackDeptno_xtxt_Value input').val();
     var val2 = $('#hidBackDeptName input').val();

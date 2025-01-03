@@ -357,7 +357,7 @@
 
             TOPCO.FnBeforeSubmit = function (data) {
                 //送件前事件
-                return DoTransaction(data);
+                //return DoTransaction(data);
             };
 
             TOPCO.FnsReady.push(function (data) {
