@@ -484,3 +484,72 @@ function ApproveBackDClassVal(val, e, target) { // 復職職稱
     //return true;
 
 }
+function txtHireDateChange(val, e, target) {
+
+    var formatDate = "";
+
+    if (val) {
+        // 將輸入的日期字串轉換為 Date 物件
+        var date = new Date(val);
+
+        // 檢查日期是否有效
+        if (!isNaN(date.getTime())) {
+            // 格式化為 yyyy/MM/dd
+            var year = date.getFullYear();
+            var month = String(date.getMonth() + 1).padStart(2, '0'); // 月份需要+1
+            var day = String(date.getDate()).padStart(2, '0');
+            formatDate = `${year}/${month}/${day}`;
+        } else {
+            console.error("無效的日期格式");
+        }
+    } else {
+        console.warn("val 為空");
+    }
+
+    // 設定格式化的日期到輸入框
+    $('#txtHireDate input').val(formatDate);
+    return false;
+}
+function rangeDateChange(val1, e, target) {
+    debugger;
+
+    // 取得 `#hidELeaveDate` 的值
+    var val2 = $('#hidELeaveDate input').val();
+
+    function formatDate(val) {
+        if (!val) {
+            console.warn("val 為空");
+            return "";
+        }
+
+        // 提取日期部分，例如 "2025-02-28"
+        var datePart = val.split(" ")[0];
+
+        // 將日期轉換為標準格式
+        var date = new Date(datePart);
+
+        if (!isNaN(date.getTime())) {
+            var year = date.getFullYear();
+            var month = String(date.getMonth() + 1).padStart(2, '0'); // 月份需要 +1
+            var day = String(date.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        } else {
+            console.error("無效的日期格式");
+            return "";
+        }
+    }
+
+    // 格式化兩個日期
+    var formatDate1 = formatDate(val1);
+    var formatDate2 = formatDate(val2);
+
+    // 合併範圍值
+    var rangVal = formatDate1 + "~" + formatDate2;
+
+    // 設置範圍值到輸入框
+    $('#txtSLeaveDate input').val(rangVal);
+
+    return false;
+}
+
+

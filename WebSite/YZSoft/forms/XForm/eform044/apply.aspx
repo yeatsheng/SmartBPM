@@ -26,18 +26,15 @@
         InitializeLang();
 
 
-        if (Request["did"] != null)//草稿
-        {
-            //rblAreaId.Enabled = false;//出差地區
-        }
 
 
-        if (Request["tid"] != null)
-        {
-            atcAttachList.Enabled = false;
 
-            //txtBuisnessTripList.Enabled = false;
-        }
+        //if (Request["tid"] != null)//退件
+        //{
+        //    atcAttachList.Enabled = false;
+
+        //    //txtBuisnessTripList.Enabled = false;
+        //}
 
         #region BPM綁定主表資料欄位
         hidLeaveFormInstID.XDataBind = hidLeaveFormInstID.GetBPMBindingString(masterTable);
@@ -47,6 +44,7 @@
         txtLeaveDClass.XDataBind = txtLeaveDClass.GetBPMBindingString(masterTable);
         txtHireDate.XDataBind = txtHireDate.GetBPMBindingString(masterTable);
         txtSLeaveDate.XDataBind = txtSLeaveDate.GetBPMBindingString(masterTable);
+        hidELeaveDate.XDataBind = hidELeaveDate.GetBPMBindingString(masterTable);
         txtLeaveScript.XDataBind = txtLeaveScript.GetBPMBindingString(masterTable);
         rblAccountReserved.XDataBind = rblAccountReserved.GetBPMBindingString(masterTable);
         rblLeavesReserved.XDataBind = rblLeavesReserved.GetBPMBindingString(masterTable);
@@ -63,8 +61,8 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名"), Width = 80 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 170 });
-        
-        
+
+
         hidAuditCoCode.XDataBind = hidAuditCoCode.GetBPMBindingString(masterTable);
         atcEmpCocode.XDataBindText = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "CocodeName");
         atcEmpCocode.XDataBindValue = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "EmpCocode");
@@ -87,6 +85,23 @@
         hidBackDutyName.HiddenExpress = string.Format("javascript('ddlBackDutyNoChange',{0})", ddlBackDutyNo.XDataBind);
         hidBackDClass.HiddenExpress = string.Format("javascript('hidBackDClassChange',{0})", hidBackDClass.XDataBind);
         Bind(srv);
+
+        if (Request["did"] != null)//草稿
+        {
+            txtHireDate.HiddenExpress = string.Format("javascript('txtHireDateChange',{0})", txtHireDate.XDataBind);
+            txtSLeaveDate.HiddenExpress = string.Format("javascript('rangeDateChange',{0})", txtSLeaveDate.XDataBind);
+
+        }
+        else if (Request["tid"] != null) { //退件
+
+            txtHireDate.HiddenExpress = string.Format("javascript('txtHireDateChange',{0})", txtHireDate.XDataBind);
+            txtSLeaveDate.HiddenExpress = string.Format("javascript('rangeDateChange',{0})", txtSLeaveDate.XDataBind);
+        }
+        else
+        {
+
+        }
+
     }
 
     /// <summary>
@@ -133,7 +148,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20241231003"></script>
+    <script src="../../scripts/eForm/eform044.js?20241231011"></script>
 <style>
 
 .disabled {
@@ -390,6 +405,7 @@
                 <aspxform:XTextBox ID="hidBackDeptName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <aspxform:XTextBox ID="hidBackDeptno" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <aspxform:XTextBox ID="hidLeaveFormInstID" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidELeaveDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                 <input type="hidden" id="Hidden6" runat="server">
                 <input type="hidden" id="Hidden7" runat="server">
                 <input type="hidden" id="Hidden8" runat="server">
