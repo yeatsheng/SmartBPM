@@ -68,8 +68,8 @@
         hidAuditCoCode.XDataBind = hidAuditCoCode.GetBPMBindingString(masterTable);
         atcEmpCocode.XDataBindText = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "CocodeName");
         atcEmpCocode.XDataBindValue = atcEmpCocode.GetBPMBindingString(tableName: masterTable, colName: "EmpCocode");
-        atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptName");
-        atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "DeptNo");
+        atcBackDeptno.XDataBindText = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "BackDeptName");
+        atcBackDeptno.XDataBindValue = atcBackDeptno.GetBPMBindingString(tableName: masterTable, colName: "BackDeptno");
         hidBackDeptName.XDataBind = hidBackDeptName.GetBPMBindingString(masterTable);
         hidBackDeptno.XDataBind = hidBackDeptno.GetBPMBindingString(masterTable);
 
@@ -414,7 +414,7 @@
 
         TOPCO.FnsReady.push(function () {
             //表單載入後事件
-
+            TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
 
         //必填欄位
