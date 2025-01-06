@@ -140,15 +140,47 @@ public class FRM014Service
                 HRList = "'" + H_HRAssist + "','02050'";
             }
 
+            // 動態取得 DeptNo
+            string deptnoSql = "SELECT DeptNo FROM FRM014_R4 WHERE State ='Y' AND Cocode ='*' AND DeptType ='HR'";
+            List<string> deptNos = new List<string>();
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var deptNoTable = ee.ExecuteDataTable(deptnoSql);
+                foreach (DataRow row in deptNoTable.Rows)
+                {
+                    deptNos.Add("'" + row["DeptNo"].ToString() + "'");
+                }
+            }
+
+            // 組合部門條件字串
+            string deptNoCondition = string.Join(",", deptNos);
             sql = string.Format(@"
-            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
-            from (select cocode, empno, empnamec, empnamee from dcd003$master 
-where cocode='A' and quitdate is null and estatus <> '3' 
-and deptno in ('00230','00231','00232','00233') and empno not in '{0}'
-  union
-select cocode, empno, empnamec, empnamee from dcd003$master where cocode = 'A' and empno = '{1}' and quitdate is null and estatus <> '3')
-order by empno
-", empno, OOODOHRAssist);
+        SELECT DISTINCT cocode, empno, empnamec, empno || ' ' || empnamec AS empno_empnamec, empnamee 
+        FROM (
+            SELECT cocode, empno, empnamec, empnamee 
+            FROM dcd003$master 
+            WHERE cocode = 'A' AND quitdate IS NULL AND estatus <> '3' 
+            AND deptno IN ({0}) 
+            AND empno NOT IN ('{1}')
+            UNION
+            SELECT cocode, empno, empnamec, empnamee 
+            FROM dcd003$master 
+            WHERE cocode = 'A' AND empno = '{2}' AND quitdate IS NULL AND estatus <> '3'
+        )
+        ORDER BY empno",
+        deptNoCondition, empno, OOODOHRAssist);
+
+            //            sql = string.Format(@"
+            //            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
+            //            from (select cocode, empno, empnamec, empnamee from dcd003$master 
+            //where cocode='A' and quitdate is null and estatus <> '3' 
+            //--and deptno in ('00230','00231','00232','00233') 
+            //and deptno in ('00230','00231','00232','00233') 
+            //and empno not in '{0}'
+            //  union
+            //select cocode, empno, empnamec, empnamee from dcd003$master where cocode = 'A' and empno = '{1}' and quitdate is null and estatus <> '3')
+            //order by empno
+            //", empno, OOODOHRAssist);
 
         }
 
