@@ -109,6 +109,11 @@ public class FRM094Service
         var EIPAnnounceDept = formData.FRM094.EIPAnnounceDept;
         var gMan = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
         //var supers0NO6 = "00006";
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
+        var supers0NO6 = "00006";
+
 
         var isCross = IsCrossCo(formData);
 
@@ -120,6 +125,7 @@ public class FRM094Service
         if (formData.APP_EFORM_COMMON.Cocode != "J10")
         {
             signUsers.Add(_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"));
+
         }
 
         var nextUser = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, "supers-0", formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
@@ -206,6 +212,11 @@ public class FRM094Service
             //// 重新按照 nextUser 的顺序拼接成字符串
             //nextUser = string.Join(";", nextUserList);
         }
+        //去除重複前將chairman加到列表中
+        if (formData.APP_EFORM_COMMON.Cocode != "J10")
+        {
+            nextUser = string.Join(";", nextUser, chairman);
+        }
 
         // 去除 GetAllUsersInStationA 中出現過的使用者
         var usersInStationA = GetAllUsersInStationA(formData);
@@ -216,10 +227,7 @@ public class FRM094Service
         }
 
         // 確保 "CEO", "Chairman", "GroupChairman" 按順序存在於 nextUser 中
-        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO");
-        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman");
-        var supers0NO6 = "00006";
+
         var orderedUsers = new List<string>();
 
         // 按照順序添加已存在的使用者
@@ -248,7 +256,7 @@ public class FRM094Service
             }
         }
         //if (nextUser.Contains(supers0NO6)) orderedUsers.Add(supers0NO6);
-        
+
         //if (nextUser.Contains(chairman)) orderedUsers.Add(chairman);
         // 如果 chairman 和 groupChairman 相等，就不加入 chairman
         if (!string.Equals(chairman, groupChairman) && nextUser.Contains(chairman))

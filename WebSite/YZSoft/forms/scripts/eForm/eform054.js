@@ -93,30 +93,44 @@ function validation(data) {
             date: time.getDate(),
         };
 
-        var date1 = new Date(frm054['UseDate']);
+        //var date1 = new Date(frm054['UseDate']);
 
-        debugger;
-        var date1Details = {
-            year: date1.getFullYear(),
-            month: date1.getMonth() + 1,
-            date: date1.getDate(),
-        };
+        debugger; //2024/12/17 00:00:00
+        var dateInput = frm054['UseDate']; // 獲取日期輸入值，例如 "2023-03-06 00:00:00.000"
 
+        // 轉換日期格式，將 "/" 替換為 "-"
+        var standardizedDateInput = dateInput.replace(/\//g, "-");
 
-        if (date1.getFullYear() < today.getFullYear()) {
-            alert("您必須選擇今天或以後的日期");
-            return false;
+        // 建立 Date 物件
+        var date1 = new Date(standardizedDateInput);
+
+        // 獲取今天的日期
+        var today = new Date();
+        today.setHours(0, 0, 0, 0); // 清除時間部分，僅比較日期
+
+        if (date1 <= today) {
+            //alert("所選日期必須在今天之後！");
+            msg += (validateMsg['alerttODAYValue'] + '\n');
+            result = false;
         }
-        if (date1.getMonth() < today.getMonth()) { // 4<3
-            alert("您必須選擇今天或以後的日期");
-            return false;
-        }
-        if (date1.getMonth() == today.getMonth()) { //月份相等
-            if (date1.getDate() < today.getDate()) { //比較日期
-                alert("您必須選擇今天或以後的日期");
-                return false;
-            }
-        }
+
+        //else {
+        //    alert("日期有效，繼續提交！");
+        //    // 執行其他邏輯，如表單提交
+        //    // $('#yourFormId').submit();
+        //}
+
+        //// 解析日期，確保兼容性
+        //var dateParts = dateInput.split(" ")[0].split("-"); // 提取日期部分 "2023-03-06"
+        //var date1 = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]); // 年、月(0開始)、日
+
+        //var today = new Date(); // 獲取今天的日期
+        //today.setHours(0, 0, 0, 0); // 清除時間部分，僅比較日期
+
+        //if (date1 <= today) {
+        //    alert("您必須選擇今天或以後的日期！");
+        //} 
+
     }
 
     

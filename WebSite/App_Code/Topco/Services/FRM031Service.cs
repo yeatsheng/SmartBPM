@@ -443,7 +443,7 @@ public class FRM031Service
                 pps_deptno = formData.APP_EFORM_COMMON.ApplyDeptNO,
                 pps_date = "",
                 pps_time = "",
-                serino = formData.FRM031.FormInstID,
+                serino = formData.APP_EFORM_COMMON.FormInstID,
                 pps_empnamec = formData.APP_EFORM_COMMON.ApplyEmpName,
                 plan_sub_1 = "",
                 plan_sub_2 = "",
