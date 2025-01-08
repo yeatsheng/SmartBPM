@@ -144,6 +144,9 @@ public class FRM023Service
         var bpChainId = "";
         var appendUserId = "";
         var nextUsers = "";
+        var nextUser = "";
+
+
         var StationCUsers = "";
         var cocode = formData.APP_EFORM_COMMON.Cocode;
 
@@ -221,27 +224,60 @@ public class FRM023Service
 
         allUsers = allUsers.Distinct().ToList(); // 去重複
 
-        // 固定順序人員列表
-        var fixedUsers = new List<string> { ceo, supers0NO6, chairman, groupChairman  };
-
-        // 最終輸出清單
-        var finalUsers = new List<string>();
-
-        // 先處理其他人員：不在固定順序中的人員
-        var otherUsers = allUsers.Where(user => !fixedUsers.Contains(user)).ToList();
-        finalUsers.AddRange(otherUsers);
-
-        // 再按順序加入固定人員（若存在）
-        foreach (var user in fixedUsers)
+        
+        // 確保其他成員在 ceo 之前的順序，並將 groupChairman 排在最後
+        allUsers = allUsers.OrderBy(x =>
         {
-            if (!string.IsNullOrEmpty(user) && allUsers.Contains(user))
-            {
-                finalUsers.Add(user);
-            }
+            if (x == groupChairman) return 5; // 設定較高的值以確保排在最後
+            if (x == ceo) return 1;
+            if (x == supers0NO6) return 3;
+            //if (x == chairmanBranch) return 4;
+            if (x == chairman) return 4;
+            return 2; // 其他成員
+
+        }).ToList();
+        // 再次確認 groupChairman 在最後
+        if (allUsers.Contains(groupChairman))
+        {
+            allUsers.Remove(groupChairman);
+            allUsers.Add(groupChairman);
+        }
+        //J10生活不簽核集董改為該公司別董事長，若兩者相等則加入?
+        if (COCODE == "J10" && allUsers.Contains(groupChairman))
+        {
+            allUsers.Remove(groupChairman);
         }
 
-        // 組合結果並回傳
-        return string.Join(";", finalUsers);
+        //nextUser = string.Join(";", orderedUsers);
+        // 過濾掉重複值
+        nextUser = string.Join(";", allUsers.Distinct());
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+
+
+        //// 固定順序人員列表
+        //var fixedUsers = new List<string> { ceo, supers0NO6, chairman, groupChairman  };
+        //// 最終輸出清單
+        //var finalUsers = new List<string>();
+
+        //// 先處理其他人員：不在固定順序中的人員
+        //var otherUsers = allUsers.Where(user => !fixedUsers.Contains(user)).ToList();
+        //finalUsers.AddRange(otherUsers);
+
+        //// 再按順序加入固定人員（若存在）
+        //foreach (var user in fixedUsers)
+        //{
+        //    if (!string.IsNullOrEmpty(user) && allUsers.Contains(user))
+        //    {
+        //        finalUsers.Add(user);
+        //    }
+        //}
+
+        //// 組合結果並回傳
+        //return string.Join(";", finalUsers);
+
+
     }
 
     /// <summary>

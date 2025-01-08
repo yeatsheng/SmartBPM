@@ -78,12 +78,12 @@
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
         {
-            //hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySealType.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
 
         }
         else if (LoginUser.CoCode == "M") {
-            //hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySealType.XDataBind);
+            hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySeal.XDataBind);
             hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
         }
         else
@@ -335,7 +335,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241230009"></script>
+    <script src="../../scripts/eForm/eform023.js?20250108001"></script>
 
 </head>
 <body>

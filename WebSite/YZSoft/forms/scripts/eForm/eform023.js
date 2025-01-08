@@ -981,12 +981,17 @@ function ApplySealValueChange(val, e, target) {//印鑑類別
 
 function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
-    
 
     //取得申請原因
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (sealTypevalue)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+
+
     var selectedValue = document.getElementById("ext-element-17").value;
     var selectElement = document.getElementById("ext-element-17");
     var selectedText = selectElement.options[selectElement.selectedIndex].text;
+    val = sealType;
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
     if (val === 'Control') {
         if (selectedValue == "1" || selectedValue == "2") {//重製、註銷申請
@@ -1028,10 +1033,16 @@ function ApplySealFORTZValueChange(val, e, target) {//印鑑類別
 
 function ApplySealFORMValueChange(val, e, target) {//印鑑類別
 
+    debugger;
+    var selectedOption = $('#ddlApplySeal select option:selected');
+    var sealType = selectedOption.attr('sealtype'); // 取得選中的值 (sealTypevalue)
+    var selectedText = selectedOption.text(); // 取得選中的顯示文字 (text)
+    val = sealType;
     //取得申請原因
     var selectedValue = document.getElementById("ext-element-17").value;
     var selectElement = document.getElementById("ext-element-17");
     var selectedText = selectElement.options[selectElement.selectedIndex].text;
+
     //印鑑類別是管制章、申請原因=重製or註銷，顯示原保管人、舊印章處理方式
     if (val === 'Control') {
         if (selectedValue == "1" || selectedValue == "2") {

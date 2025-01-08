@@ -33,6 +33,7 @@
 
         lblApplySealName.XDataBind = lblApplySealName.GetBPMBindingString(masterTable);
         hidApplySealType.XDataBind = hidApplySealType.GetBPMBindingString(masterTable);
+        hidApplySeal.XDataBind = hidApplySeal.GetBPMBindingString(masterTable);
         lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
         hidApplyScript.XDataBind = hidApplyScript.GetBPMBindingString(masterTable);
         lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
@@ -159,7 +160,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20241230002"></script>
+    <script src="../../scripts/eForm/eform023.js?20250108001"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -494,6 +495,7 @@
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidApplySealType" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidApplySeal" runat="server" style="display: none;"></aspxform:XLabel>
             </div>
             <div>
             </div>
