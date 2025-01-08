@@ -49,7 +49,7 @@ public class eForm044 : YZServiceHandler
 
         switch (GetBPstation())
         {
-            
+
             default:
                 result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
 
@@ -243,6 +243,20 @@ public class eForm044 : YZServiceHandler
     {
         public bool success { get; set; }
         public string RANK { get; set; }
+    }
+
+    public object GetEligibleEmpNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var empno = yz.GetString("empno");
+        string existenceResult = _frmSrv.GetIsEligibleEmpNo(empno, cocode);
+
+        return new
+        {
+            success = true,
+            result = existenceResult, // "Y" 或 "N"
+        };
     }
 
     //public object GetBackDutyNo(HttpContext context)

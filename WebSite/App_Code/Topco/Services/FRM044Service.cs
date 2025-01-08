@@ -1083,6 +1083,38 @@ ORDER BY t1.empno
 
         return dt;
     }
+    /// <summary>
+    /// 判斷是否國際管理部
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public string GetIsEligibleEmpNo(string empno, string cocode)
+    {
+        //if (empno == null)
+        //{
+        //    return "N"; // 如果 empno 為空，直接回傳 N
+        //}
+
+        var sql = string.Format(@"
+        SELECT cocode, empno, empnamec, location, quitdate, estatus
+        FROM dcd003
+        WHERE cocode = '{0}'
+          AND empno = '{1}'
+          AND empno NOT LIKE 'T%'
+          AND empno NOT LIKE 'A%'
+          AND estatus <> '3'
+          AND (quitdate IS NULL OR quitdate = '')",
+            cocode, empno);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.UMDBConnString))
+        {
+            var result = ee.ExecuteScalar(sql);
+            return (result != null) ? "Y" : "N"; // 若存在符合條件的資料則回傳 Y，否則回傳 N
+        }
+    }
+
+
+
     public DataTable GetFiler(string cocode, string FORMINSTID)
     {
         var sql = string.Format(@"

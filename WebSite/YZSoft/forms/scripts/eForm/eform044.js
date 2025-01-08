@@ -56,6 +56,20 @@ function DoTransaction(data) {
     } else {
         //console.error("日期格式無效！");
     }
+    //判斷是否國際管理部人員，如有資料請將IsEligibleEmp寫入Y，若查無資料IsEligibleEmp寫入N
+    var loginID = YZSoft.LoginUser.Account;
+    var cocode2 = YZSoft.LoginUser.CoCode;
+
+    var Cocode = cocode2 ? cocode2 : "A"; // 如果cocode2为空，使用值"A"
+    var resultValue = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetEligibleEmpNo&cocode=' + Cocode + '&empno=' + loginID);
+    if (resultValue.result != "") {
+        TOPCO.setFormValue('FRM044', 'IsEligibleEmp', resultValue.result);
+    }
+    else {
+        TOPCO.setFormValue('FRM044', 'IsEligibleEmp', 'N');
+    }
+
+
 
     setValue();
     return true;

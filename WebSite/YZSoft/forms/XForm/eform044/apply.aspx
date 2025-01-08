@@ -148,7 +148,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20241231011"></script>
+    <script src="../../scripts/eForm/eform044.js?20241231012"></script>
 <style>
 
 .disabled {
@@ -198,7 +198,7 @@
                             <aspxform:XTextBox ID="txtBackEmpName" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm044_BirthDate", "員工編號")%>
+                            <%=PageLangs.Get("EForm044_BackEmpno", "員工編號")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtBackEmpno" runat="server" CssClass="w-100"  ReadOnly="true" ></aspxform:XTextBox>
@@ -207,13 +207,13 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_BirthPlace", "職稱")%>
+                            <%=PageLangs.Get("EForm044_DutyScript", "職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtLeaveDutyScript" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm044_ExpressCompany", "職等")%>
+                            <%=PageLangs.Get("EForm044_DClass", "職等")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtLeaveDClass" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
@@ -221,13 +221,13 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_ServiceUnit", "到職日期")%>
+                            <%=PageLangs.Get("EForm044_HireDate", "到職日期")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtHireDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm044_JobTitle", "申請留停期間")%>
+                            <%=PageLangs.Get("EForm044_RDate", "申請留停期間")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtSLeaveDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
