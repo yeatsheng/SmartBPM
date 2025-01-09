@@ -148,7 +148,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20241231012"></script>
+    <script src="../../scripts/eForm/eform044.js?20241231016"></script>
 <style>
 
 .disabled {
@@ -385,7 +385,7 @@
                     <div class="mt-4">
                         <!-- 各表單內容 -->
                         <%--<uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" HasOption="true"></uc3:ucSelectCoSign>--%>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" ReadOnly="false" />
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
@@ -435,16 +435,11 @@
 
         //必填欄位
         validateMsg = {
-<%--            AttachListValue: '<%= PageLangs.Get("eform044_AttachLis","請附加出差申請表") %>',
-                dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert1","請填出差開始日期") %>',
-                dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform044_alert2","請填出差結束日期") %>',
-                rblAreaIdValue: '<%= PageLangs.Get("eform044_alert3","請選擇出差地區") %>',
-                txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform044_alert4","請填寫出差地點") %>',
-                txtBuisnessTripListValue: '<%= PageLangs.Get("eform044_alert5","請填寫出差內容及建議事項") %>',
-                isOverValue: '<%= PageLangs.Get("eform044_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
-                isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform044_alert7","出差啟程日期不可晚於出差回程日期!") %>',
-                starS: '<%= PageLangs.Get("eform044_starS","出差起始日：") %>',
-                starE: '<%= PageLangs.Get("eform044_starE","出差結束日：") %>',--%>
+            dtpBackDateValue: '<%= PageLangs.Get("eform044_BackDateValue","復職日期必填") %>',
+            CocodeNameValue: '<%= PageLangs.Get("eform044_CocodeNameValue","請選擇復職公司別") %>',
+            BackDeptnoValue: '<%= PageLangs.Get("eform044_BackDeptnoValue","請選擇復職部門") %>',
+            ddlBackDutyTypeValue: '<%= PageLangs.Get("eform044_BackDutyTypeValue","請選擇復職職務類別") %>',
+            ddlBackDutyNoValue: '<%= PageLangs.Get("eform044_ddlBackDutyNoValue","請選擇復職職稱") %>',
 
             };
 

@@ -84,13 +84,29 @@ function validation(data) {
     var frm044 = data['FormData']['FRM044'];
     frm044['EmpCocode'] = $('#atcEmpCocode_xtxt_Value input').val();
     frm044['BackDeptno'] = $('#atcBackDeptno_xtxt_Value input').val();
-    //if (frm044['AttachList'] == '') {
-    //    msg += (validateMsg['AttachListValue'] + '\n');
-    //    result = false;
-    //}
 
-    
-  
+    if (frm044['BackDate'] == '') {
+        msg += (validateMsg['dtpBackDateValue'] + '\n');
+        result = false;
+    }
+
+    if (frm044['CocodeName'] == '') {
+        msg += (validateMsg['CocodeNameValue'] + '\n');
+        result = false;
+    }
+    if (frm044['BackDeptno'] == '') {
+        msg += (validateMsg['BackDeptnoValue'] + '\n');
+        result = false;
+    }
+    if (frm044['BackDutyType'] == '') {
+        msg += (validateMsg['ddlBackDutyTypeValue'] + '\n');
+        result = false;
+    }
+
+    if (frm044['BackDutyNo'] == '') {
+        msg += (validateMsg['ddlBackDutyNoValue'] + '\n');
+        result = false;
+    }
 
     if (msg != '') alert(msg + msgTRUE);
 
@@ -152,7 +168,9 @@ function ddlBackDutyNoChange(val, e, target) { // 復職職稱
     var RankValue = resultData.RANK;
 
     // 獲取 select 元素
-    var selectElement = document.querySelector('#ddlBackDClass select');
+    //var selectElement = document.querySelector('#ddlBackDClass select');
+    var selectElement = document.querySelector('#ddlBackDClassName select');
+
 
     // 定義數字到中文職等的對應關係
     var chineseNumbers = [
