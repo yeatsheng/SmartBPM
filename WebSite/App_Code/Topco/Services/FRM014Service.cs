@@ -1031,7 +1031,7 @@ order by duty_type,dutyno
                         gDeptNo,
                         formData.FRM014.RDeptNo,
                         RECRUITDEPT, //招募部門
-                        newDutyScript,//招募職稱
+                        formData.FRM014.ExtDutyScript,//TASK9498 DRC010的RECRUITDUTY跟EXTDUTYSCRIPT都寫入ExtDutyScript  //newDutyScript,//招募職稱
                         formData.FRM014.ExtDutyNo,
 
 
