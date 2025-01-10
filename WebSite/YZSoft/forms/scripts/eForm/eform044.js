@@ -138,7 +138,7 @@ function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyNo&COCODE=' + cocode + '&duty_type=' + val);
 
     if (resultData.success) {
-        var ddl = document.getElementById('ext-element-36'); // 獲取<select>復職職稱 //ext-element-36改38
+        var ddl = document.getElementById('ext-element-38'); // 獲取<select>復職職稱 //ext-element-36改38
         ddl.innerHTML = ''; // 清空選單
         // 新增一個空白選項
         var emptyOption = document.createElement('option');
