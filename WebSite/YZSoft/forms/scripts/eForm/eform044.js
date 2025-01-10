@@ -32,6 +32,9 @@ function DoTransaction(data) {
     var val1 = $('#atcBackDeptno_xtxt_Value input').val();
     var val2 = $('#hidBackDeptName input').val();
 
+    var val3 = $('#linkAttach input').val();
+    var val4 = $('#hidFormUrl input').val();
+
     frm044['EmpCocode'] = $('#atcEmpCocode_xtxt_Value input').val();
     var atcEmpCocodeNameVal = $('#atcEmpCocode_xtxt_Text input').val();
 
@@ -90,10 +93,10 @@ function validation(data) {
         result = false;
     }
 
-    if (frm044['CocodeName'] == '') {
-        msg += (validateMsg['CocodeNameValue'] + '\n');
-        result = false;
-    }
+    //if (frm044['CocodeName'] == '') {
+    //    msg += (validateMsg['CocodeNameValue'] + '\n');
+    //    result = false;
+    //}
     if (frm044['BackDeptno'] == '') {
         msg += (validateMsg['BackDeptnoValue'] + '\n');
         result = false;
@@ -135,7 +138,7 @@ function ddlBackDutyTypeChange(val, e, target) { //復職職務類別
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyNo&COCODE=' + cocode + '&duty_type=' + val);
 
     if (resultData.success) {
-        var ddl = document.getElementById('ext-element-36'); // 獲取<select>復職職稱
+        var ddl = document.getElementById('ext-element-36'); // 獲取<select>復職職稱 //ext-element-36改38
         ddl.innerHTML = ''; // 清空選單
         // 新增一個空白選項
         var emptyOption = document.createElement('option');
@@ -398,7 +401,7 @@ function atcAttachListOnChange(e, row, text) {
 
 
     var FormUrlVal = ITEMCLIENT + '?FormStatus=FILED&FormInstSN=' + FORMINSTID + '&cocode=' + COCODE;
-    $('#linkAttach input').val(FORMINSTID);
+    $('#linkAttach input').val(FOLIO);
     $('#hidFormUrl input').val(FormUrlVal);
 
     //$('#atcEmpCocode_txt_Text').val(COCODE);
@@ -423,8 +426,8 @@ function atcAttachListOnChange(e, row, text) {
     var resultDutyTypeData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyType&COCODE=' + COCODE + '&DUTYNO=' + LEAVEDUTYNO); 
     if (resultDutyTypeData.success && resultDutyTypeData.data && resultDutyTypeData.data.length > 0) {
         var dutyType = resultDutyTypeData.data[0].DUTY_TYPE; // 提取 DDTY_TYPE 的值
-        //var ddlBackDutyType = document.getElementById('ext-element-34');
-        var $ddlBackDutyType = $('#ext-element-34');
+        //var ddlBackDutyType = document.getElementById('ext-element-38');
+        var $ddlBackDutyType = $('#ext-element-36'); //element-34
         if ($ddlBackDutyType.length) {
             $ddlBackDutyType.val(dutyType); // 設置值為 1
             var selectedText = $ddlBackDutyType.find('option:selected').text();//中文

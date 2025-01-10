@@ -48,10 +48,13 @@
         //hidBackDClass.XDataBind = hidBackDClass.GetBPMBindingString(masterTable);
         PrepareComputerVal.XDataBind = PrepareComputerVal.GetBPMBindingString(masterTable);
         //BackEmpno, BackEmpName
-
-
-
         #endregion
+
+        //A-階層主管，簽核按鈕顯示同意、瞭解和退件
+        if (GetBPstation() == "A")
+        {
+            uceFormApply.HasUnderstand = true;
+        }
 
 
         //Bind(srv);
@@ -159,7 +162,7 @@
             </HEADER>
             <SECTION class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
