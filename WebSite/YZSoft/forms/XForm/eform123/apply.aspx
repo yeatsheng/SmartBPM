@@ -515,6 +515,8 @@
                 TOPCO.lockRejectForm();
             else if ($('#hidIsBatchHandler input').val() == 'true') {
                 $('#Custom_Approve_XButton').removeClass('d-none');
+                $('#atcRecomEmp input').attr('disabled', true)
+                $('#atcNewEmp input').attr('disabled',true);
             }
             if ($('#hidDeptNo').val() !== '')
                 $('#hidRecomDeptNo input').val($('#hidDeptNo').val());
