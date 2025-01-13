@@ -127,7 +127,7 @@ public class FRM014Service
             where cocode = '{0}'  
             and quitdate is null
             and empno = '{1}' or empno = '{2}'", cocode, empno, HR_Assist);
-            
+
         }
         else
         {
@@ -161,14 +161,15 @@ public class FRM014Service
             FROM dcd003$master 
             WHERE cocode = 'A' AND quitdate IS NULL AND estatus <> '3' 
             AND deptno IN ({0}) 
-            AND empno NOT IN ('{1}')
+            --AND empno NOT IN ({1})
+AND empno NOT IN ({3})
             UNION
             SELECT cocode, empno, empnamec, empnamee 
             FROM dcd003$master 
             WHERE cocode = 'A' AND empno = '{2}' AND quitdate IS NULL AND estatus <> '3'
         )
         ORDER BY empno",
-        deptNoCondition, empno, OOODOHRAssist);
+        deptNoCondition, empno, OOODOHRAssist, HRList);
 
             //            sql = string.Format(@"
             //            select distinct cocode, empno, empnamec, empno || ' ' || empnamec as empno_empnamec, empnamee 
@@ -1031,7 +1032,7 @@ order by duty_type,dutyno
                         gDeptNo,
                         formData.FRM014.RDeptNo,
                         RECRUITDEPT, //招募部門
-                        newDutyScript,//招募職稱
+                        formData.FRM014.ExtDutyScript,//TASK9498 DRC010的RECRUITDUTY跟EXTDUTYSCRIPT都寫入ExtDutyScript  //newDutyScript,//招募職稱
                         formData.FRM014.ExtDutyNo,
 
 
