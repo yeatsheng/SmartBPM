@@ -62,6 +62,9 @@
         txtNewASNO.XDataBind = txtNewASNO.GetBPMBindingString(masterTable);
         rblAsstatus.XDataBind = rblAsstatus.GetBPMBindingString(masterTable);
         dtpOldSealTakeDate.XDataBind = dtpOldSealTakeDate.GetBPMBindingString(masterTable);
+        hidmultiCustodians.XDataBind = hidmultiCustodians.GetBPMBindingString(masterTable);
+        hidisControl.XDataBind = hidisControl.GetBPMBindingString(masterTable);
+
         if (Request["did"] != null)//草稿
         {
 
@@ -160,7 +163,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250108001"></script>
+    <script src="../../scripts/eForm/eform023.js?20250113001"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -496,6 +499,8 @@
                 <aspxform:XLabel ID="hidOldSealUsage" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidApplySealType" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidApplySeal" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidmultiCustodians" runat="server" style="display: none;"></aspxform:XLabel>
+                <aspxform:XLabel ID="hidisControl" runat="server" style="display: none;"></aspxform:XLabel>
             </div>
             <div>
             </div>

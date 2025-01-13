@@ -149,7 +149,7 @@ function approveDoTransaction(data) {//簽核加上
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
-    if (!ValidationApprove(data)) return false;
+    
 
     var resultData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=DoTransaction', data['FormData']);
     var frm023 = data['FormData']['FRM023'];
@@ -205,6 +205,8 @@ function approveDoTransaction(data) {//簽核加上
 
     //}
 
+    //塞完資料再檢查
+    if (!ValidationApprove(data)) return false;
     
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -223,47 +225,56 @@ function validation(data) {
     var result = true;
     var frm023 = data['FormData']['FRM023'];
 
-    if (frm023['ApplySealType'] == '') {
-        msg += (validateMsg['ddlApplySealTypeValue'] + '\n');
-        result = false;
+    if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) { //退件
+        //var val66 = "111";
     }
-    if (frm023['ApplyScript'] == '') {
-        msg += (validateMsg['ddlApplyScriptValue'] + '\n');
-        result = false;
-    }
-
-    var txtK01 = $('#txtK01 input').val();//原保管人資產編號顯示欄位
-    //申請原因為重製或註銷申請時需選擇原保管人
-    if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
-        if (frm023['ApplySealType'] == 'Control') {
-            if (txtK01 == '') {
-                msg += (validateMsg['atcOldKeeperValue'] + '\n');
-                result = false;
-
-            }
+    else
+    {
+        if (frm023['ApplySealType'] == '') {
+            msg += (validateMsg['ddlApplySealTypeValue'] + '\n');
+            result = false;
         }
-        
+        if (frm023['ApplyScript'] == '') {
+            msg += (validateMsg['ddlApplyScriptValue'] + '\n');
+            result = false;
+        }
+
+        var txtK01 = $('#txtK01 input').val();//原保管人資產編號顯示欄位
+        //申請原因為重製或註銷申請時需選擇原保管人
+        if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
+            if (frm023['ApplySealType'] == 'Control') {
+                if (txtK01 == '') {
+                    msg += (validateMsg['atcOldKeeperValue'] + '\n');
+                    result = false;
+
+                }
+            }
+
+        }
+        if (frm023['Keeper'] == '' && frm023['KeeperName'] == '') {
+            msg += (validateMsg['atcKeeperValue'] + '\n');
+            result = false;
+        }
+        if (frm023['SealDepartmentName'] == '') {
+            msg += (validateMsg['ddlSealDepartmentNameValue'] + '\n');
+            result = false;
+        }
+        if (frm023['ApplyReason'] == '') {
+            msg += (validateMsg['txtApplyReasonValue'] + '\n');
+            result = false;
+        }
+        if (frm023['SealContent'] == '') {
+            msg += (validateMsg['txtSealContentValue'] + '\n');
+            result = false;
+        }
+        if (frm023['Description'] == '') {
+            msg += (validateMsg['txtDescriptionValue'] + '\n');
+            result = false;
+        }
+
     }
-    if (frm023['Keeper'] == '') {
-        msg += (validateMsg['atcKeeperValue'] + '\n');
-        result = false;
-    }
-    if (frm023['SealDepartmentName'] == '') {
-        msg += (validateMsg['ddlSealDepartmentNameValue'] + '\n');
-        result = false;
-    }
-    if (frm023['ApplyReason'] == '') {
-        msg += (validateMsg['txtApplyReasonValue'] + '\n');
-        result = false;
-    }
-    if (frm023['SealContent'] == '') {
-        msg += (validateMsg['txtSealContentValue'] + '\n');
-        result = false;
-    }
-    if (frm023['Description'] == '') {
-        msg += (validateMsg['txtDescriptionValue'] + '\n');
-        result = false;
-    }
+
+    
 
 
     

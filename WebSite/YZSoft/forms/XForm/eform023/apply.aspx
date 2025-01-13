@@ -64,6 +64,7 @@
 
         if (Request["tid"] != null) //退件
         {
+            hfDataTid.Value = Request["tid"].ToString();
             var formData = GetFormData<Form023Data>();
             hidCocodeformData.Value = formData.FRM023.CoCode;
 
@@ -335,7 +336,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250108001"></script>
+    <script src="../../scripts/eForm/eform023.js?20250113001"></script>
 
 </head>
 <body>
@@ -928,6 +929,7 @@
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
                 <input type="hidden" id="hidCocodeformData" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
             </div>
             <div Style="display: none">
                 
