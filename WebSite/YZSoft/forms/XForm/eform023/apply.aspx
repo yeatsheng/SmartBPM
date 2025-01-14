@@ -425,7 +425,7 @@
                             </div>
                             <div class="col-10 ContentB">
                                 <div class=" w-100">
-                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="asno" runat="server" SearchField="asno,memo" OnClientSelectedValueChanged="atcOldKeeperOnChange">
+                                    <cc1:AutoComplete ID="atcOldKeeper" TextField="showtext" ValueField="KEEPUSER" runat="server" SearchField="asno,memo" OnClientSelectedValueChanged="atcOldKeeperOnChange">
                             </cc1:AutoComplete>
                                     <div class="row TBborder" id="OldSealUsageF_div" style="display: none;">
                                 <div class="row TBborder">
