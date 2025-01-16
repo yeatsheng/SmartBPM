@@ -98,11 +98,23 @@ function applyDoTransaction(data) {
     var lblOldMemo_Ex = $('#lblOldMemo_Ex').text();
     var lblOldKeepUser_Ex = $('#lblOldKeepUser_Ex').text();
     var lblOldErpEmpno_Ex = $('#lblOldErpEmpno_Ex').text();
+
     //var lblOldKeeper = $('#lblOldKeeper').text();
     //var lblOldErpEmpno = $('#lblOldErpEmpno').text();
+    //var lblOldKeeper = $('#lblOldKeeper input').val();
+    //var lblOldErpEmpno = $('#lblOldErpEmpno input').val();
 
-    var lblOldKeeper = $('#lblOldKeeper input').val();
-    var lblOldErpEmpno = $('#lblOldErpEmpno input').val();
+
+    // 判斷並取得 lblOldKeeper 的值
+    var lblOldKeeper = $('#lblOldKeeper').text().trim()
+        ? $('#lblOldKeeper').text().trim()
+        : $('#lblOldKeeper input').val();
+
+
+    // 判斷並取得 lblOldErpEmpno 的值（同樣邏輯）
+    var lblOldErpEmpno = $('#lblOldErpEmpno').text().trim()
+        ? $('#lblOldErpEmpno').text().trim()
+        : $('#lblOldErpEmpno input').val();
 
     if (txtK01 == "") {
         TOPCO.setFormValue('FRM023', 'OldAsno_Ex', lblOldAsno_Ex);

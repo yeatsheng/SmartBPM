@@ -53,8 +53,8 @@
         lblOldAsDesc_Ex.XDataBind = lblOldAsDesc_Ex.GetBPMBindingString(masterTable);
         lblOldMemo_Ex.XDataBind = lblOldMemo_Ex.GetBPMBindingString(masterTable);
         lblOldKeepUser_Ex.XDataBind = lblOldKeepUser_Ex.GetBPMBindingString(masterTable);
-        lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
-        lblOldErpEmpno_Ex.XDataBind = lblOldErpEmpno_Ex.GetBPMBindingString(masterTable);
+        //lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
+        //lblOldErpEmpno_Ex.XDataBind = lblOldErpEmpno_Ex.GetBPMBindingString(masterTable);
         lblOldErpEmpno.XDataBind = lblOldErpEmpno.GetBPMBindingString(masterTable);
         if (Request["did"] != null)//草稿
         {
@@ -336,7 +336,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250116004"></script>
+    <script src="../../scripts/eForm/eform023.js?20250116006"></script>
 
 </head>
 <body>
