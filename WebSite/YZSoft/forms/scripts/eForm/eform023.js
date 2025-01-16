@@ -86,7 +86,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM023', 'CFO', CFO);
     TOPCO.setFormValue('FRM023', 'CFOKeeper', CFO_Keeper);
 
-
+    debugger;
     //申請原因若選擇[重製]、[註銷申請]原保管人可提供選擇並塞入欄位顯示，需在送單塞入db欄位(txtK01=>OldAsno_Ex)
     var txtK01 = $('#txtK01 input').val();
     var txtK02 = $('#txtK02 input').val();
@@ -98,8 +98,11 @@ function applyDoTransaction(data) {
     var lblOldMemo_Ex = $('#lblOldMemo_Ex').text();
     var lblOldKeepUser_Ex = $('#lblOldKeepUser_Ex').text();
     var lblOldErpEmpno_Ex = $('#lblOldErpEmpno_Ex').text();
-    var hidOldKeeper = $('#hidOldKeeper').text();
-    var hidOldErpEmpno = $('#hidOldErpEmpno').text();
+    //var lblOldKeeper = $('#lblOldKeeper').text();
+    //var lblOldErpEmpno = $('#lblOldErpEmpno').text();
+
+    var lblOldKeeper = $('#lblOldKeeper input').val();
+    var lblOldErpEmpno = $('#lblOldErpEmpno input').val();
 
     if (txtK01 == "") {
         TOPCO.setFormValue('FRM023', 'OldAsno_Ex', lblOldAsno_Ex);
@@ -107,14 +110,20 @@ function applyDoTransaction(data) {
         TOPCO.setFormValue('FRM023', 'OldMemo_Ex', lblOldMemo_Ex);
         TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', lblOldKeepUser_Ex);
         TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', lblOldErpEmpno_Ex);
-        TOPCO.setFormValue('FRM023', 'OldKeeper', hidOldKeeper);
-        TOPCO.setFormValue('FRM023', 'OldErpEmpno', hidOldErpEmpno);
+        TOPCO.setFormValue('FRM023', 'OldKeeper', lblOldKeeper);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpno', lblOldErpEmpno);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpName', lblOldErpEmpno_Ex);
     } else {
         TOPCO.setFormValue('FRM023', 'OldAsno_Ex', txtK01);
         TOPCO.setFormValue('FRM023', 'OldAsDesc_Ex', txtK02);
         TOPCO.setFormValue('FRM023', 'OldMemo_Ex', txtK03);
         TOPCO.setFormValue('FRM023', 'OldKeepUser_Ex', txtK04);
         TOPCO.setFormValue('FRM023', 'OldErpEmpno_Ex', txtK05);
+        //新增塞入值，OldErpEmpno_Ex(原盤點人)如果有值，擇撈取工號塞入OldErpEmpno 
+        TOPCO.setFormValue('FRM023', 'OldKeeper', lblOldKeeper);
+        TOPCO.setFormValue('FRM023', 'OldErpEmpno', lblOldErpEmpno);
+        //中文一起塞入
+        TOPCO.setFormValue('FRM023', 'OldErpEmpName', txtK05);
     }
 
     //原保管人若為空，送單變更申請原因為[原始申請]，ApplyScript=0，ApplyScriptName=原始申請
@@ -238,19 +247,26 @@ function validation(data) {
             msg += (validateMsg['ddlApplyScriptValue'] + '\n');
             result = false;
         }
+        if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
+            if (frm023['OldErpEmpno'] == '') { //此欄位提供[原保管人]無值可選時控卡
+                msg += (validateMsg['atcOldKeeperValue'] + '\n');
+                result = false;
+            }
+        }
 
         var txtK01 = $('#txtK01 input').val();//原保管人資產編號顯示欄位
         //申請原因為重製或註銷申請時需選擇原保管人
         if (frm023['ApplyScript'] == "1" || frm023['ApplyScript'] == "2") {
             if (frm023['ApplySealType'] == 'Control') {
-                if (txtK01 == '') {
-                    msg += (validateMsg['atcOldKeeperValue'] + '\n');
+                if (txtK01 == '') { //txtK01此欄位在有資料可選時會有值
+                    msg += (validateMsg['atcOldKeeperValue'] + '\n'); 
                     result = false;
 
                 }
             }
 
         }
+
         if (frm023['Keeper'] == '' && frm023['KeeperName'] == '') {
             msg += (validateMsg['atcKeeperValue'] + '\n');
             result = false;
@@ -1156,8 +1172,8 @@ function checkDuplicateSeal() {
                     document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
                     document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;//resultdfxData.data[1].keepuser
                     document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno; //empno
-                    document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
-                    document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
+                    document.getElementById("lblOldKeeper").innerHTML = dataItem.keepuser;
+                    document.getElementById("lblOldErpEmpno").innerHTML = dataItem.empno;
                 } else {
                     $("#OldSealUsageF_div").hide();
                     document.getElementById("lblOldAsno_Ex").innerHTML = "";
@@ -1326,8 +1342,8 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
                         document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
                         document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.keepuser;
                         document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empno;
-                        document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
-                        document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
+                        document.getElementById("lblOldKeeper").innerHTML = dataItem.keepuser;
+                        document.getElementById("lblOldErpEmpno").innerHTML = dataItem.empno;
                     } else {
                         //console.error("取得的資料無效或為空");
                         $("#OldSealUsageF_div").hide();
@@ -1357,7 +1373,7 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
 }
 
 function atcOldKeeperOnChange(e, row, text) { //原保管人
-
+    debugger;
     if (!row) { return; } //// 如果 row 為空，則跳出函式
     //這裡需要將所選資料值塞入底下顯示
     var ASNO = row.ASNO;
@@ -1380,8 +1396,8 @@ function atcOldKeeperOnChange(e, row, text) { //原保管人
     $('#txtK05 input').val(EMPNAME);
 
     //選擇先存工號，後續其他變更會自行更新hidOldKeeper
-    $('#hidOldKeeper input').val(KEEPUSER);
-    $('#hidOldErpEmpno input').val(EMPNO);
+    $('#lblOldKeeper input').val(KEEPUSER);
+    $('#lblOldErpEmpno input').val(EMPNO);
 
 }
 
@@ -1434,8 +1450,8 @@ function ddlOldSealTypeValueChange(val, e, target) {//舊印=>管制類別
                     document.getElementById("lblOldMemo_Ex").innerHTML = dataItem.memo;
                     document.getElementById("lblOldKeepUser_Ex").innerHTML = dataItem.empnamec_keepuser;//resultdfxData.data[1].keepuser
                     document.getElementById("lblOldErpEmpno_Ex").innerHTML = dataItem.empnamec_empno; //empno
-                    document.getElementById("hidOldKeeper").innerHTML = dataItem.keepuser;
-                    document.getElementById("hidOldErpEmpno").innerHTML = dataItem.empno;
+                    document.getElementById("lblOldKeeper").innerHTML = dataItem.keepuser;
+                    document.getElementById("lblOldErpEmpno").innerHTML = dataItem.empno;
 
                     $("#DuplicateSeal_div").show();
                     updateOldSealTypeInformationlbl(OldSealTypeText, ApplyScriptText, OldSealUsageText);//(管制類別,申請原因,舊印處理方式)
