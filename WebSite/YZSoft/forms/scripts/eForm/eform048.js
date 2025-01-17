@@ -350,7 +350,7 @@ function ApproveShowETitle() {
     }
 
     for (var i = 0; i < d2length; i++) {
-        $("div[id=txtGObj_score]").eq(i).hide();
+        $("div[id=txtObj_score]").eq(i).hide();
         $("div[id=txtObj_Comment]").eq(i).hide();
         $("div[id=uctObj_Comment_lblData]").eq(i).hide();
         $("div[id=lblObj_score]").eq(i).find('span')[0].innerText = $("div[id=hidObj_score]").eq(i).find('input').val();
@@ -375,16 +375,13 @@ function ApproveShowETitle() {
         }
         else {//間接主管
                 if (i == Number(Station.value())) {
-                    $("div[id=txtGObj_score]").eq(i).show();
+                    $("div[id=txtObj_score]").eq(i).show();
                     $("div[id=lblObj_score]").eq(i).hide();
                     $("div[id=txtObj_Comment]").eq(i).show();
                 }
                 else if (i < Number(Station.value())) {
                     $("div[id=uctObj_Comment_lblData]").eq(i).show();
                 }
-
-
-
             }
     }
    
@@ -398,7 +395,7 @@ function txtObjscore(val, str, el) {
     if (val != '') {
         if (isNaN(realval) == true) {
             val = "";
-            $("div[id=txtGObj_score]").eq(caseidx).find('input').val(val);
+            $("div[id=txtObj_score]").eq(caseidx).find('input').val(val);
             return val;
         }
     }
@@ -407,7 +404,7 @@ function txtObjscore(val, str, el) {
     if (finishscore > 100) {
         finishscore = 100;
         val = 100;       
-        $("div[id=txtGObj_score]").eq(caseidx).find('input').val(finishscore);       
+        $("div[id=txtObj_score]").eq(caseidx).find('input').val(finishscore);       
     }
        
     $("div[id=lblObj_class]").eq(caseidx).find('span')[0].innerText = CalClass(finishscore);

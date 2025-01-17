@@ -96,9 +96,9 @@
         hidObj_score.XDataBind = hidObj_score.GetBPMBindingString(d2Table);
         hidObj_class.XDataBind = hidObj_class.GetBPMBindingString(d2Table);
         txtObj_Comment.XDataBind = txtObj_Comment.GetBPMBindingString(d2Table);
-        txtGObj_score.XDataBind = txtGObj_score.GetBPMBindingString(d2Table);
+        txtObj_score.XDataBind = txtObj_score.GetBPMBindingString(d2Table);
         uctObj_Comment.XDataBind = uctObj_Comment.GetBPMBindingString(d2Table);
-        hidObj_score.Express = string.Format("javascript('txtObjscore',{0})", txtGObj_score.XDataBind);
+        hidObj_score.Express = string.Format("javascript('txtObjscore',{0})", txtObj_score.XDataBind);
 
     }
     protected void PageInit(FRM048Service srv, Form048Data formData)
@@ -165,8 +165,8 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform048.js?20240122001"></script>
+    <script src="../../scripts/eForm/Base.min.js?20250117001"></script>
+    <script src="../../scripts/eForm/eform048.js?20250117001"></script>
     <script src="../../scripts/numeral.min.js"></script>
     <style type="text/css">
         .b-btn1 {
@@ -806,7 +806,7 @@
                                             <td class="tg-0pky">
                                                 <aspxform:XLabel ID="lblObj_score" runat="server"></aspxform:XLabel>
                                                 <aspxform:XTextBox ID="hidObj_score" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                                                <aspxform:XTextBox ID="txtGObj_score" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                                <aspxform:XTextBox ID="txtObj_score" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                             </td>
                                             <td class="tg-0pky" style="width: 10%;">
                                                 <aspxform:XLabel ID="lblObj_class" runat="server"></aspxform:XLabel>
