@@ -24,8 +24,27 @@
         var srv = new FRM057Service(_dbSrv);
         var formData = GetFormData<Form057Data>();
         var signusers = formData.FRM057.DestinationUserA.Split(';');
-
+        
         uceFormHeader.FormName = PageLangs.Get("eform057_FormName", "績效主管評分表");
+        lblFaceCTitle1.Text = PageLangs.Get("eform048_RewardItem", "獎懲項目");
+        lblFaceCTitle2.Text = PageLangs.Get("eform048_GREAT_MERIT", "大功");
+        lblFaceCTitle3.Text = PageLangs.Get("eform048_MERIT", "小功");
+        lblFaceCTitle4.Text = PageLangs.Get("eform048_COMMENDATION", "嘉獎");
+        lblFaceCTitle5.Text = PageLangs.Get("eform048_GREAT_DEMERIT", "大過");
+        lblFaceCTitle6.Text = PageLangs.Get("eform048_DEMERIT", "小過");
+        lblFaceCTitle7.Text = PageLangs.Get("eform048_WARNING", "申誡");
+        lblFaceCTitle8.Text = PageLangs.Get("eform048_sumtotal", "合計");
+        lblFaceCTitle1_1.Text = PageLangs.Get("eform048_Rewards_Punishments_record", "獎懲記錄");
+        lblFaceCTitle1_2.Text = PageLangs.Get("eform048_AD_Score", "加扣考績總分");
+        lblFaceDTitle1.Text = PageLangs.Get("eform048_AttendanceItems", "出勤項目");
+        lblFaceDTitle2.Text = PageLangs.Get("eform048_sick", "病假(小時)");
+        lblFaceDTitle3.Text = PageLangs.Get("eform048_Personal", "事假(小時)");
+        lblFaceDTitle4.Text = PageLangs.Get("eform048_Late", "遲到早退(次)");
+        lblFaceDTitle5.Text = PageLangs.Get("eform048_Absenteeism", "曠職(小時)");
+        lblFaceDTitle6.Text = PageLangs.Get("eform048_PerfectAttendance", "全勤");
+        lblFaceDTitle7.Text = PageLangs.Get("eform048_sumtotal", "合計");
+        lblFaceDTitle1_1.Text = PageLangs.Get("eform048_AttendanceRecord", "出勤記錄");
+        lblFaceDTitle1_2.Text = PageLangs.Get("eform048_AD_Score", "加扣考績總分");
 
         lblCoCode.XDataBind = lblCoCode.GetBPMBindingString(masterTable);
         lblObj_year.XDataBind = lblObj_year.GetBPMBindingString(masterTable);
