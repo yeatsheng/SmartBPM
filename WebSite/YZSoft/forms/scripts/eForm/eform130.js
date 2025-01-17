@@ -487,13 +487,13 @@ function ProcessQuitScript() {
     }
     else {
         if ($("#ddlClassType").find('select option:selected').val() == '1') {
-            let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
-            let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
+            let OneYear = addMonths($("#lblEClassDate span")[0].innerText, 12);
+            let ThreeYears = addMonths($("#lblEClassDate span")[0].innerText, 36);
             let languageState = false;
             if (validateMsg['Pay100PValue'].includes("扣回")) {//中文語系
                 languageState = true;
             }          
-            $("#txtQuitScript textarea")[0].value = formatDate(ThreeMonth, languageState) + validateMsg['Pay100PValue'] + "\r\n" + formatDate(SixMonth, languageState) + validateMsg['Pay50PValue'];
+            $("#txtQuitScript textarea")[0].value = formatDate(OneYear, languageState) + validateMsg['Pay100PValue'] + "\r\n" + formatDate(ThreeYears, languageState) + validateMsg['Pay50PValue'];
         }
         else {
             $("#txtQuitScript textarea")[0].value = "";

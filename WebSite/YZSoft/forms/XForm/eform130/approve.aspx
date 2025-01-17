@@ -54,8 +54,8 @@
         lblDeferNote1.InnerText = PageLangs.Get("eform130_DeferNote1", "1.此表單適用於專案類集體受訓申請用，由部門窗口或人資承辦人統一發起。");
         lblDeferNote2.InnerText = PageLangs.Get("eform130_DeferNote2", "2.外訓分攤費用登錄至個人年度教育訓練累計補助金額。");
         lblDeferNote3.InnerText = PageLangs.Get("eform130_DeferNote3", "3.依據教育訓練程序書之規定： ");
-        lblDeferNote3_1.InnerText = PageLangs.Get("eform130_DeferNote3_1", "(1)受訓後三個月內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用。");
-        lblDeferNote3_2.InnerText = PageLangs.Get("eform130_DeferNote3_2", "(2)受訓後半年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用之二分之一。");
+        lblDeferNote3_1.InnerText = PageLangs.Get("eform130_DeferNote3_1", "(1)受訓後一年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用。");
+        lblDeferNote3_2.InnerText = PageLangs.Get("eform130_DeferNote3_2", "(2)受訓後三年內自動離職者，無條件賠償訓練期間所有公司補助之訓練費用之二分之一。");
         lblDeferNote4.InnerText = PageLangs.Get("eform130_DeferNote4", "4.得依訓練總時數核定給予學習護照學分。");
         lblDeferNote5.InnerText = PageLangs.Get("eform130_DeferNote5", "5.得視需要另行簽訂【工作契約】。");
 
@@ -125,7 +125,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform130.min.js?20141204"></script>
+    <script src="../../scripts/eForm/eform130.min.js?20150117"></script>
 </head>
 <body>
     <form runat="server">
