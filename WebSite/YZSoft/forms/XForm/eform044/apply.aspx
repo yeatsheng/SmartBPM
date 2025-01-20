@@ -57,8 +57,8 @@
         atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
 
 
-        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("DocNo", "員工編號"), Width = 80 });
-        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名"), Width = 80 });
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("CustomerComplaintQuery_EMPNO", "員工編號"), Width = 80 });
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("ChineseName", "中文姓名"), Width = 80 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 70 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 170 });
 
@@ -198,7 +198,7 @@
                             <aspxform:XTextBox ID="txtBackEmpName" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm044_BackEmpno", "員工編號")%>
+                            <%=PageLangs.Get("CustomerComplaintQuery_EMPNO", "員工編號")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtBackEmpno" runat="server" CssClass="w-100"  ReadOnly="true" ></aspxform:XTextBox>
@@ -207,13 +207,13 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_DutyScript", "職稱")%>
+                            <%=PageLangs.Get("EForm_ApplyInfo_DutyScript", "職稱")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtLeaveDutyScript" runat="server" CssClass="w-100" ReadOnly="true" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">	
-                            <%=PageLangs.Get("EForm044_DClass", "職等")%>
+                            <%=PageLangs.Get("EForm_ApplyInfo_Dclass", "職等")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtLeaveDClass" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
@@ -221,7 +221,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_HireDate", "到職日期")%>
+                            <%=PageLangs.Get("EForm_ApplyInfo_HireDate", "到職日期")%>
                         </div>
                         <div class="col-4 ContentB">
                             <aspxform:XTextBox ID="txtHireDate" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
@@ -243,12 +243,12 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_Description", "留職其他事項")%>
+                            <%=PageLangs.Get("EForm044_matters", "留職其他事項")%>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="row ">
                                 <div class="col-12 tr-box">
-                                    <%=PageLangs.Get("EForm044_Description", "(1)帳號保留：")%>
+                                    <%=PageLangs.Get("EForm044_AccountReserved1", "(1)帳號保留：")%>
                             <aspxform:XTextBox ID="XTextBox2" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblAccountReserved" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                 <asp:ListItem Value="0" id="rblAccountReserved_1" type="radio" name="AccountReservedOptions" Text="否"></asp:ListItem>
@@ -257,7 +257,7 @@
                                 </div>
 
                             <div class="col-12 tr-box">
-                                <%=PageLangs.Get("EForm044_Description", "(1)特休保留：")%>
+                                <%=PageLangs.Get("EForm044_LeavesReserved1", "(1)特休保留：")%>
                             <aspxform:XTextBox ID="XTextBox1" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <aspxform:XRadioButtonList ID="rblLeavesReserved" runat="server" RepeatDirection="Horizontal" Enabled="false">
                                 <asp:ListItem Value="0" id="rblLeavesReserved_1" type="radio" name="LeavesReservedOptions" Text="否"></asp:ListItem>
@@ -274,7 +274,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm044_TripDate", "復職日期")%>
+                            <%=PageLangs.Get("EForm044_reinstatement", "復職日期")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDateTimePicker ID="dtpBackDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
@@ -284,7 +284,7 @@
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
                                 <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm044_Dept", "復職公司別")%>
+                                <%=PageLangs.Get("EForm044_company", "復職公司別")%>
                             </div>
                             <div class="col-5 ContentB d-flex align-items-center">
                                 <cc1:AutoComplete ID="atcEmpCocode" runat="server" ValueField="cocode" TextField="coabbv" SearchField="cocode">
@@ -318,7 +318,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">	
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm044_JobType", "復職職務類別")%>
+                            <%=PageLangs.Get("EForm044_BackDutyType", "復職職務類別")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
                             <aspxform:XDropDownList ID="ddlBackDutyType" runat="server">
@@ -336,7 +336,7 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_VisitCompany", "復職職稱")%>
+                            <%=PageLangs.Get("EForm044_BackDutyName", "復職職稱")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
 <%--<aspxform:XDropDownList ID="ddlBackDutyNo" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>--%>
@@ -344,7 +344,7 @@
                             <aspxform:XTextBox ID="hidBackDutyName" runat="server" HiddenInput="true" ></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm044_VisitCustomer", "復職職等")%>
+                            <%=PageLangs.Get("EForm044_BackDClassName", "復職職等")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XDropDownList ID="ddlBackDClassName" runat="server" DataTextField="NEWTYPE" DataValueField="DUTYNO"></aspxform:XDropDownList>
@@ -354,7 +354,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm044_Area", "準備電腦")%>
+                            <%=PageLangs.Get("EForm044_PrepareComputer", "準備電腦")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <%--<aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
