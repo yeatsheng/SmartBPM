@@ -349,6 +349,14 @@ function FormIDValueChange(val, e, target) {
             if (!IsNullOrEmpty(resultData['Table1'][0]['ClassName'])) {
                 $("#lblClassName span")[0].innerText = resultData['Table1'][0]['ClassName'].toString();
             }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['SClassDate'])) {
+                var SClassDate = new Date(resultData['Table1'][0]['SClassDate'].toString());
+                $("#dtpSClassDate input").val(formatInputDate(SClassDate));
+            }
+            if (!IsNullOrEmpty(resultData['Table1'][0]['EClassDate'])) {
+                var EClassDate = new Date(resultData['Table1'][0]['EClassDate'].toString());
+                $("#dtpEClassDate input").val(formatInputDate(EClassDate));
+            }
             if (!IsNullOrEmpty(resultData['Table1'][0]['TotalEmpno'])) {
                 $("#hidTotalEmpno input").val(resultData['Table1'][0]['TotalEmpno'].toString());
                 $("#lblTempTotalEmpno span")[0].innerText = resultData['Table1'][0]['TotalEmpno'].toString() + " " + validateMsg['NumberOfPeopleValue'];
