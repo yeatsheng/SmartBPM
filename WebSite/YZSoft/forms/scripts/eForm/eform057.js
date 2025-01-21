@@ -116,12 +116,18 @@ function GetGradeByScore(score) {
     return grade;
 }
 function fixedNumber(value) {
-    if (!/^\d+[.]?[1-9]?$/.test(value)) {
-        value = /\d+[.]?[1-9]?/.exec(value);
+    if (value.trim() === '') {
+        return value;
     }
+
+    if (!/^\d+[.]?[0-9]?$/.test(value)) {
+        value = /\d+[.]?[0-9]?/.exec(value);
+    }
+
     if (value > 100) {
         value = '100';
     }
+
     return value;
 }
 function checkScore(trigger) {
