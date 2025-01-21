@@ -264,14 +264,14 @@
             {
                 if (rank == surank)
                 {
-                    showRemark.Visible = false;
-                    inputRemark.Attributes["value"] = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
-                }
-                else
-                {
-                    inputRemark.Visible = false;
+                    showRemark.Visible = true;
                     showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
                 }
+                //else
+                //{
+                //    inputRemark.Visible = false;
+                //    showRemark.InnerHtml = remark.IndexOf("-") > -1 ? remark.Split('-')[1] : remark;
+                //}
             }
             else
             {
