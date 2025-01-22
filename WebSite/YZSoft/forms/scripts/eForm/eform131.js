@@ -333,12 +333,14 @@ function FormIDValueChange(val, e, target) {
         if (resultData['Table1'].length > 0) {
             //訓練屬性
             if (!IsNullOrEmpty(resultData['Table1'][0]['ClassAttribute'])) {
-                $("#hidClassAttribute input").val(resultData['Table1'][0]['ClassAttribute'].toString());
-            }
-            
-            $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute1Value'];
-            if (resultData['Table1'][0]['ClassAttribute'].toString() == "1") {
-                $("#lblClassAttribute span")[0].innerText=validateMsg['ClassAttribute2Value'];
+                if (resultData['Table1'][0]['ClassAttribute'].toString() == "0" || resultData['Table1'][0]['ClassAttribute'].toString() == validateMsg['ClassAttribute1Value']) {
+                    $("#hidClassAttribute input").val('0');
+                    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
+                }
+                else {
+                    $("#hidClassAttribute input").val('1');
+                    $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute2Value'];
+                } 
             }
             if (!IsNullOrEmpty(resultData['Table1'][0]['ClassType'])) {
                 $("#hidClassType input").val(resultData['Table1'][0]['ClassType'].toString());
