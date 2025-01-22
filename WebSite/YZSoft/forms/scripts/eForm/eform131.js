@@ -287,10 +287,10 @@ function ApproveShowUI() {
     if (bpStation == 'Finish') { 
         $("#QuitScriptStar").removeClass('d-none');
         if ($("#hidClassType input").val() == '1') {//一般短期外訓
-            let ThreeMonth = addMonths($("#lblEClassDate span")[0].innerText, 3);
-            let SixMonth = addMonths($("#lblEClassDate span")[0].innerText, 6);
-            $("#dtpBackDateFirst input").val(formatInputDate(ThreeMonth));
-            $("#dtpBackDateSecond input").val(formatInputDate(SixMonth));
+            let OneYear = addMonths($("#lblEClassDate span")[0].innerText, 12);
+            let ThreeYears = addMonths($("#lblEClassDate span")[0].innerText, 36);
+            $("#dtpBackDateFirst input").val(formatInputDate(OneYear));
+            $("#dtpBackDateSecond input").val(formatInputDate(ThreeYears));
             $("#txtBackPercentageFirst input").val('100');
             $("#txtBackPercentageSecond input").val('50');
         }
