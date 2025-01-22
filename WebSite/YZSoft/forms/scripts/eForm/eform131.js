@@ -333,7 +333,7 @@ function FormIDValueChange(val, e, target) {
         if (resultData['Table1'].length > 0) {
             //訓練屬性
             if (!IsNullOrEmpty(resultData['Table1'][0]['ClassAttribute'])) {
-                if (resultData['Table1'][0]['ClassAttribute'].toString() == "0" || resultData['Table1'][0]['ClassAttribute'].toString() == validateMsg['ClassAttribute1Value']) {
+                if (resultData['Table1'][0]['ClassAttribute'].toString() == "0" || resultData['Table1'][0]['ClassAttribute'].toString() == '內訓') {
                     $("#hidClassAttribute input").val('0');
                     $("#lblClassAttribute span")[0].innerText = validateMsg['ClassAttribute1Value'];
                 }
