@@ -72,7 +72,11 @@ function DoTransaction(data) {
         TOPCO.setFormValue('FRM044', 'IsEligibleEmp', 'N');
     }
 
-
+    var titleFolio = valueText["titleFolioText"];
+    var BackDeptName = frm044['BackDeptName'];
+    var BackEmpName = frm044['BackEmpName'];
+    var newtitle = titleFolio + "（" + BackDeptName + "-" + BackEmpName + "）";
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', newtitle);
 
     setValue();
     return true;

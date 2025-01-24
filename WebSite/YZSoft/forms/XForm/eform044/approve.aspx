@@ -388,6 +388,9 @@
                 
             };
 
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "留職停薪復職申請表")%>',
+            };
 
         </script>
 

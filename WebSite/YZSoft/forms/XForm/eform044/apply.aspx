@@ -148,7 +148,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20241231024"></script>
+    <script src="../../scripts/eForm/eform044.js?20250124001"></script>
 <style>
 
 .disabled {
@@ -178,7 +178,7 @@
                             <div class="row ContentB">  
                                 <div class="col-12">
                                     <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="empno,empnamec,FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="Folio" TextField="Folio" SearchField="empno,empnamec,FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
                                 </div>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -442,6 +442,9 @@
             ddlBackDutyNoValue: '<%= PageLangs.Get("eform044_ddlBackDutyNoValue","請選擇復職職稱") %>',
 
             };
+        valueText = {
+            titleFolioText: '<%= PageLangs.Get("eform094_titleFolioText", "留職停薪復職申請表")%>',
+        };
 
         document.addEventListener('DOMContentLoaded', function () {
             // 定義數字到中文職等的對應關係
