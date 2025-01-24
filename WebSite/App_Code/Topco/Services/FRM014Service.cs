@@ -89,7 +89,7 @@ public class FRM014Service
     public DataTable GetOD(string cocode, string empno)
     {
         string sql = "";
-        if (cocode == "H")
+        if (cocode == "H" || cocode == "H01")
         {
             string HR_Assist = _procSrv.GetBPRoleUser(cocode, "HR_Assist2");
             string H_HRAssist = _procSrv.GetBPRoleUser("H", "HR_Assist2");
