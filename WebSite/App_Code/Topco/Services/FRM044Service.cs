@@ -385,7 +385,8 @@ and ducode='O' and isactive='1'
     }
     public DataTable GetForm042Service(string empno, string cocode)
     {
-        return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042" });
+        //return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042" });
+        return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042", "026" });
     }
     public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
     {
