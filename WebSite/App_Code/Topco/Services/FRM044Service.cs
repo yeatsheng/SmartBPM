@@ -594,6 +594,7 @@ FROM (
       AND (applyempno = @Empno OR applyempno IN ({0})) 
       AND status = 'FILED' 
       AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
 
     UNION 
 
@@ -622,6 +623,7 @@ FROM (
       AND status = 'FILED' 
       AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
       AND applyempno NOT IN ({0})
+AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
 
     UNION 
 
