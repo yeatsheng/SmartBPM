@@ -28,6 +28,7 @@ public class eForm044 : YZServiceHandler
     private readonly IBPMClientService _bpmClientSrv;
     private readonly ILogService _logSrv;
     private readonly FRM044Service _frmSrv;
+    private readonly IMsgService _msgSrv;
 
     public eForm044()
     {
@@ -37,6 +38,7 @@ public class eForm044 : YZServiceHandler
         _bpmClientSrv = new BPMClientService();
         _logSrv = new LogService();
         _frmSrv = new FRM044Service(_dbSrv);
+        _msgSrv = new MsgService();
     }
     public object DoTransaction(HttpContext context)
     {
@@ -292,4 +294,177 @@ public class eForm044 : YZServiceHandler
     //}
 
 
+
+    private object SendRemindEmail(HttpContext context)
+    {
+        var formData = GetFormData<Form044Data>();
+        //var mailContent = GetEmailContent_044(formData);
+        var mailContent = GetReminderBody(formData);
+        var receiver = _frmSrv.GetReminderReceiver(formData);
+        //var receiver1 = _frmSrv.GetReceiver(formData);
+        //var receiver = "03273";
+
+        
+
+        try
+        {
+            return new ResultData
+            {
+                success = _msgSrv.Send(new MessageModel
+                {
+                    CoCode = formData.APP_EFORM_COMMON.Cocode,
+                    ExtKey = formData.APP_EFORM_COMMON.FormInstID,
+                    MsgFormat = BodyFormat.Html,
+                    XUser = YZAuthHelper.LoginUserAccount,
+                    XDateTime = DateTime.Now,
+                    SUser = YZAuthHelper.LoginUserAccount,
+                    MsgStatus = RemindMessageStatus.Active,
+                    MsgType = RemindType.EMail,
+                    Category = "eForm044Reminder",
+                    ExecDate = DateTime.Now,
+                    Receiver = string.Join(";", receiver),
+                    Subject = string.Format("【通知】({0}){1}留職停薪人員即將復職 復職部門：{2} 復職日期：{3}", formData.FRM044.BackEmpno,formData.FRM044.BackEmpName, formData.FRM044.BackDeptName, formData.FRM044.BackDate),
+                    Body = mailContent.ToString()
+                })
+            };
+        }
+        catch (Exception ex)
+        {
+            _logSrv.Log(LogLevel.Information, ex, string.Format("發起留職停薪復職通知失敗：{0} {1}",
+               formData.APP_EFORM_COMMON.FormInstID, formData.APP_EFORM_COMMON.ApplyEmpNo));
+
+            return new Result { success = false };
+        }
+    }
+    /// <summary>
+    /// 取得通知郵件內文
+    /// </summary>
+    /// <returns>通知郵件內文</returns>
+    private StringBuilder GetReminderBody(Form044Data formData)
+    {
+        //string body = string.Empty;
+        StringBuilder sbBody = new StringBuilder();
+
+        sbBody.Append("本郵件為電子表單系統自動通知，請勿回覆，謝謝<br /><br />")
+                       .Append("長官您好<br /><br />")
+                       .Append("通知您以下訊息：<br /><br />")
+                       .Append("留職停薪人員即將復職，請協助相關作業權限設定事宜及準備電腦，謝謝！<br /><br />")
+                       .Append(string.Format("復職日期：{0}<br />",formData.FRM044.BackDate))
+                       .Append(string.Format("復職公司別：({0}) {1}<br />" , formData.FRM044.CocodeName ,formData.FRM044.EmpCocode))
+                       .Append(string.Format("姓名：({0}) {1}<br />", formData.FRM044.BackEmpno, formData.FRM044.BackEmpName))
+                       .Append(string.Format("職位：{0}<br />", formData.FRM044.BackDutyName))
+                       .Append(string.Format("復職部門：({0}) {1}<br />" , formData.FRM044.BackDeptno, formData.FRM044.BackDeptName))
+                       .Append(string.Format("是否準備電腦：{0}<br /><br />",formData.FRM044.PrepareComputer.Equals("0") ? "否" : "是"))
+                       .Append("Best Regards<br />")
+                       .Append("Information Management Div<br />")
+                       .Append("TOPCO SCIENTIFIC Co., LTD");
+
+        //body = sbBody.ToString();
+
+        return sbBody;
+    }
+
+
+    private StringBuilder GetEmailContent_044(Form044Data formData)
+    {
+        StringBuilder _sb = new StringBuilder();
+
+        _sb.Append("您好，<br/> 以下是留職停薪人員資訊內容：");
+        _sb.Append("<table width=\"500\" height=\"150\" border=\"1\" bordercolor=\"#666666\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:12px\">");
+        _sb.Append("<tr width=\"115\">");
+        //申請人員
+        _sb.Append("<td width=\"120\" bgcolor=\"#F1F1F1\">申請人員</td>");
+        _sb.Append("<td width=\"125\">" + formData.APP_EFORM_COMMON.ApplyEmpName + "</td>");
+        //申請單號
+        _sb.Append("<td width=\"120\" bgcolor=\"#F1F1F1\">申請單號</td>");
+        _sb.Append("<td width=\"125\">" + formData.APP_EFORM_COMMON.FormInstID + "</td>");
+        _sb.Append("</tr>");
+
+        _sb.Append("<tr>");
+        //申請單位
+        _sb.Append("<td bgcolor=\"#F1F1F1\">申請單位</td>");
+        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDeptName + "</td>");
+        //申請日期
+        _sb.Append("<td bgcolor=\"#F1F1F1\">申請日期</td>");
+        _sb.Append("<td>" + formData.APP_EFORM_COMMON.ApplyDate.FormatString() + "</td>");
+        _sb.Append("</tr>");
+
+        //_sb.Append("<tr>");
+        ////異動人員
+        //_sb.Append("<td bgcolor=\"#F1F1F1\">異動人員</td>");
+        //_sb.Append("<td colspan=\"3\">" + formData.FRM044.ChangeEmpName + "</td>");
+        //_sb.Append("</tr>");
+
+        //_sb.Append("<tr>");
+        ////異動說明(原因)
+        //_sb.Append("<td bgcolor=\"#F1F1F1\">異動說明(原因)</td>");
+        //_sb.Append("<td colspan=\"3\">" + formData.FRM044.ChangeReason + "</td>");
+        //_sb.Append("</tr>");
+
+        //_sb.Append("<tr>");
+        ////異動生效日
+        //_sb.Append("<td bgcolor=\"#F1F1F1\">異動生效日</td>");
+        //_sb.Append("<td colspan=\"3\">" + formData.FRM044.EffectDate.FormatString() + "</td>");
+        //_sb.Append("</tr>");
+
+
+        //_sb.Append("</table>");
+
+        //_sb.Append("<br />");
+
+        //_sb.Append("<table width=\"500\" height=\"210\" border=\"1\" bordercolor=\"#666666\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-size:12px\">");
+        ////異動資訊Title
+        //_sb.Append("<tr>");
+        //_sb.Append("<td width=\"120\" bgcolor=\"#F1F1F1\">&nbsp;</td>");
+        //_sb.AppendFormat("<td width=\"190\" bgcolor=\"#F1F1F1\" style=\"text-align: center;\">異動前</td>");
+        //_sb.AppendFormat("<td width=\"190\" bgcolor=\"#F1F1F1\" style=\"text-align: center;\">異動後</td>");
+        //_sb.Append("</tr>");
+
+
+
+        ////上層主管
+        //_sb.Append("<tr>");
+        //_sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">上層主管</td>");
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", formData.FRM049.OutLeaderEmpName);
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", formData.FRM049.NewLeaderEmpName);
+        //_sb.Append("</tr>");
+
+        ////職稱
+        //_sb.Append("<tr>");
+        //_sb.AppendFormat("<td width=\"120\" bgcolor=\"#F1F1F1\">職稱</td>");
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", formData.FRM049.OutDutyScript);
+        //_sb.AppendFormat("<td width=\"190\" >{0}</td>", formData.FRM049.NewDutyScript);
+        //_sb.Append("</tr>");
+
+
+
+
+        //_sb.Append("<tr>");
+        ////注意事項
+        //_sb.Append("<td height=\"39\" bgcolor=\"#F1F1F1\">注意事項</td>");
+        //_sb.Append("<td colspan=\"3\">");
+
+        ////是否薪資異動(
+        //_sb.Append("是否薪資異動(");
+        //_sb.Append(formData.FRM044.IsPayrollChanged == true ? "是" : "否");
+        //_sb.Append(")<br/>");
+        ////是否屬海外長期派駐(
+        //_sb.Append("是否屬海外長期派駐(");
+        //_sb.Append(formData.FRM044.IsLongTermOversea == true ? "是" : "否");
+        //_sb.Append(")<br/>");
+        //_sb.Append("</td>");
+        //_sb.Append("</tr>");
+
+        _sb.Append("</table>");
+
+        return _sb;
+    }
+
+
+}
+
+class ResultData
+{
+    public bool success { get; set; }
+    public string msg { get; set; }
 }

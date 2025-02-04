@@ -594,7 +594,7 @@ FROM (
       AND (applyempno = @Empno OR applyempno IN ({0})) 
       AND status = 'FILED' 
       AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
+--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
 
     UNION 
 
@@ -623,7 +623,7 @@ AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排
       AND status = 'FILED' 
       AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
       AND applyempno NOT IN ({0})
-AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
+--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
 
     UNION 
 
@@ -1204,35 +1204,104 @@ ORDER BY t1.empno
     }
 
     /// <summary>
-    /// 取得班別行事曆資料
+    /// 取得Mail收件者的資訊
     /// </summary>
-    /// <param name="Cocode">公司別</param>
-    /// <param name="Empno">工號</param>
-    /// <param name="Date">日期(格式:yyyyMMdd)</param>
-    //private Topco_HR_WorkSchedule_Info GetWorkSchedule(string Cocode, string Empno, string Date)
-    //{
-    //    try
-    //    {
-    //        Topco_HR_Method hrMethod;
-    //        Topco_HR_WorkSchedule_Info info;
-    //        string date;
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetReceiver(Form044Data formData)
+    {
+        var receiver = "";
+        //預設值，將發起表單的主管(DestinationUserA)加至通知人員名單內
+        receiver = formData.FRM044.BackEmpno;
+        //取得FRM026_R2設定，取值規則(系統時間皆於設定起迄區間內，職等設定介於最大及最小區間中，並於歸檔時，所設定的人員)
 
-    //        //hrMethod1 = new Topco_HR_Method(AppSetting.UMDBServer, DBHelper.GetUMDBConnString(Cocode));
-    //        hrMethod = new Topco_HR_Method(Cocode,Empno);
-            
-    //        date = Date.Replace("/", "");
 
-    //        if (!hrMethod.Get_WorkScheduleInfo(Cocode, Empno, date, out info))
-    //        {
-    //            //throw new Exception(PageLangs.GetText("EForm004_alert31", "取得班別行事曆資料失敗"));
-    //        }
 
-    //        return info;
-    //    }
-    //    catch (Exception EX)
-    //    {
-    //        throw new Exception(EX.Message);
-    //    }
-    //}
+        //// 預設：異動前公司別的薪資主管 + 異動後公司別的薪資主管
+        //receiver = _procSrv.GetBPRoleUser(formData.FRM044.CoCode, "Salary_Admin") + ";" +
+        //           _procSrv.GetBPRoleUser(formData.FRM044.CoCode, "Salary_Admin");
+
+        //隱藏
+        //// 條件：異動前公司別或異動後公司別為 A，且異動前職等或異動後職等 < 7
+        //bool isCocodeA = formData.FRM049.OutCocode.Equals("A") || formData.FRM049.NewCocode.Equals("A");
+        //bool isDClassLessThan7 = Convert.ToInt32(formData.FRM049.OutDClass) < 7 || Convert.ToInt32(formData.FRM049.NewDClass) < 7;
+
+        //if (isCocodeA && isDClassLessThan7)
+        //{
+        //    receiver = _procSrv.GetBPRoleUser(formData.FRM049.OutCocode, "Salary") + ";" +
+        //               _procSrv.GetBPRoleUser(formData.FRM049.NewCocode, "Salary");
+        //}
+
+        return receiver;
+    }
+
+
+
+    /// <summary>
+    /// 取得Mail收件者的資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetReminderReceiver(Form044Data formData)
+    {
+        List<string> receiverList = new List<string>();
+
+        //預設值，將發起表單的主管加至通知人員名單內
+        if (!string.IsNullOrEmpty(formData.APP_EFORM_COMMON.ApplyEmpNo))
+        {
+            receiverList.Add(formData.APP_EFORM_COMMON.ApplyEmpNo);
+        }
+
+        // 檢查 DestinationUserA 是否為 null，避免 NullReferenceException
+        if (formData.FRM044.DestinationUserA != null)
+        {
+            //receiverList = formData.FRM044.DestinationUserA
+            //    .Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+            //    .ToList();
+        }
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            var sql = @"SELECT bproleid, empno FROM TOPCO_EFORM.dbo.frm026_r2
+                    WHERE cocode = @cocode 
+                    AND CONVERT(nvarchar(10), GETDATE(), 112) 
+                        BETWEEN CONVERT(nvarchar(10), startdate, 112) 
+                        AND CONVERT(nvarchar(10), stopdate, 112) 
+                    AND @dclass BETWEEN dclass1 AND dclass2
+AND actiontype='FINISH'
+";
+
+            var sqlParams = new
+            {
+                cocode = formData.FRM044.CoCode,
+                dclass = formData.FRM044.BackDClass
+            };
+
+            var results = ee.Query<dynamic>(sql, sqlParams);
+
+            foreach (var row in results)
+            {
+                // 取得 BPRoleUser，並確認是否已經在通知名單中
+                if (row.bproleid != null)
+                {
+                    string tmpBPRoleID = _procSrv.GetBPRoleUser(formData.FRM044.CoCode, row.bproleid.ToString());
+                    if (!receiverList.Contains(tmpBPRoleID))
+                    {
+                        receiverList.Add(tmpBPRoleID);
+                    }
+                }
+
+                // 直接判斷 empno 是否已在清單內
+                if (row.empno != null && !receiverList.Contains(row.empno.ToString()))
+                {
+                    receiverList.Add(row.empno.ToString());
+                }
+            }
+        }
+
+        return string.Join(";", receiverList);
+    }
+
+
 
 }

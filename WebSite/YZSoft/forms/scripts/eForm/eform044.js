@@ -590,5 +590,26 @@ function rangeDateChange(val1, e, target) {
 
     return false;
 }
+function sendHR() {
+    debugger;
+    var tid = $("#hfDataTid").val();
 
+    if (tid != "" && tid != undefined) {
+        var pid = $("#hfDataPid").val();
+        param = "&pid=" + pid + "&tid=" + tid;
+
+        $.ajax({
+            type: 'Get',
+            url: '../../Handlers/eForm044.ashx?method=SendRemindEmail' + param,
+            async: false,
+            success: function (result) {
+                var data = JSON.parse(result);
+
+                return data.success;
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+            }
+        });
+    }
+}
 

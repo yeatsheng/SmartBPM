@@ -28,8 +28,9 @@ public class FRM044
     public string IsEligibleEmp { get; set; }
     public string DestinationUserA { get; set; }
     public string XUserA { get; set; }
-
-
+    public string EmpCocode { get; set; }
+    public string CocodeName { get; set; }
+    
     public string AreaId { get; set; }
     public string FormUrl { get; set; }
     public string AttachList { get; set; }
