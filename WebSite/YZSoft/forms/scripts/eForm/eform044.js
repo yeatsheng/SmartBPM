@@ -350,9 +350,13 @@ function atcAttachListOnChange(e, row, text) {
     $('#hidLeaveFormInstID input').val(SELECTVALUE);
 
 /*    $('#hidAuditCoCode input').val(row.COCODE);//給復職職稱使用*/
-    // 申請留停期間格式轉換
-    var formattedSLEAVEDATE = SLEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
-    var formattedELEAVEDATE = ELEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
+    // 申請留停期間格式轉換，replace 之前先確認 SLEAVEDATE 和 ELEAVEDATE 是否為 NULL 或 undefined
+    var formattedSLEAVEDATE = SLEAVEDATE ? SLEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "") : "";
+    var formattedELEAVEDATE = ELEAVEDATE ? ELEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "") : "";
+
+
+    //var formattedSLEAVEDATE = SLEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
+    //var formattedELEAVEDATE = ELEAVEDATE.replace(/-/g, "/").replace("T00:00:00", "");
     // 組合為起迄日期期間
     var DatePeriod = formattedSLEAVEDATE + " ~ " + formattedELEAVEDATE;
     
@@ -414,21 +418,35 @@ function atcAttachListOnChange(e, row, text) {
 
 
     //組合復職部門
-    var BackDeptno = "(" + LEAVEDEPTNO + ")" + LEAVEDEPTNAME
+    var BackDeptno = "(" + (LEAVEDEPTNO || "") + ")" + (LEAVEDEPTNAME || "");
     $('#atcBackDeptno_txt_Text').val(BackDeptno);
-    //$('#atcBackDeptno_txt_Value').val(BackDeptno);
-    //$('#atcBackDeptno input').val(BackDeptno);//塞到atc，但這樣的寫法會讓BackDeptno儲存中文值
-    $('#atcBackDeptno_xtxt_Value input').val(LEAVEDEPTNO);
-    $('#hidBackDeptName input').val(LEAVEDEPTNAME);
-    $('#hidBackDeptno input').val(LEAVEDEPTNO);
+
+    $('#atcBackDeptno_xtxt_Value input').val(LEAVEDEPTNO || "");
+    $('#hidBackDeptName input').val(LEAVEDEPTNAME || "");
+    $('#hidBackDeptno input').val(LEAVEDEPTNO || "");
+
+
+    //var BackDeptno = "(" + LEAVEDEPTNO + ")" + LEAVEDEPTNAME
+    //$('#atcBackDeptno_txt_Text').val(BackDeptno);
+    ////$('#atcBackDeptno_txt_Value').val(BackDeptno);
+    ////$('#atcBackDeptno input').val(BackDeptno);//塞到atc，但這樣的寫法會讓BackDeptno儲存中文值
+    //$('#atcBackDeptno_xtxt_Value input').val(LEAVEDEPTNO);
+    //$('#hidBackDeptName input').val(LEAVEDEPTNAME);
+    //$('#hidBackDeptno input').val(LEAVEDEPTNO);
 
     var resultData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetCOABBV&COCODE=' + COCODE);
     $('#atcEmpCocode_xtxt_Value input').val(resultData.COCODE);
     $('#atcEmpCocode_txt_Text').val(resultData.COABBV);
 
+
     //復職職務類別 使用LEAVEDUTYNO去dcd004$master取得duty_type
-    var resultDutyTypeData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyType&COCODE=' + COCODE + '&DUTYNO=' + LEAVEDUTYNO); 
-    if (resultDutyTypeData.success && resultDutyTypeData.data && resultDutyTypeData.data.length > 0) {
+    var dutyNo = LEAVEDUTYNO || "00";  // 如果 LEAVEDUTYNO 為 NULL 或 undefined，則設置為空字符串
+    var resultDutyTypeData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyType&COCODE=' + COCODE + '&DUTYNO=' + dutyNo);
+
+    //var resultDutyTypeData = TOPCO.ajax('../../Handlers/eForm044.ashx?method=GetBackDutyType&COCODE=' + COCODE + '&DUTYNO=' + LEAVEDUTYNO); 
+    //if (resultDutyTypeData.success && resultDutyTypeData.data && resultDutyTypeData.data.length > 0)
+    if (resultDutyTypeData && resultDutyTypeData.success && resultDutyTypeData.data && resultDutyTypeData.data.length > 0)
+    {
         var dutyType = resultDutyTypeData.data[0].DUTY_TYPE; // 提取 DDTY_TYPE 的值
         //var ddlBackDutyType = document.getElementById('ext-element-38');
         var $ddlBackDutyType = $('#ext-element-36'); //element-34

@@ -474,14 +474,13 @@ and ducode='O' and isactive='1'
                 SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, 
                        applyempname AS empnamec, folio, cocode, QuitScript, Account_Reserved, 
                        Leaves_Reserved, SstopDate, EstopDate, hiredate, Dclass, 
-                       Title AS LeaveDutyScript, NULL AS LeaveDeptno, NULL AS LeaveDeptName, NULL AS LeaveDutyNo 
+                       Title AS LeaveDutyScript, ApplyDeptno AS LeaveDeptno, ApplyDeptName AS LeaveDeptName, NULL AS LeaveDutyNo 
                 FROM TOPCO_EFORM.dbo.frm026 
                 WHERE cocode = @Cocode
                 AND applyempno IN ({0}) 
                 AND quittype = '3' 
                 AND status = 'FILED' 
                 AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-                AND applyempno NOT IN ({0})
                 AND cocode + '_' + forminstid NOT IN ({2})
 
             ) t1 
