@@ -195,44 +195,21 @@ public class eForm049 : YZServiceHandler
         var Empno = yz.GetString("EmpNo");
         var RespData = new RespData();
 
-        var UserInfo_dt = _frmSrv.BindEmployee(Cocode, Empno);
-
-        // 如果查不到員工資料，返回錯誤
-        if (UserInfo_dt == null || UserInfo_dt.Rows.Count == 0)
-        {
-            return new RespData { success = false };
-        }
-
-        // 取得安全的字串
-        string cocode = GetSafeString(UserInfo_dt.Rows[0]["COCODE"]);
-        string deptno = GetSafeString(UserInfo_dt.Rows[0]["DEPTNO"]);
-        string deptabbv = GetSafeString(UserInfo_dt.Rows[0]["DEPTABBV"]);
-        string duty = GetSafeString(UserInfo_dt.Rows[0]["DutyScript"]);
-        string dclass = GetSafeString(UserInfo_dt.Rows[0]["DCLASS"]);
-
-        string leaderCode = GetSafeString(UserInfo_dt.Rows[0]["LEADER"]);
-        string leadername = !string.IsNullOrEmpty(leaderCode)
-            ? _frmSrv.GetEmpName(cocode, leaderCode)
-            : string.Empty;
-
-        // 處理 Job_Type 的轉換
-        int jobTypeInt = 0;
-        int.TryParse(GetSafeString(UserInfo_dt.Rows[0]["Job_Type"]), out jobTypeInt);
-        string jobtypename = PageLangs.Get("eform049_JOBTYPE" + jobTypeInt, _frmSrv.GetJobTypeNamec(jobTypeInt));
-
+        var UserInfo_dt = _frmSrv.BindEmployee(Cocode,Empno);
         return new RespData
         {
             success = true,
-            cocode = cocode,
-            coabbv = _frmSrv.GetCocodeDataTable(cocode).Rows[0]["COABBV"].ToString(),
-            deptno = deptno,
-            deptabbv = deptabbv,
-            duty = duty,
-            dclass = dclass,
-            leader = leaderCode,
-            leadername = leadername,
-            jobtype = jobTypeInt.ToString(),
-            jobtypename = jobtypename
+            cocode = UserInfo_dt.Rows[0]["COCODE"].ToString(),
+            coabbv = _frmSrv.GetCocodeDataTable(UserInfo_dt.Rows[0]["COCODE"].ToString()).Rows[0]["COABBV"].ToString(),
+            deptno = UserInfo_dt.Rows[0]["DEPTNO"].ToString(),
+            deptabbv = UserInfo_dt.Rows[0]["DEPTABBV"].ToString(),
+            duty = UserInfo_dt.Rows[0]["DutyScript"].ToString(),
+            dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
+            //dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
+            leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
+            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",         
+            jobtype = GetSafeString(UserInfo_dt.Rows[0]["Job_Type"].ToString()),
+            jobtypename = PageLangs.Get("eform049_JOBTYPE" + GetSafeString(UserInfo_dt.Rows[0]["Job_Type"].ToString()), _frmSrv.GetJobTypeNamec(Convert.ToInt32(GetSafeInt(UserInfo_dt.Rows[0]["Job_Type"].ToString()))))
         };
     }
 
@@ -243,6 +220,18 @@ public class eForm049 : YZServiceHandler
             return string.Empty;
         return value.ToString();
     }
+    private int GetSafeInt(string value)
+    {
+        int result = 0;
+        if (string.IsNullOrEmpty(value))
+            return result;
+
+        bool isValid = int.TryParse(value, out result);
+        if (!isValid)
+            return 0; // 無法轉換時回傳預設值
+        return result;
+    }
+
     public object GetLeader(HttpContext context)
     {
         var yz = new YZRequest(context);
