@@ -207,29 +207,10 @@ public class eForm049 : YZServiceHandler
             dclass=UserInfo_dt.Rows[0]["DCLASS"].ToString(),
             //dclassname = PageLangs.Get("eform049_DCLASS" + UserInfo_dt.Rows[0]["DCLASS"].ToString(), _frmSrv.GetDClassNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["DCLASS"].ToString())) + "職等"),
             leader = UserInfo_dt.Rows[0]["LEADER"].ToString(),
-            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",         
-            jobtype = GetSafeString(UserInfo_dt.Rows[0]["Job_Type"].ToString()),
-            jobtypename = PageLangs.Get("eform049_JOBTYPE" + GetSafeString(UserInfo_dt.Rows[0]["Job_Type"].ToString()), _frmSrv.GetJobTypeNamec(Convert.ToInt32(GetSafeInt(UserInfo_dt.Rows[0]["Job_Type"].ToString()))))
+            leadername = !string.IsNullOrEmpty(UserInfo_dt.Rows[0]["LEADER"].ToString()) ? _frmSrv.GetEmpName(UserInfo_dt.Rows[0]["COCODE"].ToString(), UserInfo_dt.Rows[0]["LEADER"].ToString()) : "",
+            jobtype = UserInfo_dt.Rows[0]["Job_Type"].ToString(),
+            jobtypename = PageLangs.Get("eform049_JOBTYPE" + UserInfo_dt.Rows[0]["Job_Type"].ToString(), _frmSrv.GetJobTypeNamec(Convert.ToInt32(UserInfo_dt.Rows[0]["Job_Type"].ToString())))
         };
-    }
-
-    // 處理 DBNull 或 null 的方法
-    private string GetSafeString(object value)
-    {
-        if (value == null || value == DBNull.Value)
-            return string.Empty;
-        return value.ToString();
-    }
-    private int GetSafeInt(string value)
-    {
-        int result = 0;
-        if (string.IsNullOrEmpty(value))
-            return result;
-
-        bool isValid = int.TryParse(value, out result);
-        if (!isValid)
-            return 0; // 無法轉換時回傳預設值
-        return result;
     }
 
     public object GetLeader(HttpContext context)
