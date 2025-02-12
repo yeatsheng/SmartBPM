@@ -109,9 +109,13 @@ function validation(data) {
         today.setHours(0, 0, 0, 0); // 清除時間部分，僅比較日期
 
         if (date1 <= today) {
-            //alert("所選日期必須在今天之後！");
-            msg += (validateMsg['alerttODAYValue'] + '\n');
-            result = false;
+
+            if (frm054['ApplicationType'] !== '2') {//車位種類選擇"台北汽車臨停申請單" 不檢查日期
+                //alert("所選日期必須在今天之後！");
+                msg += (validateMsg['alerttODAYValue'] + '\n');
+                result = false;
+            }
+            
         }
 
         //else {
@@ -148,8 +152,11 @@ function validation(data) {
 
     }
 
-    if (frm054['ApplicationType'] == '2') { //車位種類選擇"停車位申請單"
+    if (frm054['ApplicationType'] == '2') { //車位種類選擇"台北汽車臨停申請單"
         TOPCO.setFormValue('FRM054', 'CarType', $('#ddlCarType select').val());
+
+        //需求日期dptUseDate 可以選今日
+
     }
     
     
