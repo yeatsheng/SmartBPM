@@ -177,5 +177,18 @@ public class eForm014 : YZServiceHandler
         return content;
     }
 
+
+    public object APIHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form014Data>();
+        var result = new FRM014DestinationUser();
+        //result.PostAPIFinish=_frmSrv.PostAPI_HttpWebRequest(formData);
+        result.PostAPIFinish=_frmSrv.httpTest(formData);
+        
+
+        return result;
+    }
 }
+
 

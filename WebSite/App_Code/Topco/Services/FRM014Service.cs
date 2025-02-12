@@ -7,6 +7,10 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Oracle.ManagedDataAccess.Client;
 using Topco.Utility.Services;
+using System.Net;
+using System.Text;
+using System.IO;
+using Newtonsoft.Json;
 
 /// <summary>
 /// FRM014Service 的摘要描述
@@ -1064,7 +1068,582 @@ order by duty_type,dutyno
         }
     }
 
+    /// <summary>
+    /// 呼叫好聘網api
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="LoginUser"></param>
+    /// <param name="bpStation"></param>
+    /// <returns></returns>
+    public string PostAPI_WebClient(Form014Data formData)
+    {
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+        // 設定 TLS 1.2
+        System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+
+        // API URL
+        string url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+
+        // 請確保下列 JSON 與 Postman 中的完全一致，注意不能有註解或多餘的空格
+        string json = @"{
+  ""externalJobCategories"": [""2007001004""],
+  ""identityTypes"": [""newGrad"", ""officeWorker""],
+  ""internalJobCategories"": [""tech""],
+  ""partTimeForms"": null,
+  ""requiredCertificates"": null,
+  ""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],
+  ""requiredDegrees"": [""bachelor"", ""master""],
+  ""requiredDrivingLicenses"": null,
+  ""requiredLanguageSkills"": [
+    {
+      ""language"": ""en"",
+      ""listeningProficiency"": ""average"",
+      ""speakingProficiency"": ""average"",
+      ""readingProficiency"": ""average"",
+      ""writingProficiency"": ""average""
+    }
+  ],
+  ""requiredMajors"": null,
+  ""requiredSpecialities"": [""11009005005""],
+  ""workShifts"": [""dayShift""],
+  ""businessTrips"": null,
+  ""confidential"": null,
+  ""contractTerm"": null,
+  ""employeeClassification"": ""fullTime"",
+  ""employmentType"": ""permanent"",
+  ""estimatedGrade"": ""A2"",
+  ""expatriate"": null,
+  ""jobDescription"": ""後端工程師的主要工作是設計、開發和維護應用程式的後端部分，\n包括數據管理、API開發、伺服器管理、安全性和性能優化。負責確保應用程式的穩定運行並提供可靠的服務."",
+  ""jobPosition"": ""individualContributor"",
+  ""jobTitle"": ""後端工程師二"",
+  ""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",
+  ""remoteWork"": ""nonRemote"",
+  ""remoteWorkDescription"": null,
+  ""requiredHeadcount"": 1,
+  ""requiredWorkExperienceLowerBound"": null,
+  ""requiredWorkExperienceUpperBound"": null,
+  ""salaryCurrency"": ""twd"",
+  ""salaryLowerBound"": 40000.0,
+  ""salaryType"": ""monthly"",
+  ""salaryUpperBound"": 60000.0,
+  ""shift"": false,
+  ""toWorkDay"": ""2023-12-02T09:00:00.000Z"",
+  ""topManagement"": null,
+  ""travelFrequency"": null,
+  ""vacationPolicy"": ""companyPolicy"",
+  ""workTime"": ""9:00~18:00，彈性上下班"",
+  ""hiringDepartment"": ""DEP1"",
+  ""hiringManager"": ""tschto1"",
+  ""recruiter"": ""tscrto1"",
+  ""territory"": ""TE01"",
+  ""workLocation"": ""DEP1"",
+  ""externalJobTitle"": ""後端工程師二（系統測試，請勿應徵）"",
+  ""jobContacts"": [""tscrto1""],
+  ""predefinedProcesses"": [
+    {
+      ""title"": ""主管面談"",
+      ""examinations"": [
+        {
+          ""type"": ""videoInterview"",
+          ""subject"": ""基礎面談"",
+          ""duration"": 30,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": ""請先自我介紹，再開始面談候選人."",
+          ""candidateGuide"": ""請準備一分鐘自我介紹.""
+        }
+      ]
+    },
+    {
+      ""title"": ""適性測驗"",
+      ""examinations"": [
+        {
+          ""type"": ""onlineExam"",
+          ""subject"": ""cpas"",
+          ""duration"": 10,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": null,
+          ""candidateGuide"": ""請您在指定時間內完成以上適職性格測驗，讓我們提供您更好的職涯規劃。\n請依照提供的帳號密碼登錄。\n題目: 120題、是非題\n時間: 10分鐘\n請於10分鐘內，迅速以直覺完成所有題目，不可缺題。\n若您因故未能如期完成測驗，敬請電話或email通知聯絡人，以便重新安排.""
+        }
+      ]
+    }
+  ],
+  ""postingChannels"": [
+    { ""code"": ""careerSite"" },
+    {
+      ""code"": ""jobBank104"",
+      ""setting"": { ""subscribeToMatchingLetters"": false }
+    }
+  ],
+  ""UID"": 12345,
+  ""otherInformation"": ""特殊內容""
+}";
+
+        try
+        {
+            using (WebClient client = new WebClient())
+            {
+                // 加入基本認證資訊：將 "tscadmin:tscadmin" 轉成 Base64 字串
+                string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
+                client.Headers[HttpRequestHeader.Authorization] = "Basic " + credentials;
+
+                // 設定 Content-Type 為 application/json
+                client.Headers[HttpRequestHeader.ContentType] = "application/json";
+
+                // 發送同步 POST 請求
+                string response = client.UploadString(url, "POST", json);
+
+                Console.WriteLine("API 回應：");
+                Console.WriteLine(response);
+            }
+        }
+        catch (WebException ex)
+        {
+            Console.WriteLine("發生錯誤: " + ex.Message);
+        }
+
+        //Console.WriteLine("按任意鍵退出...");
+        //Console.ReadKey();
 
 
+        return "true";
+    }
+
+
+
+    public string PostAPI_HttpWebRequest(Form014Data formData)
+    {
+        //全範本呼叫OK
+        var val2 = formData.FRM014.JobScript;
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+        // 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
+        System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+
+        string url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+
+
+        // 請確保下列 JSON 與 Postman 中的完全一致，注意不能有註解或多餘的空格
+        string json = @"{
+  ""externalJobCategories"": [""2007001004""],
+  ""identityTypes"": [""newGrad"", ""officeWorker""],
+  ""internalJobCategories"": [""tech""],
+  ""partTimeForms"": null,
+  ""requiredCertificates"": null,
+  ""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],
+  ""requiredDegrees"": [""bachelor"", ""master""],
+  ""requiredDrivingLicenses"": null,
+  ""requiredLanguageSkills"": [
+    {
+      ""language"": ""en"",
+      ""listeningProficiency"": ""average"",
+      ""speakingProficiency"": ""average"",
+      ""readingProficiency"": ""average"",
+      ""writingProficiency"": ""average""
+    }
+  ],
+  ""requiredMajors"": null,
+  ""requiredSpecialities"": [""11009005005""],
+  ""workShifts"": [""dayShift""],
+  ""businessTrips"": null,
+  ""confidential"": null,
+  ""contractTerm"": null,
+  ""employeeClassification"": ""fullTime"",
+  ""employmentType"": ""permanent"",
+  ""estimatedGrade"": ""A2"",
+  ""expatriate"": null,
+  ""jobDescription"": ""這是程式呼叫測試-後端工程師的主要工作是設計、開發和維護應用程式的後端部分，\n包括數據管理、API開發、伺服器管理、安全性和性能優化。負責確保應用程式的穩定運行並提供可靠的服務."",
+  ""jobPosition"": ""individualContributor"",
+  ""jobTitle"": ""後端工程師二"",
+  ""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",
+  ""remoteWork"": ""nonRemote"",
+  ""remoteWorkDescription"": null,
+  ""requiredHeadcount"": 1,
+  ""requiredWorkExperienceLowerBound"": null,
+  ""requiredWorkExperienceUpperBound"": null,
+  ""salaryCurrency"": ""twd"",
+  ""salaryLowerBound"": 40000.0,
+  ""salaryType"": ""monthly"",
+  ""salaryUpperBound"": 60000.0,
+  ""shift"": false,
+  ""toWorkDay"": ""2023-12-02T09:00:00.000Z"",
+  ""topManagement"": null,
+  ""travelFrequency"": null,
+  ""vacationPolicy"": ""companyPolicy"",
+  ""workTime"": ""9:00~18:00，彈性上下班"",
+  ""hiringDepartment"": ""DEP1"",
+  ""hiringManager"": ""tschto1"",
+  ""recruiter"": ""tscrto1"",
+  ""territory"": ""TE01"",
+  ""workLocation"": ""DEP1"",
+  ""externalJobTitle"": ""後端工程師二（系統測試，請勿應徵）"",
+  ""jobContacts"": [""tscrto1""],
+  ""predefinedProcesses"": [
+    {
+      ""title"": ""主管面談"",
+      ""examinations"": [
+        {
+          ""type"": ""videoInterview"",
+          ""subject"": ""基礎面談"",
+          ""duration"": 30,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": ""請先自我介紹，再開始面談候選人."",
+          ""candidateGuide"": ""請準備一分鐘自我介紹.""
+        }
+      ]
+    },
+    {
+      ""title"": ""適性測驗"",
+      ""examinations"": [
+        {
+          ""type"": ""onlineExam"",
+          ""subject"": ""cpas"",
+          ""duration"": 10,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": null,
+          ""candidateGuide"": ""請您在指定時間內完成以上適職性格測驗，讓我們提供您更好的職涯規劃。\n請依照提供的帳號密碼登錄。\n題目: 120題、是非題\n時間: 10分鐘\n請於10分鐘內，迅速以直覺完成所有題目，不可缺題。\n若您因故未能如期完成測驗，敬請電話或email通知聯絡人，以便重新安排.""
+        }
+      ]
+    }
+  ],
+  ""postingChannels"": [
+    { ""code"": ""careerSite"" },
+    {
+      ""code"": ""jobBank104"",
+      ""setting"": { ""subscribeToMatchingLetters"": false }
+    }
+  ],
+  ""UID"": 12345,
+  ""otherInformation"": ""特殊內容""
+}";
+
+        try
+        {
+            // 建立 HttpWebRequest 物件
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "POST";
+            request.ContentType = "application/json";
+            request.PreAuthenticate = true;
+
+            // 加入基本認證 Header
+            string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
+            request.Headers["Authorization"] = "Basic " + credentials;
+
+            // 轉換 JSON 字串為位元組陣列
+            byte[] byteArray = Encoding.UTF8.GetBytes(json);
+            request.ContentLength = byteArray.Length;
+
+            // 寫入資料到請求串流中
+            using (Stream dataStream = request.GetRequestStream())
+            {
+                dataStream.Write(byteArray, 0, byteArray.Length);
+            }
+
+            // 取得回應並顯示
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                using (Stream respStream = response.GetResponseStream())
+                using (StreamReader reader = new StreamReader(respStream))
+                {
+                    string responseFromServer = reader.ReadToEnd();
+                    Console.WriteLine("API 回應：");
+                    Console.WriteLine(responseFromServer);
+                }
+            }
+        }
+        catch (WebException ex)
+        {
+            // 如果發生錯誤，嘗試讀取詳細錯誤資訊
+            using (var resp = ex.Response)
+            {
+                if (resp != null)
+                {
+                    using (var stream = resp.GetResponseStream())
+                    using (var reader = new StreamReader(stream))
+                    {
+                        string errorText = reader.ReadToEnd();
+                        Console.WriteLine("錯誤詳細：");
+                        Console.WriteLine(errorText);
+                    }
+                }
+            }
+            Console.WriteLine("發生錯誤: " + ex.Message);
+        }
+
+
+
+
+        return "true";
+    }
+
+
+    public string httpTest(Form014Data formData)
+    {
+        //欄位調整中20250212OK
+        var val2 = formData.FRM014.JobScript;
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        int empType;
+        int.TryParse(formData.FRM014.EmpType, out empType);
+        var employeeClassification = (empType == 2) ? "parttime" : "fullTime";
+        
+        string jobDescription = formData.FRM014.JobScript ?? "";
+        string jobTitle = formData.FRM014.ExtDutyScript ?? "";
+        string jobScript = formData.FRM014.JobScript ?? "";
+        //string toWorkDay = formData.FRM014.WorkDateName ?? "";
+        string toWorkDay = ""; //好聘為日期格式=>經人事確認傳空白 
+        //string hiringDepartment = formData.FRM014.DeptName ?? "";
+        string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
+
+        //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpName ?? "";
+        string hiringManager = "tschto1";
+        //string recruiter = formData.FRM014.ODEmpNo ?? "";
+        string recruiter = "tscrto1";
+        //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
+        string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
+        //string workLocation = formData.FRM014.JobAddress ?? "";
+        string workLocation = "DEP1"; //選單未設定,預設值: 台北
+        string externalJobTitle = formData.FRM014.ExtDutyScript ?? "";
+
+        // 將 requiredHeadcount 動態帶入 JSON
+        int requiredHeadcount = int.Parse(formData.FRM014.NeedQty);
+
+        var UID = formData.APP_EFORM_COMMON.FormInstID;
+        var otherInformation = "年齡：" + formData.FRM014.AgeS + "~" + formData.FRM014.AgeE + ",性別：" + formData.FRM014.Sex;
+        var externalJobCategories = formData.FRM014.JobType;
+
+        // 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
+        System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+
+        string url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+
+
+        // 請確保下列 JSON 與 Postman 中的完全一致，注意不能有註解或多餘的空格
+        string json = string.Format(@"{{
+  ""externalJobCategories"": [""{13}""],
+  ""identityTypes"": [""newGrad"", ""officeWorker""],
+  ""internalJobCategories"": [""tech""],
+  ""partTimeForms"": null,
+  ""requiredCertificates"": null,
+  ""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],
+  ""requiredDegrees"": [""bachelor"", ""master""],
+  ""requiredDrivingLicenses"": null,
+  ""requiredLanguageSkills"": [
+    {{
+      ""language"": ""en"",
+      ""listeningProficiency"": ""average"",
+      ""speakingProficiency"": ""average"",
+      ""readingProficiency"": ""average"",
+      ""writingProficiency"": ""average""
+    }}
+  ],
+  ""requiredMajors"": null,
+  ""requiredSpecialities"": [""11009005005""],
+  ""workShifts"": [""dayShift""],
+  ""businessTrips"": null,
+  ""confidential"": null,
+  ""contractTerm"": null,
+  ""employeeClassification"": ""{10}"",
+  ""employmentType"": ""permanent"",
+  ""estimatedGrade"": ""A2"",
+  ""expatriate"": null,
+  ""jobDescription"": ""{0}"",
+  ""jobPosition"": ""individualContributor"",
+  ""jobTitle"": ""{1}"",
+  ""jobScript"": ""{0}"",
+  ""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",
+  ""remoteWork"": ""nonRemote"",
+  ""remoteWorkDescription"": null,
+  ""requiredHeadcount"": {2},
+  ""requiredWorkExperienceLowerBound"": null,
+  ""requiredWorkExperienceUpperBound"": null,
+  ""salaryCurrency"": ""twd"",
+  ""salaryLowerBound"": 40000.0,
+  ""salaryType"": ""monthly"",
+  ""salaryUpperBound"": 60000.0,
+  ""shift"": false,
+  ""toWorkDay"": ""{3}"",
+  ""topManagement"": null,
+  ""travelFrequency"": null,
+  ""vacationPolicy"": ""companyPolicy"",
+  ""workTime"": ""08:00~17:30"",
+  ""hiringDepartment"": ""{4}"",
+  ""hiringManager"": ""{5}"",
+  ""recruiter"": ""{6}"",
+  ""territory"": ""{7}"",
+  ""workLocation"": ""{8}"",
+  ""externalJobTitle"": ""{9}"",
+  ""jobContacts"": [""tscrto1""],
+  ""predefinedProcesses"": [
+    {{
+      ""title"": ""主管面談"",
+      ""examinations"": [
+        {{
+          ""type"": ""videoInterview"",
+          ""subject"": ""基礎面談"",
+          ""duration"": 30,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": ""請先自我介紹，再開始面談候選人."",
+          ""candidateGuide"": ""請準備一分鐘自我介紹.""
+        }}
+      ]
+    }},
+    {{
+      ""title"": ""適性測驗"",
+      ""examinations"": [
+        {{
+          ""type"": ""onlineExam"",
+          ""subject"": ""cpas"",
+          ""duration"": 10,
+          ""examiners"": [""tscrto1""],
+          ""examinerGuide"": null,
+          ""candidateGuide"": ""請您在指定時間內完成以上適職性格測驗，讓我們提供您更好的職涯規劃。\n請依照提供的帳號密碼登錄。\n題目: 120題、是非題\n時間: 10分鐘\n請於10分鐘內，迅速以直覺完成所有題目，不可缺題。\n若您因故未能如期完成測驗，敬請電話或email通知聯絡人，以便重新安排.""
+        }}
+      ]
+    }}
+  ],
+  ""postingChannels"": [
+    {{ ""code"": ""careerSite"" }},
+    {{
+      ""code"": ""jobBank104"",
+      ""setting"": {{ ""subscribeToMatchingLetters"": false }}
+    }}
+  ],
+  ""UID"": ""{11}"",
+  ""otherInformation"": ""{12}""
+
+
+}}",
+formData.FRM014.JobScript,                 // {0} jobDescription, jobScript
+formData.FRM014.ExtDutyScript,             // {1} jobTitle, externalJobTitle
+requiredHeadcount,                         // {2} requiredHeadcount
+toWorkDay,                                 // {3} toWorkDay
+hiringDepartment,                  // {4} hiringDepartment
+hiringManager,                     // {5} hiringManager
+recruiter,                   // {6} recruiter
+territory,                    // {7} territory
+workLocation,                // {8} workLocation
+formData.FRM014.ExtDutyScript,              // {9} externalJobTitle
+employeeClassification, //{10} employeeClassification
+UID, //{11}UID
+otherInformation, //{12}otherInformation
+externalJobCategories //{13}
+);
+
+
+
+        try
+        {
+            // 建立 HttpWebRequest 物件
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "POST";
+            request.ContentType = "application/json";
+            request.PreAuthenticate = true;
+
+            // 加入基本認證 Header
+            string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
+            request.Headers["Authorization"] = "Basic " + credentials;
+
+            // 轉換 JSON 字串為位元組陣列
+            byte[] byteArray = Encoding.UTF8.GetBytes(json);
+            request.ContentLength = byteArray.Length;
+
+            // 寫入資料到請求串流中
+            using (Stream dataStream = request.GetRequestStream())
+            {
+                dataStream.Write(byteArray, 0, byteArray.Length);
+            }
+
+            // 取得回應並顯示
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                using (Stream respStream = response.GetResponseStream())
+                using (StreamReader reader = new StreamReader(respStream))
+                {
+                    string responseFromServer = reader.ReadToEnd();
+                    Console.WriteLine("API 回應：");
+                    Console.WriteLine(responseFromServer);
+                }
+            }
+        }
+        catch (WebException ex)
+        {
+            // 如果發生錯誤，嘗試讀取詳細錯誤資訊
+            using (var resp = ex.Response)
+            {
+                if (resp != null)
+                {
+                    using (var stream = resp.GetResponseStream())
+                    using (var reader = new StreamReader(stream))
+                    {
+                        string errorText = reader.ReadToEnd();
+                        Console.WriteLine("錯誤詳細：");
+                        Console.WriteLine(errorText);
+                    }
+                }
+            }
+            Console.WriteLine("發生錯誤: " + ex.Message);
+        }
+
+
+
+
+        return "true";
+    }
+
+    public class RequisitionPayload
+    {
+        public string[] externalJobCategories { get; set; }
+        public string[] identityTypes { get; set; }
+        public string[] internalJobCategories { get; set; }
+        public object partTimeForms { get; set; }
+        public object requiredCertificates { get; set; }
+        public string[] requiredComputerSkills { get; set; }
+        public string[] requiredDegrees { get; set; }
+        public object requiredDrivingLicenses { get; set; }
+        public object[] requiredLanguageSkills { get; set; }
+        public object requiredMajors { get; set; }
+        public string[] requiredSpecialities { get; set; }
+        public string[] workShifts { get; set; }
+        public object businessTrips { get; set; }
+        public object confidential { get; set; }
+        public object contractTerm { get; set; }
+        public string employeeClassification { get; set; }
+        public string employmentType { get; set; }
+        public string estimatedGrade { get; set; }
+        public object expatriate { get; set; }
+        public string jobDescription { get; set; }
+        public string jobPosition { get; set; }
+        public string jobTitle { get; set; }
+        public string jobScript { get; set; } // 將 jobScript 作為屬性
+        public string otherRequirements { get; set; }
+        public string remoteWork { get; set; }
+        public object remoteWorkDescription { get; set; }
+        public int requiredHeadcount { get; set; }
+        public object requiredWorkExperienceLowerBound { get; set; }
+        public object requiredWorkExperienceUpperBound { get; set; }
+        public string salaryCurrency { get; set; }
+        public double salaryLowerBound { get; set; }
+        public string salaryType { get; set; }
+        public double salaryUpperBound { get; set; }
+        public bool shift { get; set; }
+        public string toWorkDay { get; set; }
+        public object topManagement { get; set; }
+        public object travelFrequency { get; set; }
+        public string vacationPolicy { get; set; }
+        public string workTime { get; set; }
+        public string hiringDepartment { get; set; }
+        public string hiringManager { get; set; }
+        public string recruiter { get; set; }
+        public string territory { get; set; }
+        public string workLocation { get; set; }
+        public string externalJobTitle { get; set; }
+        public string[] jobContacts { get; set; }
+        public object[] predefinedProcesses { get; set; }
+        public object[] postingChannels { get; set; }
+        public int UID { get; set; }
+        public string otherInformation { get; set; }
+    }
+
+    
 
 }

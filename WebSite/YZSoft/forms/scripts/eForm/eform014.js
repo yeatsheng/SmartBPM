@@ -12,6 +12,7 @@ function DoTransaction(data) {
     TOPCO.tempData = data;
     var bpStation = $("#hfBpStation").val();
     var ODExtNo = $("#hfODExtNo").val();
+        
     /*if (!validation(data)) return false;*/
     //塞資料
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=DoTransaction', data['FormData']);
@@ -69,8 +70,15 @@ function FinishHandle(tempData) {
         return false;
     }
     return true;
+} 
+function APIHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
 }
-
 function toggleJobTypeOptions(condition) {
     // 獲取<select>元素，使用其id或class
     var ddlJobType = document.getElementById('ext-element-16');
