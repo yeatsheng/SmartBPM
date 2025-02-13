@@ -1415,119 +1415,187 @@ order by duty_type,dutyno
         System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
 
         string url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        // 使用 StringBuilder 建立 JSON
+        StringBuilder jsonBuilder = new StringBuilder();
+        jsonBuilder.Append("{");
+        jsonBuilder.AppendFormat(@"""externalJobCategories"": [""{0}""],", externalJobCategories);
+        jsonBuilder.Append(@"""identityTypes"": [""newGrad"", ""officeWorker""],");
+        jsonBuilder.Append(@"""internalJobCategories"": [""tech""],");
+        jsonBuilder.Append(@"""partTimeForms"": null,");
+        jsonBuilder.Append(@"""requiredCertificates"": null,");
+        jsonBuilder.Append(@"""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],");
+        jsonBuilder.Append(@"""requiredDegrees"": [""bachelor"", ""master""],");
+        jsonBuilder.Append(@"""requiredDrivingLicenses"": null,");
+        jsonBuilder.Append(@"""requiredLanguageSkills"": [{");
+        jsonBuilder.Append(@"""language"": ""en"", ""listeningProficiency"": ""average"", ""speakingProficiency"": ""average"", ""readingProficiency"": ""average"", ""writingProficiency"": ""average""");
+        jsonBuilder.Append("}],");
+        jsonBuilder.Append(@"""requiredMajors"": null,");
+        jsonBuilder.Append(@"""requiredSpecialities"": [""11009005005""],");
+        jsonBuilder.Append(@"""workShifts"": [""dayShift""],");
+        jsonBuilder.Append(@"""businessTrips"": null,");
+        jsonBuilder.Append(@"""confidential"": null,");
+        jsonBuilder.Append(@"""contractTerm"": null,");
+        jsonBuilder.AppendFormat(@"""employeeClassification"": ""{0}"",", employeeClassification);
+        jsonBuilder.Append(@"""employmentType"": ""permanent"",");
+        jsonBuilder.Append(@"""estimatedGrade"": ""A2"",");
+        jsonBuilder.Append(@"""expatriate"": null,");
+        jsonBuilder.AppendFormat(@"""jobDescription"": ""{0}"",", jobDescription);
+        jsonBuilder.Append(@"""jobPosition"": ""individualContributor"",");
+        jsonBuilder.AppendFormat(@"""jobTitle"": ""{0}"",", jobTitle);
+        jsonBuilder.AppendFormat(@"""jobScript"": ""{0}"",", jobScript);
+        jsonBuilder.Append(@"""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",");
+        jsonBuilder.Append(@"""remoteWork"": ""nonRemote"",");
+        jsonBuilder.Append(@"""remoteWorkDescription"": null,");
+        jsonBuilder.AppendFormat(@"""requiredHeadcount"": {0},", requiredHeadcount);
+        jsonBuilder.Append(@"""requiredWorkExperienceLowerBound"": null,");
+        jsonBuilder.Append(@"""requiredWorkExperienceUpperBound"": null,");
+        jsonBuilder.Append(@"""salaryCurrency"": ""twd"",");
+        jsonBuilder.Append(@"""salaryLowerBound"": 40000.0,");
+        jsonBuilder.Append(@"""salaryType"": ""monthly"",");
+        jsonBuilder.Append(@"""salaryUpperBound"": 60000.0,");
+        jsonBuilder.Append(@"""shift"": false,");
+        jsonBuilder.AppendFormat(@"""toWorkDay"": ""{0}"",", toWorkDay);
+        jsonBuilder.Append(@"""topManagement"": null,");
+        jsonBuilder.Append(@"""travelFrequency"": null,");
+        jsonBuilder.Append(@"""vacationPolicy"": ""companyPolicy"",");
+        jsonBuilder.Append(@"""workTime"": ""08:00~17:30"",");
+        jsonBuilder.AppendFormat(@"""hiringDepartment"": ""{0}"",", hiringDepartment);
+        jsonBuilder.AppendFormat(@"""hiringManager"": ""{0}"",", hiringManager);
+        jsonBuilder.AppendFormat(@"""recruiter"": ""{0}"",", recruiter);
+        jsonBuilder.AppendFormat(@"""territory"": ""{0}"",", territory);
+        jsonBuilder.AppendFormat(@"""workLocation"": ""{0}"",", workLocation);
+        jsonBuilder.AppendFormat(@"""externalJobTitle"": ""{0}"",", externalJobTitle);
+        jsonBuilder.Append(@"""jobContacts"": [""tscrto1""],");
+        jsonBuilder.Append(@"""predefinedProcesses"": [{");
+        jsonBuilder.Append(@"""title"": ""主管面談"", ""examinations"": [{");
+        jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30, ""examiners"": [""tscrto1""],");
+        jsonBuilder.Append(@"""examinerGuide"": ""請先自我介紹，再開始面談候選人."",");
+        jsonBuilder.Append(@"""candidateGuide"": ""請準備一分鐘自我介紹.""");
+        jsonBuilder.Append("}]},");
+        jsonBuilder.Append(@"{""title"": ""適性測驗"", ""examinations"": [{");
+        jsonBuilder.Append(@"""type"": ""onlineExam"", ""subject"": ""cpas"", ""duration"": 10, ""examiners"": [""tscrto1""],");
+        jsonBuilder.Append(@"""candidateGuide"": ""請於10分鐘內迅速以直覺完成所有題目，不可缺題。""");
+        jsonBuilder.Append("}]}],");
+        jsonBuilder.Append(@"""postingChannels"": [{""code"": ""careerSite""}, {""code"": ""jobBank104"", ""setting"": { ""subscribeToMatchingLetters"": false }}],");
+        jsonBuilder.AppendFormat(@"""UID"": ""{0}"",", UID);
+        jsonBuilder.AppendFormat(@"""otherInformation"": ""{0}""", otherInformation);
+        jsonBuilder.Append("}");
+
+        string json = jsonBuilder.ToString();
 
 
-        // 請確保下列 JSON 與 Postman 中的完全一致，注意不能有註解或多餘的空格
-        string json = string.Format(@"{{
-  ""externalJobCategories"": [""{13}""],
-  ""identityTypes"": [""newGrad"", ""officeWorker""],
-  ""internalJobCategories"": [""tech""],
-  ""partTimeForms"": null,
-  ""requiredCertificates"": null,
-  ""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],
-  ""requiredDegrees"": [""bachelor"", ""master""],
-  ""requiredDrivingLicenses"": null,
-  ""requiredLanguageSkills"": [
-    {{
-      ""language"": ""en"",
-      ""listeningProficiency"": ""average"",
-      ""speakingProficiency"": ""average"",
-      ""readingProficiency"": ""average"",
-      ""writingProficiency"": ""average""
-    }}
-  ],
-  ""requiredMajors"": null,
-  ""requiredSpecialities"": [""11009005005""],
-  ""workShifts"": [""dayShift""],
-  ""businessTrips"": null,
-  ""confidential"": null,
-  ""contractTerm"": null,
-  ""employeeClassification"": ""{10}"",
-  ""employmentType"": ""permanent"",
-  ""estimatedGrade"": ""A2"",
-  ""expatriate"": null,
-  ""jobDescription"": ""{0}"",
-  ""jobPosition"": ""individualContributor"",
-  ""jobTitle"": ""{1}"",
-  ""jobScript"": ""{0}"",
-  ""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",
-  ""remoteWork"": ""nonRemote"",
-  ""remoteWorkDescription"": null,
-  ""requiredHeadcount"": {2},
-  ""requiredWorkExperienceLowerBound"": null,
-  ""requiredWorkExperienceUpperBound"": null,
-  ""salaryCurrency"": ""twd"",
-  ""salaryLowerBound"": 40000.0,
-  ""salaryType"": ""monthly"",
-  ""salaryUpperBound"": 60000.0,
-  ""shift"": false,
-  ""toWorkDay"": ""{3}"",
-  ""topManagement"": null,
-  ""travelFrequency"": null,
-  ""vacationPolicy"": ""companyPolicy"",
-  ""workTime"": ""08:00~17:30"",
-  ""hiringDepartment"": ""{4}"",
-  ""hiringManager"": ""{5}"",
-  ""recruiter"": ""{6}"",
-  ""territory"": ""{7}"",
-  ""workLocation"": ""{8}"",
-  ""externalJobTitle"": ""{9}"",
-  ""jobContacts"": [""tscrto1""],
-  ""predefinedProcesses"": [
-    {{
-      ""title"": ""主管面談"",
-      ""examinations"": [
-        {{
-          ""type"": ""videoInterview"",
-          ""subject"": ""基礎面談"",
-          ""duration"": 30,
-          ""examiners"": [""tscrto1""],
-          ""examinerGuide"": ""請先自我介紹，再開始面談候選人."",
-          ""candidateGuide"": ""請準備一分鐘自我介紹.""
-        }}
-      ]
-    }},
-    {{
-      ""title"": ""適性測驗"",
-      ""examinations"": [
-        {{
-          ""type"": ""onlineExam"",
-          ""subject"": ""cpas"",
-          ""duration"": 10,
-          ""examiners"": [""tscrto1""],
-          ""examinerGuide"": null,
-          ""candidateGuide"": ""請您在指定時間內完成以上適職性格測驗，讓我們提供您更好的職涯規劃。\n請依照提供的帳號密碼登錄。\n題目: 120題、是非題\n時間: 10分鐘\n請於10分鐘內，迅速以直覺完成所有題目，不可缺題。\n若您因故未能如期完成測驗，敬請電話或email通知聯絡人，以便重新安排.""
-        }}
-      ]
-    }}
-  ],
-  ""postingChannels"": [
-    {{ ""code"": ""careerSite"" }},
-    {{
-      ""code"": ""jobBank104"",
-      ""setting"": {{ ""subscribeToMatchingLetters"": false }}
-    }}
-  ],
-  ""UID"": ""{11}"",
-  ""otherInformation"": ""{12}""
+        //json方法二
+        //        // 請確保下列 JSON 與 Postman 中的完全一致，注意不能有註解或多餘的空格
+        //        string json = string.Format(@"{{
+        //  ""externalJobCategories"": [""{13}""],
+        //  ""identityTypes"": [""newGrad"", ""officeWorker""],
+        //  ""internalJobCategories"": [""tech""],
+        //  ""partTimeForms"": null,
+        //  ""requiredCertificates"": null,
+        //  ""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],
+        //  ""requiredDegrees"": [""bachelor"", ""master""],
+        //  ""requiredDrivingLicenses"": null,
+        //  ""requiredLanguageSkills"": [
+        //    {{
+        //      ""language"": ""en"",
+        //      ""listeningProficiency"": ""average"",
+        //      ""speakingProficiency"": ""average"",
+        //      ""readingProficiency"": ""average"",
+        //      ""writingProficiency"": ""average""
+        //    }}
+        //  ],
+        //  ""requiredMajors"": null,
+        //  ""requiredSpecialities"": [""11009005005""],
+        //  ""workShifts"": [""dayShift""],
+        //  ""businessTrips"": null,
+        //  ""confidential"": null,
+        //  ""contractTerm"": null,
+        //  ""employeeClassification"": ""{10}"",
+        //  ""employmentType"": ""permanent"",
+        //  ""estimatedGrade"": ""A2"",
+        //  ""expatriate"": null,
+        //  ""jobDescription"": ""{0}"",
+        //  ""jobPosition"": ""individualContributor"",
+        //  ""jobTitle"": ""{1}"",
+        //  ""jobScript"": ""{0}"",
+        //  ""otherRequirements"": ""熟悉關聯式資料庫（如MySQL、PostgreSQL、SQL Server）和/或非關聯式資料庫（如MongoDB、Redis），能夠設計和優化資料庫架構。\n能夠創建清晰和易於理解的API文檔，以協助前端開發人員和其他團隊成員使用API。\n熟悉版本控制系統，如 Git，以便協作和代碼管理。\n良好的團隊合作和溝通能力，能夠與前端工程師、產品經理和設計師合作，實現項目目標."",
+        //  ""remoteWork"": ""nonRemote"",
+        //  ""remoteWorkDescription"": null,
+        //  ""requiredHeadcount"": {2},
+        //  ""requiredWorkExperienceLowerBound"": null,
+        //  ""requiredWorkExperienceUpperBound"": null,
+        //  ""salaryCurrency"": ""twd"",
+        //  ""salaryLowerBound"": 40000.0,
+        //  ""salaryType"": ""monthly"",
+        //  ""salaryUpperBound"": 60000.0,
+        //  ""shift"": false,
+        //  ""toWorkDay"": ""{3}"",
+        //  ""topManagement"": null,
+        //  ""travelFrequency"": null,
+        //  ""vacationPolicy"": ""companyPolicy"",
+        //  ""workTime"": ""08:00~17:30"",
+        //  ""hiringDepartment"": ""{4}"",
+        //  ""hiringManager"": ""{5}"",
+        //  ""recruiter"": ""{6}"",
+        //  ""territory"": ""{7}"",
+        //  ""workLocation"": ""{8}"",
+        //  ""externalJobTitle"": ""{9}"",
+        //  ""jobContacts"": [""tscrto1""],
+        //  ""predefinedProcesses"": [
+        //    {{
+        //      ""title"": ""主管面談"",
+        //      ""examinations"": [
+        //        {{
+        //          ""type"": ""videoInterview"",
+        //          ""subject"": ""基礎面談"",
+        //          ""duration"": 30,
+        //          ""examiners"": [""tscrto1""],
+        //          ""examinerGuide"": ""請先自我介紹，再開始面談候選人."",
+        //          ""candidateGuide"": ""請準備一分鐘自我介紹.""
+        //        }}
+        //      ]
+        //    }},
+        //    {{
+        //      ""title"": ""適性測驗"",
+        //      ""examinations"": [
+        //        {{
+        //          ""type"": ""onlineExam"",
+        //          ""subject"": ""cpas"",
+        //          ""duration"": 10,
+        //          ""examiners"": [""tscrto1""],
+        //          ""examinerGuide"": null,
+        //          ""candidateGuide"": ""請您在指定時間內完成以上適職性格測驗，讓我們提供您更好的職涯規劃。\n請依照提供的帳號密碼登錄。\n題目: 120題、是非題\n時間: 10分鐘\n請於10分鐘內，迅速以直覺完成所有題目，不可缺題。\n若您因故未能如期完成測驗，敬請電話或email通知聯絡人，以便重新安排.""
+        //        }}
+        //      ]
+        //    }}
+        //  ],
+        //  ""postingChannels"": [
+        //    {{ ""code"": ""careerSite"" }},
+        //    {{
+        //      ""code"": ""jobBank104"",
+        //      ""setting"": {{ ""subscribeToMatchingLetters"": false }}
+        //    }}
+        //  ],
+        //  ""UID"": ""{11}"",
+        //  ""otherInformation"": ""{12}""
 
 
-}}",
-formData.FRM014.JobScript,                 // {0} jobDescription, jobScript
-formData.FRM014.ExtDutyScript,             // {1} jobTitle, externalJobTitle
-requiredHeadcount,                         // {2} requiredHeadcount
-toWorkDay,                                 // {3} toWorkDay
-hiringDepartment,                  // {4} hiringDepartment
-hiringManager,                     // {5} hiringManager
-recruiter,                   // {6} recruiter
-territory,                    // {7} territory
-workLocation,                // {8} workLocation
-formData.FRM014.ExtDutyScript,              // {9} externalJobTitle
-employeeClassification, //{10} employeeClassification
-UID, //{11}UID
-otherInformation, //{12}otherInformation
-externalJobCategories //{13}
-);
+        //}}",
+        //formData.FRM014.JobScript,                 // {0} jobDescription, jobScript
+        //formData.FRM014.ExtDutyScript,             // {1} jobTitle, externalJobTitle
+        //requiredHeadcount,                         // {2} requiredHeadcount
+        //toWorkDay,                                 // {3} toWorkDay
+        //hiringDepartment,                  // {4} hiringDepartment
+        //hiringManager,                     // {5} hiringManager
+        //recruiter,                   // {6} recruiter
+        //territory,                    // {7} territory
+        //workLocation,                // {8} workLocation
+        //formData.FRM014.ExtDutyScript,              // {9} externalJobTitle
+        //employeeClassification, //{10} employeeClassification
+        //UID, //{11}UID
+        //otherInformation, //{12}otherInformation
+        //externalJobCategories //{13}
+        //);
 
 
 
