@@ -1,7 +1,20 @@
 ﻿var formId = "FRM002";
+window.onload = function () {
+    //年度可用總金額千分位
+    let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
+    if (txtBox && txtBox.value) {
+        txtBox.value = Number(txtBox.value).toLocaleString();
+    }
+};
 
 $(document).ready(function () {
-    
+    //年度可用總金額千分位
+    var $inputElement = $('#txtYearSubsidy input[type="text"]');
+    if ($inputElement.length) {
+        var value = $inputElement.val();
+        // 使用 jQuery 格式化數字為千分位
+        $inputElement.val(Number(value).toLocaleString());
+    }
 
 });
 function applyDoTransaction(data) {

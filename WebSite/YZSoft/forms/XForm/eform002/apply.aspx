@@ -20,6 +20,8 @@
         var srv = new FRM002Service(_dbSrv);
         uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform002_To", "至");
+        //txtYearSubsidy.Text = LoginUser.UserName;
+        txtCreditsEarned.Text = "0";
 
 
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
@@ -38,7 +40,6 @@
         hidClassTime.XDataBind = hidClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
-        //hidYearSubsidy.XDataBind = hidYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
         //hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
@@ -70,8 +71,26 @@
             txt2STimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
             txt2ETimeM.Items.Add(new ListItem((i*5).ToString("00"),(i*5).ToString()));
         }
-        UserBind(srv);
+        //UserBind(srv);
+        Bind(srv);
     }
+    /// <summary>
+    /// 資料繫結
+    /// </summary>
+    private void Bind(FRM002Service srv) {
+        txtYearSubsidy.Text = srv.GetYearSubsidy(LoginUser.CoCode,LoginUser.Dclass);
+        txtYearSubsidy.DataBind();
+
+        int currentYear = DateTime.Now.Year; // 取得當前年份
+        var year =  currentYear.ToString(); // 設定 Label 顯示年份
+
+        txtAccumulatedSubsidy.Text= srv.GetAccumulatedSubsidy(LoginUser.CoCode,year,LoginUser.UserID);
+        txtAccumulatedSubsidy.DataBind();
+
+        //txtCreditsEarned.Text= srv.GetCreditsEarned(LoginUser.CoCode,year,LoginUser.UserID);
+        //txtCreditsEarned.DataBind();
+    }
+
     /// <summary>
     /// 受訓學員名單資料繫結
     /// </summary>
@@ -79,6 +98,8 @@
     {
         //atcUserTemp.DataSource = srv.GetUser();
         //atcUserTemp.DataBind();
+
+
     }
 
 </script>
@@ -96,7 +117,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217004"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217005"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -240,7 +261,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtYearSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtYearSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -264,7 +285,7 @@
                             <%=PageLangs.Get("EForm002_TripLocation", "累計補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -292,7 +313,7 @@
                           
                         </div>
                         <div class="col-10 ContentA AlignL">
-                          <aspxform:XTextBox ID="txtCreditsEarned" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                          <aspxform:XTextBox ID="txtCreditsEarned" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
