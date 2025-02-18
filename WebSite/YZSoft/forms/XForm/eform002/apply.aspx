@@ -52,6 +52,12 @@
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+        txtSubClassName.XDataBind = txtSubClassName.GetBPMBindingString(d1Table);
+        txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
+
+        #endregion
 
 
 
@@ -117,7 +123,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217005"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217006"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -187,6 +193,55 @@
 
                         </div>
                     </div>
+
+                    <div class="row TBborder" id ="div_addbtn">
+                        <div class="col-10 ContentB">
+                            <div class="col-2 tr-box" id ="divAddedRevisions" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform002_AddedRevisions","新增") %></button>
+                            </div>
+                                </div>
+                     <div class="col-2 tr-box">
+                            <div class="col-2 tr-box">
+                            </div>
+                            <div class="col-2 tr-box">
+                                </div>
+                            <div class="col-4 tr-box" >
+                               
+                                </div>
+                          
+                        </div>
+                    </div>
+                    <div class="row TBborder" id ="div_delbtn">
+                        <table class="table table-bordered" id="tableD1"  runat="server">
+                        <thead class="table-secondary" >
+                            <tr>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform14_DocSeq","序號") %></th>
+    
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform002_ToAddress","系列課程名稱") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform002_Remark","時數") %></th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+
+                                <td class="text-start" style="background-color:white">
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                        </div>
+
+                    
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -279,7 +334,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_TripLocation", "累計補助金額")%>

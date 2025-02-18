@@ -16,6 +16,9 @@ $(document).ready(function () {
         $inputElement.val(Number(value).toLocaleString());
     }
 
+    //累計補助金額
+
+
 });
 function applyDoTransaction(data) {
     TOPCO.tempData = data;
@@ -336,11 +339,28 @@ function ShowKeeperTable() {
         if (keeperDiv.style.display === "none" || keeperDiv.style.display === "") {
             keeperDiv.style.display = "block";  // 顯示 Keeper_div
             table.style.display = "none";  // 隱藏 tbSealType
-        } else {
+        }
+        else
+        {
             keeperDiv.style.display = "none";  // 隱藏 Keeper_div
         }
     }
 
+
     
 }
 
+function addD1Row() {
+
+    var grid = agent.findGridFromTableName('', 'FRM002_D1');//取得BPM明細物件
+    grid.appendBlock(0);//增加一行明細
+
+}
+
+function delD1Row(obj) {
+
+    var grid = agent.findGridFromTableName('', 'FRM002_D1');//取得BPM明細物件
+    var $btn = $(obj);//取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
