@@ -38,12 +38,12 @@
         hidClassTime.XDataBind = hidClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
-        hidYearSubsidy.XDataBind = hidYearSubsidy.GetBPMBindingString(masterTable);
+        //hidYearSubsidy.XDataBind = hidYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
-        hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
+        //hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
         txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
-        hidAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        //hidAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
         hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
         rblClassType.XDataBind = rblClassType.GetBPMBindingString(masterTable);
         txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
@@ -54,6 +54,7 @@
 
 
 
+        hidAreaName.HiddenExpress = string.Format("javascript('AreaNameValueChange',{0})", rblArea.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
         txt2ETimeH.Items.Add(new ListItem("",""));
@@ -95,7 +96,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-<%--    <script src="../../scripts/eForm/eform002.min.js?20150117"></script>--%>
+    <script src="../../scripts/eForm/eform002.js?20250217004"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -240,7 +241,6 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtYearSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidYearSubsidy" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -259,15 +259,12 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidApprovedSubsidy" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_TripLocation", "累計補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                         <aspxform:XTextBox ID="hidAccumulatedSubsidy" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-
                         </div>
                     </div>
 
@@ -383,8 +380,8 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                ApplyShowUI();
-                TOPCO.lockRejectForm();
+                //ApplyShowUI();
+                //TOPCO.lockRejectForm();
             });
             validateMsg = {
                 NumberOfPeopleValue: "<%= PageLangs.Get("eform002_NumberOfPeople","人") %>",
