@@ -1,22 +1,56 @@
 ﻿var formId = "FRM002";
 window.onload = function () {
-    //年度可用總金額千分位
-    let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
-    if (txtBox && txtBox.value) {
-        txtBox.value = Number(txtBox.value).toLocaleString();
-    }
+    ////年度可用總金額千分位
+    //let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
+    //if (txtBox && txtBox.value) {
+    //    txtBox.value = Number(txtBox.value).toLocaleString();
+    //}
 };
 
 $(document).ready(function () {
+
     //年度可用總金額千分位
     var $inputElement = $('#txtYearSubsidy input[type="text"]');
     if ($inputElement.length) {
         var value = $inputElement.val();
         // 使用 jQuery 格式化數字為千分位
         $inputElement.val(Number(value).toLocaleString());
+    } 
+
+    //累計補助金額 txtAccumulatedSubsidy
+    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+    if ($inputAccumulatedSubsidy.length) {
+        var valueA = $inputAccumulatedSubsidy.val();
+        // 使用 jQuery 格式化數字為千分位
+        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+    } 
+
+    //訓練費用[輸入框]txtClassAmt、申請補助金額[輸入框] txtApplySubsidy、核定補助金額[輸入框]txtApprovedSubsidy
+    function formatNumberInput($input) {
+        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字、移除千分位逗號
+
+        if (value !== "") {
+            $input.val(Number(value).toLocaleString()); //自動加上千分位
+        } else {
+            $input.val("");
+        }
     }
 
-    //累計補助金額
+    function restrictInputToNumbers(event) {
+        if (!/[0-9]/.test(event.key)) { //控制輸入數值
+            event.preventDefault();
+        }
+    }
+    // 監聽多個輸入框
+    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
+    $inputs.on("input", function () {
+        formatNumberInput($(this));
+    });
+
+    $inputs.on("keypress", function (event) {
+        restrictInputToNumbers(event);
+    });
 
 
 });
