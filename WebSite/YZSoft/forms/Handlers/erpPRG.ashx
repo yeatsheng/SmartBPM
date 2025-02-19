@@ -72,7 +72,7 @@ public class erpPRG : YZServiceHandler
         var masterData = _frmSrv.GetMasterData(formData.ERPPRG.Cocode, formData.ERPPRG.DocType, formData.ERPPRG.FormInstID);
         var result = formData.ERPPRG;
 
-        switch (GetBPstation())
+        switch (bpStation)
         {
             case "R":
             case "B":
@@ -92,7 +92,9 @@ public class erpPRG : YZServiceHandler
             case "C":
                 result.DestinationUserP = _frmSrv.GetAllUsersInStationP(masterData);
                 break;
-            case "P":
+            case "P": //採購主管
+            case "E": //採購人員
+                    if (bpStation == "E") formData.ERPPRG.DestinationUserE = LoginUser.UserID;
                 _frmSrv.UpdateDPUSignEmpno(formData.ERPPRG);
                 break;
             default:
