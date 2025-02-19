@@ -29,7 +29,7 @@ public class eForm002 : YZServiceHandler
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
-        var formData = yzReq.GetFromPostData<Form112Data>();
+        var formData = yzReq.GetFromPostData<Form002Data>();
         var result = new FRM002DestinationUser();
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
@@ -49,9 +49,15 @@ public class eForm002 : YZServiceHandler
             case "Finish":
                 break;
             default:
+
+                    result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);               
+                    result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                    result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+
                 //result.MisAdminBpRoleId = _frmSrv.GetMisAdminBpRoleId(formData);
                 //result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                //result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                
                 break;
         }
 

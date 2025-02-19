@@ -174,59 +174,75 @@ function validation(data) {
     }
     else
     {
-        if (frm002['ApplySealType'] == '') {
-            msg += (validateMsg['ddlApplySealTypeValue'] + '\n');
+        if (frm002['ClassName'] == '') {
+            msg += (validateMsg['NoClassNameValue'] + '\n');
             result = false;
         }
-        if (frm002['ApplyScript'] == '') {
-            msg += (validateMsg['ddlApplyScriptValue'] + '\n');
+        if (frm002['Unit'] == '') {
+            msg += (validateMsg['NoUnitValue'] + '\n');
             result = false;
         }
-        if (frm002['ApplyScript'] == "1" || frm002['ApplyScript'] == "2") {
-            if (frm002['OldErpEmpno'] == '') { //此欄位提供[原保管人]無值可選時控卡
-                msg += (validateMsg['atcOldKeeperValue'] + '\n');
+        if (frm002['Area'] == '') {
+            msg += (validateMsg['NoAreaValue'] + '\n');
+            result = false;
+        } 
+        if (frm002['SClassDate'] == '' || frm002['EClassDate'] == '') {
+            msg += (validateMsg['NoClassDateValue'] + '\n');
+            result = false;
+        }
+        if (frm002['ClassTime'] == '' || frm002['ClassTime'] == '0') { //「上課總時數」為 0 時，禁止送單
+            msg += (validateMsg['NoClassTimeValue'] + '\n');
+            result = false;
+        } 
+        if (frm002['ClassAmt'] == '') {
+            msg += (validateMsg['NoClassAmtValue'] + '\n');
+            result = false;
+        } 
+        if (frm002['ApplySubsidy'] == '') {
+            msg += (validateMsg['NoApplySubsidyValue'] + '\n');
+            result = false;
+        } 
+        if (frm002['LearningGoals'] == '') {
+            msg += (validateMsg['NoLearningGoalsValue'] + '\n');
+            result = false;
+        }
+
+        var startDateInput = frm002['SClassDate']; // 開始日期
+        var endDateInput = frm002['EClassDate']; // 結束日期
+        if (startDateInput && endDateInput) {
+            // 轉換日期格式，把 "/" 變成 "-"
+            var standardizedStartDate = startDateInput.replace(/\//g, "-");
+            var standardizedEndDate = endDateInput.replace(/\//g, "-");
+
+            // 轉換為 Date 物件
+            var startDate = new Date(standardizedStartDate);
+            var endDate = new Date(standardizedEndDate);
+
+            // 檢查開始日期是否晚於結束日期
+            if (startDate > endDate) {
+                msg += (validateMsg['alertStartEndDate'] + '\n'); // 錯誤訊息
                 result = false;
             }
         }
 
-        var txtK01 = $('#txtK01 input').val();//原保管人資產編號顯示欄位
-        //申請原因為重製或註銷申請時需選擇原保管人
-        if (frm002['ApplyScript'] == "1" || frm002['ApplyScript'] == "2") {
-            if (frm002['ApplySealType'] == 'Control') {
-                if (txtK01 == '') { //txtK01此欄位在有資料可選時會有值
-                    msg += (validateMsg['atcOldKeeperValue'] + '\n'); 
-                    result = false;
 
-                }
-            }
 
-        }
+        //var dateInput = frm002['SClassDate']; // 獲取日期輸入值，例如 "2023-03-06 00:00:00.000"
+        //// 轉換日期格式，將 "/" 替換為 "-"
+        //var standardizedDateInput = dateInput.replace(/\//g, "-");
+        //var date1 = new Date(standardizedDateInput);
+        //// 獲取今天的日期
+        //var today = new Date();
+        //today.setHours(0, 0, 0, 0); // 清除時間部分，僅比較日期
+        //if (date1 <= today) {
+        //    //alert("所選日期必須在今天之後！");
+        //    msg += (validateMsg['alerttODAYValue'] + '\n');
+        //    result = false;
 
-        if (frm002['Keeper'] == '' && frm002['KeeperName'] == '') {
-            msg += (validateMsg['atcKeeperValue'] + '\n');
-            result = false;
-        }
-        if (frm002['SealDepartmentName'] == '') {
-            msg += (validateMsg['ddlSealDepartmentNameValue'] + '\n');
-            result = false;
-        }
-        if (frm002['ApplyReason'] == '') {
-            msg += (validateMsg['txtApplyReasonValue'] + '\n');
-            result = false;
-        }
-        if (frm002['SealContent'] == '') {
-            msg += (validateMsg['txtSealContentValue'] + '\n');
-            result = false;
-        }
-        if (frm002['Description'] == '') {
-            msg += (validateMsg['txtDescriptionValue'] + '\n');
-            result = false;
-        }
+        //}
+
 
     }
-
-    
-
 
     
     if (msg != '') alert(msg);

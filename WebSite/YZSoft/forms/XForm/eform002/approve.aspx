@@ -16,54 +16,46 @@
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        var masterTable = "FRM023";
-        var srv = new FRM023Service(_dbSrv);
-        uceFormHeader.FormName = PageLangs.Get("eform023_FormName", "印章制廢申請表");
+        var masterTable = "FRM002";
+        var d1Table = "FRM002_D1";
+        var srv = new FRM002Service(_dbSrv);
+        var _procSrv = new ProcessService();
+        uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
 
+        lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
+        lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
+        hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
+        rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
+        rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
+        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
+        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
+        hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
+        hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
+        txtClassLocation.XDataBind = txtClassLocation.GetBPMBindingString(masterTable);
+        hidClassLocation.XDataBind = hidClassLocation.GetBPMBindingString(masterTable);
+        lblExitTime.XDataBind = lblExitTime.GetBPMBindingString(masterTable);
+        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        hidClassTime.XDataBind = hidClassTime.GetBPMBindingString(masterTable);
+        lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
+        lblYearSubsidy.XDataBind = lblYearSubsidy.GetBPMBindingString(masterTable);
+        lblApplySubsidy.XDataBind = lblApplySubsidy.GetBPMBindingString(masterTable);
+        txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        lblAccumulatedSubsidy.XDataBind = lblAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
+        rblClassType.XDataBind = rblClassType.GetBPMBindingString(masterTable);
+        txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
+        lblLearningGoals.XDataBind = lblLearningGoals.GetBPMBindingString(masterTable);
+        txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
+        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
-        var formData = GetFormData<Form023Data>();
-        //var OldSealUsageVal = formData.FRM023.OldSealUsage;
-        //if (OldSealUsageVal == "1") { 
-        //lblOldSealTypeName.Visible = true;
-        //}
-        hidCocode.Value = formData.FRM023.CoCode;
-
-        lblApplySealName.XDataBind = lblApplySealName.GetBPMBindingString(masterTable);
-        hidApplySealType.XDataBind = hidApplySealType.GetBPMBindingString(masterTable);
-        hidApplySeal.XDataBind = hidApplySeal.GetBPMBindingString(masterTable);
-        lblApplyScriptName.XDataBind = lblApplyScriptName.GetBPMBindingString(masterTable);
-        hidApplyScript.XDataBind = hidApplyScript.GetBPMBindingString(masterTable);
-        lblKeeperName.XDataBind = lblKeeperName.GetBPMBindingString(masterTable);
-        lblSealDepartmentName.XDataBind = lblSealDepartmentName.GetBPMBindingString(masterTable);
-
-        //lblOldKeeper.XDataBind = lblOldKeeper.GetBPMBindingString(masterTable);
-        lblOldSealUsageName.XDataBind = lblOldSealUsageName.GetBPMBindingString(masterTable);
-        hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
-
-        lblOldSealTypeName.XDataBind = lblOldSealTypeName.GetBPMBindingString(masterTable);
-        //hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
-
-
-
-        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
-        uctApplyReason.XDataBind = uctApplyReason.GetBPMBindingString(masterTable);
-        uctSealContent.XDataBind = uctSealContent.GetBPMBindingString(masterTable);
-        uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
-
-        lblOldAsno_Ex.XDataBind = lblOldAsno_Ex.GetBPMBindingString(masterTable);
-        lblOldAsDesc_Ex.XDataBind = lblOldAsDesc_Ex.GetBPMBindingString(masterTable);
-        lblOldMemo_Ex.XDataBind = lblOldMemo_Ex.GetBPMBindingString(masterTable);
-        lblOldKeepUser_Ex.XDataBind = lblOldKeepUser_Ex.GetBPMBindingString(masterTable);
-        lblOldErpEmpno_Ex.XDataBind = lblOldErpEmpno_Ex.GetBPMBindingString(masterTable);
-
-        txtNewASNO.XDataBind = txtNewASNO.GetBPMBindingString(masterTable);
-        rblAsstatus.XDataBind = rblAsstatus.GetBPMBindingString(masterTable);
-        dtpOldSealTakeDate.XDataBind = dtpOldSealTakeDate.GetBPMBindingString(masterTable);
-        hidmultiCustodians.XDataBind = hidmultiCustodians.GetBPMBindingString(masterTable);
-        hidisControl.XDataBind = hidisControl.GetBPMBindingString(masterTable);
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+        txtSubClassName.XDataBind = txtSubClassName.GetBPMBindingString(d1Table);
+        txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
+        #endregion
 
         if (Request["did"] != null)//草稿
         {
@@ -72,36 +64,25 @@
         }
 
         hidApplyScript.HiddenExpress = string.Format("javascript('hidApplyScriptValueChange',{0})", hidApplyScript.XDataBind);
-        //hidOldSealUsageName.HiddenExpress = string.Format("javascript('OldSealUsageValueChange',{0})", ddlOldSealUsage.XDataBind);
-        //hidOldSealTypeName.HiddenExpress = string.Format("javascript('ddlOldSealTypeValueChange',{0})", ddlOldSealType.XDataBind);
-        //hidSealDepartmentName.HiddenExpress = string.Format("javascript('SealDepartmentValueChange',{0})", ddlSealDepartment.XDataBind);//承辦刻印單位
 
-        //if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
-        //{
-        //    hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORTZValueChange',{0})", ddlApplySealType.XDataBind);
-        //    hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORTZValueChange',{0})", ddlApplyScript.XDataBind);
 
-        //}
-        //else if (LoginUser.CoCode == "M") {
-        //    hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealFORMValueChange',{0})", ddlApplySealType.XDataBind);
-        //    hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptFORMValueChange',{0})", ddlApplyScript.XDataBind);
-        //}
-        //else
-        //{
-        //    hidApplySealName.HiddenExpress = string.Format("javascript('ApplySealValueChange',{0})", ddlApplySealType.XDataBind);
-        //    hidApplyScriptName.HiddenExpress = string.Format("javascript('ApplyScriptValueChange',{0})", ddlApplyScript.XDataBind);
-        //}
-        if(FormSetting.IsShowReportTo && bpStation.Equals("D") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser)) 
-        { 
-            uceFormApply.HasReportTo = true;
-            hidIsReportToChairman.Value = "NO";
-        }
+        var formData = GetFormData<Form002Data>();
+        var groupChairman=_procSrv.GetBPRoleUser(formData.FRM002.CoCode, "GroupChairman"); //集董
 
-        var OldSealUsageVal = formData.FRM023.OldSealUsage;
-        if (OldSealUsageVal == "1")
+        //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (formData.FRM002.HasReportToBtn == "true" && GetBPstation() == "C" && LoginUser.UserID.Equals(formData.FRM002.ReportToPreSigner))
         {
-            spanOldSealType.Visible = true;
+            uceFormApply.HasReportTo = false;
         }
+
+
+        //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
+        if (GetBPstation() == "C" && LoginUser.UserID.Equals(groupChairman))
+        {
+            uceFormApply.HasUnderstand = true;
+        }
+
+
         if (bpStation == "F") {//F-行政人員，需要上傳印鑑圖檔
             uceFormFileUpload.ReadOnly = false;
         }
@@ -109,16 +90,15 @@
         //dtpOldSealTakeDate.Enabled = true;
         //txtNewASNO.Enabled = true;
         if (bpStation == "J") {
-            dtpOldSealTakeDate.Enabled = true;
-            txtNewASNO.Enabled = true;
+            //dtpOldSealTakeDate.Enabled = true;
+            //txtNewASNO.Enabled = true;
         }
 
 
-        XLabel1.Text= PageLangs.Get("EForm217_Interviewee", "管制類別");
         InitializeLang();
         Bind(srv);
     }
-    private void Bind(FRM023Service srv)
+    private void Bind(FRM002Service srv)
     {
 
         if (LoginUser.CoCode == "Z" || LoginUser.CoCode =="T")
@@ -163,7 +143,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250113001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113001"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -189,297 +169,303 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="true"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A" ReadOnly="true"></uc3:uceFormApplyInfoHR>
                     <br />
+                    <!-- 各表單內容 -->
+                    <div class="row TBborder mt-4">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_lblClassNameTitle", "課程名稱")%>
+                          
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblClassName" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
 
                     <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_ApplySealType", "印鑑類別選擇")%></span>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblApplySealName" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span> 
+                           <%=PageLangs.Get("EForm002_UnitTitlee", "授課單位")%>
                         </div>
+                        <div class="col-10 ContentA AlignL">
+                            <aspxform:XLabel ID="lblUnit" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+
+                     <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                           <%=PageLangs.Get("EForm002_AreaTitle", "受訓地點")%>
+                        </div>
+                        <div class="col-4 ContentB align-items-center">
+                            <aspxform:XTextBox ID="hidAreaName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblArea" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="1" id="rblArea_1" type="radio" name="AreaOptions" Text="國內" Selected="True" ></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblArea_2" type="radio" name="AreaOptions" Text="國外" ></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                        </div>
+                    </div>
+
                     <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_ApplyScript", "申請原因")%></span>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblApplyScriptName" runat="server"></aspxform:XLabel>
-                            </div>
-                        
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm002_ClassCategor", "課程類別")%>
                         </div>
-                    <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm023_atcKeeper", "保管人")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblKeeperName" runat="server"></aspxform:XLabel>
-                            </div>
-                            
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XRadioButtonList ID="rblClassCategory" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="S" id="rblClassCategory_1" type="radio" name="ClassCategoryOptions" Text="單一課程" Selected="True" ></asp:ListItem>
+                                <asp:ListItem Value="M" id="rblClassCategory_2" type="radio" name="ClassCategoryOptions" Text="系列課程" ></asp:ListItem>
+                            </aspxform:XRadioButtonList>
                         </div>
-                    <div class="row TBborder">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_SealDepartmentName", "承辦刻印單位")%></span>
-                            </div>
-                        <%--取用R2表--%>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblSealDepartmentName" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-2 Title bg-gray">
+    
+
                         </div>
-                    <div class="row TBborder" id="OldKeeper_div">
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <%=PageLangs.Get("EForm023_OldKeeper", "原保管人")%>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <div class=" w-100">
-                                    <%--<aspxform:XLabel ID="lblOldKeeper" runat="server"></aspxform:XLabel>--%>
+                        <div class="col-4 ContentA AlignL">
 
-                                    <div class="row TBborder" id="OldSealUsageF_div">
-                                <div class="row TBborder">
-                            <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_asno", "資產編號")%></div>
-                                <div class="col-6 ContentB BrText">           
-                                    <aspxform:XLabel ID="lblOldAsno_Ex" runat="server"></aspxform:XLabel>
-                                </div>
-                            </div>
+                        </div>
+                    </div>
 
-                            <div class="row TBborder">
-                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK02", "印鑑類別")%></div>
-                                <div class="col-6 ContentB BrText">
-                                    <aspxform:XLabel ID="lblOldAsDesc_Ex" runat="server"></aspxform:XLabel>
-                                </div>
+                    <div class="row TBborder" id ="div_addbtn">
+                        <div class="col-10 ContentB">
+                            <div class="col-2 tr-box" id ="divAddedRevisions" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform002_AddedRevisions","新增") %></button>
                             </div>
-                                <div class="row TBborder">
-                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK03", "印鑑內容")%></div>
-                                <div class="col-6 ContentB BrText">
-                                    <aspxform:XLabel ID="lblOldMemo_Ex" runat="server"></aspxform:XLabel>
                                 </div>
+                     <div class="col-2 tr-box">
+                            <div class="col-2 tr-box">
                             </div>
-                                <div class="row TBborder">
-                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK04", "原保管人")%></div>
-                                <div class="col-6 ContentB BrText">
-                                    <aspxform:XLabel ID="lblOldKeepUser_Ex" runat="server"></aspxform:XLabel>
+                            <div class="col-2 tr-box">
                                 </div>
-                            </div>
-                                <div class="row TBborder">
-                                <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
-                                <div class="col-6 ContentB BrText">
-                                    <aspxform:XLabel ID="lblOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
+                            <div class="col-4 tr-box" >
+                               
                                 </div>
-                            </div>
-
-                                        </div>
-
-
-                                    
-                           </div>
+                          
+                        </div>
+                    </div>
+                    <div class="row TBborder" id ="div_delbtn">
+                        <table class="table table-bordered" id="tableD1"  runat="server">
+                        <thead class="table-secondary" >
+                            <tr>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform02_DocSeq","序號") %></th>
+    
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform002_ToAddress","系列課程名稱") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform002_Remark","時數") %></th>
                                 
-                            </div>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+
+                                <td class="text-start" style="background-color:white">
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                         </div>
 
-
-                    <div class="row TBborder" id="OldSealUsage_div" >
-                            <div class="col-2 Title bg-gray">
-                                <span class="font-red">*</span>
-                                <span><%=PageLangs.Get("eform023_OldSealUsage", "舊印章處理方式")%></span>
-                            </div>
-                            <div class="col-10 ContentB">
-                                <aspxform:XLabel ID="lblOldSealUsageName" runat="server"></aspxform:XLabel>
-
-                                <span id="spanOldSealType" runat="server" visible="false">
-                                    <aspxform:XLabel ID="XLabel1" runat=server text="" style="color: Blue; font-weight: bold;"></aspxform:XLabel>
-                                    <aspxform:XLabel ID="lblOldSealTypeName" runat="server" style="color: Blue; font-weight: bold;"></aspxform:XLabel>
-                                    </span>
-                         
-                            </div>
-                        </div>
-
-                    <br />
                     
-                    <%--重複印鑑資訊--%>
-                    <div class="table-responsive-sm" id="DuplicateSeal_div" style="display: none;">
-                      <div class="row TBborder">
-                        <div class="col-12 TitleTleft bg-gray ">
-                            <aspxform:XLabel ID="lblDuplicateSeal" runat="server" Text="重複印鑑資訊" CssClass="font-red"></aspxform:XLabel>
-                        </div>
-                      </div>
-                   
 
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_asno", "資產編號")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblRedOldAsno_Ex" runat="server"></aspxform:XLabel>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                           <%=PageLangs.Get("lblClassDate", "上課日期")%>
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                             <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                              <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
+                             <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
+                          
                         </div>
                     </div>
 
                     <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK02", "印鑑類別")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblRedOldAsDesc_Ex" runat="server"></aspxform:XLabel>
+                        <div class="col-2 Title bg-gray">
+                           <%=PageLangs.Get("EForm002_ClassTime", "上課時間")%>
+                        </div>
+                        <div class="col-10 ContentB align-middle">
+                              <aspxform:XDropDownList ID="txt2STimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2STimeM" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2ETimeH" runat="server" CssClass="w-10"/>
+                              <aspxform:XLabel ID="XLabel3" runat="server">：</aspxform:XLabel>
+                              <aspxform:XDropDownList ID="txt2ETimeM" runat="server" CssClass="w-10"/>
+
+                             <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                     </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK03", "印鑑內容")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblRedOldMemo_Ex" runat="server"></aspxform:XLabel>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                              <%=PageLangs.Get("EForm002_ClassLocation", "上課地點")%>
+                              
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtClassLocation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidClassLocation" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm002_ExitTime", "預計離開辦公室時間")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblExitTime" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK04", "原保管人")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblRedOldKeepUser_Ex" runat="server"></aspxform:XLabel> 
-                        </div> <%--OldKeeperName--%>
-                            <aspxform:XTextBox ID="hidOldKeeper" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                              <%=PageLangs.Get("EForm002_ALLTim", "上課總時數")%>
+                              
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+                             <aspxform:XTextBox ID="hidClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_ClassAmt", "訓練費用")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblClassAmt" runat="server"></aspxform:XLabel>
+                        </div>
                     </div>
-                        <div class="row TBborder">
-                        <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
-                        <div class="col-6 ContentB BrText">
-                            <aspxform:XLabel ID="lblRedOldErpEmpno_Ex" runat="server"></aspxform:XLabel>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                              <%=PageLangs.Get("EForm002_YearSubsidy", "年度可用總金額")%>
+                              
                         </div>
-                            <aspxform:XTextBox ID="hidOldErpEmpno" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblYearSubsidy" runat="server"></aspxform:XLabel>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_ApplySubsidy", "申請補助金額")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblApplySubsidy" runat="server"></aspxform:XLabel>
+                        </div>
                     </div>
-                </div>
 
-                    <br />
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <span class="font-red">*</span>
+                              <%=PageLangs.Get("EForm002_ApprovedSubsidy", "核定補助金額")%>
+                              
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm002_AccumulatedSubsidy", "累計補助金額")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XLabel ID="lblAccumulatedSubsidy" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
 
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                             <%=PageLangs.Get("EForm002_ClassType", "訓練類別")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="hidClassTypeDesc" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblClassType" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                                <asp:ListItem Value="1" id="rblClassType_1" type="radio" name="ClassTypeOptions" Text="一般短期外訓" ></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblClassType_2" type="radio" name="ClassTypeOptions" Text="出國受訓" ></asp:ListItem>
+                                <asp:ListItem Value="1" id="rblClassType_3" type="radio" name="ClassTypeOptions" Text="長期進修" ></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
 
-                    <div class="row TBborder " runat="server">
-                            <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm023_remark", "申請事由及用途說明")%>
-                            </div> 
+                            </aspxform:XRadioButtonList>
                         </div>
-                        <div class="row TBborder " runat="server">
-                            <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <uc3:ucHtmlText ID="uctApplyReason" runat="server" />
-                            </div>
-                        </div>
-                    <div class="row TBborder " runat="server">
-                            <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm023_SealContent", "刻印內容")%>
-                            </div> 
-                        </div>
-                        <div class="row TBborder " runat="server">
-                            <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <uc3:ucHtmlText ID="uctSealContent" runat="server" />
-                            </div>
-                        </div>
-                    <div class="row TBborder " runat="server">
-                            <div class="col-12 Title bg-gray d-flex justify-content-start text-left">
-                                 ■<%=PageLangs.Get("EForm023_Description", "刻印格式說明")%>
-                            </div> 
-                        </div>
-                        <div class="row TBborder " runat="server">
-                            <div class="col-12 ContentB d-flex align-items-center pt-1 pb-1">
-                                <uc3:ucHtmlText ID="uctDescription" runat="server" />
-                            </div>
-                        </div>
+                    </div>
 
-                     <br />                            
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_CreditsEarned", "本年度已修習學分")%>
+                          
+                        </div>
+                        <div class="col-10 ContentA AlignL">
+                          <aspxform:XTextBox ID="txtCreditsEarned" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_LearningGoals", "受訓之學習目的")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblLearningGoals" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
 
-                    <br />
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm002_QuitScript", "離職扣款說明")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtQuitScript" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    </br>
+                    <div class="not007">
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_1", "依現行教育訓練程序書之規定：")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_2", "‧學分認列原則：(1) 每滿三小時認列一學分，未滿三小時者，依比例認列。 (2)單項課程與系列課程至多認列六學分。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_3", "‧申請表須附資料：請申請同仁上傳課程相關資訊(課程時間、大綱、辦訓單位等)。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_4", "‧若訓練課程改期或取消，煩請申請同仁發送「資料異動申請單」。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_5", "‧外部訓練之費用由同仁先行支付；待結訓後憑簽核通過之「個人教育訓練報告書」進行費用請款。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_6", "‧補助金額：(1) 一至四職等同仁每年以不超過新台幣一萬元為原則。(2) 五職等(含)以上同仁每年以不超過新台幣二萬元為原則。(3) 超過年度補助金額者須於表單內詳述受訓需求，表單簽核至集團董事長審核，經集團董事長核准後，費用得由公司補助。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm001_caption_7", "‧國外受訓同仁須填寫國外訓練切結書；長期進修同仁及專案培訓同仁須填寫工作契約，並交人力資源一部黃敏茹歸檔。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm001_caption_8", "‧敬請於課程結束日往後算的一個月內發起「個人教育訓練報告書」，以利學分認列。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm001_caption_9", "‧「敎育訓練補助同仁資格律定」說明：任職未滿一年的同仁如欲申請敎育訓練補助，需經主管推薦且經集團董事長同意。")%>
+                        </p>
+                    </div>
 
                     <div class="mt-4">
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" IsShowUploader="true"/>
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
-                            <div class="not007" id="DesignRemark" >
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption1", "管制印鑑資產編號")%> <aspxform:XTextBox ID="txtNewASNO" Style="width: 242px;" BorderWidth=1 BorderColor=#DCDCDC runat=server Enabled="false"></aspxform:XTextBox>
-                                </h2>                        
-                            </div>
-                        <div class="not00777" id="DesignRemark1" >
-                                <h2 class="SubTitle" >
-                                    <span><%=PageLangs.Get("EForm023_caption2", "原印鑑註銷：")%></span>
-                                    <aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true"></aspxform:XTextBox>
-        <span class="radioList">
-            <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                <asp:ListItem Value="1" id="rblAsstatus_1" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
-                <asp:ListItem Value="2" id="rblAsstatus_2" name="AsstatusOptions" Text="已註銷"></asp:ListItem>
-            </aspxform:XRadioButtonList>
-        </span>
-                                    
-<%--<aspxform:XTextBox ID="disAsstatus" runat="server" HiddenInput="true" ></aspxform:XTextBox>
-                                <aspxform:XRadioButtonList ID="rblAsstatus" runat="server" RepeatDirection="Horizontal" Enabled="false">
-                                    <asp:ListItem Value="1" id="rblAsstatus_1" name="AsstatusOptions" Text="尚未註銷" Selected="True"></asp:ListItem>
-                                    <asp:ListItem Value="2" id="rblAsstatus_2" name="AsstatusOptions" Text="已註銷" ></asp:ListItem>
-                                </aspxform:XRadioButtonList>--%>
+                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                    <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
+                    <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
 
-                                </h2>     
-                            
-                            <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption5", "資產處分日期：")%><aspxform:XDateTimePicker ID="dtpOldSealTakeDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"/>
-                                </h2>
-                            </div>
-                        <div class="not007" id="DesignRemark2">
-                                <h2 class="SubTitle" ><%=PageLangs.Get("EForm023_caption6", "戳印欄位")%>
-                                </h2>                        
-                            </div>
-                        <div class="not007" id="DesignRemar3" >
-                            <aspxform:XTextBox ID="XTextBox1" runat="server" ForeColor="Black" BorderColor="#DCDCDC" CssClass="s9lh14ls1 w-100" Font-Underline="False"
-                                            Enabled="false" Height="63px"  BorderWidth="2px"></aspxform:XTextBox>
-                            </div>
-                        <br/>
-
-                        <div>
-                            <table style="width: 197px; border: 0px;">
-                                <tr>
-                                    <td style="width: 197px; height: 21px" align="center">
-                                        <asp:Label ID="lblSign4_Title" runat="server"  Font-Underline="False"
-                                            Text=""/><%=PageLangs.Get("EForm023_Sign4_Name", "保管人簽名")%></td>
-                                </tr>
-                                <tr>
-                                    <td style="width: 197px; height: 18px">
-                                        <asp:Label ID="lblSign4_Name" runat="server" BorderWidth="1px" CssClass="s9lh14ls1"
-                                            Font-Underline="False" ForeColor="Black" Height="36px" Width="177px" /></td>
-                                </tr>
-                            </table>
-                        </div>
-                        <div class="not007" id="div_DesignRemarkA" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
-                        </h2>
-                        <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_caption_1", "1、驗收與請款：")%>
-                        </p>
-                        <p class="ListText font-red" style="color:#831E16">
-                            &nbsp;<%=PageLangs.Get("EForm023_caption_11", "(1)由行政承辦刻印者，在表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
-                        </p>
-                        <p class="ListText font-red" style="color:#831E16">
-                            &nbsp;<%=PageLangs.Get("EForm023_caption_12", "(2)由工地以零用金自行刻印者，需將完成簽核流程的表單附於零用金報支單後，以供核對。")%>
-                        </p>
-                            <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_caption_2", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
-                        </p>
-                            <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_caption_3", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
-                        </p>
-                            <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_caption_4", "4、如欲購買現成(毋需刻製)便章，請使用「文具用品請購單」。")%>
-                        </p>
                         
-                    </div>
+                    
 
-                        <div class="not007" id="div_DesignRemarkZ" style="display: none;">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm023_caption", "備註")%>
-                        </h2>
-
-                        <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_captionZ_2", "1、驗收與請款： 表單流程結束後，由行政承辦列印此表單予會計作為請款憑證。(管制印鑑的請款憑證不用蓋戳印；非管制印鑑的請款憑證要蓋戳印）。")%>
-                        </p>
-                            <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_captionZ_3", "2、戳印留存：管制印鑑另留存一份戳印文件作為印鑑卡，經欄位下方指定人員簽名後，由行政歸檔。")%>
-                        </p>
-                            <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm023_captionZ_4", "3、管制類印鑑若重製或註銷，需繳回原印鑑至行政單位，由其保管或銷毀。")%>
-                        </p>
-                        
-                    </div>
-                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
-                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
-                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
-                        <uc3:uceFormApply ID="uceFormApply" runat="server"/>
+                    <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
+                    <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
                 </div>
             </section>
@@ -555,26 +541,26 @@
 
             //必填欄位
             validateMsg = {
-                dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform023_dtpOldSealTakeDateValue","資產處分日期必填") %>',
-                NewASNOValue: '<%= PageLangs.Get("eform023_NewASNOValue","印鑑資產編號必填") %>',
-                NewASNOValuelength: '<%= PageLangs.Get("eform023_NewASNOValuelength","編號應大於10碼") %>',
-                AttachFilesValue: '<%= PageLangs.Get("eform023_AttachFilesValue","需上傳印鑑圖檔") %>',
+                dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform002_dtpOldSealTakeDateValue","資產處分日期必填") %>',
+                NewASNOValue: '<%= PageLangs.Get("eform002_NewASNOValue","印鑑資產編號必填") %>',
+                NewASNOValuelength: '<%= PageLangs.Get("eform002_NewASNOValuelength","編號應大於10碼") %>',
+                AttachFilesValue: '<%= PageLangs.Get("eform002_AttachFilesValue","需上傳印鑑圖檔") %>',
 
             };
             valueText = {
-                titleText: '<%= PageLangs.Get("eform023_titleText", "印章制廢申請")%>',
-                yes: '<%= PageLangs.Get("eform023_yes", "是")%>',
-                no: '<%= PageLangs.Get("eform023_no", "否")%>',
+                titleText: '<%= PageLangs.Get("eform002_titleText", "印章制廢申請")%>',
+                yes: '<%= PageLangs.Get("eform002_yes", "是")%>',
+                no: '<%= PageLangs.Get("eform002_no", "否")%>',
 
             };
             valMsg = {
-                lblplayText1: '<%= PageLangs.Get("eform023_lblplayText1", "(印鑑類別：")%>',
-                lblplayText2: '<%= PageLangs.Get("eform023_lblplayText2", "，申請原因：")%>',
-                lblplayText3: '<%= PageLangs.Get("eform023_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
-                lblplayText4: '<%= PageLangs.Get("eform023_lblplayText4", "，舊印章處理方式：")%>',
+                lblplayText1: '<%= PageLangs.Get("eform002_lblplayText1", "(印鑑類別：")%>',
+                lblplayText2: '<%= PageLangs.Get("eform002_lblplayText2", "，申請原因：")%>',
+                lblplayText3: '<%= PageLangs.Get("eform002_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
+                lblplayText4: '<%= PageLangs.Get("eform002_lblplayText4", "，舊印章處理方式：")%>',
 
-                lblplayText5: '<%= PageLangs.Get("eform023_lblplayText5", "(管制類別：")%>',
-                lblplayText6: '<%= PageLangs.Get("eform023_lblplayText6", "重複印鑑資訊")%>',
+                lblplayText5: '<%= PageLangs.Get("eform002_lblplayText5", "(管制類別：")%>',
+                lblplayText6: '<%= PageLangs.Get("eform002_lblplayText6", "重複印鑑資訊")%>',
             };
         </script>
     </form>

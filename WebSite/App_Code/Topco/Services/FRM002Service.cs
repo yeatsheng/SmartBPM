@@ -116,4 +116,247 @@ public class FRM002Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
+
+    /// <summary>
+    /// 取得備註人力資源一部承辦人員
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string HR_Assist3(string coCode)
+    {
+        try
+        {
+            var Assist3Empno = _procSrv.GetBPRoleUser(coCode, "HR_Assist3");
+            if (string.IsNullOrEmpty(Assist3Empno))
+            {
+                return "未設定 HR_Assist3";
+            }
+
+            var EmpName = GetEmpName(coCode, Assist3Empno);
+            return string.IsNullOrEmpty(EmpName) ? "未找到對應人員" : EmpName;
+        }
+        catch (Exception ex)
+        {
+            // 記錄錯誤日誌，避免影響系統運行
+            //LogError("HR_Assist3", ex);
+            return "系統錯誤，請聯絡管理員";
+        }
+    }
+
+    /// <summary>
+    /// 取得中文姓名資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empno">工號</param>
+    /// <returns></returns>
+    public string GetEmpName(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = string.Format(@"Select empnamec from dcd003$master where cocode=:cocode and empno=:empno");
+            var sqlParams = new { cocode = cocode, empno = empno };
+            return ee.ExecuteDataTable(sql, sqlParams).Rows[0]["empnamec"].ToString();
+        }
+    }
+
+    /// <summary>
+    /// 取得會簽人員的簽核資訊
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationB(Form002Data formData)
+    {
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
+
+        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
+
+        return nextUser;
+    }
+
+
+    
+    /// <summary>
+    /// 取得G-教育訓練承辦
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationG(Form002Data formData)
+    {
+        var receiver = "";
+        var cocodeVal = formData.FRM002.CoCode;
+        //if (string.IsNullOrEmpty(cocodeVal))
+        //{
+        //    return "未提供 CoCode";
+        //}
+
+        if (cocodeVal.StartsWith("G"))
+        {
+            receiver = _procSrv.GetBPRoleUser("G", "HR_Assist3") + ";" +
+                       _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
+        }
+        else {
+            // 預設：簽核角色：HR_Assist3
+            receiver = _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
+        }
+
+        return receiver;
+    }
+
+    /// <summary>
+    /// 取得D-教育訓練主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationD(Form002Data formData)
+    {
+        var receiverList = new List<string>();
+        var cocodeVal = formData.FRM002.CoCode;
+
+        //Z*、T01(上海崇耀)、T02(興業化學)、T04(崇菱化工)，教育訓練主管(簽核角色：Train) + 人事處主管(簽核角色：HR_Admin)
+        //G*、T* 且非T01、T02和T04、J21(越頂)、US1(美國子公司)，人事處主管(簽核角色：HR_Admin)
+        if (cocodeVal.StartsWith("Z") || cocodeVal == "T01" || cocodeVal == "T02" || cocodeVal == "T04")
+        {
+            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "Train")); // 教育訓練主管 (Train)
+            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
+        }
+        // G*、T* (但排除 T01、T02、T04)、J21、US1
+        else if (cocodeVal.StartsWith("G") || (cocodeVal.StartsWith("T") && cocodeVal != "T01" && cocodeVal != "T02" && cocodeVal != "T04") || cocodeVal == "J21" || cocodeVal == "US1")
+        {
+            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin")); // 人事處主管 (HR_Admin)
+        }
+        else
+        {
+            //預設，A(崇越)公司的人力資源一部(00235)的部主管 + 人事處主管(簽核角色：HR_Admin)
+            //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
+
+            //去叫Get235Empno執行sql，看return甚麼
+
+            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Assist"));
+        }
+
+        // 過濾掉空值並合併結果
+        return string.Join(";", receiverList.Where(r => !string.IsNullOrEmpty(r)));
+        //return receiver;
+    }
+    /// <summary>
+    /// 取得H-人事階層主管
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationH(Form002Data formData)
+    {
+
+        var receiver = "";
+        var cocodeVal = formData.FRM002.CoCode;
+        //if (string.IsNullOrEmpty(cocodeVal))
+        //{
+        //    return "未提供 CoCode";
+        //}
+
+
+        //預設，A(崇越)公司的人力資源一部(00235)的部主管 + 人事處主管(簽核角色：HR_Admin) 03911 +人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
+        var dept235all = Get235Empno();
+        var HR_Admin = _procSrv.GetBPRoleUser(cocodeVal, "HR_Admin");//人事處主管
+        var leader = GetLeaderEmpno(HR_Admin);//人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
+
+        //檢查上面回傳甚麼
+
+
+        return receiver;
+    }
+
+
+    /// <summary>
+    /// 取得人力資源一部(00235)的部主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public DataTable Get235Empno() 
+    {
+
+        string sql = "";
+        //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
+
+        sql = string.Format(@"
+                    select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
+
+        ");
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            return ee.ExecuteDataTable(sql);
+        }
+
+        //是否可以輸出工號;工號;工號
+    }
+
+
+    /// <summary>
+    /// 取得A公司直屬主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public string GetLeaderEmpno(string empno)
+    {
+        string sql = string.Format(@"
+        SELECT LEADER 
+        FROM dcd003$master 
+        WHERE cocode = 'A' 
+          AND quitdate IS NULL 
+          AND estatus <> '3' 
+          AND EMPNO = '{0}'
+    ", empno);
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var dt = ee.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                return dt.Rows[0]["LEADER"].ToString(); // 取第一列的 LEADER 值
+            }
+        }
+
+        return string.Empty; // 若查無資料，回傳空字串
+    }
+
+
+    /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGC(Form014Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-0";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    //public string ReportToPreSigner(Form014Data formData, UserInfoModel loginUser)
+    //{
+    //    var reporttopresigner = "";
+    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+    //    List<string> stationASigners = GetAllUsersInStationC(formData).Split(';').ToList(); //階層主管
+    //    for (var i = 0; i < stationASigners.Count; i++)
+    //    {
+    //        if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+    //            reporttopresigner = stationASigners[i - 1];
+    //    }
+    //    return reporttopresigner;
+    //}
+
+
+
 }
