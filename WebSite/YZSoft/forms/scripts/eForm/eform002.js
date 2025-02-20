@@ -71,6 +71,27 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
     //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
 
+    
+   
+
+    //1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
+    if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval))
+    {
+        //2.「申請補助金額ApplySubsidy」超過0元
+        if (frm002['ApplySubsidy'] > 0) {
+            //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
+
+            //金額資料類型numeric(10, 0)
+            if (frm002['AccumulatedSubsidy'] + frm002['ApplySubsidy'] > frm002['YearSubsidy']) {
+                //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
+                TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
+            }
+
+        }
+    }
+
+
+    
 
 
     //塞完資料再檢查
@@ -121,33 +142,22 @@ function approveDoTransaction(data) {//簽核加上
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
     
     
-    if (bpStation == 'J') {
-        //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
-        if (frm002.ApplyScript == "1" || frm002.ApplyScript == "2") {
-            if (OldSealUsageVal == "1") {//舊印章處理方式為「保留」時(OldSealUsage保留=1)
-                //將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新
-                var resultUpdate = TOPCO.ajax('../../Handlers/eForm002.ashx?method=Updatedfx075&OldSealTypeName=' + OldSealTypeNameVal + '&OldASNO=' + OldASNOVal + '&cocode=' + cocode);
+    if (bpStation == 'G') { //G-教育訓練承辦
+        //開放填寫訓練類別ClassTypeDesc，必填
 
-            }
-            if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
-                if (oldSealTakeDate !== "") {
-                    var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
-                    //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
-                    var resultUpdate = TOPCO.ajax('../../Handlers/eForm002.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + formattedDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
-
-                }
-                
-
-            }
-        }
     }
-    //debugger;
-    //if (OldSealUsageVal == "0") {//舊印章處理方式為「註銷」時(OldSealUsage註銷=0)
-    //    //將舊印章資產狀態註記為註銷(asstatus='1')，表單編號寫到註銷單號(take_no)、註銷日期(takedate)
-    //    var resultUpdate = TOPCO.ajax('../../Handlers/eForm002.ashx?method=Updatedfx075Asstatus&FormInstID=' + formInstID + '&OldSealTakeDate=' + testDate + '&cocode=' + cocode + '&OldASNO=' + OldASNOVal);
+    if (bpStation == 'H' || bpStation == 'D') { //人事階層主管(H)和教育訓練主管(D)關卡
+        //開放填寫核定補助金額ApprovedSubsidy，必填
 
 
-    //}
+    }
+    if (bpStation == 'H') { //教育訓練主管(D)
+        //計算核定補助金額：「核定補助金額」=「申請補助金額」。
+        //(「累計補助金額」+「申請補助金額」) 超過 「年度可用總金額」：「核定補助金額」= 「年度可用總金額」-「累計補助金額」
+
+    }
+
+
 
     //塞完資料再檢查
     if (!ValidationApprove(data)) return false;
