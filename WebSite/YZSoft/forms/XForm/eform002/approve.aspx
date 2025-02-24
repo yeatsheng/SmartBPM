@@ -21,6 +21,7 @@
         var srv = new FRM002Service(_dbSrv);
         var _procSrv = new ProcessService();
         uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
+
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
@@ -30,15 +31,13 @@
         hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
         rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
-        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
-        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
+        hidSClassDate.XDataBind = hidSClassDate.GetBPMBindingString(masterTable);
+        hidEClassDate.XDataBind = hidEClassDate.GetBPMBindingString(masterTable);
         hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
         hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
-        txtClassLocation.XDataBind = txtClassLocation.GetBPMBindingString(masterTable);
-        hidClassLocation.XDataBind = hidClassLocation.GetBPMBindingString(masterTable);
+        lblClassLocation.XDataBind = lblClassLocation.GetBPMBindingString(masterTable);
         lblExitTime.XDataBind = lblExitTime.GetBPMBindingString(masterTable);
-        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
-        hidClassTime.XDataBind = hidClassTime.GetBPMBindingString(masterTable);
+        lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
         lblClassAmt.XDataBind = lblClassAmt.GetBPMBindingString(masterTable);
         lblYearSubsidy.XDataBind = lblYearSubsidy.GetBPMBindingString(masterTable);
         lblApplySubsidy.XDataBind = lblApplySubsidy.GetBPMBindingString(masterTable);
@@ -49,13 +48,16 @@
         txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
         lblLearningGoals.XDataBind = lblLearningGoals.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
-        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        //txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
-        txtSubClassName.XDataBind = txtSubClassName.GetBPMBindingString(d1Table);
-        txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
+        lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
+        lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
+
+
+        hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
 
         if (Request["did"] != null)//草稿
         {
@@ -63,7 +65,7 @@
 
         }
 
-        hidApplyScript.HiddenExpress = string.Format("javascript('hidApplyScriptValueChange',{0})", hidApplyScript.XDataBind);
+        //hidApplyScript.HiddenExpress = string.Format("javascript('hidApplyScriptValueChange',{0})", hidApplyScript.XDataBind);
 
 
         var formData = GetFormData<Form002Data>();
@@ -143,7 +145,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113005"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -200,7 +202,7 @@
                         </div>
                         <div class="col-4 ContentB align-items-center">
                             <aspxform:XTextBox ID="hidAreaName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblArea" runat="server" RepeatDirection="Horizontal" >
+                            <aspxform:XRadioButtonList ID="rblArea" runat="server" Enabled="false"  RepeatDirection="Horizontal" >
                                 <asp:ListItem Value="1" id="rblArea_1" type="radio" name="AreaOptions" Text="國內" Selected="True" ></asp:ListItem>
                                 <asp:ListItem Value="2" id="rblArea_2" type="radio" name="AreaOptions" Text="國外" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
@@ -212,7 +214,7 @@
                             <%=PageLangs.Get("EForm002_ClassCategor", "課程類別")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XRadioButtonList ID="rblClassCategory" runat="server" RepeatDirection="Horizontal" >
+                            <aspxform:XRadioButtonList ID="rblClassCategory" runat="server" Enabled="false" RepeatDirection="Horizontal" >
                                 <asp:ListItem Value="S" id="rblClassCategory_1" type="radio" name="ClassCategoryOptions" Text="單一課程" Selected="True" ></asp:ListItem>
                                 <asp:ListItem Value="M" id="rblClassCategory_2" type="radio" name="ClassCategoryOptions" Text="系列課程" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
@@ -226,23 +228,6 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id ="div_addbtn">
-                        <div class="col-10 ContentB">
-                            <div class="col-2 tr-box" id ="divAddedRevisions" >
-                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform002_AddedRevisions","新增") %></button>
-                            </div>
-                                </div>
-                     <div class="col-2 tr-box">
-                            <div class="col-2 tr-box">
-                            </div>
-                            <div class="col-2 tr-box">
-                                </div>
-                            <div class="col-4 tr-box" >
-                               
-                                </div>
-                          
-                        </div>
-                    </div>
                     <div class="row TBborder" id ="div_delbtn">
                         <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
@@ -258,16 +243,10 @@
                             <tr>
                                 <td >
                                     <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
-                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtSubClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>
-                                 <td class="tg-0pky table-light" style="background-color:white">
-                                    <aspxform:XTextBox ID="txtSubClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
-                                </td>
-
-                                <td class="text-start" style="background-color:white">
-                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
-                                </td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblSubClassName" runat="server" /></td> 
+                                <td class="tg-0pky"><aspxform:XLabel ID="lblSubClassTime" runat="server"></aspxform:XLabel></td> 
+                                
+                    
                             </tr>
                         </tbody>
                     </table>
@@ -281,10 +260,8 @@
                            <%=PageLangs.Get("lblClassDate", "上課日期")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
-                             <aspxform:XDateTimePicker ID="dtpSClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
-                              <aspxform:XLabel ID="lblTo" runat="server"></aspxform:XLabel>
-                             <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1"  />
-                          
+                             <aspxform:XTextBox ID="hidSClassDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidEClassDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
                     </div>
 
@@ -312,8 +289,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtClassLocation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidClassLocation" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblClassLocation" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_ExitTime", "預計離開辦公室時間")%>
@@ -330,8 +306,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="lblClassTime" runat="server"></aspxform:XLabel>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -508,7 +483,8 @@
                 //表單載入後事件
                 debugger;
                 var bpStation = $("#hidBpStation").val();
-                
+                ApproveShowUI();
+
                 $("#OldSealUsageF_div").show();
                 var Cocode = $("#hidCocode").val();
                 if (Cocode == "Z") {
@@ -541,26 +517,16 @@
 
             //必填欄位
             validateMsg = {
-                dtpOldSealTakeDateValue: '<%= PageLangs.Get("eform002_dtpOldSealTakeDateValue","資產處分日期必填") %>',
-                NewASNOValue: '<%= PageLangs.Get("eform002_NewASNOValue","印鑑資產編號必填") %>',
-                NewASNOValuelength: '<%= PageLangs.Get("eform002_NewASNOValuelength","編號應大於10碼") %>',
-                AttachFilesValue: '<%= PageLangs.Get("eform002_AttachFilesValue","需上傳印鑑圖檔") %>',
+                NoClassNameValue: "<%= PageLangs.Get("eform002_NoClassName","課程名稱為必填！") %>",
+                NoUnitValue: "<%= PageLangs.Get("eform002_NoUnit","授課單位為必填！") %>",
+                NoAreaValue: "<%= PageLangs.Get("eform002_NoArea","受訓地點為必填！") %>",
+                NoClassDateValue: "<%= PageLangs.Get("eform002_NoClassDate","上課日期為必填！") %>",
+                NoClassTimeValue: "<%= PageLangs.Get("eform002_NoClassTime","上課總時數為必填！") %>",
+                NoClassAmtValue: "<%= PageLangs.Get("eform002_NoClassTime","訓練費用為必填！") %>",
+                NoApplySubsidyValue: "<%= PageLangs.Get("eform002_NoApplySubsidy","申請補助金額為必填！") %>",
+                NoLearningGoalsValue: "<%= PageLangs.Get("eform002_NoLearningGoals","受訓之學習目的為必填！") %>",
+                alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
-            };
-            valueText = {
-                titleText: '<%= PageLangs.Get("eform002_titleText", "印章制廢申請")%>',
-                yes: '<%= PageLangs.Get("eform002_yes", "是")%>',
-                no: '<%= PageLangs.Get("eform002_no", "否")%>',
-
-            };
-            valMsg = {
-                lblplayText1: '<%= PageLangs.Get("eform002_lblplayText1", "(印鑑類別：")%>',
-                lblplayText2: '<%= PageLangs.Get("eform002_lblplayText2", "，申請原因：")%>',
-                lblplayText3: '<%= PageLangs.Get("eform002_lblplayText3", "重複印鑑資訊如下，請勿重覆申請，如重新刻製請選擇[重製]")%>',
-                lblplayText4: '<%= PageLangs.Get("eform002_lblplayText4", "，舊印章處理方式：")%>',
-
-                lblplayText5: '<%= PageLangs.Get("eform002_lblplayText5", "(管制類別：")%>',
-                lblplayText6: '<%= PageLangs.Get("eform002_lblplayText6", "重複印鑑資訊")%>',
             };
         </script>
     </form>

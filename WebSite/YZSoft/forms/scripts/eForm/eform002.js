@@ -7,9 +7,73 @@ window.onload = function () {
     //}
 };
 
-$(document).ready(function () {
+//$(document).ready(function () {
+//    debugger;
+//    //年度可用總金額千分位
+//    var $inputElement = $('#txtYearSubsidy input[type="text"]');
+//    if ($inputElement.length) {
+//        var value = $inputElement.val();
+//        // 使用 jQuery 格式化數字為千分位
+//        $inputElement.val(Number(value).toLocaleString());
+//    } 
 
-    //年度可用總金額千分位
+//    //累計補助金額 txtAccumulatedSubsidy
+//    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+//    if ($inputAccumulatedSubsidy.length) {
+//        var valueA = $inputAccumulatedSubsidy.val();
+//        // 使用 jQuery 格式化數字為千分位
+//        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+//    } 
+
+//    //訓練費用[輸入框]txtClassAmt、申請補助金額[輸入框] txtApplySubsidy、核定補助金額[輸入框]txtApprovedSubsidy
+//    function formatNumberInput($input) {
+//        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字、移除千分位逗號
+
+//        if (value !== "") {
+//            $input.val(Number(value).toLocaleString()); //自動加上千分位
+//        } else {
+//            $input.val("");
+//        }
+//    }
+
+//    function restrictInputToNumbers(event) {
+//        if (!/[0-9]/.test(event.key)) { //控制輸入數值
+//            event.preventDefault();
+//        }
+//    }
+//    // 監聽多個輸入框
+//    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
+//    $inputs.on("input", function () {
+//        formatNumberInput($(this));
+//    });
+
+//    $inputs.on("keypress", function (event) {
+//        restrictInputToNumbers(event);
+//    });
+
+
+//});
+function applyDoTransaction(data) {
+
+    TOPCO.tempData = data;
+    var bpStation = $("#hidBpStation").val();
+    var cocode = $("#hidCocode").val();
+    var cocodeval = YZSoft.LoginUser.CoCode;
+    if (!validation(data)) return false;
+
+    //var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
+    //var frm002 = data['FormData']['FRM002'];
+    //var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    //if (resultData == null) {
+    //    return false;
+    //}
+
+    //塞資料
+    //TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
+    //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
+
+
     var $inputElement = $('#txtYearSubsidy input[type="text"]');
     if ($inputElement.length) {
         var value = $inputElement.val();
@@ -17,85 +81,33 @@ $(document).ready(function () {
         $inputElement.val(Number(value).toLocaleString());
     } 
 
-    //累計補助金額 txtAccumulatedSubsidy
-    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
-    if ($inputAccumulatedSubsidy.length) {
-        var valueA = $inputAccumulatedSubsidy.val();
-        // 使用 jQuery 格式化數字為千分位
-        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-    } 
-
-    //訓練費用[輸入框]txtClassAmt、申請補助金額[輸入框] txtApplySubsidy、核定補助金額[輸入框]txtApprovedSubsidy
-    function formatNumberInput($input) {
-        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字、移除千分位逗號
-
-        if (value !== "") {
-            $input.val(Number(value).toLocaleString()); //自動加上千分位
-        } else {
-            $input.val("");
-        }
-    }
-
-    function restrictInputToNumbers(event) {
-        if (!/[0-9]/.test(event.key)) { //控制輸入數值
-            event.preventDefault();
-        }
-    }
-    // 監聽多個輸入框
-    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
-
-    $inputs.on("input", function () {
-        formatNumberInput($(this));
-    });
-
-    $inputs.on("keypress", function (event) {
-        restrictInputToNumbers(event);
-    });
-
-
-});
-function applyDoTransaction(data) {
-    TOPCO.tempData = data;
-    var bpStation = $("#hidBpStation").val();
-    var cocode = $("#hidCocode").val();
-    var cocodeval = YZSoft.LoginUser.CoCode;
-    /*if (!validation(data)) return false;*/
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
-    var frm002 = data['FormData']['FRM002'];
-    var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
-    if (resultData == null) {
-        return false;
-    }
-    //塞資料
-    //TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
-    //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-
+    //var ClassAmtVal = frm002.ClassAmt;
+    TOPCO.setFormValue('FRM002', 'YearSubsidy', value);
     
    
 
-    //1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
-    if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval))
-    {
-        //2.「申請補助金額ApplySubsidy」超過0元
-        if (frm002['ApplySubsidy'] > 0) {
-            //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
+    ////1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
+    //if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval))
+    //{
+    //    //2.「申請補助金額ApplySubsidy」超過0元
+    //    if (frm002['ApplySubsidy'] > 0) {
+    //        //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
 
-            //金額資料類型numeric(10, 0)
-            if (frm002['AccumulatedSubsidy'] + frm002['ApplySubsidy'] > frm002['YearSubsidy']) {
-                //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
-                TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
-            }
+    //        //金額資料類型numeric(10, 0)
+    //        if (frm002['AccumulatedSubsidy'] + frm002['ApplySubsidy'] > frm002['YearSubsidy']) {
+    //            //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
+    //            TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
+    //        }
 
-        }
-    }
+    //    }
+    //}
 
-
+    ////塞完資料再檢查
+    //if (!validation(data)) return false;
     
 
 
-    //塞完資料再檢查
-    if (!validation(data)) return false;
+    
 
     //action為送件則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
@@ -423,4 +435,131 @@ function delD1Row(obj) {
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+}
+function genBuisnessTripDate(val, stre, el) {
+    
+    var sDate = $('#hidSClassDate input').val().substring(0, 10).replace(/-/g, '/');
+    var eDate = $('#hidEClassDate input').val().substring(0, 10).replace(/-/g, '/');
+
+    $(el).parent().append(sDate + '~' + eDate);
+
+    return true;
+}
+function ApplyShowUI() {
+    debugger;
+    //var now = new Date();
+    //var Today = formatInputDate(now);
+
+    //if ($("#hidArea input").val() == "1") {
+    //    $("#rdoArea1").prop('checked', true);
+    //}
+    //else if ($("#hidArea input").val() == "2") {
+    //    $("#rdoArea2").prop('checked', true);
+    //}
+
+    //if ($("#dtpSClassDate input").val() == "") {
+    //    $("#dtpSClassDate input").val(Today);
+    //}
+    //if ($("#dtpEClassDate input").val() == "") {
+    //    $("#dtpEClassDate input").val(Today);
+    //}
+
+    var SClassTime = agent.FormTablesByName.FRM002.Rows[0].SClassTime;
+    if (typeof (SClassTime) != "undefined") {
+        var SClassTimeTemp = SClassTime.split(":");
+        var countH = $("#txt2STimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txt2STimeH select").get(0).options[i].text == SClassTimeTemp[0]) {
+                $("#txt2STimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txt2STimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txt2STimeM select").get(0).options[i].text == SClassTimeTemp[1]) {
+                $("#txt2STimeM select").get(0).options[i].selected = true;
+            }
+        }
+    }
+    var EClassTime = agent.FormTablesByName.FRM002.Rows[0].EClassTime;
+    if (typeof (EClassTime) != "undefined") {
+        var EClassTimeTemp = EClassTime.split(":");
+        var countH = $("#txt2ETimeH select")[0].length;
+        for (var i = 0; i < countH; i++) {
+            if ($("#txt2ETimeH select").get(0).options[i].text == EClassTimeTemp[0]) {
+                $("#txt2ETimeH select").get(0).options[i].selected = true;
+            }
+        }
+        var countM = $("#txt2ETimeM select")[0].length;
+        for (var i = 0; i < countM; i++) {
+            if ($("#txt2ETimeM select").get(0).options[i].text == EClassTimeTemp[1]) {
+                $("#txt2ETimeM select").get(0).options[i].selected = true;
+            }
+        }
+    }
+    //var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    //var count = grid.Blocks.length;
+    //if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
+    //    agent.findGridFromTableName('', 'FRM130_D1').clearBlocks();
+    //    var Aaron = new Person({
+    //        cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
+    //        empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
+    //        empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
+    //        deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
+    //        deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
+    //    });
+    //    AddD1Data(Aaron);
+    //}
+    //CalNumberOfPeople();//計算受訓總人數
+    //IsShowDeferNote();
+    //if (TOPCO.RecedeStep != '') {//針對退件
+    //    $("a[name='DelD1Link']").removeAttr('onclick');
+    //}
+}
+function ApproveShowUI() {
+    //var bpStation = $("#hidBpStation").val();
+    //if ($("#hidArea input").val() == "1") {
+    //    $("#rdoArea1").prop('checked', true);
+    //}
+    //else if ($("#hidArea input").val() == "2") {
+    //    $("#rdoArea2").prop('checked', true);
+    //}
+    var SClassDateTemp = new Date(agent.FormTablesByName.FRM002.Rows[0].SClassDate);
+    var SClassDate = formatInputDate(SClassDateTemp);
+    $("div[id=lblSClassDate]").find('span')[0].innerText = SClassDate;
+    var EClassDateTemp = new Date(agent.FormTablesByName.FRM002.Rows[0].EClassDate);
+    var EClassDate = formatInputDate(EClassDateTemp);
+    $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
+    $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
+
+    //var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
+    //for (var i = 0; i < d1length; i++) {
+    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0');
+    //}
+    //$("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
+    //$("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
+    //$("input[name='rdoClassAttribute']").removeAttr("disabled");
+    //if (bpStation == 'H') {
+    //    $("div[name='CaseH_After']").hide();
+    //}
+
+    //if ($("#hidClassAttribute input").val() == "0") {
+    //    $("#rdoClassAttribute1").prop('checked', true);
+    //}
+    //else if ($("#hidClassAttribute input").val() == "1") {
+    //    $("#rdoClassAttribute2").prop('checked', true);
+    //}
+    //if (bpStation != 'G') {
+    //    $("#lblClassAttributeTitle").prev()[0].innerText = '';//移除*
+    //    $("#lblClassTypeTitle").prev()[0].innerText = '';//移除*
+    //    $("#lblQuitScriptTitle").prev()[0].innerText = '';//移除*       
+    //    $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
+    //    $("div[name ='CaseG']").addClass('d-none');
+    //    $("div[name ='CaseOther']").removeClass('d-none');
+    //}
+    //else {
+    //    if ($("#hidClassType input").val() == '5') {
+    //        $("#hidClassTypeDesc").removeClass('d-none');
+    //    }
+    //}
+    //IsShowDeferNote();
 }

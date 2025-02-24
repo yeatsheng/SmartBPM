@@ -35,10 +35,8 @@
         hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
         hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
         txtClassLocation.XDataBind = txtClassLocation.GetBPMBindingString(masterTable);
-        hidClassLocation.XDataBind = hidClassLocation.GetBPMBindingString(masterTable);
         txtExitTime.XDataBind = txtExitTime.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
-        hidClassTime.XDataBind = hidClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
@@ -51,7 +49,7 @@
         txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
         txtLearningGoals.XDataBind = txtLearningGoals.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
-        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        //txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
@@ -123,7 +121,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217015"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217024"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -281,7 +279,6 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtClassLocation" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidClassLocation" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_ExitTime", "預計離開辦公室時間")%>
@@ -299,7 +296,6 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                              <span class="font-red">*</span>
@@ -456,7 +452,7 @@
 
             TOPCO.FnsReady.push(function () {
                 //表單載入後事件
-                //ApplyShowUI();
+                ApplyShowUI();
                 //TOPCO.lockRejectForm();
             });
             validateMsg = {
