@@ -7,6 +7,52 @@ window.onload = function () {
     //}
 };
 
+$(document).ready(function () {
+    // 年度可用總金額千分位
+    var $inputElement = $('#txtYearSubsidy input[type="text"]');
+    if ($inputElement.length) {
+        var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+        if (value !== "" && !isNaN(value)) {
+            $inputElement.val(Number(value).toLocaleString());
+        }
+    }
+
+    // 累計補助金額
+    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+    if ($inputAccumulatedSubsidy.length) {
+        var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+        if (valueA !== "" && !isNaN(valueA)) {
+            $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+        }
+    }
+
+    // 訓練費用、申請補助金額、核定補助金額
+    function formatNumberInput($input) {
+        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
+        if (value !== "" && !isNaN(value)) {
+            $input.val(Number(value).toLocaleString()); // 自動加上千分位
+        }
+    }
+
+    function restrictInputToNumbers(event) {
+        if (!/[0-9]/.test(event.key)) { // 控制輸入數值
+            event.preventDefault();
+        }
+    }
+
+    // 監聽多個輸入框
+    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
+    $inputs.on("input", function () {
+        formatNumberInput($(this));
+    });
+
+    $inputs.on("keypress", function (event) {
+        restrictInputToNumbers(event);
+    });
+});
+
+
 //$(document).ready(function () {
 //    debugger;
 //    //年度可用總金額千分位
@@ -54,12 +100,16 @@ window.onload = function () {
 
 
 //});
-function applyDoTransaction(data) {
 
-    TOPCO.tempData = data;
+
+function applyDoTransaction(data) {
+    debugger;
+    
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
+    TimeUpdate(data);
+    TOPCO.tempData = data;
     if (!validation(data)) return false;
 
     //var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
@@ -74,7 +124,7 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
 
 
-    var $inputElement = $('#txtYearSubsidy input[type="text"]');
+    var $inputElement = $('#txtClassAmt input[type="text"]');
     if ($inputElement.length) {
         var value = $inputElement.val();
         // 使用 jQuery 格式化數字為千分位
@@ -82,7 +132,7 @@ function applyDoTransaction(data) {
     } 
 
     //var ClassAmtVal = frm002.ClassAmt;
-    TOPCO.setFormValue('FRM002', 'YearSubsidy', value);
+    TOPCO.setFormValue('FRM002', 'ClassAmt', value);
     
    
 
@@ -562,4 +612,20 @@ function ApproveShowUI() {
     //    }
     //}
     //IsShowDeferNote();
+}
+function TimeUpdate(data) {
+    var STime = "";
+    var ETime = "";
+    var txtSTimeH = $("#txt2STimeH").find('select option:selected').text();
+    var txtSTimeM = $("#txt2STimeM").find('select option:selected').text();
+    if (txtSTimeH != '' && txtSTimeM != '') {
+        STime = txtSTimeH + ":" + txtSTimeM;
+    }
+    var txtETimeH = $("#txt2ETimeH").find('select option:selected').text();
+    var txtETimeM = $("#txt2ETimeM").find('select option:selected').text();
+    if (txtETimeH != '' && txtETimeM != '') {
+        ETime = txtETimeH + ":" + txtETimeM;
+    }
+    data.FormData.FRM002.SClassTime = STime;
+    data.FormData.FRM002.EClassTime = ETime;
 }

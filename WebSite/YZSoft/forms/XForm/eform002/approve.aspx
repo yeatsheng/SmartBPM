@@ -21,7 +21,7 @@
         var srv = new FRM002Service(_dbSrv);
         var _procSrv = new ProcessService();
         uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
-
+        lblTo2.Text= lblTo2.Text= PageLangs.Get("eform002_To", "至");
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
@@ -33,8 +33,8 @@
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
         hidSClassDate.XDataBind = hidSClassDate.GetBPMBindingString(masterTable);
         hidEClassDate.XDataBind = hidEClassDate.GetBPMBindingString(masterTable);
-        hidSClassTime.XDataBind = hidSClassTime.GetBPMBindingString(masterTable);
-        hidEClassTime.XDataBind = hidEClassTime.GetBPMBindingString(masterTable);
+        lblSClassTime.XDataBind = lblSClassTime.GetBPMBindingString(masterTable);
+        lblEClassTime.XDataBind = lblEClassTime.GetBPMBindingString(masterTable);
         lblClassLocation.XDataBind = lblClassLocation.GetBPMBindingString(masterTable);
         lblExitTime.XDataBind = lblExitTime.GetBPMBindingString(masterTable);
         lblClassTime.XDataBind = lblClassTime.GetBPMBindingString(masterTable);
@@ -270,16 +270,11 @@
                            <%=PageLangs.Get("EForm002_ClassTime", "上課時間")%>
                         </div>
                         <div class="col-10 ContentB align-middle">
-                              <aspxform:XDropDownList ID="txt2STimeH" runat="server" CssClass="w-10"/>
-                              <aspxform:XLabel ID="XLabel2" runat="server">：</aspxform:XLabel>
-                              <aspxform:XDropDownList ID="txt2STimeM" runat="server" CssClass="w-10"/>
-                              <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
-                              <aspxform:XDropDownList ID="txt2ETimeH" runat="server" CssClass="w-10"/>
-                              <aspxform:XLabel ID="XLabel3" runat="server">：</aspxform:XLabel>
-                              <aspxform:XDropDownList ID="txt2ETimeM" runat="server" CssClass="w-10"/>
-
-                             <aspxform:XTextBox ID="hidSClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
-                             <aspxform:XTextBox ID="hidEClassTime" runat="server" HiddenInput="true" CssClass="d-none"></aspxform:XTextBox>
+                              <aspxform:XLabel ID="lblSClassTime" runat="server"></aspxform:XLabel>
+                          
+                            <aspxform:XLabel ID="lblTo2" runat="server"></aspxform:XLabel>
+                           
+                            <aspxform:XLabel ID="lblEClassTime" runat="server">：</aspxform:XLabel>
                         </div>
                     </div>
 
