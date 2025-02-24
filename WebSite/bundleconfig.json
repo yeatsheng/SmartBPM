@@ -106,5 +106,11 @@
     "inputFiles": [
       "YZSoft/forms/scripts/eForm/eform123.js"
     ]
+  },
+  {
+    "outputFileName": "YZSoft/forms/scripts/eForm/eform130.min.js",
+    "inputFiles": [
+      "YZSoft/forms/scripts/eForm/eform130.js"
+    ]
   }
 ]
