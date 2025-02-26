@@ -1148,7 +1148,7 @@ order by duty_type,dutyno
         jsonBuilder.Append("{");
         jsonBuilder.AppendFormat(@"""Creator"": [""{0}""],", Creator);
         jsonBuilder.AppendFormat(@"""externalJobCategories"": [""{0}""],", externalJobCategories);
-        jsonBuilder.Append(@"""identityTypes"": [""newGrad"", ""officeWorker""],");
+        jsonBuilder.Append(@"""identityTypes"": null,");
         jsonBuilder.AppendFormat(@"""internalJobCategories"": [""{0}""],", internalJobCategories);
         //jsonBuilder.Append(@"""internalJobCategories"": [""tech""],");
         jsonBuilder.Append(@"""partTimeForms"": null,");
