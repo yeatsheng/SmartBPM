@@ -1,4 +1,5 @@
 ﻿var formId = "FRM002";
+debugger;
 window.onload = function () {
     ////年度可用總金額千分位
     //let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
@@ -9,7 +10,7 @@ window.onload = function () {
 
 $(document).ready(function () {
     // 年度可用總金額千分位
-    var $inputElement = $('#txtYearSubsidy input[type="text"]');
+    var $inputElement = $('#txtTemp1 input[type="text"]');
     if ($inputElement.length) {
         var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
         if (value !== "" && !isNaN(value)) {
@@ -17,14 +18,31 @@ $(document).ready(function () {
         }
     }
 
+    //var $inputElement = $('#txtYearSubsidy input[type="text"]');
+    //if ($inputElement.length) {
+    //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+    //    if (value !== "" && !isNaN(value)) {
+    //        $inputElement.val(Number(value).toLocaleString());
+    //    }
+    //}
+
     // 累計補助金額
-    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+    var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
     if ($inputAccumulatedSubsidy.length) {
         var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
         if (valueA !== "" && !isNaN(valueA)) {
             $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
         }
     }
+    
+
+    //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+    //if ($inputAccumulatedSubsidy.length) {
+    //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+    //    if (valueA !== "" && !isNaN(valueA)) {
+    //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+    //    }
+    //}
 
     // 訓練費用、申請補助金額、核定補助金額
     function formatNumberInput($input) {
@@ -40,8 +58,13 @@ $(document).ready(function () {
         }
     }
 
+    $('#txtClassAmt').hide();
+    $('#txtApplySubsidy').hide();
+    $('#txtApprovedSubsidy').hide();
     // 監聽多個輸入框
-    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+    let $inputs = $("#txtTempClassAmt input, #txtTempApplySubsidy input, #txtTempApprovedSubsidy input");
+    //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
 
     $inputs.on("input", function () {
         formatNumberInput($(this));
@@ -110,7 +133,7 @@ function applyDoTransaction(data) {
     var cocodeval = YZSoft.LoginUser.CoCode;
     TimeUpdate(data);
     TOPCO.tempData = data;
-    if (!validation(data)) return false;
+    
 
     //var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
     //var frm002 = data['FormData']['FRM002'];
@@ -124,17 +147,24 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
 
 
-    var $inputElement = $('#txtClassAmt input[type="text"]');
-    if ($inputElement.length) {
-        var value = $inputElement.val();
-        // 使用 jQuery 格式化數字為千分位
-        $inputElement.val(Number(value).toLocaleString());
-    } 
+    var $TempClassAmt = $('#txtTempClassAmt input[type="text"]');
+    var TempClassAmtVal = $TempClassAmt.val().replace(/,/g, '');
+    var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
+    var TempApplySubsidyVal = $TempApplySubsidy.val().replace(/,/g, '');
+    var $TempApprovedSubsidy = $('#txtTempApprovedSubsidy input[type="text"]');
+    var TempApprovedSubsidyVal = $TempApprovedSubsidy.val().replace(/,/g, '');
 
-    //var ClassAmtVal = frm002.ClassAmt;
-    TOPCO.setFormValue('FRM002', 'ClassAmt', value);
-    
-   
+    TOPCO.setFormValue('FRM002', 'ClassAmt', TempClassAmtVal);
+    TOPCO.setFormValue('FRM002', 'ApplySubsidy', TempApplySubsidyVal);
+    TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', TempApprovedSubsidyVal);
+
+    var $Temp1 = $('#txtTemp1 input[type="text"]');
+    var Temp1Val = $Temp1.val().replace(/,/g, '');
+    TOPCO.setFormValue('FRM002', 'YearSubsidy', Temp1Val);
+    var $Temp2 = $('#txtTemp2 input[type="text"]');
+    var Temp2Val = $Temp2.val().replace(/,/g, '');
+    TOPCO.setFormValue('FRM002', 'AccumulatedSubsidy', Temp2Val);
+
 
     ////1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
     //if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval))
@@ -152,8 +182,8 @@ function applyDoTransaction(data) {
     //    }
     //}
 
-    ////塞完資料再檢查
-    //if (!validation(data)) return false;
+    //塞完資料再檢查
+    if (!validation(data)) return false;
     
 
 

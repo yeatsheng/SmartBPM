@@ -84,12 +84,17 @@
     private void Bind(FRM002Service srv) {
         txtYearSubsidy.Text = srv.GetYearSubsidy(LoginUser.CoCode,LoginUser.Dclass);
         txtYearSubsidy.DataBind();
+        txtTemp1.Text = txtYearSubsidy.Text;
+        txtYearSubsidy.Visible = false;
+
 
         int currentYear = DateTime.Now.Year; // 取得當前年份
         var year =  currentYear.ToString(); // 設定 Label 顯示年份
 
         txtAccumulatedSubsidy.Text= srv.GetAccumulatedSubsidy(LoginUser.CoCode,year,LoginUser.UserID);
         txtAccumulatedSubsidy.DataBind();
+        txtTemp2.Text = txtAccumulatedSubsidy.Text;
+        txtAccumulatedSubsidy.Visible = false;
 
         //txtCreditsEarned.Text= srv.GetCreditsEarned(LoginUser.CoCode,year,LoginUser.UserID);
         //txtCreditsEarned.DataBind();
@@ -121,7 +126,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217030"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217041"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -302,6 +307,8 @@
                             <%=PageLangs.Get("EForm002_ClassAmt", "訓練費用")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtTempClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+
                             <aspxform:XTextBox ID="txtClassAmt" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -312,6 +319,8 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtTemp1" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+
                             <aspxform:XTextBox ID="txtYearSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -319,6 +328,8 @@
                             <%=PageLangs.Get("EForm002_ApplySubsidy", "申請補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtTempApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
+
                             <aspxform:XTextBox ID="txtApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -330,12 +341,16 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+
                             <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_AccumulatedSubsidy", "累計補助金額")%>
                         </div>
-                        <div class="col-4 ContentA AlignL">
+                        <div class="col-4 ContentA AlignL"> 
+                            <aspxform:XTextBox ID="txtTemp2" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+
                             <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -441,11 +456,13 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
             TOPCO.FnBeforeDraft = function (data) {
+                debugger;
                 //暫存前事件
                 return applyDoTransaction(data);
             }
 
             TOPCO.FnBeforeSubmit = function (data) {
+                debugger;
                 //送件前事件
                 return applyDoTransaction(data);
             }
