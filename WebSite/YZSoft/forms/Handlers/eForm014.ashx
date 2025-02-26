@@ -184,7 +184,7 @@ public class eForm014 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form014Data>();
         var result = new FRM014DestinationUser();
         //result.PostAPIFinish=_frmSrv.PostAPI_HttpWebRequest(formData);
-        result.PostAPIFinish=_frmSrv.httpTest(formData);
+        result.PostAPIFinish=_frmSrv.PostAPI(formData);
         
 
         return result;

@@ -763,18 +763,19 @@
         });
         TOPCO.FnAfterPost = function (data) {
             debugger;
-            return APIHandle(TOPCO.tempData);
+            //return APIHandle(TOPCO.tempData);
 
 		//送件提交後事件   
             if (data.success === false) return false;
-            //測試api
-            if (agent.StepName.split('-')[0] === 'A') {
+            ////測試api
+            //if (agent.StepName.split('-')[0] === 'A') {
 
-                return APIHandle(TOPCO.tempData);
-            }
+            //    return APIHandle(TOPCO.tempData);
+            //}
 
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 //sendHR(data);
+                return APIHandle(TOPCO.tempData);
                 return FinishHandle(TOPCO.tempData);
             }
             if (agent.StepName.split('-')[0] === 'B') {
