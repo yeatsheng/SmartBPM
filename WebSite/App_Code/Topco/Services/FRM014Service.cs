@@ -11,6 +11,8 @@ using System.Net;
 using System.Text;
 using System.IO;
 using Newtonsoft.Json;
+using System.Diagnostics;
+using Newtonsoft.Json.Linq;
 
 /// <summary>
 /// FRM014Service 的摘要描述
@@ -1068,6 +1070,20 @@ order by duty_type,dutyno
         }
     }
 
+    public DataTable FRM014R6(string cocode)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sql = string.Format(@"
+                                select* from FRM014_R6 where cocode = '{0}' and State ='Y'
+        ", cocode);
+
+            return ee.ExecuteDataTable(sql);
+
+        }
+
+    }
+
     /// <summary>
     /// 呼叫好聘網api
     /// </summary>
@@ -1077,11 +1093,19 @@ order by duty_type,dutyno
     /// <returns></returns>
     public string PostAPI(Form014Data formData)
     {
+       
         //欄位調整中20250212OK
         var val2 = formData.FRM014.JobScript;
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
         var requiredSpecialities = formData.FRM014.OtherScript ?? "";
+
+        //FRM014_R6中有出現的公司代號才允許拋好聘
+        var r6Status = FRM014R6(cocodeVal);
+        if (r6Status == null || r6Status.Rows.Count == 0)
+        {
+            return null;
+        }
 
         int empType;
         int.TryParse(formData.FRM014.EmpType, out empType);
@@ -1094,7 +1118,17 @@ order by duty_type,dutyno
         string toWorkDay = ""; //好聘為日期格式=>經人事確認傳空白 
         //string hiringDepartment = formData.FRM014.DeptName ?? "";
 
-        string hiringDepartment = formData.FRM014.CoCode + formData.FRM014.DeptNo;
+        var hiringDepartment = "";
+        if (formData.APP_EFORM_COMMON.Cocode == "A")
+        {
+            hiringDepartment = "AXX" + "00000";
+        }
+        else {
+            hiringDepartment = formData.APP_EFORM_COMMON.Cocode + "00000";
+        }
+
+
+        //string hiringDepartment = formData.FRM014.CoCode + formData.FRM014.DeptNo;
         //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
 
 
@@ -1104,12 +1138,12 @@ order by duty_type,dutyno
         string recruiter = "tscrto1";
         
         //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
-        string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
-        //string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);
+        //string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
+        string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);
 
 
         //string workLocation = formData.FRM014.JobAddress ?? "";
-        string workLocation = "DEP1"; //選單未設定,預設值: 台北
+        string workLocation = "台北市內湖區";//"DEP1"; //選單未設定,預設值: 台北
         string externalJobTitle = formData.FRM014.ExtDutyScript ?? "";
 
         // 將 requiredHeadcount 動態帶入 JSON
@@ -1138,6 +1172,40 @@ order by duty_type,dutyno
             requiredMajors = "[\"" + getMajors + "\"]";  // 確保它是 JSON 陣列格式
         }
 
+        var EnglishIDVal = "";
+        if (formData.FRM014.EnglishID == "3")//略懂
+        {
+            EnglishIDVal = "belowAverage";
+        }
+        else if (formData.FRM014.EnglishID == "2")//中等
+        {
+            EnglishIDVal = "average";
+        }
+        else if (formData.FRM014.EnglishID == "1")//精通
+        {
+            EnglishIDVal = "excellent";
+        }
+        else {
+            EnglishIDVal = "no";
+        }
+
+        var JapaneseIDVal = "";
+        if (formData.FRM014.JapaneseID == "3")//略懂
+        {
+            JapaneseIDVal = "belowAverage";
+        }
+        else if (formData.FRM014.JapaneseID == "2")//中等
+        {
+            JapaneseIDVal = "average";
+        }
+        else if (formData.FRM014.JapaneseID == "1")//精通
+        {
+            JapaneseIDVal = "excellent";
+        }
+        else
+        {
+            JapaneseIDVal = "no";
+        }
 
         // 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
         System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
@@ -1158,10 +1226,29 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""requiredDegrees"": [""{0}""],", requiredDegrees);
         //jsonBuilder.Append(@"""requiredDegrees"": [""bachelor"", ""master""],");
         jsonBuilder.Append(@"""requiredDrivingLicenses"": null,");
-        jsonBuilder.Append(@"""requiredLanguageSkills"": [{");
-        jsonBuilder.Append(@"""language"": ""en"", ""listeningProficiency"": ""average"", ""speakingProficiency"": ""average"", ""readingProficiency"": ""average"", ""writingProficiency"": ""average""");
-        jsonBuilder.Append("}],");
+        //jsonBuilder.Append(@"""requiredLanguageSkills"": [{");
+        //jsonBuilder.Append(@"""language"": ""en"", ""listeningProficiency"": ""average"", ""speakingProficiency"": ""average"", ""readingProficiency"": ""average"", ""writingProficiency"": ""average""");
+        //jsonBuilder.Append("}],");
 
+        // 加入 requiredLanguageSkills（包含英文與日文）
+        jsonBuilder.Append(@"""requiredLanguageSkills"": [");
+        jsonBuilder.AppendFormat(@"{{
+    ""language"": ""en"",
+    ""listeningProficiency"": ""{0}"",
+    ""speakingProficiency"": ""{0}"",
+    ""readingProficiency"": ""{0}"",
+    ""writingProficiency"": ""{0}""
+}},", EnglishIDVal);
+
+        jsonBuilder.AppendFormat(@"{{
+    ""language"": ""ja"",
+    ""listeningProficiency"": ""{0}"",
+    ""speakingProficiency"": ""{0}"",
+    ""readingProficiency"": ""{0}"",
+    ""writingProficiency"": ""{0}""
+}}", JapaneseIDVal);
+
+        jsonBuilder.Append("],");  // 收尾逗號注意你的結構
 
 
         // 修改 JSON 格式，確保 `null` 不會變成 `"null"`
@@ -1239,10 +1326,11 @@ order by duty_type,dutyno
         jsonBuilder.Append("}");
 
         string json = jsonBuilder.ToString();
+        var stopwatch = new Stopwatch(); // 計時器，用來計算 API 回應時間
+        stopwatch.Start();
 
         try
         {
-            // 建立 HttpWebRequest 物件
             HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
             request.Method = "POST";
             request.ContentType = "application/json";
@@ -1252,50 +1340,113 @@ order by duty_type,dutyno
             string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
             request.Headers["Authorization"] = "Basic " + credentials;
 
-            // 轉換 JSON 字串為位元組陣列
+            // 轉換 JSON 為位元組
             byte[] byteArray = Encoding.UTF8.GetBytes(json);
             request.ContentLength = byteArray.Length;
 
-            // 寫入資料到請求串流中
+            // 寫入資料到請求串流
             using (Stream dataStream = request.GetRequestStream())
             {
                 dataStream.Write(byteArray, 0, byteArray.Length);
             }
 
-            // 取得回應並顯示
+            // 取得回應
             using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
             {
+                stopwatch.Stop(); // 停止計時
+                int responseTimeMs = (int)stopwatch.ElapsedMilliseconds;
+                string responseStatus = ((int)response.StatusCode).ToString();
+
                 using (Stream respStream = response.GetResponseStream())
                 using (StreamReader reader = new StreamReader(respStream))
                 {
                     string responseFromServer = reader.ReadToEnd();
-                    Console.WriteLine("API 回應：");
-                    Console.WriteLine(responseFromServer);
-                    //寫log
-                    updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json,responseFromServer);
+                    Console.WriteLine("API 回應：" + responseFromServer);
+
+                    // 儲存 API 交易記錄
+                    SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null);
                 }
             }
         }
         catch (WebException ex)
         {
-            // 如果發生錯誤，嘗試讀取詳細錯誤資訊
-            using (var resp = ex.Response)
+            stopwatch.Stop(); // 停止計時
+            int responseTimeMs = (int)stopwatch.ElapsedMilliseconds;
+            string errorText = "";
+
+            if (ex.Response != null)
             {
-                if (resp != null)
+                using (var stream = ex.Response.GetResponseStream())
+                using (var reader = new StreamReader(stream))
                 {
-                    using (var stream = resp.GetResponseStream())
-                    using (var reader = new StreamReader(stream))
-                    {
-                        string errorText = reader.ReadToEnd();
-                        Console.WriteLine("錯誤詳細：");
-                        Console.WriteLine(errorText);
-                        //寫log
-                        updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json, errorText);
-                    }
+                    errorText = reader.ReadToEnd();
+                    Console.WriteLine("錯誤詳細：" + errorText);
                 }
             }
+
             Console.WriteLine("發生錯誤: " + ex.Message);
+
+            // 儲存 API 交易記錄（錯誤情況）
+            SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message);
         }
+
+
+        //try
+        //{
+        //    // 建立 HttpWebRequest 物件
+        //    HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+        //    request.Method = "POST";
+        //    request.ContentType = "application/json";
+        //    request.PreAuthenticate = true;
+
+        //    // 加入基本認證 Header
+        //    string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
+        //    request.Headers["Authorization"] = "Basic " + credentials;
+
+        //    // 轉換 JSON 字串為位元組陣列
+        //    byte[] byteArray = Encoding.UTF8.GetBytes(json);
+        //    request.ContentLength = byteArray.Length;
+
+        //    // 寫入資料到請求串流中
+        //    using (Stream dataStream = request.GetRequestStream())
+        //    {
+        //        dataStream.Write(byteArray, 0, byteArray.Length);
+        //    }
+
+        //    // 取得回應並顯示
+        //    using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+        //    {
+        //        using (Stream respStream = response.GetResponseStream())
+        //        using (StreamReader reader = new StreamReader(respStream))
+        //        {
+        //            string responseFromServer = reader.ReadToEnd();
+        //            Console.WriteLine("API 回應：");
+        //            Console.WriteLine(responseFromServer);
+        //            //寫log
+        //            updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json,responseFromServer);
+        //        }
+        //    }
+        //}
+        //catch (WebException ex)
+        //{
+        //    // 如果發生錯誤，嘗試讀取詳細錯誤資訊
+        //    using (var resp = ex.Response)
+        //    {
+        //        if (resp != null)
+        //        {
+        //            using (var stream = resp.GetResponseStream())
+        //            using (var reader = new StreamReader(stream))
+        //            {
+        //                string errorText = reader.ReadToEnd();
+        //                Console.WriteLine("錯誤詳細：");
+        //                Console.WriteLine(errorText);
+        //                //寫log
+        //                updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json, errorText);
+        //            }
+        //        }
+        //    }
+        //    Console.WriteLine("發生錯誤: " + ex.Message);
+        //}
 
 
 
@@ -1356,6 +1507,90 @@ order by duty_type,dutyno
         public int UID { get; set; }
         public string otherInformation { get; set; }
     }
+
+    public void SaveApiTransaction(string formInstID, string requestUrl, string requestBody,
+                               string responseStatus, string responseBody, int responseTimeMs,
+                               string errorMessage)
+    {
+        // 只在 responseBody 不為空且包含 "error" 字串時，才進行後續操作
+        if (!string.IsNullOrEmpty(responseBody) && responseBody.Contains("error"))
+        {
+            try
+            {
+                var jsonResponse = JObject.Parse(responseBody);
+
+                // 使用傳統方式檢查 null 並擷取 status 和 message 的值
+                if (jsonResponse["status"] != null)
+                {
+                    responseStatus = jsonResponse["status"].ToString();
+                }
+
+                if (jsonResponse["message"] != null)
+                {
+                    errorMessage = jsonResponse["message"].ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                // 若解析過程中有錯誤，可以選擇記錄錯誤或使用預設值
+                responseStatus = "Error parsing JSON";
+                errorMessage = "Invalid JSON format";
+            }
+        }
+
+        string sql = @"
+    INSERT INTO FRM014_R7 
+    (FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage) 
+    VALUES 
+    (@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage))
+    ";
+
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            var sqlParams = new
+            {
+                FormInstID = formInstID,
+                RequestURL = requestUrl,
+                RequestBody = requestBody,
+                ResponseStatus = responseStatus,
+                ResponseBody = responseBody,
+                ResponseTimeMs = responseTimeMs,
+                ErrorMessage = errorMessage ?? (object)DBNull.Value
+            };
+
+            ee.Execute(sql, sqlParams);
+        }
+    }
+
+
+    //    public void SaveApiTransaction(string formInstID, string requestUrl, string requestBody,
+    //                               string responseStatus, string responseBody, int responseTimeMs,
+    //                               string errorMessage)
+    //    {
+
+    //        string sql = @"
+    //INSERT INTO FRM014_R7 
+    //(FormInstID, RequestURL, RequestBody, ResponseStatus, ResponseBody, ResponseTimeMs, CallTimestamp, ErrorMessage) 
+    //VALUES 
+    //(@FormInstID, @RequestURL, @RequestBody, @ResponseStatus, @ResponseBody, @ResponseTimeMs, GETDATE(), CONVERT(nvarchar(max), @ErrorMessage))
+    //";
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //        {
+    //            var sqlParams = new
+    //            {
+    //                FormInstID = formInstID,
+    //                RequestURL = requestUrl,
+    //                RequestBody = requestBody,
+    //                ResponseStatus = responseStatus,
+    //                ResponseBody = responseBody,
+    //                ResponseTimeMs = responseTimeMs,
+    //                ErrorMessage = errorMessage ?? (object)DBNull.Value
+    //            };
+
+    //            ee.Execute(sql, sqlParams);
+    //        }
+
+    //    }
 
 
 
