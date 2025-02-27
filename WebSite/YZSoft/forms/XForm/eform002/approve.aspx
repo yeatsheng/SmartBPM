@@ -56,7 +56,6 @@
         lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
-
         hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
 
         if (Request["did"] != null)//草稿
@@ -478,19 +477,45 @@
                 //表單載入後事件
                 debugger;
                 var bpStation = $("#hidBpStation").val();
-                ApproveShowUI();
+                //ApproveShowUI();
 
-                $("#OldSealUsageF_div").show();
-                var Cocode = $("#hidCocode").val();
-                if (Cocode == "Z") {
-                    $("#div_DesignRemarkZ").show();
-                    $("#div_DesignRemarkA").hide();
+                //轉成千分位顯示的欄位
+                function formatNumberWithCommas(selector) {
+                    $(selector).each(function () {
+                        var value = $(this).text().trim();
+                        if ($.isNumeric(value)) {
+                            $(this).text(parseFloat(value).toLocaleString());
+                        }
+                    });
+                }
+                // 呼叫函式並傳入所有要轉成千分位顯示的欄位
+                $(document).ready(function () {
+                    formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label");
+                });
 
-                }
-                else {
-                    $("#div_DesignRemarkZ").hide();
-                    $("#div_DesignRemarkA").show();
-                }
+
+                //千分位方法2
+                //var $lblYearSubsidy = $("#lblYearSubsidy .yz-xform-field-label");
+                //var num = parseInt($lblYearSubsidy.text().replace(/,/g, ''), 10);
+                //if (!isNaN(num)) {
+                //    $lblYearSubsidy.text(num.toLocaleString());
+                //}
+                //var $lblClassAmt = $("#lblClassAmt .yz-xform-field-label");
+                //var lblApplySubsidy = $("#lblApplySubsidy .yz-xform-field-label");
+                //var lblAccumulatedSubsidy = $("#lblAccumulatedSubsidy .yz-xform-field-label");
+
+
+                //$("#OldSealUsageF_div").show();
+                //var Cocode = $("#hidCocode").val();
+                //if (Cocode == "Z") {
+                //    $("#div_DesignRemarkZ").show();
+                //    $("#div_DesignRemarkA").hide();
+
+                //}
+                //else {
+                //    $("#div_DesignRemarkZ").hide();
+                //    $("#div_DesignRemarkA").show();
+                //}
 
                 //$("#txtOldSealTakeDate").prop("disabled", false);
                 //if (bpStation == 'J') {
@@ -523,8 +548,9 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
             };
+
         </script>
     </form>
-    
+
 </body>
 </html>

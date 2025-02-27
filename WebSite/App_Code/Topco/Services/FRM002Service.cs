@@ -173,8 +173,48 @@ public class FRM002Service
         return nextUser;
     }
 
+    /// <summary>
+    /// 取得階層主管簽核至BPChainID層級
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetR1_BPChainID(string cocode, string DClass)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            // 先嘗試使用原始 cocode 查詢
+            var sql = string.Format(@"
+            SELECT TOP 1 BPChainID FROM FRM002_R1
+            WHERE cocode = '{0}'
+            AND DClassMin <= '{1}'
+            AND '{1}' <= DClassMax
+            AND XStatus = 'Y'
+            
+", cocode, DClass);
 
-    
+            var result = ee.ExecuteScalar(sql);
+
+            // 如果沒有找到結果，則使用 '*' 作為 cocode 再查詢一次
+            if (result == null)
+            {
+                sql = string.Format(@"
+                SELECT TOP 1 BPChainID FROM FRM002_R1
+                WHERE cocode = '*'
+                AND DClassMin <= '{0}'
+                AND '{0}' <= DClassMax
+                AND XStatus = 'Y'
+
+", DClass);
+
+                result = ee.ExecuteScalar(sql);
+            }
+
+            //return result != null ? string.Format("{0:N0}", Convert.ToDecimal(result)) : string.Empty;
+
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
+
     /// <summary>
     /// 取得G-教育訓練承辦
     /// </summary>
@@ -183,7 +223,8 @@ public class FRM002Service
     public string GetAllUsersInStationG(Form002Data formData)
     {
         var receiver = "";
-        var cocodeVal = formData.FRM002.CoCode;
+        
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         //if (string.IsNullOrEmpty(cocodeVal))
         //{
         //    return "未提供 CoCode";
@@ -210,7 +251,7 @@ public class FRM002Service
     public string GetAllUsersInStationD(Form002Data formData)
     {
         var receiverList = new List<string>();
-        var cocodeVal = formData.FRM002.CoCode;
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
 
         //Z*、T01(上海崇耀)、T02(興業化學)、T04(崇菱化工)，教育訓練主管(簽核角色：Train) + 人事處主管(簽核角色：HR_Admin)
         //G*、T* 且非T01、T02和T04、J21(越頂)、US1(美國子公司)，人事處主管(簽核角色：HR_Admin)
@@ -230,8 +271,12 @@ public class FRM002Service
             //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
 
             //去叫Get235Empno執行sql，看return甚麼
+            var deptVal = "00235";
+            var dept235Leader = GetLeader(cocodeVal, deptVal);
 
+            receiverList.Add(dept235Leader);
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Assist"));
+
         }
 
         // 過濾掉空值並合併結果
@@ -247,7 +292,7 @@ public class FRM002Service
     {
 
         var receiver = "";
-        var cocodeVal = formData.FRM002.CoCode;
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         //if (string.IsNullOrEmpty(cocodeVal))
         //{
         //    return "未提供 CoCode";
@@ -255,40 +300,151 @@ public class FRM002Service
 
 
         //預設，A(崇越)公司的人力資源一部(00235)的部主管 + 人事處主管(簽核角色：HR_Admin) 03911 +人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
-        var dept235all = Get235Empno();
+        var deptnoVal = "00235";
+        var dept235Leader = GetLeader(cocodeVal, deptnoVal);
+        
+        //var dept235all = Get235Empno();
         var HR_Admin = _procSrv.GetBPRoleUser(cocodeVal, "HR_Admin");//人事處主管
         var leader = GetLeaderEmpno(HR_Admin);//人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
 
         //檢查上面回傳甚麼
+        // 合併所有工號，過濾空值，並用 ; 分隔
+        receiver = string.Join(";", new[] { dept235Leader, HR_Admin, leader }.Where(s => !string.IsNullOrEmpty(s)));
 
 
         return receiver;
     }
+    /// <summary>
+    /// 取得階層主管的簽核資訊C
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationC(Form002Data formData)
+    {
+        var bpChainId = "";
+        var supers0NO6 = "00006";
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        var nextUsers = "";
+        //var bpChainId = "supers-0";
+        var gotoEList = new List<string>
+        {
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"),
+            _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"),
+            supers0NO6
+        };
 
+
+        bpChainId = GetR1_BPChainID(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.Dclass);
+
+        //下述條件皆符合：條件1：表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
+        //條件2：「核定補助金額」超過0元
+        //條件3：(「累計補助金額」+「核定補助金額」) 超過 「年度可用總金額」
+        if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
+        {
+            int isApprovedSubsidy = Convert.ToInt32(formData.FRM002.ApprovedSubsidy); // 核定補助金額
+            int isAccumulatedSubsidy = Convert.ToInt32(formData.FRM002.AccumulatedSubsidy); // 累計補助金額
+            int isYearSubsidy = Convert.ToInt32(formData.FRM002.YearSubsidy); // 年度可用總金額
+
+            // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
+            if ((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy)
+            {
+                bpChainId = "supers-0";
+                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+                //簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+                var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+                nextUsers += ";" + Chairman;
+
+            }
+        }
+        else 
+        {
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        }
+
+
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+
+        //// 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
+        //if (gotoEList.Any(x => nextUsers.Contains(x)))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
+        //}
+
+        return nextUsers;
+    }
 
     /// <summary>
     /// 取得人力資源一部(00235)的部主管
     /// </summary>
     /// <param name="cocode"></param>
     /// <returns></returns> 
-    public DataTable Get235Empno() 
+    public string Get235Empno()
     {
-
-        string sql = "";
-        //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
-
-        sql = string.Format(@"
-                    select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
-
-        ");
+        string sql = @"
+        SELECT empno 
+        FROM dcd003$master 
+        WHERE cocode = 'A' 
+          AND quitdate IS NULL 
+          AND estatus <> '3' 
+          AND deptno = '00235'";
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            return ee.ExecuteDataTable(sql);
-        }
+            DataTable dt = ee.ExecuteDataTable(sql);
 
-        //是否可以輸出工號;工號;工號
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                return string.Empty; // 若無資料，回傳空字串
+            }
+
+            // 使用 LINQ 來將 empno 值轉為 ; 分隔的字串
+            return string.Join(";", dt.AsEnumerable().Select(row => row["empno"].ToString()));
+        }
     }
+    /// <summary>
+    /// 取得部門主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public string GetLeader(string cocode, string deptno)
+    {
+        var sql = "select leader from DCD002$Master where cocode= :cocode and deptno= :deptno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
+
+            return Convert.ToString(result);
+        }
+    }
+
+
+    //public DataTable Get235Empno() 
+    //{
+
+    //    string sql = "";
+    //    //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
+
+    //    sql = string.Format(@"
+    //                select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
+
+    //    ");
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        return ee.ExecuteDataTable(sql);
+    //    }
+
+    //    //是否可以輸出工號;工號;工號
+    //}
 
 
     /// <summary>

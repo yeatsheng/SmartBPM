@@ -135,17 +135,19 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
     
 
-    //var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
-    //var frm002 = data['FormData']['FRM002'];
-    //var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
-    //if (resultData == null) {
-    //    return false;
-    //}
+    var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
+    var frm002 = data['FormData']['FRM002'];
+    var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    if (resultData == null) {
+        return false;
+    }
 
     //塞資料
-    //TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
-    //TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-
+    TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
+    TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
+    TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
 
     var $TempClassAmt = $('#txtTempClassAmt input[type="text"]');
     var TempClassAmtVal = $TempClassAmt.val().replace(/,/g, '');
@@ -189,15 +191,15 @@ function applyDoTransaction(data) {
 
     
 
-    //action為送件則略過集董簽核
-    if ($('#hidIsReportToChairman').val() == 'NO') {
-        var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserD = $("#hidDestinationUserD").val();
-        if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
-            destinationuserD = destinationuserA.replace(';' + groupChairman, '');
-            TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
-        }
-    }
+    ////action為送件則略過集董簽核
+    //if ($('#hidIsReportToChairman').val() == 'NO') {
+    //    var groupChairman = $('#hidGroupChairman').val();
+    //    var destinationuserD = $("#hidDestinationUserD").val();
+    //    if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
+    //        destinationuserD = destinationuserA.replace(';' + groupChairman, '');
+    //        TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
+    //    }
+    //}
 
     return true;
 }
