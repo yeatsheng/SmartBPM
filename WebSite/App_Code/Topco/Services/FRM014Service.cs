@@ -1098,7 +1098,10 @@ order by duty_type,dutyno
         var val2 = formData.FRM014.JobScript;
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var Creator = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var requiredSpecialities = formData.FRM014.OtherScript ?? "";
+        var requiredSpecialities = (formData.FRM014.OtherScript ?? "").Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
+        var testengkish = formData.FRM014.EnglishID;
 
         //FRM014_R6中有出現的公司代號才允許拋好聘
         var r6Status = FRM014R6(cocodeVal);
@@ -1111,7 +1114,13 @@ order by duty_type,dutyno
         int.TryParse(formData.FRM014.EmpType, out empType);
         var employeeClassification = (empType == 2) ? "parttime" : "fullTime";
         
-        string jobDescription = formData.FRM014.JobScript ?? "";
+        //string jobDescription = formData.FRM014.JobScript ?? "";
+        string jobDescription = (formData.FRM014.JobScript ?? "")
+    .Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
+
+
         string jobTitle = formData.FRM014.ExtDutyScript ?? "";
         string jobScript = formData.FRM014.JobScript ?? "";
         //string toWorkDay = formData.FRM014.WorkDateName ?? "";
@@ -1286,7 +1295,7 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""jobDescription"": ""{0}"",", jobDescription);
         jsonBuilder.Append(@"""jobPosition"": null,");
         jsonBuilder.AppendFormat(@"""jobTitle"": ""{0}"",", jobTitle);
-        jsonBuilder.AppendFormat(@"""jobScript"": ""{0}"",", jobScript);
+        //jsonBuilder.AppendFormat(@"""jobScript"": ""{0}"",", jobScript);
         jsonBuilder.Append(@"""otherRequirements"": null,");
         jsonBuilder.Append(@"""remoteWork"": null,");
         jsonBuilder.Append(@"""remoteWorkDescription"": null,");

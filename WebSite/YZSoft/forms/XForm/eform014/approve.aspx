@@ -146,7 +146,9 @@
         lblMajorName2.XDataBind = lblMajorName2.GetBPMBindingString(masterTable);
         lblMajorName3.XDataBind = lblMajorName3.GetBPMBindingString(masterTable);
         lblEnglish.XDataBind = lblEnglish.GetBPMBindingString(masterTable);//英文
+        hidEnglishID.XDataBind = hidEnglishID.GetBPMBindingString(masterTable);//英文
         lblJapanese.XDataBind = lblJapanese.GetBPMBindingString(masterTable);
+        hidJapaneseID.XDataBind = hidJapaneseID.GetBPMBindingString(masterTable);
         lblOthers.XDataBind = lblOthers.GetBPMBindingString(masterTable);
         uctCertificate.XDataBind = uctCertificate.GetBPMBindingString(masterTable);//證照需求
         uctComputeSkill.XDataBind = uctComputeSkill.GetBPMBindingString(masterTable);//電腦技能
@@ -538,10 +540,12 @@
                                 <aspxform:XLabel ID="XLabel5" runat="server" Text="英文"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblEnglish" runat="server" ></aspxform:XLabel>
                             </div>
+                            <aspxform:XTextBox ID="hidEnglishID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel6" runat="server" Text="日文"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblJapanese" runat="server" ></aspxform:XLabel>
                                 </div>
+                            <aspxform:XTextBox ID="hidJapaneseID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             <div class="col-4 ContentB ">
                                 <aspxform:XLabel ID="XLabel7" runat="server" Text="其他"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblOthers" runat="server" ></aspxform:XLabel>
@@ -698,6 +702,8 @@
                 <input type="hidden" id="hfFolio" runat="server">
                 <input type="hidden" id="hfODExtNo" runat="server">
                 <input type="hidden" id="hidIsReportToChairman" runat="server" />
+
+                
             </div>
 
             <div>
@@ -762,8 +768,8 @@
               
         });
         TOPCO.FnAfterPost = function (data) {
-            debugger;
-            return APIHandle(TOPCO.tempData);
+            //debugger;
+            //return APIHandle(TOPCO.tempData);
 
 		//送件提交後事件   
             if (data.success === false) return false;
