@@ -33,6 +33,36 @@ public class HRMWebService
         _webSer = new WebServiceHelper();
         _configSrv = new ConfigService();
     }
+    /// <summary>
+    /// 傳入欲呼叫HRM API名稱與Model, out結果json
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="functionName"></param>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool CallHRMWebService<T>(string functionName, List<T> inputData, out string jsonResult)
+    {
+        var properties = typeof(T).GetProperties();
+        jsonResult = string.Empty;
+        List<Dictionary<string, object>> input = new List<Dictionary<string, object>>();
+        var Url = string.Format("{0}/{1}", _configSrv.GetSetting("HRWebServiceUrl"), "Efintegration.asmx");
+
+        input = new List<Dictionary<string, object>>();
+        foreach (var property in properties)
+        {
+            foreach (var data in inputData)
+            {
+                input.Add(new Dictionary<string, object> { { property.Name, property.GetValue(data) } });
+            }
+        }
+
+        //呼叫WebService取得資料
+        bool jsonType = _commonSrv.CallWebService(Url, functionName, input, SoapVersion.Ver12, out jsonResult);
+        if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", functionName, "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
+
+        return jsonType;
+    }
 
     /// <summary>
     /// AddSalaryVarItem
@@ -137,5 +167,65 @@ public class HRMWebService
         if (!jsonType) { _logSrv.Log(LogLevel.Warning, string.Format("{0}：{1}：{2}：", "HRMWebService", "GetHighEducation", "取得JSON失敗!!")); jsonResult = string.Empty; return false; }
 
         return jsonType;
+    }
+    //還沒做
+    public bool GetCoWorkList(List<GetCoWorkList> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetCoWorkList", inputData, out jsonResult);
+    }
+    /// <summary>
+    /// GetAttendanceReasons
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetAttendanceReasons(List<GetAttendanceReasons> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetAttendanceReasons", inputData, out jsonResult);
+    }
+    /// <summary>
+    /// GetAttendanceReasonData
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetAttendanceReasonData(List<GetAttendanceReasonData> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetAttendanceReasonData", inputData, out jsonResult);
+    }
+    /// <summary>
+    /// GetAvailableBusinessDate
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetAvailableBusinessDate(List<GetAvailableBusinessDate> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetAvailableBusinessDate", inputData, out jsonResult);
+    }
+    /// <summary>
+    /// GetEmployeeOvertimeType
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    public bool GetEmployeeOvertimeType(List<GetEmployeeOvertimeType> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetEmployeeOvertimeType", inputData, out jsonResult);
+    }
+    /// <summary>
+    /// GetAttesterList
+    /// </summary>
+    /// <param name="inputData"></param>
+    /// <param name="jsonResult"></param>
+    /// <returns></returns>
+    //還沒做
+    public bool GetAttesterList(List<GetAttesterList> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetAttesterList", inputData, out jsonResult);
+    }
+    public bool GetAttendanceReasonCount(List<GetAttendanceReasonCount> inputData, out string jsonResult)
+    {
+        return CallHRMWebService("GetAttendanceReasonCount", inputData, out jsonResult);
     }
 }
