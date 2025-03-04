@@ -294,6 +294,9 @@ function ApproveShowUI() {
             $("#txtBackPercentageFirst input").val('100');
             $("#txtBackPercentageSecond input").val('50');
         }
+        if ($("#lblClassAmt span")[0].innerText === '0') {
+            $("#CaseFinish").hide();
+        }
     }
     IsShowDeferNote();
 }
