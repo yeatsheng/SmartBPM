@@ -8,110 +8,63 @@ window.onload = function () {
     //}
 };
 
-$(document).ready(function () {
-    // 年度可用總金額千分位
-    var $inputElement = $('#txtTemp1 input[type="text"]');
-    if ($inputElement.length) {
-        var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
-        if (value !== "" && !isNaN(value)) {
-            $inputElement.val(Number(value).toLocaleString());
-        }
-    }
+//$(document).ready(function () {
+//    // 年度可用總金額千分位
+//    var $inputElement = $('#txtTemp1 input[type="text"]');
+//    if ($inputElement.length) {
+//        var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+//        if (value !== "" && !isNaN(value)) {
+//            $inputElement.val(Number(value).toLocaleString());
+//        }
+//    }
 
-    //var $inputElement = $('#txtYearSubsidy input[type="text"]');
-    //if ($inputElement.length) {
-    //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
-    //    if (value !== "" && !isNaN(value)) {
-    //        $inputElement.val(Number(value).toLocaleString());
-    //    }
-    //}
+//    //var $inputElement = $('#txtYearSubsidy input[type="text"]');
+//    //if ($inputElement.length) {
+//    //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+//    //    if (value !== "" && !isNaN(value)) {
+//    //        $inputElement.val(Number(value).toLocaleString());
+//    //    }
+//    //}
 
-    // 累計補助金額
-    var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
-    if ($inputAccumulatedSubsidy.length) {
-        var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
-        if (valueA !== "" && !isNaN(valueA)) {
-            $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-        }
-    }
+//    // 累計補助金額
+//    var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
+//    if ($inputAccumulatedSubsidy.length) {
+//        var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+//        if (valueA !== "" && !isNaN(valueA)) {
+//            $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+//        }
+//    }
     
 
-    //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
-    //if ($inputAccumulatedSubsidy.length) {
-    //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
-    //    if (valueA !== "" && !isNaN(valueA)) {
-    //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-    //    }
-    //}
+//    //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+//    //if ($inputAccumulatedSubsidy.length) {
+//    //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+//    //    if (valueA !== "" && !isNaN(valueA)) {
+//    //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+//    //    }
+//    //}
 
-    // 訓練費用、申請補助金額、核定補助金額
-    function formatNumberInput($input) {
-        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
-        if (value !== "" && !isNaN(value)) {
-            $input.val(Number(value).toLocaleString()); // 自動加上千分位
-        }
-    }
-
-    function restrictInputToNumbers(event) {
-        if (!/[0-9]/.test(event.key)) { // 控制輸入數值
-            event.preventDefault();
-        }
-    }
-
-    $('#txtClassAmt').hide();
-    $('#txtApplySubsidy').hide();
-    $('#txtApprovedSubsidy').hide();
-    // 監聽多個輸入框
-    let $inputs = $("#txtTempClassAmt input, #txtTempApplySubsidy input, #txtTempApprovedSubsidy input");
-    //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
-
-
-    $inputs.on("input", function () {
-        formatNumberInput($(this));
-    });
-
-    $inputs.on("keypress", function (event) {
-        restrictInputToNumbers(event);
-    });
-});
-
-
-//$(document).ready(function () {
-//    debugger;
-//    //年度可用總金額千分位
-//    var $inputElement = $('#txtYearSubsidy input[type="text"]');
-//    if ($inputElement.length) {
-//        var value = $inputElement.val();
-//        // 使用 jQuery 格式化數字為千分位
-//        $inputElement.val(Number(value).toLocaleString());
-//    } 
-
-//    //累計補助金額 txtAccumulatedSubsidy
-//    var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
-//    if ($inputAccumulatedSubsidy.length) {
-//        var valueA = $inputAccumulatedSubsidy.val();
-//        // 使用 jQuery 格式化數字為千分位
-//        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-//    } 
-
-//    //訓練費用[輸入框]txtClassAmt、申請補助金額[輸入框] txtApplySubsidy、核定補助金額[輸入框]txtApprovedSubsidy
+//    // 訓練費用、申請補助金額、核定補助金額
 //    function formatNumberInput($input) {
-//        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字、移除千分位逗號
-
-//        if (value !== "") {
-//            $input.val(Number(value).toLocaleString()); //自動加上千分位
-//        } else {
-//            $input.val("");
+//        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
+//        if (value !== "" && !isNaN(value)) {
+//            $input.val(Number(value).toLocaleString()); // 自動加上千分位
 //        }
 //    }
 
 //    function restrictInputToNumbers(event) {
-//        if (!/[0-9]/.test(event.key)) { //控制輸入數值
+//        if (!/[0-9]/.test(event.key)) { // 控制輸入數值
 //            event.preventDefault();
 //        }
 //    }
+
+//    $('#txtClassAmt').hide();
+//    $('#txtApplySubsidy').hide();
+//    $('#txtApprovedSubsidy').hide();
 //    // 監聽多個輸入框
-//    let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+//    let $inputs = $("#txtTempClassAmt input, #txtTempApplySubsidy input, #txtTempApprovedSubsidy input");
+//    //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
 
 //    $inputs.on("input", function () {
 //        formatNumberInput($(this));
@@ -120,34 +73,19 @@ $(document).ready(function () {
 //    $inputs.on("keypress", function (event) {
 //        restrictInputToNumbers(event);
 //    });
-
-
 //});
+
 
 
 function applyDoTransaction(data) {
     debugger;
     
     var bpStation = $("#hidBpStation").val();
-    var cocode = $("#hidCocode").val();
+    //var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
     TimeUpdate(data);
     TOPCO.tempData = data;
-    
 
-    var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
-    var frm002 = data['FormData']['FRM002'];
-    var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
-    if (resultData == null) {
-        return false;
-    }
-
-    //塞資料
-    TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
-    TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
-    TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
-    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
 
     var $TempClassAmt = $('#txtTempClassAmt input[type="text"]');
     var TempClassAmtVal = $TempClassAmt.val().replace(/,/g, '');
@@ -168,21 +106,42 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM002', 'AccumulatedSubsidy', Temp2Val);
 
 
-    ////1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
-    //if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval))
-    //{
-    //    //2.「申請補助金額ApplySubsidy」超過0元
-    //    if (frm002['ApplySubsidy'] > 0) {
-    //        //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
-
-    //        //金額資料類型numeric(10, 0)
-    //        if (frm002['AccumulatedSubsidy'] + frm002['ApplySubsidy'] > frm002['YearSubsidy']) {
-    //            //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
-    //            TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
-    //        }
-
-    //    }
+    var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
+    var frm002 = data['FormData']['FRM002'];
+    var Cocode = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    //if (resultData == null) {
+    //    return false;
     //}
+
+    //塞資料
+    TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
+    TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
+    TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
+    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
+
+    
+    TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "false");  // 預設值
+    var accumulatedSubsidy = parseInt(frm002['AccumulatedSubsidy'], 10) || 0;
+    var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
+    var yearSubsidy = parseInt(frm002['YearSubsidy'], 10) || 0;
+    //1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
+    if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval)) {
+        //2.「申請補助金額ApplySubsidy」超過0元
+        if (applySubsidy > 0) {
+            //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
+            if ((accumulatedSubsidy + applySubsidy) > yearSubsidy) {
+                //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
+                TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
+            }
+        }
+
+    }
+
+    
+
+
+
 
     //塞完資料再檢查
     if (!validation(data)) return false;
@@ -204,6 +163,7 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {//簽核加上
+    debugger;
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
@@ -215,29 +175,35 @@ function approveDoTransaction(data) {//簽核加上
     var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
     var cocode = APP_EFORM_COMMON.Cocode;
     var formInstID = APP_EFORM_COMMON.FormInstID;
-    var oldSealTakeDate = frm002.OldSealTakeDate;
+    //var oldSealTakeDate = frm002.OldSealTakeDate;
     var testDate = "20241206";
 
-    var ApplyScriptVal =  frm002.ApplyScript;
-    var OldSealUsageVal = frm002.OldSealUsage;
-    var OldSealTypeNameVal = frm002.OldSealTypeName;
-    var OldASNOVal = frm002.OldAsno_Ex;
+    //var ApplyScriptVal =  frm002.ApplyScript;
+    //var OldSealUsageVal = frm002.OldSealUsage;
+    //var OldSealTypeNameVal = frm002.OldSealTypeName;
+    //var OldASNOVal = frm002.OldAsno_Ex;
     //var resultValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm002['ApplySealType'] + '&sealname=' + frm002['ApplySealName']);
 
     //var val66 = frm002.OldSealUsageName;
 
     //塞資料
-    if (oldSealTakeDate !== "" ) {
-        var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
-        TOPCO.setFormValue('FRM002', 'OldSealTakeDate', formattedDate);
-    }
+    //if (oldSealTakeDate !== "" || oldSealTakeDate !== "undefined") {
+    //    var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
+    //    TOPCO.setFormValue('FRM002', 'OldSealTakeDate', formattedDate);
+    //}
 
     TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
     
-    
+    //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
+    //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
+
+
+
     if (bpStation == 'G') { //G-教育訓練承辦
         //開放填寫訓練類別ClassTypeDesc，必填
+        // 解除某個選項的 disabled（jQuery版）
+        //TOPCO.setFormValue('FRM002', 'ClassType', resultData.ClassType);
 
     }
     if (bpStation == 'H' || bpStation == 'D') { //人事階層主管(H)和教育訓練主管(D)關卡
@@ -249,6 +215,10 @@ function approveDoTransaction(data) {//簽核加上
         //計算核定補助金額：「核定補助金額」=「申請補助金額」。
         //(「累計補助金額」+「申請補助金額」) 超過 「年度可用總金額」：「核定補助金額」= 「年度可用總金額」-「累計補助金額」
 
+        var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
+        TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
+
+
     }
 
 
@@ -256,14 +226,14 @@ function approveDoTransaction(data) {//簽核加上
     //塞完資料再檢查
     if (!ValidationApprove(data)) return false;
     
-    //action為送件則略過集董簽核
-    if ($('#hidIsReportToChairman').val() == 'NO') {
-        var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserD = $("#hidDestinationUserD").val();
-        if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0)
-            destinationuserD = destinationuserD.replace(';' + groupChairman, '');
-        TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
-    }
+    ////action為送件則略過集董簽核
+    //if ($('#hidIsReportToChairman').val() == 'NO') {
+    //    var groupChairman = $('#hidGroupChairman').val();
+    //    var destinationuserD = $("#hidDestinationUserD").val();
+    //    if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0)
+    //        destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+    //    TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
+    //}
 
 }
 
@@ -362,56 +332,36 @@ function ValidationApprove(data) {
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
-    if (bpStation === 'J') {
-        //申請原因為重製或註銷申請時資產處分日期必填；新增條件舊印處理方式=註銷rblAsstatus_1
-        if ((frm002['ApplyScript'] === "1" || frm002['ApplyScript'] === "2") &&
-            frm002['Asstatus'] === '2' &&
-            frm002['OldSealTakeDate'] === '') {
-            msg += validateMsg['dtpOldSealTakeDateValue'] + '\n';
+    if (bpStation === 'G') {
+        //G-教育訓練承辦
+         //開放填寫訓練類別ClassTypeDesc，必填
+        if (frm002['ClassType'] === '') {
+            msg += validateMsg['rblClassTypeValue'] + '\n';
             result = false;
         }
-
-        //if (frm002['ApplyScript'] == "1" || frm002['ApplyScript'] == "2") {
-        //    if (frm002['Asstatus'] == '2') {
-        //        if (frm002['OldSealTakeDate'] == '') {
-        //            msg += (validateMsg['dtpOldSealTakeDateValue'] + '\n');
-        //            result = false;
-        //        }
-        //    }
-        //}
-
-        //印鑑類別是管制章且申請原因是原始申請或重置或原始申請－新設公司或原始申請－新設門市時
-        if (frm002['ApplyScript'] !== '2') {
-            if (frm002['ApplySealType'] == 'Control') {
-                if (frm002['NewASNO'] == '') {
-                    msg += (validateMsg['NewASNOValue'] + '\n');
-                    result = false;
-
-                }
-                //else {
-                //    if (frm002['NewASNO'].length <= 9) {
-                //        msg += (validateMsg['NewASNOValuelength'] + '\n');
-                //        result = false;
-                //    }
-                //}
-            }
+    }
+    //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
+    if (bpStation === 'D') { //教育訓練主管(D)關卡自己填
+        if (frm002['ApprovedSubsidy'] === '') {
+            msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
+            result = false;
         }
-        
     }
 
-    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+
+    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
    
-    // 計算數量
-    var attachmentCount = attachmentItems.length;
-    if (bpStation == 'F') {
-        if (frm002['ApplyScript'] !== '2') { //申請原因非[註銷申請]需上傳
-            if (attachmentCount < 1) {//附件數量
-                msg += (validateMsg['AttachFilesValue'] + '\n');
-                result = false;
-            }
-        }
-    }
+    //// 計算數量
+    //var attachmentCount = attachmentItems.length;
+    //if (bpStation == 'F') {
+    //    if (frm002['ApplyScript'] !== '2') { //申請原因非[註銷申請]需上傳
+    //        if (attachmentCount < 1) {//附件數量
+    //            msg += (validateMsg['AttachFilesValue'] + '\n');
+    //            result = false;
+    //        }
+    //    }
+    //}
 
 
     if (msg != '') alert(msg);
@@ -441,7 +391,13 @@ function AreaNameValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
 }
+function ClassTypeDescValueChange(val, e, target) {//訓練類別
+    debugger;
 
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
 
 
 function ShowSealTypeTable() {
@@ -660,4 +616,107 @@ function TimeUpdate(data) {
     }
     data.FormData.FRM002.SClassTime = STime;
     data.FormData.FRM002.EClassTime = ETime;
+}
+function ClassCategoryChange(val, e, target) {//單一課程、系列
+    var val33 = "";
+    debugger;
+    
+
+    if (val == "M") {
+        document.getElementById("divAddedRevisions").style.display = "block";
+        document.getElementById("div_delbtn").style.display = "block";
+    }
+    else {
+        document.getElementById("divAddedRevisions").style.display = "none";
+        document.getElementById("div_delbtn").style.display = "none";
+        $('#txtSubClassName input').val('');
+        $('#txtSubClassTime input').val('');
+    }
+
+    
+    //if (val == "2") {
+    //    $('#dtpCT_SDate input').attr('disabled', false);
+    //    document.getElementById("dtpCT_SDate").style.display = "block";
+    //    $('#dtpCT_EDate input').attr('disabled', false);
+    //    document.getElementById("dtpCT_EDate").style.display = "block";
+    //    document.getElementById("lblDatesymbol").style.display = "block";
+
+    //}
+    //else {
+    //    $('#dtpCT_SDate input').attr('disabled', true);
+    //    document.getElementById("dtpCT_SDate").style.display = "none";
+    //    $('#dtpCT_SDate input').val('');
+    //    $('#dtpCT_EDate input').attr('disabled', true);
+    //    document.getElementById("dtpCT_EDate").style.display = "none";
+    //    $('#dtpCT_EDate input').val('');
+    //    document.getElementById("lblDatesymbol").style.display = "none";
+    //}
+
+
+    return false;
+}
+
+function ClassCategoryapprove(val, e, target) {//單一課程、系列
+    var val33 = "";
+    debugger;
+
+
+    if (val == "M") {
+        document.getElementById("div_delbtn").style.display = "block";
+
+    }
+    else {
+        document.getElementById("div_delbtn").style.display = "none";
+
+    }
+
+    return false;
+}
+
+//離職扣款說明
+function setQuitScriptText(applySubsidy) {
+    //總費用為0：自動帶入「無申請費用。」 =>假設費用欄位使用[申請補助金額ApplySubsidy]
+	//總費用不為0：上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。
+    debugger;
+    if (applySubsidy > 0) {
+        // 取得hidEClassDate的上課截止日
+        var classEndDateStr = $('#hidEClassDate input').val();
+        if (!classEndDateStr) {
+            console.warn('無法取得上課截止日期');
+            classEndDateStr = '2025/03/06'; // 預設值，防止空值出錯
+        }
+
+        // 解析日期（yyyy/MM/dd格式為主），防止某些情況變成yyyy-MM-dd
+        var classEndDate = new Date(classEndDateStr.replace(/-/g, '/'));
+
+        // 計算1年後、3年後
+        var oneYearLater = new Date(classEndDate);
+        oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
+
+        var threeYearsLater = new Date(classEndDate);
+        threeYearsLater.setFullYear(threeYearsLater.getFullYear() + 3);
+
+        // 格式化日期 (yyyy/MM/dd)
+        function formatDate(date) {
+            var yyyy = date.getFullYear();
+            var mm = ('0' + (date.getMonth() + 1)).slice(-2);
+            var dd = ('0' + date.getDate()).slice(-2);
+            return yyyy + '/' + mm + '/' + dd;
+        }
+
+        // 組合文字
+        //var areaVal = formatDate(oneYearLater) + "日內離職，扣回輔助款100 %；" +
+        //    formatDate(threeYearsLater) + "日內離職，扣回輔助款50 %。";
+
+        // 分兩行文字
+        var areaVal = formatDate(oneYearLater) + "日內離職，扣回輔助款100 %；\n" +
+            formatDate(threeYearsLater) + "日內離職，扣回輔助款50 %。";
+
+        // 塞進txtQuitScript的textarea
+        $('#txtQuitScript textarea').val(areaVal);
+
+    } else {
+        // 無補助款的情況
+        $('#txtQuitScript textarea').val("「無申請費用。」");
+    }
 }

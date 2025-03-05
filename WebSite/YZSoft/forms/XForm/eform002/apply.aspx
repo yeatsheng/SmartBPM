@@ -58,7 +58,7 @@
         #endregion
 
 
-
+        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryChange',{0})", rblClassCategory.XDataBind);
         hidAreaName.HiddenExpress = string.Format("javascript('AreaNameValueChange',{0})", rblArea.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
@@ -126,7 +126,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217044"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217054"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -392,7 +392,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder">
+                    <div class="row TBborder" style="display:none">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm002_QuitScript", "離職扣款說明")%>
@@ -484,6 +484,74 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
             };
+
+
+            $(document).ready(function () {
+                // 年度可用總金額千分位
+                var $inputElement = $('#txtTemp1 input[type="text"]');
+                if ($inputElement.length) {
+                    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+                    if (value !== "" && !isNaN(value)) {
+                        $inputElement.val(Number(value).toLocaleString());
+                    }
+                }
+
+                //var $inputElement = $('#txtYearSubsidy input[type="text"]');
+                //if ($inputElement.length) {
+                //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+                //    if (value !== "" && !isNaN(value)) {
+                //        $inputElement.val(Number(value).toLocaleString());
+                //    }
+                //}
+
+                // 累計補助金額
+                var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
+                if ($inputAccumulatedSubsidy.length) {
+                    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+                    if (valueA !== "" && !isNaN(valueA)) {
+                        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+                    }
+                }
+
+
+                //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+                //if ($inputAccumulatedSubsidy.length) {
+                //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+                //    if (valueA !== "" && !isNaN(valueA)) {
+                //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+                //    }
+                //}
+
+                // 訓練費用、申請補助金額、核定補助金額
+                function formatNumberInput($input) {
+                    let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
+                    if (value !== "" && !isNaN(value)) {
+                        $input.val(Number(value).toLocaleString()); // 自動加上千分位
+                    }
+                }
+
+                function restrictInputToNumbers(event) {
+                    if (!/[0-9]/.test(event.key)) { // 控制輸入數值
+                        event.preventDefault();
+                    }
+                }
+
+                $('#txtClassAmt').hide();
+                $('#txtApplySubsidy').hide();
+                $('#txtApprovedSubsidy').hide();
+                // 監聽多個輸入框
+                let $inputs = $("#txtTempClassAmt input, #txtTempApplySubsidy input, #txtTempApprovedSubsidy input");
+                //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
+
+                $inputs.on("input", function () {
+                    formatNumberInput($(this));
+                });
+
+                $inputs.on("keypress", function (event) {
+                    restrictInputToNumbers(event);
+                });
+            });
         </script>
     </form>
 </body>

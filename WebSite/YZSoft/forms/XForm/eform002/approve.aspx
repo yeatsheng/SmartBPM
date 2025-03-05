@@ -46,7 +46,7 @@
         hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
         rblClassType.XDataBind = rblClassType.GetBPMBindingString(masterTable);
         txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
-        lblLearningGoals.XDataBind = lblLearningGoals.GetBPMBindingString(masterTable);
+        uctLearningGoals.XDataBind = uctLearningGoals.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
         //txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
@@ -56,7 +56,12 @@
         lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
+
+        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryapprove',{0})", rblClassCategory.XDataBind);
+
         hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
+
+        hidClassTypeDesc.HiddenExpress = string.Format("javascript('ClassTypeDescValueChange',{0})", rblClassType.XDataBind);
 
         if (Request["did"] != null)//草稿
         {
@@ -144,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113005"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113049"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -335,7 +340,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_AccumulatedSubsidy", "累計補助金額")%>
@@ -351,12 +356,12 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="hidClassTypeDesc" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblClassType" runat="server" RepeatDirection="Horizontal" Enabled="false">
+                            <aspxform:XRadioButtonList ID="rblClassType" runat="server" RepeatDirection="Horizontal" >
                                 <asp:ListItem Value="1" id="rblClassType_1" type="radio" name="ClassTypeOptions" Text="一般短期外訓" ></asp:ListItem>
                                 <asp:ListItem Value="2" id="rblClassType_2" type="radio" name="ClassTypeOptions" Text="出國受訓" ></asp:ListItem>
-                                <asp:ListItem Value="1" id="rblClassType_3" type="radio" name="ClassTypeOptions" Text="長期進修" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
+                                <asp:ListItem Value="3" id="rblClassType_3" type="radio" name="ClassTypeOptions" Text="長期進修" ></asp:ListItem>
+                                <asp:ListItem Value="4" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
+                                <asp:ListItem Value="5" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
 
                             </aspxform:XRadioButtonList>
                         </div>
@@ -378,7 +383,7 @@
                             <%=PageLangs.Get("EForm002_LearningGoals", "受訓之學習目的")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblLearningGoals" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctLearningGoals" runat="server" />
                         </div>
                     </div>
 
@@ -494,6 +499,87 @@
                 });
 
 
+                var rblClassType = '<%= rblClassType.ClientID %>';
+
+
+                if (bpStation === 'G') {//教育訓練承辦
+                    var applySubsidyText = document.querySelector('#lblApplySubsidy .yz-xform-field-label').innerText;//申請補助金額
+                    var applySubsidy = parseInt(applySubsidyText.replace(/,/g, ''), 10) || 0;
+
+                    setQuitScriptText(applySubsidy);//離職扣款說明
+
+
+                //總費用為0：自動帶入「無申請費用。」 =>假設費用欄位使用[申請補助金額ApplySubsidy]
+				//總費用不為0：上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。
+                    //if (applySubsidy > 0) {
+                    //    var areaVal = "上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。";
+                    //    $('#txtQuitScript textarea').val(areaVal);
+                    //}
+                    //else {
+                    //    var areaValz = "「無申請費用。」";
+                    //    $('#txtQuitScript textarea').val(areaValz);
+                    //}
+
+                    
+                }
+                else {
+                    $('#rblClassType_1 input').attr('disabled', true);//禁用
+                    $('#rblClassType_2 input').attr('disabled', true);//禁用
+                    $('#rblClassType_3 input').attr('disabled', true);//禁用
+                    $('#rblClassType_4 input').attr('disabled', true);//禁用
+                    $('#rblClassType_5 input').attr('disabled', true);//禁用
+                   //$('#' + rblClassType + ' input[type="radio"]').prop('disabled', true);
+                    $('#txtQuitScript textarea').attr('disabled', true);//禁用
+                    //$('#txtQuitScript textarea').attr('disabled', true).hide();
+
+                }
+
+                if (bpStation === 'D') { //教育訓練主管
+
+                    
+
+
+                }
+                else {
+                    $('#txtApprovedSubsidy input').attr('disabled', true);//禁用
+                }
+
+                debugger;
+                	//H-人事階層主管
+                if (bpStation === 'H') {
+
+                    var accumulatedSubsidyText = document.querySelector('#lblAccumulatedSubsidy .yz-xform-field-label').innerText;//累計補助金額
+                    var accumulatedSubsidy = parseInt(accumulatedSubsidyText.replace(/,/g, ''), 10) || 0;
+
+                    var applySubsidyText = document.querySelector('#lblApplySubsidy .yz-xform-field-label').innerText;//申請補助金額
+                    var yearSubsidyText = document.querySelector('#lblYearSubsidy .yz-xform-field-label').innerText;//年度可用總金額
+
+                    var applySubsidy = parseInt(applySubsidyText.replace(/,/g, ''), 10) || 0;
+                    var yearSubsidy = parseInt(yearSubsidyText.replace(/,/g, ''), 10) || 0;
+
+                    // 預設「核定補助金額」=「申請補助金額」
+                    var approvedSubsidy = applySubsidy;
+
+                    // 如果 (累計補助金額 + 申請補助金額) 超過 年度可用總金額
+                    if ((accumulatedSubsidy + applySubsidy) > yearSubsidy) {
+                        // 「核定補助金額」=「年度可用總金額」-「累計補助金額」
+                        approvedSubsidy = yearSubsidy - accumulatedSubsidy;
+                    }
+
+                    // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
+                    $('#txtApprovedSubsidy input').val(approvedSubsidy);
+
+                    //// 4. 加上千分位逗號
+                    //function formatWithComma(amount) {
+                    //    return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    //}
+
+                    //// 5. 把核定補助金額顯示到畫面上（加上千分位）
+                    //$('#txtApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
+
+                }
+
+
                 //千分位方法2
                 //var $lblYearSubsidy = $("#lblYearSubsidy .yz-xform-field-label");
                 //var num = parseInt($lblYearSubsidy.text().replace(/,/g, ''), 10);
@@ -537,16 +623,8 @@
 
             //必填欄位
             validateMsg = {
-                NoClassNameValue: "<%= PageLangs.Get("eform002_NoClassName","課程名稱為必填！") %>",
-                NoUnitValue: "<%= PageLangs.Get("eform002_NoUnit","授課單位為必填！") %>",
-                NoAreaValue: "<%= PageLangs.Get("eform002_NoArea","受訓地點為必填！") %>",
-                NoClassDateValue: "<%= PageLangs.Get("eform002_NoClassDate","上課日期為必填！") %>",
-                NoClassTimeValue: "<%= PageLangs.Get("eform002_NoClassTime","上課總時數為必填！") %>",
-                NoClassAmtValue: "<%= PageLangs.Get("eform002_NoClassTime","訓練費用為必填！") %>",
-                NoApplySubsidyValue: "<%= PageLangs.Get("eform002_NoApplySubsidy","申請補助金額為必填！") %>",
-                NoLearningGoalsValue: "<%= PageLangs.Get("eform002_NoLearningGoals","受訓之學習目的為必填！") %>",
-                alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
-
+                rblClassTypeValue: "<%= PageLangs.Get("eform002_rblClassTypeValue","訓練類別必填！") %>",
+                txtApprovedSubsidyValue: "<%= PageLangs.Get("eform002_ApprovedSubsidyValue","核定補助金額必填！") %>",
             };
 
         </script>

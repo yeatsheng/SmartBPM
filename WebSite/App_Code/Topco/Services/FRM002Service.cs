@@ -341,11 +341,33 @@ public class FRM002Service
         //下述條件皆符合：條件1：表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
         //條件2：「核定補助金額」超過0元
         //條件3：(「累計補助金額」+「核定補助金額」) 超過 「年度可用總金額」
+        //if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
+        //{
+        //    int isApprovedSubsidy = Convert.ToInt32(formData.FRM002.ApprovedSubsidy); // 核定補助金額
+        //    int isAccumulatedSubsidy = Convert.ToInt32(formData.FRM002.AccumulatedSubsidy); // 累計補助金額
+        //    int isYearSubsidy = Convert.ToInt32(formData.FRM002.YearSubsidy); // 年度可用總金額
+
+        //    // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
+        //    if ((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy)
+        //    {
+        //        bpChainId = "supers-0";
+        //        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+        //        //簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+        //        var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+        //        nextUsers += ";" + Chairman;
+
+        //    }
+        //}
         if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
         {
-            int isApprovedSubsidy = Convert.ToInt32(formData.FRM002.ApprovedSubsidy); // 核定補助金額
-            int isAccumulatedSubsidy = Convert.ToInt32(formData.FRM002.AccumulatedSubsidy); // 累計補助金額
-            int isYearSubsidy = Convert.ToInt32(formData.FRM002.YearSubsidy); // 年度可用總金額
+            int isApprovedSubsidy = 0;
+            int isAccumulatedSubsidy = 0;
+            int isYearSubsidy = 0;
+
+            int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
+            int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
+            int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
 
             // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
             if ((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy)
@@ -353,13 +375,13 @@ public class FRM002Service
                 bpChainId = "supers-0";
                 nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-                //簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+                // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
                 var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
                 nextUsers += ";" + Chairman;
-
             }
         }
-        else 
+
+        else
         {
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
