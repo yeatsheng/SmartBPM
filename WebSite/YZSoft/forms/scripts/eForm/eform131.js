@@ -163,7 +163,7 @@ function validationApprove(data, bpStation) {
             return false;
         }      
     }   
-    if (bpStation == "Finish") {
+    if (bpStation == "Finish" && $("#lblClassAmt span")[0].innerText !== '0') {
         if (frm131['BackDateFirst'] == '' || frm131['BackDateFirst'].trim().length == 0
             || frm131['BackDateSecond'] == '' || frm131['BackDateSecond'].trim().length == 0
             || frm131['BackPercentageFirst'] == '' || frm131['BackPercentageFirst'].trim().length == 0
@@ -293,7 +293,14 @@ function ApproveShowUI() {
             $("#dtpBackDateSecond input").val(formatInputDate(ThreeYears));
             $("#txtBackPercentageFirst input").val('100');
             $("#txtBackPercentageSecond input").val('50');
-        }
+        }     
+    }
+    if ($("#lblClassAmt span")[0].innerText === '0') {
+        $("#CaseFinish").hide();
+        $("#dtpBackDateFirst input").val('');
+        $("#dtpBackDateSecond input").val('');
+        $("#txtBackPercentageFirst input").val('');
+        $("#txtBackPercentageSecond input").val('');
     }
     IsShowDeferNote();
 }
