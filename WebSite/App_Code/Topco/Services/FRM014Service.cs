@@ -1112,8 +1112,9 @@ order by duty_type,dutyno
 
         int empType;
         int.TryParse(formData.FRM014.EmpType, out empType);
-        var employeeClassification = (empType == 2) ? "parttime" : "fullTime";
+        var employeeClassification = (empType == 2) ? "partTime" : "fullTime";//員工類型
         
+        var employmentType = (empType == 2) ? "temporary" : "permanent";//聘僱形式
         //string jobDescription = formData.FRM014.JobScript ?? "";
         string jobDescription = (formData.FRM014.JobScript ?? "")
     .Replace("\r\n", "")
@@ -1141,8 +1142,8 @@ order by duty_type,dutyno
         //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
 
 
-        //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpName ?? "";
-        string hiringManager = "tschto1";
+        string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
+        //string hiringManager = "tschto1"; 
         //string recruiter = formData.FRM014.ODEmpNo ?? "";
         string recruiter = "tscrto1";
         
@@ -1164,7 +1165,9 @@ order by duty_type,dutyno
         //var externalJobCategories = formData.FRM014.JobType;
         var externalJobCategories = GetexternalJobCategories(formData.FRM014.JobType);
         var internalJobCategories = GetinternalJobCategories(formData.FRM014.JobType);
-        var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
+        var requiredCertificates = formData.FRM014.Certificate ?? "";
+        var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
+        //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
         var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);
 
 
@@ -1229,7 +1232,8 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""internalJobCategories"": [""{0}""],", internalJobCategories);
         //jsonBuilder.Append(@"""internalJobCategories"": [""tech""],");
         jsonBuilder.Append(@"""partTimeForms"": null,");
-        jsonBuilder.Append(@"""requiredCertificates"": null,");
+        jsonBuilder.AppendFormat(@"""requiredCertificates"": [""{0}""],", requiredCertificates);
+        //jsonBuilder.Append(@"""requiredCertificates"": null,");
         jsonBuilder.AppendFormat(@"""requiredComputerSkills"": [""{0}""],", requiredComputerSkills);
         //jsonBuilder.Append(@"""requiredComputerSkills"": [""12001003025"", ""12001003053"", ""12001004032""],");
         jsonBuilder.AppendFormat(@"""requiredDegrees"": [""{0}""],", requiredDegrees);
@@ -1289,7 +1293,8 @@ order by duty_type,dutyno
         jsonBuilder.Append(@"""confidential"": null,");
         jsonBuilder.Append(@"""contractTerm"": null,");
         jsonBuilder.AppendFormat(@"""employeeClassification"": ""{0}"",", employeeClassification);
-        jsonBuilder.Append(@"""employmentType"": ""permanent"",");
+        jsonBuilder.AppendFormat(@"""employmentType"": ""{0}"",", employmentType);
+        //jsonBuilder.Append(@"""employmentType"": ""permanent"",");
         jsonBuilder.Append(@"""estimatedGrade"": null,");
         jsonBuilder.Append(@"""expatriate"": null,");
         jsonBuilder.AppendFormat(@"""jobDescription"": ""{0}"",", jobDescription);
@@ -1303,9 +1308,9 @@ order by duty_type,dutyno
         jsonBuilder.Append(@"""requiredWorkExperienceLowerBound"": null,");
         jsonBuilder.Append(@"""requiredWorkExperienceUpperBound"": null,");
         jsonBuilder.Append(@"""salaryCurrency"": ""twd"",");
-        jsonBuilder.Append(@"""salaryLowerBound"": 40000.0,");
+        jsonBuilder.Append(@"""salaryLowerBound"": 32000.0,");
         jsonBuilder.Append(@"""salaryType"": ""monthly"",");
-        jsonBuilder.Append(@"""salaryUpperBound"": 60000.0,");
+        jsonBuilder.Append(@"""salaryUpperBound"": null,");
         jsonBuilder.Append(@"""shift"": null,");
         jsonBuilder.AppendFormat(@"""toWorkDay"": ""{0}"",", toWorkDay);
         jsonBuilder.Append(@"""topManagement"": null,");
@@ -1661,7 +1666,7 @@ order by duty_type,dutyno
     /// <returns></returns>
     public string GetinternalJobCategories(string JobType)
     {
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString)) //internalJobCategory
         {
             var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'JOBTYPE' AND GoodHireType = 'internalJobCategories' AND LocalID = @JobType");
             var sqlParams = new { JobType = JobType };
