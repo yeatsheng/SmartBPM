@@ -1,0 +1,151 @@
+﻿using NPOI.SS.Formula.Functions;
+using System;
+using System.Collections.Generic;
+using System.Xml.Serialization;
+
+namespace HRMWebServiceModel
+{
+    public class HRMWebServiceOutput
+    {
+        public virtual List<object> String { get; set; }
+    }
+    public class CheckATMonthClosed2Input
+    {
+        public string pEmployeeCode { get; set; }
+        public string pBeginDate { get; set; }
+        public string pEndDate { get; set; }
+    }
+    public class GetAttendanceReasonCountInput
+    {
+        public string pReasonCode { get; set; }
+        public string pEmpCode { get; set; }
+        public string pRegStartYear { get; set; }
+        public string pRegStartMonth { get; set; }
+    }
+    public class GetAttendanceReasonDataInput
+    {
+        public string pEmpCode { get; set; }
+        public string pRegStartDateTime { get; set; }
+        public string pClassCode { get; set; }
+    }
+    public class GetAttendanceReasonDataOutput
+    {
+        public IEnumerable<GetAttendanceReasonDataData> Result { get; set; }
+    }
+    public class GetAttendanceReasonDataData
+    {
+        public string pEmpCode { get; set; }
+        public string pRegStartDateTime { get; set; }
+        public string pClassCode { get; set; }
+    }
+    public class GetAttendanceReasonsInput
+    {
+        public string pCocode { get; set; }
+    }
+    public class GetAttendanceReasonsOutput
+    {
+        public IEnumerable<GetAttendanceReasonsData> Result { get; set; }
+    }
+    public class GetAttendanceReasonsData
+    {
+        public string Code { get; set; }
+        public string regreason { get { return Code; } }
+        public string Name { get; set; }
+        public string regreasonname { get { return Name; } }
+    }
+    public class GetAttesterListInput
+    {
+        public string pCocode { get; set; }
+        public string pHighLeader { get; set; }
+    }
+    public class GetAttesterListOutput
+    {
+        public IEnumerable<GetAttesterListData> Result { get; set; }
+    }
+    public class GetAttesterListData
+    {
+        public string name { get; set; }
+        public string code { get; set; }
+        public string cnname { get; set; }
+    }
+    public class GetAvailableBusinessDateInput
+    {
+        public string pEmployeeCode { get; set; }
+        public string pBusinessDays { get; set; }
+        public string pDate { get; set; }
+    }
+    public class GetAvailableBusinessDateOutput
+    {
+        public IEnumerable<GetAvailableBusinessDateData> Result { get; set; }
+    }
+    public class GetAvailableBusinessDateData
+    {
+    }
+    public class GetCoWorkListInput
+    {
+        public string pEmpno { get; set; }
+    }
+    public class GetCoWorkListOutput
+    {
+        public IEnumerable<GetCoWorkListData> Result { get; set; }
+    }
+    public class GetCoWorkListData
+    {
+        public string code { get; set; }
+        public string empno { get { return code; } }
+        public string cnname { get; set; }
+        public string empname { get { return cnname; } }
+    }
+    public class GetEmployeeOvertimeTypeInput
+    {
+        public string pEmployeeId { get; set; }
+        public string pActualDate { get; set; }
+    }
+    public class GetEmployeeOvertimeTypeOutput
+    {
+        public IEnumerable<GetEmployeeOvertimeTypeData> Result { get; set; }
+    }
+    public class GetEmployeeOvertimeTypeData
+    {
+        public string pEmployeeId { get; set; }
+        public string pActualDate { get; set; }
+    }
+    public class GetEmployeeDataInput
+    {
+        public string pEmpno { get; set; }
+    }
+    public class GetEmployeeDataOutput
+    {
+        public IEnumerable<GetEmployeeDataData> Result { get; set; }
+    }
+    public class GetEmployeeDataData
+    {
+        public string EmployeeData { get; set; }
+        public string EmployeeId { get; set; }
+        public string EmployeeCode { get; set; }
+        public string EmployeeName { get; set; }
+        public string AgentId { get; set; }
+        public string AgentCode { get; set; }
+        public string AgentName { get; set; }
+        public string DepartmentCode { get; set; }
+        public string DepartmentName { get; set; }
+        public string CorporationId { get; set; }
+        public string CorporationCode { get; set; }
+        public string CorporationName { get; set; }
+        public string EmploymentDate { get; set; }
+        public string SeniorityBeginDate { get; set; }
+        public string JobCode { get; set; }
+        public string JobTitle { get; set; }
+        public string CostTypeId { get; set; }
+        public string CostTypeName { get; set; }
+        public string adm_rank { get; set; }
+        public string EmployeeStateId { get; set; }
+        public string EmployeeStateTypeId { get; set; }
+        public string Email { get; set; }
+        public string VerificationCodeSendMode { get; set; }
+        public string MobilePhone { get; set; }
+        public string Grade { get; set; }
+        public string Telephone { get; set; }
+        public string IsSend { get; set; }
+    }
+}
