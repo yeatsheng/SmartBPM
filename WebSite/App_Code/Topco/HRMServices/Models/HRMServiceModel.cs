@@ -9,7 +9,7 @@ namespace HRMWebServiceModel
     {
         public virtual List<object> String { get; set; }
     }
-    public class CheckATMonthClosed2Input
+    public class CheckATMonthClosedInput
     {
         public string pEmployeeCode { get; set; }
         public string pBeginDate { get; set; }
@@ -34,9 +34,13 @@ namespace HRMWebServiceModel
     }
     public class GetAttendanceReasonDataData
     {
-        public string pEmpCode { get; set; }
-        public string pRegStartDateTime { get; set; }
-        public string pClassCode { get; set; }
+        public string Code { get; set; }
+        public string CnName { get; set; }
+        public string Date { get; set; }
+        public string ClassCode { get; set; }
+        public string ReasonCode { get; set; }
+        public string Name { get; set; }
+        public string Remark { get; set; }
     }
     public class GetAttendanceReasonsInput
     {
@@ -74,13 +78,6 @@ namespace HRMWebServiceModel
         public string pBusinessDays { get; set; }
         public string pDate { get; set; }
     }
-    public class GetAvailableBusinessDateOutput
-    {
-        public IEnumerable<GetAvailableBusinessDateData> Result { get; set; }
-    }
-    public class GetAvailableBusinessDateData
-    {
-    }
     public class GetCoWorkListInput
     {
         public string pEmpno { get; set; }
@@ -103,24 +100,22 @@ namespace HRMWebServiceModel
     }
     public class GetEmployeeOvertimeTypeOutput
     {
-        public IEnumerable<GetEmployeeOvertimeTypeData> Result { get; set; }
+        public GetEmployeeOvertimeTypeData Result { get; set; }
     }
     public class GetEmployeeOvertimeTypeData
     {
-        public string pEmployeeId { get; set; }
-        public string pActualDate { get; set; }
+        public string IsSalesRank { get; set; }
     }
     public class GetEmployeeDataInput
     {
-        public string pEmpno { get; set; }
+        public string pEmployeeCode { get; set; }
     }
     public class GetEmployeeDataOutput
     {
-        public IEnumerable<GetEmployeeDataData> Result { get; set; }
+        public GetEmployeeDataData EmployeeData { get; set; }
     }
     public class GetEmployeeDataData
     {
-        public string EmployeeData { get; set; }
         public string EmployeeId { get; set; }
         public string EmployeeCode { get; set; }
         public string EmployeeName { get; set; }
@@ -147,5 +142,27 @@ namespace HRMWebServiceModel
         public string Grade { get; set; }
         public string Telephone { get; set; }
         public string IsSend { get; set; }
+    }
+    public class IsHolidayInput
+    {
+        public string pEmpCode { get; set; }
+        public string pDate { get; set; }
+    }
+    public class AddAttendanceCardInput
+    {
+        public string pEmployeeId { get; set; }
+        public string pDateTime { get; set; }
+        public string pCorporationCode { get; set; }
+        public string pClassCode { get; set; }
+        public string pDocNo { get; set; }
+        public string pMachineCode { get; set; }
+        public string pAttTypeId { get; set; }
+        public string pStateId { get; set; }
+    }
+    public class UpdateAttendanceCardInput
+    {
+        public string pStateId { get; set; }
+        public string pApproveResultId { get; set; }
+        public string pDocNo { get; set; }
     }
 }

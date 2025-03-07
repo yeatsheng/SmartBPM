@@ -1,4 +1,5 @@
 ﻿using HRMWebServiceModel;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -16,11 +17,13 @@ public class FRM008Service
 {
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
+    private readonly HRMWebService _hrmSrv;
     private const string FORM_ID = "008";
     public FRM008Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
+        _hrmSrv = new HRMWebService();
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -188,7 +191,7 @@ public class FRM008Service
 
         if (isDelay)
         {
-            if (new List<string> { "supers-6", "supers-5", "supers-4"}.Contains(bpChainId))
+            if (new List<string> { "supers-6", "supers-5", "supers-4" }.Contains(bpChainId))
             {
                 bpChainId = "supers-3";
             }
@@ -219,27 +222,124 @@ public class FRM008Service
     }
     public DataTable GetCoWorkList(string empno)
     {
-        var hrmSrv = new HRMWebService();
-        var emplst = hrmSrv.GetCoWorkList(empno);
+        var emplst = _hrmSrv.GetCoWorkList(empno);
         return ConvertToDataTable(emplst);
     }
     public DataTable GetAttesterList(string cocode, string includeHigh)
     {
         cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
-        var hrmSrv = new HRMWebService();
-        var attesterList = hrmSrv.GetAttesterList(cocode, includeHigh);
+        var attesterList = _hrmSrv.GetAttesterList(cocode, includeHigh);
         return ConvertToDataTable(attesterList);
     }
-    public bool CheckDuplicateRegdate(string cocode, string deptno, string empno, string regdates, string regdatee)
+    public List<string> GetDuplicateForms(string empno, string regdates, string regdatee, string classcode)
     {
-        cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
-        var hrmSrv = new HRMWebService();
-        var attendanceReasonDatas = hrmSrv.GetAttendanceReasonData(cocode, empno, regdates, regdatee);
-        if (true)
+        var formIDs = new List<string>();
+
+        var dtRegdates = Convert.ToDateTime(regdates);
+        var dtRegdatee = Convert.ToDateTime(regdatee);
+        do
         {
-            return true;
+            var attendanceReasonDatas = _hrmSrv.GetAttendanceReasonData(empno, dtRegdates.ToString("yyyy/MM/dd HH:mm:ss"), classcode);
+            if (attendanceReasonDatas != null)
+            {
+                foreach (var attendanceReasonData in attendanceReasonDatas)
+                {
+                    formIDs.Add(attendanceReasonData.Remark);
+                }
+            }
+            dtRegdates.AddDays(1);
         }
+        while (dtRegdates < dtRegdatee);
+
+        return formIDs;
+    }
+    public bool CheckRegdateIncludeHoliday(string empno, string regdates, string regdatee)
+    {
+        var dtRegdates = Convert.ToDateTime(regdates);
+        var dtRegdatee = Convert.ToDateTime(regdatee);
+        do
+        {
+            if (_hrmSrv.IsHoliday(empno, dtRegdates.ToString("yyyy/MM/dd")) == "Y")
+            {
+                return true;
+            }
+            dtRegdates.AddDays(1);
+        }
+        while (dtRegdates < dtRegdatee);
+
         return false;
+    }
+    public string CheckIsDelayed(string empno, string openday, string regdate)
+    {
+        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
+        var lastRegdate = _hrmSrv.GetAvailableBusinessDate(hrmEmpData.EmployeeId, openday, regdate);
+        if (lastRegdate != null)
+        {
+            if (Convert.ToDateTime(regdate) < Convert.ToDateTime(lastRegdate))
+            {
+                return "Y";
+            }
+        }
+        else
+        {
+            return "無法取得您的排班資料!";
+        }
+
+        return "N";
+    }
+    public string CheckIsSales(string empno, string regdates, string regdatee)
+    {
+        var isSaleRank = "N";
+        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
+        var dtRegdates = Convert.ToDateTime(regdates);
+        var dtRegdatee = Convert.ToDateTime(regdatee);
+        do
+        {
+            var overtimeType = _hrmSrv.GetEmployeeOvertimeType(hrmEmpData.EmployeeId, dtRegdates.ToString("yyyy/MM/dd"));
+            if (overtimeType != null)
+            {
+                isSaleRank = overtimeType.IsSalesRank;
+                break;
+            }
+            else
+            {
+                isSaleRank = null;
+            }
+
+            dtRegdates.AddDays(1);
+        }
+        while (dtRegdates < dtRegdatee);
+
+        if (!string.IsNullOrEmpty(isSaleRank))
+        {
+            return isSaleRank;
+        }
+        else
+        {
+            return "無法取得您的排班資料!";
+        }
+    }
+    public string CheckATMonthClosed(string empno, string regdates, string regdatee)
+    {
+        return _hrmSrv.CheckATMonthClosed(empno, regdates, regdatee);
+    }
+    public string AddAttendanceCard(string empno, string regdates, string regdatee, string regtime, string cocode, string classcode, string docno, string regreason)
+    {
+        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
+        var dtRegdates = Convert.ToDateTime(regdates);
+        var dtRegdatee = Convert.ToDateTime(regdatee);
+        do
+        {
+            _hrmSrv.AddAttendanceCard(hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, "007", regreason, "PlanState_002");
+            dtRegdates = dtRegdates.AddDays(1);
+
+        } while (dtRegdates < dtRegdatee);
+
+        return "";
+    }
+    public bool CheckIsHoliday(string empno, string regdate)
+    {
+        return _hrmSrv.IsHoliday(empno, regdate) == "Y";
     }
     public List<ListItem> GetHours()
     {

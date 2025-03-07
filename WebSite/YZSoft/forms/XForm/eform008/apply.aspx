@@ -31,6 +31,7 @@
         ccEmpList.XDataBindText = ccEmpList.GetBPMBindingString(masterTable, colName: "empnamec");
 
         ddlRegreason.XDataBind = ddlRegreason.GetBPMBindingString(masterTable, colName: "regreason");
+        ddlOtherreasonno.XDataBind = ddlOtherreasonno.GetBPMBindingString(masterTable, colName: "otherreasonno");
         hidDelayed.XDataBind = hidDelayed.GetBPMBindingString(masterTable, colName: "isdelayed");
         chkIscrossday.XDataBind = chkIscrossday.GetBPMBindingString(masterTable, colName: "iscrossday");
         txtObject.XDataBind = txtObject.GetBPMBindingString(masterTable, colName: "object");
@@ -53,6 +54,7 @@
         ckbIncludeHigh.XDataBind = ckbIncludeHigh.GetBPMBindingString(masterTable);
 
         ddlRegreason.HiddenExpress = string.Format("javascript('regreasonChange',{0})", ddlRegreason.XDataBind);
+        ddlOtherreasonno.HiddenExpress = string.Format("javascript('otherregreasonChange',{0})", ddlOtherreasonno.XDataBind);
         cpRegdates.HiddenExpress = string.Format("javascript('regdateChange',{0})", cpRegdates.XDataBind);
         ckbIncludeHigh.HiddenExpress = string.Format("javascript('includeHighChange',{0})", ckbIncludeHigh.XDataBind);
 
@@ -80,7 +82,7 @@
         //臨時卡卡號補登原因
         ddlOtherreasonno.DataSource = new List<ListItem>
         {
-            new ListItem{ Value = "1", Text = PageLangs.Get("eform008_", "忘刷卡") },
+            new ListItem{ Value = "1", Text = PageLangs.Get("eform008_", "忘帶卡") },
             new ListItem{ Value = "2", Text = PageLangs.Get("eform008_", "系統異常") },
         };
         ddlOtherreasonno.DataBind();
@@ -125,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250306002"></script>
+    <script src="../../scripts/eForm/eform008.js?20250307001"></script>
 </head>
 <body>
     <form runat="server">
@@ -169,7 +171,7 @@
                             <%=PageLangs.Get("EForm008_", "臨時卡卡號")%>
                         </div>
                         <div class="col-4 ContentB divTempcard">
-                            <aspxform:XDropDownList CssClass="w-100" ID="ddlOtherreasonno" runat="server"></aspxform:XDropDownList>
+                            <aspxform:XDropDownList CssClass="w-100" ID="ddlOtherreasonno" runat="server" DataTextField="Text" DataValueField="Value"></aspxform:XDropDownList>
                             <aspxform:XTextBox ID="txtTempcardno" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
@@ -329,9 +331,17 @@
 
         });
         validateMsg = {
-            txtTopicValue: '<%= PageLangs.Get("eform008_validate_txtTopic","請填寫主旨") %>',
-            txtDescContentValue: '<%= PageLangs.Get("eform008_validate_txtDescContent","請填寫意見") %>',
-            CosignUserValue: '<%= PageLangs.Get("eform008_validate_CosignUser","請填寫會簽人員") %>',
+            delayWarning: '<%= PageLangs.Get("eform008_waring_", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
+            regRemind: '<%= PageLangs.Get("eform008_waring_", "提醒：以後請注意補登時間請於[當月份]底完成補登,以免影響出缺勤補登權益")%>',
+            regdateStarEnd: '<%= PageLangs.Get("eform008_validate_", "補登日期的開始日期需小於結束日期")%>',
+            regdateOverdue: '<%= PageLangs.Get("eform008_validate_", "補登日期已逾補登期限！補登起訖日期應於表單發起日往前一個月的月初至往後一個月的月底期限內。")%>',
+            regdateDuplicate: '<%= PageLangs.Get("eform008_validate_", "您已申請過此期間的出勤補登，單號: {0}")%>',
+            applydateOverdue: '<%= PageLangs.Get("eform008_validate_", "表單申請日期已超過期限，無法進行補登！逾期補登-應於需補登日期次月15日前完成申請。")%>',
+            worktimeStartEnd: '<%= PageLangs.Get("eform008_validate_", "補登上下班時間 上班時間需小於下班時間")%>',
+            resttimeStartEnd: '<%= PageLangs.Get("eform008_validate_", "補登休息時間 休息開始時間需小於休息結束時間")%>',
+            holidayRegOnlyOne: '<%= PageLangs.Get("eform008_validate_", "休息日的休息卡只能選擇一天進行補登，無法同時補登兩天以上的休息卡")%>',
+            applyEqualAttester: '<%= PageLangs.Get("eform008_validate_", "證明同仁不能為自己。")%>',
+            attachFiles: '<%= PageLangs.Get("eform008_validate_", "請於原因說明詳述異常狀況並檢附異常畫面")%>',
         };
     </script>
 </body>

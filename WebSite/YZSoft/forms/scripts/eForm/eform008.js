@@ -7,12 +7,12 @@
     var warningMsg = '';
     if (data.FormData.FRM008.isdelayed == "Y") {
         var openday = $('#hidOpenday').val();
-        warningMsg += '提醒您，出勤補登日期須於出勤異常當日起' + openday + '個工作日內登錄, 逾期補登將簽核至總經理，請確認！';
+        warningMsg += validateMsg["delayWarning"].replace('{0}', openday) + '\r\n';;
     }
     var currentDate = new Date();
     var regdate = new Date(data.regdates);
     if (currentDate.getDate() > 10 && currentDate.getMonth() - regdate.getMonth() > 0) {
-        warningMsg += '提醒：以後請注意補登時間請於"當月份"底完成補登,以免影響出缺勤補登權益';
+        warningMsg += validateMsg["regRemind"] + '\r\n';;
     }
 
 
@@ -28,45 +28,101 @@ function validation(data) {
     var common = data['FormData']['APP_EFORM_COMMON'];
     var frm008 = data['FormData']['FRM008'];
     var cosign = data['FormData']['APP_EFORM_COSIGN'];
+    var validResult = TOPCO.ajax('../../Handlers/eForm008.ashx?method=ValidateFormData', data['FormData']);
+    var regreason = frm008.regreason;
 
     //補登日期檢核
     //1. 開始日期不可大於結束日期
     var regdates = frm008.regdates.replace(/\//g, '-');
     var regdatee = frm008.regdatee.replace(/\//g, '-');
     if (regdates > regdatee) {
-        msg += "補登日期的開始日期需小於結束日期";
+        msg += validateMsg["regdateStarEnd"] + '\r\n';;
     }
     //2. 檢核補登期間是否介於申請日期往前和往後的1個月內
     var currentDate = GetCurrentDate();
     var bounds = getPreviousAndNextMonthBounds(currentDate)
     var lastMonthFirstDay = bounds.firstDayOfPreviousMonth;
     var nextMonthLastDay = bounds.lastDayOfNextMonth;
-    if ((regdates < lastMonthFirstDay || regdates > nextMonthLastDay)
-        || (regdatee < lastMonthFirstDay || regdatee > nextMonthLastDay)) {
-        msg += "補登日期已逾補登期限！補登起訖日期應於表單發起日往前一個月的月初至往後一個月的月底期限內。";
+    if (regdates != '' && regdatee != '') {
+        if ((regdates < lastMonthFirstDay || regdates > nextMonthLastDay)
+            || (regdatee < lastMonthFirstDay || regdatee > nextMonthLastDay)) {
+            msg += validateMsg["regdateOverdue"] + '\r\n';;
+        }
     }
     //3. 檢核資料是否重覆(API)
+    if (validResult.DuplicateFormIDs != "") {
+        msg += validateMsg["regdateDuplicate"].replace('{0}', DuplicateFormIDs) + '\r\n';;
+    }
 
     //逾期補登檢核: 逾期補登日期限制須在次月15日(含)前完成提出出勤補登申請
     var currentDate = new Date();
     var regdate = new Date(data.regdates);
     if (currentDate.getDate() > 15 && currentDate.getMonth() - regdate.getMonth() > 0) {
-        msg += '表單申請日期已超過期限，無法進行補登！\n逾期補登-應於需補登日期次月15日前完成申請。';
+        msg += validateMsg["applydateOverdue"] + '\r\n';;
+    }
+
+    //補登時間檢核
+    var secWorktimes = timeToMinutes(frm008.worktimes);
+    var secWorktimee = timeToMinutes(frm008.worktimee);
+    if (secWorktimes > secWorktimee) {
+        msg += validateMsg["worktimeStartEnd"] + '\r\n';;
+    }
+    var secResttimes = timeToMinutes(frm008.resttimes);
+    var secResttimee = timeToMinutes(frm008.resttimee);
+    if (secResttimes > secResttimee) {
+        msg += validateMsg["resttimeStartEnd"] + '\r\n';;
+    }
+    //若補登多天, 且包含假日, 且勾選休息開始或休息結束(API)
+    var includeHoliday = validResult.IncludeHoliday == "Y" ? true : false;
+    if (includeHoliday) {
+        msg += validateMsg["holidayRegOnlyOne"] + '\r\n';;
+    }
+    var reasonlist = frm008.reasonlist;
+    if (reasonlist == '') {
+        msg += '請填寫原因說明！';
     }
 
     //公務
-    if (true) {        
+    if (regreason.indexOf('201') > -1) {
+        //公務洽辦對象
+        var object = frm008.object;
+        if (object == '') {
+            msg += '請填寫公務洽辦對象！';
+        }
     }
     //忘刷卡
-    if (true) {
-
+    if (regreason.indexOf('1002') > -1) {
+        //證明同仁
+        var applicant = common.ApplyEmpNo;
+        var attester = frm008.attesterno;
+        if (attester == "") {
+            msg += '請選擇證明同仁！';
+        }
+        if (applicant == attester) {
+            msg += validateMsg["applyEqualAttester"] + '\r\n';;
+        }
     }
     //其他
-    if (true) {
-
+    if (regreason.indexOf('203') > -1) {
+        //臨時卡卡卡號
+        //忘帶卡
+        var otherregreason = frm008.otherregreason;
+        if (otherregreason == '1') {
+            var tempcardno = frm008.tempcardno;
+            if (tempcardno == '') {
+                msg += '請填寫臨時卡卡號！';
+            }
+        }
+        //系統異常
+        if (otherregreason == '2') {
+            var fileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
+            if (fileCount == 0) {
+                msg += validateMsg["attachFiles"] + '\r\n';;
+            }
+        }
     }
 
-    var vaildResult = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
+    //判斷考勤資料是否能送審
 
     if (msg != '') alert(msg);
 
@@ -81,8 +137,10 @@ function setValue() {
     var formId = 'FRM008';
     var regreason = $('#ddlRegreason :selected').val();
     var regreasonText = $('#ddlRegreason :selected').text();
-    var regdates = $('#cpRegdates').val();
+    var regdates = $('#cpRegdates input').val();
+    var regdatee = $('#cpRegdatee input').val();
     var isdelayed = $('#hidDelayed').val();
+    var issales = $('#hidIsSales').val();
     var worktimes_hour = $('#ddlWorktimes_Hour :selected').val();
     var worktimes_min = $('#ddlWorktimes_Min :selected').val();
     var worktimee_hour = $('#ddlWorktimee_Hour :selected').val();
@@ -94,22 +152,38 @@ function setValue() {
 
     TOPCO.setFormValue(formId, "regreason", regreason);
     TOPCO.setFormValue(formId, "regreasonname", regreasonText);
-    TOPCO.setFormValue(formId, "worktimes", worktimes_hour + ':' + worktimes_min);
-    TOPCO.setFormValue(formId, "worktimee", worktimee_hour + ':' + worktimee_min);
-    TOPCO.setFormValue(formId, "resttimes", resttimes_hour + ':' + resttimes_min);
-    TOPCO.setFormValue(formId, "resttimee", resttimee_hour + ':' + resttimee_min);           
+    TOPCO.setFormValue(formId, "regdates", regdates);
+    TOPCO.setFormValue(formId, "regdatee", regdatee);
 
-    ////公務
-    //if (true) {
-    //}
-    ////忘刷卡
-    //if (true) {
-    //    TOPCO.setFormValue(formId, "regdatee", regdates);
-    //}
-    ////其他
-    //if (true) {
-    //    TOPCO.setFormValue(formId, "regdatee", regdates);
-    //}
+    if (worktimes_hour != '' && worktimes_min != '') {
+        TOPCO.setFormValue(formId, "worktimes", worktimes_hour + ':' + worktimes_min);
+    }
+    if (worktimee_hour != '' && worktimee_min != '') {
+        TOPCO.setFormValue(formId, "worktimee", worktimee_hour + ':' + worktimee_min);
+    }
+
+    if (issales == 'Y') {
+        if (resttimes_hour != '' && resttimes_min != '') {
+            TOPCO.setFormValue(formId, "resttimes", resttimes_hour + ':' + resttimes_min);
+        }
+        if (resttimee_hour != '' && resttimee_min != '') {
+            TOPCO.setFormValue(formId, "resttimee", resttimee_hour + ':' + resttimee_min);
+        }
+    }
+
+    //公務
+    if (regreason.indexOf('201') > -1) {
+        TOPCO.setFormValue(formId, "otherregreason", null);
+        TOPCO.setFormValue(formId, "tempcard", null);
+    }
+    //忘刷卡
+    if (regreason.indexOf('1002') > -1) {
+        TOPCO.setFormValue(formId, "otherregreason", null);
+        TOPCO.setFormValue(formId, "tempcard", null);
+    }
+    //其他
+    if (regreason.indexOf('203') > -1) {
+    }
 
     TOPCO.setFormValue(formId, "isdelayed", isdelayed);
 }
@@ -122,7 +196,6 @@ function includeHighChange(val, e, target) {
 
 }
 function regreasonChange(val, e, target) {
-    //隱藏全部非共通欄位
     $('.divTempcard').hide();
     $('.divObject').hide();
     $('.divAttester').hide();
@@ -130,31 +203,46 @@ function regreasonChange(val, e, target) {
     $('#cpRegdatee').hide();
 
     var regdates = $('#cpRegdates input').val()
-    var regreasonText = $('#' + target.id + ' :selected').text()
-    if (regreasonText == "公務") {
+    var regreason = $('#ddlRegreason :selected').val();
+    //公務
+    if (regreason.indexOf('201') > -1) {
         $('.divObject').show();
         $('#cpRegdatee').show();
         $('.divRegdatee').show();
     }
-    if (regreasonText == "忘刷卡") {
+    //忘刷卡
+    if (regreason.indexOf('1002') > -1) {
         $('.divAttester').show();
         $('#cpRegdatee input').val(regdates)
     }
-    if (regreasonText == "其他") {
+    //其他
+    if (regreason.indexOf('203') > -1) {
         $('.divTempcard').show();
         $('#cpRegdatee input').val(regdates)
     }
+    regdateChange();
+}
+function otherregreasonChange(val, e, target) {
+    var otherregreason = $('#ddlOtherreasonno :selected').val();
+    if (otherregreason == '1') {
+        $('#txtTempcardno').show();
+        $('#txtTempcardno').val('');
+    }
+    if (otherregreason == '2') {
+        $('#txtTempcardno').hide();
+        $('#txtTempcardno').val('0000');
+    }
 }
 function regdateChange(val, e, target) {
-    debugger;
     $('.divIsDelayed').hide();
     $('#hidDelayed').val('N')
 
     $('.divSales').hide();
     $('#hidIsSales').val('N')
 
-    var regReason = $('#ddlRegreason :selected').val();
-    if (regReason.indexOf('201') < 0) {
+    var regreason = $('#ddlRegreason :selected').val();
+    //不為公務
+    if (regreason.indexOf('201') < 0) {
         var regdates = $('#cpRegdates input').val()
         $('#cpRegdatee input').val(regdates)
     }
@@ -165,15 +253,20 @@ function regdateChange(val, e, target) {
             $('.divIsDelayed').show();
             $('#hidDelayed').val('Y')
         }
-        else if (delayResult.IsDelayed != '') {
+        else if (delayResult.IsDelayed != 'N') {
             alert(delayResult.IsDelayed);
         }
     }
 
     var salesResult = CheckIsSales();
     if (salesResult != null) {
-        $('.divSales').show();
-        $('#hidIsSales').val('Y')
+        if (salesResult == "Y") {
+            $('.divSales').show();
+            $('#hidIsSales').val('Y')
+        }
+        else if (salesResult.IsSales != 'N') {
+            alert(salesResult.IsSales);
+        }
     }
 
 }
@@ -207,7 +300,7 @@ function getPreviousAndNextMonthBounds(dateString) {
 
     let lastDayOfNextMonth = new Date(firstDayOfMonth);
     lastDayOfNextMonth.setMonth(lastDayOfNextMonth.getMonth() + 2);
-    lastDayOfNextMonth.setDate(0); 
+    lastDayOfNextMonth.setDate(0);
 
     return {
         firstDayOfPreviousMonth: firstDayOfPreviousMonth.toISOString().split('T')[0],
@@ -217,11 +310,13 @@ function getPreviousAndNextMonthBounds(dateString) {
 function GetCurrentDate() {
     var currentDate = new Date();
 
-    // 获取年份、月份和日期
     var year = currentDate.getFullYear();
-    var month = String(currentDate.getMonth() + 1).padStart(2, '0'); // getMonth() 返回值从 0 开始，所以需要加 1
+    var month = String(currentDate.getMonth() + 1).padStart(2, '0');
     var day = String(currentDate.getDate()).padStart(2, '0');
 
-    // 格式化为 yyyy-MM-dd
     return `${year}-${month}-${day}`;
+}
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(":").map(Number);
+    return hours * 60 + minutes;
 }

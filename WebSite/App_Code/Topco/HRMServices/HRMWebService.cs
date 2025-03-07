@@ -225,7 +225,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public IEnumerable<GetAttendanceReasonDataData> GetAttendanceReasonData(string deptno, string empno, string regdates, string regdatee)
+    public IEnumerable<GetAttendanceReasonDataData> GetAttendanceReasonData(string empno, string regdate, string classcode)
     {
         var jsonString = string.Empty;
         var inputData = new List<GetAttendanceReasonDataInput> { new GetAttendanceReasonDataInput { } };
@@ -249,7 +249,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public IEnumerable<GetAvailableBusinessDateData> GetAvailableBusinessDate(string employeeid, string openday, string regdates)
+    public string GetAvailableBusinessDate(string employeeid, string openday, string regdates)
     {
         var jsonString = string.Empty;
         var inputData = new List<GetAvailableBusinessDateInput> { new GetAvailableBusinessDateInput { pEmployeeCode = employeeid, pBusinessDays = openday, pDate = regdates } };
@@ -260,7 +260,7 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetAvailableBusinessDateOutput>(output.String[1].ToString()).Result;
+                    return output.String[1].ToString();
                 }
             }
         }
@@ -273,7 +273,7 @@ public class HRMWebService
     /// <param name="inputData"></param>
     /// <param name="jsonResult"></param>
     /// <returns></returns>
-    public IEnumerable<GetEmployeeOvertimeTypeData> GetEmployeeOvertimeType(string employeeId, string regdate)
+    public GetEmployeeOvertimeTypeData GetEmployeeOvertimeType(string employeeId, string regdate)
     {
         var jsonString = string.Empty;
         var inputData = new List<GetEmployeeOvertimeTypeInput> { new GetEmployeeOvertimeTypeInput { pEmployeeId = employeeId, pActualDate = regdate } };
@@ -319,10 +319,10 @@ public class HRMWebService
     {
         return CallHRMWebService("GetAttendanceReasonCount", inputData, out jsonResult);
     }
-    public IEnumerable<GetEmployeeDataData> GetEmployeeData(string empno)
+    public GetEmployeeDataData GetEmployeeData(string empno)
     {
         var jsonString = string.Empty;
-        var inputData = new List<GetEmployeeDataInput> { new GetEmployeeDataInput { pEmpno = empno } };
+        var inputData = new List<GetEmployeeDataInput> { new GetEmployeeDataInput { pEmployeeCode = empno } };
         if (CallHRMWebService("GetEmployeeData", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
@@ -330,11 +330,74 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetEmployeeDataOutput>(output.String[1].ToString()).Result;
+                    return JsonConvert.DeserializeObject<GetEmployeeDataOutput>(output.String[1].ToString()).EmployeeData;
                 }
             }
         }
 
         return null;
+    }
+    public string IsHoliday(string empno, string regdate)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<IsHolidayInput> { new IsHolidayInput { pEmpCode = empno, pDate = regdate } };
+        if (CallHRMWebService("IsHoliday", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "N";
+    }
+    public string CheckATMonthClosed(string empno, string regdates, string regdatee)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<CheckATMonthClosedInput> { new CheckATMonthClosedInput { pEmployeeCode = empno, pBeginDate = regdates, pEndDate = regdatee } };
+        if (CallHRMWebService("CheckATMonthClosed2", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string AddAttendanceCard(string employeeId, string regDate, string cocode, string classCode, string docNo, string machineCode, string attTypeId, string stateId)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<AddAttendanceCardInput> { new AddAttendanceCardInput { pEmployeeId = employeeId, pDateTime = regDate, pCorporationCode = cocode, pClassCode = classCode, pDocNo = docNo, pMachineCode = machineCode, pAttTypeId = attTypeId, pStateId = stateId } };
+        if (CallHRMWebService("AddAttendanceCard_4", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string UpdateAttendanceCard(string stateId, string approveResultId, string forminstId)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<UpdateAttendanceCardInput> { new UpdateAttendanceCardInput { pStateId = stateId, pApproveResultId = approveResultId, pDocNo = forminstId } };
+        if (CallHRMWebService("UpdateAttendanceCard_4", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
     }
 }

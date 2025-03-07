@@ -15,7 +15,6 @@ public class eForm008 : YZServiceHandler
 {
     private readonly IDbService _dbSrv;
     private readonly FRM008Service _frmSrv;
-    private readonly HRMWebService _hrmSrv;
     private readonly IMsgService _msgSrv;
     private readonly ILogService _logSrv;
 
@@ -23,7 +22,6 @@ public class eForm008 : YZServiceHandler
     {
         _dbSrv = new DbService();
         _frmSrv = new FRM008Service(_dbSrv);
-        _hrmSrv = new HRMWebService();
         _msgSrv = new MsgService();
         _logSrv = new LogService();
     }
@@ -34,6 +32,12 @@ public class eForm008 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form008Data>();
         var result = new FRM008DestinationUser();
         var bpStation = GetBPstation();
+        var empno = formData.FRM008.empno;
+        var regdates = formData.FRM008.regdates;
+        var regdatee = formData.FRM008.regdatee;
+        var cocode = formData.FRM008.CoCode;
+        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+        var regreason = formData.FRM008.regreason;
 
         switch (bpStation)
         {
@@ -53,18 +57,91 @@ public class eForm008 : YZServiceHandler
                 break;
         }
 
+        //開始關卡
+        if (bpStation == "")
+        {
+            //寫回補登日期及類別
+            var dtRegdates = Convert.ToDateTime(regdates);
+            var dtRegdatee = Convert.ToDateTime(regdatee);
+            do
+            {
+                //未勾選[跨天班或休息日加班], 則依補登起訖區間, 判斷每日是否為工作日
+                if (formData.FRM008.iscrossday == "N")
+                {
+                    if (_frmSrv.CheckIsHoliday(formData.FRM008.empno, dtRegdatee.ToString("yyyy/MM/dd")))
+                    {
+                        dtRegdates = dtRegdates.AddDays(1);
+                        continue;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+                {
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.worktimes, cocode, "1", forminstid, regreason);
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+                {
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.worktimee, cocode, "2", forminstid, regreason);
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+                {
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.resttimes, cocode, "3", forminstid, regreason);
+                }
+                if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+                {
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.resttimee, cocode, "4", forminstid, regreason);
+                }
+
+                dtRegdates = dtRegdates.AddDays(1);
+
+            } while (dtRegdates < dtRegdatee);
+        }
+
         return result;
     }
     public object ValidateFormData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form008Data>();
-        var result = new FRM008Vaildation();
+        var result = new FRM008Vaildation
+        {
+            DuplicateFormIDs = "N",
+            IsDelayed = "N",
+            IncludeHoliday = "N",
+            IsSales = "N"
+        };
+        var empno = formData.FRM008.empno;
+        var regdates = formData.FRM008.regdates;
+        var regdatee = formData.FRM008.regdatee;
 
         //檢查補登日期是否重覆
-        string regdates = formData.FRM008.regdates + " 00:00:00";
-        string regdatee = formData.FRM008.regdatee + " 00:00:00";
-        result.DuplicateRegdate = _frmSrv.CheckDuplicateRegdate(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.FRM008.empno, regdates, regdatee) ? "Y" : "N";
+        result.DuplicateFormIDs = "";
+        var formids = new List<string>();
+        if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+        {
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimes), "1"));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+        {
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimee), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimee), "2"));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+        {
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.resttimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.resttimes), "3"));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+        {
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.resttimee), string.Format("{0} {1}:00", regdatee, formData.FRM008.resttimee), "4"));
+        }
+
+        //若補登多天, 且包含假日, 且勾選休息開始或休息結束
+        if (formData.FRM008.regdates != formData.FRM008.regdatee && (!string.IsNullOrEmpty(formData.FRM008.resttimes) || !string.IsNullOrEmpty(formData.FRM008.resttimee)))
+        {
+            result.IncludeHoliday = _frmSrv.CheckRegdateIncludeHoliday(formData.FRM008.empno, formData.FRM008.regdates, formData.FRM008.regdatee) ? "Y" : "N";
+        }
+
+        //判斷考勤資料是否能送審
+        result.MonthClosed = _frmSrv.CheckATMonthClosed(formData.FRM008.empno, formData.FRM008.regdates, formData.FRM008.regdatee);
 
         return result;
     }
@@ -73,23 +150,10 @@ public class eForm008 : YZServiceHandler
         var yzReq = new YZRequest(context);
         var openday = yzReq.GetString("openday");
         var empno = yzReq.GetString("empno");
-        var regdates = yzReq.GetString("regdate");
+        var regdate = yzReq.GetString("regdate");
         var result = new FRM008Vaildation();
 
-        var hrmEmpDatas = _hrmSrv.GetEmployeeData(empno);
-        if (hrmEmpDatas != null)
-        {
-            var hrmEmpData = hrmEmpDatas.First();
-            var lastRegdate = _hrmSrv.GetAvailableBusinessDate(hrmEmpData.EmployeeId, openday, regdates);
-            if (Convert.ToDateTime(regdates) < Convert.ToDateTime(lastRegdate))
-            {
-                result.IsDelayed = "Y";
-            }
-        }
-        else
-        {
-            result.IsDelayed = "無法取得您的排班資料!";
-        }
+        result.IsDelayed = _frmSrv.CheckIsDelayed(empno, openday, regdate);
 
         return result;
     }
@@ -101,31 +165,7 @@ public class eForm008 : YZServiceHandler
         var regdatee = yzReq.GetString("regdatee");
         var result = new FRM008Vaildation();
 
-        var hrmEmpDatas = _hrmSrv.GetEmployeeData(empno);
-        if (hrmEmpDatas != null)
-        {
-            var hrmEmpData = hrmEmpDatas.First();
-            var dtRegdates = Convert.ToDateTime(regdates);
-            var dtRegdatee = Convert.ToDateTime(regdatee);
-            var isSales = false;
-            do
-            {
-                dtRegdates = dtRegdates.AddDays(1);
-                if (true)
-                {
-
-                }
-            } while (dtRegdates <= dtRegdatee);
-
-            if (isSales)
-            {
-                result.IsSales = "Y";
-            }
-        }
-        else
-        {
-            result.IsSales = "無法取得您的排班資料!";
-        }
+        result.IsSales = _frmSrv.CheckIsSales(empno, regdates, regdatee);
 
         return result;
     }
@@ -137,7 +177,7 @@ public class eForm008 : YZServiceHandler
         var includehigh = yzReq.GetString("includehigh");
 
         //TODO 依照傳遞過來的參數抓出對應的資料
-        var dt = _frmSrv.GetAttesterList(cocode, includehigh);
+        var dt = _frmSrv.GetAttesterList(cocode, includehigh == "Y" ? " and adm_rank>'adm_rank_004' " : " 1 = 1");
 
         HttpContext.Current.Session[cacheName] = dt;
     }
