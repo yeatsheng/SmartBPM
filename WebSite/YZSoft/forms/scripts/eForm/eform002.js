@@ -168,7 +168,7 @@ function approveDoTransaction(data) {//簽核加上
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
-    
+    var loginEmpNo = YZSoft.LoginUser.Account;
 
     var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=DoTransaction', data['FormData']);
     var frm002 = data['FormData']['FRM002'];
@@ -354,10 +354,10 @@ function ValidationApprove(data) {
 
     if (bpStation === 'C') { // C-階層主管
         var comment = $('#uceFormComment_txtComment').val().trim();
-
         var ApplyDate = data['FormData']['APP_EFORM_COMMON']['ApplyDate'];
         var ApplyEmpNo = data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'];
         var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+        var loginEmpNo = YZSoft.LoginUser.Account;
 
         // 取得申請人年資起算日
        // var workingAgeBeginDate = getWorkingAgeBeginDate(ApplyEmpNo);
@@ -370,13 +370,8 @@ function ValidationApprove(data) {
             //TOPCO.setFormValue('FRM023', 'multiCustodians', resultValue.result);
         }
 
-        var resultLeadeValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal);
-
-        if (resultLeadeValue.result != "") {
-
-        }
-
-
+        //var resultLeadeValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal + '&loginEmpNo=' + loginEmpNo);
+   
 
         var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
 
@@ -389,11 +384,14 @@ function ValidationApprove(data) {
             result = false;
         }
 
-        if (applySubsidy > 0 && isNewEmployee) {  // 符合條件才檢查
+        if (applySubsidy > 0 && isNewEmployee) {  // 條件1：申請人是否未滿1年+條件2：「申請補助金額」超過0元
             // 條件3：目前簽核者為申請人的直屬主管且非集團董事長
-            if (comment === '') {
-                msg += validateMsg['commentValue'] + '\n';
-                result = false;
+            var resultLeadeValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal + '&loginEmpNo=' + loginEmpNo);
+            if (resultLeaderValue && resultLeaderValue.success && resultLeaderValue.IsLeader) {
+                if (comment === '') {
+                    msg += validateMsg['commentValue'] + '\n';
+                    result = false;
+                }
             }
         }
         //result = false;

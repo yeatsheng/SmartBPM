@@ -713,22 +713,61 @@ public class FRM002Service
     /// </summary>
     /// <param name="cocode">公司別</param>
     /// <returns></returns>
-    public DataTable GetLeaderDataTable(string ApplyEmpNo,string cocode)
+    public bool IsLeaderMatch(string ApplyEmpNo, string cocode, string loginEmpNo)
     {
-
-        //SELECT LEADER from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' AND EMPNO='03911' 
         var str = !string.IsNullOrEmpty(cocode) ? " and cocode=:cocode " : " ";
+
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
+            var sql = @"
+            select LEADER 
+            from dcd003$master 
+            where EMPNO=:ApplyEmpNo 
+            and cocode=:cocode 
+            and quitdate is null 
+            and estatus <> '3'";
 
-            var sql = string.Format(@"
-                    select LEADER from dcd003$master where EMPNO='{0}' and cocode='{1}' and quitdate is null and estatus <> '3'
-", ApplyEmpNo, cocode);
+            var sqlParams = new { cocode = cocode, ApplyEmpNo = ApplyEmpNo };
+            var dt = ee.ExecuteDataTable(sql, sqlParams);
 
-            //var sql = string.Format(@"select empno,empnamec from dcd003$master where 1=1" + str + "and quitdate is null and empno not like '*%' and empno not like '?%' and empno not like '#%' and empno not like '!%'");
-            var sqlParams = new { cocode = cocode , ApplyEmpNo = ApplyEmpNo };
-            return ee.ExecuteDataTable(sql, sqlParams);
+            if (dt.Rows.Count > 0)
+            {
+                var leader = dt.Rows[0]["LEADER"].ToString();
+
+                // 先判斷是不是直屬主管
+                if (leader == loginEmpNo)
+                {
+                    // 再檢查是否為集團董事長
+                    string groupChairman = _procSrv.GetBPRoleUser(cocode, "GroupChairman");
+
+                    // 如果不是集團董事長，才回傳true
+                    if (loginEmpNo != groupChairman)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
+
+
+
+    //    public DataTable GetUPLeaderDataTable(string ApplyEmpNo,string cocode,string loginEmpNo)
+    //    {
+    //        //階層主管(C)關卡，條件3：目前簽核者為申請人的直屬主管 且 目前簽核者非集團董事長(簽核角色：GroupChairman)
+
+    //        var str = !string.IsNullOrEmpty(cocode) ? " and cocode=:cocode " : " ";
+    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //        {
+
+    //            var sql = string.Format(@"
+    //                    select LEADER from dcd003$master where EMPNO='{0}' and cocode='{1}' and quitdate is null and estatus <> '3'
+    //", ApplyEmpNo, cocode);
+
+    //            var sqlParams = new { cocode = cocode , ApplyEmpNo = ApplyEmpNo };
+    //            return ee.ExecuteDataTable(sql, sqlParams);
+    //        }
+    //    }
 
 }

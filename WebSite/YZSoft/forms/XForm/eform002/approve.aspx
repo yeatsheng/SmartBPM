@@ -25,6 +25,8 @@
         var bpStation = GetBPstation();
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
+        //var hidloginEmpNo = LoginUser.UserID;
+
 
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
         lblUnit.XDataBind = lblUnit.GetBPMBindingString(masterTable);
@@ -149,7 +151,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113064"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113070"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -451,6 +453,7 @@
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidIsShowApproveType" runat="server" />
                 <input type="hidden" id="hidCocode" runat="server">
+  
                 <input type="hidden" id="hidIsReportToChairman" runat="server" />
                 <input type="hidden" id="hidGroupChairman" runat="server">
             </div>
