@@ -149,7 +149,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113049"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113064"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -625,6 +625,7 @@
             validateMsg = {
                 rblClassTypeValue: "<%= PageLangs.Get("eform002_rblClassTypeValue","訓練類別必填！") %>",
                 txtApprovedSubsidyValue: "<%= PageLangs.Get("eform002_ApprovedSubsidyValue","核定補助金額必填！") %>",
+                commentValue: "<%= PageLangs.Get("eform002_commentValue","目前簽核者為申請人的直屬主管意見欄位必填！") %>",
             };
 
         </script>

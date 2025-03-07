@@ -5,7 +5,9 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Web;
+using System.Xml;
 using Topco.DAL;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
@@ -521,6 +523,172 @@ public class FRM002Service
         }
         return result;
     }
+
+
+
+    public string GetEmployType(string pEMPNO)
+    {
+        string resultStatus = "", errorMessage = "", url = "";
+        url = string.Format("http://10.129.1.153//Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+        //url = string.Format("{0}/GetEmployee?pEmployeeCode={1}&pStrWhere={2}", GetServiceUrl("HRCustomerSoapUrl_TSC"), pEMPNO, "");
+
+
+        string workingAgeBeginDate = "";
+
+        try
+        {
+            // 調用 GetServiceResult 方法取得 DataTable
+            DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
+
+            // 確保返回的 DataTable 非空且有資料
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    //workingAgeBeginDate
+                    if (dt.Columns.Contains("workingAgeBeginDate") && row["workingAgeBeginDate"] != DBNull.Value)
+                    {
+                        workingAgeBeginDate = row["workingAgeBeginDate"].ToString().Trim();
+                        break; // 找到後直接跳出迴圈
+                    }
+
+                    //if (dt.Columns.Contains("EmployTypeCode") && row["EmployTypeCode"] != DBNull.Value)
+                    //{
+                    //    employTypeCode = row["EmployTypeCode"].ToString().Trim();
+                    //    break; // 找到後直接跳出迴圈
+                    //}
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // 記錄錯誤並返回錯誤訊息
+            System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+            return "Error: " + ex.Message;
+        }
+
+        return workingAgeBeginDate;
+    }
+
+    private DataTable GetServiceResult(string webServiceUrl, out string resultStatus, out string errorMessage)
+    {
+        resultStatus = string.Empty;
+        errorMessage = string.Empty;
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(webServiceUrl);
+
+        request.Method = "GET";
+        request.Accept = "application/json";
+
+        HttpWebResponse response = (HttpWebResponse)request.GetResponse();
+        StreamReader reader = new StreamReader(response.GetResponseStream());
+        string output = reader.ReadToEnd();
+
+        DataSet resultDataSet = ConvertXmlToDataSet(output);
+        DataSet dataSet = null;
+        DataTable dataTable = new DataTable();
+        if (resultDataSet.Tables.Count != 0)
+        {
+            DataTable resultDataTable = resultDataSet.Tables[0];
+            if (resultDataTable.Rows.Count == 2)
+            {
+                resultStatus = resultDataTable.Rows[0][0].ToString();
+                if (resultStatus.Equals("Y"))
+                {
+                    dataSet = ConvertXmlToDataSet(resultDataSet.Tables[0].Rows[1][0].ToString());
+
+                    if (dataSet.Tables.Count != 0)
+                    {
+                        dataTable = dataSet.Tables[0];
+                    }
+                }
+                else
+                    errorMessage = resultDataSet.Tables[0].Rows[1][0].ToString();
+            }
+            else if (resultDataTable.Rows.Count > 2)
+            {
+                return resultDataTable;
+            }
+        }
+        return dataTable;
+
+    }
+    private DataSet ConvertXmlToDataSet(string xmlString)
+    {
+        DataSet ds = new DataSet();
+
+        try
+        {
+            XmlDocument dom = new XmlDocument();
+            dom.LoadXml(xmlString);
+
+            XmlReader xmlreader = XmlReader.Create(new System.IO.StringReader(dom.InnerXml));
+            ds.ReadXml(xmlreader);
+        }
+        catch (Exception ex)
+        {
+        }
+        return ds;
+    }
+
+
+
+    /// <summary>
+    /// 取得印鑑序號
+    /// </summary>
+    /// <returns>印鑑序號</returns>
+    public string GetSealNo(string ApplyEmpNo)
+    {
+        string url = "http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx";
+        string soapAction = "http://tempuri.org/GetEmployee"; // 這個要對應你WebService定義的namespace和method名
+
+        string soapXml = string.Format(
+@"<soap:Envelope xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' xmlns:soap='http://schemas.xmlsoap.org/soap/envelope/'>
+  <soap:Body>
+    <GetEmployee xmlns='http://tempuri.org/'>
+      <pEmployeeCode>{0}</pEmployeeCode>
+    </GetEmployee>
+  </soap:Body>
+</soap:Envelope>", ApplyEmpNo);
+
+
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+        request.Method = "POST";
+        request.ContentType = "text/xml; charset=utf-8";
+        request.Headers.Add("SOAPAction", soapAction);
+
+        using (StreamWriter streamWriter = new StreamWriter(request.GetRequestStream()))
+        {
+            streamWriter.Write(soapXml);
+        }
+
+        try
+        {
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                {
+                    string result = reader.ReadToEnd();
+                    return result;
+                }
+            }
+        }
+        catch (WebException ex)
+        {
+            string errorResponse = string.Empty;
+
+            if (ex.Response != null)
+            {
+                using (StreamReader reader = new StreamReader(ex.Response.GetResponseStream()))
+                {
+                    errorResponse = reader.ReadToEnd();
+                }
+            }
+
+            return "呼叫 WebService 失敗: " + ex.Message + "\nResponse內容: " + errorResponse;
+        }
+
+    }
+
     /// <summary>
     /// 取得集董前一個簽核人
     /// </summary>
@@ -540,5 +708,27 @@ public class FRM002Service
     //}
 
 
+    /// <summary>
+    /// 取得上層主管資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <returns></returns>
+    public DataTable GetLeaderDataTable(string ApplyEmpNo,string cocode)
+    {
+
+        //SELECT LEADER from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' AND EMPNO='03911' 
+        var str = !string.IsNullOrEmpty(cocode) ? " and cocode=:cocode " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+
+            var sql = string.Format(@"
+                    select LEADER from dcd003$master where EMPNO='{0}' and cocode='{1}' and quitdate is null and estatus <> '3'
+", ApplyEmpNo, cocode);
+
+            //var sql = string.Format(@"select empno,empnamec from dcd003$master where 1=1" + str + "and quitdate is null and empno not like '*%' and empno not like '?%' and empno not like '#%' and empno not like '!%'");
+            var sqlParams = new { cocode = cocode , ApplyEmpNo = ApplyEmpNo };
+            return ee.ExecuteDataTable(sql, sqlParams);
+        }
+    }
 
 }

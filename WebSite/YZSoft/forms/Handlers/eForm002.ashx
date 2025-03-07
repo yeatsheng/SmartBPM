@@ -43,27 +43,53 @@ public class eForm002 : YZServiceHandler
         //var LastUserD = _frmSrv.GetIsReportTo(formData, LoginUser) == "1" ? UserD[UserD.Count - 1] : null; //取得階層主管關卡最後一位簽核人
         switch (bpStation)
         {
-             case "":
-                 result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);               
-                    result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                    result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+            case "":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
-             
+
             default:
-                    result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);               
-                    result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
-                    result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
-                    result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
-                    result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserG = _frmSrv.GetAllUsersInStationG(formData);
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
+                result.DestinationUserH = _frmSrv.GetAllUsersInStationH(formData);
+                result.DestinationUserC = _frmSrv.GetAllUsersInStationC(formData);
                 break;
         }
 
-        
+
         return result;
     }
 
+    public object GetworkingAgeBeginDate(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var ApplyEmpNo = yz.GetString("ApplyEmpNo");
+        var workingAgeBeginDate = _frmSrv.GetEmployType(ApplyEmpNo);
+            //"2/9/2015 12:00:00 AM"
 
+        return new
+        {
+            success = true,
+            workDate = workingAgeBeginDate // 回傳取得的 workDate 值
+        };
+    }
 
+    public object GetLeader(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var ApplyEmpNo = yz.GetString("ApplyEmpNo");
+            var cocode = yz.GetString("cocode");
+        var LeaderVal = _frmSrv.GetLeaderDataTable(ApplyEmpNo,cocode);
+            //"2/9/2015 12:00:00 AM"
+
+        return new
+        {
+            success = true,
+            LeaderNo = LeaderVal // 回傳取得的 workDate 值
+        };
+    }
 }

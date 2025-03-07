@@ -192,9 +192,13 @@ function approveDoTransaction(data) {//簽核加上
     //    TOPCO.setFormValue('FRM002', 'OldSealTakeDate', formattedDate);
     //}
 
-    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
+
+    TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
+    TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-    
+    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
+
     //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
     //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
 
@@ -347,6 +351,74 @@ function ValidationApprove(data) {
             result = false;
         }
     }
+
+    if (bpStation === 'C') { // C-階層主管
+        var comment = $('#uceFormComment_txtComment').val().trim();
+
+        var ApplyDate = data['FormData']['APP_EFORM_COMMON']['ApplyDate'];
+        var ApplyEmpNo = data['FormData']['APP_EFORM_COMMON']['ApplyEmpNo'];
+        var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+
+        // 取得申請人年資起算日
+       // var workingAgeBeginDate = getWorkingAgeBeginDate(ApplyEmpNo);
+
+        //test
+        var resultValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetworkingAgeBeginDate&ApplyEmpNo=' + ApplyEmpNo);
+        if (resultValue.result != "") {
+            var workingAgeBeginDate = resultValue.workDate; //2/9/2015 12:00:00 AM
+
+            //TOPCO.setFormValue('FRM023', 'multiCustodians', resultValue.result);
+        }
+
+        var resultLeadeValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal);
+
+        if (resultLeadeValue.result != "") {
+
+        }
+
+
+
+        var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
+
+        // 條件1：申請人是否未滿1年
+        var isNewEmployee = false;
+        if (workingAgeBeginDate) {
+            isNewEmployee = isLessThanOneYear(workingAgeBeginDate, ApplyDate);
+        } else {
+            alert('查無年資起算日，無法判斷是否符合條件。');
+            result = false;
+        }
+
+        if (applySubsidy > 0 && isNewEmployee) {  // 符合條件才檢查
+            // 條件3：目前簽核者為申請人的直屬主管且非集團董事長
+            if (comment === '') {
+                msg += validateMsg['commentValue'] + '\n';
+                result = false;
+            }
+        }
+        //result = false;
+    }
+
+
+    //if (bpStation === 'C') { //	C-階層主管，
+    //    var comment = $('#uceFormComment_txtComment').val().trim();
+
+    //    var ApplyDate = data['FormData']['APP_EFORM_COMMON']['ApplyDate'];
+    //    var ApplyDeptNO = data['FormData']['APP_EFORM_COMMON']['ApplyDeptNO'];
+    //    //條件1：根據申請人的年資起算日(WorkingAgeBeginDate)和申請日期，判斷申請人是否非到職(不含)1年。非到職(不含)1年的話，才符合條件。
+    //    var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
+    //    if (applySubsidy > 0) {//條件2：「申請補助金額」超過0元
+    //        //條件3：目前簽核者為申請人的直屬主管 且 目前簽核者非集團董事長(簽核角色：GroupChairman)
+    //        //三條件皆成立+意見欄位必填，才允許送單
+    //        if (comment === '') {
+    //            msg += validateMsg['commentValue'] + '\n';
+    //            result = false;
+    //        }
+
+    //    }
+    //    //result = false;
+    //}
+
 
 
     //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
@@ -720,3 +792,103 @@ function setQuitScriptText(applySubsidy) {
         $('#txtQuitScript textarea').val("「無申請費用。」");
     }
 }
+
+function getWorkingAgeBeginDate(ApplyEmpNo) {
+    var workingAgeBeginDate = null;
+
+    console.log("開始呼叫 WebService，applyDeptNO:", ApplyEmpNo);
+
+    $.ajax({
+        //url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee',
+        url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx?op=GetEmployee',
+        type: 'POST',
+        dataType: 'xml',
+        async: false,  // 同步呼叫，確保拿到結果
+        contentType: 'application/x-www-form-urlencoded; charset=utf-8',
+        data: {
+            pEmployeeCode: ApplyEmpNo
+        },
+        success: function (response) {
+            console.log("WebService 呼叫成功，回傳 response:", response);
+            debugger;
+            // 檢查回傳的 XML 結構
+            var xmlString = new XMLSerializer().serializeToString(response);
+            console.log("回傳的XML字串:", xmlString);
+
+            var $xml = $(response);
+            var workingAgeBeginDateNode = $xml.find('WorkingAgeBeginDate');
+
+            if (workingAgeBeginDateNode.length > 0) {
+                workingAgeBeginDate = workingAgeBeginDateNode.text();
+                console.log("找到 WorkingAgeBeginDate:", workingAgeBeginDate);
+            } else {
+                console.warn("無法找到 WorkingAgeBeginDate 節點");
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('WebService 呼叫失敗:', status, error);
+        }
+    });
+
+    console.log("最終 workingAgeBeginDate:", workingAgeBeginDate);
+
+    return workingAgeBeginDate;
+}
+
+//function getWorkingAgeBeginDate(ApplyEmpNo) {
+//    debugger;
+//    var workingAgeBeginDate = null;
+
+//    // AJAX同步呼叫 WebService，這裡用「測試區」網址，正式區換網址即可
+//    $.ajax({
+//        //url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee',
+//        url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx?op=GetEmployee',
+//        type: 'POST',
+//        dataType: 'xml',
+//        async: false,  // 同步，確保拿到結果才往下
+//        contentType: 'application/x-www-form-urlencoded; charset=utf-8',
+//        data: {
+//            pEmployeeCode: ApplyEmpNo
+//        },
+//        success: function (response) {
+//            // 解析 XML 取 <WorkingAgeBeginDate>
+//            var dateNode = $(response).find('WorkingAgeBeginDate').text();
+//            if (dateNode) {
+//                workingAgeBeginDate = dateNode.split('T')[0]; // 只取日期部分
+//            }
+//        },
+//        error: function () {
+//            alert('無法取得年資起算日，請聯絡IT人員。');
+//        }
+//    });
+
+//    return workingAgeBeginDate;
+//}
+
+
+function isLessThanOneYear(workingAgeBeginDate, applyDate) {
+    // 解析 workingAgeBeginDate，將其轉換為 Date 物件
+    var startDate = new Date(workingAgeBeginDate);
+
+    // 解析 ApplyDate，將其轉換為 Date 物件
+    var endDate = new Date(applyDate);
+
+    // 計算兩者之間的時間差，並轉換為年數
+    var timeDifference = endDate - startDate;
+    var oneYearInMillis = 365 * 24 * 60 * 60 * 1000; // 一年轉換為毫秒
+
+    // 檢查時間差是否小於一年
+    return timeDifference < oneYearInMillis;
+}
+
+//function isLessThanOneYear(beginDate, applyDate) {
+//    var begin = new Date(beginDate);
+//    var apply = new Date(applyDate);
+
+//    // 計算相差月份
+//    var yearDiff = apply.getFullYear() - begin.getFullYear();
+//    var monthDiff = (apply.getMonth() - begin.getMonth()) + (yearDiff * 12);
+
+//    return monthDiff < 12;  // 未滿 12 個月 = 未滿 1 年
+//}
+
