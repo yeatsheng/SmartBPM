@@ -26,6 +26,9 @@
         hidBpStation.Value = GetBPstation();
         //var hidCocode = LoginUser.CoCode;
         //var hidloginEmpNo = LoginUser.UserID;
+        var formData = GetFormData<Form002Data>();
+        var cocodeVal = formData.FRM002.CoCode;
+        hidCocode.Value = cocodeVal;
 
 
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
@@ -74,7 +77,7 @@
         //hidApplyScript.HiddenExpress = string.Format("javascript('hidApplyScriptValueChange',{0})", hidApplyScript.XDataBind);
 
 
-        var formData = GetFormData<Form002Data>();
+        //var formData = GetFormData<Form002Data>();
         var groupChairman=_procSrv.GetBPRoleUser(formData.FRM002.CoCode, "GroupChairman"); //集董
 
         //「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
@@ -151,7 +154,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113070"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113071"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -615,7 +618,31 @@
 
             });
             TOPCO.FnAfterPost = function (data) {
-                //送件提交後事件              
+                //送件提交後事件
+                debugger;
+                var cocodeVal = $("#hidCocode").val();
+                var bpStation = $("#hidBpStation").val();
+                //alert(confirm(validateMsg['confirm1']));
+                //alert(validateMsg['confirm1']);
+                if (bpStation === 'FINISH') {
+                    if (cocodeVal.startsWith("T")) {
+                        // T開頭公司提示訊息
+                        alert("<%= PageLangs.Get("eform002_confirm1","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>");
+                        //alert(validateMsg['confirm1']);
+                        //confirm(validateMsg['confirm1']);
+                       
+                    }
+                    else
+                    {
+                        // 非T開頭公司提示訊息
+                        //alert(validateMsg['confirm2']);
+                        alert("<%= PageLangs.Get("eform002_confirm2","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>");
+                    }
+
+                } 
+              
+                
+
             };
             TOPCO.FnAfterRecedeApply = function (data) {
                 //退件給申請人事件  
@@ -629,6 +656,9 @@
                 rblClassTypeValue: "<%= PageLangs.Get("eform002_rblClassTypeValue","訓練類別必填！") %>",
                 txtApprovedSubsidyValue: "<%= PageLangs.Get("eform002_ApprovedSubsidyValue","核定補助金額必填！") %>",
                 commentValue: "<%= PageLangs.Get("eform002_commentValue","目前簽核者為申請人的直屬主管意見欄位必填！") %>",
+                confirm1: "<%= PageLangs.Get("eform002_confirm1","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>",
+                confirm2: "<%= PageLangs.Get("eform002_confirm2","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>",
+
             };
 
         </script>

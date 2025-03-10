@@ -525,18 +525,26 @@ public class FRM002Service
     }
 
 
-
     public string GetEmployType(string pEMPNO)
     {
         string resultStatus = "", errorMessage = "", url = "";
-        url = string.Format("http://10.129.1.153//Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
-        //url = string.Format("{0}/GetEmployee?pEmployeeCode={1}&pStrWhere={2}", GetServiceUrl("HRCustomerSoapUrl_TSC"), pEMPNO, "");
-
-
         string workingAgeBeginDate = "";
 
         try
         {
+            // 判斷當前網址，選擇對應的 WebService URL
+            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+            if (currentUrl.Contains("portal.topco-global.com/bpm"))
+            {
+                // 正式區網址
+                url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+            }
+            else
+            {
+                // 測試區網址
+                url = string.Format("http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+            }
+
             // 調用 GetServiceResult 方法取得 DataTable
             DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
 
@@ -545,18 +553,12 @@ public class FRM002Service
             {
                 foreach (DataRow row in dt.Rows)
                 {
-                    //workingAgeBeginDate
+                    // 取得 workingAgeBeginDate
                     if (dt.Columns.Contains("workingAgeBeginDate") && row["workingAgeBeginDate"] != DBNull.Value)
                     {
                         workingAgeBeginDate = row["workingAgeBeginDate"].ToString().Trim();
                         break; // 找到後直接跳出迴圈
                     }
-
-                    //if (dt.Columns.Contains("EmployTypeCode") && row["EmployTypeCode"] != DBNull.Value)
-                    //{
-                    //    employTypeCode = row["EmployTypeCode"].ToString().Trim();
-                    //    break; // 找到後直接跳出迴圈
-                    //}
                 }
             }
         }
@@ -569,6 +571,51 @@ public class FRM002Service
 
         return workingAgeBeginDate;
     }
+
+
+    //public string GetEmployType(string pEMPNO)
+    //{
+    //    string resultStatus = "", errorMessage = "", url = "";
+    //    url = string.Format("http://10.129.1.153//Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+    //    //url = string.Format("{0}/GetEmployee?pEmployeeCode={1}&pStrWhere={2}", GetServiceUrl("HRCustomerSoapUrl_TSC"), pEMPNO, "");
+
+
+    //    string workingAgeBeginDate = "";
+
+    //    try
+    //    {
+    //        // 調用 GetServiceResult 方法取得 DataTable
+    //        DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
+
+    //        // 確保返回的 DataTable 非空且有資料
+    //        if (dt != null && dt.Rows.Count > 0)
+    //        {
+    //            foreach (DataRow row in dt.Rows)
+    //            {
+    //                //workingAgeBeginDate
+    //                if (dt.Columns.Contains("workingAgeBeginDate") && row["workingAgeBeginDate"] != DBNull.Value)
+    //                {
+    //                    workingAgeBeginDate = row["workingAgeBeginDate"].ToString().Trim();
+    //                    break; // 找到後直接跳出迴圈
+    //                }
+
+    //                //if (dt.Columns.Contains("EmployTypeCode") && row["EmployTypeCode"] != DBNull.Value)
+    //                //{
+    //                //    employTypeCode = row["EmployTypeCode"].ToString().Trim();
+    //                //    break; // 找到後直接跳出迴圈
+    //                //}
+    //            }
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        // 記錄錯誤並返回錯誤訊息
+    //        System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+    //        return "Error: " + ex.Message;
+    //    }
+
+    //    return workingAgeBeginDate;
+    //}
 
     private DataTable GetServiceResult(string webServiceUrl, out string resultStatus, out string errorMessage)
     {
