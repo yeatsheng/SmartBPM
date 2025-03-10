@@ -101,34 +101,43 @@ public class eForm023 : YZServiceHandler
         var keeper = yz.GetString("keeper");
 
         var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+
+        if (queryDesc == "其他")
+        {
+            dt = dt.AsEnumerable()
+                   .Where(row => row["keepuser"] != DBNull.Value)
+                   .CopyToDataTable();
+        }
+
+
         // 將 DataTable 存入 Session，便於後續操作
         HttpContext.Current.Session[cacheName] = dt;
     }
 
-    public object GetOldKeeper(HttpContext context)
-    {
-        var yz = new YZRequest(context);
-        var cocode = yz.GetString("cocode");
-        var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-        var keeper = yz.GetString("keeper");
+    //public object GetOldKeeper(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var cocode = yz.GetString("cocode");
+    //    var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
+    //    var keeper = yz.GetString("keeper");
 
-        // 從服務獲取資料
-        var result = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+    //    // 從服務獲取資料
+    //    var result = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
 
-        // 從 DataTable 取出 asno 和 memo 欄位，並生成新的數據結構
-        var data = result.AsEnumerable().Select(row => new
-        {
-            asno = row.Field<string>("asno"),
-            memo = row.Field<string>("memo")
-        }).ToArray();
+    //    // 從 DataTable 取出 asno 和 memo 欄位，並生成新的數據結構
+    //    var data = result.AsEnumerable().Select(row => new
+    //    {
+    //        asno = row.Field<string>("asno"),
+    //        memo = row.Field<string>("memo")
+    //    }).ToArray();
 
-        // 返回 JSON 物件
-        return new
-        {
-            success = true,
-            data = data,
-        };
-    }
+    //    // 返回 JSON 物件
+    //    return new
+    //    {
+    //        success = true,
+    //        data = data,
+    //    };
+    //}
 
     //取得erp保管人姓名
     public object GetERPKeeperNo(HttpContext context)
