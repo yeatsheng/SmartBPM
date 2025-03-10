@@ -1,4 +1,5 @@
-﻿using iTextSharp.text;
+﻿using Dapper;
+using iTextSharp.text;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -776,7 +777,7 @@ public class FRM023Service
         {
             var sql = @"SELECT keepuser 
                     FROM dfx075 
-                    WHERE eip_cocode = :Cocode AND asdesc = :QueryDesc";
+                    WHERE eip_cocode = :Cocode AND asdesc = :QueryDesc order by asno";
 
             var sqlParams = new { Cocode = cocode, QueryDesc = queryDesc };
             var dataTable = ee.ExecuteDataTable(sql, sqlParams);
@@ -1133,16 +1134,48 @@ order by A.cocode,A.deptno,A.empno
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
             var sql = @"
-SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
-    FROM dfx075
-    WHERE eip_cocode=:CoCode AND ASSTATUS='0'
-      AND asdesc=:QueryDesc AND keepuser =:Keeper
-";
+            SELECT asno, asdesc, memo, get_memo, keepuser, empno, keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
+            FROM dfx075
+            WHERE eip_cocode = :CoCode 
+              AND ASSTATUS = '0'
+              AND asdesc = :QueryDesc
+        ";
 
-            var sqlParams = new { CoCode = cocode, QueryDesc = queryDesc, Keeper = keeper };
+            // 如果 queryDesc 不等於 "其他"，才加入 keepuser 條件
+            if (queryDesc != "其他")
+            {
+                sql += " AND keepuser = :Keeper";
+            }
+            // 統一在最後加上排序
+            sql += " ORDER BY asno";
+
+            var sqlParams = new
+            {
+                CoCode = cocode,
+                QueryDesc = queryDesc,
+                Keeper = keeper
+            };
+
             return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
+
+
+    //public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper)
+    //{
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
+    //    {
+    //        var sql = @"
+    //SELECT  asno, asdesc, memo, get_memo, keepuser, empno,keepuser, eip_cocode, '(' || asno || ')' || memo as showtext
+    //    FROM dfx075
+    //    WHERE eip_cocode=:CoCode AND ASSTATUS='0'
+    //      AND asdesc=:QueryDesc AND keepuser =:Keeper
+    //";
+
+    //        var sqlParams = new { CoCode = cocode, QueryDesc = queryDesc, Keeper = keeper };
+    //        return ee.ExecuteDataTable(sql, sqlParams);
+    //    }
+    //}
 
     public DataTable GetOldKeeper(string cocode)
     {
