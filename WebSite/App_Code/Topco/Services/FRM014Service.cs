@@ -1170,19 +1170,33 @@ order by duty_type,dutyno
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
         var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);
 
-
         var requiredMajors = "null";
-        var getMajors = GetrequiredMajors(formData.FRM014.MajorNo1);
+        
+        // 取得 MajorNo1 的必修專業
+        var majorNo1 = GetrequiredMajors(formData.FRM014.MajorNo1);
+        // 取得 MajorNo2 的必修專業
+        var majorNo2 = GetrequiredMajors(formData.FRM014.MajorNo2);
+        var majorNo3 = GetrequiredMajors(formData.FRM014.MajorNo3);
+        // 合併 MajorNo1 和 MajorNo2，並過濾掉空值
+        var majorList = new List<string>();
+        if (!string.IsNullOrEmpty(majorNo1)) majorList.Add(majorNo1);
+        if (!string.IsNullOrEmpty(majorNo2)) majorList.Add(majorNo2);
+        if (!string.IsNullOrEmpty(majorNo3)) majorList.Add(majorNo3);
+        // 確保 JSON 陣列格式
+        requiredMajors = majorList.Count > 0
+            ? "[\"" + string.Join("\",\"", majorList) + "\"]"
+            : "null";
 
-        // 檢查是否為空，並確保它是 JSON 陣列格式
-        if (string.IsNullOrEmpty(getMajors))
-        {
-            requiredMajors = "null";  // 保持 null，表示該欄位沒有值
-        }
-        else
-        {
-            requiredMajors = "[\"" + getMajors + "\"]";  // 確保它是 JSON 陣列格式
-        }
+        //var getMajors = GetrequiredMajors(formData.FRM014.MajorNo1);
+        //// 檢查是否為空，並確保它是 JSON 陣列格式
+        //if (string.IsNullOrEmpty(getMajors))
+        //{
+        //    requiredMajors = "null";  // 保持 null，表示該欄位沒有值
+        //}
+        //else
+        //{
+        //    requiredMajors = "[\"" + getMajors + "\"]";  // 確保它是 JSON 陣列格式
+        //}
 
         var EnglishIDVal = "";
         if (formData.FRM014.EnglishID == "3")//略懂
@@ -1709,12 +1723,12 @@ order by duty_type,dutyno
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
+            var sql = string.Format(@"SELECT LocalName  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
             var sqlParams = new { Major = Major };
             var result = ee.ExecuteScalar(sql, sqlParams);
             if (result == null)
             {
-                sql = string.Format(@"SELECT GoodHireID  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
+                sql = string.Format(@"SELECT LocalName  FROM FRM014_R5 WHERE LocalType = 'Major' AND LocalID = @Major");
                 result = ee.ExecuteScalar(sql, sqlParams);
             }
             return result != null ? result.ToString() : string.Empty;

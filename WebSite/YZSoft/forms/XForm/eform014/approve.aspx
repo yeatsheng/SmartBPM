@@ -145,6 +145,9 @@
         lblMajorName1.XDataBind = lblMajorName1.GetBPMBindingString(masterTable);
         lblMajorName2.XDataBind = lblMajorName2.GetBPMBindingString(masterTable);
         lblMajorName3.XDataBind = lblMajorName3.GetBPMBindingString(masterTable);
+        hidMajorNo1.XDataBind = hidMajorNo1.GetBPMBindingString(masterTable);
+        hidMajorNo2.XDataBind = hidMajorNo2.GetBPMBindingString(masterTable);
+        hidMajorNo3.XDataBind = hidMajorNo3.GetBPMBindingString(masterTable);
         lblEnglish.XDataBind = lblEnglish.GetBPMBindingString(masterTable);//英文
         hidEnglishID.XDataBind = hidEnglishID.GetBPMBindingString(masterTable);//英文
         lblJapanese.XDataBind = lblJapanese.GetBPMBindingString(masterTable);
@@ -528,6 +531,9 @@
                                 <aspxform:XLabel ID="lblMajorName2" runat="server" Style="width: 300px"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblMajorName3" runat="server" Style="width: 300px"></aspxform:XLabel>
                             </div>
+                            <aspxform:XTextBox ID="hidMajorNo1" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidMajorNo2" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidMajorNo3" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         
                     </div>
