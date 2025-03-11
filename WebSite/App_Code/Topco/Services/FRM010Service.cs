@@ -130,6 +130,11 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
+                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                {
+                    bpChainId = "supers-4";
+                }
             }
             if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
@@ -139,6 +144,11 @@ public class FRM010Service
                 if (formData.FRM010.SealTypeId == "11")
                 {
                     bpChainId = "supers-6";
+                }
+                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                {
+                    bpChainId = "supers-4";
                 }
             }
 
@@ -215,6 +225,11 @@ public class FRM010Service
             if (formData.FRM010.DocumentTypeId == "13")
             {
                 bpChainId = "supers-1";
+            }
+            //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+            if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+            {
+                bpChainId = "supers-4";
             }
         }
 
