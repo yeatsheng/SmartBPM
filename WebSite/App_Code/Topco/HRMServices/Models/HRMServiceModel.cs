@@ -12,8 +12,8 @@ namespace HRMWebServiceModel
     public class CheckATMonthClosedInput
     {
         public string pEmployeeCode { get; set; }
-        public string pBeginDate { get; set; }
-        public string pEndDate { get; set; }
+        public DateTime pBeginDate { get; set; }
+        public DateTime pEndDate { get; set; }
     }
     public class GetAttendanceReasonCountInput
     {
@@ -151,7 +151,7 @@ namespace HRMWebServiceModel
     public class AddAttendanceCardInput
     {
         public string pEmployeeId { get; set; }
-        public string pDateTime { get; set; }
+        public DateTime pDateTime { get; set; }
         public string pCorporationCode { get; set; }
         public string pClassCode { get; set; }
         public string pDocNo { get; set; }
@@ -164,5 +164,9 @@ namespace HRMWebServiceModel
         public string pStateId { get; set; }
         public string pApproveResultId { get; set; }
         public string pDocNo { get; set; }
+    }
+    public class IsStaffInput
+    {
+        public string pEmpCode { get; set; }
     }
 }

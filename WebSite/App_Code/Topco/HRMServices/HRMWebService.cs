@@ -355,10 +355,32 @@ public class HRMWebService
 
         return "N";
     }
-    public string CheckATMonthClosed(string empno, string regdates, string regdatee)
+    public string IsStaff(string empno)
     {
         var jsonString = string.Empty;
-        var inputData = new List<CheckATMonthClosedInput> { new CheckATMonthClosedInput { pEmployeeCode = empno, pBeginDate = regdates, pEndDate = regdatee } };
+        var inputData = new List<IsStaffInput> { new IsStaffInput { pEmpCode = empno} };
+        if (CallHRMWebService("IsStaff", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "N";
+    }
+    public string CheckATMonthClosed(string empno, string regdates, string regdatee)
+    {
+        if (string.IsNullOrEmpty(regdates) && string.IsNullOrEmpty(regdatee))
+        {
+            return "N";
+        }
+        var jsonString = string.Empty;
+        var inputData = new List<CheckATMonthClosedInput> { new CheckATMonthClosedInput { pEmployeeCode = empno, pBeginDate = Convert.ToDateTime(regdates), pEndDate = Convert.ToDateTime(regdatee) } };
         if (CallHRMWebService("CheckATMonthClosed2", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
@@ -373,7 +395,7 @@ public class HRMWebService
     public string AddAttendanceCard(string employeeId, string regDate, string cocode, string classCode, string docNo, string machineCode, string attTypeId, string stateId)
     {
         var jsonString = string.Empty;
-        var inputData = new List<AddAttendanceCardInput> { new AddAttendanceCardInput { pEmployeeId = employeeId, pDateTime = regDate, pCorporationCode = cocode, pClassCode = classCode, pDocNo = docNo, pMachineCode = machineCode, pAttTypeId = attTypeId, pStateId = stateId } };
+        var inputData = new List<AddAttendanceCardInput> { new AddAttendanceCardInput { pEmployeeId = employeeId, pDateTime = Convert.ToDateTime(regDate), pCorporationCode = cocode, pClassCode = classCode, pDocNo = docNo, pMachineCode = machineCode, pAttTypeId = attTypeId, pStateId = stateId } };
         if (CallHRMWebService("AddAttendanceCard_4", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);

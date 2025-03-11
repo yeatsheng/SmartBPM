@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.UI.WebControls;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 
 /// <summary>
 /// FRM006Service 的摘要描述
@@ -18,12 +19,14 @@ public class FRM008Service
     private readonly IDbService _dbSrv;
     private readonly ProcessService _procSrv;
     private readonly HRMWebService _hrmSrv;
+    private readonly ILogService _logSrv;
     private const string FORM_ID = "008";
     public FRM008Service(IDbService dbSrv)
     {
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
         _hrmSrv = new HRMWebService();
+        _logSrv = new LogService();
     }
     /// <summary>
     /// 取得階層主管的簽核資訊
@@ -323,23 +326,54 @@ public class FRM008Service
     {
         return _hrmSrv.CheckATMonthClosed(empno, regdates, regdatee);
     }
-    public string AddAttendanceCard(string empno, string regdates, string regdatee, string regtime, string cocode, string classcode, string docno, string regreason)
+    public void AddAttendanceCard(string empno, string regdates, string regdatee, string regtime, string cocode, string classcode, string docno, string regreason)
     {
+        cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
         var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
         var dtRegdates = Convert.ToDateTime(regdates);
         var dtRegdatee = Convert.ToDateTime(regdatee);
         do
         {
-            _hrmSrv.AddAttendanceCard(hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, "007", regreason, "PlanState_002");
+            if (_hrmSrv.AddAttendanceCard(hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, "007", regreason, "PlanState_002") == "Y")
+            {
+                _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM AddAttendanceCard 完成, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
+                    , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
+            }
+            else
+            {
+                _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM AddAttendanceCard 失敗, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
+                    , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
+            }
             dtRegdates = dtRegdates.AddDays(1);
 
         } while (dtRegdates < dtRegdatee);
-
-        return "";
+    }
+    public void UpdateAttendanceCard(string stateid, string approveresultid, string forminstid)
+    {
+        if (_hrmSrv.UpdateAttendanceCard(stateid, approveresultid, forminstid) == "Y")
+        {
+            _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM UpdateAttendanceCard 失敗, stateid= {0}, approveresultid= {1}, forminstid= {2}" , stateid, approveresultid, forminstid));
+        }
+        else
+        {
+            _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM UpdateAttendanceCard 完成, stateid= {0}, approveresultid= {1}, forminstid= {2}", stateid, approveresultid, forminstid));
+        }
     }
     public bool CheckIsHoliday(string empno, string regdate)
     {
         return _hrmSrv.IsHoliday(empno, regdate) == "Y";
+    }
+    public bool CheckIsStaff(string empno)
+    {
+        return _hrmSrv.IsStaff(empno) == "幕僚人員";
+    }
+    public DataTable GetEFProjects(string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"SELECT DISTINCT A.resaq001 AS PROJNO,A.resaq001 + ' ' + B.resao002 AS PROJNAME FROM resaq A LEFT JOIN resao B ON A.resaq001=B.resao001 WHERE A.resaq003='{0}'", empno);
+            return ee.ExecuteDataTable(sql);
+        }
     }
     public List<ListItem> GetHours()
     {

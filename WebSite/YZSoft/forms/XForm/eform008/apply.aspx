@@ -32,21 +32,20 @@
 
         ddlRegreason.XDataBind = ddlRegreason.GetBPMBindingString(masterTable, colName: "regreason");
         ddlOtherreasonno.XDataBind = ddlOtherreasonno.GetBPMBindingString(masterTable, colName: "otherreasonno");
-        hidDelayed.XDataBind = hidDelayed.GetBPMBindingString(masterTable, colName: "isdelayed");
         chkIscrossday.XDataBind = chkIscrossday.GetBPMBindingString(masterTable, colName: "iscrossday");
         txtObject.XDataBind = txtObject.GetBPMBindingString(masterTable, colName: "object");
         txtReasonlist.XDataBind = txtReasonlist.GetBPMBindingString(masterTable, colName: "reasonlist");
 
         cpRegdates.XDataBind = cpRegdates.GetBPMBindingString(masterTable, colName: "regdates");
         cpRegdatee.XDataBind = cpRegdatee.GetBPMBindingString(masterTable, colName: "regdatee");
-        hidWorktimes.XDataBind = hidWorktimes.GetBPMBindingString(masterTable, colName: "worktimes");
-        hidWorktimee.XDataBind = hidWorktimee.GetBPMBindingString(masterTable, colName: "worktimee");
-        hidResttimes.XDataBind = hidResttimes.GetBPMBindingString(masterTable, colName: "resttimes");
-        hidResttimee.XDataBind = hidResttimee.GetBPMBindingString(masterTable, colName: "resttimee");
-        hidSM.XDataBind = hidSM.GetBPMBindingString(masterTable, colName: "smempno");
-        hidSMName.XDataBind = hidSMName.GetBPMBindingString(masterTable, colName: "smempname");
-        hidPM.XDataBind = hidPM.GetBPMBindingString(masterTable, colName: "pmempno");
-        hidPMName.XDataBind = hidPMName.GetBPMBindingString(masterTable, colName: "pmempname");
+        //hidWorktimes.XDataBind = hidWorktimes.GetBPMBindingString(masterTable, colName: "worktimes");
+        //hidWorktimee.XDataBind = hidWorktimee.GetBPMBindingString(masterTable, colName: "worktimee");
+        //hidResttimes.XDataBind = hidResttimes.GetBPMBindingString(masterTable, colName: "resttimes");
+        //hidResttimee.XDataBind = hidResttimee.GetBPMBindingString(masterTable, colName: "resttimee");
+        //hidSM.XDataBind = hidSM.GetBPMBindingString(masterTable, colName: "smempno");
+        //hidSMName.XDataBind = hidSMName.GetBPMBindingString(masterTable, colName: "smempname");
+        //hidPM.XDataBind = hidPM.GetBPMBindingString(masterTable, colName: "pmempno");
+        //hidPMName.XDataBind = hidPMName.GetBPMBindingString(masterTable, colName: "pmempname");
 
         ccAttester.XDataBindValue = ccAttester.GetBPMBindingString(masterTable, colName: "attesterno");
         ccAttester.XDataBindText = ccAttester.GetBPMBindingString(masterTable, colName: "attestername");
@@ -58,11 +57,10 @@
         cpRegdates.HiddenExpress = string.Format("javascript('regdateChange',{0})", cpRegdates.XDataBind);
         ckbIncludeHigh.HiddenExpress = string.Format("javascript('includeHighChange',{0})", ckbIncludeHigh.XDataBind);
 
-        chkIscrossday.Text = PageLangs.Get("EForm008_", "跨天班或休息日加班");
-        ckbIncludeHigh.Text = PageLangs.Get("EForm008_", "包含高階主管");
+        chkIscrossday.Text = PageLangs.Get("eform008_", "跨天班或休息日加班");
+        ckbIncludeHigh.Text = PageLangs.Get("eform008_", "包含高階主管");
 
         PageInit(srv);
-
     }
     private void PageInit(FRM008Service srv)
     {
@@ -110,9 +108,24 @@
         ddlResttimee_Min.Items.Insert(0, new ListItem { Value = "", Text = "" });
 
         ////證明同仁
-        //var attesterList = srv.GetAttesterList(fixedCocode, "N");
-        //ccAttester.DataSource = attesterList;
-        //ccAttester.DataBind();
+        var attesterList = srv.GetAttesterList(fixedCocode, "N");
+        ccAttester.DataSource = attesterList;
+        ccAttester.DataBind();
+
+        //專案資訊
+        var projects = srv.GetEFProjects(LoginUser.UserID);
+        if (projects.Rows.Count > 0)
+        {
+            ddlProjno.DataSource = projects;
+            ddlProjno.DataBind();
+            hidIsRequireProject.Value = "Y";
+        }
+        ddlProjno.Items.Insert(0, new ListItem { Value = "", Text = PageLangs.Get("eform008_", "請依需要選擇專案...") });
+
+        //是否為幕僚人員
+        hidIsStaff.Value = srv.CheckIsStaff(LoginUser.UserID) ? "Y" : "N";
+        //是否為人事規擋
+        hidIsHRFinish.Value = new List<string> { "T", "Z" }.Contains(LoginUser.UserID.Substring(0, 1)) ? "Y" : "N";
     }
 </script>
 <!DOCTYPE html>
@@ -127,7 +140,14 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250307001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250310009"></script>
+    <style type="text/css">
+        .rule {
+            display: none;
+            margin-top: 1rem;
+            color: red;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
@@ -141,7 +161,7 @@
                     <div class="mt-4"></div>
                     <div class="row TBborder divEmpList">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "員工")%>
+                            <%=PageLangs.Get("eform008_", "員工")%>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap">
@@ -156,19 +176,18 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "補登原因")%>
+                            <%=PageLangs.Get("eform008_", "補登原因")%>
                         </div>
                         <div class="col-4 ContentB">
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList CssClass="w-100" Width="50px" ID="ddlRegreason" runat="server" DataTextField="regreasonname" DataValueField="regreason"></aspxform:XDropDownList>
                             </div>
                             <div class="col-8 ContentB divIsDelayed">
-                                <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("EForm008_", "【逾期補登】(需簽核至總經理層級)")%></p>
-                                <aspxform:XTextBox ID="hidDelayed" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("eform008_", "【逾期補登】(需簽核至總經理層級)")%></p>
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray divTempcard">
-                            <%=PageLangs.Get("EForm008_", "臨時卡卡號")%>
+                            <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
                         </div>
                         <div class="col-4 ContentB divTempcard">
                             <aspxform:XDropDownList CssClass="w-100" ID="ddlOtherreasonno" runat="server" DataTextField="Text" DataValueField="Value"></aspxform:XDropDownList>
@@ -177,14 +196,14 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "補登日期")%>
+                            <%=PageLangs.Get("eform008_", "補登日期")%>
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <aspxform:XDateTimePicker ID="cpRegdates" runat="server" BorderColor="#DCDCDC" BorderWidth="1" onchange="regdateChange();" />
-                                <div class="symbol divRegdatee"><%=PageLangs.Get("EForm008_", "至")%></div>
+                                <div class="symbol divRegdatee" style="margin: 0 1rem;"><%=PageLangs.Get("eform008_", "至")%></div>
                                 <aspxform:XDateTimePicker ID="cpRegdatee" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
-                                <div class="tr-box">
+                                <div class="tr-box" style="margin: 0.5rem 1rem;">
                                     <aspxform:XCheckBox ID="chkIscrossday" runat="server" />
                                 </div>
                             </div>
@@ -192,7 +211,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "補登類別時間")%>
+                            <%=PageLangs.Get("eform008_", "補登類別時間")%>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-3 row">
@@ -201,7 +220,6 @@
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Min" runat="server"></aspxform:XDropDownList>
-                                    <aspxform:XTextBox ID="hidWorktimes" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
@@ -210,7 +228,6 @@
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Min" runat="server"></aspxform:XDropDownList>
-                                    <aspxform:XTextBox ID="hidResttimes" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
@@ -219,7 +236,6 @@
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Min" runat="server"></aspxform:XDropDownList>
-                                    <aspxform:XTextBox ID="hidResttimee" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
                             <div class="col-3 row">
@@ -228,14 +244,13 @@
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Min" runat="server"></aspxform:XDropDownList>
-                                    <aspxform:XTextBox ID="hidWorktimee" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row TBborder divObject">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "公務洽辦對象")%>
+                            <%=PageLangs.Get("eform008_", "公務洽辦對象")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtObject" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -243,7 +258,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "原因說明")%>
+                            <%=PageLangs.Get("eform008_", "原因說明")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtReasonlist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -251,7 +266,7 @@
                     </div>
                     <div class="row TBborder divAttester">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "證明同仁")%>
+                            <%=PageLangs.Get("eform008_", "證明同仁")%>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccAttester" TextField="cnname" ValueField="code" runat="server" SearchField="code,cnname,name" class="yz-xform-field-wrap">
@@ -264,23 +279,46 @@
                                         Title="中文姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
-                            <div class="tr-box">
+                            <div class="tr-box" style="margin: 0.5rem 1rem;">
                                 <aspxform:XCheckBox ID="ckbIncludeHigh" runat="server" />
-                                <aspxform:XTextBox ID="hidIncludeHigh" runat="server" HiddenInput="true"></aspxform:XTextBox>
                             </div>
                         </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm008_", "專案資訊")%>
+                            <%=PageLangs.Get("eform008_", "專案資訊")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XDropDownList CssClass="w-100" ID="txtProjno" runat="server" DataTextField="Name" DataValueField="Code"></aspxform:XDropDownList>
-                            <aspxform:XTextBox ID="hidSM" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidSMName" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidPM" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="hidPMName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XDropDownList CssClass="w-100" ID="ddlProjno" runat="server" DataTextField="PROJNAME" DataValueField="PROJNO"></aspxform:XDropDownList>
                         </div>
+                    </div>
+                    <div class="rule" id="divRule_T">
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班牌者，需於前一日填寫。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 若補登原因為（忘打卡），請申請人按『送件』，即會出現指定人員之選項，可由此選定證明同仁。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時，共計四小時，依次類推。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. \"逾期補登\"簽核主管需簽至總經理層級。")%></p>
+                    </div>
+                    <div class="rule" id="divRule_Z">
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班卡者，除特殊情形：外須於前一日填寫。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 因公務未刷下班卡者，除特殊情形：外須於翌日內填寫，逾期視同忘打卡。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 若補登原因為忘打卡，請申請人按『送件』即會出現指定人員之選項，可由此選定證明同仁。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
+                    </div>
+                    <div class="rule" id="divRule">
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 出勤補登事由填寫說明:")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(1)公務:上班日因業務需要(含公出、實習、支援及遷調服務單位或地點)未能按規定時間刷卡")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "因公務而需一次補登多日上下班卡者，應於【出勤補登單】述明事由，並比照請假日數之簽核權限核准登錄銷案。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(2)加班:非上班日因業務需要(含公出、實習、支援及遷調服務單位或地點) 未能按規定時間刷卡")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(3)忘刷卡:")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "須尋求一位證明同仁在【出勤補登單】上證明，再經由直屬部門主管簽核證明後登錄銷案。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "忘刷卡之次數每月不得超過二次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "忘刷卡之次數當年度不得超過十次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(4)其他:非以上之原因而未能按規定時間刷卡者，請詳填其原因說明。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 未依規定刷卡又未於時限內完成出勤補登或請假者，視同曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 因忘刷卡、其他事由之出勤補登不得列入全勤。")%></p>
                     </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
@@ -301,7 +339,15 @@
                 <input type="hidden" id="hidEmpno" runat="server">
                 <input type="hidden" id="hidEmpName" runat="server">
                 <input type="hidden" id="hidOpenday" runat="server">
+                <input type="hidden" id="hidDelayed" runat="server">
                 <input type="hidden" id="hidIsSales" runat="server">
+                <input type="hidden" id="hidIsStaff" runat="server">
+                <input type="hidden" id="hidIsHRFinish" runat="server">
+                <input type="hidden" id="hidIsRequireProject" runat="server">
+                <input type="hidden" id="hidSM" runat="server">
+                <input type="hidden" id="hidSMName" runat="server">
+                <input type="hidden" id="hidPM" runat="server">
+                <input type="hidden" id="hidPMName" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -314,9 +360,19 @@
         TOPCO.FnBeforeSubmit = function (data) {
             return applyDoTransaction(data);
         }
+        TOPCO.FnAfterPost = function (data) {
+            if (data.success === false) return false;
+            return afterPostDoTransaction(TOPCO.tempData, data);
+        };
+        TOPCO.FnAfterRecedeApply = function (data) {
+            //退件給申請人事件  
+        };
+        TOPCO.FnAfterRecedeOther = function (data) {
+            //退件給非申請人事件
+        };
 
         TOPCO.FnsReady.push(function () {
-
+            $('.rule').hide();
             $('.divEmpList').hide();
 
             var cocode = $('#hidCocode').val();
@@ -329,6 +385,15 @@
                 $('.divEmpList').show();
             }
 
+            if (cocode == 'T') {
+                $('#divRule_T').show();
+            }
+            else if (cocode == 'Z') {
+                $('#divRule_Z').show();
+            }
+            else {
+                $('#divRule').show();
+            }
         });
         validateMsg = {
             delayWarning: '<%= PageLangs.Get("eform008_waring_", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
@@ -342,6 +407,7 @@
             holidayRegOnlyOne: '<%= PageLangs.Get("eform008_validate_", "休息日的休息卡只能選擇一天進行補登，無法同時補登兩天以上的休息卡")%>',
             applyEqualAttester: '<%= PageLangs.Get("eform008_validate_", "證明同仁不能為自己。")%>',
             attachFiles: '<%= PageLangs.Get("eform008_validate_", "請於原因說明詳述異常狀況並檢附異常畫面")%>',
+            monthClosed: '<%= PageLangs.Get("eform008_validate_", "考勤期間已關帳, 不可送審!")%>',
         };
     </script>
 </body>

@@ -32,12 +32,9 @@ public class eForm008 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form008Data>();
         var result = new FRM008DestinationUser();
         var bpStation = GetBPstation();
-        var empno = formData.FRM008.empno;
-        var regdates = formData.FRM008.regdates;
-        var regdatee = formData.FRM008.regdatee;
-        var cocode = formData.FRM008.CoCode;
         var forminstid = formData.APP_EFORM_COMMON.FormInstID;
-        var regreason = formData.FRM008.regreason;
+        var isdelayed = formData.FRM008.isdelayed;
+        var ishrfinish = formData.FRM008.isHRFinish;
 
         switch (bpStation)
         {
@@ -57,6 +54,36 @@ public class eForm008 : YZServiceHandler
                 break;
         }
 
+        if (!string.IsNullOrEmpty(bpStation))
+        {
+            _frmSrv.UpdateAttendanceCard("PlanState_002", "", forminstid);
+        }
+        //由階層主管關卡歸檔
+        if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N")
+        {
+            _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
+        }
+        //由人事歸檔
+        if (bpStation == "G2")
+        {
+            _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
+        }
+
+        return result;
+    }
+    public object UpdateFormData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form008Data>();
+        var result = new FRM008DestinationUser();
+        var bpStation = GetBPstation();
+        var empno = formData.FRM008.empno;
+        var regdates = formData.FRM008.regdates;
+        var regdatee = formData.FRM008.regdatee;
+        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+        var cocode = formData.APP_EFORM_COMMON.Cocode;
+        var regreason = formData.FRM008.regreason;
+
         //開始關卡
         if (bpStation == "")
         {
@@ -74,7 +101,6 @@ public class eForm008 : YZServiceHandler
                         continue;
                     }
                 }
-
                 if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
                 {
                     _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.worktimes, cocode, "1", forminstid, regreason);
@@ -99,6 +125,18 @@ public class eForm008 : YZServiceHandler
 
         return result;
     }
+    public object RecedeApplyHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form008Data>();
+        var result = new FRM008DestinationUser();
+        var bpStation = GetBPstation();
+
+        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+        _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
+
+        return result;
+    }
     public object ValidateFormData(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -119,7 +157,7 @@ public class eForm008 : YZServiceHandler
         var formids = new List<string>();
         if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
         {
-            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimes), "1"));
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimes), "1"));                
         }
         if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
         {

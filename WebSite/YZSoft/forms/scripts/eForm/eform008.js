@@ -15,12 +15,24 @@
         warningMsg += validateMsg["regRemind"] + '\r\n';;
     }
 
-
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM008', 'DestinationUserA', resultData.cosignusers);
     TOPCO.setFormValue('FRM008', 'DestinationUserF', resultData.DestinationUserF);
 
-    return false;
+    return true;
+}
+function afterPostDoTransaction(tempData, data) {
+    tempData['FormData'].APP_EFORM_COMMON.FormInstID = data.SN;
+    var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=UpdateFormData', tempData['FormData']);
+    if (resultData == null) {
+        return false;
+    }
+    return true;
+}
+function approveDoTransaction(data) {
+    TOPCO.tempData = data;
+
+    return true;
 }
 function validation(data) {
     debugger;
@@ -64,13 +76,17 @@ function validation(data) {
     //補登時間檢核
     var secWorktimes = timeToMinutes(frm008.worktimes);
     var secWorktimee = timeToMinutes(frm008.worktimee);
-    if (secWorktimes > secWorktimee) {
-        msg += validateMsg["worktimeStartEnd"] + '\r\n';;
+    if (secWorktimes > 0 && secWorktimee > 0) {
+        if (secWorktimes > secWorktimee) {
+            msg += validateMsg["worktimeStartEnd"] + '\r\n';;
+        }
     }
     var secResttimes = timeToMinutes(frm008.resttimes);
     var secResttimee = timeToMinutes(frm008.resttimee);
-    if (secResttimes > secResttimee) {
-        msg += validateMsg["resttimeStartEnd"] + '\r\n';;
+    if (secResttimes > 0 && secResttimee > 0) {
+        if (secResttimes > secResttimee) {
+            msg += validateMsg["resttimeStartEnd"] + '\r\n';;
+        }
     }
     //若補登多天, 且包含假日, 且勾選休息開始或休息結束(API)
     var includeHoliday = validResult.IncludeHoliday == "Y" ? true : false;
@@ -121,26 +137,30 @@ function validation(data) {
             }
         }
     }
-
     //判斷考勤資料是否能送審
+    if (validResult.MonthClosed != "Y") {
+        msg += validateMsg["monthClosed"];
+    }
+
+    //專案資訊
+    var requireProject = $('#hidIsRequireProject').val();
+    var projectNo = frm008.projno;
+    if (requireProject == "Y" && projectNo == '') {
+        msg += '請選擇專案資訊！';
+    }
 
     if (msg != '') alert(msg);
 
     return msg == '';
 }
-function approveDoTransaction(data) {
-    TOPCO.tempData = data;
-
-    return true;
-}
 function setValue() {
     var formId = 'FRM008';
     var regreason = $('#ddlRegreason :selected').val();
     var regreasonText = $('#ddlRegreason :selected').text();
+
     var regdates = $('#cpRegdates input').val();
     var regdatee = $('#cpRegdatee input').val();
-    var isdelayed = $('#hidDelayed').val();
-    var issales = $('#hidIsSales').val();
+
     var worktimes_hour = $('#ddlWorktimes_Hour :selected').val();
     var worktimes_min = $('#ddlWorktimes_Min :selected').val();
     var worktimee_hour = $('#ddlWorktimee_Hour :selected').val();
@@ -149,6 +169,9 @@ function setValue() {
     var resttimes_min = $('#ddlWorktimes_Min :selected').val();
     var resttimee_hour = $('#ddlResttimee_Hour :selected').val();
     var resttimee_min = $('#ddlResttimee_Min :selected').val();
+
+    var isdelayed = $('#hidDelayed').val();
+    var issales = $('#hidIsSales').val();
 
     TOPCO.setFormValue(formId, "regreason", regreason);
     TOPCO.setFormValue(formId, "regreasonname", regreasonText);
@@ -173,19 +196,21 @@ function setValue() {
 
     //公務
     if (regreason.indexOf('201') > -1) {
-        TOPCO.setFormValue(formId, "otherregreason", null);
-        TOPCO.setFormValue(formId, "tempcard", null);
+        TOPCO.setFormValue(formId, "otherreasonno", null);
+        TOPCO.setFormValue(formId, "tempcardno", null);
     }
     //忘刷卡
     if (regreason.indexOf('1002') > -1) {
-        TOPCO.setFormValue(formId, "otherregreason", null);
-        TOPCO.setFormValue(formId, "tempcard", null);
+        TOPCO.setFormValue(formId, "otherreasonno", null);
+        TOPCO.setFormValue(formId, "tempcardno", null);
     }
     //其他
     if (regreason.indexOf('203') > -1) {
     }
 
     TOPCO.setFormValue(formId, "isdelayed", isdelayed);
+    TOPCO.setFormValue(formId, "isstaff", $('#hidIsStaff').val());
+    TOPCO.setFormValue(formId, "isHRFinish", $('#hidIsHRFinish').val());
 }
 function includeHighChange(val, e, target) {
     var cocode = $('#hidCocode').val();
@@ -226,11 +251,11 @@ function otherregreasonChange(val, e, target) {
     var otherregreason = $('#ddlOtherreasonno :selected').val();
     if (otherregreason == '1') {
         $('#txtTempcardno').show();
-        $('#txtTempcardno').val('');
+        $('#txtTempcardno input').val('');
     }
     if (otherregreason == '2') {
         $('#txtTempcardno').hide();
-        $('#txtTempcardno').val('0000');
+        $('#txtTempcardno input').val('0000');
     }
 }
 function regdateChange(val, e, target) {
@@ -317,6 +342,7 @@ function GetCurrentDate() {
     return `${year}-${month}-${day}`;
 }
 function timeToMinutes(time) {
+    if (time === undefined) return 0;
     const [hours, minutes] = time.split(":").map(Number);
     return hours * 60 + minutes;
 }
