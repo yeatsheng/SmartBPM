@@ -92,7 +92,15 @@ public class eForm002 : YZServiceHandler
             IsLeader = isLeaderMatch // 直接回傳 true 或 false
         };
     }
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form002Data>();
+        var result = new FRM002DestinationUser();
+        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
+        return result;
+    }
 
     //public object GetLeader(HttpContext context)
     //{

@@ -3,6 +3,14 @@ public class FRM002
     public string TaskID { get; set; }
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
+    public string ClassName { get; set; }
+    public string Unit { get; set; }
+    public string ClassTime { get; set; }
+    public string SClassDate { get; set; }
+    public string EClassDate { get; set; }
+    public string ClassAmt { get; set; }
+    public string ApplySubsidy { get; set; }
+
     public string ApprovedSubsidy { get; set; }
     public string AccumulatedSubsidy { get; set; }
     public string YearSubsidy { get; set; }

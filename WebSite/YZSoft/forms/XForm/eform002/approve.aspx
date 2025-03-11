@@ -622,6 +622,13 @@
                 debugger;
                 var cocodeVal = $("#hidCocode").val();
                 var bpStation = $("#hidBpStation").val();
+                return FinishHandle(TOPCO.tempData);
+
+                if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH歸檔資料寫入Edureport 
+                    //sendHR(data);
+                    return FinishHandle(TOPCO.tempData);
+                }
+
                 //alert(confirm(validateMsg['confirm1']));
                 //alert(validateMsg['confirm1']);
                 if (bpStation === 'FINISH') {

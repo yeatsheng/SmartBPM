@@ -9,4 +9,5 @@ public class FRM002DestinationUser
     public string DestinationUserD { get; set; }
     public string DestinationUserH { get; set; }
     public string DestinationUserC { get; set; }
+    public string DestinationFinish { get; set; }
 }

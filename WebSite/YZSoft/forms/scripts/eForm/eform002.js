@@ -832,6 +832,14 @@ function getWorkingAgeBeginDate(ApplyEmpNo) {
 
     return workingAgeBeginDate;
 }
+function FinishHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm002.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
 
 //function getWorkingAgeBeginDate(ApplyEmpNo) {
 //    debugger;
