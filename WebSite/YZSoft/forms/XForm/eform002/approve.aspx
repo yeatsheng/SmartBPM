@@ -29,6 +29,7 @@
         var formData = GetFormData<Form002Data>();
         var cocodeVal = formData.FRM002.CoCode;
         hidCocode.Value = cocodeVal;
+        uceFormApply.HasUnderstand = true;
 
 
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
@@ -439,9 +440,9 @@
                     </div>
 
                     <div class="mt-4">
-                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
-                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
+                    <uc3:ucSelectCoSign id="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
+                    <uc3:uceFormFileUpload id="uceFormFileUpload" runat="server" ReadOnly="true"></uc3:uceFormFileUpload>
+                    <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server" ReadOnly="true"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
 

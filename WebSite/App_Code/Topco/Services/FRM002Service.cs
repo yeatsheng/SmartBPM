@@ -169,10 +169,8 @@ public class FRM002Service
     /// <returns></returns>
     public string GetAllUsersInStationB(Form002Data formData)
     {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN);
-
+        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
         if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-
         return nextUser;
     }
 
@@ -326,9 +324,9 @@ public class FRM002Service
     public string GetAllUsersInStationC(Form002Data formData)
     {
         var bpChainId = "";
-        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "GroupChairman"); // 集董
-        var ceo = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "CEO"); // 執行長
-        var chairman = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "Chairman"); // 董事長
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); // 集董
+        var ceo = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "CEO"); // 執行長
+        var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); // 董事長
         var supers0NO6 = "00006";
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var nextUsers = "";
@@ -401,8 +399,31 @@ public class FRM002Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         //申請人職等低於 6，且直屬主管非 集團董事長，當簽核流程到達集團董事長時，自動跳過該關卡
 
-        var ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
-        var val33 = CheckSupervisorGCTest(formData, ApplyEmpNo);
+        var applyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var checkGroupChairman = CheckSupervisorGCTest(formData, applyEmpNo); // 回傳 true 代表直屬主管有集團董事長
+
+        int gradeValue;
+        var dclass = formData.APP_EFORM_COMMON.Dclass;
+
+        if (int.TryParse(dclass, out gradeValue))
+        {
+            // 如果申請人職等低於 6 且直屬主管非集團董事長，則從 nextUsers 刪除 groupChairman
+            if (gradeValue < 6 && !checkGroupChairman)
+            {
+                var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+
+                // 移除 groupChairman
+                if (userList.Contains(groupChairman))
+                {
+                    userList.Remove(groupChairman);
+                }
+
+                // 重新組合成字串
+                nextUsers = string.Join(";", userList);
+            }
+        }
+
+
 
         if (cocodeVal == "J10")
         {
