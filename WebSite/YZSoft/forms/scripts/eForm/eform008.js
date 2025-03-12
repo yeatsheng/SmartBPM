@@ -2,17 +2,22 @@
     TOPCO.tempData = data;
 
     setValue();
-    if (!validation(data)) return false;
+    if (!validation(data)) return false;    
 
     var warningMsg = '';
     if (data.FormData.FRM008.isdelayed == "Y") {
         var openday = $('#hidOpenday').val();
-        warningMsg += validateMsg["delayWarning"].replace('{0}', openday) + '\r\n';;
+        warningMsg += validateMsg["delayWarning"].replace('{0}', openday) + '\r\n';
     }
     var currentDate = new Date();
     var regdate = new Date(data.regdates);
     if (currentDate.getDate() > 10 && currentDate.getMonth() - regdate.getMonth() > 0) {
-        warningMsg += validateMsg["regRemind"] + '\r\n';;
+        warningMsg += validateMsg["regRemind"] + '\r\n';
+    }
+
+    var reminderRegCountMsg = $('#hidReminderRegCount').val();
+    if (reminderRegCountMsg != '') {
+        waringMsg += reminderRegCountMsg + + '\r\n';
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
@@ -48,7 +53,7 @@ function validation(data) {
     var regdates = frm008.regdates.replace(/\//g, '-');
     var regdatee = frm008.regdatee.replace(/\//g, '-');
     if (regdates > regdatee) {
-        msg += validateMsg["regdateStarEnd"] + '\r\n';;
+        msg += validateMsg["regdateStarEnd"] + '\r\n';
     }
     //2. 檢核補登期間是否介於申請日期往前和往後的1個月內
     var currentDate = GetCurrentDate();
@@ -58,19 +63,19 @@ function validation(data) {
     if (regdates != '' && regdatee != '') {
         if ((regdates < lastMonthFirstDay || regdates > nextMonthLastDay)
             || (regdatee < lastMonthFirstDay || regdatee > nextMonthLastDay)) {
-            msg += validateMsg["regdateOverdue"] + '\r\n';;
+            msg += validateMsg["regdateOverdue"] + '\r\n';
         }
     }
     //3. 檢核資料是否重覆(API)
     if (validResult.DuplicateFormIDs != "") {
-        msg += validateMsg["regdateDuplicate"].replace('{0}', DuplicateFormIDs) + '\r\n';;
+        msg += validateMsg["regdateDuplicate"].replace('{0}', DuplicateFormIDs) + '\r\n';
     }
 
     //逾期補登檢核: 逾期補登日期限制須在次月15日(含)前完成提出出勤補登申請
     var currentDate = new Date();
     var regdate = new Date(data.regdates);
     if (currentDate.getDate() > 15 && currentDate.getMonth() - regdate.getMonth() > 0) {
-        msg += validateMsg["applydateOverdue"] + '\r\n';;
+        msg += validateMsg["applydateOverdue"] + '\r\n';
     }
 
     //補登時間檢核
@@ -78,20 +83,20 @@ function validation(data) {
     var secWorktimee = timeToMinutes(frm008.worktimee);
     if (secWorktimes > 0 && secWorktimee > 0) {
         if (secWorktimes > secWorktimee) {
-            msg += validateMsg["worktimeStartEnd"] + '\r\n';;
+            msg += validateMsg["worktimeStartEnd"] + '\r\n';
         }
     }
     var secResttimes = timeToMinutes(frm008.resttimes);
     var secResttimee = timeToMinutes(frm008.resttimee);
     if (secResttimes > 0 && secResttimee > 0) {
         if (secResttimes > secResttimee) {
-            msg += validateMsg["resttimeStartEnd"] + '\r\n';;
+            msg += validateMsg["resttimeStartEnd"] + '\r\n';
         }
     }
     //若補登多天, 且包含假日, 且勾選休息開始或休息結束(API)
     var includeHoliday = validResult.IncludeHoliday == "Y" ? true : false;
     if (includeHoliday) {
-        msg += validateMsg["holidayRegOnlyOne"] + '\r\n';;
+        msg += validateMsg["holidayRegOnlyOne"] + '\r\n';
     }
     var reasonlist = frm008.reasonlist;
     if (reasonlist == '') {
@@ -115,7 +120,7 @@ function validation(data) {
             msg += '請選擇證明同仁！';
         }
         if (applicant == attester) {
-            msg += validateMsg["applyEqualAttester"] + '\r\n';;
+            msg += validateMsg["applyEqualAttester"] + '\r\n';
         }
     }
     //其他
@@ -133,13 +138,29 @@ function validation(data) {
         if (otherregreason == '2') {
             var fileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
             if (fileCount == 0) {
-                msg += validateMsg["attachFiles"] + '\r\n';;
+                msg += validateMsg["attachFiles"] + '\r\n';
             }
         }
     }
     //判斷考勤資料是否能送審
     if (validResult.MonthClosed != "Y") {
         msg += validateMsg["monthClosed"];
+    }
+    //補登原因為忘刷卡每月次數檢核
+    if (validResult.RegCountCheck_Month != "Y") {
+        if (validResult.RegCountCheck_Month == "T") {
+            $('#hidReminderRegCount').val(validateMsg["regCountCheck_T"]) + '\r\n';
+        }
+        if (validResult.RegCountCheck_Month == "Z") {
+            $('#hidReminderRegCount').val(validateMsg["regCountCheck_Z"]) + '\r\n';
+        }
+        if (validResult.RegCountCheck_Month == "N") {
+            msg += validateMsg["regCountCheck"] + '\r\n';
+        }
+    }
+    //補登原因為忘刷卡每年次數檢核
+    if (validResult.RegCountCheck_Year != "Y") {
+        msg += validateMsg["regCountCheck_Year"] + '\r\n';
     }
 
     //專案資訊

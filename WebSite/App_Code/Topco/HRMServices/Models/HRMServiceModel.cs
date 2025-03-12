@@ -169,4 +169,8 @@ namespace HRMWebServiceModel
     {
         public string pEmpCode { get; set; }
     }
+    public class HasAttendanceFullSalaryInput
+    {
+        public string pEmpCode { get; set; }
+    }
 }

@@ -38,14 +38,6 @@
 
         cpRegdates.XDataBind = cpRegdates.GetBPMBindingString(masterTable, colName: "regdates");
         cpRegdatee.XDataBind = cpRegdatee.GetBPMBindingString(masterTable, colName: "regdatee");
-        //hidWorktimes.XDataBind = hidWorktimes.GetBPMBindingString(masterTable, colName: "worktimes");
-        //hidWorktimee.XDataBind = hidWorktimee.GetBPMBindingString(masterTable, colName: "worktimee");
-        //hidResttimes.XDataBind = hidResttimes.GetBPMBindingString(masterTable, colName: "resttimes");
-        //hidResttimee.XDataBind = hidResttimee.GetBPMBindingString(masterTable, colName: "resttimee");
-        //hidSM.XDataBind = hidSM.GetBPMBindingString(masterTable, colName: "smempno");
-        //hidSMName.XDataBind = hidSMName.GetBPMBindingString(masterTable, colName: "smempname");
-        //hidPM.XDataBind = hidPM.GetBPMBindingString(masterTable, colName: "pmempno");
-        //hidPMName.XDataBind = hidPMName.GetBPMBindingString(masterTable, colName: "pmempname");
 
         ccAttester.XDataBindValue = ccAttester.GetBPMBindingString(masterTable, colName: "attesterno");
         ccAttester.XDataBindText = ccAttester.GetBPMBindingString(masterTable, colName: "attestername");
@@ -64,7 +56,6 @@
     }
     private void PageInit(FRM008Service srv)
     {
-        HRMWebService hrmSrv = new HRMWebService();
         var fixedCocode = LoginUser.CoCode.Length == 1 ? LoginUser.CoCode + "XX" : LoginUser.CoCode;
 
         //員工
@@ -73,7 +64,7 @@
         ccEmpList.DataBind();
 
         //補登原因
-        var attendReasons = hrmSrv.GetAttendanceReasons(fixedCocode);
+        var attendReasons = srv.GetAttendanceReasons(fixedCocode);
         ddlRegreason.DataSource = attendReasons;
         ddlRegreason.DataBind();
 
@@ -215,7 +206,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-3 row">
-                                <div class="col-4 Title">上班</div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "上班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -223,7 +214,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title">休息開始</div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "休息開始")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -231,7 +222,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title">休息結束</div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "休息結束")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -239,7 +230,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row">
-                                <div class="col-4 Title">下班</div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "下班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -344,10 +335,7 @@
                 <input type="hidden" id="hidIsStaff" runat="server">
                 <input type="hidden" id="hidIsHRFinish" runat="server">
                 <input type="hidden" id="hidIsRequireProject" runat="server">
-                <input type="hidden" id="hidSM" runat="server">
-                <input type="hidden" id="hidSMName" runat="server">
-                <input type="hidden" id="hidPM" runat="server">
-                <input type="hidden" id="hidPMName" runat="server">
+                <input type="hidden" id="hidReminderRegCount" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -408,6 +396,10 @@
             applyEqualAttester: '<%= PageLangs.Get("eform008_validate_", "證明同仁不能為自己。")%>',
             attachFiles: '<%= PageLangs.Get("eform008_validate_", "請於原因說明詳述異常狀況並檢附異常畫面")%>',
             monthClosed: '<%= PageLangs.Get("eform008_validate_", "考勤期間已關帳, 不可送審!")%>',
+            regCountCheck_T: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時共計四小時，依次類推")%>',
+            regCountCheck_Z: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假一小時，依次類推")%>',
+            regCountCheck: '<%= PageLangs.Get("eform008_validate_", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
+            regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
         };
     </script>
 </body>

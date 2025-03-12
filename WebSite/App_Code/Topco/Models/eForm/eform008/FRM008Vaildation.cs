@@ -8,4 +8,6 @@ public class FRM008Vaildation
     public string IsSales { get; set; }
     public string IncludeHoliday { get; set; }
     public string MonthClosed { get; set; }
+    public string RegCountCheck_Month { get; set; }
+    public string RegCountCheck_Year { get; set; }
 }

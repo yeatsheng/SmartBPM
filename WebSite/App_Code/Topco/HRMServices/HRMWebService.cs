@@ -315,9 +315,23 @@ public class HRMWebService
 
         return null;
     }
-    public bool GetAttendanceReasonCount(List<GetAttendanceReasonCountInput> inputData, out string jsonResult)
+    public string GetAttendanceReasonCount(string reasonCdoe, string empno, string regStartYear, string regStartMonth)
     {
-        return CallHRMWebService("GetAttendanceReasonCount", inputData, out jsonResult);
+        var jsonString = string.Empty;
+        var inputData = new List<GetAttendanceReasonCountInput> { new GetAttendanceReasonCountInput { pReasonCode = reasonCdoe, pEmpCode = empno, pRegStartYear = regStartYear, pRegStartMonth = regStartMonth } };
+        if (CallHRMWebService("GetAttendanceReasonCount", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                if (output.String[0].ToString() == "Y")
+                {
+                    return output.String[1].ToString();
+                }
+            }
+        }
+
+        return "0";
     }
     public GetEmployeeDataData GetEmployeeData(string empno)
     {
@@ -358,7 +372,7 @@ public class HRMWebService
     public string IsStaff(string empno)
     {
         var jsonString = string.Empty;
-        var inputData = new List<IsStaffInput> { new IsStaffInput { pEmpCode = empno} };
+        var inputData = new List<IsStaffInput> { new IsStaffInput { pEmpCode = empno } };
         if (CallHRMWebService("IsStaff", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
@@ -411,6 +425,21 @@ public class HRMWebService
     {
         var jsonString = string.Empty;
         var inputData = new List<UpdateAttendanceCardInput> { new UpdateAttendanceCardInput { pStateId = stateId, pApproveResultId = approveResultId, pDocNo = forminstId } };
+        if (CallHRMWebService("UpdateAttendanceCard_4", inputData, out jsonString))
+        {
+            var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
+            foreach (var output in outputs)
+            {
+                return output.String[0].ToString();
+            }
+        }
+
+        return "N";
+    }
+    public string HasAttendanceFullSalary(string empno)
+    {
+        var jsonString = string.Empty;
+        var inputData = new List<HasAttendanceFullSalaryInput> { new HasAttendanceFullSalaryInput { pEmpCode = empno } };
         if (CallHRMWebService("UpdateAttendanceCard_4", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);

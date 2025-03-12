@@ -228,6 +228,10 @@ public class FRM008Service
         var emplst = _hrmSrv.GetCoWorkList(empno);
         return ConvertToDataTable(emplst);
     }
+    public IEnumerable<GetAttendanceReasonsData> GetAttendanceReasons(string cocode)
+    {
+        return _hrmSrv.GetAttendanceReasons(cocode);
+    }
     public DataTable GetAttesterList(string cocode, string includeHigh)
     {
         cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
@@ -366,6 +370,14 @@ public class FRM008Service
     public bool CheckIsStaff(string empno)
     {
         return _hrmSrv.IsStaff(empno) == "幕僚人員";
+    }
+    public string GetMonthRegCount(string reasoncode, string empno, string year, string month)
+    {
+        return _hrmSrv.GetAttendanceReasonCount(reasoncode, empno, year, month);
+    }
+    public bool IsScheduler(string empno)
+    {
+        return _hrmSrv.HasAttendanceFullSalary(empno) == "Y";
     }
     public DataTable GetEFProjects(string empno)
     {

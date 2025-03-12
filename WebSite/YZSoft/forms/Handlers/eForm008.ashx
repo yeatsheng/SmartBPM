@@ -148,16 +148,18 @@ public class eForm008 : YZServiceHandler
             IncludeHoliday = "N",
             IsSales = "N"
         };
+        var cocode = formData.FRM008.CoCode;
         var empno = formData.FRM008.empno;
         var regdates = formData.FRM008.regdates;
         var regdatee = formData.FRM008.regdatee;
+        var regreason = formData.FRM008.regreason;
 
         //檢查補登日期是否重覆
         result.DuplicateFormIDs = "";
         var formids = new List<string>();
         if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
         {
-            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimes), "1"));                
+            formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.worktimes), string.Format("{0} {1}:00", regdatee, formData.FRM008.worktimes), "1"));
         }
         if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
         {
@@ -180,6 +182,49 @@ public class eForm008 : YZServiceHandler
 
         //判斷考勤資料是否能送審
         result.MonthClosed = _frmSrv.CheckATMonthClosed(formData.FRM008.empno, formData.FRM008.regdates, formData.FRM008.regdatee);
+
+        if (regreason.IndexOf("1002") > -1)
+        {
+            //補登原因為忘刷卡每月次數檢核
+            var splitRegdates = formData.FRM008.regdates.Split('/');
+            var regCount = Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
+            if (cocode.StartsWith("T"))
+            {
+                if (regCount >= 2)
+                {
+                    result.RegCountCheck_Month = "T";
+                }
+            }
+            else if (cocode.StartsWith("Z"))
+            {
+                if (regCount >= 2)
+                {
+                    result.RegCountCheck_Month = "Z";
+                }
+            }
+            if (!new List<string> { "Z", "T" }.Contains(formData.FRM008.CoCode.Substring(0, 1)))
+            {
+                if (_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
+                {
+                    result.RegCountCheck_Month = "N";
+                }
+            }
+
+            //補登原因為忘刷卡每年次數檢核
+            if (_frmSrv.IsScheduler(formData.FRM008.empno))
+            {
+                var regcount_year = (decimal)0;
+                for (int i = 1; i <= 12; i++)
+                {
+                    regcount_year += Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
+                }
+                if (regcount_year >= 10)
+                {
+                    result.RegCountCheck_Year = "N";
+                }
+            }
+        }
+
 
         return result;
     }
