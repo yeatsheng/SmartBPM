@@ -259,6 +259,9 @@ public class FRM010Service
                 {
 
                 }
+                else if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3") {
+                    //文件性質選擇「銀行往來-財會人員專用」=> 移除加入公司董事長
+                }
                 else
                 {
                     appendUserId += originalChairman + ";";
