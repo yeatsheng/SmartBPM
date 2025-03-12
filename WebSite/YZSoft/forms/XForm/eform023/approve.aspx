@@ -45,8 +45,8 @@
 
         lblOldSealTypeName.XDataBind = lblOldSealTypeName.GetBPMBindingString(masterTable);
         //hidOldSealUsage.XDataBind = hidOldSealUsage.GetBPMBindingString(masterTable);
-
-
+        hidOldKeeper.XDataBind = hidOldKeeper.GetBPMBindingString(masterTable);
+        hidOldKeeperID.XDataBind = hidOldKeeperID.GetBPMBindingString(masterTable);
 
         uctDescription.XDataBind = uctDescription.GetBPMBindingString(masterTable);
         uctApplyReason.XDataBind = uctApplyReason.GetBPMBindingString(masterTable);
@@ -163,7 +163,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250113001"></script>
+    <script src="../../scripts/eForm/eform023.js?20250113003"></script>
 
     <style>
     .not00777 .SubTitle {
@@ -335,6 +335,7 @@
                             <aspxform:XLabel ID="lblRedOldKeepUser_Ex" runat="server"></aspxform:XLabel> 
                         </div> <%--OldKeeperName--%>
                             <aspxform:XTextBox ID="hidOldKeeper" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidOldKeeperID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </div>
                         <div class="row TBborder">
                         <div class="col-2 Title bg-gray"><%=PageLangs.Get("eform023_txtK05", "原盤點人")%></div>
@@ -501,6 +502,7 @@
                 <aspxform:XLabel ID="hidApplySeal" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidmultiCustodians" runat="server" style="display: none;"></aspxform:XLabel>
                 <aspxform:XLabel ID="hidisControl" runat="server" style="display: none;"></aspxform:XLabel>
+
             </div>
             <div>
             </div>
