@@ -48,13 +48,16 @@
         var cocode = formData.FRM008.CoCode;
         var fixedCocode = formData.APP_EFORM_COMMON.Cocode.Length == 1 ? formData.APP_EFORM_COMMON.Cocode + "XX" : formData.APP_EFORM_COMMON.Cocode;
 
-        hidCocode.Value = formData.APP_EFORM_COMMON.Cocode;
-        hidIsAgent.Value = formData.FRM008.empno == formData.APP_EFORM_COMMON.ApplyEmpNo ? "N" : "Y";
-        hidIsDelayed.Value = formData.FRM008.isdelayed;
+        divIsAgent.Visible = formData.FRM008.empno != formData.APP_EFORM_COMMON.ApplyEmpNo;
+        divIsDelayed.Visible = formData.FRM008.isdelayed == "Y";
 
         var regdate = formData.FRM008.regreason.IndexOf("201") > -1 ? string.Format("{0} {1} {2}", formData.FRM008.regdates, PageLangs.Get("eform008_", "至"), formData.FRM008.regdatee) : formData.FRM008.regdates;
         lblRegdate.Text = regdate;
         lblIsCrossday.Text = formData.FRM008.iscrossday == "1" ? PageLangs.Get("eform008_", "跨天班或休息日加班") : "";
+
+        var regreason = formData.FRM008.regreason;
+        divObject.Visible = regreason.IndexOf("201") > -1;
+        divTempcard.Visible = regreason.IndexOf("203") > -1;
 
         var regtime = string.Empty;
         if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
@@ -87,6 +90,9 @@
             }
         }
         lblRegCount.Text = string.Join(", ", monthRegCount);
+        
+        var project = formData.FRM008.projno;
+        divProject.Visible = !string.IsNullOrEmpty(formData.FRM008.projno);
 
     }
 </script>
@@ -127,7 +133,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblEmpname" runat="server"></aspxform:XLabel>
-                            <div class="divIsAgent">
+                            <div runat="server" id="divIsAgent">
                                 <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("eform008_", "【代填】")%></p>
                             </div>
                         </div>
@@ -139,7 +145,7 @@
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblRegdate" runat="server"></aspxform:XLabel>
                             <aspxform:XLabel ID="lblIsCrossday" runat="server"></aspxform:XLabel>
-                            <div class="divIsDelayed">
+                            <div runat="server" id="divIsDelayed">
                                 <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("eform008_", "【逾期補登】(需簽核至總經理層級)")%></p>
                             </div>
                         </div>
@@ -159,15 +165,17 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblRegreason" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2 Title bg-gray divTempcard">
-                            <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
-                        </div>
-                        <div class="col-4 ContentB divTempcard">
-                            <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblTempcardno" runat="server"></aspxform:XLabel>
+                        <div id="divTempcard" runat="server">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblTempcardno" runat="server"></aspxform:XLabel>
+                            </div>
                         </div>
                     </div>
-                    <div class="row TBborder divObject">
+                    <div runat="server" id="divObject" class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform008_", "公務洽辦對象")%>
                         </div>
@@ -191,27 +199,29 @@
                             <aspxform:XLabel ID="lblReasonlist" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
-                    <div class="row TBborder divProject">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform008_", "專案資訊")%>
+                    <div runat="server" id="divProject">
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform008_", "專案資訊")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                                <aspxform:XLabel ID="lblProj" runat="server"></aspxform:XLabel>
+                                <aspxform:XLabel ID="lblProjname" runat="server"></aspxform:XLabel>
+                            </div>
                         </div>
-                        <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblProj" runat="server"></aspxform:XLabel>
-                            <aspxform:XLabel ID="lblProjname" runat="server"></aspxform:XLabel>
-                        </div>
-                    </div>
-                    <div class="row TBborder divProject">
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform008_", "工地主任(SM)")%>
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblSM" runat="server"></aspxform:XLabel>
-                        </div>
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("eform008_", "專案經理(SM)")%>
-                        </div>
-                        <div class="col-4 ContentB">
-                            <aspxform:XLabel ID="lblPM" runat="server"></aspxform:XLabel>
+                        <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform008_", "工地主任(SM)")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblSM" runat="server"></aspxform:XLabel>
+                            </div>
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("eform008_", "專案經理(SM)")%>
+                            </div>
+                            <div class="col-4 ContentB">
+                                <aspxform:XLabel ID="lblPM" runat="server"></aspxform:XLabel>
+                            </div>
                         </div>
                     </div>
                     <div class="rule" id="divRule_T">
@@ -257,11 +267,6 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
-                <input type="hidden" id="hidCocode" runat="server">
-                <input type="hidden" id="hidIsAgent" runat="server">
-                <input type="hidden" id="hidIsDelayed" runat="server">
-                <input type="hidden" id="hidRegReason" runat="server">
-                <input type="hidden" id="hidProject" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -275,42 +280,6 @@
             }
 
             TOPCO.FnsReady.push(function () {
-                var cocode = $('#hidCocode').val();
-                $('.rule').hide();
-
-                var isAgent = $('#hidIsAgent').val();
-                if (isAgent != "Y") {
-                    $('.divIsAgent').hide();
-                }
-
-                var isDelayed = $('#hidIsDelayed').val();
-                if (isDelayed != "Y") {
-                    $('.divIsDelayed').hide();
-                }
-
-                var regReason = $('#hidRegReason').val();
-                if (regReason.indexOf('201') < 0) {
-                    $('.divObject').hide();
-                }
-                if (regReason.indexOf('203') < 0) {
-                    $('.divTempcard').hide();
-                }
-
-                var project = $('#hidProject').val();
-                if (project == '') {
-                    $('.divProject').hide();
-                }
-
-                if (cocode == 'T') {
-                    $('#divRule_T').show();
-                }
-                else if (cocode == 'Z') {
-                    $('#divRule_Z').show();
-                }
-                else {
-                    $('#divRule').show();
-                }
-
             });
         </script>
     </form>
