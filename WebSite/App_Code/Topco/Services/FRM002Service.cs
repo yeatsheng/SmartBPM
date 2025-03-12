@@ -326,6 +326,9 @@ public class FRM002Service
     public string GetAllUsersInStationC(Form002Data formData)
     {
         var bpChainId = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "GroupChairman"); // 集董
+        var ceo = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "CEO"); // 執行長
+        var chairman = _procSrv.GetBPRoleUser(formData.FRM002.CoCode, "Chairman"); // 董事長
         var supers0NO6 = "00006";
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
         var nextUsers = "";
@@ -396,12 +399,31 @@ public class FRM002Service
 
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        //申請人職等低於 6，且直屬主管非 集團董事長，當簽核流程到達集團董事長時，自動跳過該關卡
 
-        //// 如果nextUsers包含gotoCList中的任何一個使用者，則將這些使用者從nextUsers中移除
-        //if (gotoEList.Any(x => nextUsers.Contains(x)))
-        //{
-        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
-        //}
+        var ApplyEmpNo = formData.APP_EFORM_COMMON.ApplyEmpNo;
+        var val33 = CheckSupervisorGCTest(formData, ApplyEmpNo);
+
+        if (cocodeVal == "J10")
+        {
+            // 轉成列表進行操作
+            var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            // 如果不存在 groupChairman，則加入
+            if (!userList.Contains(groupChairman) && !string.IsNullOrEmpty(groupChairman))
+            {
+                userList.Add(groupChairman);
+            }
+            // 如果存在 chairman，則移除
+            if (userList.Contains(chairman) && !string.IsNullOrEmpty(chairman))
+            {
+                userList.Remove(chairman);
+            }
+            // 排序列表，將 groupChairman 放在最後
+            userList.Remove(groupChairman); // 確保不重複
+            userList.Add(groupChairman);
+            // 重新組合為字串
+            nextUsers = string.Join(";", userList);
+        }
 
         return nextUsers;
     }
@@ -510,7 +532,26 @@ public class FRM002Service
     /// </summary>
     /// <param name="formData"></param>
     /// <returns></returns> 
-    public bool CheckSupervisorGC(Form014Data formData, UserInfoModel loginUser)
+    public bool CheckSupervisorGC(Form002Data formData, UserInfoModel loginUser)
+    {
+        var result = true;
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        var bpChainId = "supers-0";
+        var foodchainuserleader = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        List<string> foodchainuserleaderlist = foodchainuserleader.Split(';').ToList();
+
+        if (foodchainuserleaderlist[0].Contains(groupChairman))
+        {
+            result = false;
+        }
+        return result;
+    }
+    /// <summary>
+    /// 檢查申請人直屬主管是否為集董
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public bool CheckSupervisorGCTest(Form002Data formData, string ApplyEmpNo)
     {
         var result = true;
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
@@ -525,6 +566,24 @@ public class FRM002Service
         return result;
     }
 
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <returns></returns> 
+    public string ReportToPreSigner(Form002Data formData, UserInfoModel loginUser)
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        //List<string> stationASigners = GetAllUsersInStationE(formData, loginUser).Split(';').ToList(); //高階主管簽核人員資料
+        List<string> stationASigners = GetAllUsersInStationC(formData).Split(';').ToList(); //高階主管簽核人員資料
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
 
     public string GetEmployType(string pEMPNO)
     {

@@ -85,7 +85,12 @@
         {
             uceFormApply.HasReportTo = false;
         }
-
+        //公司階層主管C中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
+        if (FormSetting.IsShowReportTo && bpStation.Equals("C") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
+        {
+            uceFormApply.HasReportTo = true;
+            hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+        }
 
         //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
         if (GetBPstation() == "C" && LoginUser.UserID.Equals(groupChairman))
