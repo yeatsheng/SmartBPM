@@ -102,12 +102,12 @@ public class eForm023 : YZServiceHandler
 
         var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
 
-        if (queryDesc == "其他")
-        {
-            dt = dt.AsEnumerable()
-                   .Where(row => row["keepuser"] != DBNull.Value)
-                   .CopyToDataTable();
-        }
+        //if (queryDesc == "其他")
+        //{
+        //    dt = dt.AsEnumerable()
+        //           .Where(row => row["keepuser"] != DBNull.Value)
+        //           .CopyToDataTable();
+        //}
 
 
         // 將 DataTable 存入 Session，便於後續操作
