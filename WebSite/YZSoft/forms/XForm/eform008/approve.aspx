@@ -103,6 +103,13 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
     <script src="../../scripts/eForm/eform008.js"></script>
+    <style type="text/css">
+        .rule {
+            display: none;
+            margin-top: 1rem;
+            color: red;
+        }
+    </style>
 </head>
 <body>
     <form runat="server">
