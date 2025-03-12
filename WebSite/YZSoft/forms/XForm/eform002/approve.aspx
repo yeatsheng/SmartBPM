@@ -51,6 +51,7 @@
         lblAccumulatedSubsidy.XDataBind = lblAccumulatedSubsidy.GetBPMBindingString(masterTable);
         hidClassTypeDesc.XDataBind = hidClassTypeDesc.GetBPMBindingString(masterTable);
         rblClassType.XDataBind = rblClassType.GetBPMBindingString(masterTable);
+        txtClassTypeOtherDesc.XDataBind = txtClassTypeOtherDesc.GetBPMBindingString(masterTable);
         txtCreditsEarned.XDataBind = txtCreditsEarned.GetBPMBindingString(masterTable);
         uctLearningGoals.XDataBind = uctLearningGoals.GetBPMBindingString(masterTable);
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
@@ -160,9 +161,14 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113071"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113073"></script>
 
     <style>
+        .TypeStyle { 
+    margin-left: 528px;
+    margin-top: 5px;
+}
+
     .not00777 .SubTitle {
         display: flex;
         align-items: center;
@@ -374,7 +380,9 @@
                                 <asp:ListItem Value="4" id="rblClassType_4" type="radio" name="ClassTypeOptions" Text="專案培訓" ></asp:ListItem>
                                 <asp:ListItem Value="5" id="rblClassType_5" type="radio" name="ClassTypeOptions" Text="其他" ></asp:ListItem>
 
-                            </aspxform:XRadioButtonList>
+                            </aspxform:XRadioButtonList> 
+                <aspxform:XTextBox ID="txtClassTypeOtherDesc" runat="server" CssClass="TypeStyle position-absolute top-0 start-0"  BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+
                         </div>
                     </div>
 
@@ -628,7 +636,7 @@
                 debugger;
                 var cocodeVal = $("#hidCocode").val();
                 var bpStation = $("#hidBpStation").val();
-                return FinishHandle(TOPCO.tempData);
+                //return FinishHandle(TOPCO.tempData);
 
                 if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH歸檔資料寫入Edureport 
                     //sendHR(data);
@@ -667,6 +675,7 @@
             //必填欄位
             validateMsg = {
                 rblClassTypeValue: "<%= PageLangs.Get("eform002_rblClassTypeValue","訓練類別必填！") %>",
+                OtherDescValue: "<%= PageLangs.Get("eform002_OtherDescValue","其他必填！") %>",
                 txtApprovedSubsidyValue: "<%= PageLangs.Get("eform002_ApprovedSubsidyValue","核定補助金額必填！") %>",
                 commentValue: "<%= PageLangs.Get("eform002_commentValue","目前簽核者為申請人的直屬主管意見欄位必填！") %>",
                 confirm1: "<%= PageLangs.Get("eform002_confirm1","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>",

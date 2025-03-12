@@ -343,6 +343,13 @@ function ValidationApprove(data) {
             msg += validateMsg['rblClassTypeValue'] + '\n';
             result = false;
         }
+
+        if (frm002['ClassType'] === '5') {
+            if (frm002['txtClassTypeOtherDesc'] === '') {
+                msg += validateMsg['OtherDescValue'] + '\n';
+                result = false;
+            }
+        }
     }
     //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
     if (bpStation === 'D') { //教育訓練主管(D)關卡自己填
@@ -463,6 +470,15 @@ function AreaNameValueChange(val, e, target) {
 }
 function ClassTypeDescValueChange(val, e, target) {//訓練類別
     debugger;
+
+    if (val == "5") {
+        
+        $('#txtClassTypeOtherDesc input').attr('disabled', false);
+    }
+    else {
+        $('#txtClassTypeOtherDesc input').attr('disabled', true);
+        $('#txtClassTypeOtherDesc input').val('');
+    }
 
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
