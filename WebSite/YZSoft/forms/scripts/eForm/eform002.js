@@ -243,6 +243,8 @@ function approveDoTransaction(data) {//簽核加上
 
 
 function validation(data) {
+
+    debugger;
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
@@ -264,10 +266,10 @@ function validation(data) {
             msg += (validateMsg['NoAreaValue'] + '\n');
             result = false;
         } 
-        if (frm002['SClassDate'] == '' || frm002['EClassDate'] == '') {
-            msg += (validateMsg['NoClassDateValue'] + '\n');
-            result = false;
-        }
+        //if (frm002['SClassDate'] == '' || frm002['EClassDate'] == '') {
+        //    msg += (validateMsg['NoClassDateValue'] + '\n');
+        //    result = false;
+        //}
         if (frm002['ClassTime'] == '' || frm002['ClassTime'] == '0') { //「上課總時數」為 0 時，禁止送單
             msg += (validateMsg['NoClassTimeValue'] + '\n');
             result = false;
@@ -285,23 +287,64 @@ function validation(data) {
             result = false;
         }
 
-        var startDateInput = frm002['SClassDate']; // 開始日期
-        var endDateInput = frm002['EClassDate']; // 結束日期
-        if (startDateInput && endDateInput) {
-            // 轉換日期格式，把 "/" 變成 "-"
-            var standardizedStartDate = startDateInput.replace(/\//g, "-");
-            var standardizedEndDate = endDateInput.replace(/\//g, "-");
-
-            // 轉換為 Date 物件
-            var startDate = new Date(standardizedStartDate);
-            var endDate = new Date(standardizedEndDate);
-
-            // 檢查開始日期是否晚於結束日期
-            if (startDate > endDate) {
-                msg += (validateMsg['alertStartEndDate'] + '\n'); // 錯誤訊息
-                result = false;
+        if (frm002['SClassDate'] == '' || frm002['SClassDate'].trim().length == 0 || frm002['EClassDate'] == '' || frm002['EClassDate'].trim().length == 0) {
+            msg += validateMsg['NoClassDateValue'] + '\n';
+            ClassDateTitle.addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        var SClassDate = new Date(frm002['SClassDate']);
+        var EClassDate = new Date(frm002['EClassDate']);
+        SClassDate.setHours(0, 0, 0, 0);
+        EClassDate.setHours(0, 0, 0, 0);
+        if (Date.parse(frm002['SClassDate']).valueOf() > Date.parse(frm002['EClassDate']).valueOf()) {
+            msg += validateMsg['DateLateValue'] + '\n';
+            //ClassDateTitle.addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
+            msg += validateMsg['NoClassTimeValue'] + '\n';
+            //ClassTimeTitle.addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+        if (SClassDate.getTime() == EClassDate.getTime()) {//處理同一天不同時間的大小
+            let STimeArr = frm002['SClassTime'].split(':');
+            let ETimeArr = frm002['EClassTime'].split(':');
+            SClassDate.setHours(STimeArr[0], STimeArr[1], 0, 0);
+            EClassDate.setHours(ETimeArr[0], ETimeArr[1], 0, 0);
+            if (SClassDate.getTime() >= EClassDate.getTime()) {
+                msg += validateMsg['TimeLateValue'] + '\n';
+                //ClassTimeTitle.addClass('font-red');
+                if (msg != '') alert(msg);
+                return false;
             }
         }
+        if (frm002['ClassTime'] == '' || frm002['ClassTime'].trim().length == 0) {
+            msg += validateMsg['NoClassTimeNumberValue'] + '\n';
+            //ClassTimeNumberTitle.addClass('font-red');
+            if (msg != '') alert(msg);
+            return false;
+        }
+
+        //var startDateInput = frm002['SClassDate']; // 開始日期
+        //var endDateInput = frm002['EClassDate']; // 結束日期
+        //if (startDateInput && endDateInput) {
+        //    // 轉換日期格式，把 "/" 變成 "-"
+        //    var standardizedStartDate = startDateInput.replace(/\//g, "-");
+        //    var standardizedEndDate = endDateInput.replace(/\//g, "-");
+
+        //    // 轉換為 Date 物件
+        //    var startDate = new Date(standardizedStartDate);
+        //    var endDate = new Date(standardizedEndDate);
+
+        //    // 檢查開始日期是否晚於結束日期
+        //    if (startDate > endDate) {
+        //        msg += (validateMsg['DateLateValue'] + '\n'); // 錯誤訊息
+        //        result = false;
+        //    }
+        //}
 
 
 
@@ -571,8 +614,8 @@ function genBuisnessTripDate(val, stre, el) {
 }
 function ApplyShowUI() {
     debugger;
-    //var now = new Date();
-    //var Today = formatInputDate(now);
+    var now = new Date();
+    var Today = formatInputDate(now);
 
     //if ($("#hidArea input").val() == "1") {
     //    $("#rdoArea1").prop('checked', true);
@@ -581,12 +624,12 @@ function ApplyShowUI() {
     //    $("#rdoArea2").prop('checked', true);
     //}
 
-    //if ($("#dtpSClassDate input").val() == "") {
-    //    $("#dtpSClassDate input").val(Today);
-    //}
-    //if ($("#dtpEClassDate input").val() == "") {
-    //    $("#dtpEClassDate input").val(Today);
-    //}
+    if ($("#dtpSClassDate input").val() == "") {
+        $("#dtpSClassDate input").val(Today);
+    }
+    if ($("#dtpEClassDate input").val() == "") {
+        $("#dtpEClassDate input").val(Today);
+    }
 
     var SClassTime = agent.FormTablesByName.FRM002.Rows[0].SClassTime;
     if (typeof (SClassTime) != "undefined") {
@@ -620,10 +663,10 @@ function ApplyShowUI() {
             }
         }
     }
-    //var grid = agent.findGridFromTableName('', 'FRM130_D1');
+    //var grid = agent.findGridFromTableName('', 'frm002_D1');
     //var count = grid.Blocks.length;
     //if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
-    //    agent.findGridFromTableName('', 'FRM130_D1').clearBlocks();
+    //    agent.findGridFromTableName('', 'frm002_D1').clearBlocks();
     //    var Aaron = new Person({
     //        cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
     //        empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
@@ -655,9 +698,9 @@ function ApproveShowUI() {
     $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
     $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
-    //var d1length = agent.FormTablesByName.FRM130_D1.Rows.length;
+    //var d1length = agent.FormTablesByName.frm002_D1.Rows.length;
     //for (var i = 0; i < d1length; i++) {
-    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.FRM130.Rows[0].Subsidy).format('0,0');
+    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.frm002.Rows[0].Subsidy).format('0,0');
     //}
     //$("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
     //$("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
@@ -902,7 +945,12 @@ function isLessThanOneYear(workingAgeBeginDate, applyDate) {
     // 檢查時間差是否小於一年
     return timeDifference < oneYearInMillis;
 }
-
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
 //function isLessThanOneYear(beginDate, applyDate) {
 //    var begin = new Date(beginDate);
 //    var apply = new Date(applyDate);
