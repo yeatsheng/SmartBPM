@@ -29,7 +29,10 @@
         var formData = GetFormData<Form002Data>();
         var cocodeVal = formData.FRM002.CoCode;
         hidCocode.Value = cocodeVal;
-        uceFormApply.HasUnderstand = true;
+        if (bpStation == "G" || bpStation == "B") { 
+            uceFormApply.HasUnderstand = true;
+        }
+        
 
 
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
@@ -529,8 +532,8 @@
                     setQuitScriptText(applySubsidy);//離職扣款說明
 
 
-                //總費用為0：自動帶入「無申請費用。」 =>假設費用欄位使用[申請補助金額ApplySubsidy]
-				//總費用不為0：上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。
+                    //總費用為0：自動帶入「無申請費用。」 =>假設費用欄位使用[申請補助金額ApplySubsidy]
+                    //總費用不為0：上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。
                     //if (applySubsidy > 0) {
                     //    var areaVal = "上課截止日一年內離職，扣回輔助款100 %；三年內離職，扣回輔助款50 %。";
                     //    $('#txtQuitScript textarea').val(areaVal);
@@ -540,7 +543,7 @@
                     //    $('#txtQuitScript textarea').val(areaValz);
                     //}
 
-                    
+
                 }
                 else {
                     $('#rblClassType_1 input').attr('disabled', true);//禁用
@@ -548,15 +551,14 @@
                     $('#rblClassType_3 input').attr('disabled', true);//禁用
                     $('#rblClassType_4 input').attr('disabled', true);//禁用
                     $('#rblClassType_5 input').attr('disabled', true);//禁用
-                   //$('#' + rblClassType + ' input[type="radio"]').prop('disabled', true);
+                    //$('#' + rblClassType + ' input[type="radio"]').prop('disabled', true);
                     $('#txtQuitScript textarea').attr('disabled', true);//禁用
                     //$('#txtQuitScript textarea').attr('disabled', true).hide();
-
+                    
+                    $('#txtClassTypeOtherDesc input').attr('disabled', true);//禁用
                 }
-
                 if (bpStation === 'D') { //教育訓練主管
 
-                    
 
 
                 }
@@ -565,8 +567,8 @@
                 }
 
                 debugger;
-                	//H-人事階層主管
-                if (bpStation === 'H') {
+                	//H-人事階層主管自動帶入核定補助金額、教育訓練主管(D)
+                if (bpStation === 'H' || bpStation === 'D') {
 
                     var accumulatedSubsidyText = document.querySelector('#lblAccumulatedSubsidy .yz-xform-field-label').innerText;//累計補助金額
                     var accumulatedSubsidy = parseInt(accumulatedSubsidyText.replace(/,/g, ''), 10) || 0;

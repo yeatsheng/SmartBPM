@@ -24,6 +24,20 @@
         txtCreditsEarned.Text = "0";
         HRAssist3 = srv.HR_Assist3(LoginUser.CoCode);
 
+        if (!string.IsNullOrEmpty(did)) {//暫存
+            hfTempDataDid.Value = did;
+        }
+
+        if (!string.IsNullOrEmpty(tid))//退件
+        {
+            hfDataTid.Value = tid;
+            if (!string.IsNullOrEmpty(pid))
+            {
+                hfDataPid.Value = pid;
+            }
+            hidBpStation.Value = GetBPstation();
+        }
+
 
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
@@ -126,7 +140,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217058"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217062"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -439,10 +453,6 @@
                     <uc3:ucUsereFormHistory id="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                     <uc3:uceSignHistory id="uceSignHistory" runat="server"></uc3:uceSignHistory>
                     <uc3:uceFormComment id="uceFormComment" runat="server"></uc3:uceFormComment>
-
-                        
-                    
-
                     <uc3:ucFlowMetro id="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                     <uc3:uceFormApply id="uceFormApply" runat="server"></uc3:uceFormApply>
                     </div>
@@ -450,6 +460,15 @@
             </SECTION>
             <FOOTER>
             </FOOTER>
+            <div>
+                
+                <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server">
+            </div>
             <div>
             </div>
         </div>

@@ -276,7 +276,7 @@ public class FRM002Service
             var dept235Leader = GetLeader(cocodeVal, deptVal);
 
             receiverList.Add(dept235Leader);
-            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Assist"));
+            receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin"));
 
         }
 

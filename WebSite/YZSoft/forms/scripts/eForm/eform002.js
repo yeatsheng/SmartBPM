@@ -81,6 +81,7 @@ function applyDoTransaction(data) {
     debugger;
     
     var bpStation = $("#hidBpStation").val();
+    var did = $("#hfDataDid").val();
     //var cocode = $("#hidCocode").val();
     var cocodeval = YZSoft.LoginUser.CoCode;
     TimeUpdate(data);
@@ -138,7 +139,6 @@ function applyDoTransaction(data) {
 
     }
 
-    
 
 
 
@@ -215,7 +215,7 @@ function approveDoTransaction(data) {//簽核加上
 
 
     }
-    if (bpStation == 'H') { //教育訓練主管(D)
+    if (bpStation == 'D') { //教育訓練主管(D)
         //計算核定補助金額：「核定補助金額」=「申請補助金額」。
         //(「累計補助金額」+「申請補助金額」) 超過 「年度可用總金額」：「核定補助金額」= 「年度可用總金額」-「累計補助金額」
 
@@ -250,7 +250,10 @@ function validation(data) {
     var frm002 = data['FormData']['FRM002'];
 
     if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) { //退件
-        //var val66 = "111";
+        var val66 = "111";
+    }
+    else if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) { //草稿did
+        var val66 = "111";
     }
     else
     {
@@ -270,10 +273,10 @@ function validation(data) {
         //    msg += (validateMsg['NoClassDateValue'] + '\n');
         //    result = false;
         //}
-        if (frm002['ClassTime'] == '' || frm002['ClassTime'] == '0') { //「上課總時數」為 0 時，禁止送單
-            msg += (validateMsg['NoClassTimeValue'] + '\n');
-            result = false;
-        } 
+        //if (frm002['ClassTime'] == '' || frm002['ClassTime'] == '0') { //「上課總時數」為 0 時，禁止送單
+        //    msg += (validateMsg['NoClassTimeValue'] + '\n');
+        //    result = false;
+        //} 
         if (frm002['ClassAmt'] == '') {
             msg += (validateMsg['NoClassAmtValue'] + '\n');
             result = false;
@@ -388,7 +391,7 @@ function ValidationApprove(data) {
         }
 
         if (frm002['ClassType'] === '5') {
-            if (frm002['txtClassTypeOtherDesc'] === '') {
+            if (frm002['ClassTypeOtherDesc'] === '') {
                 msg += validateMsg['OtherDescValue'] + '\n';
                 result = false;
             }
@@ -515,14 +518,13 @@ function ClassTypeDescValueChange(val, e, target) {//訓練類別
     debugger;
 
     if (val == "5") {
-        
+
         $('#txtClassTypeOtherDesc input').attr('disabled', false);
     }
     else {
         $('#txtClassTypeOtherDesc input').attr('disabled', true);
         $('#txtClassTypeOtherDesc input').val('');
     }
-
 
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
@@ -663,6 +665,14 @@ function ApplyShowUI() {
             }
         }
     }
+
+    //var $ClassAmt = $('#txtClassAmt input[type="text"]');
+    //if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) { //草稿did
+    //    var val66 = "111";
+    //    var $ClassAmt = $('#txtClassAmt input[type="text"]');
+
+    //}
+
     //var grid = agent.findGridFromTableName('', 'frm002_D1');
     //var count = grid.Blocks.length;
     //if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
