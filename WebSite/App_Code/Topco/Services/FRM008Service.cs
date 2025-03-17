@@ -356,11 +356,11 @@ public class FRM008Service
     {
         if (_hrmSrv.UpdateAttendanceCard(stateid, approveresultid, forminstid) == "Y")
         {
-            _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM UpdateAttendanceCard 失敗, stateid= {0}, approveresultid= {1}, forminstid= {2}" , stateid, approveresultid, forminstid));
+            _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM UpdateAttendanceCard 完成, stateid= {0}, approveresultid= {1}, forminstid= {2}", stateid, approveresultid, forminstid));
         }
         else
         {
-            _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM UpdateAttendanceCard 完成, stateid= {0}, approveresultid= {1}, forminstid= {2}", stateid, approveresultid, forminstid));
+            _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM UpdateAttendanceCard 失敗, stateid= {0}, approveresultid= {1}, forminstid= {2}", stateid, approveresultid, forminstid));
         }
     }
     public bool CheckIsHoliday(string empno, string regdate)
