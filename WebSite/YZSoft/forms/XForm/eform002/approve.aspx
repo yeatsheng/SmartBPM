@@ -29,10 +29,10 @@
         var formData = GetFormData<Form002Data>();
         var cocodeVal = formData.FRM002.CoCode;
         hidCocode.Value = cocodeVal;
-        if (bpStation == "G" || bpStation == "B") { 
+        if (bpStation == "G" || bpStation == "B") {
             uceFormApply.HasUnderstand = true;
         }
-        
+
 
 
         lblClassName.XDataBind = lblClassName.GetBPMBindingString(masterTable);
@@ -165,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113073"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113076"></script>
 
     <style>
         .TypeStyle { 
@@ -361,7 +361,7 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <%--<aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>--%>
+                            <aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" ></aspxform:XTextBox>
                             <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100"></aspxform:XTextBox>
                         
                         </div>
@@ -510,10 +510,10 @@
                 var bpStation = $("#hidBpStation").val();
                 //ApproveShowUI();
 
-<%--                // 核定補助金額
-                var value = $('#txtApprovedSubsidy input').val();
+               // 核定補助金額
+                var ApprovedSubsidyDataValue = $('#txtApprovedSubsidy input').val();
 
-                $('#<%= txtApprovedSubsidy.ClientID %>').on('input', function () {
+           <%--     $('#<%= txtApprovedSubsidy.ClientID %>').on('input', function () {
                     var value = $(this).val().replace(/,/g, ''); // 去掉現有的逗號
                     if (!isNaN(value) && value !== '') {
                         // 轉換為千分位格式並顯示於 txtTempApprovedSubsidy
@@ -535,7 +535,8 @@
                 }
                 // 呼叫函式並傳入所有要轉成千分位顯示的欄位
                 $(document).ready(function () {
-                    formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label");
+
+                    formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label, ApprovedSubsidyvalue");
                 });
 
               
@@ -577,7 +578,7 @@
 
 
                 debugger;
-                	//H-人事階層主管自動帶入核定補助金額、教育訓練主管(D)
+                	//教育訓練主管(D)、H-人事階層主管自動帶入核定補助金額
                 if (bpStation === 'H' || bpStation === 'D') {
 
                     //$('#txtApprovedSubsidy input').attr('disabled', false);//啟用
@@ -586,7 +587,14 @@
                         'border-width': '1px',
                         'border-style': 'solid',
                         'height': '30px'
-                      
+
+                    }); 
+                    $('#txtTempApprovedSubsidy input').attr('disabled', false).css({
+                        'border-color': 'Gainsboro',
+                        'border-width': '1px',
+                        'border-style': 'solid',
+                        'height': '30px'
+
                     });
 
                     var accumulatedSubsidyText = document.querySelector('#lblAccumulatedSubsidy .yz-xform-field-label').innerText;//累計補助金額
@@ -607,20 +615,54 @@
                         approvedSubsidy = yearSubsidy - accumulatedSubsidy;
                     }
 
-                    // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
-                    $('#txtApprovedSubsidy input').val(approvedSubsidy);
 
-                    //// 4. 加上千分位逗號
-                    //function formatWithComma(amount) {
-                    //    return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-                    //}
+                    //問題：如果前一關卡教育訓練主管(D)已修改過核定金額，下一關卡教育訓練主管(D)應該顯示新的金額
+                    if (ApprovedSubsidyDataValue != approvedSubsidy) {
+                        $('#txtApprovedSubsidy input').val(ApprovedSubsidyDataValue);
 
-                    //// 5. 把核定補助金額顯示到畫面上（加上千分位）
-                    //$('#txtApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
+                        // 5. 把核定補助金額顯示到畫面上（加上千分位）
+                        $('#txtTempApprovedSubsidy input').val(formatWithComma(ApprovedSubsidyDataValue));
+
+                    } else {
+                        // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
+                        $('#txtApprovedSubsidy input').val(approvedSubsidy);
+
+                        // 5. 把核定補助金額顯示到畫面上（加上千分位）
+                        $('#txtTempApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
+                    }
+
+                    
+
+                    // 4. 加上千分位逗號
+                    function formatWithComma(amount) {
+                        return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    }
+
+                    
+
+
+
+                    
 
                 }
+                    
                 else {
-                    $('#txtApprovedSubsidy input').attr('disabled', true);//禁用
+                    /*$('#txtApprovedSubsidy input').attr('disabled', true);//禁用*/
+
+                    // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
+                    //('#txtApprovedSubsidy input').val(approvedSubsidy);
+                    
+                    $('#txtTempApprovedSubsidy input').attr('disabled', true);//禁用
+                    // 4. 加上千分位逗號
+                    function formatWithComma(amount) {
+                        return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    }
+
+
+                    var ApprovedSubsidyval = $('#txtApprovedSubsidy input').val();
+                    // 5. 把核定補助金額顯示到畫面上（加上千分位）
+                    //$('#txtApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
+                    $('#txtTempApprovedSubsidy input').val(formatWithComma(ApprovedSubsidyval));
                 }
 
 
@@ -708,7 +750,71 @@
 
             };
 
+            $(document).ready(function () {
+                // 年度可用總金額千分位
+                var $inputElement = $('#txtTemp1 input[type="text"]');
+                if ($inputElement.length) {
+                    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+                    if (value !== "" && !isNaN(value)) {
+                        $inputElement.val(Number(value).toLocaleString());
+                    }
+                }
 
+                //var $inputElement = $('#txtYearSubsidy input[type="text"]');
+                //if ($inputElement.length) {
+                //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
+                //    if (value !== "" && !isNaN(value)) {
+                //        $inputElement.val(Number(value).toLocaleString());
+                //    }
+                //}
+
+                // 累計補助金額
+                var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
+                if ($inputAccumulatedSubsidy.length) {
+                    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+                    if (valueA !== "" && !isNaN(valueA)) {
+                        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+                    }
+                }
+
+
+                //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
+                //if ($inputAccumulatedSubsidy.length) {
+                //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
+                //    if (valueA !== "" && !isNaN(valueA)) {
+                //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
+                //    }
+                //}
+
+                //核定補助金額
+                function formatNumberInput($input) {
+                    let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
+                    if (value !== "" && !isNaN(value)) {
+                        $input.val(Number(value).toLocaleString()); // 自動加上千分位
+                    }
+                }
+
+                function restrictInputToNumbers(event) {
+                    if (!/[0-9]/.test(event.key)) { // 控制輸入數值
+                        event.preventDefault();
+                    }
+                }
+
+
+                $('#txtApprovedSubsidy').hide();
+                // 監聽多個輸入框
+                let $inputs = $("#txtTempApprovedSubsidy input");
+                //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
+
+
+                $inputs.on("input", function () {
+                    formatNumberInput($(this));
+                });
+
+                $inputs.on("keypress", function (event) {
+                    restrictInputToNumbers(event);
+                });
+            });
             
         </script>
     </form>

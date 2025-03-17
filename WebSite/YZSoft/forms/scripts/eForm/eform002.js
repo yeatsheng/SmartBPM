@@ -212,15 +212,18 @@ function approveDoTransaction(data) {//簽核加上
     }
     if (bpStation == 'H' || bpStation == 'D') { //人事階層主管(H)和教育訓練主管(D)關卡
         //開放填寫核定補助金額ApprovedSubsidy，必填
-
-
+        //儲存沒有加千分位的值 
+        var $TempApprovedSubsidy = $('#txtTempApprovedSubsidy input[type="text"]');
+        var TempApprovedSubsidyVal = $TempApprovedSubsidy.val().replace(/,/g, '');
+        TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', TempApprovedSubsidyVal);
     }
     if (bpStation == 'D') { //教育訓練主管(D)
         //計算核定補助金額：「核定補助金額」=「申請補助金額」。
         //(「累計補助金額」+「申請補助金額」) 超過 「年度可用總金額」：「核定補助金額」= 「年度可用總金額」-「累計補助金額」
 
-        var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
-        TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
+
+        //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
+        //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
 
 
     }
@@ -398,7 +401,7 @@ function ValidationApprove(data) {
         }
     }
     //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
-    if (bpStation === 'D') { //教育訓練主管(D)關卡自己填
+    if (bpStation === 'D' || bpStation === 'H') { //教育訓練主管(D)關卡自己填
         if (frm002['ApprovedSubsidy'] === '') {
             msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
             result = false;
