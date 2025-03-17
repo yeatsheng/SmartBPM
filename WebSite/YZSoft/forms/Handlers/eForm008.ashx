@@ -129,13 +129,12 @@ public class eForm008 : YZServiceHandler
     {
         var yzReq = new YZRequest(context);
         var formData = yzReq.GetFromPostData<Form008Data>();
-        var result = new FRM008DestinationUser();
         var bpStation = GetBPstation();
 
-        var forminstid = formData.FRM008.FormInstID;
-        _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
+        var forminstid = formData.FRM008.FormInstID;         
+         _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
 
-        return result;
+        return true;
     }
     public object ValidateFormData(HttpContext context)
     {

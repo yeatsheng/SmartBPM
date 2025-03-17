@@ -274,14 +274,12 @@
             TOPCO.FnBeforeDraft = function (data) {
                 return approveDoTransaction(data);
             }
-
             TOPCO.FnBeforeSubmit = function (data) {
                 return approveDoTransaction(data);
             }
             TOPCO.FnAfterRecedeApply = function (data) {
                 return recedeApplyHandle();
             };
-
             TOPCO.FnsReady.push(function () {
                 $('.rule').hide();
                 var cocode = $('#hidCocode').val();

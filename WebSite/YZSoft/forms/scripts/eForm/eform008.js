@@ -42,13 +42,12 @@ function approveDoTransaction(data) {
     return true;
 }
 function recedeApplyHandle() {
-
     var data = {
         FRM008: agent.FormTablesByName['FRM008'].Rows[0]
     };
-    var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=RecedeApplyHandle', data);
+    var result = TOPCO.ajax('../../Handlers/eForm008.ashx?method=RecedeApplyHandle', data);
 
-    return false;
+    return result;
 }
 function validation(data) {
     debugger;

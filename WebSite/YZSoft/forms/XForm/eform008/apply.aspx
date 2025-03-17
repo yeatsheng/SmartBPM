@@ -376,7 +376,6 @@
         TOPCO.FnBeforeDraft = function (data) {
             return applyDoTransaction(data);
         }
-
         TOPCO.FnBeforeSubmit = function (data) {
             return applyDoTransaction(data);
         }
@@ -384,13 +383,6 @@
             if (data.success === false) return false;
             return afterPostDoTransaction(TOPCO.tempData, data);
         };
-        TOPCO.FnAfterRecedeApply = function (data) {
-            //退件給申請人事件  
-        };
-        TOPCO.FnAfterRecedeOther = function (data) {
-            //退件給非申請人事件
-        };
-
         TOPCO.FnsReady.push(function () {
             $('.rule').hide();
             $('.divEmpList').hide();
