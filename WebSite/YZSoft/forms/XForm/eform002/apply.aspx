@@ -140,7 +140,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217062"></script>
+    <script src="../../scripts/eForm/eform002.js?20250217064"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -500,6 +500,7 @@
                 DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期不可晚於結束日期！") %>",
                 TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間不可晚於結束時間！") %>",
                 NoClassTimeValue: "<%= PageLangs.Get("eform002_NoClassTime","上課總時數為必填！") %>",
+                NoClassTimeNumberValue: "<%= PageLangs.Get("eform130_NoClassTimeNumber","上課時數為必填！") %>",
                 NoClassAmtValue: "<%= PageLangs.Get("eform002_NoClassAmt","訓練費用為必填！") %>",
                 NoApplySubsidyValue: "<%= PageLangs.Get("eform002_NoApplySubsidy","申請補助金額為必填！") %>",
                 NoLearningGoalsValue: "<%= PageLangs.Get("eform002_NoLearningGoals","受訓之學習目的為必填！") %>",

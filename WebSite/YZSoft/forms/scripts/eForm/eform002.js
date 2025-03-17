@@ -295,7 +295,7 @@ function validation(data) {
 
         if (frm002['SClassDate'] == '' || frm002['SClassDate'].trim().length == 0 || frm002['EClassDate'] == '' || frm002['EClassDate'].trim().length == 0) {
             msg += validateMsg['NoClassDateValue'] + '\n';
-            ClassDateTitle.addClass('font-red');
+            //ClassDateTitle.addClass('font-red');
             if (msg != '') alert(msg);
             return false;
         }
@@ -328,7 +328,7 @@ function validation(data) {
             }
         }
         if (frm002['ClassTime'] == '' || frm002['ClassTime'].trim().length == 0) {
-            msg += validateMsg['NoClassTimeNumberValue'] + '\n';
+            msg += validateMsg['NoClassTimeValue'] + '\n';
             //ClassTimeNumberTitle.addClass('font-red');
             if (msg != '') alert(msg);
             return false;
@@ -402,7 +402,7 @@ function ValidationApprove(data) {
     }
     //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
     if (bpStation === 'D' || bpStation === 'H') { //教育訓練主管(D)關卡自己填
-        if (frm002['ApprovedSubsidy'] === '') {
+        if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
             msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
             result = false;
         }
