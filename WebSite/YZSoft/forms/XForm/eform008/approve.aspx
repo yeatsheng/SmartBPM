@@ -48,6 +48,7 @@
         var cocode = formData.FRM008.CoCode;
         var fixedCocode = formData.APP_EFORM_COMMON.Cocode.Length == 1 ? formData.APP_EFORM_COMMON.Cocode + "XX" : formData.APP_EFORM_COMMON.Cocode;
 
+        hidCocode.Value = cocode;
         divIsAgent.Visible = formData.FRM008.empno != formData.APP_EFORM_COMMON.ApplyEmpNo;
         divIsDelayed.Visible = formData.FRM008.isdelayed == "Y";
 
@@ -90,10 +91,9 @@
             }
         }
         lblRegCount.Text = string.Join(", ", monthRegCount);
-        
+
         var project = formData.FRM008.projno;
         divProject.Visible = !string.IsNullOrEmpty(formData.FRM008.projno);
-
     }
 </script>
 <!DOCTYPE html>
@@ -108,10 +108,9 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js"></script>
+    <script src="../../scripts/eForm/eform008.js?20250317001"></script>
     <style type="text/css">
         .rule {
-            display: none;
             margin-top: 1rem;
             color: red;
         }
@@ -224,21 +223,21 @@
                             </div>
                         </div>
                     </div>
-                    <div class="rule" id="divRule_T">
+                    <div class="rule" runat="server" id="divRule_T">
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班牌者，需於前一日填寫。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 若補登原因為（忘打卡），請申請人按『送件』，即會出現指定人員之選項，可由此選定證明同仁。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時，共計四小時，依次類推。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. \"逾期補登\"簽核主管需簽至總經理層級。")%></p>
                     </div>
-                    <div class="rule" id="divRule_Z">
+                    <div class="rule" runat="server" id="divRule_Z">
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班卡者，除特殊情形：外須於前一日填寫。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 因公務未刷下班卡者，除特殊情形：外須於翌日內填寫，逾期視同忘打卡。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 若補登原因為忘打卡，請申請人按『送件』即會出現指定人員之選項，可由此選定證明同仁。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
                     </div>
-                    <div class="rule" id="divRule">
+                    <div class="rule" runat="server" id="divRule">
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 出勤補登事由填寫說明:")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(1)公務:上班日因業務需要(含公出、實習、支援及遷調服務單位或地點)未能按規定時間刷卡")%></p>
@@ -253,9 +252,9 @@
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 因忘刷卡、其他事由之出勤補登不得列入全勤。")%></p>
                     </div>
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
-                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="false" />
+                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                        <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
@@ -267,6 +266,7 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidCocode" runat="server">
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />
@@ -278,8 +278,22 @@
             TOPCO.FnBeforeSubmit = function (data) {
                 return approveDoTransaction(data);
             }
+            TOPCO.FnAfterRecedeApply = function (data) {
+                return recedeApplyHandle();
+            };
 
             TOPCO.FnsReady.push(function () {
+                $('.rule').hide();
+                var cocode = $('#hidCocode').val();
+                if (cocode == 'T') {
+                    $('#divRule_T').show();
+                }
+                else if (cocode == 'Z') {
+                    $('#divRule_Z').show();
+                }
+                else {
+                    $('#divRule').show();
+                }
             });
         </script>
     </form>

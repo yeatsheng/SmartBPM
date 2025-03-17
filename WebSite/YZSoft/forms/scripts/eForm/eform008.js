@@ -2,7 +2,7 @@
     TOPCO.tempData = data;
 
     setValue();
-    if (!validation(data)) return false;    
+    if (!validation(data)) return false;
 
     var warningMsg = '';
     if (data.FormData.FRM008.isdelayed == "Y") {
@@ -37,7 +37,18 @@ function afterPostDoTransaction(tempData, data) {
 function approveDoTransaction(data) {
     TOPCO.tempData = data;
 
+    var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
+
     return true;
+}
+function recedeApplyHandle() {
+
+    var data = {
+        FRM008: agent.FormTablesByName['FRM008'].Rows[0]
+    };
+    var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=RecedeApplyHandle', data);
+
+    return false;
 }
 function validation(data) {
     debugger;
@@ -52,6 +63,9 @@ function validation(data) {
     //1. 開始日期不可大於結束日期
     var regdates = frm008.regdates.replace(/\//g, '-');
     var regdatee = frm008.regdatee.replace(/\//g, '-');
+    if (regdates == '' || regdatee == '') {
+        msg += validateMsg["regdateEmpty"] + '\r\n';
+    }
     if (regdates > regdatee) {
         msg += validateMsg["regdateStarEnd"] + '\r\n';
     }
@@ -81,18 +95,24 @@ function validation(data) {
     //補登時間檢核
     var secWorktimes = timeToMinutes(frm008.worktimes);
     var secWorktimee = timeToMinutes(frm008.worktimee);
-    if (secWorktimes > 0 && secWorktimee > 0) {
-        if (secWorktimes > secWorktimee) {
-            msg += validateMsg["worktimeStartEnd"] + '\r\n';
-        }
-    }
     var secResttimes = timeToMinutes(frm008.resttimes);
     var secResttimee = timeToMinutes(frm008.resttimee);
-    if (secResttimes > 0 && secResttimee > 0) {
-        if (secResttimes > secResttimee) {
-            msg += validateMsg["resttimeStartEnd"] + '\r\n';
+    if (secWorktimes == 0 && secWorktimee == 0 && secResttimes == 0 && secResttimee == 0) {
+        msg += validateMsg["regtimeEmpty"] + '\r\n';
+    }
+    else {
+        if (secWorktimes > 0 && secWorktimee > 0) {
+            if (secWorktimes > secWorktimee) {
+                msg += validateMsg["worktimeStartEnd"] + '\r\n';
+            }
+        }
+        if (secResttimes > 0 && secResttimee > 0) {
+            if (secResttimes > secResttimee) {
+                msg += validateMsg["resttimeStartEnd"] + '\r\n';
+            }
         }
     }
+
     //若補登多天, 且包含假日, 且勾選休息開始或休息結束(API)
     var includeHoliday = validResult.IncludeHoliday == "Y" ? true : false;
     if (includeHoliday) {
@@ -100,7 +120,7 @@ function validation(data) {
     }
     var reasonlist = frm008.reasonlist;
     if (reasonlist == '') {
-        msg += '請填寫原因說明！';
+        msg += validateMsg["reasonListEmpty"] + '\r\n';
     }
 
     //公務
@@ -108,7 +128,7 @@ function validation(data) {
         //公務洽辦對象
         var object = frm008.object;
         if (object == '') {
-            msg += '請填寫公務洽辦對象！';
+            msg += validateMsg["objectEmpty"] + '\r\n';
         }
     }
     //忘刷卡
@@ -117,7 +137,7 @@ function validation(data) {
         var applicant = common.ApplyEmpNo;
         var attester = frm008.attesterno;
         if (attester == "") {
-            msg += '請選擇證明同仁！';
+            msg += validateMsg["attesterEmpty"] + '\r\n';
         }
         if (applicant == attester) {
             msg += validateMsg["applyEqualAttester"] + '\r\n';
@@ -127,11 +147,11 @@ function validation(data) {
     if (regreason.indexOf('203') > -1) {
         //臨時卡卡卡號
         //忘帶卡
-        var otherregreason = frm008.otherregreason;
+        var otherregreason = frm008.otherreasonno;
         if (otherregreason == '1') {
             var tempcardno = frm008.tempcardno;
             if (tempcardno == '') {
-                msg += '請填寫臨時卡卡號！';
+                msg += validateMsg["tempcardEmpty"] + '\r\n';
             }
         }
         //系統異常
@@ -144,7 +164,7 @@ function validation(data) {
     }
     //判斷考勤資料是否能送審
     if (validResult.MonthClosed != "Y") {
-        msg += validateMsg["monthClosed"];
+        msg += validateMsg["monthClosed"] + '\r\n';
     }
     //補登原因為忘刷卡每月次數檢核
     if (validResult.RegCountCheck_Month != "Y") {
@@ -167,7 +187,7 @@ function validation(data) {
     var requireProject = $('#hidIsRequireProject').val();
     var projectNo = frm008.projno;
     if (requireProject == "Y" && projectNo == '') {
-        msg += '請選擇專案資訊！';
+        msg += validateMsg["projectEmpty"] + '\r\n';
     }
 
     if (msg != '') alert(msg);
@@ -285,6 +305,10 @@ function regdateChange(val, e, target) {
 
     $('.divSales').hide();
     $('#hidIsSales').val('N')
+
+    if ($('#hidTaskId').val() != '') {
+        return;
+    }
 
     var regreason = $('#ddlRegreason :selected').val();
     //不為公務

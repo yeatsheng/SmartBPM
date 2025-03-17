@@ -132,7 +132,7 @@ public class eForm008 : YZServiceHandler
         var result = new FRM008DestinationUser();
         var bpStation = GetBPstation();
 
-        var forminstid = formData.APP_EFORM_COMMON.FormInstID;
+        var forminstid = formData.FRM008.FormInstID;
         _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
 
         return result;
@@ -148,7 +148,7 @@ public class eForm008 : YZServiceHandler
             IncludeHoliday = "N",
             IsSales = "N"
         };
-        var cocode = formData.FRM008.CoCode;
+        var cocode = formData.APP_EFORM_COMMON.Cocode;
         var empno = formData.FRM008.empno;
         var regdates = formData.FRM008.regdates;
         var regdatee = formData.FRM008.regdatee;
@@ -183,44 +183,50 @@ public class eForm008 : YZServiceHandler
         //判斷考勤資料是否能送審
         result.MonthClosed = _frmSrv.CheckATMonthClosed(formData.FRM008.empno, formData.FRM008.regdates, formData.FRM008.regdatee);
 
+        result.RegCountCheck_Month = "Y";
+        result.RegCountCheck_Year = "Y";
         if (regreason.IndexOf("1002") > -1)
         {
-            //補登原因為忘刷卡每月次數檢核
-            var splitRegdates = formData.FRM008.regdates.Split('/');
-            var regCount = Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
-            if (cocode.StartsWith("T"))
-            {
-                if (regCount >= 2)
-                {
-                    result.RegCountCheck_Month = "T";
-                }
-            }
-            else if (cocode.StartsWith("Z"))
-            {
-                if (regCount >= 2)
-                {
-                    result.RegCountCheck_Month = "Z";
-                }
-            }
-            if (!new List<string> { "Z", "T" }.Contains(formData.FRM008.CoCode.Substring(0, 1)))
-            {
-                if (_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
-                {
-                    result.RegCountCheck_Month = "N";
-                }
-            }
 
-            //補登原因為忘刷卡每年次數檢核
-            if (_frmSrv.IsScheduler(formData.FRM008.empno))
+            if (!string.IsNullOrEmpty(formData.FRM008.regdates))
             {
-                var regcount_year = (decimal)0;
-                for (int i = 1; i <= 12; i++)
+                //補登原因為忘刷卡每月次數檢核
+                var splitRegdates = formData.FRM008.regdates.Split('/');
+                var regCount = Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
+                if (cocode.StartsWith("T"))
                 {
-                    regcount_year += Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], splitRegdates[1]));
+                    if (regCount >= 2)
+                    {
+                        result.RegCountCheck_Month = "T";
+                    }
                 }
-                if (regcount_year >= 10)
+                else if (cocode.StartsWith("Z"))
                 {
-                    result.RegCountCheck_Year = "N";
+                    if (regCount >= 2)
+                    {
+                        result.RegCountCheck_Month = "Z";
+                    }
+                }
+                if (!new List<string> { "Z", "T" }.Contains(cocode.Substring(0, 1)))
+                {
+                    if (_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
+                    {
+                        result.RegCountCheck_Month = "N";
+                    }
+                }
+
+                //補登原因為忘刷卡每年次數檢核
+                if (_frmSrv.IsScheduler(formData.FRM008.empno))
+                {
+                    var regcount_year = (decimal)0;
+                    for (int i = 1; i <= 12; i++)
+                    {
+                        regcount_year += Convert.ToDecimal(_frmSrv.GetMonthRegCount(formData.FRM008.regreason, formData.FRM008.empno, splitRegdates[0], i.ToString()));
+                    }
+                    if (regcount_year >= 10)
+                    {
+                        result.RegCountCheck_Year = "N";
+                    }
                 }
             }
         }

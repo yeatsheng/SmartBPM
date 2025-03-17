@@ -56,6 +56,7 @@
     }
     private void PageInit(FRM008Service srv)
     {
+        var formData = GetFormData<Form008Data>();
         var fixedCocode = LoginUser.CoCode.Length == 1 ? LoginUser.CoCode + "XX" : LoginUser.CoCode;
 
         //員工
@@ -117,6 +118,36 @@
         hidIsStaff.Value = srv.CheckIsStaff(LoginUser.UserID) ? "Y" : "N";
         //是否為人事規擋
         hidIsHRFinish.Value = new List<string> { "T", "Z" }.Contains(LoginUser.UserID.Substring(0, 1)) ? "Y" : "N";
+
+        if (Request["did"] != null)//草稿
+        {
+
+        }
+
+        if (Request["tid"] != null) //退件
+        {
+            hidTaskId.Value = Request["tid"].ToString();
+            if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+            {
+                ddlWorktimes_Hour.SelectedIndex = ddlWorktimes_Hour.Items.IndexOf(ddlWorktimes_Hour.Items.FindByValue(formData.FRM008.worktimes.Split(':')[0]));
+                ddlWorktimes_Min.SelectedIndex = ddlWorktimes_Min.Items.IndexOf(ddlWorktimes_Min.Items.FindByValue(formData.FRM008.worktimes.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+            {
+                ddlWorktimee_Hour.SelectedIndex = ddlWorktimee_Hour.Items.IndexOf(ddlWorktimee_Hour.Items.FindByValue(formData.FRM008.worktimee.Split(':')[0]));
+                ddlWorktimee_Min.SelectedIndex = ddlWorktimee_Min.Items.IndexOf(ddlWorktimee_Min.Items.FindByValue(formData.FRM008.worktimee.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+            {
+                ddlResttimes_Hour.SelectedIndex = ddlResttimes_Hour.Items.IndexOf(ddlResttimes_Hour.Items.FindByValue(formData.FRM008.resttimes.Split(':')[0]));
+                ddlResttimes_Min.SelectedIndex = ddlResttimes_Min.Items.IndexOf(ddlResttimes_Min.Items.FindByValue(formData.FRM008.resttimes.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+            {
+                ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
+                ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
+            }
+        }
     }
 </script>
 <!DOCTYPE html>
@@ -131,7 +162,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250310009"></script>
+    <script src="../../scripts/eForm/eform008.js?202503117001"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -325,6 +356,7 @@
             <footer>
             </footer>
             <div>
+                <input type="hidden" id="hidTaskId" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
                 <input type="hidden" id="hidEmpno" runat="server">
@@ -382,6 +414,8 @@
             else {
                 $('#divRule').show();
             }
+
+            TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
         validateMsg = {
             delayWarning: '<%= PageLangs.Get("eform008_waring_", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
@@ -400,6 +434,13 @@
             regCountCheck_Z: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假一小時，依次類推")%>',
             regCountCheck: '<%= PageLangs.Get("eform008_validate_", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
             regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
+            regdateEmpty: '<%= PageLangs.Get("eform008_validate_", "補登日期為必填！")%>',
+            regtimeEmpty: '<%= PageLangs.Get("eform008_validate_", "補登類別時間為必填！")%>',
+            reasonListEmpty: '<%= PageLangs.Get("eform008_validate_", "原因說明為必填！")%>',
+            objectEmpty: '<%= PageLangs.Get("eform008_validate_", "公務洽辦對象為必填！")%>',
+            attesterEmpty: '<%= PageLangs.Get("eform008_validate_", "證明同仁為必填！")%>',
+            tempcardEmpty: '<%= PageLangs.Get("eform008_validate_", "臨時卡卡號為必填！")%>',
+            projectEmpty: '<%= PageLangs.Get("eform008_validate_", "專案資訊為必填！")%>',            
         };
     </script>
 </body>
