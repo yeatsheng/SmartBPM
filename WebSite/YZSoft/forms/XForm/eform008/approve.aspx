@@ -241,12 +241,12 @@
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 出勤補登事由填寫說明:")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(1)公務:上班日因業務需要(含公出、實習、支援及遷調服務單位或地點)未能按規定時間刷卡")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "因公務而需一次補登多日上下班卡者，應於【出勤補登單】述明事由，並比照請假日數之簽核權限核准登錄銷案。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "因公務而需一次補登多日上下班卡者，應於【出勤補登單】述明事由，並比照請假日數之簽核權限核准登錄銷案。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(2)加班:非上班日因業務需要(含公出、實習、支援及遷調服務單位或地點) 未能按規定時間刷卡")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(3)忘刷卡:")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "須尋求一位證明同仁在【出勤補登單】上證明，再經由直屬部門主管簽核證明後登錄銷案。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "忘刷卡之次數每月不得超過二次，超過即無法補登，必須依規定請假。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "忘刷卡之次數當年度不得超過十次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "須尋求一位證明同仁在【出勤補登單】上證明，再經由直屬部門主管簽核證明後登錄銷案。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "忘刷卡之次數每月不得超過二次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "忘刷卡之次數當年度不得超過十次，超過即無法補登，必須依規定請假。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(4)其他:非以上之原因而未能按規定時間刷卡者，請詳填其原因說明。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 未依規定刷卡又未於時限內完成出勤補登或請假者，視同曠職。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 因忘刷卡、其他事由之出勤補登不得列入全勤。")%></p>
