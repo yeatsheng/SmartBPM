@@ -115,7 +115,8 @@
             //txtNewASNO.Enabled = true;
         }
 
-
+        //txtTempApprovedSubsidy.Text = txtApprovedSubsidy.Text;
+        //txtApprovedSubsidy.Visible = false;
         InitializeLang();
         Bind(srv);
     }
@@ -360,7 +361,9 @@
                               
                         </div>
                         <div class="col-4 ContentA AlignL">
+                            <%--<aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>--%>
                             <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100"></aspxform:XTextBox>
+                        
                         </div>
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm002_AccumulatedSubsidy", "累計補助金額")%>
@@ -507,6 +510,20 @@
                 var bpStation = $("#hidBpStation").val();
                 //ApproveShowUI();
 
+<%--                // 核定補助金額
+                var value = $('#txtApprovedSubsidy input').val();
+
+                $('#<%= txtApprovedSubsidy.ClientID %>').on('input', function () {
+                    var value = $(this).val().replace(/,/g, ''); // 去掉現有的逗號
+                    if (!isNaN(value) && value !== '') {
+                        // 轉換為千分位格式並顯示於 txtTempApprovedSubsidy
+                        $('#<%= txtTempApprovedSubsidy.ClientID %>').val(Number(value).toLocaleString());
+                    } else {
+                        $('#<%= txtTempApprovedSubsidy.ClientID %>').val('');
+                    }
+                });--%>
+
+
                 //轉成千分位顯示的欄位
                 function formatNumberWithCommas(selector) {
                     $(selector).each(function () {
@@ -521,7 +538,7 @@
                     formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label");
                 });
 
-
+              
                 var rblClassType = '<%= rblClassType.ClientID %>';
 
 
@@ -557,18 +574,20 @@
                     
                     $('#txtClassTypeOtherDesc input').attr('disabled', true);//禁用
                 }
-                if (bpStation === 'D') { //教育訓練主管
 
-
-
-                }
-                else {
-                    $('#txtApprovedSubsidy input').attr('disabled', true);//禁用
-                }
 
                 debugger;
                 	//H-人事階層主管自動帶入核定補助金額、教育訓練主管(D)
                 if (bpStation === 'H' || bpStation === 'D') {
+
+                    //$('#txtApprovedSubsidy input').attr('disabled', false);//啟用
+                    $('#txtApprovedSubsidy input').attr('disabled', false).css({
+                        'border-color': 'Gainsboro',
+                        'border-width': '1px',
+                        'border-style': 'solid',
+                        'height': '30px'
+                      
+                    });
 
                     var accumulatedSubsidyText = document.querySelector('#lblAccumulatedSubsidy .yz-xform-field-label').innerText;//累計補助金額
                     var accumulatedSubsidy = parseInt(accumulatedSubsidyText.replace(/,/g, ''), 10) || 0;
@@ -600,6 +619,10 @@
                     //$('#txtApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
 
                 }
+                else {
+                    $('#txtApprovedSubsidy input').attr('disabled', true);//禁用
+                }
+
 
 
                 //千分位方法2
@@ -685,6 +708,8 @@
 
             };
 
+
+            
         </script>
     </form>
 

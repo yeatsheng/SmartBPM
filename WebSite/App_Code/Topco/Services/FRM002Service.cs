@@ -368,13 +368,18 @@ public class FRM002Service
             int isApprovedSubsidy = 0;
             int isAccumulatedSubsidy = 0;
             int isYearSubsidy = 0;
+            int isApplySubsidy = 0;
 
             int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
             int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
             int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
+            int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
+
+            //申請補助金額>年度可用金額(參照測試案例，新增此項條件)
+            //核定補助金額=申請補助金額
 
             // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
-            if ((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy)
+            if (((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy) || (isApplySubsidy > isYearSubsidy))
             {
                 bpChainId = "supers-0";
                 nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
