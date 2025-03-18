@@ -165,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113078"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113079"></script>
 
     <style>
         .TypeStyle { 
@@ -418,7 +418,7 @@
                             <%=PageLangs.Get("EForm002_QuitScript", "離職扣款說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtQuitScript" runat="server" Rows="3" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtQuitScript" runat="server" Rows="6" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>
 

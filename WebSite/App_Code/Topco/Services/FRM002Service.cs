@@ -233,7 +233,7 @@ public class FRM002Service
 
         if (cocodeVal.StartsWith("G"))
         {
-            receiver = _procSrv.GetBPRoleUser("G", "HR_Assist3") + ";" +
+            receiver = _procSrv.GetBPRoleUser("G", "G_HR_Assist3") + ";" +
                        _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
         }
         else {

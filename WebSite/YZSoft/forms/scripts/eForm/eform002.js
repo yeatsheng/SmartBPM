@@ -208,6 +208,10 @@ function approveDoTransaction(data) {//簽核加上
         //開放填寫訓練類別ClassTypeDesc，必填
         // 解除某個選項的 disabled（jQuery版）
         //TOPCO.setFormValue('FRM002', 'ClassType', resultData.ClassType);
+        debugger;
+        var QuitScriptVal = $('#txtQuitScript textarea').val();
+        TOPCO.setFormValue('FRM002', 'QuitScript', QuitScriptVal);
+
 
     }
     if (bpStation == 'H' || bpStation == 'D') { //人事階層主管(H)和教育訓練主管(D)關卡
