@@ -83,6 +83,46 @@ public class FRM002Service
             return result != null ? result.ToString() : string.Empty;
         }
     }
+    //取得階層主管簽核(C)
+    public string GetBPChain(string dclassVal, int ApplySubsidyVal, string cocodeVal)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+        {
+            // 先嘗試使用原始 cocode 查詢
+            var sql = string.Format(@"
+            SELECT TOP 1 BPChainID FROM FRM002_R1
+            WHERE DClassMin  <= '{0}'
+            AND '{0}' <= DclassMax
+            AND SubsidyMin <= {1}
+            AND {1} <= SubsidyMax
+            AND XStatus = 'Y'
+            AND cocode= '{2}'
+
+", dclassVal, ApplySubsidyVal, cocodeVal);
+
+            var result = ee.ExecuteScalar(sql);
+
+            // 如果沒有找到結果，則使用 '*' 作為 cocode 再查詢一次
+            if (result == null)
+            {
+                sql = string.Format(@"
+                SELECT TOP 1 BPChainID FROM FRM002_R1
+                WHERE cocode = '*'
+            AND DClassMin  <= '{0}'
+            AND '{0}' <= DclassMax
+            AND SubsidyMin <= {1}
+            AND ({1} <= SubsidyMax or SubsidyMax is null)
+            AND XStatus = 'Y'
+", dclassVal, ApplySubsidyVal);
+
+                result = ee.ExecuteScalar(sql);
+            }
+
+            //return result != null ? string.Format("{0:N0}", Convert.ToDecimal(result)) : string.Empty;
+
+            return result != null ? result.ToString() : string.Empty;
+        }
+    }
 
     //累計補助金額
     public string GetAccumulatedSubsidy(string cocode,string year1, string empno)
@@ -363,17 +403,28 @@ public class FRM002Service
 
         //    }
         //}
+
+        int isApprovedSubsidy = 0;
+        int isAccumulatedSubsidy = 0;
+        int isYearSubsidy = 0;
+        int isApplySubsidy = 0;
+
+        int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
+        int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
+        int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
+        int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
+
         if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
         {
-            int isApprovedSubsidy = 0;
-            int isAccumulatedSubsidy = 0;
-            int isYearSubsidy = 0;
-            int isApplySubsidy = 0;
+            //int isApprovedSubsidy = 0;
+            //int isAccumulatedSubsidy = 0;
+            //int isYearSubsidy = 0;
+            //int isApplySubsidy = 0;
 
-            int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
-            int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
-            int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
-            int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
+            //int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
+            //int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
+            //int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
+            //int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
 
             //申請補助金額>年度可用金額(參照測試案例，新增此項條件)
             //核定補助金額=申請補助金額
@@ -390,13 +441,24 @@ public class FRM002Service
             }
             else
             {
+
                 nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
             }
         }
         else
         {
+            //加上R2表判斷，職等、ApplySubsidy申請的補助金、取得簽核層級
+            //大於一萬supers-1  isApplySubsidy>10001
+            //var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+            var ApplySubsidyVal = isApplySubsidy;
+            //var dclassVal = formData.APP_EFORM_COMMON.Dclass;
+            var dclassVal = formData.APP_EFORM_COMMON.Dclass.ToString().PadLeft(2, '0');
+
+            var BPChainID = GetBPChain(dclassVal, ApplySubsidyVal, cocodeVal);
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
 
         }
 

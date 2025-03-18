@@ -440,8 +440,9 @@ function ValidationApprove(data) {
         if (workingAgeBeginDate) {
             isNewEmployee = isLessThanOneYear(workingAgeBeginDate, ApplyDate);
         } else {
-            alert('查無年資起算日，無法判斷是否符合條件。');
-            result = false;
+            //若查無年資起算日, 就當任職滿1年
+            //alert('查無年資起算日，無法判斷是否符合條件。');
+            //result = false;
         }
 
         if (applySubsidy > 0 && isNewEmployee) {  // 條件1：申請人是否未滿1年+條件2：「申請補助金額」超過0元
