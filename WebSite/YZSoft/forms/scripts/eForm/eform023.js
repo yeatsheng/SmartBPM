@@ -196,7 +196,13 @@ function approveDoTransaction(data) {//簽核加上
 
     TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
-    
+    debugger;
+    if (frm023.ApplyScript == "1") { //重製
+        if (frm023.OldKeeper !== "" && frm023.OldKeeperID == "") {
+            TOPCO.setFormValue('FRM023', 'OldKeeperID', frm023.OldKeeper);
+        }
+    }
+
     
     if (bpStation == 'J') {
         //資產管理人員關卡按同意送出且申請原因為重製或註銷申請且舊印章處理方式為「保留」時(OldSealUsage保留=1)，需將將舊印章印鑑類別(asdesc)依照申請人所選擇的保留管制印鑑類別更新

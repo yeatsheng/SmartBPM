@@ -639,6 +639,9 @@
                 if (DocumentTypevalue == '16') {
                     Multilingual = "<%= PageLangs.Get("eform010_DocumentType_16","職業安全類文件")%>";
                 }
+                if (DocumentTypevalue == '17') {
+                    Multilingual = "<%= PageLangs.Get("eform010_DocumentType_17","銀行往來-財會人員專用") %>";
+                }
                 if (DocumentTypevalue == 'Z.0') {
                     Multilingual = "<%= PageLangs.Get("eform010_DocumentType_Z.0","非合約")%>";
                 }

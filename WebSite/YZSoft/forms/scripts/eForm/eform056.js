@@ -52,9 +52,9 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
     var HIREDATEAD = formatDateToAD(HIREDATE);
 
     var QUITDATE = row.QUITDATE;
-    
 
-    if (QUITDATE != '') {//已離職
+    //if (QUITDATE !== "") {//已離職
+    if (QUITDATE && QUITDATE !== "") {//已離職
         var QUITDATETW = formatDateToTaiwanese(QUITDATE);
         var QUITDATEAD = formatDateToAD(QUITDATE);
         $('#tempEndServiceDate input').val(QUITDATEAD);
@@ -81,6 +81,7 @@ function atcApplyProveEmpNoOnChange(e, row, text) {
 }
 
 function formatDateToTaiwanese(dateString) {
+    debugger;
     if (dateString.length !== 8) {
         throw new Error("Invalid date format. The input should be in the format 'YYYYMMDD'.");
     }
