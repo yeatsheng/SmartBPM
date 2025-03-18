@@ -700,11 +700,11 @@
                                 </tr>
                                     <tr class="bg-white">
                                     <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ19", "竣工圖章")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ20", "申請人指定")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ22", "工地主任")%></td>
                                 </tr>
                                     <tr class="bg-white">
                                     <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ21", "其他")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ22", "工地主任")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ20", "申請人指定")%></td>
                                 </tr>
                                 </tbody>
                         </table>
