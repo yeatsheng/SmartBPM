@@ -108,7 +108,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250317001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250318001"></script>
     <style type="text/css">
         .rule {
             margin-top: 1rem;
@@ -164,11 +164,11 @@
                         <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblRegreason" runat="server"></aspxform:XLabel>
                         </div>
-                        <div id="divTempcard" runat="server">
-                            <div class="col-2 Title bg-gray">
+                        <div class="col-4 row TBborder" id="divTempcard" runat="server">
+                            <div class="col-6 Title bg-gray">
                                 <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
                             </div>
-                            <div class="col-4 ContentB">
+                            <div class="col-6 ContentB">
                                 <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
                                 <aspxform:XLabel ID="lblTempcardno" runat="server"></aspxform:XLabel>
                             </div>

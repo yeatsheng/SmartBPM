@@ -23,6 +23,7 @@
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM008', 'DestinationUserA', resultData.cosignusers);
     TOPCO.setFormValue('FRM008', 'DestinationUserF', resultData.DestinationUserF);
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', Common['FormTitle']);
 
     return true;
 }
@@ -197,6 +198,8 @@ function setValue() {
     var formId = 'FRM008';
     var regreason = $('#ddlRegreason :selected').val();
     var regreasonText = $('#ddlRegreason :selected').text();
+    var otherreason = $('#ddlOtherreasonno :selected').val();
+    var tempcardno = $('#txtTempcardno input').val();
 
     var regdates = $('#cpRegdates input').val();
     var regdatee = $('#cpRegdatee input').val();
@@ -246,6 +249,9 @@ function setValue() {
     }
     //其他
     if (regreason.indexOf('203') > -1) {
+        if (otherreason == '1') {
+            TOPCO.setFormValue(formId, "tempcardno", tempcardno);
+        }
     }
 
     TOPCO.setFormValue(formId, "isdelayed", isdelayed);
@@ -307,6 +313,13 @@ function regdateChange(val, e, target) {
 
     if ($('#hidTaskId').val() != '') {
         return;
+    }
+
+    if ($('#cpRegdatee input').val() == '') {
+        var now = new Date();
+        var formatedDate = formatInputDate(now);
+        $("#cpRegdates input").val(formatedDate);
+        $("#cpRegdatee input").val(formatedDate);
     }
 
     var regreason = $('#ddlRegreason :selected').val();
@@ -389,4 +402,12 @@ function timeToMinutes(time) {
     if (time === undefined) return 0;
     const [hours, minutes] = time.split(":").map(Number);
     return hours * 60 + minutes;
+}
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }

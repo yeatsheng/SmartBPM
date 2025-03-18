@@ -162,7 +162,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?202503117001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250318001"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -409,6 +409,9 @@
 
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
+        Common = {
+            FormTitle: '<%= PageLangs.Get("eform008_FormName", "出勤補登單") %>'
+        };
         validateMsg = {
             delayWarning: '<%= PageLangs.Get("eform008_waring_", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
             regRemind: '<%= PageLangs.Get("eform008_waring_", "提醒：以後請注意補登時間請於[當月份]底完成補登,以免影響出缺勤補登權益")%>',
