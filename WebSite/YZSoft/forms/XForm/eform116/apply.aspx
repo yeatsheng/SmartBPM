@@ -35,6 +35,8 @@
         lblDeferNote2.InnerText = PageLangs.Get("eform116_DeferNote", "1.離職人員、離職主管可視交接情況，設定變更交接人。");
         btnPointSendUser.InnerText=PageLangs.Get("eform116_AllReceriver", "交接人指派");
 
+        lblLeaderTo.InnerText=PageLangs.Get("eform116_lblLeaderTo", "或");
+        btnLeaderTo.InnerText=PageLangs.Get("eform116_btnLeaderTo", "交接人指派為主管");
         hidQuitUser.XDataBind = hidQuitUser.GetBPMBindingString(masterTable);
         hidQuitUserName.XDataBind = hidQuitUserName.GetBPMBindingString(masterTable);
         hidQuitUserLeader.XDataBind = hidQuitUserLeader.GetBPMBindingString(masterTable);
@@ -87,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform116.min.js?20241217"></script>
+    <script src="../../scripts/eForm/eform116.min.js?20250214"></script>
 </head>
 <body>
     <form runat="server">
@@ -142,6 +144,10 @@
                               
                              </div>
                             <button class="btn btn-secondary"  type="button" id="btnPointSendUser" runat="server" onclick="DoingSendUser()" style="margin-bottom: 5px;"></button>
+                        <label id="lblLeaderTo" runat="server" />
+                        <button class="btn btn-secondary"  type="button" id="btnLeaderTo" runat="server" onclick="DoingLeaderTo()" style="margin-bottom: 5px;"></button>
+
+
                         </div>
                     </div>
 
