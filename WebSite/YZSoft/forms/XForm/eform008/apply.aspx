@@ -99,7 +99,7 @@
         ddlResttimee_Min.Items.AddRange(srv.GetMinutes().ToArray());
         ddlResttimee_Min.Items.Insert(0, new ListItem { Value = "", Text = "" });
 
-        ////證明同仁
+        //證明同仁
         var attesterList = srv.GetAttesterList(fixedCocode, "N");
         if (attesterList.Rows.Count > 0)
         {
@@ -130,26 +130,27 @@
         if (Request["tid"] != null) //退件
         {
             hidTaskId.Value = Request["tid"].ToString();
-            if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
-            {
-                ddlWorktimes_Hour.SelectedIndex = ddlWorktimes_Hour.Items.IndexOf(ddlWorktimes_Hour.Items.FindByValue(formData.FRM008.worktimes.Split(':')[0]));
-                ddlWorktimes_Min.SelectedIndex = ddlWorktimes_Min.Items.IndexOf(ddlWorktimes_Min.Items.FindByValue(formData.FRM008.worktimes.Split(':')[1]));
-            }
-            if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
-            {
-                ddlWorktimee_Hour.SelectedIndex = ddlWorktimee_Hour.Items.IndexOf(ddlWorktimee_Hour.Items.FindByValue(formData.FRM008.worktimee.Split(':')[0]));
-                ddlWorktimee_Min.SelectedIndex = ddlWorktimee_Min.Items.IndexOf(ddlWorktimee_Min.Items.FindByValue(formData.FRM008.worktimee.Split(':')[1]));
-            }
-            if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
-            {
-                ddlResttimes_Hour.SelectedIndex = ddlResttimes_Hour.Items.IndexOf(ddlResttimes_Hour.Items.FindByValue(formData.FRM008.resttimes.Split(':')[0]));
-                ddlResttimes_Min.SelectedIndex = ddlResttimes_Min.Items.IndexOf(ddlResttimes_Min.Items.FindByValue(formData.FRM008.resttimes.Split(':')[1]));
-            }
-            if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
-            {
-                ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
-                ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
-            }
+        }
+
+        if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+        {
+            ddlWorktimes_Hour.SelectedIndex = ddlWorktimes_Hour.Items.IndexOf(ddlWorktimes_Hour.Items.FindByValue(formData.FRM008.worktimes.Split(':')[0]));
+            ddlWorktimes_Min.SelectedIndex = ddlWorktimes_Min.Items.IndexOf(ddlWorktimes_Min.Items.FindByValue(formData.FRM008.worktimes.Split(':')[1]));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+        {
+            ddlWorktimee_Hour.SelectedIndex = ddlWorktimee_Hour.Items.IndexOf(ddlWorktimee_Hour.Items.FindByValue(formData.FRM008.worktimee.Split(':')[0]));
+            ddlWorktimee_Min.SelectedIndex = ddlWorktimee_Min.Items.IndexOf(ddlWorktimee_Min.Items.FindByValue(formData.FRM008.worktimee.Split(':')[1]));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+        {
+            ddlResttimes_Hour.SelectedIndex = ddlResttimes_Hour.Items.IndexOf(ddlResttimes_Hour.Items.FindByValue(formData.FRM008.resttimes.Split(':')[0]));
+            ddlResttimes_Min.SelectedIndex = ddlResttimes_Min.Items.IndexOf(ddlResttimes_Min.Items.FindByValue(formData.FRM008.resttimes.Split(':')[1]));
+        }
+        if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+        {
+            ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
+            ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
         }
     }
 </script>
@@ -165,7 +166,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250318001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250319006"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -377,7 +378,7 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnBeforeDraft = function (data) {
-            return applyDoTransaction(data);
+            return saveDraft(data);
         }
         TOPCO.FnBeforeSubmit = function (data) {
             return applyDoTransaction(data);
@@ -438,7 +439,7 @@
             objectEmpty: '<%= PageLangs.Get("eform008_validate_", "公務洽辦對象為必填！")%>',
             attesterEmpty: '<%= PageLangs.Get("eform008_validate_", "證明同仁為必填！")%>',
             tempcardEmpty: '<%= PageLangs.Get("eform008_validate_", "臨時卡卡號為必填！")%>',
-            projectEmpty: '<%= PageLangs.Get("eform008_validate_", "專案資訊為必填！")%>',            
+            projectEmpty: '<%= PageLangs.Get("eform008_validate_", "專案資訊為必填！")%>',
         };
     </script>
 </body>

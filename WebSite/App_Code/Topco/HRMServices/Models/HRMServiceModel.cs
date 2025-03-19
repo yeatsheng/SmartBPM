@@ -104,7 +104,11 @@ namespace HRMWebServiceModel
     }
     public class GetEmployeeOvertimeTypeData
     {
+        public string OTTypeId { get; set; }
+        public string OTTypeCode { get; set; }
+        public string OTTypeName { get; set; }
         public string IsSalesRank { get; set; }
+        public string AllownRestMinutes { get; set; }
     }
     public class GetEmployeeDataInput
     {

@@ -269,7 +269,7 @@ public class FRM008Service
                     formIDs.Add(attendanceReasonData.Remark);
                 }
             }
-            dtRegdates.AddDays(1);
+            dtRegdates = dtRegdates.AddDays(1);
         }
         while (dtRegdates < dtRegdatee);
 
@@ -285,7 +285,7 @@ public class FRM008Service
             {
                 return true;
             }
-            dtRegdates.AddDays(1);
+            dtRegdates = dtRegdates.AddDays(1);
         }
         while (dtRegdates < dtRegdatee);
 
@@ -337,7 +337,7 @@ public class FRM008Service
                     isSaleRank = null;
                 }
 
-                dtRegdates.AddDays(1);
+                dtRegdates = dtRegdates.AddDays(1);
             }
             while (dtRegdates < dtRegdatee);
 
@@ -413,6 +413,14 @@ public class FRM008Service
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
         {
             var sql = string.Format(@"SELECT DISTINCT A.resaq001 AS PROJNO,A.resaq001 + ' ' + B.resao002 AS PROJNAME FROM resaq A LEFT JOIN resao B ON A.resaq001=B.resao001 WHERE A.resaq003='{0}'", empno);
+            return ee.ExecuteDataTable(sql);
+        }
+    }
+    public DataTable GetEFProjectsInfo(string projectNo, string dutyNo)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))
+        {
+            var sql = string.Format(@"SELECT A.resaq003 EMPNO, B.resak002 EMPNAMEC FROM resaq A , resak B WHERE A.resaq001 = '{0}' AND A.resaq005 = '{1}' AND A.resaq003 = B.resak001", projectNo, dutyNo);
             return ee.ExecuteDataTable(sql);
         }
     }

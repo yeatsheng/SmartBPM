@@ -131,8 +131,8 @@ public class eForm008 : YZServiceHandler
         var formData = yzReq.GetFromPostData<Form008Data>();
         var bpStation = GetBPstation();
 
-        var forminstid = formData.FRM008.FormInstID;         
-         _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
+        var forminstid = formData.FRM008.FormInstID;
+        _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_002", forminstid);
 
         return true;
     }
@@ -268,5 +268,29 @@ public class eForm008 : YZServiceHandler
         var dt = _frmSrv.GetAttesterList(cocode, includehigh == "Y" ? " and adm_rank>'adm_rank_004' " : " 1 = 1");
 
         HttpContext.Current.Session[cacheName] = dt;
+    }
+    public object GetProjectInfo(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var projectno = yzReq.GetString("projectno");
+        var sm = string.Empty;
+        var smname = string.Empty;
+        var pm = string.Empty;
+        var pmname = string.Empty;
+
+        var dtSM = _frmSrv.GetEFProjectsInfo(projectno, "20");
+        if (dtSM.Rows.Count > 0)
+        {
+            sm = dtSM.Rows[0]["empno"].ToString();
+            smname = dtSM.Rows[0]["empnamec"].ToString();
+        }
+        var dtPM = _frmSrv.GetEFProjectsInfo(projectno, "30");
+        if (dtPM.Rows.Count > 0)
+        {
+            pm = dtPM.Rows[0]["empno"].ToString();
+            pmname = dtPM.Rows[0]["empnamec"].ToString();
+        }
+
+        return new { sm = sm, smname = smname, pm = pm, pmname = pmname };
     }
 }

@@ -58,6 +58,7 @@
 
         var regreason = formData.FRM008.regreason;
         divObject.Visible = regreason.IndexOf("201") > -1;
+        divTempcardTitle.Visible = regreason.IndexOf("203") > -1;
         divTempcard.Visible = regreason.IndexOf("203") > -1;
 
         var regtime = string.Empty;
@@ -161,17 +162,15 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform008_", "補登原因")%>
                         </div>
-                        <div class="col-4 ContentB">
+                        <div class="col-4 ContentB" id="divTempcardTitle" runat="server">
                             <aspxform:XLabel ID="lblRegreason" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-4 row TBborder" id="divTempcard" runat="server">
-                            <div class="col-6 Title bg-gray">
-                                <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
-                            </div>
-                            <div class="col-6 ContentB">
-                                <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
-                                <aspxform:XLabel ID="lblTempcardno" runat="server"></aspxform:XLabel>
-                            </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
+                        </div>
+                        <div class="col-4 ContentB" id="divTempcard" runat="server">
+                            <aspxform:XLabel ID="lblOtherreason" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblTempcardno" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div runat="server" id="divObject" class="row TBborder">

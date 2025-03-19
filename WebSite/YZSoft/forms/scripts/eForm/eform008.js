@@ -27,6 +27,13 @@
 
     return true;
 }
+function saveDraft(data) {
+    TOPCO.tempData = data;
+
+    setValue();
+
+    return true;
+}
 function afterPostDoTransaction(tempData, data) {
     tempData['FormData'].APP_EFORM_COMMON.FormInstID = data.SN;
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=UpdateFormData', tempData['FormData']);
@@ -51,7 +58,6 @@ function recedeApplyHandle() {
     return result;
 }
 function validation(data) {
-    debugger;
     var msg = '';
     var common = data['FormData']['APP_EFORM_COMMON'];
     var frm008 = data['FormData']['FRM008'];
@@ -196,6 +202,7 @@ function validation(data) {
 }
 function setValue() {
     var formId = 'FRM008';
+    var cocode = $('#hidCocode').val();
     var regreason = $('#ddlRegreason :selected').val();
     var regreasonText = $('#ddlRegreason :selected').text();
     var otherreason = $('#ddlOtherreasonno :selected').val();
@@ -208,10 +215,13 @@ function setValue() {
     var worktimes_min = $('#ddlWorktimes_Min :selected').val();
     var worktimee_hour = $('#ddlWorktimee_Hour :selected').val();
     var worktimee_min = $('#ddlWorktimee_Min :selected').val();
-    var resttimes_hour = $('#ddlWorktimes_Hour :selected').val();
-    var resttimes_min = $('#ddlWorktimes_Min :selected').val();
+    var resttimes_hour = $('#ddlResttimes_Hour :selected').val();
+    var resttimes_min = $('#ddlResttimes_Min :selected').val();
     var resttimee_hour = $('#ddlResttimee_Hour :selected').val();
     var resttimee_min = $('#ddlResttimee_Min :selected').val();
+
+    var projectNo = $('#ddlProjno :selected').val();
+    var projectName = $('#ddlProjno :selected').text();
 
     var isdelayed = $('#hidDelayed').val();
     var issales = $('#hidIsSales').val();
@@ -251,6 +261,18 @@ function setValue() {
     if (regreason.indexOf('203') > -1) {
         if (otherreason == '1') {
             TOPCO.setFormValue(formId, "tempcardno", tempcardno);
+        }
+    }
+
+    if (projectNo != '') {
+        if (!((cocode == 'H' || cocode == 'H01') && (projectNo.charAt(3) == 'D' || projectNo.charAt(3) == 'Q'))) {
+            var pjInfo = GetProjectInfo(projectNo);
+            TOPCO.setFormValue(formId, "projno", projectNo);
+            TOPCO.setFormValue(formId, "projname", projectName);
+            TOPCO.setFormValue(formId, "smempno", pjInfo.sm);
+            TOPCO.setFormValue(formId, "smempname", pjInfo.smname);
+            TOPCO.setFormValue(formId, "pmempno", pjInfo.pm);
+            TOPCO.setFormValue(formId, "pmempname", pjInfo.pmname);
         }
     }
 
@@ -342,7 +364,7 @@ function regdateChange(val, e, target) {
 
     var salesResult = CheckIsSales();
     if (salesResult != null) {
-        if (salesResult == "Y") {
+        if (salesResult.IsSales == "Y") {
             $('.divSales').show();
             $('#hidIsSales').val('Y')
         }
@@ -371,6 +393,9 @@ function CheckIsSales() {
         return null
     }
     return TOPCO.ajax('../../Handlers/eForm008.ashx?method=CheckIsSales&empno=' + empno + '&regdates=' + regdates + '&regdatee=' + regdatee);
+}
+function GetProjectInfo(projectNo) {
+    return TOPCO.ajax('../../Handlers/eForm008.ashx?method=GetProjectInfo&projectno=' + projectNo);
 }
 function getPreviousAndNextMonthBounds(dateString) {
     let date = new Date(dateString.replace(/\//g, '-'));

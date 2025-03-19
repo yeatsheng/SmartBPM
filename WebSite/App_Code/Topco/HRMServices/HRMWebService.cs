@@ -284,7 +284,14 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetEmployeeOvertimeTypeOutput>(output.String[1].ToString()).Result;
+                    return new GetEmployeeOvertimeTypeData
+                    {
+                        OTTypeId = output.String[1].ToString(),
+                        OTTypeCode = output.String[2].ToString(),
+                        OTTypeName = output.String[3].ToString(),
+                        IsSalesRank = output.String[4].ToString(),
+                        AllownRestMinutes = output.String[5].ToString()
+                    };
                 }
             }
         }
