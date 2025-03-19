@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Services;
+using System.Data;
 
 public class eForm116 : YZServiceHandler
 {
@@ -44,13 +45,13 @@ public class eForm116 : YZServiceHandler
             case "C":
                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD(formData);
                 break;
-             case "D":
-                 result.DestinationUserD = _frmSrv.GetAllUsersInStationD_Plus(formData);
-                 result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
-                break;
-            case "E":  
+            case "D":
+                result.DestinationUserD = _frmSrv.GetAllUsersInStationD_Plus(formData);
                 result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
-               break;
+                break;
+            case "E":
+                result.DestinationUserFINISH= _frmSrv.GetAllUsersInStationA(formData);
+                break;
             default:
                 break;
 
@@ -58,7 +59,7 @@ public class eForm116 : YZServiceHandler
 
         return result;
     }
-   
+
     public object Assets(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -80,4 +81,42 @@ public class eForm116 : YZServiceHandler
         dataSet.Tables.Add(dt3);
         return dataSet;
     }
+
+
+    public object GetQuitUserLeaderValue(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var QuitUser = yz.GetString("QuitUser");
+
+
+        // 呼叫 GetFRM023R1 方法以獲取資料表
+        //DataTable dt = _frmSrv.GetLeaderValue(cocode, QuitUser);
+        DataTable dt = _frmSrv.GetLeader(cocode, QuitUser);
+
+
+        if (dt != null && dt.Rows.Count > 0)
+        {
+            // 創建一個物件以包含查詢結果
+            var resultList = new List<object>();
+
+            foreach (DataRow row in dt.Rows)
+            {
+                resultList.Add(new
+                {
+                    empno = row["empno"].ToString(),
+                    empnamec = row["empnamec"].ToString()
+                });
+            }
+
+            // 返回結果作為 JSON 格式
+            return new { Status = "Success", Data = resultList };
+        }
+        else
+        {
+            // 若無資料則回傳空的結果
+            return new { Status = "NoData", Message = "No matching records found." };
+        }
+    }
+
 }

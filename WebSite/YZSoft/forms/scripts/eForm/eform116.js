@@ -51,6 +51,8 @@ function approveDoTransaction(data) {
     return true;
 }
 function validationD1(frm116, frm116_D1) {
+
+    debugger;
     var msg = '';
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     for (var i = 0; i < frm116_D1.length; i++) {
@@ -218,6 +220,7 @@ function atcReceriverTempValueChange(e, row, text) {
     }
 }
 function atcQuitUserTempValueChange(e, row, text) {
+
     if (row === undefined) {
         return;
     }
@@ -303,8 +306,9 @@ function initD1AutoComplete() {
         }
     }
 }
-//一鍵指派交接人
+//一鍵指派交接人 將 AutoComplete(atcDesignee) 中選取的使用者資訊複製到每一列的接收人(Receriver)
 function DoingSendUser() {
+    debugger;
     var grid = agent.findGridFromTableName('', 'FRM116_D1');
     var count = grid.Blocks.length;
     if (count > 0) {
@@ -322,6 +326,58 @@ function DoingSendUser() {
         }
     }
 }
+
+function DoingLeaderTo() {
+    debugger;
+    var cocodeVal = YZSoft.LoginUser.CoCode;
+    var QuitUserNo = $("#atcQuitUserTemp_txt_Value").val(); // 離職人工號
+    if (!QuitUserNo) { return; }
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm116.ashx?method=GetQuitUserLeaderValue&cocode=' + cocodeVal + '&QuitUser=' + QuitUserNo);
+
+    if (resultData && resultData.Data && resultData.Data.length > 0) {
+        var empno = resultData.Data[0].empno;
+        var empnamec = resultData.Data[0].empnamec;
+        var combinedValue = empno + " " + empnamec; // 組合 empno 和 empnamec
+
+        //$("input[id$='atcReceriverTemp_txt_Value']").each(function (index) {
+        //    var hiddenInput = $(this);
+        //    var textInput = hiddenInput.closest("td").find("input[id$='atcReceriverTemp_txt_Text']");
+
+        //    if (hiddenInput.length > 0 && textInput.length > 0) {
+        //        // 更新欄位，隱藏欄位只存 empno，顯示欄位存 empno + empnamec
+        //        hiddenInput.val(empno);
+        //        textInput.val(combinedValue);
+        //    }
+        //});
+
+        var grid = agent.findGridFromTableName('', 'FRM116_D1');
+        //var count = grid.Blocks.length;
+        var count = grid?.Blocks?.length || 0; //使用 ?. 和 || 避免 grid.Blocks 為 null 或 undefined
+        if (count === 0) { return; }
+
+        //先取得隱藏欄位，下面才存得了值
+        let hidReceriver = $("div[name=hidReceriver] input");
+        let hidReceriverName = $("div[name=hidReceriverName] input");
+
+        for (var i = 0; i < count; i++) {
+            var tableid = $('#tableD1').find('div#Receriver table').eq(i)[0].id;
+
+            // 更新隱藏欄位和顯示欄位
+            hidReceriver[i].value = empno;
+            hidReceriverName[i].value = empnamec;
+
+            // 設定自動完成
+            TOPCO.setAutoComplete(tableid, combinedValue, empno);
+        }
+
+        //alert("接收人已成功更新為：" + combinedValue);
+    } else {
+        //alert("未找到對應的接收人資料！");
+    }
+}
+
+
 function DoingUserNameDeleteNO(data) {
     for (var i = 0; i < data.FormData.FRM116_D1.length; i++) {
         var D1_ReceriverName = data.FormData.FRM116_D1[i].ReceriverName.split(' ');
