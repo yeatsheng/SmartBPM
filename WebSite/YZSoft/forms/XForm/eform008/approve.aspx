@@ -162,10 +162,10 @@
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("eform008_", "補登原因")%>
                         </div>
-                        <div class="col-4 ContentB" id="divTempcardTitle" runat="server">
+                        <div class="col-4 ContentB">
                             <aspxform:XLabel ID="lblRegreason" runat="server"></aspxform:XLabel>
                         </div>
-                        <div class="col-2 Title bg-gray">
+                        <div class="col-2 Title bg-gray" id="divTempcardTitle" runat="server">
                             <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
                         </div>
                         <div class="col-4 ContentB" id="divTempcard" runat="server">
