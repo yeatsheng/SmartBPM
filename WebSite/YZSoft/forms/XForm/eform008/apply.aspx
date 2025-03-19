@@ -291,7 +291,7 @@
                             <%=PageLangs.Get("eform008_", "原因說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtReasonlist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtReasonlist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder divAttester">
