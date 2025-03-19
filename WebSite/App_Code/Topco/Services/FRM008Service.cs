@@ -223,10 +223,25 @@ public class FRM008Service
             return Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
         }
     }
-    public DataTable GetCoWorkList(string empno)
+    public DataTable GetCoWorkList(string empno, string empname)
     {
         var emplst = _hrmSrv.GetCoWorkList(empno);
-        return ConvertToDataTable(emplst);
+        if (emplst != null)
+        {
+            return ConvertToDataTable(emplst);
+        }
+        else
+        {
+            DataTable dt = new DataTable();
+            dt.Columns.Add("empno");
+            dt.Columns.Add("empname");
+            DataRow dr = dt.NewRow();
+            dr["empno"] = empno;
+            dr["empname"] = empname;
+            dt.Rows.Add(dr);
+            dt.AcceptChanges();
+            return dt;
+        }
     }
     public IEnumerable<GetAttendanceReasonsData> GetAttendanceReasons(string cocode)
     {
@@ -236,7 +251,7 @@ public class FRM008Service
     {
         cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
         var attesterList = _hrmSrv.GetAttesterList(cocode, includeHigh);
-        return ConvertToDataTable(attesterList);
+        return attesterList != null ? ConvertToDataTable(attesterList) : new DataTable();
     }
     public List<string> GetDuplicateForms(string empno, string regdates, string regdatee, string classcode)
     {
@@ -279,17 +294,24 @@ public class FRM008Service
     public string CheckIsDelayed(string empno, string openday, string regdate)
     {
         var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
-        var lastRegdate = _hrmSrv.GetAvailableBusinessDate(hrmEmpData.EmployeeId, openday, regdate);
-        if (lastRegdate != null)
+        if (hrmEmpData != null)
         {
-            if (Convert.ToDateTime(regdate) < Convert.ToDateTime(lastRegdate))
+            var lastRegdate = _hrmSrv.GetAvailableBusinessDate(hrmEmpData.EmployeeId, openday, regdate);
+            if (lastRegdate != null)
             {
-                return "Y";
+                if (Convert.ToDateTime(regdate) < Convert.ToDateTime(lastRegdate))
+                {
+                    return "Y";
+                }
+            }
+            else
+            {
+                return "無法取得您的排班資料!";
             }
         }
         else
         {
-            return "無法取得您的排班資料!";
+            return "無法取得HRM人事資料!";
         }
 
         return "N";
@@ -300,30 +322,37 @@ public class FRM008Service
         var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
         var dtRegdates = Convert.ToDateTime(regdates);
         var dtRegdatee = Convert.ToDateTime(regdatee);
-        do
+        if (hrmEmpData != null)
         {
-            var overtimeType = _hrmSrv.GetEmployeeOvertimeType(hrmEmpData.EmployeeId, dtRegdates.ToString("yyyy/MM/dd"));
-            if (overtimeType != null)
+            do
             {
-                isSaleRank = overtimeType.IsSalesRank;
-                break;
+                var overtimeType = _hrmSrv.GetEmployeeOvertimeType(hrmEmpData.EmployeeId, dtRegdates.ToString("yyyy/MM/dd"));
+                if (overtimeType != null)
+                {
+                    isSaleRank = overtimeType.IsSalesRank;
+                    break;
+                }
+                else
+                {
+                    isSaleRank = null;
+                }
+
+                dtRegdates.AddDays(1);
+            }
+            while (dtRegdates < dtRegdatee);
+
+            if (!string.IsNullOrEmpty(isSaleRank))
+            {
+                return isSaleRank;
             }
             else
             {
-                isSaleRank = null;
+                return "無法取得您的排班資料!";
             }
-
-            dtRegdates.AddDays(1);
-        }
-        while (dtRegdates < dtRegdatee);
-
-        if (!string.IsNullOrEmpty(isSaleRank))
-        {
-            return isSaleRank;
         }
         else
         {
-            return "無法取得您的排班資料!";
+            return "無法取得HRM人事資料!";
         }
     }
     public string CheckATMonthClosed(string empno, string regdates, string regdatee)

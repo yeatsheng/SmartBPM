@@ -60,7 +60,7 @@
         var fixedCocode = LoginUser.CoCode.Length == 1 ? LoginUser.CoCode + "XX" : LoginUser.CoCode;
 
         //員工
-        var emplist = srv.GetCoWorkList(LoginUser.UserID);
+        var emplist = srv.GetCoWorkList(LoginUser.UserID, LoginUser.UserName);
         ccEmpList.DataSource = emplist;
         ccEmpList.DataBind();
 
@@ -101,8 +101,11 @@
 
         ////證明同仁
         var attesterList = srv.GetAttesterList(fixedCocode, "N");
-        ccAttester.DataSource = attesterList;
-        ccAttester.DataBind();
+        if (attesterList.Rows.Count > 0)
+        {
+            ccAttester.DataSource = attesterList;
+            ccAttester.DataBind();
+        }
 
         //專案資訊
         var projects = srv.GetEFProjects(LoginUser.UserID);
