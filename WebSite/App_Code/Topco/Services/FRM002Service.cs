@@ -144,19 +144,36 @@ public class FRM002Service
     }
 
     //本年度已修習學分
-    public string GetCreditsEarned(string cocode, string year1, string empno)
+    public string GetCreditsEarned(string cocode, int year1, string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
         {
-            //正式區
-            var sql = string.Format(@"
-            SELECT Credits_ThisYear FROM [10.129.1.178].[TrainingASP3].[dbo].[V_TopcoEmpSumTrainingScore]
-            WHERE EmployeeID  = '{0}'
-            AND PassYear = '{1}'
+            var sql = "";
+            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+            if (currentUrl.Contains("portal.topco-global.com/bpm"))
+            {
+        
+                //正式區
+                sql = string.Format(@"
+                SELECT Credits_ThisYear FROM [10.129.1.178].[TrainingASP3].[dbo].[V_TopcoEmpSumTrainingScore]
+                WHERE EmployeeID  = '{0}'
+                AND PassYear = '{1}'
 ", empno, year1);
+            }
+            else
+            {
+                // 測試區沒有連線資訊
+                // 測試區直接回傳 0，不撈取 SQL
+                return "0";
+
+            }
 
             var result = ee.ExecuteScalar(sql);
-            return result != null ? result.ToString() : string.Empty;
+            // 如果 result 為 null 或空值，則回傳 "0"
+            return result != null ? result.ToString() : "0";
+
+            //var result = ee.ExecuteScalar(sql);
+            //return result != null ? result.ToString() : string.Empty;
         }
     }
 
@@ -456,8 +473,8 @@ public class FRM002Service
             //var dclassVal = formData.APP_EFORM_COMMON.Dclass;
             var dclassVal = formData.APP_EFORM_COMMON.Dclass.ToString().PadLeft(2, '0');
 
-            var BPChainID = GetBPChain(dclassVal, ApplySubsidyVal, cocodeVal);
-            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+            var BPChainID = GetBPChain(dclassVal, ApplySubsidyVal, cocodeVal);    
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, BPChainID, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
 
         }

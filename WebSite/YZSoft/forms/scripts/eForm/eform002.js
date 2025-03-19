@@ -86,7 +86,7 @@ function applyDoTransaction(data) {
     var cocodeval = YZSoft.LoginUser.CoCode;
     TimeUpdate(data);
     TOPCO.tempData = data;
-
+    
 
     var $TempClassAmt = $('#txtTempClassAmt input[type="text"]');
     var TempClassAmtVal = $TempClassAmt.val().replace(/,/g, '');
@@ -138,7 +138,14 @@ function applyDoTransaction(data) {
         }
 
     }
-
+    var ClassTime = $('#txtClassTime').text().trim();
+    TOPCO.setFormValue('FRM002', 'ClassTime', ClassTime);
+    var titleFolioAll = "";
+    var titleFolio = valueText["titleFolioText"];
+    var SClassDate = frm002.SClassDate ? frm002.SClassDate.split(' ')[0] : '';
+    var EClassDate = frm002.EClassDate ? frm002.EClassDate.split(' ')[0] : '';
+    titleFolioAll = titleFolio + SClassDate + '-' + EClassDate;
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
 
 
 
@@ -261,6 +268,9 @@ function validation(data) {
     }
     else if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) { //草稿did
         var val66 = "111";
+
+
+
     }
     else
     {
@@ -275,6 +285,10 @@ function validation(data) {
         if (frm002['Area'] == '') {
             msg += (validateMsg['NoAreaValue'] + '\n');
             result = false;
+        }
+        if (frm002['ClassCategory'] == '') {
+            msg += (validateMsg['NoClassCategoryValue'] + '\n');
+            result = false;
         } 
         //if (frm002['SClassDate'] == '' || frm002['EClassDate'] == '') {
         //    msg += (validateMsg['NoClassDateValue'] + '\n');
@@ -285,7 +299,7 @@ function validation(data) {
         //    result = false;
         //} 
         if (frm002['ClassAmt'] == '') {
-            msg += (validateMsg['NoClassAmtValue'] + '\n');
+            msg += (validateMsg['NoClassTimeValue'] + '\n');
             result = false;
         } 
         if (frm002['ApplySubsidy'] == '') {
@@ -314,7 +328,7 @@ function validation(data) {
             return false;
         }
         if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
-            msg += validateMsg['NoClassTimeValue'] + '\n';
+            msg += validateMsg['NoClassTimeNumberValue'] + '\n';
             //ClassTimeTitle.addClass('font-red');
             if (msg != '') alert(msg);
             return false;
@@ -331,12 +345,12 @@ function validation(data) {
                 return false;
             }
         }
-        if (frm002['ClassTime'] == '' || frm002['ClassTime'].trim().length == 0) {
-            msg += validateMsg['NoClassTimeValue'] + '\n';
-            //ClassTimeNumberTitle.addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
+        //if (frm002['ClassTime'] == '' || frm002['ClassTime'].trim().length == 0) {
+        //    msg += validateMsg['NoClassTimeValue'] + '\n';
+        //    //ClassTimeNumberTitle.addClass('font-red');
+        //    if (msg != '') alert(msg);
+        //    return false;
+        //}
 
         //var startDateInput = frm002['SClassDate']; // 開始日期
         //var endDateInput = frm002['EClassDate']; // 結束日期
@@ -407,6 +421,7 @@ function ValidationApprove(data) {
     //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
     if (bpStation === 'D' || bpStation === 'H') { //教育訓練主管(D)關卡自己填
         if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
+            //|| frm002['ApprovedSubsidy'] < 0
             msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
             result = false;
         }
@@ -600,19 +615,48 @@ function ShowKeeperTable() {
 }
 
 function addD1Row() {
-
+    debugger;
     var grid = agent.findGridFromTableName('', 'FRM002_D1');//取得BPM明細物件
     grid.appendBlock(0);//增加一行明細
-
+    calculateTotal();
 }
 
 function delD1Row(obj) {
-
+    debugger;
     var grid = agent.findGridFromTableName('', 'FRM002_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
+
+    calculateTotal()
 }
+//// 監聽所有 'div[id="txtAmt"]' 元素的值變動事件
+//$('div[id="txtSubClassTime"] .yz-xform-field-ele-input').on('change', function () {
+//    // 執行 calculateTotal 函數
+//    calculateTotal();
+//});
+
+// 綁定在父層，支援動態新增行
+$(document).on('input', 'div[id="txtSubClassTime"] .yz-xform-field-ele-input', function () {
+    calculateTotal(); // 立即重新計算總和
+});
+
+// 計算總和的函數
+function calculateTotal() {
+    var grid = agent.findGridFromTableName('', 'FRM002_D1');
+
+    var txtAmtValues = $('div[id="txtSubClassTime"]').map(function () {
+        return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
+    }).get();
+
+    var totalAmt = txtAmtValues.reduce(function (acc, value) {
+        return acc + value;
+    }, 0);
+
+    // 更新總和欄位的值到 txtClassTime
+    $('#txtClassTime').text(totalAmt);
+}
+
 function genBuisnessTripDate(val, stre, el) {
     
     var sDate = $('#hidSClassDate input').val().substring(0, 10).replace(/-/g, '/');
@@ -778,6 +822,8 @@ function ClassCategoryChange(val, e, target) {//單一課程、系列
         document.getElementById("div_delbtn").style.display = "none";
         $('#txtSubClassName input').val('');
         $('#txtSubClassTime input').val('');
+        $('#txtClassTime input').val('');
+        
     }
 
     

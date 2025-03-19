@@ -21,7 +21,10 @@
         uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform002_To", "至");
         //txtYearSubsidy.Text = LoginUser.UserName;
-        txtCreditsEarned.Text = "0";
+        
+        var txtCreditsEarnedVal = srv.GetCreditsEarned(LoginUser.CoCode,DateTime.Now.Year,LoginUser.UserID);
+        txtCreditsEarned.Text = txtCreditsEarnedVal;
+
         HRAssist3 = srv.HR_Assist3(LoginUser.CoCode);
 
         if (!string.IsNullOrEmpty(did)) {//暫存
@@ -140,7 +143,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250217064"></script>
+    <script src="../../scripts/eForm/eform002.js?2025021773"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -487,15 +490,25 @@
             }
 
             TOPCO.FnsReady.push(function () {
+                debugger;
                 //表單載入後事件
                 ApplyShowUI();
                 //TOPCO.lockRejectForm();
+
+                //if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
+                //    var val22 = $('#txtClassAmt input[type="text"]');
+                //    var $txtClassAmt = $('#txtClassAmt input[type="text"]').val();
+                //}
+
             });
+            valueText = {
+                titleFolioText: '<%= PageLangs.Get("eform002_titleFolioText", "個人教育訓練申請表 ")%>',
+            };
             validateMsg = {
                 NoClassNameValue: "<%= PageLangs.Get("eform002_NoClassName","課程名稱為必填！") %>",
                 NoUnitValue: "<%= PageLangs.Get("eform002_NoUnit","授課單位為必填！") %>",
                 NoAreaValue: "<%= PageLangs.Get("eform002_NoArea","受訓地點為必填！") %>",
-                
+                NoClassCategoryValue: "<%= PageLangs.Get("eform002_ClassCategory","課程類別為必填！") %>",
                 NoClassDateValue: "<%= PageLangs.Get("eform002_NoClassDate","上課日期為必填！") %>",
                 DateLateValue: "<%= PageLangs.Get("eform130_DateLate","上課開始日期不可晚於結束日期！") %>",
                 TimeLateValue: "<%= PageLangs.Get("eform130_TimeLate","上課開始時間不可晚於結束時間！") %>",
