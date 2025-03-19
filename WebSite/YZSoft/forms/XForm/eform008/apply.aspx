@@ -132,25 +132,29 @@
             hidTaskId.Value = Request["tid"].ToString();
         }
 
-        if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+
+        if (Request["did"] != null || Request["tid"] != null)
         {
-            ddlWorktimes_Hour.SelectedIndex = ddlWorktimes_Hour.Items.IndexOf(ddlWorktimes_Hour.Items.FindByValue(formData.FRM008.worktimes.Split(':')[0]));
-            ddlWorktimes_Min.SelectedIndex = ddlWorktimes_Min.Items.IndexOf(ddlWorktimes_Min.Items.FindByValue(formData.FRM008.worktimes.Split(':')[1]));
-        }
-        if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
-        {
-            ddlWorktimee_Hour.SelectedIndex = ddlWorktimee_Hour.Items.IndexOf(ddlWorktimee_Hour.Items.FindByValue(formData.FRM008.worktimee.Split(':')[0]));
-            ddlWorktimee_Min.SelectedIndex = ddlWorktimee_Min.Items.IndexOf(ddlWorktimee_Min.Items.FindByValue(formData.FRM008.worktimee.Split(':')[1]));
-        }
-        if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
-        {
-            ddlResttimes_Hour.SelectedIndex = ddlResttimes_Hour.Items.IndexOf(ddlResttimes_Hour.Items.FindByValue(formData.FRM008.resttimes.Split(':')[0]));
-            ddlResttimes_Min.SelectedIndex = ddlResttimes_Min.Items.IndexOf(ddlResttimes_Min.Items.FindByValue(formData.FRM008.resttimes.Split(':')[1]));
-        }
-        if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
-        {
-            ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
-            ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
+            if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
+            {
+                ddlWorktimes_Hour.SelectedIndex = ddlWorktimes_Hour.Items.IndexOf(ddlWorktimes_Hour.Items.FindByValue(formData.FRM008.worktimes.Split(':')[0]));
+                ddlWorktimes_Min.SelectedIndex = ddlWorktimes_Min.Items.IndexOf(ddlWorktimes_Min.Items.FindByValue(formData.FRM008.worktimes.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
+            {
+                ddlWorktimee_Hour.SelectedIndex = ddlWorktimee_Hour.Items.IndexOf(ddlWorktimee_Hour.Items.FindByValue(formData.FRM008.worktimee.Split(':')[0]));
+                ddlWorktimee_Min.SelectedIndex = ddlWorktimee_Min.Items.IndexOf(ddlWorktimee_Min.Items.FindByValue(formData.FRM008.worktimee.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
+            {
+                ddlResttimes_Hour.SelectedIndex = ddlResttimes_Hour.Items.IndexOf(ddlResttimes_Hour.Items.FindByValue(formData.FRM008.resttimes.Split(':')[0]));
+                ddlResttimes_Min.SelectedIndex = ddlResttimes_Min.Items.IndexOf(ddlResttimes_Min.Items.FindByValue(formData.FRM008.resttimes.Split(':')[1]));
+            }
+            if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
+            {
+                ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
+                ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
+            }
         }
     }
 </script>
