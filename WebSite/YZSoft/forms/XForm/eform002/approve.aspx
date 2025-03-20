@@ -165,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113086"></script>
+    <script src="../../scripts/eForm/eform002.js?20250113098"></script>
 
     <style>
         .TypeStyle { 
@@ -723,7 +723,7 @@
 
                 } 
                 if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH歸檔資料寫入Edureport
-                    //sendHR(data);
+                   <%-- //sendHR(data);
                     if (cocodeVal.startsWith("T")) {
                         // T開頭公司提示訊息
                         alert("<%= PageLangs.Get("eform002_confirm1","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>");
@@ -736,7 +736,7 @@
                         // 非T開頭公司提示訊息
                         //alert(validateMsg['confirm2']);
                         alert("<%= PageLangs.Get("eform002_confirm2","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>");
-                    }
+                    }--%>
                     return FinishHandle(TOPCO.tempData);
                 }
                 

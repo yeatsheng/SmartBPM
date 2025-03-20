@@ -21,7 +21,7 @@
         uceFormHeader.FormName = PageLangs.Get("eform002_FormName", "個人教育訓練申請表");
         lblTo.Text= lblTo2.Text= PageLangs.Get("eform002_To", "至");
         //txtYearSubsidy.Text = LoginUser.UserName;
-        
+
         var txtCreditsEarnedVal = srv.GetCreditsEarned(LoginUser.CoCode,DateTime.Now.Year,LoginUser.UserID);
         txtCreditsEarned.Text = txtCreditsEarnedVal;
 
@@ -55,8 +55,10 @@
         txtExitTime.XDataBind = txtExitTime.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
+        txtTempClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
         //hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
         txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
@@ -74,8 +76,17 @@
         txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
+        if (Request["did"] != null)
+        {//草稿
 
-        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryChange',{0})", rblClassCategory.XDataBind);
+            
+        }
+        else { 
+            
+        }
+
+        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryLoad',{0})", rblClassCategory.XDataBind);
+        //rblClassCategory.Express = string.Format("javascript('ClassCategoryChange',{0})", rblClassCategory.XDataBind);
         hidAreaName.HiddenExpress = string.Format("javascript('AreaNameValueChange',{0})", rblArea.XDataBind);
 
         txt2STimeH.Items.Add(new ListItem("",""));
@@ -143,7 +154,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?2025021773"></script>
+    <script src="../../scripts/eForm/eform002.js?2025021723"></script>
     <style>
     .w-10 {
             width: 11.6% !important;

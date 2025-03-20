@@ -1,5 +1,5 @@
 ﻿var formId = "FRM002";
-
+debugger;
 window.onload = function () {
     ////年度可用總金額千分位
     //let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
@@ -78,7 +78,7 @@ window.onload = function () {
 
 
 function applyDoTransaction(data) {
-    
+    debugger;
     var bpStation = $("#hidBpStation").val();
     var did = $("#hfDataDid").val();
     //var cocode = $("#hidCocode").val();
@@ -137,8 +137,12 @@ function applyDoTransaction(data) {
         }
 
     }
+
+    debugger;
+    var ClassTime1 = $('#txtClassTime').find('input').val();
+    var val676 = $('#txtClassTime').val();
     var ClassTime = $('#txtClassTime').text().trim();
-    TOPCO.setFormValue('FRM002', 'ClassTime', ClassTime);
+    TOPCO.setFormValue('FRM002', 'ClassTime', ClassTime1);
     var titleFolioAll = "";
     var titleFolio = valueText["titleFolioText"];
     var SClassDate = frm002.SClassDate ? frm002.SClassDate.split(' ')[0] : '';
@@ -259,6 +263,11 @@ function validation(data) {
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
+    if (frm002['ApplySubsidy'] == '') {
+        msg += (validateMsg['NoApplySubsidyValue'] + '\n');
+        result = false;
+    } 
+
 
     if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) { //退件
         var val66 = "111";
@@ -266,7 +275,7 @@ function validation(data) {
     else if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) { //草稿did
         var val66 = "111";
 
-
+        
 
     }
     else
@@ -287,14 +296,7 @@ function validation(data) {
             msg += (validateMsg['NoClassCategoryValue'] + '\n');
             result = false;
         } 
-        //if (frm002['SClassDate'] == '' || frm002['EClassDate'] == '') {
-        //    msg += (validateMsg['NoClassDateValue'] + '\n');
-        //    result = false;
-        //}
-        //if (frm002['ClassTime'] == '' || frm002['ClassTime'] == '0') { //「上課總時數」為 0 時，禁止送單
-        //    msg += (validateMsg['NoClassTimeValue'] + '\n');
-        //    result = false;
-        //} 
+
         if (frm002['ClassAmt'] == '') {
             msg += (validateMsg['NoClassTimeValue'] + '\n');
             result = false;
@@ -342,48 +344,7 @@ function validation(data) {
                 return false;
             }
         }
-        //if (frm002['ClassTime'] == '' || frm002['ClassTime'].trim().length == 0) {
-        //    msg += validateMsg['NoClassTimeValue'] + '\n';
-        //    //ClassTimeNumberTitle.addClass('font-red');
-        //    if (msg != '') alert(msg);
-        //    return false;
-        //}
-
-        //var startDateInput = frm002['SClassDate']; // 開始日期
-        //var endDateInput = frm002['EClassDate']; // 結束日期
-        //if (startDateInput && endDateInput) {
-        //    // 轉換日期格式，把 "/" 變成 "-"
-        //    var standardizedStartDate = startDateInput.replace(/\//g, "-");
-        //    var standardizedEndDate = endDateInput.replace(/\//g, "-");
-
-        //    // 轉換為 Date 物件
-        //    var startDate = new Date(standardizedStartDate);
-        //    var endDate = new Date(standardizedEndDate);
-
-        //    // 檢查開始日期是否晚於結束日期
-        //    if (startDate > endDate) {
-        //        msg += (validateMsg['DateLateValue'] + '\n'); // 錯誤訊息
-        //        result = false;
-        //    }
-        //}
-
-
-
-        //var dateInput = frm002['SClassDate']; // 獲取日期輸入值，例如 "2023-03-06 00:00:00.000"
-        //// 轉換日期格式，將 "/" 替換為 "-"
-        //var standardizedDateInput = dateInput.replace(/\//g, "-");
-        //var date1 = new Date(standardizedDateInput);
-        //// 獲取今天的日期
-        //var today = new Date();
-        //today.setHours(0, 0, 0, 0); // 清除時間部分，僅比較日期
-        //if (date1 <= today) {
-        //    //alert("所選日期必須在今天之後！");
-        //    msg += (validateMsg['alerttODAYValue'] + '\n');
-        //    result = false;
-
-        //}
-
-
+        
     }
 
     
@@ -400,6 +361,9 @@ function ValidationApprove(data) {
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
+    var cocode = APP_EFORM_COMMON.Cocode;
+
     if (bpStation === 'G') {
         //G-教育訓練承辦
          //開放填寫訓練類別ClassTypeDesc，必填
@@ -490,6 +454,13 @@ function ValidationApprove(data) {
             }
         }
         //result = false;
+    }
+    if (bpStation === 'FINISH' && cocode === "T") {
+        //「若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。」
+        alert(validateMsg['confirm1']);
+    }
+    if (bpStation === 'FINISH' && cocode !== "T") {
+        alert(validateMsg['confirm2']);
     }
 
 
@@ -659,7 +630,7 @@ $(document).on('input', 'div[id="txtSubClassTime"] .yz-xform-field-ele-input', f
     calculateTotal(); // 立即重新計算總和
 });
 
-// 計算總和的函數
+// 計算總時數的函數
 function calculateTotal() {
     var grid = agent.findGridFromTableName('', 'FRM002_D1');
 
@@ -672,7 +643,11 @@ function calculateTotal() {
     }, 0);
 
     // 更新總和欄位的值到 txtClassTime
-    $('#txtClassTime').text(totalAmt);
+    //$('#txtClassTime').text(totalAmt);
+    //$('#txtClassTime').val(totalAmt);
+    $('#txtClassTime').find('input').val(totalAmt);
+
+
 }
 
 function genBuisnessTripDate(val, stre, el) {
@@ -826,51 +801,89 @@ function TimeUpdate(data) {
     data.FormData.FRM002.SClassTime = STime;
     data.FormData.FRM002.EClassTime = ETime;
 }
-function ClassCategoryChange(val, e, target) {//單一課程、系列
-    var val33 = "";
-    debugger;
-    
+function clearTableInputs() {
+    //清空D1明細資料
+    var tableRows = document.querySelectorAll('tbody tr');
+    tableRows.forEach(function (row) {
+        var inputElements = row.querySelectorAll('input, select, textarea');
 
+        inputElements.forEach(function (input) {
+            if (input.type === 'text' || input.tagName === 'TEXTAREA') {
+                input.value = '';
+            } else if (input.tagName === 'SELECT') {
+                input.selectedIndex = 0;
+            }
+
+            // 移除包含输入字段的<td>元素
+
+        });
+    });
+}
+
+function ClassCategoryChange(val, e, target) {//單一課程s、系列 m 
+    debugger;
     if (val == "M") {
         document.getElementById("divAddedRevisions").style.display = "block";
         document.getElementById("div_delbtn").style.display = "block";
+
+        //$('#txtClassTime input').val('').prop('readonly', true);
+        // 清空並設為唯讀
+        //$('#txtClassTime input').val('');
+
+
     }
     else {
         document.getElementById("divAddedRevisions").style.display = "none";
         document.getElementById("div_delbtn").style.display = "none";
-        $('#txtSubClassName input').val('');
-        $('#txtSubClassTime input').val('');
-        $('#txtClassTime input').val('');
+        clearTableInputs();
         
+        // 清空並設為可編輯
+        $('#txtClassTime input').val('').prop('readonly', false);
+        //$('#txtClassTime').text('');
+
     }
 
-    
-    //if (val == "2") {
-    //    $('#dtpCT_SDate input').attr('disabled', false);
-    //    document.getElementById("dtpCT_SDate").style.display = "block";
-    //    $('#dtpCT_EDate input').attr('disabled', false);
-    //    document.getElementById("dtpCT_EDate").style.display = "block";
-    //    document.getElementById("lblDatesymbol").style.display = "block";
+    return false;
+}
 
-    //}
-    //else {
-    //    $('#dtpCT_SDate input').attr('disabled', true);
-    //    document.getElementById("dtpCT_SDate").style.display = "none";
-    //    $('#dtpCT_SDate input').val('');
-    //    $('#dtpCT_EDate input').attr('disabled', true);
-    //    document.getElementById("dtpCT_EDate").style.display = "none";
-    //    $('#dtpCT_EDate input').val('');
-    //    document.getElementById("lblDatesymbol").style.display = "none";
-    //}
 
+
+
+
+
+function ClassCategoryLoad(val, e, target) {//單一課程s、系列 m 
+    debugger;
+    if (val == "M") {
+        document.getElementById("divAddedRevisions").style.display = "block";
+        document.getElementById("div_delbtn").style.display = "block";
+
+        $('#txtClassTime input').prop('readonly', true);
+        //$('#txtClassTime').html('<input type="text" class="yz-xform-field-ele" readonly />');
+        //$('#txtClassTime').text('').attr('contenteditable', false); // 設為唯讀
+        /*$('#txtClassTime input').val('').prop('readonly', true);*/
+        // 清空並設為唯讀
+        //$('#txtClassTime input').val('');
+
+    }
+    else {
+        document.getElementById("divAddedRevisions").style.display = "none";
+        document.getElementById("div_delbtn").style.display = "none";
+        clearTableInputs();
+
+
+        $('#txtClassTime input').prop('readonly', false);
+        //$('#txtClassTime').html('<input type="text" class="yz-xform-field-ele" />');
+        //$('#txtClassTime').text('').attr('contenteditable', true); // 設為可編輯
+        // 清空並設為可編輯
+        //$('#txtClassTime input').val('').prop('readonly', false);
+        //$('#txtClassTime').text('');
+
+    }
 
     return false;
 }
 
 function ClassCategoryapprove(val, e, target) {//單一課程、系列
-    var val33 = "";
-    debugger;
-
 
     if (val == "M") {
         document.getElementById("div_delbtn").style.display = "block";
