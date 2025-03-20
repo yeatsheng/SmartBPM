@@ -1,5 +1,5 @@
 ﻿var formId = "FRM002";
-debugger;
+
 window.onload = function () {
     ////年度可用總金額千分位
     //let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
@@ -78,7 +78,6 @@ window.onload = function () {
 
 
 function applyDoTransaction(data) {
-    debugger;
     
     var bpStation = $("#hidBpStation").val();
     var did = $("#hfDataDid").val();
@@ -170,7 +169,7 @@ function applyDoTransaction(data) {
     return true;
 }
 function approveDoTransaction(data) {//簽核加上
-    debugger;
+
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
     var cocode = $("#hidCocode").val();
@@ -215,7 +214,7 @@ function approveDoTransaction(data) {//簽核加上
         //開放填寫訓練類別ClassTypeDesc，必填
         // 解除某個選項的 disabled（jQuery版）
         //TOPCO.setFormValue('FRM002', 'ClassType', resultData.ClassType);
-        debugger;
+
         var QuitScriptVal = $('#txtQuitScript textarea').val();
         TOPCO.setFormValue('FRM002', 'QuitScript', QuitScriptVal);
 
@@ -235,7 +234,6 @@ function approveDoTransaction(data) {//簽核加上
 
         //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
         //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
-
 
     }
 
@@ -258,7 +256,6 @@ function approveDoTransaction(data) {//簽核加上
 
 function validation(data) {
 
-    debugger;
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
@@ -427,6 +424,28 @@ function ValidationApprove(data) {
         }
     }
 
+    if (bpStation === 'D') {
+        if (frm002['ApprovedSubsidy'] > frm002['ApplySubsidy']) { //核定大於申請
+            if (confirm(validateMsg['confirm5'] + frm002['ApprovedSubsidy'] + validateMsg['confirm6'] + frm002['ApplySubsidy'] + validateMsg['confirm7'])) {
+
+            } else {
+
+                result = false;
+            }
+            //alert(confirm(validateMsg['confirm5'] + frm002['ApprovedSubsidy'] + validateMsg['confirm6'] + frm002['ApplySubsidy'] + validateMsg['confirm7']));
+
+        }
+        if (frm002['ApprovedSubsidy'] < frm002['ApplySubsidy']) { //核定小於申請
+            if (confirm(validateMsg['confirm5'] + frm002['ApprovedSubsidy'] + validateMsg['confirm8'] + frm002['ApplySubsidy'] + validateMsg['confirm7'])) {
+
+            } else {
+
+                result = false;
+            }
+        }
+    }
+    
+
     if (bpStation === 'C') { // C-階層主管
         var comment = $('#uceFormComment_txtComment').val().trim();
         var ApplyDate = data['FormData']['APP_EFORM_COMMON']['ApplyDate'];
@@ -517,7 +536,7 @@ function ValidationApprove(data) {
 }
 
 function AreaNameValueChange(val, e, target) {
-    debugger;
+
     // 获取所有的radio元素
     const radioElements = document.querySelectorAll('input[type="radio"][name="rblArea"]');
 
@@ -538,7 +557,6 @@ function AreaNameValueChange(val, e, target) {
     return true;
 }
 function ClassTypeDescValueChange(val, e, target) {//訓練類別
-    debugger;
 
     if (val == "5") {
 
