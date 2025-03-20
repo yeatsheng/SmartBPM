@@ -50,8 +50,8 @@
         cpRegdates.HiddenExpress = string.Format("javascript('regdateChange',{0})", cpRegdates.XDataBind);
         ckbIncludeHigh.HiddenExpress = string.Format("javascript('includeHighChange',{0})", ckbIncludeHigh.XDataBind);
 
-        chkIscrossday.Text = PageLangs.Get("eform008_", "跨天班或休息日加班");
-        ckbIncludeHigh.Text = PageLangs.Get("eform008_", "包含高階主管");
+        chkIscrossday.Text = PageLangs.Get("eform008_Crossday_Title", "跨天班或休息日加班");
+        ckbIncludeHigh.Text = PageLangs.Get("eform008_Include_High_Title", "包含高階主管");
 
         PageInit(srv);
     }
@@ -73,8 +73,8 @@
         //臨時卡卡號補登原因
         ddlOtherreasonno.DataSource = new List<ListItem>
         {
-            new ListItem{ Value = "1", Text = PageLangs.Get("eform008_", "忘帶卡") },
-            new ListItem{ Value = "2", Text = PageLangs.Get("eform008_", "系統異常") },
+            new ListItem{ Value = "1", Text = PageLangs.Get("eform008_Forget_Card", "忘帶卡") },
+            new ListItem{ Value = "2", Text = PageLangs.Get("eform008_System_Abnormal", "系統異常") },
         };
         ddlOtherreasonno.DataBind();
 
@@ -120,7 +120,7 @@
         {
             divProject.Visible = false;
         }
-        ddlProjno.Items.Insert(0, new ListItem { Value = "", Text = PageLangs.Get("eform008_", "請依需要選擇專案...") });
+        ddlProjno.Items.Insert(0, new ListItem { Value = "", Text = PageLangs.Get("eform008_Select_Project", "請依需要選擇專案...") });
 
         //是否為幕僚人員
         hidIsStaff.Value = srv.CheckIsStaff(LoginUser.UserID) ? "Y" : "N";
@@ -197,7 +197,7 @@
                     <div class="row TBborder divEmpList">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "員工")%>
+                            <%=PageLangs.Get("eform008_Empno", "員工")%>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap">
@@ -213,19 +213,19 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "補登原因")%>
+                            <%=PageLangs.Get("eform008_RegReason", "補登原因")%>
                         </div>
                         <div class="col-4 ContentB">
                             <div class="col-4 ContentB">
                                 <aspxform:XDropDownList CssClass="w-100" Width="50px" ID="ddlRegreason" runat="server" DataTextField="regreasonname" DataValueField="regreason"></aspxform:XDropDownList>
                             </div>
                             <div class="col-8 ContentB divIsDelayed">
-                                <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("eform008_", "【逾期補登】(需簽核至總經理層級)")%></p>
+                                <p class="TableText font-red" style="margin-top: 5px"><%=PageLangs.Get("eform008_Delayed_Remark", "【逾期補登】(需簽核至總經理層級)")%></p>
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray divTempcard">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
+                            <%=PageLangs.Get("eform008_TempCard", "臨時卡卡號")%>
                         </div>
                         <div class="col-4 ContentB divTempcard">
                             <aspxform:XDropDownList CssClass="w-100" ID="ddlOtherreasonno" runat="server" DataTextField="Text" DataValueField="Value"></aspxform:XDropDownList>
@@ -235,12 +235,12 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "補登日期")%>
+                            <%=PageLangs.Get("eform008_RegDate", "補登日期")%>
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
                                 <aspxform:XDateTimePicker ID="cpRegdates" runat="server" BorderColor="#DCDCDC" BorderWidth="1" onchange="regdateChange();" />
-                                <div class="symbol divRegdatee" style="margin: 0 1rem;"><%=PageLangs.Get("eform008_", "至")%></div>
+                                <div class="symbol divRegdatee" style="margin: 0 1rem;"><%=PageLangs.Get("eform008_To", "至")%></div>
                                 <aspxform:XDateTimePicker ID="cpRegdatee" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
                                 <div class="tr-box" style="margin: 0.5rem 1rem;">
                                     <aspxform:XCheckBox ID="chkIscrossday" runat="server" />
@@ -251,11 +251,11 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "補登類別時間")%>
+                            <%=PageLangs.Get("eform008_RegTime", "補登類別時間")%>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-3 row">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "上班")%></div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Worktimes", "上班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -263,7 +263,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "休息開始")%></div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -271,7 +271,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "休息結束")%></div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -279,7 +279,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_", "下班")%></div>
+                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Worktimee", "下班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -291,7 +291,7 @@
                     <div class="row TBborder divObject">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "公務洽辦對象")%>
+                            <%=PageLangs.Get("eform008_Object", "公務洽辦對象")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtObject" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -300,7 +300,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "原因說明")%>
+                            <%=PageLangs.Get("eform008_Reasonlist", "原因說明")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtReasonlist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
@@ -309,7 +309,7 @@
                     <div class="row TBborder divAttester">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "證明同仁")%>
+                            <%=PageLangs.Get("eform008_Attester", "證明同仁")%>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccAttester" TextField="cnname" ValueField="code" runat="server" SearchField="code,cnname,name" class="yz-xform-field-wrap">
@@ -330,39 +330,39 @@
                     <div class="row TBborder" runat="server" id="divProject">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_", "專案資訊")%>
+                            <%=PageLangs.Get("eform008_ProjectInfo", "專案資訊")%>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList CssClass="w-100" ID="ddlProjno" runat="server" DataTextField="PROJNAME" DataValueField="PROJNO"></aspxform:XDropDownList>
                         </div>
                     </div>
                     <div class="rule" id="divRule_T">
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班牌者，需於前一日填寫。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 若補登原因為（忘打卡），請申請人按『送件』，即會出現指定人員之選項，可由此選定證明同仁。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時，共計四小時，依次類推。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. \"逾期補登\"簽核主管需簽至總經理層級。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_T_1", "1. 因公務未刷上班牌者，需於前一日填寫。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_T_2", "2. 若補登原因為（忘打卡），請申請人按『送件』，即會出現指定人員之選項，可由此選定證明同仁。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_T_3", "3. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時，共計四小時，依次類推。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_T_4", "4. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_T_5", "5. \"逾期補登\"簽核主管需簽至總經理層級。")%></p>
                     </div>
                     <div class="rule" id="divRule_Z">
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 因公務未刷上班卡者，除特殊情形：外須於前一日填寫。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 因公務未刷下班卡者，除特殊情形：外須於翌日內填寫，逾期視同忘打卡。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 若補登原因為忘打卡，請申請人按『送件』即會出現指定人員之選項，可由此選定證明同仁。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "5. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_1", "1. 因公務未刷上班卡者，除特殊情形：外須於前一日填寫。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_2", "2. 因公務未刷下班卡者，除特殊情形：外須於翌日內填寫，逾期視同忘打卡。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_3", "3. 若補登原因為忘打卡，請申請人按『送件』即會出現指定人員之選項，可由此選定證明同仁。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_4", "4. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_5", "5. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
                     </div>
                     <div class="rule" id="divRule">
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "2. 出勤補登事由填寫說明:")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(1)公務:上班日因業務需要(含公出、實習、支援及遷調服務單位或地點)未能按規定時間刷卡")%></p>
-                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "因公務而需一次補登多日上下班卡者，應於【出勤補登單】述明事由，並比照請假日數之簽核權限核准登錄銷案。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(2)加班:非上班日因業務需要(含公出、實習、支援及遷調服務單位或地點) 未能按規定時間刷卡")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(3)忘刷卡:")%></p>
-                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "須尋求一位證明同仁在【出勤補登單】上證明，再經由直屬部門主管簽核證明後登錄銷案。")%></p>
-                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "忘刷卡之次數每月不得超過二次，超過即無法補登，必須依規定請假。")%></p>
-                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_", "忘刷卡之次數當年度不得超過十次，超過即無法補登，必須依規定請假。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "(4)其他:非以上之原因而未能按規定時間刷卡者，請詳填其原因說明。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "3. 未依規定刷卡又未於時限內完成出勤補登或請假者，視同曠職。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_", "4. 因忘刷卡、其他事由之出勤補登不得列入全勤。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_1", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_2", "2. 出勤補登事由填寫說明:")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_2_1a", "(1)公務:上班日因業務需要(含公出、實習、支援及遷調服務單位或地點)未能按規定時間刷卡")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_Rule_2_1b", "因公務而需一次補登多日上下班卡者，應於【出勤補登單】述明事由，並比照請假日數之簽核權限核准登錄銷案。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_2_2", "(2)加班:非上班日因業務需要(含公出、實習、支援及遷調服務單位或地點) 未能按規定時間刷卡")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_2_3a", "(3)忘刷卡:")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_Rule_2_3b", "須尋求一位證明同仁在【出勤補登單】上證明，再經由直屬部門主管簽核證明後登錄銷案。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_Rule_2_3c", "忘刷卡之次數每月不得超過二次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red" style="margin-left: 2rem;"><%=PageLangs.Get("eform008_Rule_2_3d", "忘刷卡之次數當年度不得超過十次，超過即無法補登，必須依規定請假。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_2_4", "(4)其他:非以上之原因而未能按規定時間刷卡者，請詳填其原因說明。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_3", "3. 未依規定刷卡又未於時限內完成出勤補登或請假者，視同曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_4", "4. 因忘刷卡、其他事由之出勤補登不得列入全勤。")%></p>
                     </div>
                     <div class="mt-4">
                         <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="false" />
@@ -436,30 +436,30 @@
             FormTitle: '<%= PageLangs.Get("eform008_FormName", "出勤補登單") %>'
         };
         validateMsg = {
-            delayWarning: '<%= PageLangs.Get("eform008_waring_", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
-            regRemind: '<%= PageLangs.Get("eform008_waring_", "提醒：以後請注意補登時間請於[當月份]底完成補登,以免影響出缺勤補登權益")%>',
-            regdateStarEnd: '<%= PageLangs.Get("eform008_validate_", "補登日期的開始日期需小於結束日期")%>',
-            regdateOverdue: '<%= PageLangs.Get("eform008_validate_", "補登日期已逾補登期限！補登起訖日期應於表單發起日往前一個月的月初至往後一個月的月底期限內。")%>',
-            regdateDuplicate: '<%= PageLangs.Get("eform008_validate_", "您已申請過此期間的出勤補登，單號: {0}")%>',
-            applydateOverdue: '<%= PageLangs.Get("eform008_validate_", "表單申請日期已超過期限，無法進行補登！逾期補登-應於需補登日期次月15日前完成申請。")%>',
-            worktimeStartEnd: '<%= PageLangs.Get("eform008_validate_", "補登上下班時間 上班時間需小於下班時間")%>',
-            resttimeStartEnd: '<%= PageLangs.Get("eform008_validate_", "補登休息時間 休息開始時間需小於休息結束時間")%>',
-            holidayRegOnlyOne: '<%= PageLangs.Get("eform008_validate_", "休息日的休息卡只能選擇一天進行補登，無法同時補登兩天以上的休息卡")%>',
-            applyEqualAttester: '<%= PageLangs.Get("eform008_validate_", "證明同仁不能為自己。")%>',
-            attachFiles: '<%= PageLangs.Get("eform008_validate_", "請於原因說明詳述異常狀況並檢附異常畫面")%>',
-            monthClosed: '<%= PageLangs.Get("eform008_validate_", "考勤期間已關帳, 不可送審!")%>',
-            regCountCheck_T: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時共計四小時，依次類推")%>',
-            regCountCheck_Z: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假一小時，依次類推")%>',
-            regCountCheck: '<%= PageLangs.Get("eform008_validate_", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
-            regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
-            empnoEmpty: '<%= PageLangs.Get("eform008_validate_", "員工為必填！")%>',
-            regdateEmpty: '<%= PageLangs.Get("eform008_validate_", "補登日期為必填！")%>',
-            regtimeEmpty: '<%= PageLangs.Get("eform008_validate_", "補登類別時間為必填！")%>',
-            reasonListEmpty: '<%= PageLangs.Get("eform008_validate_", "原因說明為必填！")%>',
-            objectEmpty: '<%= PageLangs.Get("eform008_validate_", "公務洽辦對象為必填！")%>',
-            attesterEmpty: '<%= PageLangs.Get("eform008_validate_", "證明同仁為必填！")%>',
-            tempcardEmpty: '<%= PageLangs.Get("eform008_validate_", "臨時卡卡號為必填！")%>',
-            projectEmpty: '<%= PageLangs.Get("eform008_validate_", "專案資訊為必填！")%>',
+            delayWarning: '<%= PageLangs.Get("eform008_waring_delay", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
+            regRemind: '<%= PageLangs.Get("eform008_waring_thismonth", "提醒：以後請注意補登時間請於[當月份]底完成補登,以免影響出缺勤補登權益")%>',
+            regdateStarEnd: '<%= PageLangs.Get("eform008_validate_regdate", "補登日期的開始日期需小於結束日期")%>',
+            regdateOverdue: '<%= PageLangs.Get("eform008_validate_regdate_overdue", "補登日期已逾補登期限！補登起訖日期應於表單發起日往前一個月的月初至往後一個月的月底期限內。")%>',
+            regdateDuplicate: '<%= PageLangs.Get("eform008_validate_regdate_same", "您已申請過此期間的出勤補登，單號: {0}")%>',
+            applydateOverdue: '<%= PageLangs.Get("eform008_validate_applydate", "表單申請日期已超過期限，無法進行補登！逾期補登-應於需補登日期次月15日前完成申請。")%>',
+            worktimeStartEnd: '<%= PageLangs.Get("eform008_validate_worktime", "補登上下班時間 上班時間需小於下班時間")%>',
+            resttimeStartEnd: '<%= PageLangs.Get("eform008_validate_resttime", "補登休息時間 休息開始時間需小於休息結束時間")%>',
+            holidayRegOnlyOne: '<%= PageLangs.Get("eform008_validate_holiday_only_one", "休息日的休息卡只能選擇一天進行補登，無法同時補登兩天以上的休息卡")%>',
+            applyEqualAttester: '<%= PageLangs.Get("eform008_validate_attester_same", "證明同仁不能為自己。")%>',
+            attachFiles: '<%= PageLangs.Get("eform008_validate_attach", "請於原因說明詳述異常狀況並檢附異常畫面")%>',
+            monthClosed: '<%= PageLangs.Get("eform008_validate_month_closed", "考勤期間已關帳, 不可送審!")%>',
+            regCountCheck_T: '<%= PageLangs.Get("eform008_validate_regcount_T", "上班忘打卡每月以兩次為限，自第三次起，扣事假二小時，第四次，扣事假二小時共計四小時，依次類推")%>',
+            regCountCheck_Z: '<%= PageLangs.Get("eform008_validate_regcount_Z", "上班忘打卡每月以兩次為限，自第三次起，扣事假一小時，依次類推")%>',
+            regCountCheck: '<%= PageLangs.Get("eform008_validate_regcount", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
+            regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_regcount_year", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
+            empnoEmpty: '<%= PageLangs.Get("eform008_validate_empno_empty", "員工為必填！")%>',
+            regdateEmpty: '<%= PageLangs.Get("eform008_validate_regdate_empty", "補登日期為必填！")%>',
+            regtimeEmpty: '<%= PageLangs.Get("eform008_validate_regtime_empty", "補登類別時間為必填！")%>',
+            reasonListEmpty: '<%= PageLangs.Get("eform008_validate_reasonlist_empty", "原因說明為必填！")%>',
+            objectEmpty: '<%= PageLangs.Get("eform008_validate_object_empty", "公務洽辦對象為必填！")%>',
+            attesterEmpty: '<%= PageLangs.Get("eform008_validate_attester_empty", "證明同仁為必填！")%>',
+            tempcardEmpty: '<%= PageLangs.Get("eform008_validate_tempcard_empty", "臨時卡卡號為必填！")%>',
+            projectEmpty: '<%= PageLangs.Get("eform008_validate_project_empty", "專案資訊為必填！")%>',
         };
     </script>
 </body>
