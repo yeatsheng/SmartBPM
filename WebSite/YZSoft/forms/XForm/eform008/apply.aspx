@@ -60,7 +60,7 @@
         var fixedCocode = LoginUser.CoCode.Length == 1 ? LoginUser.CoCode + "XX" : LoginUser.CoCode;
 
         //員工
-        var emplist = srv.GetCoWorkList(LoginUser.UserID, LoginUser.UserName);
+        var emplist = srv.GetCoWorkList(LoginUser.CoCode, LoginUser.UserID, LoginUser.UserName);
         ccEmpList.DataSource = emplist;
         ccEmpList.DataBind();
 

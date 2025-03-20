@@ -223,11 +223,11 @@ public class FRM008Service
             return Convert.ToString(ee.ExecuteScalar(sql, sqlParams));
         }
     }
-    public DataTable GetCoWorkList(string empno, string empname)
+    public DataTable GetCoWorkList(string cocode, string empno, string empname)
     {
-        var emplst = _hrmSrv.GetCoWorkList(empno);
-        if (emplst != null)
+        if (new List<string> { "J07", "J10", "J17" }.Contains(cocode))
         {
+            var emplst = _hrmSrv.GetCoWorkList(empno);
             return ConvertToDataTable(emplst);
         }
         else
