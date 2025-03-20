@@ -21,6 +21,7 @@
         var fixedCocode = LoginUser.CoCode.Length == 1 ? LoginUser.CoCode + "XX" : LoginUser.CoCode;
 
         hidCocode.Value = LoginUser.CoCode;
+        hidCoName.Value = LoginUser.CoAbbv;
         hidEmpno.Value = LoginUser.UserID;
         hidEmpName.Value = LoginUser.UserName;
         hidOpenday.Value = srv.GetOpenDay(fixedCocode);
@@ -115,6 +116,10 @@
             ddlProjno.DataBind();
             hidIsRequireProject.Value = "Y";
         }
+        else
+        {
+            divProject.Visible = false;
+        }
         ddlProjno.Items.Insert(0, new ListItem { Value = "", Text = PageLangs.Get("eform008_", "請依需要選擇專案...") });
 
         //是否為幕僚人員
@@ -170,7 +175,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250319006"></script>
+    <script src="../../scripts/eForm/eform008.js?20250320002"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -191,6 +196,7 @@
                     <div class="mt-4"></div>
                     <div class="row TBborder divEmpList">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "員工")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -206,6 +212,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "補登原因")%>
                         </div>
                         <div class="col-4 ContentB">
@@ -217,6 +224,7 @@
                             </div>
                         </div>
                         <div class="col-2 Title bg-gray divTempcard">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "臨時卡卡號")%>
                         </div>
                         <div class="col-4 ContentB divTempcard">
@@ -226,6 +234,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "補登日期")%>
                         </div>
                         <div class="col-10 ContentB BrText">
@@ -241,6 +250,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "補登類別時間")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -280,6 +290,7 @@
                     </div>
                     <div class="row TBborder divObject">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "公務洽辦對象")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -288,6 +299,7 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "原因說明")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -296,6 +308,7 @@
                     </div>
                     <div class="row TBborder divAttester">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "證明同仁")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -314,8 +327,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row TBborder">
+                    <div class="row TBborder" runat="server" id="divProject">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("eform008_", "專案資訊")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -367,6 +381,7 @@
                 <input type="hidden" id="hidTaskId" runat="server">
                 <input type="hidden" id="hidBpStation" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
+                <input type="hidden" id="hidCoName" runat="server">
                 <input type="hidden" id="hidEmpno" runat="server">
                 <input type="hidden" id="hidEmpName" runat="server">
                 <input type="hidden" id="hidOpenday" runat="server">
@@ -437,6 +452,7 @@
             regCountCheck_Z: '<%= PageLangs.Get("eform008_validate_", "上班忘打卡每月以兩次為限，自第三次起，扣事假一小時，依次類推")%>',
             regCountCheck: '<%= PageLangs.Get("eform008_validate_", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
             regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
+            empnoEmpty: '<%= PageLangs.Get("eform008_validate_", "員工為必填！")%>',
             regdateEmpty: '<%= PageLangs.Get("eform008_validate_", "補登日期為必填！")%>',
             regtimeEmpty: '<%= PageLangs.Get("eform008_validate_", "補登類別時間為必填！")%>',
             reasonListEmpty: '<%= PageLangs.Get("eform008_validate_", "原因說明為必填！")%>',

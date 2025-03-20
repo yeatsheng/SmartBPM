@@ -25,6 +25,7 @@
         lblTempcardno.XDataBind = lblTempcardno.GetBPMBindingString(masterTable, colName: "tempcardno");
         lblObject.XDataBind = lblObject.GetBPMBindingString(masterTable, colName: "object");
         lblReasonlist.XDataBind = lblReasonlist.GetBPMBindingString(masterTable, colName: "reasonlist");
+        lblAttester.XDataBind = lblAttester.GetBPMBindingString(masterTable, colName: "attestername");
         lblProj.XDataBind = lblProj.GetBPMBindingString(masterTable, colName: "projno");
         lblProjname.XDataBind = lblProjname.GetBPMBindingString(masterTable, colName: "projname");
         lblSM.XDataBind = lblSM.GetBPMBindingString(masterTable, colName: "smempname");
@@ -109,7 +110,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250318001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250320002"></script>
     <style type="text/css">
         .rule {
             margin-top: 1rem;
@@ -195,6 +196,14 @@
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XLabel ID="lblReasonlist" runat="server"></aspxform:XLabel>
+                        </div>
+                    </div>
+                    <div class="row TBborder" id="divAttester" runat="server">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("eform008_", "證明同仁")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XLabel ID="lblAttester" runat="server"></aspxform:XLabel>
                         </div>
                     </div>
                     <div runat="server" id="divProject">
