@@ -130,6 +130,11 @@ public class FRM010Service
                 {
                     bpChainId = "supers-6";
                 }
+                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                {
+                    bpChainId = "supers-4";
+                }
             }
             if (formData.APP_EFORM_COMMON.Cocode == "J10")
             {
@@ -139,6 +144,11 @@ public class FRM010Service
                 if (formData.FRM010.SealTypeId == "11")
                 {
                     bpChainId = "supers-6";
+                }
+                //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+                if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+                {
+                    bpChainId = "supers-4";
                 }
             }
 
@@ -216,6 +226,11 @@ public class FRM010Service
             {
                 bpChainId = "supers-1";
             }
+            //文件性質：銀行往來-財會人員專用(15)& SealTypeId=財務印鑑3 簽核至「supers-4(副總級)」
+            if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3")
+            {
+                bpChainId = "supers-4";
+            }
         }
 
         //集團專案"勾選是，階層主管流程一律簽至該公司董事長
@@ -243,6 +258,9 @@ public class FRM010Service
                 if (formData.FRM010.SealTypeId == "11")
                 {
 
+                }
+                else if (formData.FRM010.DocumentTypeId == "17" && formData.FRM010.SealTypeId == "3") {
+                    //文件性質選擇「銀行往來-財會人員專用」=> 移除加入公司董事長
                 }
                 else
                 {

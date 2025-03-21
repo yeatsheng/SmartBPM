@@ -39,6 +39,7 @@
         lblMisTitle.InnerText = PageLangs.Get("eform116_Mis", "MIS硬體指派人");
         hidQuitUser.XDataBind = hidQuitUser.GetBPMBindingString(masterTable);
         lblQuitUserName.XDataBind = lblQuitUserName.GetBPMBindingString(masterTable);
+        lblQuitUser.XDataBind = lblQuitUser.GetBPMBindingString(masterTable);
         ddlMis.XDataBind = ddlMis.GetBPMBindingString(masterTable);
         hidPointSendUser.XDataBind = hidPointSendUser.GetBPMBindingString(masterTable);
         hidPointSendUserName.XDataBind = hidPointSendUserName.GetBPMBindingString(masterTable);
@@ -120,7 +121,13 @@
 
                         </div>
                         <div class="col-10 ContentB">
-                             <aspxform:XLabel ID="lblQuitUserName" runat="server"></aspxform:XLabel>
+                             <%--<aspxform:XLabel ID="lblQuitUserName" runat="server"></aspxform:XLabel>--%>
+
+                            <aspxform:XLabel ID="lblQuitUserName" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Left" runat="server" Text="("></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblQuitUser" runat="server"></aspxform:XLabel>
+                            <aspxform:XLabel ID="lblSalesmanEmpNo_Right" runat="server" Text=")"></aspxform:XLabel>
+
                          </div>
                     </div>
                     <div id="DesigneeUI" class="row TBborder">

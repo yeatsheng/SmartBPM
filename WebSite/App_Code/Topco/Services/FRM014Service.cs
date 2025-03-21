@@ -209,44 +209,92 @@ AND empno NOT IN ({3})
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
             string sqla;
-
-            // 檢查是否符合指定公司別
-            if (new[] { "M", "H", "K", "P", "L", "R" }.Contains(cocode))
+            Dictionary<string, string> deptnoMapping = new Dictionary<string, string>
             {
-                // 使用指定的部門號碼進行查詢
-                var deptnos = new[] { "06100", "06200", "06300", "06400", "06500", "06600" };
+                { "M", "06100" },
+                { "H", "06200" },
+                { "K", "06300" },
+                { "P", "06400" },
+                { "L", "06500" },
+                { "R", "06600" }
+            };
 
-                foreach (var deptno in deptnos)
-                {
-                    sqla = @"
-                select :DeptNo deptno, b.coabbv as deptabbv, 
-                       :DeptNo || ' ' || b.coabbv as CombinedField, 
-                       b.coabbv as deptnamec 
-                from dcd002$master a 
-                inner join dcd001$master b on a.cocode = b.cocode 
-                where a.cocode = :CoCode and rownum = 1";
+            if (deptnoMapping.ContainsKey(cocode))
+            {
+                string deptno = deptnoMapping[cocode];
 
-                    var sqlParams = new { DeptNo = deptno, CoCode = cocode };
-                    Console.WriteLine("Executing SQL: " + sqla); // 輸出查詢語句以檢查
-                    DataTable tempDt = ee.ExecuteDataTable(sqla, sqlParams);
-                    dt.Merge(tempDt);
-                }
+                sqla = @"
+            select :DeptNo deptno, b.coabbv as deptabbv, 
+                   :DeptNo || ' ' || b.coabbv as CombinedField, 
+                   b.coabbv as deptnamec 
+            from dcd002$master a 
+            inner join dcd001$master b on a.cocode = b.cocode 
+            where a.cocode = :CoCode and rownum = 1";
+
+                var sqlParams = new { DeptNo = deptno, CoCode = cocode };
+                Console.WriteLine("Executing SQL: " + sqla); // 檢查 SQL 查詢語句
+                dt = ee.ExecuteDataTable(sqla, sqlParams);
             }
             else
             {
-                // 如果不符合指定公司別，使用常規查詢
                 sqla = @"
-                select deptno, deptabbv, 
-                       deptno || ' ' || deptabbv as CombinedField
-                from dcd002$master
-                where cocode = :CoCode and status = '1'
-                order by deptno";
+            select deptno, deptabbv, 
+                   deptno || ' ' || deptabbv as CombinedField
+            from dcd002$master
+            where cocode = :CoCode and status = '1'
+            order by deptno";
                 dt = ee.ExecuteDataTable(sqla, new { CoCode = cocode });
             }
         }
 
         return dt;
     }
+
+
+    //public DataTable GetDeptData(string cocode)
+    //{
+    //    DataTable dt = new DataTable();
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    {
+    //        string sqla;
+
+    //        // 檢查是否符合指定公司別
+    //        if (new[] { "M", "H", "K", "P", "L", "R" }.Contains(cocode))
+    //        {
+    //            // 使用指定的部門號碼進行查詢
+    //            var deptnos = new[] { "06100", "06200", "06300", "06400", "06500", "06600" };
+
+    //            foreach (var deptno in deptnos)
+    //            {
+    //                sqla = @"
+    //            select :DeptNo deptno, b.coabbv as deptabbv, 
+    //                   :DeptNo || ' ' || b.coabbv as CombinedField, 
+    //                   b.coabbv as deptnamec 
+    //            from dcd002$master a 
+    //            inner join dcd001$master b on a.cocode = b.cocode 
+    //            where a.cocode = :CoCode and rownum = 1";
+
+    //                var sqlParams = new { DeptNo = deptno, CoCode = cocode };
+    //                Console.WriteLine("Executing SQL: " + sqla); // 輸出查詢語句以檢查
+    //                DataTable tempDt = ee.ExecuteDataTable(sqla, sqlParams);
+    //                dt.Merge(tempDt);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            // 如果不符合指定公司別，使用常規查詢
+    //            sqla = @"
+    //            select deptno, deptabbv, 
+    //                   deptno || ' ' || deptabbv as CombinedField
+    //            from dcd002$master
+    //            where cocode = :CoCode and status = '1'
+    //            order by deptno";
+    //            dt = ee.ExecuteDataTable(sqla, new { CoCode = cocode });
+    //        }
+    //    }
+
+    //    return dt;
+    //}
 
 
     //取得內部職稱資料清單:公司別(T、Z)SQL
