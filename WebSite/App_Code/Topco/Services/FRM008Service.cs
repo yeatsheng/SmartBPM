@@ -245,7 +245,7 @@ public class FRM008Service
     }
     public IEnumerable<GetAttendanceReasonsData> GetAttendanceReasons(string cocode)
     {
-        return _hrmSrv.GetAttendanceReasons(cocode);
+        return _hrmSrv.GetAttendanceReasons(cocode).OrderBy(o => o.regreason);
     }
     public DataTable GetAttesterList(string cocode, string includeHigh)
     {
@@ -293,25 +293,18 @@ public class FRM008Service
     }
     public string CheckIsDelayed(string empno, string openday, string regdate)
     {
-        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
-        if (hrmEmpData != null)
+        var applydate = DateTime.Now.ToString("yyyy/MM/dd");
+        var lastRegdate = _hrmSrv.GetAvailableBusinessDate(empno, openday, regdate);
+        if (lastRegdate != null)
         {
-            var lastRegdate = _hrmSrv.GetAvailableBusinessDate(hrmEmpData.EmployeeId, openday, regdate);
-            if (lastRegdate != null)
+            if (Convert.ToDateTime(applydate) > Convert.ToDateTime(lastRegdate))
             {
-                if (Convert.ToDateTime(regdate) < Convert.ToDateTime(lastRegdate))
-                {
-                    return "Y";
-                }
-            }
-            else
-            {
-                return "無法取得您的排班資料!";
+                return "Y";
             }
         }
         else
         {
-            return "無法取得HRM人事資料!";
+            return "尚未設定可補登天數!";
         }
 
         return "N";
@@ -341,11 +334,7 @@ public class FRM008Service
             }
             while (dtRegdates < dtRegdatee);
 
-            if (!string.IsNullOrEmpty(isSaleRank))
-            {
-                return isSaleRank;
-            }
-            else
+            if (string.IsNullOrEmpty(isSaleRank))
             {
                 return "無法取得您的排班資料!";
             }
@@ -354,6 +343,7 @@ public class FRM008Service
         {
             return "無法取得HRM人事資料!";
         }
+        return isSaleRank;
     }
     public string CheckATMonthClosed(string empno, string regdates, string regdatee)
     {

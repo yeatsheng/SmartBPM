@@ -69,6 +69,14 @@
         var attendReasons = srv.GetAttendanceReasons(fixedCocode);
         ddlRegreason.DataSource = attendReasons;
         ddlRegreason.DataBind();
+        foreach (ListItem item in ddlRegreason.Items)
+        {
+            if (item.Value.IndexOf("201") > -1)
+            {
+                ddlRegreason.SelectedIndex = ddlRegreason.Items.IndexOf(item);
+                break;
+            }
+        }
 
         //臨時卡卡號補登原因
         ddlOtherreasonno.DataSource = new List<ListItem>
