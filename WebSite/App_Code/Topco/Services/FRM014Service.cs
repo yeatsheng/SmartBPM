@@ -1189,9 +1189,8 @@ order by duty_type,dutyno
         //string hiringDepartment = formData.FRM014.CoCode + formData.FRM014.DeptNo;
         //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
 
-
-        string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
-
+        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
         //string hiringManager = "tschto1"; 
         string recruiter = formData.FRM014.ODEmpNo ?? "";
         //string recruiter = "tscrto1";
@@ -1830,7 +1829,26 @@ order by duty_type,dutyno
         }
     }
 
+    /// <summary>
+    /// 取得部門主管
+    /// </summary>
+    /// <param name="cocode"></param>
+    /// <returns></returns> 
+    public string GetLeader(string cocode, string deptno)
+    {
+        var sql = "select leader from DCD002$Master where cocode= :cocode and deptno= :deptno";
+        var sqlParams = new
+        {
+            cocode = cocode,
+            deptno = deptno,
+        };
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var result = ee.ExecuteScalar(sql, sqlParams);
 
+            return Convert.ToString(result);
+        }
+    }
 
     /// <summary>
     /// 取得證照要求
