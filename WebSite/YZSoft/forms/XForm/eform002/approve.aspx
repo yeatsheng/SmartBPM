@@ -165,7 +165,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250113098"></script>
+    <script src="../../scripts/eForm/eform002.js?20250320001"></script>
 
     <style>
         .TypeStyle { 
@@ -282,7 +282,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                           <%=PageLangs.Get("lblClassDate", "上課日期")%>
+                           <%=PageLangs.Get("EForm002_lblClassDate", "上課日期")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
                              <aspxform:XTextBox ID="hidSClassDate" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -443,7 +443,8 @@
                             <%=PageLangs.Get("EForm002_caption_6", "‧補助金額：(1) 一至四職等同仁每年以不超過新台幣一萬元為原則。(2) 五職等(含)以上同仁每年以不超過新台幣二萬元為原則。(3) 超過年度補助金額者須於表單內詳述受訓需求，表單簽核至集團董事長審核，經集團董事長核准後，費用得由公司補助。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
-                        <%= string.Format(PageLangs.Get("EForm001_caption_7", "‧國外受訓同仁須填寫國外訓練切結書；長期進修同仁及專案培訓同仁須填寫工作契約，並交人力資源一部{0}歸檔"), HRAssist3) %>
+                        <%= string.Format(PageLangs.Get("EForm002_caption_7", "‧國外受訓同仁須填寫國外訓練切結書；長期進修同仁及專案培訓同仁須填寫工作契約，並交人力資源一部{0}"), HRAssist3) %>
+                        <%=PageLangs.Get("EForm002_caption_71", "歸檔。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm001_caption_8", "‧敬請於課程結束日往後算的一個月內發起「個人教育訓練報告書」，以利學分認列。")%>
