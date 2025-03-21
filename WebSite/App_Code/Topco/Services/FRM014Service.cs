@@ -1143,9 +1143,10 @@ order by duty_type,dutyno
 
 
         string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
+
         //string hiringManager = "tschto1"; 
-        //string recruiter = formData.FRM014.ODEmpNo ?? "";
-        string recruiter = "tscrto1";
+        string recruiter = formData.FRM014.ODEmpNo ?? "";
+        //string recruiter = "tscrto1";
         
         //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
         //string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
@@ -1337,7 +1338,8 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""territory"": ""{0}"",", territory);
         jsonBuilder.AppendFormat(@"""workLocation"": ""{0}"",", workLocation);
         jsonBuilder.AppendFormat(@"""externalJobTitle"": ""{0}"",", externalJobTitle);
-        jsonBuilder.Append(@"""jobContacts"": [""tscadmin""],");
+        //jsonBuilder.Append(@"""jobContacts"": [""tscadmin""],");
+        jsonBuilder.AppendFormat(@"""jobContacts"": [""{0}""],", recruiter);
         jsonBuilder.Append(@"""predefinedProcesses"": [{");
         jsonBuilder.Append(@"""title"": ""主管面談"", ""examinations"": [{");
         jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30, ""examiners"": [""tscrto1""],");
