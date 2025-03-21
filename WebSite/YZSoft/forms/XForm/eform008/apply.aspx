@@ -183,11 +183,15 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250320002"></script>
+    <script src="../../scripts/eForm/eform008.js?20250321001"></script>
     <style type="text/css">
         .rule {
             display: none;
             margin-top: 1rem;
+            color: red;
+        }
+
+        .notFilled {
             color: red;
         }
     </style>
@@ -200,12 +204,12 @@
             </header>
             <section class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <div class="mt-4"></div>
                     <div class="row TBborder divEmpList">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_Empno", "員工")%>
+                            <span id="empnoTitle"><%=PageLangs.Get("eform008_Empno", "員工")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap">
@@ -233,7 +237,7 @@
                         </div>
                         <div class="col-2 Title bg-gray divTempcard">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_TempCard", "臨時卡卡號")%>
+                            <span id="tempcardTitle"><%=PageLangs.Get("eform008_TempCard", "臨時卡卡號")%></span>
                         </div>
                         <div class="col-4 ContentB divTempcard">
                             <aspxform:XDropDownList CssClass="w-100" ID="ddlOtherreasonno" runat="server" DataTextField="Text" DataValueField="Value"></aspxform:XDropDownList>
@@ -243,7 +247,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_RegDate", "補登日期")%>
+                            <span id="regdateTitle"><%=PageLangs.Get("eform008_RegDate", "補登日期")%></span>
                         </div>
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 tr-box">
@@ -259,7 +263,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_RegTime", "補登類別時間")%>
+                            <span id="regtimeTitle"><%=PageLangs.Get("eform008_RegTime", "補登類別時間")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-3 row">
@@ -299,7 +303,7 @@
                     <div class="row TBborder divObject">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_Object", "公務洽辦對象")%>
+                            <span id="objectTitle"><%=PageLangs.Get("eform008_Object", "公務洽辦對象")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtObject" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
@@ -308,7 +312,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_Reasonlist", "原因說明")%>
+                            <span id="reasonlistTitle"><%=PageLangs.Get("eform008_Reasonlist", "原因說明")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XTextBox ID="txtReasonlist" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="3"></aspxform:XTextBox>
@@ -317,7 +321,7 @@
                     <div class="row TBborder divAttester">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_Attester", "證明同仁")%>
+                            <span id="attesterTitle"><%=PageLangs.Get("eform008_Attester", "證明同仁")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <cc1:AutoComplete ID="ccAttester" TextField="cnname" ValueField="code" runat="server" SearchField="code,cnname,name" class="yz-xform-field-wrap">
@@ -338,7 +342,7 @@
                     <div class="row TBborder" runat="server" id="divProject">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_ProjectInfo", "專案資訊")%>
+                            <span id="projectTitle"><%=PageLangs.Get("eform008_ProjectInfo", "專案資訊")%></span>
                         </div>
                         <div class="col-10 ContentB">
                             <aspxform:XDropDownList CssClass="w-100" ID="ddlProjno" runat="server" DataTextField="PROJNAME" DataValueField="PROJNO"></aspxform:XDropDownList>
@@ -405,7 +409,7 @@
     </form>
     <script type="text/javascript">
         TOPCO.FnBeforeDraft = function (data) {
-            return saveDraft(data);
+            return tempDoTransaction(data);
         }
         TOPCO.FnBeforeSubmit = function (data) {
             return applyDoTransaction(data);

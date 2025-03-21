@@ -38,10 +38,27 @@
 
     return true;
 }
-function saveDraft(data) {
+function tempDoTransaction(data) {
     TOPCO.tempData = data;
 
     setValue();
+    if (!validation(data)) return false;
+
+    var warningMsg = '';
+    if (data.FormData.FRM008.isdelayed == "Y") {
+        var openday = $('#hidOpenday').val();
+        warningMsg += validateMsg["delayWarning"].replace('{0}', openday) + '\r\n';
+    }
+    var currentDate = new Date();
+    var regdate = new Date(data.regdates);
+    if (currentDate.getDate() > 10 && currentDate.getMonth() - regdate.getMonth() > 0) {
+        warningMsg += validateMsg["regRemind"] + '\r\n';
+    }
+
+    var reminderRegCountMsg = $('#hidReminderRegCount').val();
+    if (reminderRegCountMsg != '') {
+        waringMsg += reminderRegCountMsg + + '\r\n';
+    }
 
     return true;
 }
@@ -76,11 +93,44 @@ function validation(data) {
     var validResult = TOPCO.ajax('../../Handlers/eForm008.ashx?method=ValidateFormData', data['FormData']);
     var regreason = frm008.regreason;
 
-    //員工欄位檢核
+    $('#empnoTitle').removeClass('notFilled');
+    $('#tempcardTitle').removeClass('notFilled');
+    $('#regdateTitle').removeClass('notFilled');
+    $('#regtimeTitle').removeClass('notFilled');
+    $('#objectTitle').removeClass('notFilled');
+    $('#reasonlistTitle').removeClass('notFilled');
+    $('#attesterTitle').removeClass('notFilled');
+    $('#projectTitle').removeClass('notFilled');
+
+    //員工檢核
     var empno = frm008.empno;
     if (empno == '') {
         alert(validateMsg["empnoEmpty"]);
+        $('#empnoTitle').addClass('notFilled');
         return false;
+    }
+
+    //其他
+    if (regreason.indexOf('203') > -1) {
+        //臨時卡卡卡號
+        //忘帶卡
+        var otherregreason = frm008.otherreasonno;
+        if (otherregreason == '1') {
+            var tempcardno = frm008.tempcardno;
+            if (tempcardno == '') {
+                alert(validateMsg["tempcardEmpty"]);
+                $('#tempcardTitle').addClass('notFilled');
+                return false;
+            }
+        }
+        //系統異常
+        if (otherregreason == '2') {
+            var fileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
+            if (fileCount == 0) {
+                alert(validateMsg["attachFiles"]);
+                return false;
+            }
+        }
     }
 
     //補登日期檢核
@@ -89,6 +139,7 @@ function validation(data) {
     var regdatee = frm008.regdatee.replace(/\//g, '-');
     if (regdates == '' || regdatee == '') {
         alert(validateMsg["regdateEmpty"]);
+        $('#regdateTitle').addClass('notFilled');
         return false;
     }
     if (regdates > regdatee) {
@@ -128,6 +179,7 @@ function validation(data) {
     var secResttimee = timeToMinutes(frm008.resttimee);
     if (secWorktimes == 0 && secWorktimee == 0 && secResttimes == 0 && secResttimee == 0) {
         alert(validateMsg["regtimeEmpty"]);
+        $('#regtimeTitle').addClass('notFilled');
         return false;
     }
     else {
@@ -151,11 +203,6 @@ function validation(data) {
         alert(validateMsg["holidayRegOnlyOne"]);
         return false;
     }
-    var reasonlist = frm008.reasonlist;
-    if (reasonlist == '') {
-        alert(validateMsg["reasonListEmpty"]);
-        return false;
-    }
 
     //公務
     if (regreason.indexOf('201') > -1) {
@@ -163,8 +210,16 @@ function validation(data) {
         var object = frm008.object;
         if (object == '') {
             alert(validateMsg["objectEmpty"]);
+            $('#objectTitle').addClass('notFilled');
             return false;
         }
+    }
+    //原因說明
+    var reasonlist = frm008.reasonlist;
+    if (reasonlist == '') {
+        alert(validateMsg["reasonListEmpty"]);
+        $('#reasonlistTitle').addClass('notFilled');
+        return false;
     }
     //忘刷卡
     if (regreason.indexOf('1002') > -1) {
@@ -173,6 +228,7 @@ function validation(data) {
         var attester = frm008.attesterno;
         if (attester == "") {
             alert(validateMsg["attesterEmpty"]);
+            $('#attesterTitle').addClass('notFilled');
             return false;
         }
         if (applicant == attester) {
@@ -180,27 +236,7 @@ function validation(data) {
             return false;
         }
     }
-    //其他
-    if (regreason.indexOf('203') > -1) {
-        //臨時卡卡卡號
-        //忘帶卡
-        var otherregreason = frm008.otherreasonno;
-        if (otherregreason == '1') {
-            var tempcardno = frm008.tempcardno;
-            if (tempcardno == '') {
-                alert(validateMsg["tempcardEmpty"]);
-                return false;
-            }
-        }
-        //系統異常
-        if (otherregreason == '2') {
-            var fileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
-            if (fileCount == 0) {
-                alert(validateMsg["attachFiles"]);
-                return false;
-            }
-        }
-    }
+
     //判斷考勤資料是否能送審
     if (validResult.MonthClosed != "Y") {
         alert(validateMsg["monthClosed"]);
@@ -230,6 +266,7 @@ function validation(data) {
     var projectNo = frm008.projno;
     if (requireProject == "Y" && projectNo == '') {
         alert(validateMsg["projectEmpty"]);
+        $('#projectTitle').addClass('notFilled');
         return false;
     }
 

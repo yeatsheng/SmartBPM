@@ -59,6 +59,7 @@
 
         var regreason = formData.FRM008.regreason;
         divObject.Visible = regreason.IndexOf("201") > -1;
+        divAttester.Visible = regreason.IndexOf("1002") > -1;
         divTempcardTitle.Visible = regreason.IndexOf("203") > -1;
         divTempcard.Visible = regreason.IndexOf("203") > -1;
 
