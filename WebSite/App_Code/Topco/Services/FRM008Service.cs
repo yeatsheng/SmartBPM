@@ -245,7 +245,7 @@ public class FRM008Service
     }
     public IEnumerable<GetAttendanceReasonsData> GetAttendanceReasons(string cocode)
     {
-        return _hrmSrv.GetAttendanceReasons(cocode).OrderBy(o => o.regreason);
+        return _hrmSrv.GetAttendanceReasons(cocode).OrderByDescending(o => o.regreason.Contains("201")).ThenByDescending(o => o.regreason.Contains("1002")).ThenByDescending(o => o.regreason.Contains("203"));
     }
     public DataTable GetAttesterList(string cocode, string includeHigh)
     {

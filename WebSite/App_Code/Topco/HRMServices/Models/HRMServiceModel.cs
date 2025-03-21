@@ -66,6 +66,10 @@ namespace HRMWebServiceModel
     {
         public IEnumerable<GetAttesterListData> Result { get; set; }
     }
+    public class GetAttesterListOutput2
+    {
+        public GetAttesterListData Result { get; set; }
+    }
     public class GetAttesterListData
     {
         public string name { get; set; }

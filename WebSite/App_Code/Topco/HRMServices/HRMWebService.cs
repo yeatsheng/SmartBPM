@@ -315,7 +315,15 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetAttesterListOutput>(output.String[1].ToString()).Result;
+                    if (output.String[1].ToString().IndexOf("[") == -1)
+                    {
+                        var data = JsonConvert.DeserializeObject<GetAttesterListOutput2>(output.String[1].ToString()).Result;
+                        return new List<GetAttesterListData> { data };
+                    }
+                    else
+                    {
+                        return JsonConvert.DeserializeObject<GetAttesterListOutput>(output.String[1].ToString()).Result;
+                    }
                 }
             }
         }
