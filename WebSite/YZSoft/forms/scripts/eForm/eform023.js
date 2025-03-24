@@ -184,6 +184,7 @@ function approveDoTransaction(data) {//簽核加上
     var OldSealUsageVal = frm023.OldSealUsage;
     var OldSealTypeNameVal = frm023.OldSealTypeName;
     var OldASNOVal = frm023.OldAsno_Ex;
+    
     //var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm023['ApplySealType'] + '&sealname=' + frm023['ApplySealName']);
 
     //var val66 = frm023.OldSealUsageName;
@@ -193,6 +194,21 @@ function approveDoTransaction(data) {//簽核加上
         var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
         TOPCO.setFormValue('FRM023', 'OldSealTakeDate', formattedDate);
     }
+    var Keeper = frm023.Keeper;
+    var KeeperName = frm023.KeeperName;
+    debugger;
+    if (KeeperName !== "") {
+        if (Keeper === undefined || Keeper === "") {
+            var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetEmployeeNo&cocode=' + cocode + '&KeeperName=' + KeeperName);
+            var keeperNOAdd =  resultValue.empno;
+            TOPCO.setFormValue('FRM023', 'Keeper', keeperNOAdd);
+
+        }
+    }
+
+
+
+    
 
     TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);

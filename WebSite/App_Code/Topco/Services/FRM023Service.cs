@@ -526,6 +526,35 @@ public class FRM023Service
         }
         return ""; // 若查不到，則設為空字串
     }
+    /// <summary>
+    /// 查詢員工工號的輔助方法
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <param name="empnamec">姓名</param>
+    /// <returns>empnamec</returns>
+    public string GetEmployeeNo(string cocode, string empnamec)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = "SELECT empno FROM dcd003$master WHERE cocode = :cocode AND empnamec = :empnamec";
+            var sqlParams = new { cocode, empnamec };
+            var nameResult = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (nameResult.Rows.Count > 0)
+            {
+                var empNo = nameResult.Rows[0]["empno"].ToString();
+
+                // 判斷第一個字元是 '?'，補 '0' 替換
+                if (!string.IsNullOrEmpty(empNo) && empNo[0] == '?')
+                {
+                    empNo = "0" + empNo.Substring(1);  // 例: ?0003 → 00003
+                }
+
+                return empNo;
+            }
+        }
+        return "";  // 查不到回傳空字串
+    }
 
     /// <summary>
     /// 查詢TOPCO_SYS CFO財務長角色(MemberEmpNo)
