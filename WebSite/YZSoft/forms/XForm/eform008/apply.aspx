@@ -33,6 +33,7 @@
 
         ddlRegreason.XDataBind = ddlRegreason.GetBPMBindingString(masterTable, colName: "regreason");
         ddlOtherreasonno.XDataBind = ddlOtherreasonno.GetBPMBindingString(masterTable, colName: "otherreasonno");
+        txtTempcardno.XDataBind = txtTempcardno.GetBPMBindingString(masterTable, colName: "tempcardno");
         chkIscrossday.XDataBind = chkIscrossday.GetBPMBindingString(masterTable, colName: "iscrossday");
         txtObject.XDataBind = txtObject.GetBPMBindingString(masterTable, colName: "object");
         txtReasonlist.XDataBind = txtReasonlist.GetBPMBindingString(masterTable, colName: "reasonlist");
@@ -168,6 +169,10 @@
                 ddlResttimee_Hour.SelectedIndex = ddlResttimee_Hour.Items.IndexOf(ddlResttimee_Hour.Items.FindByValue(formData.FRM008.resttimee.Split(':')[0]));
                 ddlResttimee_Min.SelectedIndex = ddlResttimee_Min.Items.IndexOf(ddlResttimee_Min.Items.FindByValue(formData.FRM008.resttimee.Split(':')[1]));
             }
+            if (!string.IsNullOrEmpty(formData.FRM008.tempcardno))
+            {
+                txtTempcardno.Text = formData.FRM008.tempcardno;
+            }
         }
     }
 </script>
@@ -267,7 +272,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <div class="col-3 row">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Worktimes", "上班")%></div>
+                                <div class="col-4 Title" id="worktimesTitle"><%=PageLangs.Get("eform008_Worktimes", "上班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -275,7 +280,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></div>
+                                <div class="col-4 Title" id="resttimesTitle"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -283,7 +288,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row divSales">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></div>
+                                <div class="col-4 Title" id="resttimeeTitle"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -291,7 +296,7 @@
                                 </div>
                             </div>
                             <div class="col-3 row">
-                                <div class="col-4 Title"><%=PageLangs.Get("eform008_Worktimee", "下班")%></div>
+                                <div class="col-4 Title" id="worktimeeTitle"><%=PageLangs.Get("eform008_Worktimee", "下班")%></div>
                                 <div class="col-8 ContentB">
                                     <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
                                     <div class="symbol">：</div>
@@ -445,7 +450,8 @@
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
         Common = {
-            FormTitle: '<%= PageLangs.Get("eform008_FormName", "出勤補登單") %>'
+            FormTitle: '<%= PageLangs.Get("eform008_FormName", "出勤補登單") %>',
+            Delayed: '<%= PageLangs.Get("eform008_DelayedTitle", "逾期補登") %>'
         };
         validateMsg = {
             delayWarning: '<%= PageLangs.Get("eform008_waring_delay", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
@@ -454,6 +460,10 @@
             regdateOverdue: '<%= PageLangs.Get("eform008_validate_regdate_overdue", "補登日期已逾補登期限！補登起訖日期應於表單發起日往前一個月的月初至往後一個月的月底期限內。")%>',
             regdateDuplicate: '<%= PageLangs.Get("eform008_validate_regdate_same", "您已申請過此期間的出勤補登，單號: {0}")%>',
             applydateOverdue: '<%= PageLangs.Get("eform008_validate_applydate", "表單申請日期已超過期限，無法進行補登！逾期補登-應於需補登日期次月15日前完成申請。")%>',
+            worktimesIncomplete: '<%= PageLangs.Get("eform008_validate_worktimes_incomplete", "上班的時間不完整,請確認!")%>',
+            worktimeeIncomplete: '<%= PageLangs.Get("eform008_validate_worktimee_incomplete", "下班的時間不完整,請確認!")%>',
+            resttimesIncomplete: '<%= PageLangs.Get("eform008_validate_resttimes_incomplete", "休息開始的時間不完整,請確認!")%>',
+            resttimeeIncomplete: '<%= PageLangs.Get("eform008_validate_resttimee_incomplete", "休息結束的時間不完整,請確認!")%>',
             worktimeStartEnd: '<%= PageLangs.Get("eform008_validate_worktime", "補登上下班時間 上班時間需小於下班時間")%>',
             resttimeStartEnd: '<%= PageLangs.Get("eform008_validate_resttime", "補登休息時間 休息開始時間需小於休息結束時間")%>',
             holidayRegOnlyOne: '<%= PageLangs.Get("eform008_validate_holiday_only_one", "休息日的休息卡只能選擇一天進行補登，無法同時補登兩天以上的休息卡")%>',
@@ -466,7 +476,7 @@
             regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_regcount_year", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
             empnoEmpty: '<%= PageLangs.Get("eform008_validate_empno_empty", "員工為必填！")%>',
             regdateEmpty: '<%= PageLangs.Get("eform008_validate_regdate_empty", "補登日期為必填！")%>',
-            regtimeEmpty: '<%= PageLangs.Get("eform008_validate_regtime_empty", "補登類別時間為必填！")%>',
+            regtimeEmpty: '<%= PageLangs.Get("eform008_validate_regtime_empty", "請至少選一種補登類別時間")%>',
             reasonListEmpty: '<%= PageLangs.Get("eform008_validate_reasonlist_empty", "原因說明為必填！")%>',
             objectEmpty: '<%= PageLangs.Get("eform008_validate_object_empty", "公務洽辦對象為必填！")%>',
             attesterEmpty: '<%= PageLangs.Get("eform008_validate_attester_empty", "證明同仁為必填！")%>',

@@ -93,14 +93,7 @@ function validation(data) {
     var validResult = TOPCO.ajax('../../Handlers/eForm008.ashx?method=ValidateFormData', data['FormData']);
     var regreason = frm008.regreason;
 
-    $('#empnoTitle').removeClass('notFilled');
-    $('#tempcardTitle').removeClass('notFilled');
-    $('#regdateTitle').removeClass('notFilled');
-    $('#regtimeTitle').removeClass('notFilled');
-    $('#objectTitle').removeClass('notFilled');
-    $('#reasonlistTitle').removeClass('notFilled');
-    $('#attesterTitle').removeClass('notFilled');
-    $('#projectTitle').removeClass('notFilled');
+    $('.notFilled').removeClass('.notFilled');
 
     //員工檢核
     var empno = frm008.empno;
@@ -176,6 +169,34 @@ function validation(data) {
     }
 
     //補登時間檢核
+    var worktimes_hour = $('#ddlWorktimes_Hour :selected').val();
+    var worktimes_min = $('#ddlWorktimes_Min :selected').val();
+    if ((worktimes_hour !== '' && worktimes_min === '') || (worktimes_hour === '' && worktimes_min !== '')) {
+        alert(validateMsg["worktimesIncomplete"]);
+        $('#worktimesTitle').addClass('notFilled');
+        return false;
+    }
+    var worktimee_hour = $('#ddlWorktimee_Hour :selected').val();
+    var worktimee_min = $('#ddlWorktimee_Min :selected').val();
+    if ((worktimee_hour !== '' && worktimee_min === '') || (worktimee_hour === '' && worktimee_min !== '')) {
+        alert(validateMsg["worktimeeIncomplete"]);
+        $('#worktimeeTitle').addClass('notFilled');
+        return false;
+    }
+    var resttimes_hour = $('#ddlResttimes_Hour :selected').val();
+    var resttimes_min = $('#ddlResttimes_Min :selected').val();
+    if ((resttimes_hour !== '' && resttimes_min === '') || (resttimes_hour === '' && resttimes_min !== '')) {
+        alert(validateMsg["resttimesIncomplete"]);
+        $('#resttimesTitle').addClass('notFilled');
+        return false;
+    }
+    var resttimee_hour = $('#ddlResttimee_Hour :selected').val();
+    var resttimee_min = $('#ddlResttimee_Min :selected').val();
+    if ((resttimee_hour !== '' && resttimee_min === '') || (resttimee_hour === '' && resttimee_min !== '')) {
+        alert(validateMsg["resttimeeIncomplete"]);
+        $('#resttimeeTitle').addClass('notFilled');
+        return false;
+    }
     var secWorktimes = timeToMinutes(frm008.worktimes);
     var secWorktimee = timeToMinutes(frm008.worktimee);
     var secResttimes = timeToMinutes(frm008.resttimes);
@@ -186,15 +207,18 @@ function validation(data) {
         return false;
     }
     else {
+        //填寫完整檢查先後
         if (secWorktimes > 0 && secWorktimee > 0) {
             if (secWorktimes > secWorktimee) {
                 alert(validateMsg["worktimeStartEnd"]);
+                $('#regtimeTitle').addClass('notFilled');
                 return false;
             }
         }
         if (secResttimes > 0 && secResttimee > 0) {
             if (secResttimes > secResttimee) {
                 alert(validateMsg["resttimeStartEnd"]);
+                $('#regtimeTitle').addClass('notFilled');
                 return false;
             }
         }
@@ -236,6 +260,7 @@ function validation(data) {
         }
         if (applicant == attester) {
             alert(validateMsg["applyEqualAttester"]);
+            $('#attesterTitle').addClass('notFilled');
             return false;
         }
     }
@@ -372,6 +397,8 @@ function regreasonChange(val, e, target) {
     $('.divRegdatee').hide();
     $('#cpRegdatee').hide();
 
+    $('.notFilled').removeClass('.notFilled');
+
     var regdates = $('#cpRegdates input').val()
     var regreason = $('#ddlRegreason :selected').val();
     //公務
@@ -396,7 +423,9 @@ function otherregreasonChange(val, e, target) {
     var otherregreason = $('#ddlOtherreasonno :selected').val();
     if (otherregreason == '1') {
         $('#txtTempcardno').show();
-        $('#txtTempcardno input').val('');
+        if ($('#txtTempcardno input').val() == '0000') {
+            $('#txtTempcardno input').val('');
+        }
     }
     if (otherregreason == '2') {
         $('#txtTempcardno').hide();
