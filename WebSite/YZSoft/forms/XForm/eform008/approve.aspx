@@ -23,8 +23,8 @@
         lblEmpname.XDataBind = lblEmpname.GetBPMBindingString(masterTable, colName: "empnamec");
         lblRegreason.XDataBind = lblRegreason.GetBPMBindingString(masterTable, colName: "regreasonname");
         lblTempcardno.XDataBind = lblTempcardno.GetBPMBindingString(masterTable, colName: "tempcardno");
-        lblObject.XDataBind = lblObject.GetBPMBindingString(masterTable, colName: "object");
-        lblReasonlist.XDataBind = lblReasonlist.GetBPMBindingString(masterTable, colName: "reasonlist");
+        uctObject.XDataBind = uctObject.GetBPMBindingString(masterTable, colName: "object");
+        uctReasonlist.XDataBind = uctReasonlist.GetBPMBindingString(masterTable, colName: "reasonlist");
         lblAttester.XDataBind = lblAttester.GetBPMBindingString(masterTable, colName: "attestername");
         lblProj.XDataBind = lblProj.GetBPMBindingString(masterTable, colName: "projno");
         lblProjname.XDataBind = lblProjname.GetBPMBindingString(masterTable, colName: "projname");
@@ -180,7 +180,7 @@
                             <%=PageLangs.Get("eform008_", "公務洽辦對象")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblObject" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctObject" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -196,7 +196,7 @@
                             <%=PageLangs.Get("eform008_", "原因說明")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XLabel ID="lblReasonlist" runat="server"></aspxform:XLabel>
+                            <uc3:ucHtmlText ID="uctReasonlist" runat="server" />
                         </div>
                     </div>
                     <div class="row TBborder" id="divAttester" runat="server">
