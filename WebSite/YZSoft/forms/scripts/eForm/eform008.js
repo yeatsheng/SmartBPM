@@ -342,10 +342,10 @@ function setValue() {
     }
 
     if (projectNo != '') {
+        TOPCO.setFormValue(formId, "projno", projectNo);
+        TOPCO.setFormValue(formId, "projname", projectName);
         if (!((cocode == 'H' || cocode == 'H01') && (projectNo.charAt(3) == 'D' || projectNo.charAt(3) == 'Q'))) {
             var pjInfo = GetProjectInfo(projectNo);
-            TOPCO.setFormValue(formId, "projno", projectNo);
-            TOPCO.setFormValue(formId, "projname", projectName);
             TOPCO.setFormValue(formId, "smempno", pjInfo.sm);
             TOPCO.setFormValue(formId, "smempname", pjInfo.smname);
             TOPCO.setFormValue(formId, "pmempno", pjInfo.pm);
