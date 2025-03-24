@@ -98,9 +98,9 @@ public class eForm023 : YZServiceHandler
         var cacheName = yz.GetString("cacheName", "");
         var cocode = yz.GetString("cocode");
         var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-        var keeper = yz.GetString("keeper");
-
-        var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+        var keeper = yz.GetString("keeper"); 
+        var ApplyScriptVal = yz.GetString("ApplyScriptVal");
+        var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper,ApplyScriptVal);
 
         //if (queryDesc == "其他")
         //{
