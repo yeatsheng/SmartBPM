@@ -11,8 +11,7 @@ using System.Web;
 using System.IO;
 using Topco.DAL;
 using System.Web.UI.DataVisualization.Charting;
-
-
+using System.Windows.Forms;
 
 /// <summary>
 /// FRM044Service 的摘要描述
@@ -492,6 +491,7 @@ and ducode='O' and isactive='1'
             ON hist.CoCode = t1.cocode 
             AND hist.eFormInstID = t1.forminstid 
             AND hist.SUser = t1.empno 
+            AND ISNULL(hist.SUser, '') = ISNULL(t1.empno, '')
             ORDER BY t1.empno", foodchnList, foodchnList_QuitNot, excludeFormInstIDs1);
 
             // 執行 SQL 並獲取資料
@@ -1485,6 +1485,40 @@ AND actiontype='FINISH'
 
         return string.Join(";", receiverList);
     }
+    public bool CheckPermission(string cocode,string empno)
+    {
+        string sql = @"
+        SELECT DISTINCT a.empno 
+        FROM groupfoodchn a
+        JOIN dcd003$master b ON a.empno = b.empno AND a.cocode = b.cocode
+        WHERE a.supervisor = :empno 
+        AND a.cocode = :cocode
+        AND b.estatus <> '3'
+    ";
+
+        try
+        {
+            using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+            {
+                DataTable dt = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+
+                if (dt == null || dt.Rows.Count == 0)
+                {
+                    //MessageBox.Show("您沒有權限");
+                    return false;
+                }
+
+                return true;
+            }
+        }
+        catch (Exception ex)
+        {
+            //MessageBox.Show($"權限檢查錯誤: {ex.Message}");
+            return false;
+        }
+    }
+
+
 
 
 

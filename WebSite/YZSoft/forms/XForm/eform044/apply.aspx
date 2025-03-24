@@ -22,6 +22,15 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hidBpStation.Value = bpStation;
+
+        //表單權限控管
+        if (!srv.CheckPermission(LoginUser.CoCode, LoginUser.UserID))
+        {
+            HasPermission = false;
+            PermissionMsg = PageLangs.Get("eform044_CheckUser", "您沒有權限！");
+            return;
+        }
+
         // 多國語處理
         InitializeLang();
 
