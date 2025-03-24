@@ -125,8 +125,11 @@ function validation(data) {
         }
         //系統異常
         if (otherregreason == '2') {
-            var fileCount = $('#uceFormFileUpload_attAttachFiles').find('small').length;
-            if (fileCount == 0) {
+            //取的附加檔案
+            var files = TOPCO.getUploadFiles().map(function (file) {
+                return file.fileid;
+            });
+            if (files.length == 0) {
                 alert(validateMsg["attachFiles"]);
                 return false;
             }
