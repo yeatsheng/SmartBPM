@@ -1233,7 +1233,7 @@ function getKeepUser() {
     //取得申請原因
     var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
     var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
-
+    var ApplyScriptVal = ddlApplyScriptValue; //重制等於1
     if (ddlOldSealUsageValue === "1") { //舊印章是保留
 
 
@@ -1266,20 +1266,21 @@ function getKeepUser() {
         document.getElementById('atcKeeper_txt_Text').value = keeperuser;
         document.getElementById('atcKeeper_txt_Value').value = keeperVal;
 
-        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
+        
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal)
     }
     else {
         //保管人欄位為空使用印鑑類別取得dfx075保管人撈取相關原保管人資訊提供下拉選項選擇
         var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPdfx075Keepuser&cocode=' + cocodeVal + '&queryDesc=' + sealName);
         var keeperVal = resultdfxData.keeperVal;
-        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal)
 
     }
 
 }
 
-function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
-
+function updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal) {
+    debugger;
     var $table = $('#atcOldKeeper');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
 
@@ -1287,7 +1288,7 @@ function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
     //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
     var cacheName = atcOldKeeper_txt_Text_parameter.extraParams.cacheName;
-    var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal;
+    var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal + '&ApplyScriptVal=' + ApplyScriptVal;
     TOPCO.ajax(url);
 
 }

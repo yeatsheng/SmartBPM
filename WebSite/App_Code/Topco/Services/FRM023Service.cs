@@ -1129,7 +1129,7 @@ order by A.cocode,A.deptno,A.empno
         }
     }
 
-    public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper)
+    public DataTable GetOldKeeperChange(string cocode, string queryDesc, string keeper, string ApplyScriptVal)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString))
         {
@@ -1141,8 +1141,8 @@ order by A.cocode,A.deptno,A.empno
               AND asdesc = :QueryDesc
         ";
 
-            // 如果 queryDesc 不等於 "其他"，才加入 keepuser 條件
-            if (queryDesc != "其他")
+            // 如果 queryDesc 不等於 "其他"， 申請原因不等於重製，才加入 keepuser 條件
+            if (queryDesc != "其他" && ApplyScriptVal != "1")
             {
                 sql += " AND keepuser = :Keeper";
             }
