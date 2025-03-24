@@ -1141,10 +1141,13 @@ order by A.cocode,A.deptno,A.empno
               AND asdesc = :QueryDesc
         ";
 
-            // 如果 queryDesc 不等於 "其他"， 申請原因不等於重製，才加入 keepuser 條件
-            if (queryDesc != "其他" && ApplyScriptVal != "1")
+            // 如果 queryDesc 不等於 "其他"， 申請原因等於原始申請，才加入 keepuser 條件
+            if(queryDesc != "其他")
             {
-                sql += " AND keepuser = :Keeper";
+                if (ApplyScriptVal == "0") { 
+                    sql += " AND keepuser = :Keeper";
+                }
+                
             }
             // 統一在最後加上排序
             sql += " ORDER BY asno";
