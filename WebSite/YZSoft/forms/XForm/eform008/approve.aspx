@@ -93,7 +93,14 @@
                 monthRegCount.Add(string.Format("{0}:{1}{2}", regReason.Name, regCount, PageLangs.Get("eform008_Times", "次")));
             }
         }
-        lblRegCount.Text = string.Join(", ", monthRegCount);
+        if (monthRegCount.Count() > 0)
+        {
+            lblRegCount.Text = string.Join(", ", monthRegCount);
+        }
+        else
+        {
+            lblRegCount.Text = PageLangs.Get("eform008_No_RegCount", "當月無任何補登記錄");
+        }
 
         var project = formData.FRM008.projno;
         divProject.Visible = !string.IsNullOrEmpty(formData.FRM008.projno);
