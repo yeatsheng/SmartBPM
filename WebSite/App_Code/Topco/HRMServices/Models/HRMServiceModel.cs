@@ -32,6 +32,10 @@ namespace HRMWebServiceModel
     {
         public IEnumerable<GetAttendanceReasonDataData> Result { get; set; }
     }
+    public class GetAttendanceReasonDataOutput2
+    {
+        public GetAttendanceReasonDataData Result { get; set; }
+    }
     public class GetAttendanceReasonDataData
     {
         public string Code { get; set; }

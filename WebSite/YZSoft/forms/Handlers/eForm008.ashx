@@ -175,7 +175,7 @@ public class eForm008 : YZServiceHandler
 
         if (formids.Count() > 0)
         {
-            result.DuplicateFormIDs = string.Join(", ", formids);
+            result.DuplicateFormIDs = string.Join(", ", formids.Distinct());
         }
 
         //若補登多天, 且包含假日, 且勾選休息開始或休息結束

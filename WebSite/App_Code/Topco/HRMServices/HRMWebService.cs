@@ -236,7 +236,19 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetAttendanceReasonDataOutput>(output.String[1].ToString()).Result;
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonDataData> { data.ToObject<GetAttendanceReasonDataData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonDataData>>();
+                    }
                 }
             }
         }
@@ -315,14 +327,18 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    if (output.String[1].ToString().IndexOf("[") == -1)
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
                     {
-                        var data = JsonConvert.DeserializeObject<GetAttesterListOutput2>(output.String[1].ToString()).Result;
-                        return new List<GetAttesterListData> { data };
-                    }
-                    else
-                    {
-                        return JsonConvert.DeserializeObject<GetAttesterListOutput>(output.String[1].ToString()).Result;
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttesterListData> { data.ToObject<GetAttesterListData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttesterListData>>();
                     }
                 }
             }
