@@ -217,7 +217,7 @@
                             <span id="empnoTitle"><%=PageLangs.Get("eform008_Empno", "員工")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap">
+                            <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap"  OnClientSelectedValueChanged="emplistChange">
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
                                         Title="工號" />
@@ -225,6 +225,9 @@
                                         Title="中文姓名" />
                                 </Columns>
                             </cc1:AutoComplete>
+                            <div id="divIsAgent">
+                                <p class="TableText font-red" style="margin-top: 0.5rem">【<%=PageLangs.Get("eform008_Agent_Title", "代填")%>】</p>
+                            </div>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -363,9 +366,8 @@
                     <div class="rule" id="divRule_Z">
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_1", "1. 因公務未刷上班卡者，除特殊情形：外須於前一日填寫。")%></p>
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_2", "2. 因公務未刷下班卡者，除特殊情形：外須於翌日內填寫，逾期視同忘打卡。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_3", "3. 若補登原因為忘打卡，請申請人按『送件』即會出現指定人員之選項，可由此選定證明同仁。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_4", "4. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
-                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_5", "5. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_3", "3. 忘打卡者無論發生幾次都要補登，不影響考勤之忘打卡次數每月以兩次為限，自第三次起，每次記遲到或早退一次，並扣事假一小時。")%></p>
+                        <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_Z_4", "4. 出勤補登單超過5個工作日（從發生之日起）還未發出者，視為曠職。")%></p>
                     </div>
                     <div class="rule" id="divRule">
                         <p class="ListText font-red"><%=PageLangs.Get("eform008_Rule_1", "1. 除部門主管（含）以上人員、另有簽呈核准免刷卡者，或上班地點無刷卡機裝置而另行規定者外，所有員工上下班均應按規定刷卡，無論任何原因未能按規定時間刷卡，或因疏忽忘刷卡者，須於三個工作日內填寫【出勤補登單】，由直屬部門主管簽核證明後登錄銷案；若逾期補登，則須由總經理層級核准，再由人資單位歸檔登錄。")%></p>
@@ -426,6 +428,7 @@
         TOPCO.FnsReady.push(function () {
             $('.rule').hide();
             $('.divEmpList').hide();
+            $('#divIsAgent').hide();
 
             var cocode = $('#hidCocode').val();
             var empno = $('#hidEmpno').val();

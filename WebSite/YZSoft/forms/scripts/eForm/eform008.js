@@ -542,3 +542,13 @@ function formatInputDate(date) {
 
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
 }
+function emplistChange(e, row, val) {
+    var empno = row.EMPNO;
+    var applier = $('#hidEmpno').val();
+    if (applier != empno) {
+        $('#divIsAgent').show();
+    }
+    else {
+        $('#divIsAgent').hide();
+    }
+}
