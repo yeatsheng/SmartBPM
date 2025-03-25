@@ -54,11 +54,17 @@
         dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
         txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+
+
         hidApplySubsidy.XDataBind = hidApplySubsidy.GetBPMBindingString(masterTable);
+        txtTempApplySubsidy.XDataBind = hidApplySubsidy.GetBPMBindingString(masterTable);
         txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
         hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
-
+        txtTempApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
         hidAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        txtTempAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
+
+
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
         txtCourseContent.XDataBind = txtCourseContent.GetBPMBindingString(masterTable);
         txtLearningExperience.XDataBind = txtLearningExperience.GetBPMBindingString(masterTable);
