@@ -1,0 +1,392 @@
+﻿<%@ Page Language="C#" Inherits="BaseForm" %>
+
+<%@ Register Assembly="XFormDesigner.Framework" Namespace="XFormDesigner.Framework.Web.UI" TagPrefix="aspxform" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormHeader.ascx" TagName="uceFormHeader" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApplyInfoHR.ascx" TagName="uceFormApplyInfoHR" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcFlowMetro.ascx" TagName="ucFlowMetro" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormApply.ascx" TagName="uceFormApply" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/Loading.ascx" TagName="loading" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcSelectCoSign.ascx" TagName="ucSelectCoSign" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcUsereFormHistory.ascx" TagName="ucUsereFormHistory" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormFileUpload.ascx" TagName="uceFormFileUpload" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
+<%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<script runat="server">
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        var masterTable = "FRM003";
+        var srv = new FRM003Service(_dbSrv);
+        var formName = PageLangs.Get("EFormName_003", "個人教育訓練報告書");
+        Title = formName;
+        uceFormHeader.FormName = formName;
+        var bpStation = GetBPstation();
+        hidBpStation.Value = bpStation;
+        // 多國語處理
+        InitializeLang();
+
+
+        if (Request["did"] != null)//草稿
+        {
+            //rblAreaId.Enabled = false;//出差地區
+        }
+
+
+        if (Request["tid"] != null)
+        {
+            atcAttachList.Enabled = false;
+
+            rblAreaId.Enabled = false;
+
+
+        }
+
+        #region BPM綁定主表資料欄位
+        ddlCateID.XDataBind = ddlCateID.GetBPMBindingString(masterTable);
+        hidCateName.XDataBind = hidCateName.GetBPMBindingString(masterTable);
+        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
+        rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
+        txtClassTypeDesc.XDataBind = txtClassTypeDesc.GetBPMBindingString(masterTable);
+        txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
+        rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
+        dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
+        dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
+        txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
+        txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
+        txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
+        txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
+        txtCourseContent.XDataBind = txtCourseContent.GetBPMBindingString(masterTable);
+        txtLearningExperience.XDataBind = txtLearningExperience.GetBPMBindingString(masterTable);
+        txtWorkApplication.XDataBind = txtWorkApplication.GetBPMBindingString(masterTable);
+
+
+        #endregion
+
+        hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
+        atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
+        atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
+        atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
+
+        hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
+        hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
+        linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
+        Bind(srv);
+    }
+
+    /// <summary>
+    /// 初始化多語系
+    /// </summary>
+    private void InitializeLang()
+    {
+        foreach (ListItem listItem in rblAreaId.Items)
+        {
+            listItem.Text = PageLangs.Get(string.Format("EForm003_AreaId_{0}", listItem.Value), listItem.Text);
+        }
+    }
+    private void Bind(FRM003Service srv)
+    {
+        atcAttachList.DataSource = srv.GetAttachForm002(LoginUser.UserID, LoginUser.CoCode);
+        atcAttachList.DataBind();
+    }
+
+
+</script>
+<!DOCTYPE html>
+<html lang="en" xmlns:xform="xmlns:xform">
+<head runat="server">
+    <title><%=PageLangs.Get("EFormName_003", "個人教育訓練報告書")%></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=0.5" />
+    <link rel="stylesheet" href="../../style/eForm/style.css?20220713003">
+    <link href="../../style/eForm/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style/eForm/all.css">
+
+    <script src="../../scripts/jquery-3.5.1.min.js"></script>
+    <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
+     <script src="../../scripts/eForm/eform003.js?20240806012"></script>
+<style>
+
+.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+
+    <form runat="server">
+        <div class="bpm-form" runat="server">
+            <header class="header">
+                <uc3:uceFormHeader ID="uceFormHeader" runat="server"></uc3:uceFormHeader>
+            </header>
+            <section class="main-box">
+                <div class="container-fluid">
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR1" runat="server" DisplayStyle="A"></uc3:uceFormApplyInfoHR>
+                    <br />
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_attach", "教育訓練申請表")%>
+                        </div>
+                        <div class="col-10">
+                            <div class="row ContentB">  
+                                <div class="col-12">
+                                    <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
+                        <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
+                                </div>
+                                <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <div class="col-12 TableText">
+                                    <span class="font-red"><%=PageLangs.Get("EForm003_detpmark", "(請附加”原教育訓練申請表”，若無申請，請立即補申請")%></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_TripDate", "心得分類")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDropDownList ID="ddlCateID" runat="server" CssClass="w-25 dllH">
+                                <asp:ListItem Value="000" Text="未分類"></asp:ListItem>
+                                <asp:ListItem Value="378" Text="半導體"></asp:ListItem>
+                                <asp:ListItem Value="379" Text="LCD"></asp:ListItem>
+                                    <asp:ListItem Value="380" Text="LED"></asp:ListItem>
+                                <asp:ListItem Value="384" Text="太陽能"></asp:ListItem>
+                                <asp:ListItem Value="385" Text="環工"></asp:ListItem>
+                            </aspxform:XDropDownList>
+                                <aspxform:XTextBox ID="hidCateName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+
+                       </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_ClassTypeDesc", "訓練類別")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtClassTypeDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_ClassName", "課程名稱")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtClassName" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_ClassCategory", "課程類別")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XRadioButtonList ID="rblClassCategory" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="S" id="rblClassCategory_1" type="radio" name="ClassCategoryOptions" Text="單一課程"></asp:ListItem>
+                                <asp:ListItem Value="M" id="rblClassCategory_2" type="radio" name="ClassCategoryOptions" Text="系列課程" ></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_ClassDate", "上課日期")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XDateTimePicker ID="dtpSClassDate" BorderWidth=1 BorderColor=#DCDCDC runat=server ></aspxform:XDateTimePicker>
+                            <aspxform:XLabel ID="XLabel1" runat="server" Text="至"></aspxform:XLabel>
+                            <aspxform:XDateTimePicker ID="dtpEClassDate" runat="server" BorderColor="#DCDCDC" BorderWidth="1" />
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_Teacher", "講師姓名")%>
+                        </div>
+                        <div class="col-10 ContentB">
+                            <aspxform:XTextBox ID="txtTeacher" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_Area", "出地點區")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內"></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外" ></asp:ListItem>
+                            </aspxform:XRadioButtonList>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
+                            <%=PageLangs.Get("EForm003_Unit", "主辦單位")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtUnit" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm003_ClassTime", "實際總訓練時數")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtClassTime" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm003_ApplySubsidy", "實際申請費用")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtApplySubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm003_TotalScore", "核定總學分數 ")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtTotalScore" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm003_ApprovedSubsidy", "核定補助金額")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                        <div class="col-2 Title bg-gray">
+                       
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+
+                        </div>
+                        <div class="col-2 Title bg-gray">
+                            <%=PageLangs.Get("EForm003_AccumulatedSubsidy", "累計補助金額")%>
+                        </div>
+                        <div class="col-4 ContentA AlignL">
+                            <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                        </div>
+                    </div>
+                    <div class="row TBborder">
+                            <div class="col-2 Title bg-gray">
+                                <%=PageLangs.Get("EForm003_AccumulatedSubsidy", "離職扣款說明")%>
+                            </div>
+                            <div class="col-10 ContentB">
+                              <aspxform:XTextBox ID="txtQuitScript" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine" Rows="6"></aspxform:XTextBox>
+                            </div>
+                        </div>
+
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm003_CourseContent", "訓練課程內容摘要 ：")%></h2>
+                    <aspxform:XTextBox ID="txtCourseContent" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm003_LearningExperience", "個人學習心得 ：")%></h2>
+                    <aspxform:XTextBox ID="txtLearningExperience" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                    
+                    <h2 class="SubTitle"><%=PageLangs.Get("EForm003_WorkApplication", " 應用於工作之助益 ：")%></h2>
+                    <aspxform:XTextBox ID="txtWorkApplication" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+
+                    <div class="not007">
+                        <h2 class="SubTitle" style="color: #831E16"><%=PageLangs.Get("EForm003_caption", "附註：")%>
+                        </h2>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm003_caption_1", "‧請點選課程名稱，由系統自動帶出課程資訊。")%>
+                        </p>
+
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm003_caption_2", "‧學分數由人資主管核定，依現行教育訓練程序書之規定：")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm003_caption_21", "(1) 每滿三小時認列一學分，未滿三小時者，依比例認列。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm003_caption_22", "(2) 單項課程與系列課程至多認列六學分。")%>
+                        </p>
+
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm003_caption_3", "‧專案培訓、長期進修同仁及國外受訓同仁須於報告書附加證照之電子檔。")%>
+                        </p>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm003_caption_4", "‧報告書填寫規範如下:")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm003_caption_41", "(1) 補助金額1,000元以下或訓練時數6小時以內者，應繳交500~1,000字心得報告。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm003_caption_42", "(2) 補助金額1,000~3,000元或訓練時數介於6至16小時內者，應繳交1,000~2,000字心得報告。")%>
+                        </p>
+                        <p class="ListText font-red" style="color:#831E16">
+                            &nbsp;<%=PageLangs.Get("EForm003_caption_43", "(3) 補助金額3,000元以上或訓練時數16小時以上者，應繳交2,000字心得報告。")%>
+                        </p>
+                    </div>
+
+
+                    <div class="mt-4">
+                        <!-- 各表單內容 -->
+
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="false" />
+                        <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
+                        <uc3:uceFormComment ID="uceFormComment" runat="server" />
+                        <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />
+                        <uc3:uceFormApply ID="uceFormApply" runat="server" />
+                    </div>
+                </div>
+            </section>
+            <footer>
+            </footer>
+            <div>
+                <input type="hidden" id="hidBpStation" runat="server">
+            </div>
+
+            <div>
+                <input type="hidden" id="Hidden5" runat="server">
+                <input type="hidden" id="Hidden6" runat="server">
+                <input type="hidden" id="Hidden7" runat="server">
+                <input type="hidden" id="Hidden8" runat="server">
+                <input type="hidden" id="Hidden9" runat="server">
+            </div>
+            <div>
+            </div>
+        </div>
+        <uc3:loading ID="Loading" runat="server"></uc3:loading>
+
+    </form>
+    <script type="text/javascript">
+        TOPCO.FnsReady.push(function () {
+
+        });
+
+        //必填欄位
+        validateMsg = {
+            AttachListValue: '<%= PageLangs.Get("eform003_AttachLis","請附加出差申請表") %>',
+                dtpSBuisnessTripDateValue: '<%= PageLangs.Get("eform003_alert1","請填出差開始日期") %>',
+                dtpEBuisnessTripDateValue: '<%= PageLangs.Get("eform003_alert2","請填出差結束日期") %>',
+                rblAreaIdValue: '<%= PageLangs.Get("eform003_alert3","請選擇出差地區") %>',
+                txtBuisnessTripLocationValue: '<%= PageLangs.Get("eform003_alert4","請填寫出差地點") %>',
+                txtBuisnessTripListValue: '<%= PageLangs.Get("eform003_alert5","請填寫出差內容及建議事項") %>',
+                isOverValue: '<%= PageLangs.Get("eform003_alert6","出差期間大於一周，請確認出差期間是否正確!") %>',
+                isWorkingDaysCONFIRMValue: '<%= PageLangs.Get("eform003_alert7","出差啟程日期不可晚於出差回程日期!") %>',
+                starS: '<%= PageLangs.Get("eform003_starS","出差起始日：") %>',
+                starE: '<%= PageLangs.Get("eform003_starE","出差結束日：") %>',
+
+            };
+
+    </script>   
+</body>
+</html>

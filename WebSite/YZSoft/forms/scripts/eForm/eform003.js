@@ -1,0 +1,320 @@
+﻿var formId = "FRM003";
+$(document).ready(function () { 
+    TOPCO.FnBeforeDraft = function (data) {
+        //暫存前事件
+        return DoTransaction(data);
+    }
+    
+    TOPCO.FnBeforeSubmit = function (data) {
+        //送件前事件
+        return DoTransaction(data);
+    }
+});
+//移除附加表單URL出現/NoAuthCommonApi
+document.addEventListener("DOMContentLoaded", function () {
+    var links = document.querySelectorAll("a");
+    links.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (href) {
+            if (href.includes("/NoAuthCommonApi")) {
+                href = href.replace("/NoAuthCommonApi", "");
+            }
+            if (href.includes("WebERP2/tap1-64/")) {
+                href = href.replace("WebERP2/tap1-64/", "");
+            }
+            link.setAttribute("href", href);
+        }
+    });
+});
+
+////ERR
+//document.addEventListener("DOMContentLoaded", function () {
+//    var links = document.querySelectorAll("a.yz-xform-field-hyperlink"); // 选择具有特定类名的链接
+//    links.forEach(function (link) {
+//        var href = link.getAttribute("href");
+//        if (href) {
+//            //去掉 "eForm/HR/" 之前的部分，除非包含 "portal.topco-global.com"
+//            href = href.replace(/^(?!https:\/\/portal\.topco-global\.com).*?(eForm\/HR\/)/, '$1');
+//            var formInstSN = link.textContent.trim();
+//            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
+//            link.setAttribute("href", href);
+//        }
+//    });
+//});
+
+
+
+function DoTransaction(data) {
+    TOPCO.tempData = data;
+
+    var bpStation = $("#hidBpStation").val();
+
+    if (!validation(data)) return false;
+
+    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    var labelText = '';
+    radioElements.forEach(radio => {
+        // 判断radio是否被選中
+        if (radio.checked) {
+            // 取得radio后面的label元素
+            var label = radio.nextElementSibling;
+            if (label && label.tagName === 'LABEL') {
+                labelText = label.textContent;
+            }
+        }
+    });
+
+    var frm003 = data['FormData']['FRM003'];
+    var isOverValue = "";
+    isOverValue = isWorkingDaysGreaterThan5(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
+
+    if (isOverValue === true) {//後續再開啟
+        //var starS = frm003['SBuisnessTripDate'];
+        //starS = starS.split(' ')[0];
+        //var starE = frm003['EBuisnessTripDate'];
+        //starE = starE.split(' ')[0];
+        //var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
+
+        //var isConfirm = confirm(msgTRUE);
+        //if (!isConfirm) return false;
+    }
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
+    
+    TOPCO.setFormValue('FRM003', 'Area', labelText);
+
+    if (bpStation === "") {
+        TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
+    }
+
+
+    return true;
+}
+
+
+function validation(data) {
+
+    //if (validateMsg === undefined) return true;
+    var msg = '';
+    var msgTRUE = '';
+    var frm003 = data['FormData']['FRM003'];
+
+    if (frm003['AttachList'] == '') {
+        msg += (validateMsg['AttachListValue'] + '\n');
+        result = false;
+    }
+
+    var isWorkingDaysCONFIRM = WorkingDaysCONFIRM(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
+    if (isWorkingDaysCONFIRM === false) {
+        msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
+        result = false;
+    }
+
+    if (frm003['SBuisnessTripDate'] == '') {
+        msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
+        result = false;
+    }
+
+    if (frm003['EBuisnessTripDate'] == '') {
+        msg += (validateMsg['dtpEBuisnessTripDateValue'] + '\n');
+        result = false;
+    }
+    if (frm003['AreaId'] == '') {
+        msg += (validateMsg['rblAreaIdValue'] + '\n');
+        result = false;
+    }
+    if (frm003['BuisnessTripLocation'] == '') {
+        msg += (validateMsg['txtBuisnessTripLocationValue'] + '\n');
+        result = false;
+    }
+    if (frm003['BuisnessTripList'] == '') {
+        msg += (validateMsg['txtBuisnessTripListValue'] + '\n');
+        result = false;
+    }
+  
+
+    if (msg != '') alert(msg + msgTRUE);
+
+    return msg == '' ;
+}
+
+function genBuisnessTripDate(val, stre, el) {
+
+    var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+    var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+
+    $(el).parent().append(sDate + '~' + eDate);
+
+    return true;
+}
+//檢查工作日
+function isWorkingDaysGreaterThan5(SBuisnessTripDate, EBuisnessTripDate) {
+
+    var count = 0;
+    var currentDate = new Date(SBuisnessTripDate);
+    var targetDate = new Date(EBuisnessTripDate);
+    if (currentDate > targetDate) {
+        return false;
+    }
+
+
+    while (currentDate <= targetDate) {
+        if (currentDate.getDay() !== 0 && currentDate.getDay() !== 6) {
+            count++;
+        }
+
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
+    return count > 5;
+
+}
+
+
+function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
+    var count = 0;
+    var currentDate = new Date(SBuisnessTripDate);
+    var targetDate = new Date(EBuisnessTripDate);
+    if (currentDate > targetDate) {
+        return false;
+    }
+
+    return true;
+}
+
+//附加表單
+function atcAttachListOnChange(e, row, text) {
+    debugger;
+    TOPCO.tempData = e;
+    var COCODE = row.COCODE;
+    var FORMINSTID = row.FORMINSTID;
+    var FOLIO = row.FOLIO;
+    var ITEMCLIENT = row.ITEMCLIENT;
+
+
+    /*var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);*/
+    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
+    var AccumulatedSubsidy = resultData.AccumulatedSubsidy;
+    var ApplySubsidy = resultData.ApplySubsidy;
+    var ApprovedSubsidy = resultData.ApprovedSubsidy;
+    var ClassAmt = resultData.ClassAmt;
+    var ClassCategory = resultData.ClassCategory;
+    var ClassName = resultData.ClassName;
+    var ClassTime = resultData.ClassTime;
+    var ClassType = resultData.ClassType;
+    var ClassTypeDesc = resultData.ClassTypeDesc;
+    var ClassTypeOtherDesc = resultData.ClassTypeOtherDesc;
+    var SClassDate = resultData.SClassDate;
+    var EClassDate = resultData.EClassDate;
+    var EClassTime = resultData.EClassTime;
+    var Unit = resultData.Unit;
+    var QuitScript = resultData.QuitScript;
+
+
+    var formatAccumulatedSubsidy = formatToThousands(AccumulatedSubsidy);
+    $('#txtAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
+
+    var formatApplySubsidy = formatToThousands(ApplySubsidy);
+    $('#txtApplySubsidy input').val(formatApplySubsidy); //實際申請費用
+
+    var formatApprovedSubsidy = formatToThousands(ApprovedSubsidy);
+    $('#txtApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
+    $('#txtClassName input').val(ClassName);
+    
+    $('#txtClassTime input').val(ClassTime);
+    $('#txtClassTypeDesc input').val(ClassTypeDesc);
+    $('#txtUnit input').val(Unit);
+
+    var isDomestic = resultData.Area == "1";
+    $('#rblAreaId_1 input').prop('checked', isDomestic);
+    $('#rblAreaId_2 input').prop('checked', !isDomestic);
+
+    var isClassCategory = resultData.ClassCategory == "S";
+    $('#rblClassCategory_1 input').prop('checked', isClassCategory);
+    $('#rblClassCategory_2 input').prop('checked', !isClassCategory);
+
+    //$('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
+    //$('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');
+
+
+    var formatSDate = formatTripDate(SClassDate);
+    var formatEDate = formatTripDate(EClassDate);
+    $('#dtpSClassDate input').val(formatSDate);
+    $('#dtpEClassDate input').val(formatEDate);
+    $('#txtQuitScript textarea').val(QuitScript);
+
+
+    //新增URL塞到hidFormUrl欄位 EXE格式 /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
+    // FORMINSTID 028.11.360
+    //FOLIO 2024-07-18 15:43:55 陳藝中::出差申請表
+    //ITEMCLIENT /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
+    $('#hidFormUrl input').val(ITEMCLIENT);
+
+}
+function formatToThousands(value) {
+    if (!value) return '0';
+    // 將數值轉成千分位格式（加上逗號）
+    return parseFloat(value).toLocaleString('en-US');
+}
+function formatTripDate(dateValue) {
+    var date = new Date(dateValue);
+    var year = date.getFullYear();
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    return year + '/' + month + '/' + day;
+}
+
+//格式化日期字串為yyyy-MM-dd
+function formatInputDate(date) {
+    var year = date.getFullYear();
+    var mon = date.getMonth() + 1;
+    var day = date.getDate();
+
+    return year + "-" + (mon < 10 ? ('0' + mon) : mon) + "-" + (day < 10 ? ('0' + day) : day);
+}
+function GetFormatDate(val, stre, el) {
+    $(el).find('span').append(val.substring(0, 10).replace(/-/g, '/'));
+    return false;
+}
+
+function AreaIdValueChange(val, e, target) {
+
+    // 获取所有的radio元素
+    const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+
+    // 遍历每个radio元素
+    radioElements.forEach(radio => {
+        // 判断radio是否被选中
+        if (radio.checked) {
+            // 获取radio后面的label文本内容
+            const label = radio.nextElementSibling;
+            if (label && label.tagName === 'LABEL') {
+                const labelText = label.textContent;
+                //console.log(labelText); // 输出"國內"或"國外"
+            }
+        }
+    });
+
+    $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
+    return true;
+}
+
+function setAttachLink(val, constructor, dom) {
+    debugger;
+    var $a = $(dom).find('a');
+
+    if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
+
+    var text = agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachFormName'];
+
+    if (text === undefined) return false;
+
+    if (text.indexOf(agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm']) < 0) {
+        text += ('(' + agent.FormTablesByName.APP_EFORM_COMMON.Rows[0]['AttachForm'] + ')');
+    }
+
+    $a.attr('href', val);
+    $a.html(text);
+
+    return false;
+}
