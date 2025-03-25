@@ -10,7 +10,7 @@
         warningMsg += validateMsg["delayWarning"].replace('{0}', openday) + '\r\n';
     }
     var currentDate = new Date();
-    var regdate = new Date(data.regdates);
+    var regdate = new Date(data.FormData.FRM008.regdates);
     if (currentDate.getDate() > 10 && currentDate.getMonth() - regdate.getMonth() > 0) {
         warningMsg += validateMsg["regRemind"] + '\r\n';
     }
@@ -18,6 +18,12 @@
     var reminderRegCountMsg = $('#hidReminderRegCount').val();
     if (reminderRegCountMsg != '') {
         waringMsg += reminderRegCountMsg + + '\r\n';
+    }
+
+    if (warningMsg.length > 0) {
+        if (!window.confirm(warningMsg)) {
+            return false;
+        }
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
@@ -60,6 +66,12 @@ function tempDoTransaction(data) {
         waringMsg += reminderRegCountMsg + + '\r\n';
     }
 
+    if (warningMsg.length > 0) {
+        if (!window.confirm(warningMsg)) {
+            return false;
+        }
+    }
+
     return true;
 }
 function afterPostDoTransaction(tempData, data) {
@@ -93,7 +105,7 @@ function validation(data) {
     var validResult = TOPCO.ajax('../../Handlers/eForm008.ashx?method=ValidateFormData', data['FormData']);
     var regreason = frm008.regreason;
 
-    $('.notFilled').removeClass('.notFilled');
+    $('.notFilled').removeClass('notFilled');
 
     //員工檢核
     var empno = frm008.empno;
@@ -140,6 +152,7 @@ function validation(data) {
     }
     if (regdates > regdatee) {
         alert(validateMsg["regdateStarEnd"]);
+        $('#regdateTitle').addClass('notFilled');
         return false;
     }
     //2. 檢核補登期間是否介於申請日期往前和往後的1個月內
@@ -156,15 +169,16 @@ function validation(data) {
     }
     //3. 檢核資料是否重覆(API)
     if (validResult.DuplicateFormIDs != "") {
-        alert(validateMsg["regdateDuplicate"].replace('{0}', DuplicateFormIDs));
+        alert(validateMsg["regdateDuplicate"].replace('{0}', validResult.DuplicateFormIDs));
         return false;
     }
 
     //逾期補登檢核: 逾期補登日期限制須在次月15日(含)前完成提出出勤補登申請
     var currentDate = new Date();
-    var regdate = new Date(data.regdates);
+    var regdate = new Date(frm008.regdates);
     if (currentDate.getDate() > 15 && currentDate.getMonth() - regdate.getMonth() > 0) {
         alert(validateMsg["applydateOverdue"]);
+        $('#regdateTitle').addClass('notFilled');
         return false;
     }
 
@@ -397,7 +411,7 @@ function regreasonChange(val, e, target) {
     $('.divRegdatee').hide();
     $('#cpRegdatee').hide();
 
-    $('.notFilled').removeClass('.notFilled');
+    $('.notFilled').removeClass('notFilled');
 
     var regdates = $('#cpRegdates input').val()
     var regreason = $('#ddlRegreason :selected').val();
@@ -482,7 +496,7 @@ function regdateChange(val, e, target) {
 }
 function CheckIsDelay() {
     var openday = $('#hidOpenday').val();
-    var empno = $('#hidEmpno').val();
+    var empno = $('#ccEmpList_xtxt_Value input').val();
     var regdate = $('#cpRegdates input').val();
 
     if (openday == "" || empno == "" || regdate == "") {
@@ -491,7 +505,7 @@ function CheckIsDelay() {
     return TOPCO.ajax('../../Handlers/eForm008.ashx?method=CheckIsDelayed&openday=' + openday + '&empno=' + empno + '&regdate=' + regdate);
 }
 function CheckIsSales() {
-    var empno = $('#hidEmpno').val();
+    var empno = $('#ccEmpList_xtxt_Value input').val();
     var regdates = $('#cpRegdates input').val();
     var regdatee = $('#cpRegdatee input').val();
 
@@ -551,4 +565,5 @@ function emplistChange(e, row, val) {
     else {
         $('#divIsAgent').hide();
     }
+    regdateChange();
 }

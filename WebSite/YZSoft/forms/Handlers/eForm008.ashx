@@ -173,6 +173,11 @@ public class eForm008 : YZServiceHandler
             formids.AddRange(_frmSrv.GetDuplicateForms(formData.FRM008.empno, string.Format("{0} {1}:00", regdates, formData.FRM008.resttimee), string.Format("{0} {1}:00", regdatee, formData.FRM008.resttimee), "4"));
         }
 
+        if (formids.Count() > 0)
+        {
+            result.DuplicateFormIDs = string.Join(", ", formids);
+        }
+
         //若補登多天, 且包含假日, 且勾選休息開始或休息結束
         if (formData.FRM008.regdates != formData.FRM008.regdatee && (!string.IsNullOrEmpty(formData.FRM008.resttimes) || !string.IsNullOrEmpty(formData.FRM008.resttimee)))
         {

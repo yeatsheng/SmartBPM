@@ -228,7 +228,7 @@ public class HRMWebService
     public IEnumerable<GetAttendanceReasonDataData> GetAttendanceReasonData(string empno, string regdate, string classcode)
     {
         var jsonString = string.Empty;
-        var inputData = new List<GetAttendanceReasonDataInput> { new GetAttendanceReasonDataInput { } };
+        var inputData = new List<GetAttendanceReasonDataInput> { new GetAttendanceReasonDataInput { pEmpCode = empno, pRegStartDateTime = regdate, pClassCode = classcode } };
         if (CallHRMWebService("GetAttendanceReasonData", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
