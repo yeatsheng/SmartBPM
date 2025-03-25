@@ -455,12 +455,12 @@ public class HRMWebService
     {
         var jsonString = string.Empty;
         var inputData = new List<HasAttendanceFullSalaryInput> { new HasAttendanceFullSalaryInput { pEmpCode = empno } };
-        if (CallHRMWebService("UpdateAttendanceCard_4", inputData, out jsonString))
+        if (CallHRMWebService("HasAttendanceFullSalary", inputData, out jsonString))
         {
             var outputs = JsonConvert.DeserializeObject<List<HRMWebServiceOutput>>(jsonString);
             foreach (var output in outputs)
             {
-                return output.String[0].ToString();
+                return output.String[1].ToString();
             }
         }
 
