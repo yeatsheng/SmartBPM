@@ -435,9 +435,15 @@
 
             var empno = $('#hidEmpno').val();
             var empname = $('#hidEmpName').val();
-            if ($('#hidDraftId').val() == '' || $('#hidTaskId').val() == '') {
+            if ($('#hidDraftId').val() == '' && $('#hidTaskId').val() == '') {
                 $("#ccEmpList_xtxt_Value input").val(empno);
                 $("#ccEmpList_xtxt_Text input").val(empname);
+            }
+            else {
+                var emp = $("#ccEmpList_xtxt_Value input").val();
+                if (emp != empno) {
+                    $('#divIsAgent').show();
+                } 
             }
 
             if (cocode == 'J07' || cocode == 'J10' || cocode == 'J17') {
