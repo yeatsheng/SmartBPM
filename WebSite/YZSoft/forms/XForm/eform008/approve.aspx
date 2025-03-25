@@ -134,7 +134,7 @@
             </header>
             <setion class="main-box">
                 <div class="container-fluid">
-                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="D" ReadOnly="false"></uc3:uceFormApplyInfoHR>
+                    <uc3:uceFormApplyInfoHR ID="uceFormApplyInfoHR" runat="server" DisplayStyle="A" ReadOnly="false"></uc3:uceFormApplyInfoHR>
                     <div class="mt-4"></div>
                     <div class="row TBborder divEmpList">
                         <div class="col-2 Title bg-gray">
