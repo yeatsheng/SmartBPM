@@ -27,20 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-////ERR
-//document.addEventListener("DOMContentLoaded", function () {
-//    var links = document.querySelectorAll("a.yz-xform-field-hyperlink"); // 选择具有特定类名的链接
-//    links.forEach(function (link) {
-//        var href = link.getAttribute("href");
-//        if (href) {
-//            //去掉 "eForm/HR/" 之前的部分，除非包含 "portal.topco-global.com"
-//            href = href.replace(/^(?!https:\/\/portal\.topco-global\.com).*?(eForm\/HR\/)/, '$1');
-//            var formInstSN = link.textContent.trim();
-//            href = href.replace(/(FormInstSN=)[^&]+/, `$1${formInstSN}`);
-//            link.setAttribute("href", href);
-//        }
-//    });
-//});
 
 
 
@@ -88,6 +74,8 @@ function DoTransaction(data) {
         TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
     }
 
+
+    
 
     return true;
 }
@@ -182,6 +170,7 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
     return true;
 }
 
+
 //附加表單
 function atcAttachListOnChange(e, row, text) {
     debugger;
@@ -212,13 +201,17 @@ function atcAttachListOnChange(e, row, text) {
 
 
     var formatAccumulatedSubsidy = formatToThousands(AccumulatedSubsidy);
-    $('#txtAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
+    $('#txtTempAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
+    $('#hidAccumulatedSubsidy input').val(AccumulatedSubsidy);
 
     var formatApplySubsidy = formatToThousands(ApplySubsidy);
-    $('#txtApplySubsidy input').val(formatApplySubsidy); //實際申請費用
+    $('#txtTempApplySubsidy input').val(formatApplySubsidy); //實際申請費用
+    $('#hidApplySubsidy input').val(ApplySubsidy);
 
     var formatApprovedSubsidy = formatToThousands(ApprovedSubsidy);
-    $('#txtApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
+    $('#txtTempApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
+    $('#hidApprovedSubsidy input').val(ApprovedSubsidy);
+
     $('#txtClassName input').val(ClassName);
     
     $('#txtClassTime input').val(ClassTime);
