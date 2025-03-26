@@ -12,10 +12,12 @@
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceFormComment.ascx" TagName="uceFormComment" TagPrefix="uc3" %>
 <%@ Register Src="~/YZSoft/forms/CommonUILibrary/UceSignHistory.ascx" TagName="uceSignHistory" TagPrefix="uc3" %>
 <%@ Register Assembly="Topco.WebUserControls" Namespace="Topco.WebUserControls.AutoComplete" TagPrefix="cc1" %>
+<%@ Register Src="~/YZSoft/forms/CommonUILibrary/UcHtmlText.ascx" TagName="ucHtmlText" TagPrefix="uc3" %>
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM003";
+        var d1Table = "FRM003_D1";
         var srv = new FRM003Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_003", "個人教育訓練報告書");
         Title = formName;
@@ -69,9 +71,14 @@
         txtCourseContent.XDataBind = txtCourseContent.GetBPMBindingString(masterTable);
         txtLearningExperience.XDataBind = txtLearningExperience.GetBPMBindingString(masterTable);
         txtWorkApplication.XDataBind = txtWorkApplication.GetBPMBindingString(masterTable);
-        
-
         #endregion
+
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+        lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
+        lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
+        #endregion
+
 
         hidAreaName.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblArea.XDataBind);
         atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
@@ -116,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?2024080632"></script>
+     <script src="../../scripts/eForm/eform003.js?2024080655"></script>
 <style>
 
 .disabled {
@@ -146,7 +153,7 @@
                             <div class="row ContentB">  
                                 <div class="col-12">
                                     <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="Folio" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
                                 </div>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
@@ -207,6 +214,29 @@
 
                         </div>
                     </div>
+
+                    <div class="row TBborder" id ="div_delbtn">
+                        <table class="table table-bordered" id="tableD1"  runat="server">
+                        <thead class="table-secondary" >
+                            <tr>
+                                <%--<th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform02_DocSeq","序號") %></th>--%>
+    
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform002_ToAddress","系列課程名稱") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform002_Remark","時數") %></th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <%--<td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>--%>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblSubClassName" runat="server" /></td> 
+                                <td class="tg-0pky"><aspxform:XLabel ID="lblSubClassTime" runat="server"></aspxform:XLabel></td> 
+                               
+                                </tr>
+                        </tbody>
+                    </table>
+                        </div>
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">

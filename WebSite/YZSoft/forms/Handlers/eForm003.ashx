@@ -61,6 +61,159 @@ public class eForm003 : YZServiceHandler
 
     }
 
+
+    public object GetAllDateD1(HttpContext context)
+    {
+        try
+        {
+            var yzReq = new YZRequest(context);
+            var FORMINSTID = yzReq.GetString("FORMINSTID");
+            var cocode = yzReq.GetString("COCODE");
+
+            var dt = _frmSrv.GetallDateD1(cocode, FORMINSTID);
+
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                DataRow row = dt.Rows[0];
+                return new AllD1Info
+                {
+                    success = true,
+                    TaskID = row["TaskID"] != DBNull.Value ? row["TaskID"].ToString() : string.Empty,
+                    DocSeq = row["DocSeq"] != DBNull.Value ? row["DocSeq"].ToString() : string.Empty,
+                    CoCode = row["CoCode"] != DBNull.Value ? row["CoCode"].ToString() : string.Empty,
+                    FormInstID = row["FormInstID"] != DBNull.Value ? row["FormInstID"].ToString() : string.Empty,
+                    SubClassName = row["SubClassName"] != DBNull.Value ? row["SubClassName"].ToString() : string.Empty,
+                    SubClassTime = row["SubClassTime"] != DBNull.Value ? row["SubClassTime"].ToString() : string.Empty
+                };
+            }
+            else
+            {
+                return new AllD1Info
+                {
+                    success = false,
+                    TaskID = "",
+                    DocSeq = "",
+                    CoCode = "",
+                    FormInstID = "",
+                    SubClassName = "",
+                    SubClassTime = ""
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            context.Response.StatusCode = 500;
+            return new
+            {
+                success = false,
+                errorMessage = ex.Message,
+                stackTrace = ex.StackTrace
+            };
+        }
+    }
+    class AllD1Info
+    {
+        public bool success { get; set; }
+        public string TaskID { get; set; }
+            public string DocSeq { get; set; }
+        public string CoCode { get; set; }
+        public string FormInstID { get; set; }
+        public string SubClassName { get; set; }
+        public string SubClassTime { get; set; }
+
+    }
+
+
+    //    public object GetAllDateD1(HttpContext context)
+    //{
+    //    try
+    //    {
+    //        var yzReq = new YZRequest(context);
+    //        var FORMINSTID = yzReq.GetString("FORMINSTID");
+    //        var cocode = yzReq.GetString("COCODE");
+
+    //        var dt = _frmSrv.GetallDateD1(cocode, FORMINSTID);
+
+    //        if (dt != null && dt.Rows.Count > 0)
+    //        {
+    //            var list = new List<AllD1Info>();
+
+    //            foreach (DataRow row in dt.Rows)
+    //            {
+    //                list.Add(new AllD1Info
+    //                {
+    //                    success = true,
+    //                    DocSeq = row["DocSeq"] != DBNull.Value ? row["DocSeq"].ToString() : string.Empty,
+    //                    CoCode = row["CoCode"] != DBNull.Value ? row["CoCode"].ToString() : string.Empty,
+    //                    FormInstID = row["FormInstID"] != DBNull.Value ? row["FormInstID"].ToString() : string.Empty,
+    //                    SubClassName = row["SubClassName"] != DBNull.Value ? row["SubClassName"].ToString() : string.Empty,
+    //                    SubClassTime = row["SubClassTime"] != DBNull.Value ? row["SubClassTime"].ToString() : string.Empty
+    //                });
+    //            }
+
+    //            return list;
+    //        }
+    //        else
+    //        {
+    //            return new { success = false, message = "查無資料" };
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        context.Response.StatusCode = 500;
+    //        return new
+    //        {
+    //            success = false,
+    //            errorMessage = ex.Message,
+    //            stackTrace = ex.StackTrace
+    //        };
+    //    }
+    //}
+
+    //class AllD1Info
+    //{
+    //    public bool success { get; set; }
+    //    public string DocSeq { get; set; }
+    //    public string CoCode { get; set; }
+    //    public string FormInstID { get; set; }
+    //    public string SubClassName { get; set; }
+    //    public string SubClassTime { get; set; }
+    //}
+
+
+
+    //public object GetAllDateD1(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var FORMINSTID = yzReq.GetString("FORMINSTID");
+    //    var cocode = yzReq.GetString("COCODE");
+
+    //    var dt = _frmSrv.GetallDateD1(cocode, FORMINSTID);
+
+    //    if (dt != null && dt.Rows.Count > 0)
+    //    {
+    //        DataRow row = dt.Rows[0];
+    //        return new AllD1Info
+    //        {
+    //            success = true,
+    //            TaskID = row["TaskID"] != null ? row["TaskID"].ToString() : string.Empty,
+    //            CoCode = row["CoCode"] != null ? row["CoCode"].ToString() : string.Empty,
+    //            FormInstID = row["FormInstID"] != null ? row["FormInstID"].ToString() : string.Empty,
+    //            SubClassName = row["SubClassName"] != null ? row["SubClassName"].ToString() : string.Empty,
+    //            SubClassTime = row["SubClassTime"] != null ? row["SubClassTime"].ToString() : string.Empty,
+
+    //        };
+    //    }
+    //    else
+    //    {
+    //        return new AllD1Info
+    //        {
+    //            success = false
+    //        };
+    //    }
+    //}
+
+
     public object GetAllDate(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -189,7 +342,7 @@ public class eForm003 : YZServiceHandler
         public string AreaId { get; set; }
     }
 
-    
 
-    
+
+
 }

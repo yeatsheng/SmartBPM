@@ -272,6 +272,64 @@ function atcAttachListOnChange(e, row, text) {
     var FORMINSTID = row.FORMINSTID;
     var FOLIO = row.FOLIO;
     var ITEMCLIENT = row.ITEMCLIENT;
+    //D1明細
+    //var resultDataD1 = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllDateD1&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
+    //var SubClassName = resultDataD1.SubClassName;
+    //var SubClassTime = resultDataD1.SubClassTime;
+
+    
+
+
+    $.ajax({
+        url: '../../Handlers/eForm003.ashx?method=GetAllDateD1&COCODE=' + encodeURIComponent(COCODE) + '&FORMINSTID=' + encodeURIComponent(FORMINSTID),
+        type: 'GET',
+        dataType: 'json',
+        success: function (data) {
+            console.log("Response Data:", data);
+
+            if (data.success) {
+                console.log("有資料");
+
+                // 清空 tableD1 的資料，保留標題列
+                $('#tableD1 tbody').find("tr:gt(0)").remove();
+
+                try {
+                    var newRow = `<tr>
+                   
+                    <td>${data.SubClassName || ''}</td>
+                    <td>${data.SubClassTime || ''}</td>
+                </tr>`;
+
+                    $('#tableD1 tbody').append(newRow);
+                } catch (ex) {
+                    console.error("拼接 newRow 錯誤:", ex);
+                    alert("拼接表格資料發生錯誤！");
+                }
+            } else {
+                alert('查無資料');
+            }
+        },
+        error: function (xhr) {
+            console.error("XHR Error:", xhr);
+
+            let errorMsg = "系統發生錯誤，請聯繫管理員！";
+            if (xhr.status === 500) {
+                try {
+                    let errorData = JSON.parse(xhr.responseText);
+                    console.error("Server Error Data:", errorData);
+                    errorMsg = errorData.errorMessage || errorMsg;
+                } catch (e) {
+                    console.error("JSON 解析錯誤:", e);
+                }
+            }
+            alert(errorMsg);
+        }
+    });
+
+
+
+
+
 
 
     /*var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);*/
@@ -313,12 +371,20 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtUnit input').val(Unit);
 
     var isDomestic = resultData.Area == "1";
-    $('#rblAreaId_1 input').prop('checked', isDomestic);
-    $('#rblAreaId_2 input').prop('checked', !isDomestic);
+    $('#rblArea_1 input').prop('checked', isDomestic);
+    $('#rblArea_2 input').prop('checked', !isDomestic);
 
     var isClassCategory = resultData.ClassCategory == "S";
     $('#rblClassCategory_1 input').prop('checked', isClassCategory);
     $('#rblClassCategory_2 input').prop('checked', !isClassCategory);
+    if (isClassCategory) {
+
+        //隱藏d1
+        document.getElementById("div_delbtn").style.display = "none";
+    } else {
+        document.getElementById("div_delbtn").style.display = "block";
+    }
+
 
     //$('#rblAreaId_1 input').prop('disabled', true).parent().addClass('disabled');
     //$('#rblAreaId_2 input').prop('disabled', true).parent().addClass('disabled');

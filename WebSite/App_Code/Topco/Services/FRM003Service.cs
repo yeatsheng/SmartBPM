@@ -109,6 +109,38 @@ public class FRM003Service
         }
     }
 
+
+
+    public DataTable GetallDateD1(string cocode, string FORMINSTID)
+    {
+        try
+        {
+            var sql = "SELECT * FROM [TOPCO_BPM].[dbo].[FRM002_D1] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+            using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+            {
+                var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+                var dt = ee.ExecuteDataTable(sql, sqlParams);
+
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    Console.WriteLine("查詢結果：" + dt.Rows.Count);
+                }
+                else
+                {
+                    Console.WriteLine("查詢無資料");
+                }
+
+                return dt;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("SQL 執行錯誤：" + ex.Message);
+            throw;
+        }
+    }
+
+
     public DataTable GetallDate(string cocode, string FORMINSTID)
     {
         var sql = "SELECT* FROM[TOPCO_BPM].[dbo].[FRM002] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
