@@ -213,14 +213,14 @@ public class eForm008 : YZServiceHandler
                 }
                 if (!new List<string> { "Z", "T" }.Contains(cocode.Substring(0, 1)))
                 {
-                    if (_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
+                    if (!_frmSrv.IsScheduler(formData.FRM008.empno) && regCount >= 2)
                     {
                         result.RegCountCheck_Month = "N";
                     }
                 }
 
                 //補登原因為忘刷卡每年次數檢核
-                if (_frmSrv.IsScheduler(formData.FRM008.empno))
+                if (!_frmSrv.IsScheduler(formData.FRM008.empno))
                 {
                     var regcount_year = (decimal)0;
                     for (int i = 1; i <= 12; i++)

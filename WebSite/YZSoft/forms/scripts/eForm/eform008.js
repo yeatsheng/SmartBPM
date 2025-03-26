@@ -17,7 +17,7 @@
 
     var reminderRegCountMsg = $('#hidReminderRegCount').val();
     if (reminderRegCountMsg != '') {
-        waringMsg += reminderRegCountMsg + + '\r\n';
+        warningMsg += reminderRegCountMsg + + '\r\n';
     }
 
     if (warningMsg.length > 0) {
