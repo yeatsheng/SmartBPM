@@ -212,7 +212,19 @@ public class HRMWebService
             {
                 if (output.String[0].ToString() == "Y")
                 {
-                    return JsonConvert.DeserializeObject<GetAttendanceReasonsOutput>(output.String[1].ToString()).Result;
+                    var outputString = output.String[1].ToString();
+
+                    if (outputString != "{}")
+                    {
+                        if (!outputString.Contains("["))
+                        {
+                            // 反序列化為 JObject 來處理結果
+                            var data = JsonConvert.DeserializeObject<JObject>(outputString)["Result"];
+                            return new List<GetAttendanceReasonsData> { data.ToObject<GetAttendanceReasonsData>() };
+                        }
+
+                        return JsonConvert.DeserializeObject<JObject>(outputString)["Result"].ToObject<List<GetAttendanceReasonsData>>();
+                    }
                 }
             }
         }
