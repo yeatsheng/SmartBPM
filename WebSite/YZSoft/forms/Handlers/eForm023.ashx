@@ -98,9 +98,9 @@ public class eForm023 : YZServiceHandler
         var cacheName = yz.GetString("cacheName", "");
         var cocode = yz.GetString("cocode");
         var queryDesc = yz.GetString("queryDesc").Replace("(管制)", ""); // 去除 "(管制)"
-        var keeper = yz.GetString("keeper");
-
-        var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper);
+        var keeper = yz.GetString("keeper"); 
+        var ApplyScriptVal = yz.GetString("ApplyScriptVal");
+        var dt = _frmSrv.GetOldKeeperChange(cocode, queryDesc, keeper,ApplyScriptVal);
 
         //if (queryDesc == "其他")
         //{
@@ -361,6 +361,27 @@ public class eForm023 : YZServiceHandler
             // 若無資料則回傳空的結果
             return new { Status = "NoData", Message = "No matching records found." };
         }
+    }
+
+    public object GetEmployeeNo(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var cocode = yz.GetString("cocode");
+        var KeeperName = yz.GetString("KeeperName");
+        //var sealName = yz.GetString("sealname");
+
+        // 從 FRM023_R1 取得 SealNo
+        string empNo = _frmSrv.GetEmployeeNo(cocode, KeeperName);
+
+        // 使用取得的 SealNo 和 cocode 檢查 FRM023_R3 中是否有符合的資料
+        //tring existenceResult = _frmSrv.CheckSealNoExistsInFRM023_R3(sealNo, cocode);
+
+        return new
+        {
+            success = true,
+            result = empNo, // "Y" 或 "N"
+            empno = empNo // 回傳取得的 SealNo 值
+        };
     }
 
 }

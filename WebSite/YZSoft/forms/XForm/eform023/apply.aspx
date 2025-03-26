@@ -336,7 +336,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform023.js?20250116006"></script>
+    <script src="../../scripts/eForm/eform023.js?20250324001"></script>
 
 </head>
 <body>
@@ -700,11 +700,11 @@
                                 </tr>
                                     <tr class="bg-white">
                                     <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ19", "竣工圖章")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ20", "申請人指定")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ22", "工地主任")%></td>
                                 </tr>
                                     <tr class="bg-white">
                                     <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ21", "其他")%></td>
-                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ22", "工地主任")%></td>
+                                    <td class="tg-0pky"><%=PageLangs.Get("EForm023_DetailsZ20", "申請人指定")%></td>
                                 </tr>
                                 </tbody>
                         </table>

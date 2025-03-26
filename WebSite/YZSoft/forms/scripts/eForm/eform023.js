@@ -184,6 +184,7 @@ function approveDoTransaction(data) {//簽核加上
     var OldSealUsageVal = frm023.OldSealUsage;
     var OldSealTypeNameVal = frm023.OldSealTypeName;
     var OldASNOVal = frm023.OldAsno_Ex;
+    
     //var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm023['ApplySealType'] + '&sealname=' + frm023['ApplySealName']);
 
     //var val66 = frm023.OldSealUsageName;
@@ -193,6 +194,21 @@ function approveDoTransaction(data) {//簽核加上
         var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
         TOPCO.setFormValue('FRM023', 'OldSealTakeDate', formattedDate);
     }
+    var Keeper = frm023.Keeper;
+    var KeeperName = frm023.KeeperName;
+    debugger;
+    if (KeeperName !== "") {
+        if (Keeper === undefined || Keeper === "") {
+            var resultValue = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetEmployeeNo&cocode=' + cocode + '&KeeperName=' + KeeperName);
+            var keeperNOAdd =  resultValue.empno;
+            TOPCO.setFormValue('FRM023', 'Keeper', keeperNOAdd);
+
+        }
+    }
+
+
+
+    
 
     TOPCO.setFormValue('FRM023', 'DestinationUserC', resultData.DestinationUserC);
     TOPCO.setFormValue('FRM023', 'DestinationUserD', resultData.DestinationUserD);
@@ -1233,7 +1249,7 @@ function getKeepUser() {
     //取得申請原因
     var ddlApplyScriptValue = document.getElementById("ext-element-17").value;
     var ddlApplyScriptValueElement = document.getElementById("ext-element-17");
-
+    var ApplyScriptVal = ddlApplyScriptValue; //重制等於1
     if (ddlOldSealUsageValue === "1") { //舊印章是保留
 
 
@@ -1266,20 +1282,21 @@ function getKeepUser() {
         document.getElementById('atcKeeper_txt_Text').value = keeperuser;
         document.getElementById('atcKeeper_txt_Value').value = keeperVal;
 
-        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
+        
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal)
     }
     else {
         //保管人欄位為空使用印鑑類別取得dfx075保管人撈取相關原保管人資訊提供下拉選項選擇
         var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetERPdfx075Keepuser&cocode=' + cocodeVal + '&queryDesc=' + sealName);
         var keeperVal = resultdfxData.keeperVal;
-        updateAtcOldKeeper(cocodeVal, sealName, keeperVal)
+        updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal)
 
     }
 
 }
 
-function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
-
+function updateAtcOldKeeper(cocodeVal, sealName, keeperVal, ApplyScriptVal) {
+    debugger;
     var $table = $('#atcOldKeeper');
     TOPCO.clearAutoComplete($table); //清空自動完成舊資料來源選項
 
@@ -1287,7 +1304,7 @@ function updateAtcOldKeeper(cocodeVal, sealName, keeperVal) {
     //var resultdfxData = TOPCO.ajax('../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal);
 
     var cacheName = atcOldKeeper_txt_Text_parameter.extraParams.cacheName;
-    var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal;
+    var url = '../../Handlers/eForm023.ashx?method=GetOldKeeperTest&cacheName=' + cacheName + '&cocode=' + cocodeVal + '&queryDesc=' + sealName + '&keeper=' + keeperVal + '&ApplyScriptVal=' + ApplyScriptVal;
     TOPCO.ajax(url);
 
 }
