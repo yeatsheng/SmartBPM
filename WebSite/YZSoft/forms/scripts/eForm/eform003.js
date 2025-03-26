@@ -149,6 +149,77 @@ function restrictInputToNumbers(event) {
     }
 }
 
+
+function approveDoTransaction(data) {
+    TOPCO.tempData = data;
+
+    var bpStation = $("#hidBpStation").val();
+
+    //if (!validation(data)) return false;
+
+    debugger;
+    var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
+    var TempApplySubsidyVal = $TempApplySubsidy.val().replace(/,/g, '');
+    var $TempApprovedSubsidy = $('#txtTempApprovedSubsidy input[type="text"]');
+    var TempApprovedSubsidyVal = $TempApprovedSubsidy.val().replace(/,/g, '');
+    var $TempAccumulatedSubsidy = $('#txtTempAccumulatedSubsidy input[type="text"]');
+    var TempAccumulatedSubsidyVal = $TempAccumulatedSubsidy.val().replace(/,/g, '');
+
+    TOPCO.setFormValue('FRM003', 'ApplySubsidy', TempApplySubsidyVal);
+    TOPCO.setFormValue('FRM003', 'ApprovedSubsidy', TempApprovedSubsidyVal);
+    TOPCO.setFormValue('FRM003', 'AccumulatedSubsidy', TempAccumulatedSubsidyVal);
+
+
+    //TOPCO.setFormValue('FRM002', 'ClassAmt', TempClassAmtVal);
+    //TOPCO.setFormValue('FRM002', 'ApplySubsidy', TempApplySubsidyVal);
+    //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', TempApprovedSubsidyVal);
+
+
+
+    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    var labelText = '';
+    radioElements.forEach(radio => {
+        // 判断radio是否被選中
+        if (radio.checked) {
+            // 取得radio后面的label元素
+            var label = radio.nextElementSibling;
+            if (label && label.tagName === 'LABEL') {
+                labelText = label.textContent;
+            }
+        }
+    });
+
+    var frm003 = data['FormData']['FRM003'];
+    var isOverValue = "";
+    isOverValue = isWorkingDaysGreaterThan5(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
+
+    if (isOverValue === true) {//後續再開啟
+        //var starS = frm003['SBuisnessTripDate'];
+        //starS = starS.split(' ')[0];
+        //var starE = frm003['EBuisnessTripDate'];
+        //starE = starE.split(' ')[0];
+        //var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
+
+        //var isConfirm = confirm(msgTRUE);
+        //if (!isConfirm) return false;
+    }
+
+    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
+    TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
+
+    TOPCO.setFormValue('FRM003', 'Area', labelText);
+
+    if (bpStation === "") {
+        TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
+    }
+
+    var val22 = $('#txtApplySubsidy input');
+    var val23 = $('#txtApplySubsidy input').val();
+
+    return true;
+}
+
+
 function genBuisnessTripDate(val, stre, el) {
 
     var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');

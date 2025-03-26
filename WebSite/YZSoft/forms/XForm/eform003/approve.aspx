@@ -29,20 +29,25 @@
         #region BPM綁定主表資料欄位
         ddlCateID.XDataBind = ddlCateID.GetBPMBindingString(masterTable);
         hidCateName.XDataBind = hidCateName.GetBPMBindingString(masterTable);
-        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
-        rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
+        hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
+        rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
         txtClassTypeDesc.XDataBind = txtClassTypeDesc.GetBPMBindingString(masterTable);
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
         dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
         txtTeacher.XDataBind = txtTeacher.GetBPMBindingString(masterTable);
+        txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
-        hidApplySubsidy.XDataBind = hidApplySubsidy.GetBPMBindingString(masterTable);
-        txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
-        hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
 
-        hidAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
+        txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        //txtTempApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        //txtTempAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
         txtCourseContent.XDataBind = txtCourseContent.GetBPMBindingString(masterTable);
         txtLearningExperience.XDataBind = txtLearningExperience.GetBPMBindingString(masterTable);
@@ -70,7 +75,7 @@
     /// </summary>
     private void InitializeLang()
     {
-        foreach (ListItem listItem in rblAreaId.Items)
+        foreach (ListItem listItem in rblArea.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm003_AreaId_{0}", listItem.Value), listItem.Text);
         }
@@ -91,7 +96,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-    <script src="../../scripts/eForm/eform003.js?20240806004"></script>
+    <script src="../../scripts/eForm/eform003.js?20240806006"></script>
 </head>
     
 <body>
@@ -215,13 +220,13 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm003_Area", "出地點區")%>
+                            <%=PageLangs.Get("EForm003_Area", "訓練地點")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal" >
-                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外" ></asp:ListItem>
+                            <aspxform:XTextBox ID="hidAreaName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblArea" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="1" id="rblArea_1" type="radio" name="AreaOptions" Text="國內"></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblArea_2" type="radio" name="AreaOptions" Text="國外" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -245,7 +250,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtTempApplySubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidApplySubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -259,9 +264,8 @@
                             <%=PageLangs.Get("EForm003_ApprovedSubsidy", "核定補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
                             <aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidApprovedSubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -275,9 +279,8 @@
                             <%=PageLangs.Get("EForm003_AccumulatedSubsidy", "累計補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
                             <aspxform:XTextBox ID="txtTempAccumulatedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidAccumulatedSubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -369,13 +372,13 @@
         TOPCO.FnBeforeDraft = function (data) {
             debugger;
             //暫存前事件
-            return applyDoTransaction(data);
+            return approveDoTransaction(data);
         }
 
         TOPCO.FnBeforeSubmit = function (data) {
             debugger;
             //送件前事件
-            return applyDoTransaction(data);
+            return approveDoTransaction(data);
         }
 
         TOPCO.FnsReady.push(function () {
@@ -383,9 +386,41 @@
             //表單載入後事件
             var bpStation = $("#hidBpStation").val();
 
+            document.querySelector('#txtClassTypeDesc .yz-xform-field-wrap').style.border = 'none';
+            document.querySelector('#txtClassName .yz-xform-field-wrap').style.border = 'none';
+            document.querySelector('#txtTempApprovedSubsidy .yz-xform-field-wrap').style.border = 'none';
+            document.querySelector('#txtTempAccumulatedSubsidy .yz-xform-field-wrap').style.border = 'none';
+            document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'none';
+            //隱藏但保持可存取性
+            $('#<%= txtApplySubsidy.ClientID %>').css('visibility', 'hidden');
+            $('#<%= txtApprovedSubsidy.ClientID %>').css('visibility', 'hidden');
+            $('#<%= txtAccumulatedSubsidy.ClientID %>').css('visibility', 'hidden');
 
+            var ApplySubsidy = $('#<%= txtApplySubsidy.ClientID %> input').val(); 
+            var ApprovedSubsidy = $('#<%= txtApprovedSubsidy.ClientID %> input').val(); 
+            var AccumulatedSubsidy = $('#<%= txtAccumulatedSubsidy.ClientID %> input').val();
+
+
+            var formatApplySubsidy = formatToThousands(ApplySubsidy);
+            $('#txtTempApplySubsidy input').val(formatApplySubsidy); //實際申請費用
+            var formatApprovedSubsidy = formatToThousands(ApprovedSubsidy);
+            $('#txtTempApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
+            var formatAccumulatedSubsidy = formatToThousands(AccumulatedSubsidy);
+            $('#txtTempAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
+
+            //監聽多個輸入框
+            let $inputs = $("#txtTempApplySubsidy input, #txtTempApprovedSubsidy input, #txtTempAccumulatedSubsidy input");
+
+            $inputs.on("input", function () {
+                formatNumberInput($(this));
+            });
+
+            $inputs.on("keypress", function (event) {
+                restrictInputToNumbers(event);
+            });
 
         });
+
         valueText = {
             titleFolioText: '<%= PageLangs.Get("eform002_titleFolioText", "個人教育訓練申請表 ")%>',
         };

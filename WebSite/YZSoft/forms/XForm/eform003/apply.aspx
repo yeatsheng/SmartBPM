@@ -36,7 +36,7 @@
         {
             atcAttachList.Enabled = false;
 
-            rblAreaId.Enabled = false;
+            rblArea.Enabled = false;
 
 
         }
@@ -45,8 +45,8 @@
         ddlCateID.XDataBind = ddlCateID.GetBPMBindingString(masterTable);
         hidCateName.XDataBind = hidCateName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
-        hidArea.XDataBind = hidArea.GetBPMBindingString(masterTable);
-        rblAreaId.XDataBind = rblAreaId.GetBPMBindingString(masterTable);
+         hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
+        rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
         txtClassTypeDesc.XDataBind = txtClassTypeDesc.GetBPMBindingString(masterTable);
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
@@ -73,7 +73,7 @@
 
         #endregion
 
-        hidArea.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblAreaId.XDataBind);
+        hidAreaName.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblArea.XDataBind);
         atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
         atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
@@ -90,7 +90,7 @@
     /// </summary>
     private void InitializeLang()
     {
-        foreach (ListItem listItem in rblAreaId.Items)
+        foreach (ListItem listItem in rblArea.Items)
         {
             listItem.Text = PageLangs.Get(string.Format("EForm003_AreaId_{0}", listItem.Value), listItem.Text);
         }
@@ -232,13 +232,13 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("EForm003_Area", "出地點區")%>
+                            <%=PageLangs.Get("EForm003_Area", "訓練地點")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-                            <aspxform:XTextBox ID="hidArea" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                            <aspxform:XRadioButtonList ID="rblAreaId" runat="server" RepeatDirection="Horizontal" >
-                                <asp:ListItem Value="1" id="rblAreaId_1" type="radio" name="AreaIdOptions" Text="國內"></asp:ListItem>
-                                <asp:ListItem Value="2" id="rblAreaId_2" type="radio" name="AreaIdOptions" Text="國外" ></asp:ListItem>
+                            <aspxform:XTextBox ID="hidAreaName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XRadioButtonList ID="rblArea" runat="server" RepeatDirection="Horizontal" >
+                                <asp:ListItem Value="1" id="rblArea_1" type="radio" name="AreaOptions" Text="國內"></asp:ListItem>
+                                <asp:ListItem Value="2" id="rblArea_2" type="radio" name="AreaOptions" Text="國外" ></asp:ListItem>
                             </aspxform:XRadioButtonList>
                         </div>
                         <div class="col-2 Title bg-gray">
@@ -262,8 +262,11 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtTempApplySubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                            <aspxform:XTextBox ID="txtApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>                        </div>
+                            <aspxform:XTextBox ID="txtApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>                        
+                        </div>
                     </div>
+                    
+                    
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <%=PageLangs.Get("EForm003_TotalScore", "核定總學分數 ")%>
