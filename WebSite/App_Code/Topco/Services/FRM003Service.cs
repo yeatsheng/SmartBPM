@@ -18,54 +18,7 @@ public class FRM003Service
         _procSrv = new ProcessService();
         _sharedSrv = new SharedService();
     }
-    /// <summary>
-    /// 取得階層主管的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="loginUser"></param>
-    /// <returns></returns> 
-    public string GetAllUsersInStationA(Form003Data formData)
-    {
-        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
-        var bpChainId = "";
 
-        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z") || formData.APP_EFORM_COMMON.Cocode.StartsWith("P"))
-        {
-            if (formData.FRM003.AreaId.Equals("1"))
-            {
-                bpChainId = "supers-3";
-            }
-            else if (formData.FRM003.AreaId.Equals("2"))
-            {
-                bpChainId = "supers-1";
-            }
-        }
-        else if (formData.APP_EFORM_COMMON.Cocode.StartsWith("M"))
-        {
-            bpChainId = "supers-3";
-        }
-        else
-        {
-            bpChainId = "supers-1";
-        }
-
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-    }
-
-
-    /// <summary>
-    /// 取得相關會簽人員的簽核資訊
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns>
-    public string GetAllUsersInStationB(Form003Data formData)
-    {
-        var nextUser = _procSrv.GetBPCoSignAllUsers(formData.APP_EFORM_COSIGN, formData.APP_EFORM_COMMON.IsCosignByAdd);
-        if (string.IsNullOrEmpty(nextUser)) return string.Empty;
-        return nextUser;
-    }
 
     public DataTable GetAttachForm002(string empno, string cocode)
     {
@@ -188,36 +141,61 @@ public class FRM003Service
         }
     }
 
+
     /// <summary>
-    /// 取得班別行事曆資料
+    /// 取得A-教育訓練承辦
     /// </summary>
-    /// <param name="Cocode">公司別</param>
-    /// <param name="Empno">工號</param>
-    /// <param name="Date">日期(格式:yyyyMMdd)</param>
-    //private Topco_HR_WorkSchedule_Info GetWorkSchedule(string Cocode, string Empno, string Date)
-    //{
-    //    try
-    //    {
-    //        Topco_HR_Method hrMethod;
-    //        Topco_HR_WorkSchedule_Info info;
-    //        string date;
+    /// <param name="formData"></param>
+    /// <returns></returns>
+    public string GetAllUsersInStationA(Form003Data formData)
+    {
+        var receiver = "";
 
-    //        //hrMethod1 = new Topco_HR_Method(AppSetting.UMDBServer, DBHelper.GetUMDBConnString(Cocode));
-    //        hrMethod = new Topco_HR_Method(Cocode,Empno);
-            
-    //        date = Date.Replace("/", "");
+        var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        //if (string.IsNullOrEmpty(cocodeVal))
+        //{
+        //    return "未提供 CoCode";
+        //}
 
-    //        if (!hrMethod.Get_WorkScheduleInfo(Cocode, Empno, date, out info))
-    //        {
-    //            //throw new Exception(PageLangs.GetText("EForm004_alert31", "取得班別行事曆資料失敗"));
-    //        }
+        if (cocodeVal.StartsWith("G"))
+        {
+            receiver = _procSrv.GetBPRoleUser("G", "G_HR_Assist3") + ";" +
+                       _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
+        }
+        else
+        {
+            // 預設：簽核角色：HR_Assist3
+            receiver = _procSrv.GetBPRoleUser(cocodeVal, "HR_Assist3");
+        }
 
-    //        return info;
-    //    }
-    //    catch (Exception EX)
-    //    {
-    //        throw new Exception(EX.Message);
-    //    }
-    //}
+        return receiver;
+    }
 
+
+    /// <summary>
+    /// 取得階層主管的簽核資訊B
+    /// </summary>
+    /// <param name="formData"></param>
+    /// <param name="loginUser"></param>
+    /// <returns></returns> 
+    public string GetAllUsersInStationB(Form003Data formData)
+    {
+        var ccodeValue = formData.APP_EFORM_COMMON.Cocode;
+        var bpChainId = "";
+
+        if (formData.APP_EFORM_COMMON.Cocode.StartsWith("T") || formData.APP_EFORM_COMMON.Cocode.StartsWith("Z"))
+        {
+            bpChainId = "supers-3";
+        }
+        else
+        {
+            bpChainId = "supers-6";
+        }
+
+        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
+        return nextUsers;
+    }
+   
+   
 }

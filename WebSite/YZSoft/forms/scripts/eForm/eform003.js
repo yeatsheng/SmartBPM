@@ -76,12 +76,10 @@ function applyDoTransaction(data) {
 
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
-    
+    TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM003', 'Area', labelText);
 
-    if (bpStation === "") {
-        TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
-    }
+
 
     var val22 = $('#txtApplySubsidy input');
     var val23 = $('#txtApplySubsidy input').val();

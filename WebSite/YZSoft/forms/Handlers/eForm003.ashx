@@ -38,6 +38,29 @@ public class eForm003 : YZServiceHandler
         _logSrv = new LogService();
         _frmSrv = new FRM003Service(_dbSrv);
     }
+    //public object DoTransaction(HttpContext context)
+    //{
+    //    var yzReq = new YZRequest(context);
+    //    var formData = yzReq.GetFromPostData<Form003Data>();
+    //    var result = new FRM003DestinationUser();
+    //    var bpStation = GetBPstation();
+    //    result.BpStation = bpStation;
+
+    //    return new RespData
+    //    {
+    //        success = true,
+    //        DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
+    //        DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
+    //    };
+    //}
+    //class RespData
+    //{
+    //    public bool success { get; set; }
+    //    public string DestinationUserA { get; set; }
+    //    public string DestinationUserB { get; set; }
+
+    //}
+
     public object DoTransaction(HttpContext context)
     {
         var yzReq = new YZRequest(context);
@@ -46,19 +69,23 @@ public class eForm003 : YZServiceHandler
         var bpStation = GetBPstation();
         result.BpStation = bpStation;
 
-        return new RespData
+        switch (bpStation)
         {
-            success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            cosignusers = _frmSrv.GetAllUsersInStationB(formData),
-        };
-    }
-    class RespData
-    {
-        public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string cosignusers { get; set; }
+            case "":
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
 
+                break;
+
+            default:
+                result.DestinationUserB = _frmSrv.GetAllUsersInStationB(formData);
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+
+                break;
+        }
+
+
+        return result;
     }
 
 
