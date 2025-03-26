@@ -277,7 +277,8 @@ function atcAttachListOnChange(e, row, text) {
     //var SubClassName = resultDataD1.SubClassName;
     //var SubClassTime = resultDataD1.SubClassTime;
 
-    
+
+
 
 
     $.ajax({
@@ -294,6 +295,7 @@ function atcAttachListOnChange(e, row, text) {
                 $('#tableD1 tbody').find("tr:gt(0)").remove();
 
                 try {
+
                     var newRow = `<tr>
                    
                     <td>${data.SubClassName || ''}</td>
@@ -308,6 +310,10 @@ function atcAttachListOnChange(e, row, text) {
             } else {
                 alert('查無資料');
             }
+
+
+
+
         },
         error: function (xhr) {
             console.error("XHR Error:", xhr);

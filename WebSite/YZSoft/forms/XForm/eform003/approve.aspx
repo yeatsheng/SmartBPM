@@ -386,6 +386,15 @@
             //表單載入後事件
             var bpStation = $("#hidBpStation").val();
 
+            //核定總學分數，教育訓練承辦(A)和教育訓練主管(C)關卡：開放填寫，必填
+            if (bpStation === 'A' || bpStation === 'C') {
+
+            }
+            //離職扣款說明=>非教育訓練承辦(FINISH)關卡：Label，需支援換行
+            if (bpStation !== 'FINISH') {
+
+            }
+
             document.querySelector('#txtClassTypeDesc .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtClassName .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtTempApprovedSubsidy .yz-xform-field-wrap').style.border = 'none';
@@ -420,6 +429,32 @@
             });
 
         });
+
+        TOPCO.FnAfterPost = function (data) {
+            //送件提交後事件
+            debugger;
+            var cocodeVal = $("#hidCocode").val();
+            var bpStation = $("#hidBpStation").val();
+            //return FinishHandle(TOPCO.tempData);
+
+            if (bpStation === 'FINISH') {
+
+
+            }
+            if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH歸檔資料寫入Edureport
+
+                //return FinishHandle(TOPCO.tempData);
+            }
+
+
+        };
+        TOPCO.FnAfterRecedeApply = function (data) {
+            //退件給申請人事件  
+        };
+        TOPCO.FnAfterRecedeOther = function (data) {
+            //退件給非申請人事件
+        };
+
 
         valueText = {
             titleFolioText: '<%= PageLangs.Get("eform002_titleFolioText", "個人教育訓練申請表 ")%>',
