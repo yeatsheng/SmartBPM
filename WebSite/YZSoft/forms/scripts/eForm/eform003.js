@@ -1,15 +1,5 @@
 ﻿var formId = "FRM003";
-$(document).ready(function () { 
-    TOPCO.FnBeforeDraft = function (data) {
-        //暫存前事件
-        return DoTransaction(data);
-    }
-    
-    TOPCO.FnBeforeSubmit = function (data) {
-        //送件前事件
-        return DoTransaction(data);
-    }
-});
+
 //移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
     var links = document.querySelectorAll("a");
@@ -30,12 +20,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-function DoTransaction(data) {
+function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
+    
+    //if (!validation(data)) return false;
 
-    if (!validation(data)) return false;
+    debugger;
+    var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
+    var TempApplySubsidyVal = $TempApplySubsidy.val().replace(/,/g, '');
+    var $TempApprovedSubsidy = $('#txtTempApprovedSubsidy input[type="text"]');
+    var TempApprovedSubsidyVal = $TempApprovedSubsidy.val().replace(/,/g, '');
+    var $TempAccumulatedSubsidy = $('#txtTempAccumulatedSubsidy input[type="text"]');
+    var TempAccumulatedSubsidyVal = $TempAccumulatedSubsidy.val().replace(/,/g, '');
+    
+    TOPCO.setFormValue('FRM003', 'ApplySubsidy', TempApplySubsidyVal);
+    TOPCO.setFormValue('FRM003', 'ApprovedSubsidy', TempApprovedSubsidyVal);
+    TOPCO.setFormValue('FRM003', 'AccumulatedSubsidy', TempAccumulatedSubsidyVal);
+
+
+    //TOPCO.setFormValue('FRM002', 'ClassAmt', TempClassAmtVal);
+    //TOPCO.setFormValue('FRM002', 'ApplySubsidy', TempApplySubsidyVal);
+    //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', TempApprovedSubsidyVal);
+
+
 
     var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
     var labelText = '';
@@ -74,8 +83,8 @@ function DoTransaction(data) {
         TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
     }
 
-
-    
+    var val22 = $('#txtApplySubsidy input');
+    var val23 = $('#txtApplySubsidy input').val();
 
     return true;
 }
@@ -125,6 +134,19 @@ function validation(data) {
     if (msg != '') alert(msg + msgTRUE);
 
     return msg == '' ;
+}
+
+function formatNumberInput($input) {
+    let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, "");
+    if (value !== "" && !isNaN(value)) {
+        $input.val(Number(value).toLocaleString());
+    }
+}
+
+function restrictInputToNumbers(event) {
+    if (!/[0-9]/.test(event.key)) {
+        event.preventDefault();
+    }
 }
 
 function genBuisnessTripDate(val, stre, el) {
@@ -200,17 +222,18 @@ function atcAttachListOnChange(e, row, text) {
     var QuitScript = resultData.QuitScript;
 
 
+
     var formatAccumulatedSubsidy = formatToThousands(AccumulatedSubsidy);
     $('#txtTempAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
-    $('#hidAccumulatedSubsidy input').val(AccumulatedSubsidy);
+    $('#txtAccumulatedSubsidy input').val(AccumulatedSubsidy);
 
     var formatApplySubsidy = formatToThousands(ApplySubsidy);
     $('#txtTempApplySubsidy input').val(formatApplySubsidy); //實際申請費用
-    $('#hidApplySubsidy input').val(ApplySubsidy);
+    $('#txtApplySubsidy input').val(ApplySubsidy);
 
     var formatApprovedSubsidy = formatToThousands(ApprovedSubsidy);
     $('#txtTempApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
-    $('#hidApprovedSubsidy input').val(ApprovedSubsidy);
+    $('#txtApprovedSubsidy input').val(ApprovedSubsidy);
 
     $('#txtClassName input').val(ClassName);
     
@@ -245,6 +268,7 @@ function atcAttachListOnChange(e, row, text) {
 
 }
 function formatToThousands(value) {
+    debugger;
     if (!value) return '0';
     // 將數值轉成千分位格式（加上逗號）
     return parseFloat(value).toLocaleString('en-US');

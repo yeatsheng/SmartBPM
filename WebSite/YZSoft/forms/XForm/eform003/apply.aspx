@@ -56,13 +56,13 @@
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
 
 
-        hidApplySubsidy.XDataBind = hidApplySubsidy.GetBPMBindingString(masterTable);
-        txtTempApplySubsidy.XDataBind = hidApplySubsidy.GetBPMBindingString(masterTable);
+        txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtTotalScore.XDataBind = txtTotalScore.GetBPMBindingString(masterTable);
-        hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
-        txtTempApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
-        hidAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
-        txtTempAccumulatedSubsidy.XDataBind = hidAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        //txtTempApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
+        txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
+        //txtTempAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
 
 
         txtQuitScript.XDataBind = txtQuitScript.GetBPMBindingString(masterTable);
@@ -116,7 +116,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?20240806019"></script>
+     <script src="../../scripts/eForm/eform003.js?2024080632"></script>
 <style>
 
 .disabled {
@@ -262,8 +262,7 @@
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtTempApplySubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidApplySubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
+                            <aspxform:XTextBox ID="txtApplySubsidy" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>                        </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -276,10 +275,8 @@
                             <%=PageLangs.Get("EForm003_ApprovedSubsidy", "核定補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
                             <aspxform:XTextBox ID="txtTempApprovedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidApprovedSubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        </div>
+                            <aspxform:XTextBox ID="txtApprovedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>                        </div>
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
@@ -292,9 +289,8 @@
                             <%=PageLangs.Get("EForm003_AccumulatedSubsidy", "累計補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
-
-                            <aspxform:XTextBox ID="txtTempAccumulatedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
-                        <aspxform:XTextBox ID="hidAccumulatedSubsidy" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtTempAccumulatedSubsidy" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
+                        <aspxform:XTextBox ID="txtAccumulatedSubsidy" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
                     <div class="row TBborder">
@@ -402,8 +398,33 @@
             document.querySelector('#txtTempApprovedSubsidy .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtTempAccumulatedSubsidy .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtTotalScore .yz-xform-field-wrap').style.border = 'none';
- 
+            //隱藏但保持可存取性
+            $('#<%= txtApplySubsidy.ClientID %>').css('visibility', 'hidden');
+            $('#<%= txtApprovedSubsidy.ClientID %>').css('visibility', 'hidden');
+            $('#<%= txtAccumulatedSubsidy.ClientID %>').css('visibility', 'hidden');
 
+            var ApplySubsidy = $('#<%= txtApplySubsidy.ClientID %> input').val(); 
+            var ApprovedSubsidy = $('#<%= txtApprovedSubsidy.ClientID %> input').val(); 
+            var AccumulatedSubsidy = $('#<%= txtAccumulatedSubsidy.ClientID %> input').val(); 
+
+
+            var formatApplySubsidy = formatToThousands(ApplySubsidy);
+            $('#txtTempApplySubsidy input').val(formatApplySubsidy); //實際申請費用
+            var formatApprovedSubsidy = formatToThousands(ApprovedSubsidy);
+            $('#txtTempApprovedSubsidy input').val(formatApprovedSubsidy); //核定補助金額
+            var formatAccumulatedSubsidy = formatToThousands(AccumulatedSubsidy);
+            $('#txtTempAccumulatedSubsidy input').val(formatAccumulatedSubsidy); //累計補助金額
+
+             //監聽多個輸入框
+                let $inputs = $("#txtTempApplySubsidy input, #txtTempApprovedSubsidy input, #txtTempAccumulatedSubsidy input");
+
+            $inputs.on("input", function () {
+                    formatNumberInput($(this));
+            });
+
+            $inputs.on("keypress", function (event) {
+                restrictInputToNumbers(event);
+            });
 
         });
         valueText = {
@@ -425,8 +446,6 @@
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
 
         };
-
-
 
     </script>
 </body>
