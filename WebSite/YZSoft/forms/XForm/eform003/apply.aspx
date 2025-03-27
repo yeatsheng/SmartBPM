@@ -79,7 +79,7 @@
         lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
-
+        hidCateName.HiddenExpress = string.Format("javascript('CateIDValueChange',{0})", ddlCateID.XDataBind);
         hidAreaName.HiddenExpress = string.Format("javascript('AreaIdValueChange',{0})", rblArea.XDataBind);
         atcAttachList.XDataBindText = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");
         atcAttachList.XDataBindValue = atcAttachList.GetBPMBindingString(tableName: masterTable, colName: "AttachList");

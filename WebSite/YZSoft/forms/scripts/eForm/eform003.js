@@ -217,11 +217,23 @@ function approveDoTransaction(data) {
     return true;
 }
 
+function FinishHandle(tempData) {
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=FinishHandle', tempData['FormData']);
+    if (resultData.DestinationFinish == "") {
+        return false;
+    }
+    return true;
+}
+function CateIDValueChange(val, e, target) {
+    $(target).find('input').val($(target).parent().find('select option:selected').text());
+    return true;
+}
 
 function genBuisnessTripDate(val, stre, el) {
-
-    var sDate = $('#hidSBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
-    var eDate = $('#hidEBuisnessTripDate input').val().substring(0, 10).replace(/-/g, '/');
+     
+    var sDate = $('#hidSClassDate input').val().substring(0, 10).replace(/-/g, '/');
+    var eDate = $('#hidEClassDate input').val().substring(0, 10).replace(/-/g, '/');
 
     $(el).parent().append(sDate + '~' + eDate);
 

@@ -283,7 +283,15 @@ public class eForm003 : YZServiceHandler
         public string AreaId { get; set; }
     }
 
+    public object FinishHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form003Data>();
+        var result = new FRM003DestinationUser();
+        result.DestinationFinish=_frmSrv.SetDataStationFinish(formData);
 
+        return result;
+    }
 
 
 }
