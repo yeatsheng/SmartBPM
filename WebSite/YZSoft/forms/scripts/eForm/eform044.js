@@ -101,6 +101,11 @@ function validation(data) {
     //    msg += (validateMsg['CocodeNameValue'] + '\n');
     //    result = false;
     //}
+
+    if (frm044['AttachList'] == '') {
+        msg += (validateMsg['AttachListValue'] + '\n');
+        result = false;
+    }
     if (frm044['BackDeptno'] == '') {
         msg += (validateMsg['BackDeptnoValue'] + '\n');
         result = false;

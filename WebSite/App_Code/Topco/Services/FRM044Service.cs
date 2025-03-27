@@ -97,7 +97,8 @@ public class FRM044Service
         }
         else
         {
-
+            // 預設公司別職等小於等於6加入 chairman
+            if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長
         }
         //// 加入 chairman 和 groupChairman
         //if (!string.IsNullOrEmpty(chairman)) userList.Add(chairman); //+董事長

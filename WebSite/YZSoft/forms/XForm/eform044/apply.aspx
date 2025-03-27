@@ -157,7 +157,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624044"></script>
-    <script src="../../scripts/eForm/eform044.js?20250124007"></script>
+    <script src="../../scripts/eForm/eform044.js?20250327002"></script>
 <style>
 
 .disabled {
@@ -444,6 +444,7 @@
 
         //必填欄位
         validateMsg = {
+            AttachListValue: '<%= PageLangs.Get("eform044_AttachLis","請附加原留停表單") %>',
             dtpBackDateValue: '<%= PageLangs.Get("eform044_BackDateValue","復職日期必填") %>',
             CocodeNameValue: '<%= PageLangs.Get("eform044_CocodeNameValue","請選擇復職公司別") %>',
             BackDeptnoValue: '<%= PageLangs.Get("eform044_BackDeptnoValue","請選擇復職部門") %>',

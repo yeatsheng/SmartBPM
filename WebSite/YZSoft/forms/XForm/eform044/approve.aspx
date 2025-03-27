@@ -180,9 +180,9 @@
                         </div>
                         <div class="col-10">
                             <div class="row ContentB">  
-                                <div class="col-12">
+                               
                                     <aspxform:XHyperLink ID="XHyperLink1" runat="server" Target="_blank"  CssClass="left-align-link"></aspxform:XHyperLink>
-                                </div>
+                              
                             </div>
                         </div>
                     </div>
