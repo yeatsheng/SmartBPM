@@ -27,7 +27,7 @@
     }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
-    TOPCO.setFormValue('FRM008', 'DestinationUserA', resultData.cosignusers);
+    TOPCO.setFormValue('FRM008', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM008', 'DestinationUserF', resultData.DestinationUserF);
 
     var frm008 = data['FormData']['FRM008'];
