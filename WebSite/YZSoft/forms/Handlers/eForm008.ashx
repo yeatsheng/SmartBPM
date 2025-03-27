@@ -50,6 +50,7 @@ public class eForm008 : YZServiceHandler
             case "Finish":
                 break;
             default:
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
                 result.DestinationUserF = _frmSrv.GetAllUsersInStationF(formData);
                 break;
         }
