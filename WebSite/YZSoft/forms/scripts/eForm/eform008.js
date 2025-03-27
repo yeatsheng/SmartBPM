@@ -115,6 +115,13 @@ function validation(data) {
         return false;
     }
 
+    //補登原因
+    if (regreason == '') {
+        alert(validateMsg["regreasonEmpty"]);
+        $('#regreasonTitle').addClass('notFilled');
+        return false;
+    }
+
     //其他
     if (regreason.indexOf('203') > -1) {
         //臨時卡卡卡號

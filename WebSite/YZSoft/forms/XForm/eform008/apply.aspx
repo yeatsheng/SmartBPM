@@ -188,7 +188,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250326002"></script>
+    <script src="../../scripts/eForm/eform008.js?20250327001"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -233,7 +233,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span>
-                            <%=PageLangs.Get("eform008_RegReason", "補登原因")%>
+                            <span id="regreasonTitle"><%=PageLangs.Get("eform008_RegReason", "補登原因")%></span>
                         </div>
                         <div class="col-4 ContentB">
                             <div class="col-4 ContentB">
@@ -488,6 +488,7 @@
             regCountCheck: '<%= PageLangs.Get("eform008_validate_regcount", "您已超過該每月出勤補登單忘打卡次數限制(2次)，故無法發起該表單!")%>',
             regCountCheck_Year: '<%= PageLangs.Get("eform008_validate_regcount_year", "您已超過該年度出勤補登單忘打卡次數，故無法發起該表單!")%>',
             empnoEmpty: '<%= PageLangs.Get("eform008_validate_empno_empty", "員工為必填！")%>',
+            regreasonEmpty: '<%= PageLangs.Get("eform008_validate_regreason_empty", "補登原因為必填！")%>',
             regdateEmpty: '<%= PageLangs.Get("eform008_validate_regdate_empty", "補登日期為必填！")%>',
             regtimeEmpty: '<%= PageLangs.Get("eform008_validate_regtime_empty", "請至少選一種補登類別時間")%>',
             reasonListEmpty: '<%= PageLangs.Get("eform008_validate_reasonlist_empty", "原因說明為必填！")%>',
