@@ -45,8 +45,8 @@ function applyDoTransaction(data) {
     //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', TempApprovedSubsidyVal);
 
 
-
-    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    TOPCO.setFormValue('FRM003', 'Area', data.FormData.FRM003.Area);
+    var radioElements = document.querySelectorAll('input[type="radio"][name="rblArea"]');
     var labelText = '';
     radioElements.forEach(radio => {
         // 判断radio是否被選中
@@ -77,7 +77,7 @@ function applyDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.DestinationUserB);
-    TOPCO.setFormValue('FRM003', 'Area', labelText);
+    TOPCO.setFormValue('FRM003', 'AreaName', labelText);
 
 
 
@@ -115,7 +115,7 @@ function validation(data) {
         msg += (validateMsg['dtpEBuisnessTripDateValue'] + '\n');
         result = false;
     }
-    if (frm003['AreaId'] == '') {
+    if (frm003['Area'] == '') {
         msg += (validateMsg['rblAreaIdValue'] + '\n');
         result = false;
     }
@@ -174,7 +174,7 @@ function approveDoTransaction(data) {
 
 
 
-    var radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    var radioElements = document.querySelectorAll('input[type="radio"][name="rblArea"]');
     var labelText = '';
     radioElements.forEach(radio => {
         // 判断radio是否被選中
@@ -188,8 +188,8 @@ function approveDoTransaction(data) {
     });
 
     var frm003 = data['FormData']['FRM003'];
-    var isOverValue = "";
-    isOverValue = isWorkingDaysGreaterThan5(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
+    //var isOverValue = "";
+    //isOverValue = isWorkingDaysGreaterThan5(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
 
     if (isOverValue === true) {//後續再開啟
         //var starS = frm003['SBuisnessTripDate'];
@@ -205,7 +205,7 @@ function approveDoTransaction(data) {
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
 
-    TOPCO.setFormValue('FRM003', 'Area', labelText);
+    TOPCO.setFormValue('FRM003', 'AreaName', labelText);
 
     if (bpStation === "") {
         TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
@@ -229,7 +229,19 @@ function CateIDValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find('select option:selected').text());
     return true;
 }
+function ClassCategoryapprove(val, e, target) {//單一課程、系列
+    
+    if (val == "M") {
+        document.getElementById("div_delbtn").style.display = "block";
 
+    }
+    else {
+        document.getElementById("div_delbtn").style.display = "none";
+
+    }
+
+    return false;
+}
 function genBuisnessTripDate(val, stre, el) {
      
     var sDate = $('#hidSClassDate input').val().substring(0, 10).replace(/-/g, '/');
@@ -390,6 +402,8 @@ function atcAttachListOnChange(e, row, text) {
     $('#rblArea_1 input').prop('checked', isDomestic);
     $('#rblArea_2 input').prop('checked', !isDomestic);
 
+
+
     var isClassCategory = resultData.ClassCategory == "S";
     $('#rblClassCategory_1 input').prop('checked', isClassCategory);
     $('#rblClassCategory_2 input').prop('checked', !isClassCategory);
@@ -447,10 +461,10 @@ function GetFormatDate(val, stre, el) {
     return false;
 }
 
-function AreaIdValueChange(val, e, target) {
-
+function AreaIdValueChange(val, e, target) {//AreaNameValueChange
+    debugger;
     // 获取所有的radio元素
-    const radioElements = document.querySelectorAll('input[type="radio"][name="rblAreaId"]');
+    const radioElements = document.querySelectorAll('input[type="radio"][name="rblArea"]');
 
     // 遍历每个radio元素
     radioElements.forEach(radio => {

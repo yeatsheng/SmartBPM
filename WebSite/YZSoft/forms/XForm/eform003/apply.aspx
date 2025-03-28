@@ -123,7 +123,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?2024080663"></script>
+     <script src="../../scripts/eForm/eform003.js?2024080667"></script>
 <style>
 
 .disabled {
@@ -166,7 +166,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_TripDate", "心得分類")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -184,7 +183,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ClassTypeDesc", "訓練類別")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -194,7 +192,6 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ClassName", "課程名稱")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -203,7 +200,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ClassCategory", "課程類別")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -251,7 +247,6 @@
                     </div>
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_Teacher", "講師姓名")%>
                         </div>
                         <div class="col-10 ContentB">
@@ -261,7 +256,6 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_Area", "訓練地點")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -282,12 +276,14 @@
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ClassTime", "實際總訓練時數")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
                             <aspxform:XTextBox ID="txtClassTime" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ApplySubsidy", "實際申請費用")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -305,6 +301,7 @@
                             <aspxform:XTextBox ID="txtTotalScore" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                         <div class="col-2 Title bg-gray">
+                            <span class="font-red">*</span>
                             <%=PageLangs.Get("EForm003_ApprovedSubsidy", "核定補助金額")%>
                         </div>
                         <div class="col-4 ContentA AlignL">
@@ -328,6 +325,7 @@
                     </div>
                     <div class="row TBborder">
                             <div class="col-2 Title bg-gray">
+                                <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm003_AccumulatedSubsidy", "離職扣款說明")%>
                             </div>
                             <div class="col-10 ContentB">

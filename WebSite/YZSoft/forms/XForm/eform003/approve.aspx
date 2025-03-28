@@ -17,6 +17,7 @@
     protected void Page_Load(object sender, EventArgs e)
     {
         var masterTable = "FRM003";
+        var d1Table = "FRM003_D1";
         var srv = new FRM003Service(_dbSrv);
         var formName = PageLangs.Get("EFormName_003", "個人教育訓練報告書");
         Title = formName;
@@ -62,8 +63,15 @@
         uctWorkApplication.XDataBind = uctWorkApplication.GetBPMBindingString(masterTable);
 
         #endregion
-        hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
 
+        #region BPM綁定明細表資料欄位
+        tableD1.SetGridAttr(d1Table);
+        lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
+        lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
+        #endregion
+
+        hidEClassDate.HiddenExpress = string.Format("javascript('genBuisnessTripDate',{0})", hidEClassDate.XDataBind);
+        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryapprove',{0})", rblClassCategory.XDataBind);
 
         var formData = GetFormData<Form003Data>();
         var FormUrl = formData.FRM003.FormUrl;
@@ -106,7 +114,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-    <script src="../../scripts/eForm/eform003.js?20240806008"></script>
+    <script src="../../scripts/eForm/eform003.js?20240806009"></script>
 
 
 </head>
@@ -200,6 +208,30 @@
 
                         </div>
                     </div>
+                    <div class="row TBborder" id ="div_delbtn">
+                        <table class="table table-bordered" id="tableD1"  runat="server">
+                        <thead class="table-secondary" >
+                            <tr>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform02_DocSeq","序號") %></th>
+    
+                                <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform002_ToAddress","系列課程名稱") %></th>
+                                <th class="tg-0pky table-danger"><%= PageLangs.Get("eform002_Remark","時數") %></th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblSubClassName" runat="server" /></td> 
+                                <td class="tg-0pky"><aspxform:XLabel ID="lblSubClassTime" runat="server"></aspxform:XLabel></td> 
+                                
+                    
+                            </tr>
+                        </tbody>
+                    </table>
+                        </div>
+
 
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
