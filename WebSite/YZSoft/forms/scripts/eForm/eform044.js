@@ -2,19 +2,19 @@
 
 //移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
-    //var links = document.querySelectorAll("a");
-    //links.forEach(function (link) {
-    //    var href = link.getAttribute("href");
-    //    if (href) {
-    //        if (href.includes("/NoAuthCommonApi")) {
-    //            href = href.replace("/NoAuthCommonApi", "");
-    //        }
-    //        if (href.includes("WebERP2/tap1-64/")) {
-    //            href = href.replace("WebERP2/tap1-64/", "");
-    //        }
-    //        link.setAttribute("href", href);
-    //    }
-    //});
+    var links = document.querySelectorAll("a");
+    links.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (href) {
+            if (href.includes("/NoAuthCommonApi")) {
+                href = href.replace("/NoAuthCommonApi", "");
+            }
+            if (href.includes("WebERP2/tap1-64/")) {
+                href = href.replace("WebERP2/tap1-64/", "");
+            }
+            link.setAttribute("href", href);
+        }
+    });
 });
 
 
