@@ -222,6 +222,24 @@ public class FRM008Service
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;
     }
+    /// <summary>
+    /// 取得集董前一個簽核人
+    /// </summary>
+    /// <param name = "formData" ></ param >
+    /// < returns ></ returns >
+    public string ReportToPreSigner(Form008Data formData)//ex005
+    {
+        var reporttopresigner = "";
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
+        List<string> stationASigners = GetAllUsersInStationF(formData).Split(';').ToList(); //階層主管簽核人員資料
+
+        for (var i = 0; i < stationASigners.Count; i++)
+        {
+            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationASigners[i - 1];
+        }
+        return reporttopresigner;
+    }
     public string GetOpenDay(string cocode)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))

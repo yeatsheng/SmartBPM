@@ -83,7 +83,21 @@ function afterPostDoTransaction(tempData, data) {
     return true;
 }
 function approveDoTransaction(data) {
+    var bpStation = $("#hidBpStation").val();
+
     TOPCO.tempData = data;
+
+    if (bpStation == 'F') {
+        //action為送件則略過集董簽核
+        if ($('#hidIsReportToChairman').val() == 'NO') {
+            var groupChairman = $('#hidGroupChairman').val();
+            var destinationuserF = $('#hidDestinationUserF').val();
+            if (action == '送件' && destinationuserF.indexOf(groupChairman) >= 0) {
+                destinationuserF = destinationuserF.replace(';' + groupChairman, '');
+                TOPCO.setFormValue('FRM008', 'DestinationUserF', destinationuserF);
+            }
+        }
+    }
 
     var resultData = TOPCO.ajax('../../Handlers/eForm008.ashx?method=DoTransaction', data['FormData']);
 

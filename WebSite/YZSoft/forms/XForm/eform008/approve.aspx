@@ -16,9 +16,14 @@
 <script runat="server">
     protected void Page_Load(object sender, EventArgs e)
     {
+        var bpStation = GetBPstation();
+
         var masterTable = "FRM008";
         var srv = new FRM008Service(_dbSrv);
+        var _procSrv = new ProcessService();
+        var formData = GetFormData<Form008Data>();
         uceFormHeader.FormName = PageLangs.Get("eform008_FormName", "出勤補登單");
+        var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
 
         lblEmpname.XDataBind = lblEmpname.GetBPMBindingString(masterTable, colName: "empnamec");
         lblRegreason.XDataBind = lblRegreason.GetBPMBindingString(masterTable, colName: "regreasonname");
@@ -39,6 +44,18 @@
         if (Request["tid"] != null)
         {
             hidBpStation.Value = GetBPstation();
+            hidDestinationUserF.Value = formData.FRM008.DestinationUserF;
+            hidGroupChairman.Value = groupChairman;
+        }
+
+        //在集團董事長的前一個簽核者關卡顯示上呈按鈕
+        if (formData.FRM008.DestinationUserF != null)
+        {
+            if ((bpStation.Equals("F") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData))))
+            {
+                uceFormApply.HasReportTo = true;
+                hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
+            }
         }
 
         PageInit(srv);
@@ -118,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250326001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250328001"></script>
     <style type="text/css">
         .rule {
             margin-top: 1rem;
@@ -281,6 +298,9 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                <input type="hidden" id="hidIsReportToChairman" runat="server">
+                <input type="hidden" id="hidGroupChairman" runat="server">
+                <input type="hidden" id="hidDestinationUserF" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
             </div>
         </div>
