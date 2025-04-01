@@ -58,12 +58,14 @@ public class eForm008 : YZServiceHandler
         if (!string.IsNullOrEmpty(bpStation))
         {
             //由階層主管關卡歸檔
-            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N")
+            var destinationUsers = formData.FRM008.DestinationUserF.Split(';');
+            var lastUser = destinationUsers.Any() ? destinationUsers[destinationUsers.Length - 1] : string.Empty;
+            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N" && LoginUser.UserID == lastUser)
             {
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
             //由人事歸檔
-            else if (bpStation == "G2")
+            if (bpStation == "G2")
             {
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
