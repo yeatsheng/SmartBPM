@@ -27,7 +27,7 @@ function applyDoTransaction(data) {
     
     //if (!validation(data)) return false;
 
-    debugger;
+
     var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
     var TempApplySubsidyVal = $TempApplySubsidy.val().replace(/,/g, '');
     var $TempApprovedSubsidy = $('#txtTempApprovedSubsidy input[type="text"]');
@@ -78,7 +78,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM003', 'AreaName', labelText);
-
+    //setD1Value();
 
 
     var val22 = $('#txtApplySubsidy input');
@@ -218,7 +218,7 @@ function approveDoTransaction(data) {
 }
 
 function FinishHandle(tempData) {
-    debugger;
+
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=FinishHandle', tempData['FormData']);
     if (resultData.DestinationFinish == "") {
         return false;
@@ -288,71 +288,51 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單
 function atcAttachListOnChange(e, row, text) {
-    debugger;
+    
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
     var FOLIO = row.FOLIO;
     var ITEMCLIENT = row.ITEMCLIENT;
-    //D1明細
+    
+
+
+    //debugger;
+    //if (resultData['Table2'].length > 0) {
+    //    $('#tableTemp').find('tr').remove();//清除預設130D1資料
+    //    agent.findGridFromTableName('', 'FRM1003_D1').clearBlocks();//清除預設131D1資料
+    //   /* $("#D1_UI").show();*/
+    //    for (var i = 0; i < resultData['Table2'].length; i++) {
+    //        var Aaron = new Person({
+    //            SubClassName: IsNullOrEmpty(resultData['Table2'][i]['SubClassName']) === true ? "" : resultData['Table2'][i]['SubClassName'].toString(),
+    //            SubClassTime: IsNullOrEmpty(resultData['Table2'][i]['SubClassTime']) === true ? "" : resultData['Table2'][i]['SubClassTime'].toString(),
+    //            //empname: IsNullOrEmpty(resultData['Table2'][i]['TrainEmpname']) === true ? "" : resultData['Table2'][i]['TrainEmpname'].toString(),
+    //            //deptno: IsNullOrEmpty(resultData['Table2'][i]['TrainDeptno']) === true ? "" : resultData['Table2'][i]['TrainDeptno'].toString(),
+    //            //deptname: IsNullOrEmpty(resultData['Table2'][i]['TrainDeptname']) === true ? "" : resultData['Table2'][i]['TrainDeptname'].toString(),
+    //            //Amt: IsNullOrEmpty(resultData['Table2'][i]['TrainAmt']) === true ? "" : resultData['Table2'][i]['TrainAmt'].toString()
+    //        });
+    //        AddDetailsData(Aaron);
+    //    }
+    //}
+
     //var resultDataD1 = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllDateD1&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
-    //var SubClassName = resultDataD1.SubClassName;
-    //var SubClassTime = resultDataD1.SubClassTime;
+    ////var SubClassName = resultDataD1.SubClassName;
+    ////var SubClassTime = resultDataD1.SubClassTime;
+    ////addD1Row(SubClassName, SubClassTime);
+    //debugger;
+    //if (resultDataD1 && resultDataD1.length > 0) {
+    //    debugger;
+    //    resultDataD1.forEach(function (item, index) {
+    //        debugger;
+    //        addD1Row(item.SubClassName, item.SubClassTime);
+    //    });
+    //}
 
 
 
+    
 
 
-    $.ajax({
-        url: '../../Handlers/eForm003.ashx?method=GetAllDateD1&COCODE=' + encodeURIComponent(COCODE) + '&FORMINSTID=' + encodeURIComponent(FORMINSTID),
-        type: 'GET',
-        dataType: 'json',
-        success: function (data) {
-            console.log("Response Data:", data);
-
-            if (data.success) {
-                console.log("有資料");
-
-                // 清空 tableD1 的資料，保留標題列
-                $('#tableD1 tbody').find("tr:gt(0)").remove();
-
-                try {
-
-                    var newRow = `<tr>
-                   
-                    <td>${data.SubClassName || ''}</td>
-                    <td>${data.SubClassTime || ''}</td>
-                </tr>`;
-
-                    $('#tableD1 tbody').append(newRow);
-                } catch (ex) {
-                    console.error("拼接 newRow 錯誤:", ex);
-                    alert("拼接表格資料發生錯誤！");
-                }
-            } else {
-                alert('查無資料');
-            }
-
-
-
-
-        },
-        error: function (xhr) {
-            console.error("XHR Error:", xhr);
-
-            let errorMsg = "系統發生錯誤，請聯繫管理員！";
-            if (xhr.status === 500) {
-                try {
-                    let errorData = JSON.parse(xhr.responseText);
-                    console.error("Server Error Data:", errorData);
-                    errorMsg = errorData.errorMessage || errorMsg;
-                } catch (e) {
-                    console.error("JSON 解析錯誤:", e);
-                }
-            }
-            alert(errorMsg);
-        }
-    });
 
 
 
@@ -403,7 +383,7 @@ function atcAttachListOnChange(e, row, text) {
     $('#rblArea_2 input').prop('checked', !isDomestic);
 
 
-
+    debugger;
     var isClassCategory = resultData.ClassCategory == "S";
     $('#rblClassCategory_1 input').prop('checked', isClassCategory);
     $('#rblClassCategory_2 input').prop('checked', !isClassCategory);
@@ -411,8 +391,27 @@ function atcAttachListOnChange(e, row, text) {
 
         //隱藏d1
         document.getElementById("div_delbtn").style.display = "none";
+        document.getElementById("div_addbtn").style.display = "none";
+        
     } else {
         document.getElementById("div_delbtn").style.display = "block";
+        document.getElementById("div_addbtn").style.display = "block";
+
+        //執行撈取d1
+        //D1明細
+        var resultDataD1 = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllDateD1&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
+        debugger;
+        // 確保回傳資料不為 null 且包含有效的 data
+        if (resultDataD1 && resultDataD1.success && resultDataD1.data && resultDataD1.data.length > 0) {
+            resultDataD1.data.forEach(function (item, index) {
+                //addD1Row(item.SubClassName, item.SubClassTime);
+                addATCD1Row(item.SubClassName, item.SubClassTime);
+            });
+            //檢查d1明細是否有空值
+            delEmptyD1();
+        }
+
+
     }
 
 
@@ -435,7 +434,7 @@ function atcAttachListOnChange(e, row, text) {
 
 }
 function formatToThousands(value) {
-    debugger;
+
     if (!value) return '0';
     // 將數值轉成千分位格式（加上逗號）
     return parseFloat(value).toLocaleString('en-US');
@@ -462,7 +461,7 @@ function GetFormatDate(val, stre, el) {
 }
 
 function AreaIdValueChange(val, e, target) {//AreaNameValueChange
-    debugger;
+
     // 获取所有的radio元素
     const radioElements = document.querySelectorAll('input[type="radio"][name="rblArea"]');
 
@@ -484,7 +483,7 @@ function AreaIdValueChange(val, e, target) {//AreaNameValueChange
 }
 
 function setAttachLink(val, constructor, dom) {
-    debugger;
+
     var $a = $(dom).find('a');
 
     if (val.indexOf('/EFNET/') === 0) val = '<%= EasyFlowURL  %>' + val + '&UserId=<%= LoginUser.UserID %>&Key=<%= EasyFlowId %>';
@@ -501,4 +500,268 @@ function setAttachLink(val, constructor, dom) {
     $a.html(text);
 
     return false;
+}
+function addD1Row(subClassName, subClassTime, row) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM003_D1'); // 取得BPM明細物件
+    grid.appendBlock(0); // 增加一行明細
+
+
+    var table = document.querySelector('table.table-bordered');
+    var lastRow = table.rows[table.rows.length - 1]; // 取得最後一行
+
+    if (lastRow) {
+        // 設定系列課程名稱 (只處理第一個符合條件的元素)
+        var txtSubClassName = $('[id$="txtSubClassName"]').first(); // 選擇第一個符合條件的元素
+        if (txtSubClassName.length > 0) { // 檢查元素是否存在
+            txtSubClassName.closest('td.tg-0pky.table-light').text(subClassName);
+        }
+
+        // 設定時數 (只處理第一個符合條件的元素)
+        var txtSubClassTime = $('[id$="txtSubClassTime"]').first(); // 選擇第一個符合條件的元素
+        if (txtSubClassTime.length > 0) { // 檢查元素是否存在
+            txtSubClassTime.closest('td.tg-0pky.table-light').text(subClassTime);
+        }
+    }
+}
+
+function addATCD1Row(subClassName, subClassTime) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM003_D1'); // 取得BPM明細物件
+    grid.appendBlock(0); // 增加一行明細
+
+
+    var table = document.querySelector('table.table-bordered');
+    //var lastRow = table.rows[table.rows.length - 1]; // 取得最後一行
+
+    //if (table && table.rows.length > 0) {
+    //    var firstRow = table.rows[1]; // 取得第一行
+    //    var lastRow = table.rows[table.rows.length - 1]; // 取得最後一行
+
+    //    // 取得第一行內的所有 textarea
+    //    var firstRowTextAreas = firstRow.querySelectorAll("textarea");
+
+    //    // 檢查第一行是否有值，若沒有則刪除該行
+    //    var isFirstRowEmpty = Array.from(firstRowTextAreas).every(textarea => textarea.value.trim() === "");
+
+    //    if (isFirstRowEmpty) { //第一行是空
+    //        //table.deleteRow(1); // 刪除第一行
+
+    //        //把值加到第一行
+    //        firstRowTextAreas[0].value = subClassName; // 第一個 textarea
+    //        firstRowTextAreas[0].readOnly = true; // 設為唯讀
+    //        firstRowTextAreas[1].value = subClassTime; // 第二個 textarea
+    //        firstRowTextAreas[1].readOnly = true; // 設為唯讀
+    //    }
+    //    else
+    //    {
+    //        //第一行有值，就加到最後一行
+    //        // 取得最後一行內的所有 textarea
+    //        var lastRowTextAreas = lastRow.querySelectorAll("textarea");
+
+    //        if (lastRowTextAreas.length >= 2) {
+    //            lastRowTextAreas[0].value = subClassName; // 第一個 textarea
+    //            lastRowTextAreas[0].readOnly = true; // 設為唯讀
+    //            lastRowTextAreas[1].value = subClassTime; // 第二個 textarea
+    //            lastRowTextAreas[1].readOnly = true; // 設為唯讀
+    //        }
+    //    }
+
+        
+
+        
+    //}
+
+
+    var firstRow = table.rows[1]; // 取得第一行
+    var lastRow = table.rows[table.rows.length - 1]; // 取得最後一行
+
+    // 取得第一行內的所有 textarea
+    var firstRowTextAreas = firstRow.querySelectorAll("textarea");
+
+    // 檢查第一行是否有值，若沒有則刪除該行
+    var isFirstRowEmpty = Array.from(firstRowTextAreas).every(textarea => textarea.value.trim() === "");
+
+    if (isFirstRowEmpty) {
+        //table.deleteRow(1); // 刪除第一行
+    }
+
+
+    //var textArea = lastRow.querySelector("textarea"); // 取得最後一列內的 textarea
+    //var textValue = textArea ? textArea.value : ""; // 取得值
+
+    if (lastRow) {
+        var textAreas = lastRow.querySelectorAll("textarea"); // 取得最後一列內的所有 textarea
+        //textAreas[0].value = subClassName; // 第一個 textarea
+        //textAreas[1].value = subClassTime; // 第二個 textarea
+        if (textAreas.length >= 2) {
+            textAreas[0].value = subClassName; // 第一個 textarea
+            textAreas[0].readOnly = true; // 設為唯讀
+            textAreas[1].value = subClassTime; // 第二個 textarea
+            textAreas[1].readOnly = true; // 設為唯讀
+        }
+
+
+        //// 設定系列課程名稱 (只處理第一個符合條件的元素)
+        //var txtSubClassName = $('[id$="txtSubClassName"]').first(); // 選擇第一個符合條件的元素
+        //if (txtSubClassName.length > 0) { // 檢查元素是否存在
+        //    txtSubClassName.closest('td.tg-0pky.table-light').text(subClassName);
+        //}
+
+        //// 設定時數 (只處理第一個符合條件的元素)
+        //var txtSubClassTime = $('[id$="txtSubClassTime"]').first(); // 選擇第一個符合條件的元素
+        //if (txtSubClassTime.length > 0) { // 檢查元素是否存在
+        //    txtSubClassTime.closest('td.tg-0pky.table-light').text(subClassTime);
+        //}
+    }
+
+
+}
+
+
+
+
+//function addD1Row(subClassName, subClassTime) {
+//    debugger;
+//    var grid = agent.findGridFromTableName('', 'FRM003_D1'); // 取得BPM明細物件
+//    grid.appendBlock(0); // 增加一行明細
+
+//    var table = document.querySelector('table.table-bordered');
+
+//    var lastRow = table.rows[table.rows.length - 1]; // 取得最後一行
+
+//    if (lastRow) {
+//        // 設定系列課程名稱
+
+//        $('[id$="txtSubClassName"]').each(function () {
+//            var tdElement = $(this).closest('td.tg-0pky.table-light');
+
+//            $(this).closest('td.tg-0pky.table-light').text(subClassName);
+
+   
+//        });
+
+//        //var txtSubClassName = lastRow.cells[1].querySelector('input[name="SubClassName"]');
+//        //txtSubClassName.value = "test123";
+//        //if (txtSubClassName) {
+//        //    txtSubClassName.value = subClassName || '';
+//        //}
+
+//        // 設定時數
+//        $('[id$="txtSubClassTime"]').each(function () {
+//            var tdElement = $(this).closest('td.tg-0pky.table-light');
+
+//            $(this).closest('td.tg-0pky.table-light').text(subClassTime);
+
+//        });
+//    }
+
+//}
+
+function delD1Row(obj) {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM003_D1'); // 取得BPM明細物件
+    var $btn = $(obj); // 取得所按下的刪除按鈕物件
+    var no = parseInt($btn.parent().parent().find('td').first().find('span').html()); // 取得XGridLineNo編號
+    grid.deleteBlocks(no - 1, 1); // 刪除該行資料列
+
+    //calculateTotal(); // 如果需要重新計算總數，取消註解
+}
+function delEmptyD1() {
+    debugger;
+    var grid = agent.findGridFromTableName('', 'FRM003_D1'); // 取得BPM明細物件
+    var table = document.querySelector('table.table-bordered');
+    var firstRow = table.rows[1]; // 取得第一行
+    // 取得第一行內的所有 textarea
+    var firstRowTextAreas = firstRow.querySelectorAll("textarea");
+        // 檢查第一行是否有值，若沒有則刪除該行
+    var isFirstRowEmpty = Array.from(firstRowTextAreas).every(textarea => textarea.value.trim() === "");
+    if (isFirstRowEmpty) {
+        var no = parseInt($(firstRow).find('td').first().find('span').html()); // 取得 XGridLineNo 編號
+        grid.deleteBlocks(no - 1, 1); // 刪除該行資料列
+    }
+
+    //if (isFirstRowEmpty) {
+    //    //table.deleteRow(1); // 刪除第一行
+
+    //    var no = parseInt($btn.parent().parent().find('td').first().find('span').html()); // 取得XGridLineNo編號
+    //    grid.deleteBlocks(no - 1, 1); // 刪除該行資料列
+    //}
+}
+function setD1Value() {
+
+    debugger;
+    //$('#tableD1 tbody tr').each(function () {
+    //    var courseName = $(this).find('tr td.tg-0pky.table-light').eq(0).text().trim();  // 取得"系列課程名稱"
+    //    var classTime = $(this).find('tr td.tg-0pky.table-light').eq(1).text().trim();   // 取得"時數"
+
+    //    // 確保課程名稱和時數不為空
+    //    if (courseName && classTime) {
+    //        console.log("課程名稱: " + courseName);
+    //        console.log("時數: " + classTime);
+    //    }
+    //});
+
+
+
+
+    $('#tableD1 tbody td.tg-0pky.table-light').each(function () {
+
+        debugger;
+        var subClassName = $(this).text();  // 取得系列課程名稱
+        //var subClassTime = $(this).next().text();  // 取得時數 (接下來的 td)
+        var subClassTime = $(this).parent().find('td').eq(2).text();
+        if (subClassName != "") {
+            // 例如，可以將資料傳遞給某個函式
+            setD1(subClassName, subClassTime);
+        }
+
+        
+    });
+
+   
+
+    
+
+
+}
+function setD1(subClassName, subClassTime) {
+    debugger;
+    var SubClassName = subClassName;  // 使用傳入的參數
+    var SubClassTime = subClassTime;  // 使用傳入的參數
+
+
+    var grid = agent.findGridFromTableName('', 'FRM003_D1');
+    var index = grid.Blocks.length - 1;
+
+    //grid.appendBlock(0);
+    //index++;
+
+    if (index >= 1 && grid.Blocks[0].Eles[1].getValue() != '') {
+        for (var i = 0; i < index; i++) {
+
+            grid.Blocks[index].Eles[1].setValue(SubClassName);
+            grid.Blocks[index].Eles[2].setValue(SubClassTime);
+
+            //var Aaron = new Person({
+
+
+            //    cocode: grid.Blocks[i].Eles[1].getValue(),
+            //    empno: grid.Blocks[i].Eles[2].getValue(),
+            //    empname: grid.Blocks[i].Eles[3].getValue(),
+            //    deptno: grid.Blocks[i].Eles[4].getValue(),
+            //    deptname: grid.Blocks[i].Eles[5].getValue(),
+            //    Amt: grid.Blocks[i].Eles[6].getValue()
+            //});
+            //AddTempData(Aaron);
+        }
+    }
+
+    //grid.Blocks[index].Eles[1].setValue(SubClassName);
+    //grid.Blocks[index].Eles[2].setValue(SubClassTime);
+
+}
+
+function ApplyShowUI() {
+    
 }

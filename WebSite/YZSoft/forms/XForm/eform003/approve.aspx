@@ -422,6 +422,7 @@
         TOPCO.FnsReady.push(function () {
             debugger;
             //表單載入後事件
+            //delEmptyD1();
             var bpStation = $("#hidBpStation").val();
 
             //核定總學分數，教育訓練承辦(A)和教育訓練主管(C)關卡：開放填寫，必填

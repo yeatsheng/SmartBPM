@@ -27,10 +27,13 @@
         // 多國語處理
         InitializeLang();
 
+ 
 
         if (Request["did"] != null)//草稿
         {
             //rblAreaId.Enabled = false;//出差地區
+
+
         }
 
 
@@ -47,7 +50,7 @@
         ddlCateID.XDataBind = ddlCateID.GetBPMBindingString(masterTable);
         hidCateName.XDataBind = hidCateName.GetBPMBindingString(masterTable);
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
-         hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
+        hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
         rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
         txtClassTypeDesc.XDataBind = txtClassTypeDesc.GetBPMBindingString(masterTable);
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
@@ -75,8 +78,10 @@
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
-        lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
-        lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
+        txtSubClassName.XDataBind = txtSubClassName.GetBPMBindingString(d1Table);
+        txtSubClassTime.XDataBind = txtSubClassTime.GetBPMBindingString(d1Table);
+        //lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
+        //lblSubClassTime.XDataBind = lblSubClassTime.GetBPMBindingString(d1Table);
         #endregion
 
         hidCateName.HiddenExpress = string.Format("javascript('CateIDValueChange',{0})", ddlCateID.XDataBind);
@@ -123,7 +128,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?2024080667"></script>
+     <script src="../../scripts/eForm/eform003.js?20240806034"></script>
 <style>
 
 .disabled {
@@ -211,11 +216,28 @@
                         </div>
                     </div>
 
+                    <div class="row TBborder" id ="div_addbtn">
+                        <div class="col-10 ContentB">
+                            <div class="col-2 tr-box" id ="divAddedRevisions" >
+                                <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform002_AddedRevisions","新增") %></button>
+                            </div>
+                                </div>
+                     <div class="col-2 tr-box">
+                            <div class="col-2 tr-box">
+                            </div>
+                            <div class="col-2 tr-box">
+                                </div>
+                            <div class="col-4 tr-box" >
+                               
+                                </div>
+                          
+                        </div>
+                    </div>
                     <div class="row TBborder" id ="div_delbtn">
                         <table class="table table-bordered" id="tableD1"  runat="server">
                         <thead class="table-secondary" >
                             <tr>
-                                <%--<th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform02_DocSeq","序號") %></th>--%>
+                                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform02_DocSeq","序號") %></th>
     
                                 <th class="tg-0pky table-secondary"><%= PageLangs.Get("eform002_ToAddress","系列課程名稱") %></th>
                                 <th class="tg-0pky table-danger"><%= PageLangs.Get("eform002_Remark","時數") %></th>
@@ -224,12 +246,19 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <%--<td >
-                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>--%>
-                                <td class="tg-0pky"><uc3:ucHtmlText ID="lblSubClassName" runat="server" /></td> 
-                                <td class="tg-0pky"><aspxform:XLabel ID="lblSubClassTime" runat="server"></aspxform:XLabel></td> 
-                               
-                                </tr>
+                                <td >
+                                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo></td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassName" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+                                 <td class="tg-0pky table-light" style="background-color:white">
+                                    <aspxform:XTextBox ID="txtSubClassTime" runat="server" BorderColor="#DCDCDC" BorderWidth="1" TextMode="MultiLine"></aspxform:XTextBox>
+                                </td>
+
+                                <td class="text-start" style="background-color:white">
+                                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);" ><%=PageLangs.Get("Delete", "刪除") %></button>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                         </div>
@@ -392,11 +421,12 @@
             </footer>
             <div>
                 <input type="hidden" id="hidBpStation" runat="server">
+                
             </div>
 
             <div>
-                <input type="hidden" id="Hidden5" runat="server">
-                <input type="hidden" id="Hidden6" runat="server">
+                
+                <input type="hidden" id="hiddid" runat="server">
                 <input type="hidden" id="Hidden7" runat="server">
                 <input type="hidden" id="Hidden8" runat="server">
                 <input type="hidden" id="Hidden9" runat="server">
@@ -412,6 +442,7 @@
             debugger;
             //暫存前事件
             return applyDoTransaction(data);
+
         }
 
         TOPCO.FnBeforeSubmit = function (data) {
@@ -422,8 +453,10 @@
 
         TOPCO.FnsReady.push(function () {
             debugger;
-            //表單載入後事件
 
+            
+            //表單載入後事件
+            ApplyShowUI();
             document.querySelector('#txtClassTypeDesc .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtClassName .yz-xform-field-wrap').style.border = 'none';
             document.querySelector('#txtTempApprovedSubsidy .yz-xform-field-wrap').style.border = 'none';
@@ -456,6 +489,12 @@
             $inputs.on("keypress", function (event) {
                 restrictInputToNumbers(event);
             });
+
+            if (ApplySubsidy != "" || ApprovedSubsidy != "" || AccumulatedSubsidy != "") {//草稿的意思
+                //delEmptyD1();
+            }
+
+
 
         });
         valueText = {
