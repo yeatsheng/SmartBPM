@@ -35,6 +35,11 @@
         lblProjname.XDataBind = lblProjname.GetBPMBindingString(masterTable, colName: "projname");
         lblSM.XDataBind = lblSM.GetBPMBindingString(masterTable, colName: "smempname");
         lblPM.XDataBind = lblPM.GetBPMBindingString(masterTable, colName: "pmempname");
+        lblPM.XDataBind = lblPM.GetBPMBindingString(masterTable, colName: "pmempname");
+        lblPM.XDataBind = lblPM.GetBPMBindingString(masterTable, colName: "pmempname");
+
+        hidDelayed.XDataBind = hidDelayed.GetBPMBindingString(masterTable, colName: "isdelayed");
+        hidHRFinish.XDataBind = hidHRFinish.GetBPMBindingString(masterTable, colName: "isHRFinish");
 
         //除了收件匣，其他匣開啟表單隱藏意見欄
         if (Request["pid"] == null)
@@ -302,6 +307,8 @@
                 <input type="hidden" id="hidGroupChairman" runat="server">
                 <input type="hidden" id="hidDestinationUserF" runat="server">
                 <input type="hidden" id="hidCocode" runat="server">
+                <aspxform:XTextBox ID="hidDelayed" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                <aspxform:XTextBox ID="hidHRFinish" runat="server" HiddenInput="true"></aspxform:XTextBox>
             </div>
         </div>
         <uc3:loading ID="ucLoading" runat="server" />

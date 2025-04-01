@@ -57,17 +57,20 @@ public class eForm008 : YZServiceHandler
 
         if (!string.IsNullOrEmpty(bpStation))
         {
-            _frmSrv.UpdateAttendanceCard("PlanState_002", "", forminstid);
-        }
-        //由階層主管關卡歸檔
-        if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N")
-        {
-            _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
-        }
-        //由人事歸檔
-        if (bpStation == "G2")
-        {
-            _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
+            //由階層主管關卡歸檔
+            if (bpStation == "F" && isdelayed == "N" && ishrfinish == "N")
+            {
+                _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
+            }
+            //由人事歸檔
+            else if (bpStation == "G2")
+            {
+                _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
+            }
+            else
+            {
+                _frmSrv.UpdateAttendanceCard("PlanState_002", "", forminstid);
+            }
         }
 
         return result;
@@ -104,19 +107,19 @@ public class eForm008 : YZServiceHandler
                 }
                 if (!string.IsNullOrEmpty(formData.FRM008.worktimes))
                 {
-                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.worktimes, cocode, "1", forminstid, regreason);
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), formData.FRM008.worktimes, cocode, "1", forminstid, regreason);
                 }
                 if (!string.IsNullOrEmpty(formData.FRM008.worktimee))
                 {
-                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.worktimee, cocode, "2", forminstid, regreason);
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), formData.FRM008.worktimee, cocode, "2", forminstid, regreason);
                 }
                 if (!string.IsNullOrEmpty(formData.FRM008.resttimes))
                 {
-                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.resttimes, cocode, "3", forminstid, regreason);
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), formData.FRM008.resttimes, cocode, "3", forminstid, regreason);
                 }
                 if (!string.IsNullOrEmpty(formData.FRM008.resttimee))
                 {
-                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), dtRegdatee.ToString("yyyy/MM/dd"), formData.FRM008.resttimee, cocode, "4", forminstid, regreason);
+                    _frmSrv.AddAttendanceCard(empno, dtRegdates.ToString("yyyy/MM/dd"), formData.FRM008.resttimee, cocode, "4", forminstid, regreason);
                 }
 
                 dtRegdates = dtRegdates.AddDays(1);

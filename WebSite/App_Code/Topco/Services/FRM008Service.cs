@@ -50,8 +50,8 @@ public class FRM008Service
         var bpChainId = "supers-6";
         var applicantAdmRank = 9;
         var regdays = 1;
-        var isDelay = false;
-        var isStaff = false;
+        var isDelay = formData.FRM008.isdelayed == "Y";
+        var isStaff = formData.FRM008.isstaff == "Y";
         var appendChairman = false;
         switch (formData.APP_EFORM_COMMON.Cocode)
         {
@@ -378,27 +378,21 @@ public class FRM008Service
     {
         return _hrmSrv.CheckATMonthClosed(empno, regdates, regdatee);
     }
-    public void AddAttendanceCard(string empno, string regdates, string regdatee, string regtime, string cocode, string classcode, string docno, string regreason)
+    public void AddAttendanceCard(string empno, string regdates, string regtime, string cocode, string classcode, string docno, string regreason)
     {
         cocode = cocode.Length == 3 ? cocode : cocode.ToUpper() + "XX";
         var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
         var dtRegdates = Convert.ToDateTime(regdates);
-        var dtRegdatee = Convert.ToDateTime(regdatee);
-        do
+        if (_hrmSrv.AddAttendanceCard(hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, "007", regreason, "PlanState_002") == "Y")
         {
-            if (_hrmSrv.AddAttendanceCard(hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, "007", regreason, "PlanState_002") == "Y")
-            {
-                _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM AddAttendanceCard 完成, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
-                    , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
-            }
-            else
-            {
-                _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM AddAttendanceCard 失敗, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
-                    , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
-            }
-            dtRegdates = dtRegdates.AddDays(1);
-
-        } while (dtRegdates < dtRegdatee);
+            _logSrv.Log(LogLevel.Information, string.Format("呼叫HRM AddAttendanceCard 完成, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
+                , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
+        }
+        else
+        {
+            _logSrv.Log(LogLevel.Warning, string.Format("呼叫HRM AddAttendanceCard 失敗, EmpId= {0}, regDate= {1}, cocode= {2}, classcode= {3}, forminstid= {4}, regreason= {5}"
+                , hrmEmpData.EmployeeId, string.Format("{0} {1}:00", regdates, regtime), cocode, classcode, docno, regreason));
+        }
     }
     public void UpdateAttendanceCard(string stateid, string approveresultid, string forminstid)
     {
