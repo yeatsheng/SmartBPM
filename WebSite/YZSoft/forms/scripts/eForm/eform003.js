@@ -1,5 +1,4 @@
-﻿debugger;
-var formId = "FRM003";
+﻿var formId = "FRM003";
 
 //移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
@@ -26,8 +25,8 @@ function applyDoTransaction(data) {
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
-    
-    
+
+
 
 
     var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
@@ -36,7 +35,7 @@ function applyDoTransaction(data) {
     var TempApprovedSubsidyVal = $TempApprovedSubsidy.val().replace(/,/g, '');
     var $TempAccumulatedSubsidy = $('#txtTempAccumulatedSubsidy input[type="text"]');
     var TempAccumulatedSubsidyVal = $TempAccumulatedSubsidy.val().replace(/,/g, '');
-    
+
     TOPCO.setFormValue('FRM003', 'ApplySubsidy', TempApplySubsidyVal);
     TOPCO.setFormValue('FRM003', 'ApprovedSubsidy', TempApprovedSubsidyVal);
     TOPCO.setFormValue('FRM003', 'AccumulatedSubsidy', TempAccumulatedSubsidyVal);
@@ -107,12 +106,12 @@ function validation(data) {
         msg += (validateMsg['AttachListValue'] + '\n');
         result = false;
     }
-    
+
     if (frm003['Unit'] == '') {
         msg += (validateMsg['UnitValue'] + '\n');
         result = false;
     }
-    
+
     if (frm003['ClassTime'] == '') {
         msg += (validateMsg['ClassTimeValue'] + '\n');
         result = false;
@@ -141,7 +140,7 @@ function validation(data) {
     }
 
 
-    
+
     //「上課起始日期」超過(不含) 「上課截止日期」：不允許送單
     var SClassDate = new Date(frm003['SClassDate']);
     var EClassDate = new Date(frm003['EClassDate']);
@@ -165,10 +164,10 @@ function validation(data) {
             result = false;
         }
     }
-    
+
 
     if (frm003['ClassCategory'] == 'M') {//系列課程檢查明細
-        
+
         var frm003d1row = '';
         for (var i = 0; i < 1000; i++) {
 
@@ -195,7 +194,7 @@ function validation(data) {
                 result = false;
             }
 
-        } 
+        }
 
         //計算明細時數
         var totalSubClassTime = 0;
@@ -234,12 +233,12 @@ function validation(data) {
 
     }
 
-    
+
 
 
     if (msg != '') alert(msg + msgTRUE);
 
-    return msg == '' ;
+    return msg == '';
 }
 function ValidationApprove(data) {
     debugger;
@@ -251,20 +250,20 @@ function ValidationApprove(data) {
     var cocode = APP_EFORM_COMMON.Cocode;
 
     //核定總學分數TotalScore教育訓練承辦(A)和教育訓練主管(C)關卡：必填
-    if (bpStation === 'A' || bpStation === 'C' ) {
+    if (bpStation === 'A' || bpStation === 'C') {
 
         if (frm003['TotalScore'] === '') {
             msg += validateMsg['TotalScoreValue'] + '\n';
             result = false;
         }
 
-       
+
     }
-    
+
     if (msg != '') alert(msg);
 
     return msg == '';
-       
+
 }
 function formatNumberInput($input) {
     let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, "");
@@ -281,7 +280,6 @@ function restrictInputToNumbers(event) {
 
 
 function approveDoTransaction(data) {
-    debugger;
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
@@ -321,7 +319,7 @@ function approveDoTransaction(data) {
     });
 
     var frm003 = data['FormData']['FRM003'];
-    
+
 
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
@@ -351,21 +349,20 @@ function CateIDValueChange(val, e, target) {
     return true;
 }
 function ClassCategoryapprove(val, e, target) {//單一課程、系列
-    
+
     if (val == "M") {
         document.getElementById("div_delbtn").style.display = "block";
-        document.getElementById("divAddedRevisions").style.display = "block";
+
     }
     else {
         document.getElementById("div_delbtn").style.display = "none";
-        document.getElementById("divAddedRevisions").style.display = "none";
-        
+
     }
 
     return false;
 }
 function genBuisnessTripDate(val, stre, el) {
-     
+
     var sDate = $('#hidSClassDate input').val().substring(0, 10).replace(/-/g, '/');
     var eDate = $('#hidEClassDate input').val().substring(0, 10).replace(/-/g, '/');
 
@@ -410,13 +407,13 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單
 function atcAttachListOnChange(e, row, text) {
-    
+
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
     var FOLIO = row.FOLIO;
     var ITEMCLIENT = row.ITEMCLIENT;
-    
+
 
 
     //debugger;
@@ -452,7 +449,7 @@ function atcAttachListOnChange(e, row, text) {
 
 
 
-    
+
 
 
 
@@ -495,7 +492,7 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtApprovedSubsidy input').val(ApprovedSubsidy);
 
     $('#txtClassName input').val(ClassName);
-    
+
     $('#txtClassTime input').val(ClassTime);
     $('#txtClassTypeDesc input').val(ClassTypeDesc);
     $('#txtUnit input').val(Unit);
@@ -517,7 +514,7 @@ function atcAttachListOnChange(e, row, text) {
         //隱藏d1
         document.getElementById("div_delbtn").style.display = "none";
         document.getElementById("div_addbtn").style.display = "none";
-        
+
     } else {
         document.getElementById("div_delbtn").style.display = "block";
         document.getElementById("div_addbtn").style.display = "block";
@@ -704,9 +701,9 @@ function addATCD1Row(subClassName, subClassTime) {
     //        }
     //    }
 
-        
 
-        
+
+
     //}
 
 
@@ -775,7 +772,7 @@ function addATCD1Row(subClassName, subClassTime) {
 
 //            $(this).closest('td.tg-0pky.table-light').text(subClassName);
 
-   
+
 //        });
 
 //        //var txtSubClassName = lastRow.cells[1].querySelector('input[name="SubClassName"]');
@@ -811,7 +808,7 @@ function delEmptyD1() {
     var firstRow = table.rows[1]; // 取得第一行
     // 取得第一行內的所有 textarea
     var firstRowTextAreas = firstRow.querySelectorAll("textarea");
-        // 檢查第一行是否有值，若沒有則刪除該行
+    // 檢查第一行是否有值，若沒有則刪除該行
     var isFirstRowEmpty = Array.from(firstRowTextAreas).every(textarea => textarea.value.trim() === "");
     if (isFirstRowEmpty) {
         var no = parseInt($(firstRow).find('td').first().find('span').html()); // 取得 XGridLineNo 編號
@@ -856,12 +853,12 @@ function setD1Value() {
             setD1(subClassName, subClassTime);
         }
 
-        
+
     });
 
-   
 
-    
+
+
 
 
 }
