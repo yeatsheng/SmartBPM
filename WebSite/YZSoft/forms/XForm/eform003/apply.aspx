@@ -94,6 +94,9 @@
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
         linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
+        rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryapprove',{0})", rblClassCategory.XDataBind);
+
+
         Bind(srv);
     }
 
@@ -132,7 +135,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?20250401001"></script>
+     <script src="../../scripts/eForm/eform003.js?20250401002"></script>
 <style>
 
 .disabled {

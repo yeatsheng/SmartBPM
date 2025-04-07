@@ -1,4 +1,5 @@
-﻿var formId = "FRM003";
+﻿debugger;
+var formId = "FRM003";
 
 //移除附加表單URL出現/NoAuthCommonApi
 document.addEventListener("DOMContentLoaded", function () {
@@ -280,6 +281,7 @@ function restrictInputToNumbers(event) {
 
 
 function approveDoTransaction(data) {
+    debugger;
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
@@ -352,11 +354,12 @@ function ClassCategoryapprove(val, e, target) {//單一課程、系列
     
     if (val == "M") {
         document.getElementById("div_delbtn").style.display = "block";
-
+        document.getElementById("divAddedRevisions").style.display = "block";
     }
     else {
         document.getElementById("div_delbtn").style.display = "none";
-
+        document.getElementById("divAddedRevisions").style.display = "none";
+        
     }
 
     return false;
