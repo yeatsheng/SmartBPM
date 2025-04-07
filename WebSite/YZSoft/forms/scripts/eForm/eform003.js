@@ -21,11 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 function applyDoTransaction(data) {
+    debugger;
     TOPCO.tempData = data;
 
     var bpStation = $("#hidBpStation").val();
     
-    //if (!validation(data)) return false;
+    
 
 
     var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
@@ -81,15 +82,21 @@ function applyDoTransaction(data) {
     //setD1Value();
 
 
-    var val22 = $('#txtApplySubsidy input');
-    var val23 = $('#txtApplySubsidy input').val();
+    var titleFolioAll = "";
+    var titleFolio = valueText["titleFolioText"];
+    var SClassDate = frm003.SClassDate ? frm003.SClassDate.split(' ')[0] : '';
+    var EClassDate = frm003.EClassDate ? frm003.EClassDate.split(' ')[0] : '';
+    titleFolioAll = titleFolio + SClassDate + '-' + EClassDate;
+    TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolioAll);
+
+    if (!validation(data)) return false;
 
     return true;
 }
 
 
 function validation(data) {
-
+    debugger;
     //if (validateMsg === undefined) return true;
     var msg = '';
     var msgTRUE = '';
@@ -99,41 +106,165 @@ function validation(data) {
         msg += (validateMsg['AttachListValue'] + '\n');
         result = false;
     }
-
-    var isWorkingDaysCONFIRM = WorkingDaysCONFIRM(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
-    if (isWorkingDaysCONFIRM === false) {
-        msg += (validateMsg['isWorkingDaysCONFIRMValue'] + '\n');
+    
+    if (frm003['Unit'] == '') {
+        msg += (validateMsg['UnitValue'] + '\n');
+        result = false;
+    }
+    
+    if (frm003['ClassTime'] == '') {
+        msg += (validateMsg['ClassTimeValue'] + '\n');
+        result = false;
+    }
+    if (frm003['ApplySubsidy'] == '') {
+        msg += (validateMsg['ApplySubsidyValue'] + '\n');
+        result = false;
+    }
+    if (frm003['QuitScript'] == '') {
+        msg += (validateMsg['QuitScriptValue'] + '\n');
         result = false;
     }
 
-    if (frm003['SBuisnessTripDate'] == '') {
-        msg += (validateMsg['dptSBuisnessTripDateValue'] + '\n');
+    if (frm003['CourseContent'] == '') {
+        msg += (validateMsg['CourseContentValue'] + '\n');
         result = false;
     }
 
-    if (frm003['EBuisnessTripDate'] == '') {
-        msg += (validateMsg['dtpEBuisnessTripDateValue'] + '\n');
+    if (frm003['LearningExperience'] == '') {
+        msg += (validateMsg['LearningExperienceValue'] + '\n');
         result = false;
     }
-    if (frm003['Area'] == '') {
-        msg += (validateMsg['rblAreaIdValue'] + '\n');
+    if (frm003['WorkApplication'] == '') {
+        msg += (validateMsg['WorkApplicationValue'] + '\n');
         result = false;
     }
-    if (frm003['BuisnessTripLocation'] == '') {
-        msg += (validateMsg['txtBuisnessTripLocationValue'] + '\n');
-        result = false;
+
+
+    
+    //「上課起始日期」超過(不含) 「上課截止日期」：不允許送單
+    var SClassDate = new Date(frm003['SClassDate']);
+    var EClassDate = new Date(frm003['EClassDate']);
+    SClassDate.setHours(0, 0, 0, 0);
+    EClassDate.setHours(0, 0, 0, 0);
+    if (Date.parse(frm003['SClassDate']).valueOf() > Date.parse(frm003['EClassDate']).valueOf()) {
+        msg += validateMsg['DateLateValue'] + '\n';
+        //ClassDateTitle.addClass('font-red');
+        if (msg != '') alert(msg);
+        return false;
     }
-    if (frm003['BuisnessTripList'] == '') {
-        msg += (validateMsg['txtBuisnessTripListValue'] + '\n');
-        result = false;
+
+    //「實際總訓練時數」為0：不允許送單
+    //「實際申請費用」不可超過(不含)「核定補助金額」
+    var applySubsidy = parseInt(frm003['ApplySubsidy'], 10) || 0;
+    var ApprovedSubsidy = parseInt(frm003['ApprovedSubsidy'], 10) || 0;
+    if (applySubsidy > 0) {
+        if (applySubsidy > ApprovedSubsidy) {
+
+            msg += (validateMsg['applySubsidyhigValue'] + '\n');
+            result = false;
+        }
     }
-  
+    
+
+    if (frm003['ClassCategory'] == 'M') {//系列課程檢查明細
+        
+        var frm003d1row = '';
+        for (var i = 0; i < 1000; i++) {
+
+            var frm003D1b = data['FormData']['FRM003_D1'][i];
+            if (frm003D1b != undefined) {
+                frm003d1row = frm003D1b['RelationRowGuid'];
+            }
+        }
+        if (frm003d1row == "") {
+            msg += (validateMsg['frm106d1rowNULL'] + '\n');
+            result = false;
+        }
+
+        for (var i = 0; i < frm003d1row; i++) {
+
+            var frm003D1 = data['FormData']['FRM003_D1'][i];
+
+            if (frm003D1['SubClassName'] == '') {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['SubClassNameyValue'] + '\n');
+                result = false;
+            }
+            if (frm003D1['SubClassTime'] == '') {
+                msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtSubClassTimeValue'] + '\n');
+                result = false;
+            }
+
+        } 
+
+        //計算明細時數
+        var totalSubClassTime = 0;
+        var frm003D1List = data['FormData']['FRM003_D1'];
+
+        if (!frm003D1List || frm003D1List.length === 0) {
+            msg += (validateMsg['frm106d1rowNULL'] + '\n');
+            result = false;
+        } else {
+            for (var i = 0; i < frm003D1List.length; i++) {
+                var frm003D1 = frm003D1List[i];
+
+                // 檢查 SubClassName 是否為空
+                if (!frm003D1['SubClassName']) {
+                    msg += ('序號:' + (i + 1) + ' ' + validateMsg['SubClassNameyValue'] + '\n');
+                    result = false;
+                }
+
+                // 檢查 SubClassTime 是否為空並累加
+                if (!frm003D1['SubClassTime']) {
+                    msg += ('序號:' + (i + 1) + ' ' + validateMsg['txtSubClassTimeValue'] + '\n');
+                    result = false;
+                } else {
+                    totalSubClassTime += parseFloat(frm003D1['SubClassTime']) || 0;  // 確保轉換為數字
+                }
+            }
+        }
+
+        //「課程類別」選擇"系列課程" 且 「實際總訓練時數」和系列課程加總的上課時數不同：跳出Confirm「實際總訓練時數與系列課程加總時數不同，是否確定送出？
+        if (frm003['ClassTime'] != totalSubClassTime) {
+            if (!confirm(validateMsg['confirm5'])) {
+                result = false;
+                return result; // 這行很重要，return false 才能阻擋提交
+            }
+        }
+
+    }
+
+    
+
 
     if (msg != '') alert(msg + msgTRUE);
 
     return msg == '' ;
 }
+function ValidationApprove(data) {
+    debugger;
+    var bpStation = $("#hidBpStation").val();
+    var msg = '';
 
+    var frm003 = data['FormData']['FRM003'];
+    var APP_EFORM_COMMON = data['FormData']['APP_EFORM_COMMON'];
+    var cocode = APP_EFORM_COMMON.Cocode;
+
+    //核定總學分數TotalScore教育訓練承辦(A)和教育訓練主管(C)關卡：必填
+    if (bpStation === 'A' || bpStation === 'C' ) {
+
+        if (frm003['TotalScore'] === '') {
+            msg += validateMsg['TotalScoreValue'] + '\n';
+            result = false;
+        }
+
+       
+    }
+    
+    if (msg != '') alert(msg);
+
+    return msg == '';
+       
+}
 function formatNumberInput($input) {
     let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, "");
     if (value !== "" && !isNaN(value)) {
@@ -153,7 +284,7 @@ function approveDoTransaction(data) {
 
     var bpStation = $("#hidBpStation").val();
 
-    //if (!validation(data)) return false;
+    if (!ValidationApprove(data)) return false;
 
     debugger;
     var $TempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
@@ -188,19 +319,7 @@ function approveDoTransaction(data) {
     });
 
     var frm003 = data['FormData']['FRM003'];
-    //var isOverValue = "";
-    //isOverValue = isWorkingDaysGreaterThan5(frm003['SBuisnessTripDate'], frm003['EBuisnessTripDate']);
-
-    if (isOverValue === true) {//後續再開啟
-        //var starS = frm003['SBuisnessTripDate'];
-        //starS = starS.split(' ')[0];
-        //var starE = frm003['EBuisnessTripDate'];
-        //starE = starE.split(' ')[0];
-        //var msgTRUE = (validateMsg['starS'] + starS + validateMsg['starE'] + starE + validateMsg['isOverValue'] + '\n');
-
-        //var isConfirm = confirm(msgTRUE);
-        //if (!isConfirm) return false;
-    }
+    
 
     var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=DoTransaction', data['FormData']);
     TOPCO.setFormValue('FRM003', 'DestinationUserA', resultData.DestinationUserA);
@@ -378,15 +497,18 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtClassTypeDesc input').val(ClassTypeDesc);
     $('#txtUnit input').val(Unit);
 
+    //var isDomestic = resultData.Area == "1";
+    //$('#rblArea_1 input').prop('checked', isDomestic);
+    //$('#rblArea_2 input').prop('checked', !isDomestic);
     var isDomestic = resultData.Area == "1";
-    $('#rblArea_1 input').prop('checked', isDomestic);
-    $('#rblArea_2 input').prop('checked', !isDomestic);
+    $('#rblArea_1 input').prop('checked', isDomestic).prop('disabled', true);
+    $('#rblArea_2 input').prop('checked', !isDomestic).prop('disabled', true);
 
 
     debugger;
     var isClassCategory = resultData.ClassCategory == "S";
-    $('#rblClassCategory_1 input').prop('checked', isClassCategory);
-    $('#rblClassCategory_2 input').prop('checked', !isClassCategory);
+    $('#rblClassCategory_1 input').prop('checked', isClassCategory).prop('disabled', true);
+    $('#rblClassCategory_2 input').prop('checked', !isClassCategory).prop('disabled', true);
     if (isClassCategory) {
 
         //隱藏d1
@@ -431,6 +553,18 @@ function atcAttachListOnChange(e, row, text) {
     //FOLIO 2024-07-18 15:43:55 陳藝中::出差申請表
     //ITEMCLIENT /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
     $('#hidFormUrl input').val(ITEMCLIENT);
+
+
+    $("tbody textarea").css({
+        "border": "none",
+        "background-color": "transparent",
+        "resize": "none",
+        "outline": "none",
+        "pointer-events": "none"
+    });
+
+    $("tbody .yz-xform-field-wrap").css("border", "none"); // 移除外層 div 的邊框
+
 
 }
 function formatToThousands(value) {
@@ -688,6 +822,9 @@ function delEmptyD1() {
     //    grid.deleteBlocks(no - 1, 1); // 刪除該行資料列
     //}
 }
+
+
+
 function setD1Value() {
 
     debugger;
@@ -762,6 +899,3 @@ function setD1(subClassName, subClassTime) {
 
 }
 
-function ApplyShowUI() {
-    
-}
