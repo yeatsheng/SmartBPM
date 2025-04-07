@@ -327,7 +327,7 @@ function approveDoTransaction(data) {
     TOPCO.setFormValue('FRM003', 'AreaName', labelText);
 
     if (bpStation === "") {
-        TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
+        //TOPCO.setFormValue('FRM003', 'DestinationUserB', resultData.cosignusers);
     }
 
     var val22 = $('#txtApplySubsidy input');
@@ -553,6 +553,8 @@ function atcAttachListOnChange(e, row, text) {
     //FOLIO 2024-07-18 15:43:55 陳藝中::出差申請表
     //ITEMCLIENT /eForm/HR/eForm/eform028_v1_approve.aspx?FormStatus=FILED&FormInstSN=028.11.360&cocode=A
     $('#hidFormUrl input').val(ITEMCLIENT);
+    $('#hidFormName input').val(FOLIO);
+
 
 
     $("tbody textarea").css({

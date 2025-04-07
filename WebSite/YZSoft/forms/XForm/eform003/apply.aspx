@@ -91,6 +91,7 @@
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "FormInstID", Title = PageLangs.Get("DocNo", "單號"), Width = 150 });
         atcAttachList.Columns.Add(new AutoCompleteColumn { BaseFieldName = "Folio", Title = PageLangs.Get("EForm_FormHistory_eFormInfo", "表單資訊"), Width = 250 });
 
+        hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidAttachFormUrl.XDataBind = hidAttachFormUrl.GetBPMBindingString(masterTable);
         linkAttach.HiddenExpress = string.Format("javascript('setAttachLink',{0})", hidAttachFormUrl.XDataBind);
@@ -135,7 +136,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?20250401002"></script>
+     <script src="../../scripts/eForm/eform003.js?20250402001"></script>
 <style>
 
 .disabled {
@@ -165,9 +166,10 @@
                             <div class="row ContentB">  
                                 <div class="col-12">
                                     <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
-                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="Folio" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
+                        <cc1:AutoComplete ID="atcAttachList" runat="server" ValueField="FormInstID" TextField="Folio" SearchField="FormInstID,Folio" OnClientSelectedValueChanged="atcAttachListOnChange"></cc1:AutoComplete>
                         <aspxform:XHyperLink ID="linkAttach" runat="server" Visible="false" Target="_blank"></aspxform:XHyperLink>
                                 </div>
+                                <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidAttachFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <div class="col-12 TableText">

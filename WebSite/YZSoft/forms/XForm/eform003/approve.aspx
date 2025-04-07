@@ -29,6 +29,8 @@
         chkReport3.Text = PageLangs.Get("EForm012_ckReport3", "此篇心得願意公開給同仁觀看");
 
         #region BPM綁定主表資料欄位
+
+            hidAttachList.XDataBind = hidAttachList.GetBPMBindingString(masterTable);
         chkReport3.XDataBind = chkReport3.GetBPMBindingString(masterTable);
         //uctCateName.XDataBind = uctCateName.GetBPMBindingString(masterTable);
         lblCateName.XDataBind = lblCateName.GetBPMBindingString(masterTable);
@@ -75,7 +77,9 @@
 
         var formData = GetFormData<Form003Data>();
         var FormUrl = formData.FRM003.FormUrl;
-        var AttachList = formData.FRM003.AttachList;
+        //var AttachList = formData.FRM003.AttachList;
+        var FormName = formData.FRM003.FormName;
+        
         if (string.IsNullOrEmpty(FormUrl))
         {
             XHyperLink1.Visible = false;
@@ -83,7 +87,7 @@
         else
         {
             XHyperLink1.NavigateUrl = ResolveUrl(FormUrl);
-            XHyperLink1.Text = AttachList;
+            XHyperLink1.Text = FormName;
             XHyperLink1.Visible = true;
         }
 
@@ -118,7 +122,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-    <script src="../../scripts/eForm/eform003.js?20250401001"></script>
+    <script src="../../scripts/eForm/eform003.js?20250402001"></script>
 
 
 </head>
@@ -162,6 +166,7 @@
                         </div>
                         <div class="col-10">
                             <div class="row ContentB">  
+                                <aspxform:XTextBox ID="hidAttachList" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XHyperLink ID="XHyperLink1" runat="server" Target="_blank"  CssClass="left-align-link"></aspxform:XHyperLink>
                             </div>
                         </div>
@@ -436,6 +441,7 @@
             if (bpStation === 'B' || bpStation === 'A' || bpStation === 'C') {
 
                 $('#ext-24').prop('disabled', false);//啟用
+                $('#ext-24').prop('checked', true);   // 自動勾選（可選）
             }
             else {
                 $('#ext-24').prop('disabled', true);//禁用

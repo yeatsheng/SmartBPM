@@ -203,7 +203,9 @@ public class FRM003Service
     public string SetDataStationFinish(Form003Data formData)
     {
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-        var docNo = formData.APP_EFORM_COMMON.FormInstID;
+        //var docNo = formData.APP_EFORM_COMMON.FormInstID;
+        var docNo = formData.FRM003.AttachList;//這個抓的是002教育訓練請表單號
+        
 
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
