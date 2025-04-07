@@ -115,11 +115,12 @@ public class FRM077Service
                 {
                     UsersTemp.Add(HR_Assist2Temp);
                 }
-                var Account_Admin=_procSrv.GetBPRoleUser(cocode, "Account_Admin");
-                if (!string.IsNullOrEmpty(Account_Admin))
-                {
-                    UsersTemp.Add(Account_Admin);
-                }
+                //A.031.25.00020 移除底下
+                //var Account_Admin = _procSrv.GetBPRoleUser(cocode, "Account_Admin");
+                //if (!string.IsNullOrEmpty(Account_Admin))
+                //{
+                //    UsersTemp.Add(Account_Admin);
+                //}
             }
             else// (7) 服務公司別為空
             {
