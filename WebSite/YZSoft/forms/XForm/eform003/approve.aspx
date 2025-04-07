@@ -533,10 +533,10 @@
             debugger;
             var cocodeVal = $("#hidCocode").val();
             var bpStation = $("#hidBpStation").val();
-            return FinishHandle(TOPCO.tempData);
+            /*return FinishHandle(TOPCO.tempData);*/
 
             if (bpStation === 'FINISH') {
-
+                return FinishHandle(TOPCO.tempData);
 
             }
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH歸檔資料寫入Edureport
