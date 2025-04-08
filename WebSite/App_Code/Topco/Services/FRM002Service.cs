@@ -433,15 +433,7 @@ public class FRM002Service
 
         if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
         {
-            //int isApprovedSubsidy = 0;
-            //int isAccumulatedSubsidy = 0;
-            //int isYearSubsidy = 0;
-            //int isApplySubsidy = 0;
 
-            //int.TryParse(formData.FRM002.ApprovedSubsidy, out isApprovedSubsidy);   // 核定補助金額
-            //int.TryParse(formData.FRM002.AccumulatedSubsidy, out isAccumulatedSubsidy); // 累計補助金額
-            //int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
-            //int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
 
             //申請補助金額>年度可用金額(參照測試案例，新增此項條件)
             //核定補助金額=申請補助金額
