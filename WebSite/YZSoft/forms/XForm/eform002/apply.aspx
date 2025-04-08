@@ -55,10 +55,10 @@
         txtExitTime.XDataBind = txtExitTime.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
-        txtTempClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
+        //txtTempClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
-        txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+        //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
         //hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
         txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
