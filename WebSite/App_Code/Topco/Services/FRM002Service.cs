@@ -386,7 +386,9 @@ public class FRM002Service
         var chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman"); // 董事長
         var supers0NO6 = "00006";
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+        var XPASS1Val = GetXPASS1(formData.APP_EFORM_COMMON.ApplyEmpNo);
         var nextUsers = "";
+        var nextUsersList = new List<string>();
         //var bpChainId = "supers-0";
         var gotoEList = new List<string>
         {
@@ -399,28 +401,6 @@ public class FRM002Service
 
         bpChainId = GetR1_BPChainID(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.Dclass);
 
-        //下述條件皆符合：條件1：表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
-        //條件2：「核定補助金額」超過0元
-        //條件3：(「累計補助金額」+「核定補助金額」) 超過 「年度可用總金額」
-        //if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
-        //{
-        //    int isApprovedSubsidy = Convert.ToInt32(formData.FRM002.ApprovedSubsidy); // 核定補助金額
-        //    int isAccumulatedSubsidy = Convert.ToInt32(formData.FRM002.AccumulatedSubsidy); // 累計補助金額
-        //    int isYearSubsidy = Convert.ToInt32(formData.FRM002.YearSubsidy); // 年度可用總金額
-
-        //    // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
-        //    if ((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy)
-        //    {
-        //        bpChainId = "supers-0";
-        //        nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-
-        //        //簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
-        //        var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-        //        nextUsers += ";" + Chairman;
-
-        //    }
-        //}
-
         int isApprovedSubsidy = 0;
         int isAccumulatedSubsidy = 0;
         int isYearSubsidy = 0;
@@ -431,27 +411,35 @@ public class FRM002Service
         int.TryParse(formData.FRM002.YearSubsidy, out isYearSubsidy);         // 年度可用總金額
         int.TryParse(formData.FRM002.ApplySubsidy, out isApplySubsidy); //申請補助金額
 
-        if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
+        //條件1公司別判斷移除
+        //if (!cocodeVal.StartsWith("Z") && !cocodeVal.StartsWith("T") && !cocodeVal.StartsWith("G") && cocodeVal != "J21" && cocodeVal != "US1")
+        if (isApprovedSubsidy > 0) //條件2：「核定補助金額」超過0元
         {
-
-
             //申請補助金額>年度可用金額(參照測試案例，新增此項條件)
             //核定補助金額=申請補助金額
 
-            // 新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
+            // 條件3：新增條件：累計補助金額 + 核定補助金額 是否大於 年度可用總金額
             if (((isAccumulatedSubsidy + isApprovedSubsidy) > isYearSubsidy) || (isApplySubsidy > isYearSubsidy))
             {
-                bpChainId = "supers-0";
-                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                if (isApplySubsidy > 0)//條件4：「申請補助金額」超過0元
+                {
+                    bpChainId = "supers-0";
+                    nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-                // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
-                var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-                nextUsers += ";" + Chairman;
+                    // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+                    var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+                    nextUsers += ";" + Chairman;
+                }
+                else {
+                    nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+                }
+
             }
             else
             {
 
-                nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+                //nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
             }
         }
@@ -468,6 +456,28 @@ public class FRM002Service
             var BPChainID = GetBPChain(dclassVal, ApplySubsidyVal, cocodeVal);    
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, BPChainID, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
+
+        }
+
+        //找無XPASS1欄位 或 XPASS1欄位內容為N或空或NULL，表示在試用期內簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+        if (XPASS1Val != "Y") {
+            bpChainId = "supers-0";
+            nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
+
+            // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
+            var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+            // 將 nextUsers 轉為 List 並檢查是否已包含 Chairman
+            var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            if (!string.IsNullOrEmpty(Chairman) && !userList.Contains(Chairman))
+            {
+                userList.Add(Chairman);
+            }
+
+            // 重組 nextUsers
+            nextUsers = string.Join(";", userList);
+
+
+            //nextUsers += ";" + Chairman;
 
         }
 
@@ -522,6 +532,8 @@ public class FRM002Service
             nextUsers = string.Join(";", userList);
         }
 
+        
+        
         return nextUsers;
     }
 
@@ -573,26 +585,6 @@ public class FRM002Service
             return Convert.ToString(result);
         }
     }
-
-
-    //public DataTable Get235Empno() 
-    //{
-
-    //    string sql = "";
-    //    //select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
-
-    //    sql = string.Format(@"
-    //                select empno from dcd003$master where cocode='A' and quitdate is null and estatus <> '3' and deptno ='00235'
-
-    //    ");
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        return ee.ExecuteDataTable(sql);
-    //    }
-
-    //    //是否可以輸出工號;工號;工號
-    //}
 
 
     /// <summary>
@@ -682,6 +674,63 @@ public class FRM002Service
         return reporttopresigner;
     }
 
+    /// <summary>
+    /// 檢核是否在試用期內
+    /// </summary>
+    /// <param name="pEMPNO"></param>
+    /// <returns></returns> 
+    public string GetXPASS1(string pEMPNO)
+    {
+        string resultStatus = "", errorMessage = "", url = "";
+        string XPASS1 = "";
+
+        try
+        {
+            // 判斷當前網址，選擇對應的 WebService URL
+            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+            if (currentUrl.Contains("portal.topco-global.com/bpm"))
+            {
+                // 正式區網址
+                url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+            }
+            else
+            {
+                // 測試區網址
+                url = string.Format("http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
+            }
+
+            // 調用 GetServiceResult 方法取得 DataTable
+            DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
+
+            // 確保返回的 DataTable 非空且有資料
+            if (dt != null && dt.Rows.Count > 0)
+            {
+                foreach (DataRow row in dt.Rows)
+                {
+                    // 取得 workingAgeBeginDate
+                    if (dt.Columns.Contains("XPASS1") && row["XPASS1"] != DBNull.Value)
+                    {
+                        XPASS1 = row["XPASS1"].ToString().Trim();
+                        break; // 找到後直接跳出迴圈
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            // 記錄錯誤並返回錯誤訊息
+            System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+            return "Error: " + ex.Message;
+        }
+
+        return XPASS1;
+    }
+
+    /// <summary>
+    /// 取得年資起算日
+    /// </summary>
+    /// <param name="pEMPNO"></param>
+    /// <returns></returns> 
     public string GetEmployType(string pEMPNO)
     {
         string resultStatus = "", errorMessage = "", url = "";
@@ -728,51 +777,6 @@ public class FRM002Service
 
         return workingAgeBeginDate;
     }
-
-
-    //public string GetEmployType(string pEMPNO)
-    //{
-    //    string resultStatus = "", errorMessage = "", url = "";
-    //    url = string.Format("http://10.129.1.153//Hrws/TSCIntegrationService.asmx/GetEmployee?pEmployeeCode={0}&pStrWhere={1}", pEMPNO, "");
-    //    //url = string.Format("{0}/GetEmployee?pEmployeeCode={1}&pStrWhere={2}", GetServiceUrl("HRCustomerSoapUrl_TSC"), pEMPNO, "");
-
-
-    //    string workingAgeBeginDate = "";
-
-    //    try
-    //    {
-    //        // 調用 GetServiceResult 方法取得 DataTable
-    //        DataTable dt = GetServiceResult(url, out resultStatus, out errorMessage);
-
-    //        // 確保返回的 DataTable 非空且有資料
-    //        if (dt != null && dt.Rows.Count > 0)
-    //        {
-    //            foreach (DataRow row in dt.Rows)
-    //            {
-    //                //workingAgeBeginDate
-    //                if (dt.Columns.Contains("workingAgeBeginDate") && row["workingAgeBeginDate"] != DBNull.Value)
-    //                {
-    //                    workingAgeBeginDate = row["workingAgeBeginDate"].ToString().Trim();
-    //                    break; // 找到後直接跳出迴圈
-    //                }
-
-    //                //if (dt.Columns.Contains("EmployTypeCode") && row["EmployTypeCode"] != DBNull.Value)
-    //                //{
-    //                //    employTypeCode = row["EmployTypeCode"].ToString().Trim();
-    //                //    break; // 找到後直接跳出迴圈
-    //                //}
-    //            }
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        // 記錄錯誤並返回錯誤訊息
-    //        System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
-    //        return "Error: " + ex.Message;
-    //    }
-
-    //    return workingAgeBeginDate;
-    //}
 
     private DataTable GetServiceResult(string webServiceUrl, out string resultStatus, out string errorMessage)
     {
@@ -837,9 +841,9 @@ public class FRM002Service
 
 
     /// <summary>
-    /// 取得印鑑序號
+    /// 呼叫webservice
     /// </summary>
-    /// <returns>印鑑序號</returns>
+    /// <returns>Response</returns>
     public string GetSealNo(string ApplyEmpNo)
     {
         string url = "http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx";
@@ -894,25 +898,6 @@ public class FRM002Service
     }
 
     /// <summary>
-    /// 取得集董前一個簽核人
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <returns></returns> 
-    //public string ReportToPreSigner(Form014Data formData, UserInfoModel loginUser)
-    //{
-    //    var reporttopresigner = "";
-    //    var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-    //    List<string> stationASigners = GetAllUsersInStationC(formData).Split(';').ToList(); //階層主管
-    //    for (var i = 0; i < stationASigners.Count; i++)
-    //    {
-    //        if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
-    //            reporttopresigner = stationASigners[i - 1];
-    //    }
-    //    return reporttopresigner;
-    //}
-
-
-    /// <summary>
     /// 取得上層主管資料
     /// </summary>
     /// <param name="cocode">公司別</param>
@@ -954,84 +939,6 @@ public class FRM002Service
             return false;
         }
     }
-
-
-
-    //    public DataTable GetUPLeaderDataTable(string ApplyEmpNo,string cocode,string loginEmpNo)
-    //    {
-    //        //階層主管(C)關卡，條件3：目前簽核者為申請人的直屬主管 且 目前簽核者非集團董事長(簽核角色：GroupChairman)
-
-    //        var str = !string.IsNullOrEmpty(cocode) ? " and cocode=:cocode " : " ";
-    //        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //        {
-
-    //            var sql = string.Format(@"
-    //                    select LEADER from dcd003$master where EMPNO='{0}' and cocode='{1}' and quitdate is null and estatus <> '3'
-    //", ApplyEmpNo, cocode);
-
-    //            var sqlParams = new { cocode = cocode , ApplyEmpNo = ApplyEmpNo };
-    //            return ee.ExecuteDataTable(sql, sqlParams);
-    //        }
-    //    }
-
-    // <summary>
-    /// 寫入JPS的Edureport
-    /// </summary>
-    /// <param name="formData"></param>
-    /// <param name="LoginUser"></param>
-    /// <param name="bpStation"></param>
-    /// <returns></returns>
-    //public string SetDataStationFinish(Form002Data formData)
-    //{
-    //    var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    {
-    //        try
-    //        {
-    //            ee.BeginTransaction();
-
-    //            // 插入 Edureport 
-    //            ee.Execute(string.Format(@"
-    //            INSERT INTO TOPCO_EFORM.dbo.Edureport 
-    //            (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
-    //            institute, studyhour, date1, date2, fee1, fee4) 
-    //            VALUES 
-    //            ('{0}', '{1}', TO_DATE('{2}', 'YYYY-MM-DD'), '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
-    //            '{10}', {11}, TO_DATE('{12}', 'YYYY-MM-DD'), TO_DATE('{13}', 'YYYY-MM-DD'), {14}, {15})
-    //        ",
-    //                formData.APP_EFORM_COMMON.Cocode,
-    //                formData.APP_EFORM_COMMON.FormInstID,
-    //                //formData.APP_EFORM_COMMON.ApplyDate?.ToString("yyyy-MM-dd") ?? DBNull.Value.ToString(),
-    //                formData.APP_EFORM_COMMON.ApplyDate.ToString("yyyyMMdd"),
-    //                formData.APP_EFORM_COMMON.ApplyEmpNo,
-    //                formData.APP_EFORM_COMMON.ApplyEmpName,
-    //                formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                "", // cmark 預設為空
-    //                "0", // doc_no2 預設為 0
-    //                formData.FRM002.ClassName ?? "", // 避免 NULL 值
-    //                formData.FRM002.Unit ?? "",
-    //                formData.FRM002.ClassTime ?? "", // 若為 null，設為 0
-
-
-    //                formData.FRM002.SClassDate.ToString("yyyyMMdd"),
-    //                formData.FRM002.EClassDate?.ToString("yyyy-MM-dd") ?? DBNull.Value.ToString(),
-    //                formData.FRM002.ClassAmt ?? "", // 若為 null，設為 0
-    //                formData.FRM002.ApprovedSubsidy ?? "" // 若為 null，設為 0
-    //            ));
-
-    //            ee.Commit();
-    //            return "true";
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ee.Rollback();
-    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-    //            return string.Empty;
-    //        }
-    //    }
-    //}
 
     public string SetDataStationFinish(Form002Data formData)
     {
@@ -1107,62 +1014,5 @@ public class FRM002Service
             }
         }
     }
-
-
-
-    //public string SetDataStationFinish(Form002Data formData)
-    //{
-    //    var cocodeVal = formData.APP_EFORM_COMMON.Cocode;       
-
-    //    // 執行資料庫操作，寫入drc010表格
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString)) // 設定為JPS的資料庫連線
-    //    {
-    //        try
-    //        {
-    //            ee.BeginTransaction();
-
-    //            // 插入Edureport 
-    //            ee.Execute(string.Format(@"INSERT INTO TOPCO_EFORM.dbo.Edureport 
-    //            (cocode,doc_no,doc_time,empno, empnamec ,deptno,deptno_des,cmark,doc_no2,coursename,
-    //            institute ,studyhour,date1,date2,fee1,fee4)
-    //            VALUES 
-    //            ('{0}', '{1}', {2}, '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
-    //            '{10}', '{11}', {12}, '{13}', '{14}', '{15}')
-    //            ",
-    //                formData.APP_EFORM_COMMON.Cocode,
-    //                formData.APP_EFORM_COMMON.FormInstID,
-    //                formData.APP_EFORM_COMMON.ApplyDate,
-    //                formData.APP_EFORM_COMMON.ApplyEmpNo,
-    //                formData.APP_EFORM_COMMON.ApplyEmpName,
-    //                formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                "",
-    //                "0",
-    //                formData.FRM002.ClassName,
-    //                formData.FRM002.Unit,
-    //                formData.FRM002.ClassTime,//上課總時數
-    //                formData.FRM002.SClassDate,
-    //                formData.FRM002.EClassDate,
-    //                formData.FRM002.ClassAmt,//訓練費用
-    //                //formData.FRM002.ApplySubsidy,//申請補助金額
-    //                //formData.FRM002.AccumulatedSubsidy,
-    //                formData.FRM002.ApprovedSubsidy
-
-
-
-    //            ));
-
-    //            ee.Commit();
-    //            return "true";
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ee.Rollback();
-    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-    //            return string.Empty;
-    //        }
-    //    }
-    //}
-
 
 }
