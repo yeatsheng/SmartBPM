@@ -126,7 +126,7 @@ function applyDoTransaction(data) {
     var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
     var yearSubsidy = parseInt(frm002['YearSubsidy'], 10) || 0;
     //1.表單公司別非T開頭公司、Z開頭公司、G開頭公司、J21(越頂)和US1(美國子公司)
-    if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1"].includes(cocodeval)) {
+    if (!cocodeval.startsWith("T") && !cocodeval.startsWith("Z") && !cocodeval.startsWith("G") && !["J21", "US1", "J06", "J25", "J29"].includes(cocodeval)) {
         //2.「申請補助金額ApplySubsidy」超過0元
         if (applySubsidy > 0) {
             //3.(「累計補助金額txtAccumulatedSubsidy」+「申請補助金額ApplySubsidy」) 超過 「年度可用總金額txtYearSubsidy」
