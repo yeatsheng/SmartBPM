@@ -98,18 +98,46 @@ public class FRM003Service
     }
 
 
-    public DataTable GetallDate(string cocode, string FORMINSTID)
+    //public DataTable GetallDate(string cocode, string FORMINSTID)
+    //{
+    //    var sql = "SELECT* FROM[TOPCO_BPM].[dbo].[FRM002] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+    //        var result = ee.ExecuteScalar(sql, sqlParams);
+    //        return ee.ExecuteDataTable(sql, sqlParams); ;
+    //        //return result.ToString();
+    //    }
+
+    //}
+
+    public DataTable GetallData(string cocode, string FORMINSTID)
     {
-        var sql = "SELECT* FROM[TOPCO_BPM].[dbo].[FRM002] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
+        var sql = "SELECT * FROM [TOPCO_BPM].[dbo].[FRM002] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+        var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
+
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
-            var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-            var result = ee.ExecuteScalar(sql, sqlParams);
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-            //return result.ToString();
+            var result = ee.ExecuteDataTable(sql, sqlParams);
+
+            if (result != null && result.Rows.Count > 0)
+            {
+                return result;
+            }
         }
 
+        // 若第一個查詢沒資料，則查另一個資料庫
+        //var fallbackSql = "SELECT * FROM [TOPCO_EFORM].[dbo].[FRM002] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+
+var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsidy, Subsidy2 AS ApprovedSubsidy, Subsidy3 AS AccumulatedSubsidy, Quit_Script AS QuitScript, Class_Type AS ClassType  " +
+    "FROM [TOPCO_EFORM].[dbo].[FRM002] WHERE CoCode = @cocode AND FormInstID = @FormInstID";
+
+        using (var ee2 = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+        {
+            return ee2.ExecuteDataTable(fallbackSql, sqlParams);
+        }
     }
+
     public string GetSDate(string cocode, string FORMINSTID)
     {
         var sql = "SELECT SbookingDate FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";

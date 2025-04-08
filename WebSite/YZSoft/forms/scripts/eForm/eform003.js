@@ -407,7 +407,7 @@ function WorkingDaysCONFIRM(SBuisnessTripDate, EBuisnessTripDate) {
 
 //附加表單
 function atcAttachListOnChange(e, row, text) {
-
+    debugger;
     TOPCO.tempData = e;
     var COCODE = row.COCODE;
     var FORMINSTID = row.FORMINSTID;
@@ -460,7 +460,7 @@ function atcAttachListOnChange(e, row, text) {
 
 
     /*var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetSDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);*/
-    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllDate&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
+    var resultData = TOPCO.ajax('../../Handlers/eForm003.ashx?method=GetAllData&COCODE=' + COCODE + '&FORMINSTID=' + FORMINSTID);
     var AccumulatedSubsidy = resultData.AccumulatedSubsidy;
     var ApplySubsidy = resultData.ApplySubsidy;
     var ApprovedSubsidy = resultData.ApprovedSubsidy;
