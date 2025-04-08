@@ -5,6 +5,7 @@ using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
 using Topco.Utility.Services;
 using System;
+
 /// <summary>
 /// FRM003Service 的摘要描述
 /// </summary>
@@ -29,20 +30,6 @@ public class FRM003Service
         return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "002" });
     }
 
-
-        
-    public DataTable GetFiler(string cocode, string FORMINSTID)
-    {
-        var sql = string.Format(@"
-                                SELECT SbookingDate,EbookingDate,Area FROM[TOPCO_EFORM].[dbo].[FRM028] WHERE CoCode = '{0}' AND FormInstID = '{1}'
-        ", cocode, FORMINSTID);
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-        {
-            var sqlParams = new {cocode = cocode, FormInstID = FORMINSTID};
-            return ee.ExecuteDataTable(sql, sqlParams); ;
-            //return ee.ExecuteDataTable(sql);
-        }
-    }
     //sql為空執行sql2
     public string GetALLDate(string cocode, string FORMINSTID)
     {
@@ -96,20 +83,6 @@ public class FRM003Service
             throw;
         }
     }
-
-
-    //public DataTable GetallDate(string cocode, string FORMINSTID)
-    //{
-    //    var sql = "SELECT* FROM[TOPCO_BPM].[dbo].[FRM002] WHERE CoCode = @cocode  AND FormInstID = @FormInstID";
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        var sqlParams = new { cocode = cocode, FormInstID = FORMINSTID };
-    //        var result = ee.ExecuteScalar(sql, sqlParams);
-    //        return ee.ExecuteDataTable(sql, sqlParams); ;
-    //        //return result.ToString();
-    //    }
-
-    //}
 
     public DataTable GetallData(string cocode, string FORMINSTID)
     {
@@ -290,86 +263,5 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
             }
         }
     }
-
-
-
-
-
-
-
-    //public string SetDataStationFinish(Form003Data formData)
-    //{
-    //    var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
-
-    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
-    //    {
-    //        try
-    //        {
-    //            ee.BeginTransaction();
-
-
-    //            var val1 = formData.APP_EFORM_COMMON.Cocode;
-    //            var val2 = formData.APP_EFORM_COMMON.FormInstID;
-
-    //            var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
-    //            var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
-    //            var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
-    //            var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
-
-
-    //            var val7 = formData.FRM003.ClassName ?? ""; // 避免 NULL 值
-    //            var val8 = formData.FRM003.Unit ?? "";
-    //            var val9 = formData.FRM003.ClassTime;//上課總時數
-
-
-
-    //            string sClassDate = Convert.ToDateTime(formData.FRM003.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
-    //            string eClassDate = Convert.ToDateTime(formData.FRM003.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
-
-    //            // 如果是 decimal 類型的數字，直接轉換為字串
-    //            string classAmt = formData.FRM003.ClassTime; // 用 "0" 或其他格式來格式化數字
-
-
-
-    //            string approvedSubsidy = formData.FRM003.ApprovedSubsidy;
-
-    //            // 插入 Edureport 
-    //            ee.Execute(string.Format(@"
-    //            INSERT INTO TOPCO_EFORM.dbo.Edureport 
-    //            (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
-    //            institute, studyhour, date1, date2, fee1, fee4) 
-    //            VALUES 
-    //            ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
-    //            '{10}', {11}, '{12}', '{13}', {14}, {15})
-    //        ",
-    //                formData.APP_EFORM_COMMON.Cocode,
-    //                formData.APP_EFORM_COMMON.FormInstID,
-    //                formData.APP_EFORM_COMMON.ApplyDate,
-    //                formData.APP_EFORM_COMMON.ApplyEmpNo,
-    //                formData.APP_EFORM_COMMON.ApplyEmpName,
-    //                formData.APP_EFORM_COMMON.ApplyDeptNO,
-    //                formData.APP_EFORM_COMMON.ApplyDeptName,
-    //                "", // cmark 預設為空
-    //                "0", // doc_no2 預設為 0
-    //                formData.FRM003.ClassName ?? "", // 避免 NULL 值
-    //                formData.FRM003.Unit ?? "",
-    //                formData.FRM003.ClassTime,//上課總時數
-    //                sClassDate,
-    //                eClassDate,
-    //                classAmt,
-    //                approvedSubsidy
-    //            ));
-
-    //            ee.Commit();
-    //            return "true";
-    //        }
-    //        catch (Exception ex)
-    //        {
-    //            ee.Rollback();
-    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
-    //            return string.Empty;
-    //        }
-    //    }
-    //}
 
 }
