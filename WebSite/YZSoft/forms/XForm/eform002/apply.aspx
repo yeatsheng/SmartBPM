@@ -55,10 +55,10 @@
         txtExitTime.XDataBind = txtExitTime.GetBPMBindingString(masterTable);
         txtClassTime.XDataBind = txtClassTime.GetBPMBindingString(masterTable);
         txtClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
-        //txtTempClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
+
         txtYearSubsidy.XDataBind = txtYearSubsidy.GetBPMBindingString(masterTable);
         txtApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
-        //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
+
         txtApprovedSubsidy.XDataBind = txtApprovedSubsidy.GetBPMBindingString(masterTable);
         //hidApprovedSubsidy.XDataBind = hidApprovedSubsidy.GetBPMBindingString(masterTable);
         txtAccumulatedSubsidy.XDataBind = txtAccumulatedSubsidy.GetBPMBindingString(masterTable);
@@ -78,11 +78,11 @@
 
         if (Request["did"] != null)
         {//草稿
-
-            
+            //txtTempClassAmt.XDataBind = txtClassAmt.GetBPMBindingString(masterTable);
+            //txtTempApplySubsidy.XDataBind = txtApplySubsidy.GetBPMBindingString(masterTable);
         }
-        else { 
-            
+        else {
+
         }
 
         rblClassCategory.HiddenExpress = string.Format("javascript('ClassCategoryLoad',{0})", rblClassCategory.XDataBind);
@@ -154,7 +154,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250320001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250408001"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -507,6 +507,31 @@
                 ApplyShowUI();
                 //TOPCO.lockRejectForm();
 
+                var $applySubsidy = $('#txtApplySubsidy input[type="text"]');
+                var $tempApplySubsidy = $('#txtTempApplySubsidy input[type="text"]');
+
+                //var $TempClassAmt = $('#txtTempClassAmt input[type="text"]');
+                //var TempClassAmtVal = $TempClassAmt.val().replace(/,/g, '');
+
+                if ($applySubsidy.length && $tempApplySubsidy.length) {
+                    var rawValue = $applySubsidy.val();
+                    if (rawValue) {
+                        var formattedValue = addThousandsSeparator(rawValue);
+                        $tempApplySubsidy.val(formattedValue);
+                    }
+                }
+
+                var $ClassAmt = $('#txtClassAmt input[type="text"]');
+                var $tempClassAmt = $('#txtTempClassAmt input[type="text"]');
+                if ($ClassAmt.length && $tempClassAmt.length) {
+                    var rawValue = $ClassAmt.val();
+                    if (rawValue) {
+                        var formattedValue = addThousandsSeparator(rawValue);
+                        $tempClassAmt.val(formattedValue);
+                    }
+                }
+
+
                 //if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) {
                 //    var val22 = $('#txtClassAmt input[type="text"]');
                 //    var $txtClassAmt = $('#txtClassAmt input[type="text"]').val();
@@ -535,6 +560,7 @@
 
 
             $(document).ready(function () {
+
                 // 年度可用總金額千分位
                 var $inputElement = $('#txtTemp1 input[type="text"]');
                 if ($inputElement.length) {
@@ -600,6 +626,8 @@
                     restrictInputToNumbers(event);
                 });
             });
+
+
         </script>
     </form>
 </body>

@@ -172,7 +172,7 @@ function applyDoTransaction(data) {
 
     return true;
 }
-function approveDoTransaction(data) {//簽核加上
+function approveDoTransaction(data, action) {//簽核加上
 
     TOPCO.tempData = data;
     var bpStation = $("#hidBpStation").val();
@@ -246,14 +246,14 @@ function approveDoTransaction(data) {//簽核加上
     //塞完資料再檢查
     if (!ValidationApprove(data)) return false;
     
-    ////action為送件則略過集董簽核
-    //if ($('#hidIsReportToChairman').val() == 'NO') {
-    //    var groupChairman = $('#hidGroupChairman').val();
-    //    var destinationuserD = $("#hidDestinationUserD").val();
-    //    if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0)
-    //        destinationuserD = destinationuserD.replace(';' + groupChairman, '');
-    //    TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
-    //}
+    //action為送件則略過集董簽核
+    if ($('#hidIsReportToChairman').val() == 'NO') {
+        var groupChairman = $('#hidGroupChairman').val();
+        var destinationuserC = $("#hidDestinationUserC").val();
+        if (action == '送件' && destinationuserC.indexOf(groupChairman) >= 0)
+            destinationuserC = destinationuserC.replace(';' + groupChairman, '');
+        TOPCO.setFormValue('FRM002', 'DestinationUserC', destinationuserC);
+    }
 
 }
 
@@ -445,7 +445,7 @@ function ValidationApprove(data) {
 
         if (applySubsidy > 0 && isNewEmployee) {  // 條件1：申請人是否未滿1年+條件2：「申請補助金額」超過0元
             // 條件3：目前簽核者為申請人的直屬主管且非集團董事長
-            var resultLeadeValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal + '&loginEmpNo=' + loginEmpNo);
+            var resultLeaderValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetLeader&ApplyEmpNo=' + ApplyEmpNo + '&cocode=' + cocodeVal + '&loginEmpNo=' + loginEmpNo);
             if (resultLeaderValue && resultLeaderValue.success && resultLeaderValue.IsLeader) {
                 if (comment === '') {
                     msg += validateMsg['commentValue'] + '\n';
@@ -1045,6 +1045,15 @@ function formatInputDate(date) {
     var mon = date.getMonth() + 1;
     var day = date.getDate();
     return year + "/" + (mon < 10 ? ('0' + mon) : mon) + "/" + (day < 10 ? ('0' + day) : day);
+}
+
+// 加千分位格式的 function
+function addThousandsSeparator(value) {
+    debugger;
+    // 移除原有逗號，轉成數字再格式化
+    var num = parseInt(value.toString().replace(/,/g, ''), 10);
+    if (isNaN(num)) return value; // 若非數字，直接回傳原值
+    return num.toLocaleString('en-US'); // 加千分位（英文格式）
 }
 //function isLessThanOneYear(beginDate, applyDate) {
 //    var begin = new Date(beginDate);
