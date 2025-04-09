@@ -57,10 +57,11 @@ public class FRM131Service
     }
     public string SetDataStationFinish(Form131Data formData)
     {
-        if (formData.FRM131.ClassAttribute.Equals("0"))
-        {
-            return "true";
-        }
+        //TASK10671移除內訓外訓判斷
+        //if (formData.FRM131.ClassAttribute.Equals("0"))
+        //{
+        //    return "true";
+        //}
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
             try
