@@ -56,6 +56,7 @@
         lbl1.InnerText = PageLangs.Get("eform131_QuitScriptText1", "第一組：");
         lbl2.InnerText = PageLangs.Get("eform131_QuitScriptText2", "第二組：");
 
+        hidFormID.XDataBind = hidFormID.GetBPMBindingString(masterTable);
         hidFormName.XDataBind = hidFormName.GetBPMBindingString(masterTable);
         hidFormUrl.XDataBind = hidFormUrl.GetBPMBindingString(masterTable);
         hidClassAttribute.XDataBind = hidClassAttribute.GetBPMBindingString(masterTable);
@@ -139,6 +140,7 @@
                         </div>
                         <div class="col-10 ContentA AlignL">                          
                                 <a id="lblAttach" runat="server" target="_blank"/>  
+                            <aspxform:XTextBox ID="hidFormID" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormName" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                 <aspxform:XTextBox ID="hidFormUrl" runat="server" HiddenInput="true"></aspxform:XTextBox>
                         </div>
