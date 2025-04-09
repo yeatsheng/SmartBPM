@@ -226,7 +226,6 @@ var fallbackSql = "SELECT *, Year_Subsidy AS YearSubsidy, Subsidy1 AS ApplySubsi
                 string sql = @"
                 BEGIN TRY
                     BEGIN TRANSACTION;
-
                     UPDATE TOPCO_EFORM.dbo.Edureport
                     SET 
                         fee4 = @fee4,
