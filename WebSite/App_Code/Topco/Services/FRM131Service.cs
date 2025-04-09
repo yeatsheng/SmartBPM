@@ -68,7 +68,9 @@ public class FRM131Service
                 //檢查是否已有新增資料
                 var checksqlParams = new
                 {
-                    FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                    //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                    //改教育訓練申請表130單號
+                    FormInstID = formData.FRM131.FormID,
                     Cocode = formData.APP_EFORM_COMMON.Cocode
                 };
                 var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
@@ -101,7 +103,9 @@ public class FRM131Service
                     var sqlParams = new
                     {
                         CoCode = formData.APP_EFORM_COMMON.Cocode,
-                        FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                        //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
+                        //改教育訓練申請表130單號
+                        FormInstID = formData.FRM131.FormID,
                         Time = Convert.ToDateTime(formData.APP_EFORM_COMMON.ApplyDate).ToString("yyyy-MM-dd HH:mm:ss"),
                         ClassName = formData.FRM131.ClassName,
                         Unit = formData.FRM131.Unit,
