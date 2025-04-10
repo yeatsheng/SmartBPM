@@ -32,10 +32,10 @@
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
 
-        atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") });
-        atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
-        atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
-        atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
+        //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") });
+        //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
+        //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
+        //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empnamec", Title = PageLangs.Get("eform112_empnamec", "中文姓名") });
 
         #endregion
 
@@ -61,8 +61,8 @@
     /// </summary>
     private void Bind(FRM101Service srv)
     {
-        atcRemitDept.DataSource = srv.GetExcludeDeptData(LoginUser.CoCode);
-        atcRemitDept.DataBind();
+        //atcRemitDept.DataSource = srv.GetExcludeDeptData(LoginUser.CoCode);
+        //atcRemitDept.DataBind();
 
     }
 
@@ -80,7 +80,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220022"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220032"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -133,23 +133,23 @@
     <table class="table table-bordered" id="tableD1" runat="server">
         <thead class="table-secondary">
             <tr>
-                <th class="tg-0pky table-warning" style="padding:10px"><%= PageLangs.Get("eform101_DocSeq","序號") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitEmpNo","員工工號") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitEmpName","員工姓名") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_RemitEmpName","缺繳日期") %></th>
-                <th class="tg-0pky table-warning"><%= PageLangs.Get("eform101_Amt","日/週報") %></th>
+                <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("eform101_DocSeq","序號") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpNo","員工工號") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","員工姓名") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳日期") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Amt","日/週報") %></th>
             </tr>
         </thead>
         <tbody>
             <tr class="bg-white">
                 <td>
-                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' CssClass="w-50"></aspxform:XGridLineNo>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtDeptno" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
+                    <aspxform:XTextBox ID="txtDeptno" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
                 </td>
                 <td class="tg-0pky table-light" style="background-color:white">
                     <aspxform:XTextBox ID="txtDeptNamec" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>

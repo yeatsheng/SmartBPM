@@ -233,6 +233,8 @@ function excludeDeptChange() {
     /*var ym = $("#txtYm input").val();*/
     var ym = "202401"
     var LoginUserCocode = $("#hfLoginUserCocode").val();
+    //刪除第一行
+    //document.querySelector('#xgdDocSeq').closest('tr').remove();
 
     if (!ym) {
         return false;
@@ -270,12 +272,34 @@ function excludeDeptChange() {
                 $("<td>").append($("<input>").val(item.empno).prop("disabled", true).addClass("form-control")),
                 $("<td>").append($("<input>").val(item.empnamec).prop("disabled", true).addClass("form-control")),
                 $("<td>").append($("<input>").val(item.less_cnts).prop("disabled", true).addClass("form-control text-end")),
-                $("<td>").append($("<input>").val(item.lacklist).prop("disabled", true).addClass("form-control text-end")),
+                $("<td>").append($("<input>").val(item.lacklist).prop("disabled", true).addClass("form-control text-end").css("width", "250px")),
                 $("<td>").append($("<input>").val(item.report_type).prop("disabled", true).addClass("form-control text-end"))
             );
 
             $tbody.append($tr);
         });
+
+        //jquery
+        $('#tableD1 tbody tr:gt(0)').each(function () {
+            if ($(this).find('#xgdDocSeq').length) {
+                $(this).remove();
+                return false; // break the loop
+            }
+        });
+
+        ////js
+        //// 取得 table 中 tbody 的所有列（tr）
+        //var table = document.getElementById("tableD1");
+        //var rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+        //// 從第2個 tr 開始檢查
+        //for (var i = 1; i < rows.length; i++) {
+        //    if (rows[i].querySelector('#xgdDocSeq')) {
+        //        rows[i].remove(); // 移除該 tr
+        //        break; // 找到第一個就跳出
+        //    }
+        //}
+
 
     } else {
         alert("取得資料失敗！");
