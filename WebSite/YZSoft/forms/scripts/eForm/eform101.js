@@ -4,7 +4,7 @@ function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-    if (!validation(data)) return false;
+    //if (!validation(data)) return false;
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
 
@@ -22,21 +22,21 @@ function applyDoTransaction(data) {
             result = false;
         }
 
-        var remitDeptNo = frm101_D1[i]['RemitDeptNo'];
-        var remitDept = frm101_D1[i]['RemitDept'];
-        var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDeptName&newcocode=' + remitDeptNo + '&cocode=' + cocodeVal);
-        var deptName = resultData1.DeptName;
-        if (deptName == "") {//新增檢查登入公司別與匯入d1明細的部門是否符合
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check3error'] + '\n');
-            result = false;
-        }
-        else if (remitDept !== deptName) {
-            msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
-            result = false;
-        }
-        else {
+        //var remitDeptNo = frm101_D1[i]['RemitDeptNo'];
+        //var remitDept = frm101_D1[i]['RemitDept'];
+        //var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDeptName&newcocode=' + remitDeptNo + '&cocode=' + cocodeVal);
+        //var deptName = resultData1.DeptName;
+        //if (deptName == "") {//新增檢查登入公司別與匯入d1明細的部門是否符合
+        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check3error'] + '\n');
+        //    result = false;
+        //}
+        //else if (remitDept !== deptName) {
+        //    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
+        //    result = false;
+        //}
+        //else {
 
-        }
+        //}
     }
     
 
@@ -78,12 +78,6 @@ function approveDoTransaction(data) {
     return true;
 }
 
-debugger;
-// 監聽所有 'div[id="txtAmt"]' 元素的值變動事件
-$('div[id="txtAmt"] .yz-xform-field-ele-input').on('change', function () {
-    // 執行 calculateTotal 函數
-    calculateTotal();
-});
 
 // 計算總和的函數
 function calculateTotal() {
@@ -191,30 +185,12 @@ function validation(data) {
         var frm101D1 = data['FormData']['FRM101_D1'][i];
         var serialNumber = parseInt(i + 1);
 
-        if (frm101D1['RemitDeptNo'] == '') {
-            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitDeptNoValue']);
-            result = false;
-        }
+        //if (frm101D1['RemitDeptNo'] == '') {
+        //    msg += formatErrorMessage(serialNumber, validateMsg['txtRemitDeptNoValue']);
+        //    result = false;
+        //}
 
-        if (frm101D1['RemitDept'] == '') {
-            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitDeptValue']);
-            result = false;
-        }
-
-        if (frm101D1['RemitEmpNo'] == '') {
-            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitEmpNoValue']);
-            result = false;
-        }
-
-        if (frm101D1['RemitEmpName'] == '') {
-            msg += formatErrorMessage(serialNumber, validateMsg['txtRemitEmpNameValue']);
-            result = false;
-        }
-
-        if (frm101D1['Amt'] == '') {
-            msg += formatErrorMessage(serialNumber, validateMsg['txtAmtValue']);
-            result = false;
-        }
+        
     }
 
     if (msg != '') {
@@ -252,85 +228,115 @@ function tempRemitDept(e, row, val) {
 }
 
 //atcExcludeDept$txt_Text
-
 function excludeDeptChange() {
-    var ym = document.getElementById('txtYm').value; // 假設你有輸入年月的欄位
-    var cocode = document.getElementById('txtCoCode').value; // 假設你有輸入公司別的欄位
+    debugger;
+    /*var ym = $("#txtYm input").val();*/
+    var ym = "202501"
+    var LoginUserCocode = $("#hfLoginUserCocode").val();
 
-    var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDeptName&newcocode=' + ym + '&cocode=' + cocode);
-    // 成功後取回資料（同步呼叫）
+    if (ym == null || ym == "undefined") {
+        return false;
+    }
+
+
+    //var ym = document.getElementById('txtYm').value;
+    //var cocode = document.getElementById('txtCoCode').value;
+
+    var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
+
     if (resultData1 && resultData1.success) {
-        // 將結果放入欄位，例如 txtDeptNamec
-        document.getElementById('txtDeptNamec').value = resultData1.DeptName;
+        document.getElementById('txtDeptNamec').value = resultData1.Deptabbv;
+        //var row = data[0]; // 你可以迴圈處理多筆
+
+        //$('#<%= txtDeptno.ClientID %>').val(row.deptno);
+        //$('#<%= txtDeptNamec.ClientID %>').val(row.deptabbv);
+        //$('#<%= txtEmpno.ClientID %>').val(row.empno);
+        //$('#<%= txtEmpNamec.ClientID %>').val(row.empnamec);
+        //$('#<%= txtLessCnts.ClientID %>').val(row.less_cnts);
+        //$('#<%= txtLackList.ClientID %>').val(row.lacklist);
+        //$('#<%= txtReport_Type.ClientID %>').val(row.report_type);
+
+
+
     } else {
         alert("取得資料失敗！");
     }
 
 
+    ////範例
+    //TOPCO.showLoading();
     //$.ajax({
-    //    type: "POST",
-    //    url: "/handlers/MyReportHandler.ashx",
-    //    data: {
-    //        action: "GetReportList",
-    //        pYM: ym,
-    //        pCocode: cocode
-    //    },
-    //    success: function (res) {
-    //        var data = JSON.parse(res);
-    //        if (data && data.length > 0) {
-    //            var row = data[0]; // 你可以迴圈處理多筆
-
-    //            $('#<%= txtDeptno.ClientID %>').val(row.deptno);
-    //            $('#<%= txtDeptNamec.ClientID %>').val(row.deptabbv);
-    //            $('#<%= txtEmpno.ClientID %>').val(row.empno);
-    //            $('#<%= txtEmpNamec.ClientID %>').val(row.empnamec);
-    //            $('#<%= txtLessCnts.ClientID %>').val(row.less_cnts);
-    //            $('#<%= txtLackList.ClientID %>').val(row.lacklist);
-    //            $('#<%= txtReport_Type.ClientID %>').val(row.report_type);
-    //        } else {
-    //            alert("查無資料！");
+    //    type: 'Get',
+    //    url: '../../Handlers/eForm101.ashx?method=GetLeader&CoCode=' + cocode + '&DeptNo=' + deptno,
+    //    success: function (result) {
+    //        var data = JSON.parse(result);
+    //        if (data.success != true) {
+    //            TOPCO.showLoading(false);
+    //            return;
     //        }
+    //        $('#atcNewLeaderEmpno_xtxt_Value input').val(data.leader);
+    //        $('#atcNewLeaderEmpno_txt_Text').val(data.leadername);
+    //        TOPCO.showLoading(false);
     //    },
-    //    error: function (err) {
-    //        console.log(err);
-    //        alert("查詢失敗！");
+    //    error: function (jqXHR, textStatus, errorThrown) {
+    //        TOPCO.showLoading(false);
+    //        alert(queryFormError);
     //    }
     //});
+
 
 }
 
 
+
 //function excludeDeptChange() {
 //    debugger;
-//    delD1RowONCE();//刪除起始明細第一行
+//    var ym = document.getElementById('txtYm').value; // 假設你有輸入年月的欄位
+//    var cocode = document.getElementById('txtCoCode').value; // 假設你有輸入公司別的欄位
 
-//    if (tempRemitDeptRow === undefined) return;
+//    var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&newcocode=' + ym + '&cocode=' + cocode);
+//    // 成功後取回資料（同步呼叫）
+//    if (resultData1 && resultData1.success) {
+//        // 將結果放入欄位，例如 txtDeptNamec
+//        document.getElementById('txtDeptNamec').value = resultData1.DeptName;
+//    } else {
+//        alert("取得資料失敗！");
+//    }
 
-//    var deptno = tempRemitDeptRow['DEPTNO'];
-//    var deptabbv = tempRemitDeptRow['DEPTABBV'];
-//    var empno = tempRemitDeptRow['EMPNO'];
-//    var empnamec = tempRemitDeptRow['EMPNAMEC'];
-    
 
-//    var grid = agent.findGridFromTableName('', 'FRM101_D1');
-//    var index = grid.Blocks.length - 1;
+//    //$.ajax({
+//    //    type: "POST",
+//    //    url: "/handlers/MyReportHandler.ashx",
+//    //    data: {
+//    //        action: "GetReportList",
+//    //        pYM: ym,
+//    //        pCocode: cocode
+//    //    },
+//    //    success: function (res) {
+//    //        var data = JSON.parse(res);
+//    //        if (data && data.length > 0) {
+//    //            var row = data[0]; // 你可以迴圈處理多筆
 
-//    grid.appendBlock(0);
-//    index++;
+//    //            $('#<%= txtDeptno.ClientID %>').val(row.deptno);
+//    //            $('#<%= txtDeptNamec.ClientID %>').val(row.deptabbv);
+//    //            $('#<%= txtEmpno.ClientID %>').val(row.empno);
+//    //            $('#<%= txtEmpNamec.ClientID %>').val(row.empnamec);
+//    //            $('#<%= txtLessCnts.ClientID %>').val(row.less_cnts);
+//    //            $('#<%= txtLackList.ClientID %>').val(row.lacklist);
+//    //            $('#<%= txtReport_Type.ClientID %>').val(row.report_type);
+//    //        } else {
+//    //            alert("查無資料！");
+//    //        }
+//    //    },
+//    //    error: function (err) {
+//    //        console.log(err);
+//    //        alert("查詢失敗！");
+//    //    }
+//    //});
 
-//    grid.Blocks[index].Eles[1].setValue(deptno);
-//    grid.Blocks[index].Eles[2].setValue(deptabbv);
-//    grid.Blocks[index].Eles[3].setValue(empno);
-//    grid.Blocks[index].Eles[4].setValue(empnamec);
-
-//    var inputTempAmtValue = $('#ext-element-20').val();
-//    grid.Blocks[index].Eles[5].setValue(inputTempAmtValue);//塞入金額
-
-//    $('#ext-element-20').val('');//金額
-//    $('#atcRemitDept').find('input').val('');
-
-//    calculateTotal();
 //}
+
+
 
 
 function removeD1(obj) {

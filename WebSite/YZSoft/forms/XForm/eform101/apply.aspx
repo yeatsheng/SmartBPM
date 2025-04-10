@@ -23,7 +23,8 @@
         var formName = PageLangs.Get("EFormName_101", "日週報缺繳月統計表");
         Title = formName;
         uceFormHeader.FormName = formName;
-
+        var cocode = LoginUser.CoCode;
+        hfLoginUserCocode.Value = cocode;
 
 
         #region BPM綁定主表資料欄位
@@ -79,7 +80,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?2024122001"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220013"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -141,10 +142,7 @@
                             </div>
 
                         <div class="col-2 ContentB">
-                          <button type="button" class="btn btn-secondary" onclick="ADDExcelChoose();"><%= PageLangs.Get("eform101_EXCEL_Add","匯入檔案") %></button>
 
-                            <aspxform:XExcelDataImportButton id="XExcelDataImportButton2" runat="server" text="請選擇檔案" Style="display: none" Width="100px" ColumnCount="2" XClass="YZSoft.Forms.Field.ExcelDataImportButton" PopupWndWidth="-1" PopupWndHeight="-1" UseSubmitBehavior="False" Height="45px" DataMap="A->BPMFORMDBConnString:FRM101_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM101_D1.RemitDept;C->BPMFORMDBConnString:FRM101_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM101_D1.RemitEmpName;E->BPMFORMDBConnString:FRM101_D1.Amt">
-          </aspxform:XExcelDataImportButton>
                             </div>
                         </div>
                     </br>
@@ -238,6 +236,24 @@
             </SECTION>
             <FOOTER>
             </FOOTER>
+
+            <div>
+                <input type="hidden" id="hfLoginUserCocode" runat="server">
+                <input type="hidden" id="hfJsonFormData" runat="server">
+                 <input type="hidden" id="hfBpStation" runat="server">
+                <input type="hidden" id="hfFolio" runat="server">
+                <input type="hidden" id="hfATCDutyScript" runat="server">
+                
+            </div>
+
+            <div>
+                <input type="hidden" id="hfTempDataDid" runat="server">
+                <input type="hidden" id="hfTempData" runat="server">
+                <input type="hidden" id="hfDataPid" runat="server">
+                <input type="hidden" id="hfDataTid" runat="server">
+                <input type="hidden" id="hfIsReject" runat="server">
+            </div>
+
             <div>
             </div>
         </div>

@@ -11,7 +11,8 @@ using System.Text;
 using Topco.DAL;
 using Topco.Utility.Services;
 using System.Net;
-using System.Net.Http;
+using Topco.WebUserControls.AutoComplete;
+
 
 
 
@@ -78,70 +79,77 @@ public class eForm101 : YZServiceHandler
         public string EmpName { get; set; }
     }
 
-    public object GetDeptName(HttpContext context)
+    public object GetDetailVal(HttpContext context)
     {
         var yz = new YZRequest(context);
         var ym = yz.GetString("ym", "");
         var pCocode = yz.GetString("pCocode", "");
 
-        using (var client = new HttpClient())
+        try
         {
-            try
-            {
-                // 呼叫 service 登入
-                _frmSrv.SetHttpClientLogin(client, "ap_admin", "ap_admin");
+            // 呼叫 service 登入
+            _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
 
-                // 這裡你可以繼續呼叫其他 API，例如查詢部門名稱
-                string deptName = _frmSrv.GetRemitDept(ym, pCocode);
+            // 呼叫服務取得資料
+            string Deptabbv = _frmSrv.GetReportInformation(ym, pCocode);
 
-                return new d1DeptName
-                {
-                    success = true,
-                    DeptName = deptName
-                };
-            }
-            catch (Exception ex)
+            return new d1MyReportDetail
             {
-                return new d1DeptName
-                {
-                    success = false,
-                    DeptName = "錯誤：" + ex.Message
-                };
-            }
+                success = true,
+                deptabbv = Deptabbv, //00253
+          
+            };
+        }
+        catch (Exception ex)
+        {
+            return new d1MyReportDetail
+            {
+                success = false,
+                deptabbv = "錯誤：" + ex.Message
+            };
         }
     }
 
-    class d1DeptName
+    class d1MyReportDetail
     {
         public bool success { get; set; }
-        public string DeptName { get; set; }
+        public string deptabbv { get; set; }
     }
 
-    //public object GetDeptName(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var cacheName = yz.GetString("cacheName", "");
-    //    //var val = yz.GetString("newcocode");
-    //    //var cocode = yz.GetString("cocode");
-    //    var ym = yz.GetString("ym", "");
-    //    var pCocode = yz.GetString("pCocode", "");
+    //範例
+    public object GetLeader(HttpContext context)
+    {
+        var yz = new YZRequest(context);
+        var Cocode = yz.GetString("CoCode");
+        var Deptno = yz.GetString("DeptNo");
+        var RespData = new RespData22();
 
-    //    return new d1DeptName
-    //    {
-    //        success = true,
-    //        //DeptName = _frmSrv.GetRemitDept(ym,pCocode),
-    //        DeptName = _frmSrv.SetHttpClientLogin(ym,pCocode),
+            //GetReportInformation =>改成DATATABLE
 
-    //    };
-    //}
-    //class d1DeptName
-    //{
-    //    public bool success { get; set; }
-    //    public string DeptName { get; set; }
-    //}
-
-
+        var dt = _frmSrv.GetDeptnoDataTable(Cocode,Deptno);
+        return new RespData22
+        {
+            success = true,
+            leader = dt.Rows[0]["LEADER"].ToString(),
+            leadername = dt.Rows[0]["EMPNAMEC"].ToString()
+        };
+    }
+    class RespData22{
+        public bool success { get; set; }
+        public string cocode { get; set; }
+        public string coabbv { get; set; }
+        public string deptno { get; set; }
+        public string deptabbv { get; set; }
+        public string duty { get; set; }
+        public string dclass { get; set; }
+        public string dclassname { get; set; }
+        public string leader { get; set; }
+        public string leadername { get; set; }
+        public string jobtype { get; set; }
+        public string jobtypename { get; set; }
+    }
     
+
 
 
 }

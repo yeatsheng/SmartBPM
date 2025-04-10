@@ -1,11 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Data;
 using System.Linq;
+using System.Net;
+using System.Text;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
-using System.Net.Http;
+using System.Web.Script.Serialization;
+using System.IO;
+
+
 
 /// <summary>
 /// FRM101Service 的摘要描述
@@ -21,120 +27,253 @@ public class FRM101Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
-
-    public void SetHttpClientLogin(HttpClient client, string userID, string userPWD)
+    public CookieContainer SetHttpClientLogin(string userID, string userPWD)
     {
+        var cookieContainer = new CookieContainer();
+
         try
         {
-            // 根據環境切換 URL
-            string LoginURL;
-            var host = HttpContext.Current.Request.Url.Host.ToLower();
-            if (host.Contains("localhost") || host.Contains("dev"))
-                LoginURL = "https://logindev.topco-global.com/nidp/idff/sso";
-            else if (host.Contains("uat"))
-                LoginURL = "https://loginuat.topco-global.com/nidp/idff/sso";
-            else
-                LoginURL = "https://login.topco-global.com/nidp/idff/sso";
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
-            var formData = new Dictionary<string, string>()
-        {
-            { "option", "credential" },
-            { "Ecom_User_ID", userID },
-            { "Ecom_Password", userPWD }
-        };
+            string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso";
+            string postData = "option=credential"
+                            + "&Ecom_User_ID=" + HttpUtility.UrlEncode(userID)
+                            + "&Ecom_Password=" + HttpUtility.UrlEncode(userPWD);
 
-            var content = new FormUrlEncodedContent(formData);
-            var response = client.PostAsync(LoginURL, content).Result;
+            byte[] data = Encoding.UTF8.GetBytes(postData);
 
-            if (!response.IsSuccessStatusCode)
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(loginUrl);
+            request.Method = "POST";
+            request.ContentType = "application/x-www-form-urlencoded";
+            request.ContentLength = data.Length;
+            request.CookieContainer = cookieContainer;
+
+            using (Stream requestStream = request.GetRequestStream())
             {
-                throw new Exception("SSO登入失敗：" + response.StatusCode);
+                requestStream.Write(data, 0, data.Length);
             }
+
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                // cookieContainer 現在已經包含登入後 cookies
+            }
+
+            return cookieContainer;
         }
-        catch (Exception ex)
+        catch
         {
-            throw new Exception("登入發生錯誤：" + ex.Message);
+            return null;
         }
     }
+    public string GetReportInformation(string ym, string pCocode)
+    {
+        string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+
+        string userID = "ap_admin";
+        string userPWD = "ap_admin";
+
+        // 先取得登入 cookies
+        var cookieContainer = SetHttpClientLogin(userID, userPWD);
+        if (cookieContainer == null)
+        {
+            return "登入失敗，無法取得 Cookie。";
+        }
+
+        // 準備 API 請求
+        var apiRequest = (HttpWebRequest)WebRequest.Create(apiUrl);
+        apiRequest.Method = "POST";
+        apiRequest.ContentType = "application/json";
+        apiRequest.CookieContainer = cookieContainer;
+
+        var payload = new
+        {
+            pCocode = pCocode,
+            ym = ym
+        };
+        string jsonPayload = new JavaScriptSerializer().Serialize(payload);
+        byte[] apiBytes = Encoding.UTF8.GetBytes(jsonPayload);
+
+        using (var requestStream = apiRequest.GetRequestStream())
+        {
+            requestStream.Write(apiBytes, 0, apiBytes.Length);
+        }
+
+        using (var response = (HttpWebResponse)apiRequest.GetResponse())
+        using (var reader = new StreamReader(response.GetResponseStream()))
+        {
+            string result = reader.ReadToEnd();
+
+            var obj = new JavaScriptSerializer().Deserialize<ReportResponse>(result);
+            if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
+            {
+                return obj.ResponseData[0].deptno;
+                return obj.ResponseData[0].deptabbv;
+                return obj.ResponseData[0].empno;
+                return obj.ResponseData[0].empnamec;
+                return obj.ResponseData[0].less_cnts;
+                return obj.ResponseData[0].lacklist;
+                return obj.ResponseData[0].report_type;
+                
+
+            }
+            else
+            {
+                return "查無資料";
+            }
+        }
+    }
+    // 回應格式物件
+    public class ReportResponse
+    {
+        public string ResponseCmd { get; set; }
+        public ReportItem[] ResponseData { get; set; }
+        public string ResponseNo { get; set; }
+        public string ResponseNa { get; set; }
+    }
+    public class ReportItem
+    {
+        public string cocode { get; set; }
+        public string ym { get; set; }
+        public string deptno { get; set; }
+        public string deptabbv { get; set; } // 部門名稱
+        public string empno { get; set; }
+        public string empnamec { get; set; }
+        public string less_cnts { get; set; }
+        public string lacklist { get; set; }
+        public string report_type { get; set; }
+        
+        
+    }
+
+    //public string GetReportInformation(string ym, string pCocode)
+    //{
+    //    string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso";
+    //    string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+
+    //    string userID = "ap_admin";
+    //    string userPWD = "ap_admin";
+
+    //    // 建立 cookie container 來儲存登入後的 cookie
+    //    var cookieContainer = new CookieContainer();
+
+    //    //// Step 1: SSO 登入
+    //    //var loginRequest = (HttpWebRequest)WebRequest.Create(loginUrl);
+    //    //loginRequest.Method = "POST";
+    //    //loginRequest.ContentType = "application/x-www-form-urlencoded";
+    //    //loginRequest.CookieContainer = cookieContainer;
+
+    //    //string postData = string.Format("option=credential&Ecom_User_ID={0}&Ecom_Password={1}",
+    //    //                        HttpUtility.UrlEncode(userID),
+    //    //                        HttpUtility.UrlEncode(userPWD));
+
+    //    //byte[] postBytes = Encoding.UTF8.GetBytes(postData);
+
+    //    //using (var requestStream = loginRequest.GetRequestStream())
+    //    //{
+    //    //    requestStream.Write(postBytes, 0, postBytes.Length);
+    //    //}
+    //    //// 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
+    //    //System.Net.ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+
+    //    //using (var response = (HttpWebResponse)loginRequest.GetResponse())
+    //    //{
+    //    //    // 登入成功，Cookies 保存在 cookieContainer 中
+    //    //    // 可以選擇檢查 response.StatusCode 是否是 200
 
 
 
 
-    //public void SetHttpClientLogin(HttpClient client, string userID, string userPWD)
+    //    //}
+
+    //    // Step 2: 呼叫 API
+    //    var apiRequest = (HttpWebRequest)WebRequest.Create(apiUrl);
+    //    apiRequest.Method = "POST";
+    //    apiRequest.ContentType = "application/json";
+    //    apiRequest.CookieContainer = cookieContainer;
+
+    //    var payload = new
+    //    {
+    //        pCocode = pCocode,
+    //        ym = ym
+    //    };
+    //    string jsonPayload = new JavaScriptSerializer().Serialize(payload);
+    //    byte[] apiBytes = Encoding.UTF8.GetBytes(jsonPayload);
+
+    //    using (var requestStream = apiRequest.GetRequestStream())
+    //    {
+    //        requestStream.Write(apiBytes, 0, apiBytes.Length);
+    //    }
+
+    //    using (var response = (HttpWebResponse)apiRequest.GetResponse())
+    //    using (var reader = new StreamReader(response.GetResponseStream()))
+    //    {
+    //        string result = reader.ReadToEnd();
+
+    //        var obj = new JavaScriptSerializer().Deserialize<ReportResponse>(result);
+    //        if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
+    //        {
+    //            return obj.ResponseData[0].deptabbv;
+    //        }
+    //        else
+    //        {
+    //            return "查無資料";
+    //        }
+    //    }
+    //}
+    //public string SetHttpClientLogin(string userID, string userPWD)
     //{
     //    try
     //    {
-    //        userID = "ap_admin";
-    //        userPWD = "ap_admin"; // 正式區要改成 smc2006$
+    //        ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+    //        ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
     //        string LoginURL = "https://logindev.topco-global.com/nidp/idff/sso";
-    //        // 依照環境切換為下列之一：
-    //        // DEV:  https://logindev.topco-global.com/nidp/idff/sso
-    //        // UAT:  https://loginuat.topco-global.com/nidp/idff/sso
-    //        // PROD: https://login.topco-global.com/nidp/idff/sso
+    //        string postData = "option=credential"
+    //                        + "&Ecom_User_ID=" + HttpUtility.UrlEncode(userID)
+    //                        + "&Ecom_Password=" + HttpUtility.UrlEncode(userPWD);
 
-    //        var formDataDic = new Dictionary<string, string>()
+    //        byte[] data = Encoding.UTF8.GetBytes(postData);
+
+    //        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(LoginURL);
+    //        request.Method = "POST";
+    //        request.ContentType = "application/x-www-form-urlencoded";
+    //        request.ContentLength = data.Length;
+
+    //        using (Stream requestStream = request.GetRequestStream())
+    //        {
+    //            requestStream.Write(data, 0, data.Length);
+    //        }
+
+    //        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+    //        using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+    //        {
+    //            return reader.ReadToEnd();
+    //        }
+    //    }
+    //    catch (WebException ex)
     //    {
-    //        { "option" , "credential" },
-    //        { "Ecom_User_ID" , userID },
-    //        { "Ecom_Password" , userPWD }
-    //    };
-
-    //        var formData = new FormUrlEncodedContent(formDataDic);
-
-    //        // 執行登入
-    //        var logingResp = client.PostAsync(LoginURL, formData).Result;
+    //        using (var reader = new StreamReader(ex.Response.GetResponseStream()))
+    //        {
+    //            string errorResponse = reader.ReadToEnd();
+    //            return "WebException: " + errorResponse;
+    //        }
     //    }
     //    catch (Exception ex)
     //    {
-    //        throw ex;
+    //        return "Error: " + ex.Message;
     //    }
     //}
 
 
 
 
-    public class MyReportService
-    {
-        public static List<MyReportDto> SelectMyReportLackList(string cocode, string ym)
-        {
-            using (HttpClient client = new HttpClient(new HttpClientHandler() { UseCookies = true }))
-            {
-                // 登入 SSO
-                SSOHelper.SetHttpClientLogin(client, "ap_admin", "ap_admin");
 
-                string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
 
-                var body = new
-                {
-                    pCocode = cocode,
-                    ym = ym
-                };
 
-                var content = new StringContent(JsonConvert.SerializeObject(body), Encoding.UTF8, "application/json");
-                var response = client.PostAsync(apiUrl, content).Result;
 
-                var jsonStr = response.Content.ReadAsStringAsync().Result;
-                var jsonObj = JsonConvert.DeserializeObject<dynamic>(jsonStr);
 
-                var list = jsonObj.ResponseData.ToObject<List<MyReportDto>>();
-                return list;
-            }
-        }
-    }
 
-    public class MyReportDto
-    {
-        public string deptno { get; set; }
-        public string empno { get; set; }
-        public string empnamec { get; set; }
-        public string deptabbv { get; set; }
-        public string less_cnts { get; set; }
-        public string lacklist { get; set; }
-        public string report_type { get; set; }
-        public string ym { get; set; }
-        public string cocode { get; set; }
-    }
 
 
     /// <summary>
@@ -327,37 +466,66 @@ ORDER BY SORTNO
         }
 
     }
-    public string GetRemitDept(string deptno, string cocode)
+    
+
+    //public string GetReportInformation(string ym, string pCocode)
+    //{
+    //    string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+
+    //    //string apiUrl = "https://portaldev.topco-global.com/CommonApi/Help/Api/POST-MyReport-SelectMyReportLackList";
+
+    //    // TODO: 根據環境切換 URL
+    //    // 可自動切換 domain 的話請自行加入邏輯
+
+    //    using (var client = new WebClient())
+    //    {
+    //        client.Encoding = Encoding.UTF8;
+    //        client.Headers[HttpRequestHeader.ContentType] = "application/json";
+
+    //        var payload = new
+    //        {
+    //            pCocode = pCocode,
+    //            ym = ym
+    //        };
+
+    //        string json = new JavaScriptSerializer().Serialize(payload);
+    //        string response = client.UploadString(apiUrl, "POST", json);
+
+    //        // 反序列化回物件
+    //        var result = new JavaScriptSerializer().Deserialize<ReportResponse>(response);
+
+    //        if (result != null && result.ResponseData != null && result.ResponseData.Length > 0)
+    //        {
+    //            return result.ResponseData[0].deptabbv; // 回傳部門名稱
+    //        }
+    //        else
+    //        {
+    //            return "查無資料";
+    //        }
+    //    }
+    //}
+
+    
+
+    
+
+    //範例
+    /// <summary>
+    /// 取得單位部門資料
+    /// </summary>
+    /// <param name="cocode">公司別</param>
+    /// <returns></returns>
+    public DataTable GetDeptnoDataTable(string cocode = "", string deptno = "")
     {
-        var sql = string.Format(@"
-        SELECT m1.deptabbv
-        FROM dcd002 m1
-        JOIN dcd003 m2 ON m1.deptno = m2.deptno
-        WHERE m1.status = '1' 
-          AND m1.deptno = '{0}' 
-          AND m1.cocode = '{1}'
-          AND m2.cocode = '{1}' 
-          AND (m2.estatus <> '3' 
-               OR (m2.estatus = '3' AND m2.hiredate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -1)), 'yyyyMMdd'))
-              )
-          AND (m2.quitdate IS NULL OR m2.quitdate >= TO_CHAR(LAST_DAY(ADD_MONTHS(SYSDATE, -2)) + 1, 'yyyyMMdd'))
-    ", deptno, cocode);
-
-        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.TPDBConnString, cocode))
+        var str = string.Empty;
+        str += !string.IsNullOrEmpty(cocode) ? " AND D.COCODE=:COCODE " : " ";
+        str += !string.IsNullOrEmpty(deptno) ? " AND D.DEPTNO=:DEPTNO " : " ";
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
         {
-            var result = ee.ExecuteScalar(sql);
-
-            // 檢查查詢結果是否為 null
-            if (result != null)
-            {
-                return result.ToString();
-            }
-            else
-            {
-                // 查詢沒有返回結果，這裡返回空字符串
-                return "";
-            }
+            var sql = string.Format(@"SELECT DISTINCT D.COCODE, D.DEPTNO, D.DEPTABBV, REPLACE(D.LEADER,'?','0') LEADER,E.EMPNAMEC FROM DCD002$MASTER D, DCD003$MASTER E WHERE
+                                    D.COCODE=E.COCODE AND D.LEADER=E.EMPNO AND D.STATUS='1'" + str + "ORDER BY D.DEPTNO");
+            var sqlParams = new { COCODE = cocode, DEPTNO = deptno };
+            return ee.ExecuteDataTable(sql, sqlParams);
         }
     }
-
 }
