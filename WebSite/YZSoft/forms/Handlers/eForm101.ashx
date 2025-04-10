@@ -12,6 +12,8 @@ using Topco.DAL;
 using Topco.Utility.Services;
 using System.Net;
 using Topco.WebUserControls.AutoComplete;
+using System.Data;
+
 
 
 
@@ -79,6 +81,67 @@ public class eForm101 : YZServiceHandler
         public string EmpName { get; set; }
     }
 
+    //public object GetDetailVal(HttpContext context)
+    //{
+    //    var yz = new YZRequest(context);
+    //    var ym = yz.GetString("ym", "");
+    //    var pCocode = yz.GetString("pCocode", "");
+
+    //    try
+    //    {
+    //        // 呼叫 service 登入
+    //        _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
+
+    //        // 呼叫服務取得資料
+    //        var dt = _frmSrv.GetReportInformation(ym, pCocode);
+
+    //        if (dt.Rows.Count > 0)
+    //        {
+    //            return new d1MyReportDetail
+    //            {
+    //                success = true,
+    //                deptabbv = dt.Rows[0]["deptabbv"].ToString(),
+    //                deptno = dt.Rows[0]["deptno"].ToString(),
+    //                empno = dt.Rows[0]["empno"].ToString(),
+    //                empnamec = dt.Rows[0]["empnamec"].ToString(),
+    //                less_cnts = dt.Rows[0]["less_cnts"].ToString(),
+    //                lacklist = dt.Rows[0]["lacklist"].ToString(),
+    //                report_type = dt.Rows[0]["report_type"].ToString(),
+    //                //cocode = dt.Rows[0]["cocode"].ToString(),
+    //                //ym = dt.Rows[0]["ym"].ToString()
+    //            };
+    //        }
+    //        else
+    //        {
+    //            return new d1MyReportDetail
+    //            {
+    //                success = false,
+    //                deptabbv = "查無資料"
+    //            };
+    //        }
+
+
+
+    //        //string Deptabbv = _frmSrv.GetReportInformation(ym, pCocode);
+
+    //        //return new d1MyReportDetail
+    //        //{
+    //        //    success = true,
+    //        //    deptabbv = Deptabbv, //00253
+
+    //        //};
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        return new d1MyReportDetail
+    //        {
+    //            success = false,
+    //            deptabbv = "錯誤：" + ex.Message
+    //        };
+    //    }
+    //}
+
+
     public object GetDetailVal(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -87,34 +150,67 @@ public class eForm101 : YZServiceHandler
 
         try
         {
-            // 呼叫 service 登入
             _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
+            var dt = _frmSrv.GetReportInformation(ym, pCocode);
 
-            // 呼叫服務取得資料
-            string Deptabbv = _frmSrv.GetReportInformation(ym, pCocode);
-
-            return new d1MyReportDetail
+            if (dt.Rows.Count > 0)
             {
-                success = true,
-                deptabbv = Deptabbv, //00253
-          
-            };
+                var detailList = new List<d1MyReportDetail>();
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    detailList.Add(new d1MyReportDetail
+                    {
+                        deptabbv = row["deptabbv"].ToString(),
+                        deptno = row["deptno"].ToString(),
+                        empno = row["empno"].ToString(),
+                        empnamec = row["empnamec"].ToString(),
+                        less_cnts = row["less_cnts"].ToString(),
+                        lacklist = row["lacklist"].ToString(),
+                        report_type = row["report_type"].ToString(),
+                    });
+                }
+
+                return new d1MyReportDetailResult
+                {
+                    success = true,
+                    data = detailList
+                };
+            }
+            else
+            {
+                return new d1MyReportDetailResult
+                {
+                    success = false,
+                    data = new List<d1MyReportDetail>() // 回傳空清單
+                };
+            }
         }
         catch (Exception ex)
         {
-            return new d1MyReportDetail
+            return new
             {
                 success = false,
-                deptabbv = "錯誤：" + ex.Message
+                message = "錯誤：" + ex.Message
             };
         }
     }
-
-    class d1MyReportDetail
+    public class d1MyReportDetail
+    {
+        public string deptabbv { get; set; }
+        public string deptno { get; set; }
+        public string empno { get; set; }
+        public string empnamec { get; set; }
+        public string less_cnts { get; set; }
+        public string lacklist { get; set; }
+        public string report_type { get; set; }
+    }
+    class d1MyReportDetailResult
     {
         public bool success { get; set; }
-        public string deptabbv { get; set; }
+        public List<d1MyReportDetail> data { get; set; }
     }
+
 
     //範例
     public object GetLeader(HttpContext context)
@@ -124,7 +220,7 @@ public class eForm101 : YZServiceHandler
         var Deptno = yz.GetString("DeptNo");
         var RespData = new RespData22();
 
-            //GetReportInformation =>改成DATATABLE
+        //GetReportInformation =>改成DATATABLE
 
         var dt = _frmSrv.GetDeptnoDataTable(Cocode,Deptno);
         return new RespData22
@@ -148,7 +244,7 @@ public class eForm101 : YZServiceHandler
         public string jobtype { get; set; }
         public string jobtypename { get; set; }
     }
-    
+
 
 
 

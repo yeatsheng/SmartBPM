@@ -66,7 +66,66 @@ public class FRM101Service
             return null;
         }
     }
-    public string GetReportInformation(string ym, string pCocode)
+    //public string GetReportInformation(string ym, string pCocode)
+    //{
+    //    string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+
+    //    string userID = "ap_admin";
+    //    string userPWD = "ap_admin";
+
+    //    // 先取得登入 cookies
+    //    var cookieContainer = SetHttpClientLogin(userID, userPWD);
+    //    if (cookieContainer == null)
+    //    {
+    //        return "登入失敗，無法取得 Cookie。";
+    //    }
+
+    //    // 準備 API 請求
+    //    var apiRequest = (HttpWebRequest)WebRequest.Create(apiUrl);
+    //    apiRequest.Method = "POST";
+    //    apiRequest.ContentType = "application/json";
+    //    apiRequest.CookieContainer = cookieContainer;
+
+    //    var payload = new
+    //    {
+    //        pCocode = pCocode,
+    //        ym = ym
+    //    };
+    //    string jsonPayload = new JavaScriptSerializer().Serialize(payload);
+    //    byte[] apiBytes = Encoding.UTF8.GetBytes(jsonPayload);
+
+    //    using (var requestStream = apiRequest.GetRequestStream())
+    //    {
+    //        requestStream.Write(apiBytes, 0, apiBytes.Length);
+    //    }
+
+    //    using (var response = (HttpWebResponse)apiRequest.GetResponse())
+    //    using (var reader = new StreamReader(response.GetResponseStream()))
+    //    {
+    //        string result = reader.ReadToEnd();
+
+    //        var obj = new JavaScriptSerializer().Deserialize<ReportResponse>(result);
+    //        if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
+    //        {
+    //            return obj.ResponseData[0].deptno;
+    //            return obj.ResponseData[0].deptabbv;
+    //            return obj.ResponseData[0].empno;
+    //            return obj.ResponseData[0].empnamec;
+    //            return obj.ResponseData[0].less_cnts;
+    //            return obj.ResponseData[0].lacklist;
+    //            return obj.ResponseData[0].report_type;
+
+
+    //        }
+    //        else
+    //        {
+    //            return "查無資料";
+    //        }
+    //    }
+    //}
+
+
+    public DataTable GetReportInformation(string ym, string pCocode)
     {
         string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
 
@@ -77,7 +136,7 @@ public class FRM101Service
         var cookieContainer = SetHttpClientLogin(userID, userPWD);
         if (cookieContainer == null)
         {
-            return "登入失敗，無法取得 Cookie。";
+            throw new Exception("登入失敗，無法取得 Cookie。");
         }
 
         // 準備 API 請求
@@ -105,24 +164,40 @@ public class FRM101Service
             string result = reader.ReadToEnd();
 
             var obj = new JavaScriptSerializer().Deserialize<ReportResponse>(result);
+
+            DataTable dt = new DataTable();
+            dt.Columns.Add("cocode");
+            dt.Columns.Add("ym");
+            dt.Columns.Add("deptno");
+            dt.Columns.Add("deptabbv");
+            dt.Columns.Add("empno");
+            dt.Columns.Add("empnamec");
+            dt.Columns.Add("less_cnts");
+            dt.Columns.Add("lacklist");
+            dt.Columns.Add("report_type");
+
             if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
             {
-                return obj.ResponseData[0].deptno;
-                return obj.ResponseData[0].deptabbv;
-                return obj.ResponseData[0].empno;
-                return obj.ResponseData[0].empnamec;
-                return obj.ResponseData[0].less_cnts;
-                return obj.ResponseData[0].lacklist;
-                return obj.ResponseData[0].report_type;
-                
+                foreach (var item in obj.ResponseData)
+                {
+                    var row = dt.NewRow();
+                    row["cocode"] = item.cocode;
+                    row["ym"] = item.ym;
+                    row["deptno"] = item.deptno;
+                    row["deptabbv"] = item.deptabbv;
+                    row["empno"] = item.empno;
+                    row["empnamec"] = item.empnamec;
+                    row["less_cnts"] = item.less_cnts;
+                    row["lacklist"] = item.lacklist;
+                    row["report_type"] = item.report_type;
+                    dt.Rows.Add(row);
+                }
+            }
 
-            }
-            else
-            {
-                return "查無資料";
-            }
+            return dt;
         }
     }
+
     // 回應格式物件
     public class ReportResponse
     {

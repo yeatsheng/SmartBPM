@@ -231,10 +231,10 @@ function tempRemitDept(e, row, val) {
 function excludeDeptChange() {
     debugger;
     /*var ym = $("#txtYm input").val();*/
-    var ym = "202501"
+    var ym = "202401"
     var LoginUserCocode = $("#hfLoginUserCocode").val();
 
-    if (ym == null || ym == "undefined") {
+    if (!ym) {
         return false;
     }
 
@@ -244,47 +244,44 @@ function excludeDeptChange() {
 
     var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
 
-    if (resultData1 && resultData1.success) {
-        document.getElementById('txtDeptNamec').value = resultData1.Deptabbv;
-        //var row = data[0]; // 你可以迴圈處理多筆
+    //if(resultData1 && resultData1.success) {
+    //    // 將資料塞入對應欄位
+    //    $("#txtDeptno input").val(resultData1.deptno);
+    //    $("#txtDeptNamec input").val(resultData1.deptabbv);
+    //    $("#txtEmpno input").val(resultData1.empno);
+    //    $("#txtEmpNamec input").val(resultData1.empnamec);
+    //    $("#txtLessCnts input").val(resultData1.less_cnts);
+    //    $("#txtLackList input").val(resultData1.lacklist);
+    //    $("#txtReport_Type input").val(resultData1.report_type);
+    //} else {
+    //    alert("取得資料失敗！");
+    //}
 
-        //$('#<%= txtDeptno.ClientID %>').val(row.deptno);
-        //$('#<%= txtDeptNamec.ClientID %>').val(row.deptabbv);
-        //$('#<%= txtEmpno.ClientID %>').val(row.empno);
-        //$('#<%= txtEmpNamec.ClientID %>').val(row.empnamec);
-        //$('#<%= txtLessCnts.ClientID %>').val(row.less_cnts);
-        //$('#<%= txtLackList.ClientID %>').val(row.lacklist);
-        //$('#<%= txtReport_Type.ClientID %>').val(row.report_type);
+    //多筆
+    if (resultData1 && resultData1.success && Array.isArray(resultData1.data)) {
+        var $tbody = $("#tableD1 tbody");
+        //$tbody.empty(); // 清空原本的內容
 
+        resultData1.data.forEach(function (item, index) {
+            var $tr = $("<tr>").addClass("bg-white").append(
+                $("<td>").html(index + 1), // 序號
+                $("<td>").append($("<input>").val(item.deptno).prop("disabled", true).addClass("form-control")),
+                $("<td>").append($("<input>").val(item.deptabbv).prop("disabled", true).addClass("form-control")),
+                $("<td>").append($("<input>").val(item.empno).prop("disabled", true).addClass("form-control")),
+                $("<td>").append($("<input>").val(item.empnamec).prop("disabled", true).addClass("form-control")),
+                $("<td>").append($("<input>").val(item.less_cnts).prop("disabled", true).addClass("form-control text-end")),
+                $("<td>").append($("<input>").val(item.lacklist).prop("disabled", true).addClass("form-control text-end")),
+                $("<td>").append($("<input>").val(item.report_type).prop("disabled", true).addClass("form-control text-end"))
+            );
 
+            $tbody.append($tr);
+        });
 
     } else {
         alert("取得資料失敗！");
     }
 
-
-    ////範例
-    //TOPCO.showLoading();
-    //$.ajax({
-    //    type: 'Get',
-    //    url: '../../Handlers/eForm101.ashx?method=GetLeader&CoCode=' + cocode + '&DeptNo=' + deptno,
-    //    success: function (result) {
-    //        var data = JSON.parse(result);
-    //        if (data.success != true) {
-    //            TOPCO.showLoading(false);
-    //            return;
-    //        }
-    //        $('#atcNewLeaderEmpno_xtxt_Value input').val(data.leader);
-    //        $('#atcNewLeaderEmpno_txt_Text').val(data.leadername);
-    //        TOPCO.showLoading(false);
-    //    },
-    //    error: function (jqXHR, textStatus, errorThrown) {
-    //        TOPCO.showLoading(false);
-    //        alert(queryFormError);
-    //    }
-    //});
-
-
+    
 }
 
 

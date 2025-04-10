@@ -80,7 +80,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220013"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220022"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -109,6 +109,7 @@
                             <div class="col-10 ContentA AlignL">
                                 <aspxform:XTextBox ID="txtYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <%=PageLangs.Get("EForm101_YYYYMM", "(格式YYYYMM)")%>
+                                <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform101_label_Add","查詢") %></button>
                                 </div>
 
 
@@ -124,55 +125,9 @@
                         </div>
                     </div>          
 
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm101_RemitDept", "單筆")%>
-                            </div>
-                        <div class="col-6 ContentB">
-                              <cc1:AutoComplete ID="atcRemitDept" runat="server" TextField="text" SearchField="empno,empnamec,deptno,deptabbv" ValueField="deptno" OnClientSelectedValueChanged="tempRemitDept"></cc1:AutoComplete>
-                       <div class="col-2 ContentA AlignL">
-                            <%=PageLangs.Get("EForm101_TempAmt", "金額")%>：
-                           </div>
-                            <aspxform:XTextBox id="txtTempAmt" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" ></aspxform:XTextBox>                             
-                            <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform101_label_Add","查詢") %></button>
-                        </div>
-
-                        <div class="col-2 Title bg-gray">
-                            <%=PageLangs.Get("EForm101_batch", "批次")%>
-                            </div>
-
-                        <div class="col-2 ContentB">
-
-                            </div>
-                        </div>
                     </br>
 
 
-
-                    <div class="col-6 TBContent">
-                        <table class="table table-bordered">
-                            <thead class="table-secondary">
-                            <tr>
-                                <th class="tg-0pky"></th>
-                                <th class="tg-0pky" style="width:40%;">員工編號</th>
-                                <th class="tg-0pky" style="width:40%;">員工姓名</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr class="bg-white">
-                                <td class="tg-0pky">1</td>
-                                <td class="tg-0pky">00000</td>
-                                <td class="tg-0pky">王小明</td>
-                            </tr>
-                            <tr class="bg-white">
-                                <td class="tg-0pky">2</td>
-                                <td class="tg-0pky">00000</td>
-                                <td class="tg-0pky">王小明</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    </br>
 
 <div >
     <table class="table table-bordered" id="tableD1" runat="server">
@@ -214,9 +169,9 @@
                 <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
                     <aspxform:XTextBox ID="txtReport_Type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False" TextAlign="Right"></aspxform:XTextBox>
                 </td>
-                <td class="text-start" style="background-color:white">
+<%--                <td class="text-start" style="background-color:white">
                     <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
-                </td>
+                </td>--%>
             </tr>
 
         </tbody>
