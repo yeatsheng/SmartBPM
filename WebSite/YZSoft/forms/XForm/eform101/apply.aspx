@@ -28,7 +28,7 @@
 
 
         #region BPM綁定主表資料欄位
-        txtYM.XDataBind = txtYM.GetBPMBindingString(masterTable);
+        txtYm.XDataBind = txtYm.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
 
 
@@ -41,13 +41,22 @@
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
-        txtDeptno.XDataBind = txtDeptno.GetBPMBindingString(d1Table);
-        txtDeptNamec.XDataBind = txtDeptNamec.GetBPMBindingString(d1Table);
-        txtEmpno.XDataBind = txtEmpno.GetBPMBindingString(d1Table);
-        txtEmpNamec.XDataBind = txtEmpNamec.GetBPMBindingString(d1Table);
-        txtLessCnts.XDataBind = txtLessCnts.GetBPMBindingString(d1Table);
-        txtLackList.XDataBind = txtLackList.GetBPMBindingString(d1Table);
-        txtReport_Type.XDataBind = txtReport_Type.GetBPMBindingString(d1Table);
+        lblDeptno.XDataBind = lblDeptno.GetBPMBindingString(d1Table);
+        lblDeptNamec.XDataBind = lblDeptNamec.GetBPMBindingString(d1Table);
+        lblEmpno.XDataBind = lblEmpno.GetBPMBindingString(d1Table);
+        lblEmpNamec.XDataBind = lblEmpNamec.GetBPMBindingString(d1Table);
+        lblLessCnts.XDataBind = lblLessCnts.GetBPMBindingString(d1Table);
+        lblLackList.XDataBind = lblLackList.GetBPMBindingString(d1Table);
+        lblReport_Type.XDataBind = lblReport_Type.GetBPMBindingString(d1Table);
+
+
+        //txtDeptno.XDataBind = txtDeptno.GetBPMBindingString(d1Table);
+        //txtDeptNamec.XDataBind = txtDeptNamec.GetBPMBindingString(d1Table);
+        //txtEmpno.XDataBind = txtEmpno.GetBPMBindingString(d1Table);
+        //txtEmpNamec.XDataBind = txtEmpNamec.GetBPMBindingString(d1Table);
+        //txtLessCnts.XDataBind = txtLessCnts.GetBPMBindingString(d1Table);
+        //txtLackList.XDataBind = txtLackList.GetBPMBindingString(d1Table);
+        //txtReport_Type.XDataBind = txtReport_Type.GetBPMBindingString(d1Table);
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -80,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220032"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220073"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -107,9 +116,9 @@
                                 <%=PageLangs.Get("EForm101_ym", "計薪年月")%>
                             </div>
                             <div class="col-10 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtYm" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <%=PageLangs.Get("EForm101_YYYYMM", "(格式YYYYMM)")%>
-                                <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform101_label_Add","查詢") %></button>
+                                <button type="button" class="btn btn-secondary" onclick="excludeDeptChangeTEST();"><%= PageLangs.Get("eform101_label_Add","查詢") %></button>
                                 </div>
 
 
@@ -127,56 +136,67 @@
 
                     </br>
 
-
-
-<div >
-    <table class="table table-bordered" id="tableD1" runat="server">
-        <thead class="table-secondary">
-            <tr>
-                <th class="tg-0pky table-warning" style="padding: 10px"><%= PageLangs.Get("eform101_DocSeq","序號") %></th>
+                    <table id="tableD1" runat="server" class="table table-bordered mt-4">
+                        <thead class="table-secondary">
+                            <tr>
+                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
+                
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpNo","員工工號") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","員工姓名") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
+<th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
+
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳日期") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Amt","日/週報") %></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="bg-white">
-                <td>
-                    <aspxform:XGridLineNo ID="xgdDocSeq" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' CssClass="w-50"></aspxform:XGridLineNo>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtDeptno" runat="server" CssClass="w-50" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtDeptNamec" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtEmpno" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white">
-                    <aspxform:XTextBox ID="txtEmpNamec" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
-                    <aspxform:XTextBox ID="txtLessCnts" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False" TextAlign="Right"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
-                    <aspxform:XTextBox ID="txtLackList" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False" TextAlign="Right"></aspxform:XTextBox>
-                </td>
-                <td class="tg-0pky table-light" style="background-color:white; text-align: right;">
-                    <aspxform:XTextBox ID="txtReport_Type" runat="server" BorderColor="#DCDCDC" BorderWidth="1" type="text" class="input-field" oninput="calculateTotal();" EnableViewState="True" Font-Underline="False" TextAlign="Right"></aspxform:XTextBox>
-                </td>
-<%--                <td class="text-start" style="background-color:white">
-                    <button class="btn btn-secondary" type="button" onclick="delD1Row(this);"><%=PageLangs.Get("Delete", "刪除") %></button>
-                </td>--%>
-            </tr>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="Tb-middle TBborder" style="display: none">
+                                    <div>
+                                        <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
+                                    </div>
+                                </td>
+                                <td class="TBborder col-1 align-middle">
+                                   
+                            
+                                      <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
+                                  
+                                </td>
+                                <td class="TBborder col-1 align-middle">
+                                   
+                                       <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
+                                   
+                                </td>
+                                <td class="TBborder col-1 align-middle">
+                                   
+                                    <aspxform:XLabel ID="lblEmpno" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                   
+                                </td>
+                                 <td class="TBborder col-1 align-middle">
+                                    
+                                          <aspxform:XLabel ID="lblEmpNamec" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                 </td>
+                                 <td class="TBborder col-1 align-middle">
+                                    
+                                          <aspxform:XLabel ID="lblLessCnts" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                 </td>
+                                <td class="TBborder col-6 align-middle">
+                                    
+                                          <aspxform:XLabel ID="lblLackList" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                 </td>
+                                <td class="TBborder col-1 align-middle">
+                                    
+                                          <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                 </td>
+                            </tr>
+                        </tbody>
+                    </table>
 
-        </tbody>
-    </table>
-</div>
+
+
+
 
 
 
@@ -215,28 +235,24 @@
         <uc3:loading id="ucLoading" runat="server"></uc3:loading>
         <script type="text/javascript">
 
-        setInterval(function () {
-            calculateTotal();
 
-        }, 1000);
 
 		TOPCO.FnBeforeDraft = function (data) {
 			//暫存前事件
-            calculateTotal();//總計
             return applyDoTransaction(data);
 		}
 
 		TOPCO.FnBeforeSubmit = function (data) {
 			//送件前事件
-            //calculateTotal();
             return applyDoTransaction(data);
 		}
 		
         TOPCO.FnsReady.push(function () {
+            //表單載入後事件
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
-            calculateTotal();
+
 		
-        TOPCO.lockRejectForm();
+
 
         });
         </script>
@@ -248,22 +264,20 @@
             //必填欄位
             validateMsg = {
 
-                txtYMValue: '<%= PageLangs.Get("eform101_YMValue","計薪年月必填") %>',
+                txtYMValue: '<%= PageLangs.Get("eform101_YMValue","計算年月必填") %>',
                 rblSalaryKindIdValue: '<%= PageLangs.Get("eform101_SalaryKindIdValue","類型必填") %>',
                 txtSalayrNameValue: '<%= PageLangs.Get("eform101_SalayrNameValue","名稱必填") %>',
 
                 txtYMERROR: '<%= PageLangs.Get("eform101_txtYMERROR","請輸入有效的YYYYMM格式") %>',
                 SalayrNameERROR: '<%= PageLangs.Get("eform101_SalayrNameERROR","不可包含特殊字元") %>',
 
-                txtRemitDeptNoValue: '<%= PageLangs.Get("eform101_RemitDeptNoValue","部門代碼必填") %>',
+                txtDeptNoValue: '<%= PageLangs.Get("eform101_RemitDeptNoValue","部門代碼必填") %>',
                 txtRemitDeptValue: '<%= PageLangs.Get("eform101_RemitDeptValue","部門名稱必填") %>',
                 txtRemitEmpNoValue: '<%= PageLangs.Get("eform101_RemitEmpNoValue","員工編號必填") %>',
                 txtRemitEmpNameValue: '<%= PageLangs.Get("eform101_RemitEmpNameValue","員工姓名必填") %>',
                 txtAmtValue: '<%= PageLangs.Get("eform101_AmtValueValue","金額必填") %>',
 
-                check1error: '<%= PageLangs.Get("eform101_check1error","excel姓名與系統姓名不一致") %>',
-                check2error: '<%= PageLangs.Get("eform101_check2error","excel部門名稱與系統部門名稱不一致") %>',
-                check3error: '<%= PageLangs.Get("eform101_check3error","請檢查登入公司別與明細中部門是否符合") %>',
+    
             };
         });
     </script>

@@ -81,67 +81,6 @@ public class eForm101 : YZServiceHandler
         public string EmpName { get; set; }
     }
 
-    //public object GetDetailVal(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var ym = yz.GetString("ym", "");
-    //    var pCocode = yz.GetString("pCocode", "");
-
-    //    try
-    //    {
-    //        // 呼叫 service 登入
-    //        _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
-
-    //        // 呼叫服務取得資料
-    //        var dt = _frmSrv.GetReportInformation(ym, pCocode);
-
-    //        if (dt.Rows.Count > 0)
-    //        {
-    //            return new d1MyReportDetail
-    //            {
-    //                success = true,
-    //                deptabbv = dt.Rows[0]["deptabbv"].ToString(),
-    //                deptno = dt.Rows[0]["deptno"].ToString(),
-    //                empno = dt.Rows[0]["empno"].ToString(),
-    //                empnamec = dt.Rows[0]["empnamec"].ToString(),
-    //                less_cnts = dt.Rows[0]["less_cnts"].ToString(),
-    //                lacklist = dt.Rows[0]["lacklist"].ToString(),
-    //                report_type = dt.Rows[0]["report_type"].ToString(),
-    //                //cocode = dt.Rows[0]["cocode"].ToString(),
-    //                //ym = dt.Rows[0]["ym"].ToString()
-    //            };
-    //        }
-    //        else
-    //        {
-    //            return new d1MyReportDetail
-    //            {
-    //                success = false,
-    //                deptabbv = "查無資料"
-    //            };
-    //        }
-
-
-
-    //        //string Deptabbv = _frmSrv.GetReportInformation(ym, pCocode);
-
-    //        //return new d1MyReportDetail
-    //        //{
-    //        //    success = true,
-    //        //    deptabbv = Deptabbv, //00253
-
-    //        //};
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        return new d1MyReportDetail
-    //        {
-    //            success = false,
-    //            deptabbv = "錯誤：" + ex.Message
-    //        };
-    //    }
-    //}
-
-
     public object GetDetailVal(HttpContext context)
     {
         var yz = new YZRequest(context);
