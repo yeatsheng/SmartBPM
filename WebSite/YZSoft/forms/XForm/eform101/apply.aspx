@@ -89,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220073"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220077"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -126,11 +126,10 @@
                     
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                            <span class="font-red">*</span>
                                 <%=PageLangs.Get("EForm101_SalayrName", "備註")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox id="txtRemark" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                         </div>
                     </div>          
 
@@ -145,8 +144,7 @@
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpNo","員工工號") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","員工姓名") %></th>
-<th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
-
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳日期") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Amt","日/週報") %></th>
                             </tr>
@@ -263,21 +261,8 @@
         $(document).ready(function () {
             //必填欄位
             validateMsg = {
-
                 txtYMValue: '<%= PageLangs.Get("eform101_YMValue","計算年月必填") %>',
-                rblSalaryKindIdValue: '<%= PageLangs.Get("eform101_SalaryKindIdValue","類型必填") %>',
-                txtSalayrNameValue: '<%= PageLangs.Get("eform101_SalayrNameValue","名稱必填") %>',
-
-                txtYMERROR: '<%= PageLangs.Get("eform101_txtYMERROR","請輸入有效的YYYYMM格式") %>',
-                SalayrNameERROR: '<%= PageLangs.Get("eform101_SalayrNameERROR","不可包含特殊字元") %>',
-
-                txtDeptNoValue: '<%= PageLangs.Get("eform101_RemitDeptNoValue","部門代碼必填") %>',
-                txtRemitDeptValue: '<%= PageLangs.Get("eform101_RemitDeptValue","部門名稱必填") %>',
-                txtRemitEmpNoValue: '<%= PageLangs.Get("eform101_RemitEmpNoValue","員工編號必填") %>',
-                txtRemitEmpNameValue: '<%= PageLangs.Get("eform101_RemitEmpNameValue","員工姓名必填") %>',
-                txtAmtValue: '<%= PageLangs.Get("eform101_AmtValueValue","金額必填") %>',
-
-    
+                txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
             };
         });
     </script>

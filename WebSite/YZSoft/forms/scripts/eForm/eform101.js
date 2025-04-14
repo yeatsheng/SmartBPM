@@ -1,5 +1,5 @@
 ﻿var formId = "FRM101";
-
+debugger;
 function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
@@ -77,65 +77,12 @@ function approveDoTransaction(data) {
     return true;
 }
 
-
-// 計算總和的函數
-function calculateTotal() {
-
-    var grid = agent.findGridFromTableName('', 'FRM101_D1');
-
-    // 使用 jQuery 獲取元素的值
-    var inputValue = $('#ext-element-50').val();
-    var inputValue2 = $('#ext-element-55').val();
-    // 現在，inputValue 包含該輸入框的值
-    console.log(inputValue);
-
-    var txtAmtValues = $('div[id="txtAmt"]').map(function () {
-        // 將值轉換為浮點數
-        return parseFloat($(this).find('.yz-xform-field-ele-input').val()) || 0;
-    }).get();
-
-    var totalAmt = txtAmtValues.reduce(function (acc, value) {
-        return acc + value;
-    }, 0);
-
-    // 更新總和欄位的值
-    $('#lblTotal').text(totalAmt);
-}
-
 function delD1Row(obj) {
 
     var grid = agent.findGridFromTableName('', 'FRM101_D1');//取得BPM明細物件
     var $btn = $(obj);//取得所按下的刪除按鈕物件
     var no = parseInt($btn.parent().parent().find('td').first().find('span').html());//取得XGridLineNo編號
     grid.deleteBlocks(no - 1, 1);//刪除該行資料列
-    calculateTotal()
-}
-
-function delD1RowONCE() {
-    debugger;
-    var grid = agent.findGridFromTableName('', 'FRM101_D1');
-    var element37 = document.getElementById('ext-element-37');
-    if (element37) {
-        // 使用 closest 方法找到最接近的包含 span 的父元素
-        var parentElement = element37.closest('tr');
-        if (element37) {
-            var value = element37.value;
-            if (value == "") {//空值表示起使畫面時的第一行
-                // 確認找到了包含 span 的父元素再取得 span 元素
-                if (parentElement) {
-                    var spanElement = parentElement.querySelector('span');
-                    // 確認找到了 span 元素再取得其值
-                    if (spanElement) {
-                        var no = spanElement.textContent;
-                        grid.deleteBlocks(no - 1, 1);//刪除該行資料列
-
-                    }
-                }
-            }
-        }
-
-        
-    }
 }
 
 function validation(data) {
@@ -143,21 +90,21 @@ function validation(data) {
     var msg = '';
     var frm101 = data['FormData']['FRM101'];
     var frm101d1row = data['FormData']['FRM101_D1'].length;
-    //if (frm101['YM'] == '') {
-    //    msg += (validateMsg['txtYMValue'] + '\n');
-    //    result = false;
-    //}
-    //else {
-    //    // 使用正則表達式檢查是否符合 YYYYMM 格式
-    //    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+    if (frm101['Ym'] == '') {
+        msg += (validateMsg['txtYMValue'] + '\n');
+        result = false;
+    }
+    else {
+        // 使用正則表達式檢查是否符合 YYYYMM 格式
+        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-    //    if (!regex.test(frm101['YM'])) {
-    //        //msg += ('請輸入有效的YYYYMM格式\n');
-    //        msg += (validateMsg['txtYMERROR'] + '\n');
-    //        result = false;
-    //    }
-    //    //return true;
-    //}
+        if (!regex.test(frm101['YM'])) {
+            //msg += ('請輸入有效的YYYYMM格式\n');
+            msg += (validateMsg['txtYMERROR'] + '\n');
+            result = false;
+        }
+        //return true;
+    }
    
 
    
@@ -195,28 +142,27 @@ function displayErrorMessages(msg) {
     alert(msg);
 }
 
-function tempRemitDept(e, row, val) {
-    debugger;
-    tempRemitDeptRow = row;
 
-
-    //1207新增下拉選項顯示字樣
-    var txtValueElement = document.getElementById("atcRemitDept_txt_Text");//顯示
-    if (txtValueElement) {
-        txtValueElement.value = row.EMPNAMEC + "-" + row.DEPTABBV;
-    }
-
-    //刪除明細空白
-
-
-}
 function excludeDeptChangeTEST() {
     debugger;
 
-    var ym = "202401";
-    var LoginUserCocode = $("#hfLoginUserCocode").val();
+    var ym = $("#txtYm input").val()?.trim();
+    var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
 
-    if (!ym) return false;
+    if (!ym) {
+        alert("請輸入年月 (YYYYMM)");
+        return false;
+    }
+
+    // 使用正則表達式檢查是否符合 YYYYMM 格式
+    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+    if (!regex.test(ym)) {
+        alert("請輸入有效的YYYYMM格式");
+        return false;
+    }
+
+
+
 
     var resultData = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
     if (resultData && resultData.success && Array.isArray(resultData.data)) {
@@ -238,18 +184,7 @@ function excludeDeptChangeTEST() {
     }
 
    
-    //if (resultData && resultData.success && Array.isArray(resultData.data)) {
-    //    var grid = agent.findGridFromTableName('', 'FRM101_D1');//取得BPM明細物件
-    //    grid.clearBlocks();
-    //    for (let i = 0; i < resultData.length; i++) {
-    //        grid.appendBlock(0);//增加一行明細
-    //        grid.Blocks[i].Eles[1].setValue(resultData[i]['deptno']);
-    //        grid.Blocks[i].Eles[2].setValue(resultData[i]['deptNamec']);
-    //        grid.Blocks[i].Eles[3].setValue(resultData[i]['empno']);
-
-    //    }
-    //}
-
+    
     else {
         alert("取得資料失敗！");
     }
@@ -471,34 +406,6 @@ function removeD1(obj) {
 function rblSalaryKindIdValueChange(val, e, target) {
     $(target).find('input').val($(target).parent().find(':checked').next('label:first').html());
     return true;
-}
-
-function ADDExcelChoose() {
-    debugger;
-
-    // 使用类名选择元素
-    var excelDataImportButtons = document.getElementsByClassName('yz-xform-field-excelimportbutton');
-
-    // 检查是否有匹配的元素
-    if (excelDataImportButtons.length > 0) {
-        // 假设您想要选择第一个匹配的元素
-        var excelDataImportButton = excelDataImportButtons[0];
-
-        // 调用 click 方法
-        //excelDataImportButton.click();
-
-        // 监听 ExcelDataImportButton 的 click 事件
-        excelDataImportButton.addEventListener('click', function () {
-            // 在 click 事件触发后执行额外的检查明细欄位的函数
-            //checkDetails();
-        });
-
-        // 调用 click 方法
-        excelDataImportButton.click();
-
-    } else {
-        alert("找不到 ExcelDataImportButton 物件");
-    }
 }
 
 
