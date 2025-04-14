@@ -48,8 +48,8 @@ public class FRM008Service
     public string GetAllUsersInStationF(Form008Data formData)
     {
         var bpChainId = "supers-6";
-        var applicantAdmRank = 9;
-        var regdays = 1;
+        var applicantAdmRank = GetAdmRank(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyEmpNo);
+        var regdays = GetDaysBetweenDate(formData.FRM008.regdates, formData.FRM008.regdatee);
         var isDelay = formData.FRM008.isdelayed == "Y";
         var isStaff = formData.FRM008.isstaff == "Y";
         var appendChairman = false;
@@ -227,16 +227,16 @@ public class FRM008Service
     /// </summary>
     /// <param name = "formData" ></ param >
     /// < returns ></ returns >
-    public string ReportToPreSigner(Form008Data formData)//ex005
+    public string ReportToPreSigner(Form008Data formData)
     {
         var reporttopresigner = "";
         var groupChairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
-        List<string> stationASigners = GetAllUsersInStationF(formData).Split(';').ToList(); //階層主管簽核人員資料
+        List<string> stationFSigners = formData.FRM008.DestinationUserF.Split(';').ToList(); //階層主管簽核人員資料
 
-        for (var i = 0; i < stationASigners.Count; i++)
+        for (var i = 0; i < stationFSigners.Count; i++)
         {
-            if (stationASigners[i].Equals(groupChairman) && !i.Equals(0))
-                reporttopresigner = stationASigners[i - 1];
+            if (stationFSigners[i].Equals(groupChairman) && !i.Equals(0))
+                reporttopresigner = stationFSigners[i - 1];
         }
         return reporttopresigner;
     }
@@ -479,5 +479,32 @@ public class FRM008Service
         }
 
         return table;
+    }
+    public int GetAdmRank(string cocode, string empno)
+    {
+        using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+        {
+            var sql = @"select adm_rank from dcd003$master where cocode = :cocode and empno = :empno";
+            var sqlParams = new
+            {
+                cocode = cocode,
+                empno = empno
+            };
+            var i = 9;
+            int.TryParse(Convert.ToString(ee.ExecuteScalar(sql, sqlParams)), out i);
+            return i;
+        }
+    }
+    public int GetDaysBetweenDate(string startDate, string endDate)
+    {
+        // 將字串轉換成DateTime物件
+        DateTime start = DateTime.ParseExact(startDate, "yyyy/MM/dd", null);
+        DateTime end = DateTime.ParseExact(endDate, "yyyy/MM/dd", null);
+
+        // 計算兩個日期之間的TimeSpan
+        TimeSpan difference = end.Date - start.Date;
+
+        // 總天數 = 間隔天數 + 1 (包含起訖日)
+        return Math.Abs((int)difference.TotalDays) + 1;
     }
 }
