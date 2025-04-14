@@ -65,7 +65,7 @@ public class eForm008 : YZServiceHandler
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
             //由人事歸檔
-            if (bpStation == "G2")
+            else if (bpStation == "G2")
             {
                 _frmSrv.UpdateAttendanceCard("PlanState_003", "OperatorResult_001", forminstid);
             }
@@ -126,7 +126,7 @@ public class eForm008 : YZServiceHandler
 
                 dtRegdates = dtRegdates.AddDays(1);
 
-            } while (dtRegdates < dtRegdatee);
+            } while (dtRegdates <= dtRegdatee);
         }
 
         return result;

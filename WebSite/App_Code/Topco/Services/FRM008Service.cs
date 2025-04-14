@@ -300,7 +300,7 @@ public class FRM008Service
             }
             dtRegdates = dtRegdates.AddDays(1);
         }
-        while (dtRegdates < dtRegdatee);
+        while (dtRegdates <= dtRegdatee);
 
         return formIDs;
     }
@@ -316,7 +316,7 @@ public class FRM008Service
             }
             dtRegdates = dtRegdates.AddDays(1);
         }
-        while (dtRegdates < dtRegdatee);
+        while (dtRegdates <= dtRegdatee);
 
         return false;
     }
@@ -361,7 +361,7 @@ public class FRM008Service
 
                 dtRegdates = dtRegdates.AddDays(1);
             }
-            while (dtRegdates < dtRegdatee);
+            while (dtRegdates <= dtRegdatee);
 
             if (string.IsNullOrEmpty(isSaleRank))
             {
