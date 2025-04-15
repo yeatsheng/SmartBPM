@@ -72,13 +72,17 @@ public class FRM131Service
                 {
                     //FormInstID = formData.APP_EFORM_COMMON.FormInstID,
                     //改教育訓練申請表130單號
-                    FormInstID = formData.FRM131.FormID,
+                    FormInstID = formData.FRM131.FormID,//存130單號
                     Cocode = formData.APP_EFORM_COMMON.Cocode,
                     doc_no3 = formData.APP_EFORM_COMMON.FormInstID,
                     doc_time3 = nowStr
                 };
-                var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
-                var CheckCnt = ee.Execute(checksql, checksqlParams);
+                //var checksql = string.Format(@"select 1 from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
+                var checksql = @"select count(*) from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID";
+                //int CheckCnt = ee.ExecuteScalar<int>(checksql, checksqlParams);
+                var resultObj = ee.ExecuteScalar(checksql, checksqlParams);
+                int CheckCnt = Convert.ToInt32(resultObj);
+                //var CheckCnt = ee.Execute(checksql, checksqlParams);
                 if (CheckCnt > 0)
                 {
                     checksql = string.Format(@"delete from TOPCO_EFORM.dbo.Edureport where cocode=@Cocode and doc_no=@FormInstID");
