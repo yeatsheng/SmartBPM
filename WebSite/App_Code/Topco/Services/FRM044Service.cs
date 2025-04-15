@@ -384,15 +384,145 @@ and ducode='O' and isactive='1'
         return _sharedSrv.GetFormHistoryList(cocode, empno, new List<string> { "042" });
     }
 
+    //public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
+    //{
+    //    var dt = new DataTable();
+    //    var dtFoodchn = new DataTable();
+    //    var dtLeaveFormInstID = new DataTable();
+
+    //    string foodchnList = string.Empty;
+    //    string foodchnList_QuitNot = string.Empty;
+    //    string excludeFormInstIDs1 = string.Empty;
+
+    //    // 若有指定表單類型，組合查詢條件
+    //    string extraBPMSQL = string.Empty;
+    //    string extraK2SQL = string.Empty;
+    //    string extraEFSQL = string.Empty;
+
+    //    if (assignForms != null && assignForms.Any())
+    //    {
+    //        string formatData = string.Join(",", assignForms.Select(x => string.Format("'{0}'", x)));
+    //        extraBPMSQL = " and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in (" + formatData + ")";
+    //        extraK2SQL = " and DocID in (" + formatData + ")";
+    //        extraEFSQL = " and 1 <> 1 ";
+    //    }
+
+    //    using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
+    //    using (var exeEngineEForm = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
+    //    {
+    //        // 查詢主管轄下所有人員（包含已離職）
+    //        string sql = @"
+    //        SELECT DISTINCT a.empno 
+    //        FROM groupfoodchn a, dcd003$master b
+    //        WHERE a.supervisor = :empno 
+    //        AND a.cocode = :cocode 
+    //        AND a.cocode = b.cocode 
+    //        AND a.empno = b.empno 
+    //        AND b.estatus <> '3'";
+    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+
+    //        foodchnList = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
+
+    //        // 查詢主管轄下所有在職人員
+    //        sql = @"
+    //        SELECT DISTINCT a.empno 
+    //        FROM groupfoodchn a, dcd003$master b
+    //        WHERE a.supervisor = :empno 
+    //        AND a.cocode = :cocode 
+    //        AND a.cocode = b.cocode 
+    //        AND a.empno = b.empno 
+    //        AND b.estatus <> '3' 
+    //        AND a.quitdate IS NULL";
+    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno, cocode });
+
+    //        foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
+
+    //        // 取得要排除的表單 ID
+    //        using (var exeEngineBPMDB = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
+    //        {
+    //            sql = @"
+    //            SELECT FRM044.leaveForminstid 
+    //            FROM TOPCO_BPM.dbo.FRM044 FRM044 
+    //            JOIN BPMDB.dbo.BPMInstTasks BPMInstTasks ON FRM044.TaskID = BPMInstTasks.TaskID 
+    //            JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON COMMON ON FRM044.TaskID = COMMON.TaskID 
+    //            WHERE BPMInstTasks.State <> 'Deleted'";
+    //            DataTable dtExcludedLeaveFormInstID = exeEngineBPMDB.ExecuteDataTable(sql);
+
+    //            excludeFormInstIDs1 = string.Join(",", dtExcludedLeaveFormInstID.AsEnumerable()
+    //                .Select(row => string.Format("'{0}'", row["leaveForminstid"])));
+    //        }
+
+    //        // 查詢歷史紀錄 SQL
+    //        sql = string.Format(@"
+    //        SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
+    //        FROM (
+    //            -- 留職停薪表單
+    //            SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, 
+    //                   leaveempname AS empnamec, folio, cocode, LeaveScript, AccountReserved, 
+    //                   LeavesReserved, SLeaveDate, ELeaveDate, HireDate, LeaveDClass, 
+    //                   LeaveDutyScript, LeaveDeptno, LeaveDeptName, LeaveDutyNo 
+    //            FROM TOPCO_EFORM.dbo.frm042 
+    //            WHERE cocode = @Cocode
+    //            AND (applyempno = @Empno OR applyempno IN ({0})) 
+    //            AND status = 'FILED' 
+    //            AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+    //            AND cocode + '_' + forminstid NOT IN ({2})
+
+    //            UNION 
+
+    //            -- 離職申請
+    //            SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, 
+    //                   applyempname AS empnamec, folio, cocode, QuitScript, Account_Reserved, 
+    //                   Leaves_Reserved, SstopDate, EstopDate, hiredate, Dclass, 
+    //                   Title AS LeaveDutyScript, ApplyDeptno AS LeaveDeptno, ApplyDeptName AS LeaveDeptName, NULL AS LeaveDutyNo 
+    //            FROM TOPCO_EFORM.dbo.frm026 
+    //            WHERE cocode = @Cocode
+    //            AND applyempno IN ({0}) 
+    //            AND quittype = '3' 
+    //            AND status = 'FILED' 
+    //            AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
+    //            AND cocode + '_' + forminstid NOT IN ({2})
+
+    //        ) t1 
+    //        LEFT JOIN (
+    //            SELECT ItemClient, eFormInstID, CoCode, eFormStatus, eFormAction, SUser 
+    //            FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+    //            WHERE eFormAction = 'START' AND eFormStatus = 'FILED'
+    //        ) hist 
+    //        ON hist.CoCode = t1.cocode 
+    //        AND hist.eFormInstID = t1.forminstid 
+    //        AND hist.SUser = t1.empno 
+    //        AND ISNULL(hist.SUser, '') = ISNULL(t1.empno, '')
+    //        ORDER BY t1.empno", foodchnList, foodchnList_QuitNot, excludeFormInstIDs1);
+
+    //        // 執行 SQL 並獲取資料
+    //        dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
+
+    //    }
+
+    //    // 合併查詢結果
+    //    if (dtLeaveFormInstID != null && dtLeaveFormInstID.Rows.Count > 0)
+    //    {
+    //        dt.Merge(dtLeaveFormInstID);
+    //    }
+
+    //    return dt;
+    //}
+
+
     public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
     {
         var dt = new DataTable();
         var dtFoodchn = new DataTable();
         var dtLeaveFormInstID = new DataTable();
+        DataTable dtExcludedLeaveFormInstID = new DataTable();
 
         string foodchnList = string.Empty;
         string foodchnList_QuitNot = string.Empty;
         string excludeFormInstIDs1 = string.Empty;
+
+        //string foodchnList = "";
+        //string excludeFormInstIDs1 = "";
 
         // 若有指定表單類型，組合查詢條件
         string extraBPMSQL = string.Empty;
@@ -446,54 +576,79 @@ and ducode='O' and isactive='1'
                 JOIN BPMDB.dbo.BPMInstTasks BPMInstTasks ON FRM044.TaskID = BPMInstTasks.TaskID 
                 JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON COMMON ON FRM044.TaskID = COMMON.TaskID 
                 WHERE BPMInstTasks.State <> 'Deleted'";
-                DataTable dtExcludedLeaveFormInstID = exeEngineBPMDB.ExecuteDataTable(sql);
+
+
+                dtExcludedLeaveFormInstID = exeEngineBPMDB.ExecuteDataTable(sql);
 
                 excludeFormInstIDs1 = string.Join(",", dtExcludedLeaveFormInstID.AsEnumerable()
                     .Select(row => string.Format("'{0}'", row["leaveForminstid"])));
             }
 
-            // 查詢歷史紀錄 SQL
-            sql = string.Format(@"
-            SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
-            FROM (
-                -- 留職停薪表單
-                SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, 
-                       leaveempname AS empnamec, folio, cocode, LeaveScript, AccountReserved, 
-                       LeavesReserved, SLeaveDate, ELeaveDate, HireDate, LeaveDClass, 
-                       LeaveDutyScript, LeaveDeptno, LeaveDeptName, LeaveDutyNo 
-                FROM TOPCO_EFORM.dbo.frm042 
-                WHERE cocode = @Cocode
-                AND (applyempno = @Empno OR applyempno IN ({0})) 
-                AND status = 'FILED' 
-                AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-                AND cocode + '_' + forminstid NOT IN ({2})
+            
+            // 組出 foodchnList（適用 IN 條件用）
+            if (dtFoodchn != null && dtFoodchn.Rows.Count > 0)
+            {
+                foodchnList = string.Join(",", dtFoodchn.AsEnumerable()
+                    .Select(row => "'" + row["empno"].ToString() + "'"));
+            }
+            else
+            {
+                foodchnList = "'99999'"; // 避免 IN () 錯誤，給不會命中的值
+            }
 
-                UNION 
+            // 組出排除的表單編號
+            if (dtExcludedLeaveFormInstID != null && dtExcludedLeaveFormInstID.Rows.Count > 0)
+            {
+                excludeFormInstIDs1 = string.Join(",", dtExcludedLeaveFormInstID.AsEnumerable()
+                    .Select(row => "'" + row["leaveForminstid"].ToString() + "'"));
+            }
+            else
+            {
+                excludeFormInstIDs1 = "'99999'";
+            }
 
-                -- 離職申請
-                SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, 
-                       applyempname AS empnamec, folio, cocode, QuitScript, Account_Reserved, 
-                       Leaves_Reserved, SstopDate, EstopDate, hiredate, Dclass, 
-                       Title AS LeaveDutyScript, ApplyDeptno AS LeaveDeptno, ApplyDeptName AS LeaveDeptName, NULL AS LeaveDutyNo 
-                FROM TOPCO_EFORM.dbo.frm026 
-                WHERE cocode = @Cocode
-                AND applyempno IN ({0}) 
-                AND quittype = '3' 
-                AND status = 'FILED' 
-                AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-                AND cocode + '_' + forminstid NOT IN ({2})
+            sql = @"
+    SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
+    FROM (
+        -- 留職停薪表單
+        SELECT cocode + '_' + forminstid AS selectvalue, forminstid, leaveempno AS empno, 
+               leaveempname AS empnamec, folio, cocode, LeaveScript, AccountReserved, 
+               LeavesReserved, SLeaveDate, ELeaveDate, HireDate, LeaveDClass, 
+               LeaveDutyScript, LeaveDeptno, LeaveDeptName, LeaveDutyNo 
+        FROM TOPCO_EFORM.dbo.frm042 
+        WHERE cocode = @Cocode
+        AND (applyempno = @Empno OR applyempno IN (" + foodchnList + @")) 
+        AND status = 'FILED' 
+        AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
+        AND cocode + '_' + forminstid NOT IN (" + excludeFormInstIDs1 + @")
 
-            ) t1 
-            LEFT JOIN (
-                SELECT ItemClient, eFormInstID, CoCode, eFormStatus, eFormAction, SUser 
-                FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-                WHERE eFormAction = 'START' AND eFormStatus = 'FILED'
-            ) hist 
-            ON hist.CoCode = t1.cocode 
-            AND hist.eFormInstID = t1.forminstid 
-            AND hist.SUser = t1.empno 
-            AND ISNULL(hist.SUser, '') = ISNULL(t1.empno, '')
-            ORDER BY t1.empno", foodchnList, foodchnList_QuitNot, excludeFormInstIDs1);
+        UNION 
+
+        -- 離職申請
+        SELECT cocode + '_' + forminstid AS selectvalue, forminstid, applyempno AS empno, 
+               applyempname AS empnamec, folio, cocode, QuitScript, Account_Reserved, 
+               Leaves_Reserved, SstopDate, EstopDate, hiredate, Dclass, 
+               Title AS LeaveDutyScript, ApplyDeptno AS LeaveDeptno, ApplyDeptName AS LeaveDeptName, NULL AS LeaveDutyNo 
+        FROM TOPCO_EFORM.dbo.frm026 
+        WHERE cocode = @Cocode
+        AND applyempno IN (" + foodchnList + @") 
+        AND quittype = '3' 
+        AND status = 'FILED' 
+        AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
+        AND cocode + '_' + forminstid NOT IN (" + excludeFormInstIDs1 + @")
+
+    ) t1 
+    LEFT JOIN (
+        SELECT ItemClient, eFormInstID, CoCode, eFormStatus, eFormAction, SUser 
+        FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
+        WHERE eFormAction = 'START' AND eFormStatus = 'FILED'
+    ) hist 
+    ON hist.CoCode = t1.cocode 
+    AND hist.eFormInstID = t1.forminstid 
+    AND hist.SUser = t1.empno 
+    AND ISNULL(hist.SUser, '') = ISNULL(t1.empno, '')
+    ORDER BY t1.empno";
+
 
             // 執行 SQL 並獲取資料
             dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql, new { Cocode = cocode, Empno = empno });
@@ -509,411 +664,11 @@ and ducode='O' and isactive='1'
         return dt;
     }
 
-
     public DataTable GetForm042Service(string empno, string cocode)
     {
         //return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042" });
         return GetForm042ServiceFormHistoryList(cocode, empno, new List<string> { "042", "026" });
     }
-
-
-
-    //public DataTable GetForm042ServiceFormHistoryList(string cocode, string empno, IEnumerable<string> assignForms = null)
-    //{
-    //    var dt = new DataTable();
-
-    //    var foodchnList = string.Empty;
-    //    var foodchnList_QuitNot = string.Empty;
-    //    DataTable dtFoodchn = new DataTable();
-    //    DataTable dtLeaveFormInstID = new DataTable();
-
-    //    var extraBPMSQL = string.Empty;
-    //    var extraK2SQL = string.Empty;
-    //    var extraEFSQL = string.Empty;
-    //    var excludeFormInstIDs1 = string.Empty;
-
-    //    if (assignForms != null && assignForms.Any())
-    //    {
-    //        var formatData = string.Join(",", assignForms.Select(x => string.Format("'{0}'", x)));
-    //        extraBPMSQL += " and ISNULL(e.docType,SUBSTRING(REPLACE(e.FormInstID,e.cocode+'.',''),1,3)) in (" + formatData + ")";
-    //        extraK2SQL += " and DocID in (" + formatData + ")";
-    //        extraEFSQL += " and 1 <> 1 ";
-    //    }
-
-    //    //using (var exeEngineBPMDB = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-    //    using (var exeEngine = _dbSrv.CreateExecutionEngine(ConnStringEnum.JPSConnString))
-    //    using (var exeEngineEForm = _dbSrv.CreateExecutionEngine(ConnStringEnum.EFORMDBConnString))
-    //    {
-    //        // 查詢發起主管下所有人員（不排除已離職）
-    //        var sql = @"
-    //            SELECT DISTINCT a.empno 
-    //            FROM groupfoodchn a, dcd003$master b
-    //            WHERE a.supervisor =:empno AND a.cocode =:cocode AND a.cocode = b.cocode AND a.empno = b.empno AND b.estatus <> '3'";
-    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { empno = empno, cocode = cocode });
-
-    //        foodchnList = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
-
-    //        // 查詢發起主管下所有在職人員
-    //        sql = @"
-    //            SELECT DISTINCT a.empno 
-    //            FROM groupfoodchn a, dcd003$master b
-    //            WHERE a.supervisor =:empno AND a.cocode =:cocode AND a.cocode = b.cocode AND a.empno = b.empno AND b.estatus <> '3' AND a.quitdate IS NULL";
-    //        dtFoodchn = exeEngine.ExecuteDataTable(sql, new { Empno = empno, Cocode = cocode });
-
-    //        foodchnList_QuitNot = string.Join(",", dtFoodchn.AsEnumerable().Select(row => string.Format("'{0}'", row["empno"])));
-
-
-    //        sql = string.Format(@"
-    //            SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
-    //FROM (
-    //    -- 原始查詢代碼
-    //	    SELECT 
-    //        cocode + '_' + forminstid AS selectvalue, 
-    //        forminstid, 
-    //        leaveempno AS empno, 
-    //        leaveempname AS empnamec, 
-    //        folio, 
-    //        cocode, 
-    //        LeaveScript, 
-    //        AccountReserved, 
-    //        LeavesReserved, 
-    //        SLeaveDate, 
-    //        ELeaveDate, 
-    //        HireDate, 
-    //        LeaveDClass, 
-    //        LeaveDutyScript, 
-    //        LeaveDeptno, 
-    //        LeaveDeptName, 
-    //        LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.frm042 
-    //    WHERE cocode = @Cocode
-    //      AND (applyempno = @Empno OR applyempno IN ({0})) 
-    //      AND status = 'FILED' 
-    //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-    //--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
-    //AND forminstid NOT IN ({2})
-
-
-    //    UNION 
-
-    //    SELECT 
-    //        cocode + '_' + forminstid AS selectvalue, 
-    //        forminstid, 
-    //        applyempno AS empno, 
-    //        applyempname AS empnamec, 
-    //        folio, 
-    //        cocode, 
-    //        QuitScript, 
-    //        Account_Reserved, 
-    //        Leaves_Reserved, 
-    //        SstopDate, 
-    //        EstopDate, 
-    //        hiredate, 
-    //        Dclass, 
-    //        Title AS LeaveDutyScript, 
-    //        NULL AS LeaveDeptno, 
-    //        NULL AS LeaveDeptName, 
-    //        NULL AS LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.frm026 
-    //    WHERE cocode = @Cocode
-    //      AND applyempno IN ({0}) 
-    //      AND quittype = '3' 
-    //      AND status = 'FILED' 
-    //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-    //      AND applyempno NOT IN ({0})
-    //--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
-
-    //    UNION 
-
-    //    SELECT 
-    //        a2.selectvalue, 
-    //        a2.forminstid, 
-    //        a2.empno, 
-    //        a2.empnamec, 
-    //        a2.folio, 
-    //        a2.cocode, 
-    //        NULL AS LeaveScript, 
-    //        NULL AS AccountReserved, 
-    //        NULL AS LeavesReserved, 
-    //        NULL AS SLeaveDate, 
-    //        NULL AS ELeaveDate, 
-    //        NULL AS HireDate, 
-    //        NULL AS LeaveDClass, 
-    //        NULL AS LeaveDutyScript, 
-    //        NULL AS LeaveDeptno, 
-    //        NULL AS LeaveDeptName, 
-    //        NULL AS LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.FRM044_R1 a1
-    //    INNER JOIN (
-    //        SELECT DISTINCT 
-    //            cocode + '_' + forminstid AS selectvalue, 
-    //            forminstid, 
-    //            applyempno AS empno, 
-    //            applyempname AS empnamec, 
-    //            folio, 
-    //            cocode,
-    //            QuitScript, 
-    //            Account_Reserved, 
-    //            Leaves_Reserved, 
-    //            SstopDate, 
-    //            EstopDate, 
-    //            hiredate, 
-    //            Dclass, 
-    //            Title AS LeaveDutyScript, 
-    //            NULL AS LeaveDeptno, 
-    //            NULL AS LeaveDeptName, 
-    //            NULL AS LeaveDutyNo 
-    //        FROM TOPCO_EFORM.dbo.frm026 
-    //        WHERE status = 'FILED'
-
-    //        UNION 
-
-    //        SELECT DISTINCT 
-    //            cocode + '_' + forminstid AS selectvalue, 
-    //            forminstid, 
-    //            applyempno AS empno, 
-    //            applyempname AS empnamec, 
-    //            folio, 
-    //            cocode,
-    //            LeaveScript, 
-    //            AccountReserved, 
-    //            LeavesReserved, 
-    //            SLeaveDate, 
-    //            ELeaveDate, 
-    //            HireDate, 
-    //            LeaveDClass, 
-    //            LeaveDutyScript, 
-    //            LeaveDeptno, 
-    //            LeaveDeptName, 
-    //            LeaveDutyNo 
-    //        FROM TOPCO_EFORM.dbo.frm042 
-    //        WHERE status = 'FILED'
-    //    ) a2 
-    //    ON a1.cocode = @Cocode 
-    //       AND a1.empno = @Empno 
-    //       AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
-    //       AND a1.assigncocode = a2.cocode 
-    //       AND a1.assignforminstid = a2.forminstid
-    //) t1 
-    //LEFT JOIN (
-    //    SELECT 
-    //        ItemClient, 
-    //        eFormInstID, 
-    //        CoCode, 
-    //        eFormStatus, 
-    //        eFormAction, 
-    //        SUser 
-    //    FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-    //    WHERE eFormAction = 'START' 
-    //      AND eFormStatus = 'FILED'
-    //) hist 
-    //ON hist.CoCode = t1.cocode 
-    //   AND hist.eFormInstID = t1.forminstid 
-    //   AND hist.SUser = t1.empno 
-    //ORDER BY t1.empno
-
-
-
-    //", foodchnList, foodchnList_QuitNot, excludeFormInstIDs1);
-
-    //        var sql2 = "";
-    //        DataTable dtExcludedLeaveFormInstID = new DataTable();
-    //        using (var exeEngineBPMDB = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMDBConnString))
-    //        {
-    //            var sqlExclude = @"
-    //    SELECT FRM044.leaveForminstid 
-    //    FROM TOPCO_BPM.dbo.FRM044 FRM044 
-    //    JOIN BPMDB.dbo.BPMInstTasks BPMInstTasks ON FRM044.TaskID = BPMInstTasks.TaskID 
-    //    JOIN TOPCO_BPM.dbo.APP_EFORM_COMMON COMMON ON FRM044.TaskID = COMMON.TaskID 
-    //    WHERE BPMInstTasks.State <> 'Deleted'";
-
-    //            dtExcludedLeaveFormInstID = exeEngineBPMDB.ExecuteDataTable(sqlExclude);
-    //        }
-
-    //        // 將查詢結果轉換為 SQL NOT IN 條件
-    //        string excludeFormInstIDs = string.Join(",", dtExcludedLeaveFormInstID.AsEnumerable()
-    //.Select(row => "'" + row["leaveForminstid"].ToString() + "'"));
-
-
-    //        if (!string.IsNullOrEmpty(excludeFormInstIDs))
-    //        {
-    //            //sql += " AND forminstid NOT IN (" + excludeFormInstIDs + ")";
-
-    //            excludeFormInstIDs1 = excludeFormInstIDs;
-
-
-
-    //            sql2 = string.Format(@"
-    //            SELECT t1.*, hist.ItemClient, hist.eFormStatus, hist.eFormAction 
-    //FROM (
-    //    -- 原始查詢代碼
-    //	    SELECT 
-    //        cocode + '_' + forminstid AS selectvalue, 
-    //        forminstid, 
-    //        leaveempno AS empno, 
-    //        leaveempname AS empnamec, 
-    //        folio, 
-    //        cocode, 
-    //        LeaveScript, 
-    //        AccountReserved, 
-    //        LeavesReserved, 
-    //        SLeaveDate, 
-    //        ELeaveDate, 
-    //        HireDate, 
-    //        LeaveDClass, 
-    //        LeaveDutyScript, 
-    //        LeaveDeptno, 
-    //        LeaveDeptName, 
-    //        LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.frm042 
-    //    WHERE cocode = @Cocode
-    //      AND (applyempno = @Empno OR applyempno IN ({0})) 
-    //      AND status = 'FILED' 
-    //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eLeaveDate, 112)
-    //--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
-    //AND LeaveFormInstID NOT IN ({2})
-
-
-
-    //    UNION 
-
-    //    SELECT 
-    //        cocode + '_' + forminstid AS selectvalue, 
-    //        forminstid, 
-    //        applyempno AS empno, 
-    //        applyempname AS empnamec, 
-    //        folio, 
-    //        cocode, 
-    //        QuitScript, 
-    //        Account_Reserved, 
-    //        Leaves_Reserved, 
-    //        SstopDate, 
-    //        EstopDate, 
-    //        hiredate, 
-    //        Dclass, 
-    //        Title AS LeaveDutyScript, 
-    //        NULL AS LeaveDeptno, 
-    //        NULL AS LeaveDeptName, 
-    //        NULL AS LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.frm026 
-    //    WHERE cocode = @Cocode
-    //      AND applyempno IN ({0}) 
-    //      AND quittype = '3' 
-    //      AND status = 'FILED' 
-    //      AND CONVERT(CHAR(8), GETDATE(), 112) <= CONVERT(CHAR(8), eStopDate, 112) 
-    //      AND applyempno NOT IN ({0})
-    //--AND forminstid NOT IN (SELECT LeaveFormInstID FROM TOPCO_BPM.dbo.FRM044)  -- 排除已存在的記錄
-
-    //    UNION 
-
-    //    SELECT 
-    //        a2.selectvalue, 
-    //        a2.forminstid, 
-    //        a2.empno, 
-    //        a2.empnamec, 
-    //        a2.folio, 
-    //        a2.cocode, 
-    //        NULL AS LeaveScript, 
-    //        NULL AS AccountReserved, 
-    //        NULL AS LeavesReserved, 
-    //        NULL AS SLeaveDate, 
-    //        NULL AS ELeaveDate, 
-    //        NULL AS HireDate, 
-    //        NULL AS LeaveDClass, 
-    //        NULL AS LeaveDutyScript, 
-    //        NULL AS LeaveDeptno, 
-    //        NULL AS LeaveDeptName, 
-    //        NULL AS LeaveDutyNo 
-    //    FROM TOPCO_EFORM.dbo.FRM044_R1 a1
-    //    INNER JOIN (
-    //        SELECT DISTINCT 
-    //            cocode + '_' + forminstid AS selectvalue, 
-    //            forminstid, 
-    //            applyempno AS empno, 
-    //            applyempname AS empnamec, 
-    //            folio, 
-    //            cocode,
-    //            QuitScript, 
-    //            Account_Reserved, 
-    //            Leaves_Reserved, 
-    //            SstopDate, 
-    //            EstopDate, 
-    //            hiredate, 
-    //            Dclass, 
-    //            Title AS LeaveDutyScript, 
-    //            NULL AS LeaveDeptno, 
-    //            NULL AS LeaveDeptName, 
-    //            NULL AS LeaveDutyNo 
-    //        FROM TOPCO_EFORM.dbo.frm026 
-    //        WHERE status = 'FILED'
-
-    //        UNION 
-
-    //        SELECT DISTINCT 
-    //            cocode + '_' + forminstid AS selectvalue, 
-    //            forminstid, 
-    //            applyempno AS empno, 
-    //            applyempname AS empnamec, 
-    //            folio, 
-    //            cocode,
-    //            LeaveScript, 
-    //            AccountReserved, 
-    //            LeavesReserved, 
-    //            SLeaveDate, 
-    //            ELeaveDate, 
-    //            HireDate, 
-    //            LeaveDClass, 
-    //            LeaveDutyScript, 
-    //            LeaveDeptno, 
-    //            LeaveDeptName, 
-    //            LeaveDutyNo 
-    //        FROM TOPCO_EFORM.dbo.frm042 
-    //        WHERE status = 'FILED'
-    //    ) a2 
-    //    ON a1.cocode = @Cocode 
-    //       AND a1.empno = @Empno 
-    //       AND (GETDATE() BETWEEN ISNULL(a1.startdatetime, GETDATE()) AND ISNULL(a1.stopdatetime, GETDATE()))
-    //       AND a1.assigncocode = a2.cocode 
-    //       AND a1.assignforminstid = a2.forminstid
-    //) t1 
-    //LEFT JOIN (
-    //    SELECT 
-    //        ItemClient, 
-    //        eFormInstID, 
-    //        CoCode, 
-    //        eFormStatus, 
-    //        eFormAction, 
-    //        SUser 
-    //    FROM TOPCO_EFORM.dbo.APP_EFORM_HISTORY
-    //    WHERE eFormAction = 'START' 
-    //      AND eFormStatus = 'FILED'
-    //) hist 
-    //ON hist.CoCode = t1.cocode 
-    //   AND hist.eFormInstID = t1.forminstid 
-    //   AND hist.SUser = t1.empno 
-    //ORDER BY t1.empno
-
-
-
-    //", foodchnList, foodchnList_QuitNot, excludeFormInstIDs);
-
-    //        }
-
-    //        dtLeaveFormInstID = exeEngineEForm.ExecuteDataTable(sql2, new { Cocode = cocode, Empno = empno });
-    //    }
-
-
-
-
-
-    //    // 合併查詢結果
-    //    if (dtLeaveFormInstID != null && dtLeaveFormInstID.Rows.Count > 0)
-    //    {
-    //        dt.Merge(dtLeaveFormInstID);
-    //    }
-
-    //    return dt;
-    //}
 
 
 
