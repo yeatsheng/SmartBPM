@@ -49,7 +49,7 @@
         lblLackList.XDataBind = lblLackList.GetBPMBindingString(d1Table);
         lblReport_Type.XDataBind = lblReport_Type.GetBPMBindingString(d1Table);
         hidYearM.XDataBind = hidYearM.GetBPMBindingString(d1Table);
-
+        hidCoAbbv.XDataBind = hidCoAbbv.GetBPMBindingString(d1Table);
         //txtDeptno.XDataBind = txtDeptno.GetBPMBindingString(d1Table);
         //txtDeptNamec.XDataBind = txtDeptNamec.GetBPMBindingString(d1Table);
         //txtEmpno.XDataBind = txtEmpno.GetBPMBindingString(d1Table);
@@ -89,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220082"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220083"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -188,6 +188,7 @@
                                     
                                      <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
                                     <aspxform:XTextBox ID="hidYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                    <aspxform:XTextBox ID="hidCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  </td>
                             </tr>
                         </tbody>

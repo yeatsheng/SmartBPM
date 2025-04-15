@@ -70,6 +70,7 @@
         lblLackList.XDataBind = lblLackList.GetBPMBindingString(d1Table);
         lblReport_Type.XDataBind = lblReport_Type.GetBPMBindingString(d1Table);
         lblYearM.XDataBind = lblYearM.GetBPMBindingString(d1Table);
+        lblCoAbbv.XDataBind = lblCoAbbv.GetBPMBindingString(d1Table);
         #endregion
 
 
@@ -155,6 +156,7 @@
         <thead class="table-secondary">
             <tr>
                 <th class="d-none" style="width: 100px;" id="thGno" runat="server" />
+                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_RemitDeptNo","公司別中文") %></th>
                 <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_RemitDeptNo","年月") %></th>
 
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
@@ -173,6 +175,9 @@
                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                     </div>
                 </td>
+                <td class="Tb-middle TBborder" style="display: none">
+                    <aspxform:XTextBox ID="lblCoAbbv" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    </td>
                 <td class="Tb-middle TBborder" style="display: none">
                     <aspxform:XTextBox ID="lblYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
                     </td>

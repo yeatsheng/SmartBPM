@@ -167,6 +167,8 @@ function excludeDeptChangeTEST() {
 
     var ym = $("#txtYm input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
+    var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
+
 
     if (!ym) {
         alert("請輸入年月 (YYYYMM)");
@@ -200,6 +202,8 @@ function excludeDeptChangeTEST() {
             grid.Blocks[i].Eles[6].setValue(item['lacklist']);
             grid.Blocks[i].Eles[7].setValue(item['report_type']);
             grid.Blocks[i].Eles[8].setValue(item['YearM']);
+            grid.Blocks[i].Eles[9].setValue(LoginUserCoAbbv);
+
         }
     }
 
