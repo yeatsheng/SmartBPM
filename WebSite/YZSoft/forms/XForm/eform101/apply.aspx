@@ -25,8 +25,8 @@
         uceFormHeader.FormName = formName;
         var cocode = LoginUser.CoCode;
         hfLoginUserCocode.Value = cocode;
-
-
+        var CoAbbv = LoginUser.CoAbbv;
+        hfLoginUserCoAbbv.Value = CoAbbv;
         #region BPM綁定主表資料欄位
         txtYm.XDataBind = txtYm.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
@@ -48,7 +48,7 @@
         lblLessCnts.XDataBind = lblLessCnts.GetBPMBindingString(d1Table);
         lblLackList.XDataBind = lblLackList.GetBPMBindingString(d1Table);
         lblReport_Type.XDataBind = lblReport_Type.GetBPMBindingString(d1Table);
-
+        hidYearM.XDataBind = hidYearM.GetBPMBindingString(d1Table);
 
         //txtDeptno.XDataBind = txtDeptno.GetBPMBindingString(d1Table);
         //txtDeptNamec.XDataBind = txtDeptNamec.GetBPMBindingString(d1Table);
@@ -89,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220077"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220082"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -186,7 +186,8 @@
                                  </td>
                                 <td class="TBborder col-1 align-middle">
                                     
-                                          <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                     <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                    <aspxform:XTextBox ID="hidYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
                                  </td>
                             </tr>
                         </tbody>
@@ -199,8 +200,7 @@
 
 
                     <div class="mt-4">
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server"></uc3:uceFormFileUpload>
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true"></uc3:uceFormFileUpload>
                         <uc3:ucUsereFormHistory ID="ucUsereFormHistory" runat="server"></uc3:ucUsereFormHistory>
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server"></uc3:ucFlowMetro>
                         <uc3:uceFormApply ID="uceFormApply" runat="server"></uc3:uceFormApply>
@@ -212,6 +212,7 @@
 
             <div>
                 <input type="hidden" id="hfLoginUserCocode" runat="server">
+                <input type="hidden" id="hfLoginUserCoAbbv" runat="server">
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
@@ -264,6 +265,15 @@
                 txtYMValue: '<%= PageLangs.Get("eform101_YMValue","計算年月必填") %>',
                 txtYMERROR: '<%= PageLangs.Get("eform218_txtYMERROR","請輸入有效的YYYYMM格式") %>',
             };
+
+            var today = new Date();
+            today.setMonth(today.getMonth() - 1); // 往前一個月
+            var year = today.getFullYear();
+            var month = today.getMonth() + 1; // JavaScript 月份是 0-11
+            if (month < 10) month = "0" + month;
+
+            var ym = year.toString() + month.toString();
+            $("#<%= txtYm.ClientID %> input").val(ym); // 套用到 XTextBox
         });
     </script>
 

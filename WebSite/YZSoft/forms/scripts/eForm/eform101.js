@@ -7,6 +7,9 @@ function applyDoTransaction(data) {
     if (!validation(data)) return false;
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    var CoAbbvVal = $("#hfLoginUserCoAbbv").val();
+    
+
 
     //var result = true; // 請確保在使用 result 前先進行定義
 
@@ -52,9 +55,8 @@ function applyDoTransaction(data) {
 
     
     //var totalValue = $('#lblTotal').text();
-    //TOPCO.setFormValue('FRM101', 'DestinationUserA', resultData.DestinationUserA);
-    //TOPCO.setFormValue('FRM101', 'DestinationUserB', resultData.DestinationUserB);
-    //TOPCO.setFormValue('FRM101', 'Total', totalValue);
+    TOPCO.setFormValue('FRM101', 'DestinationUserD', resultData.DestinationUserD);
+
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "日週報缺繳月統計表";
@@ -62,7 +64,7 @@ function applyDoTransaction(data) {
     var txtYm = frm101['Ym'];
     var txtSalayrName = "公司中文";//公司名稱
 
-    var titleFolio = title + "-" + txtYm + txtSalayrName;
+    var titleFolio = title + "-" + txtYm + " " + CoAbbvVal;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     return true;
@@ -72,7 +74,24 @@ function approveDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
 
-   // if (!validation(data)) return false;
+    if (!validation(data)) return false;
+    var msg = '';
+    var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
+    var CoAbbvVal = $("#hfLoginUserCoAbbv").val();
+
+
+    if (msg != '') {
+        alert(msg);
+        return false;
+    }
+
+    debugger;
+    var resultData = TOPCO.ajax('../../Handlers/eForm101.ashx?method=DoTransaction', data['FormData']);
+    var frm101 = data['FormData']['FRM101'];
+    var frm101_D1 = data['FormData']['FRM101_D1'];
+    TOPCO.setFormValue('FRM101', 'DestinationUserD', resultData.DestinationUserD);
+
+
 
     return true;
 }
@@ -98,7 +117,7 @@ function validation(data) {
         // 使用正則表達式檢查是否符合 YYYYMM 格式
         var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-        if (!regex.test(frm101['YM'])) {
+        if (!regex.test(frm101['Ym'])) {
             //msg += ('請輸入有效的YYYYMM格式\n');
             msg += (validateMsg['txtYMERROR'] + '\n');
             result = false;
@@ -168,18 +187,19 @@ function excludeDeptChangeTEST() {
     if (resultData && resultData.success && Array.isArray(resultData.data)) {
         var grid = agent.findGridFromTableName('', 'FRM101_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
-
+        debugger;
         for (let i = 0; i < resultData.data.length; i++) {
             let item = resultData.data[i]; // 每筆資料
             grid.appendBlock(0); // 增加一行明細
 
             grid.Blocks[i].Eles[1].setValue(item['deptno']);
-            grid.Blocks[i].Eles[2].setValue(item['deptabbv']); // 你原本是寫 deptNamec，實際應該是 deptabbv
+            grid.Blocks[i].Eles[2].setValue(item['deptabbv']);
             grid.Blocks[i].Eles[3].setValue(item['empno']);
             grid.Blocks[i].Eles[4].setValue(item['empnamec']);
             grid.Blocks[i].Eles[5].setValue(item['less_cnts']);
             grid.Blocks[i].Eles[6].setValue(item['lacklist']);
             grid.Blocks[i].Eles[7].setValue(item['report_type']);
+            grid.Blocks[i].Eles[8].setValue(item['YearM']);
         }
     }
 
@@ -189,6 +209,8 @@ function excludeDeptChangeTEST() {
         alert("取得資料失敗！");
     }
 }
+
+
 
 
 
@@ -202,32 +224,7 @@ function excludeDeptChange() {
 
     var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
 
-    //if (resultData1 && resultData1.success && Array.isArray(resultData1.data)) {
-    //    // 使用 BPM 套件 API 操作 Grid
-    //    var grid = agent.findGridFromTableName('', 'FRM101_D1');
-    //    //grid.appendBlock(0);
-    //    //everyDataRow = row;
-    //    if (!grid) {
-    //        alert("找不到對應的 Grid，請確認 Grid name 是否正確！");
-    //        return;
-    //    }
-
-    //    resultData1.data.forEach(function (item, index) {
-    //        var rowIndex = grid.appendBlock(0); // 加一列，回傳該列的 index
-    //        //$('#txtEmpno input').val('00123');
-
-    //        // 幫新欄位設定值
-    //        setXTextBoxValue("txtDeptno", rowIndex, item.deptno);
-    //        setXTextBoxValue("txtDeptNamec", rowIndex, item.deptabbv);
-    //        setXTextBoxValue("txtEmpno", rowIndex, item.empno);
-    //        setXTextBoxValue("txtEmpNamec", rowIndex, item.empnamec);
-    //        setXTextBoxValue("txtLessCnts", rowIndex, item.less_cnts);
-    //        setXTextBoxValue("txtLackList", rowIndex, item.lacklist);
-    //        setXTextBoxValue("txtReport_Type", rowIndex, item.report_type);
-
-
-    //    });
-    //}
+    
 
     if (resultData1 && resultData1.success && Array.isArray(resultData1.data)) {
         var $tbody = $("#tableD1Temp tbody");

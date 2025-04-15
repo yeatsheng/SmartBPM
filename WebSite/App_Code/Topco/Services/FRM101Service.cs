@@ -33,10 +33,24 @@ public class FRM101Service
 
         try
         {
+            string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso"; // 預設為 dev
+            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+
+            if (currentUrl.Contains("portal.topco-global.com/bpm"))
+            {
+                // 正式區
+                loginUrl = "https://login.topco-global.com/nidp/idff/sso";
+                userPWD = "smc2006$";
+            }
+            else if (currentUrl.Contains("portaluat.topco-global.com/bpm"))
+            {
+                // 驗證區
+                loginUrl = "https://loginuat.topco-global.com/nidp/idff/sso";
+            }
+
             ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
             ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
 
-            string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso";
             string postData = "option=credential"
                             + "&Ecom_User_ID=" + HttpUtility.UrlEncode(userID)
                             + "&Ecom_Password=" + HttpUtility.UrlEncode(userPWD);
@@ -56,7 +70,7 @@ public class FRM101Service
 
             using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
             {
-                // cookieContainer 現在已經包含登入後 cookies
+                // 登入後 cookies 已儲存至 cookieContainer
             }
 
             return cookieContainer;
@@ -66,6 +80,63 @@ public class FRM101Service
             return null;
         }
     }
+
+
+
+    //public CookieContainer SetHttpClientLogin(string userID, string userPWD)
+    //{
+    //    var cookieContainer = new CookieContainer();
+
+    //    try
+    //    {
+    //        ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+    //        ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+
+
+    //        // 判斷當前網址，選擇對應的 userPWD 
+    //        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+    //        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+    //        {
+    //            // 正式區網址
+
+    //        }
+    //        else
+    //        {
+    //            // 測試區網址
+
+    //        }
+
+    //        string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso";
+    //        string postData = "option=credential"
+    //                        + "&Ecom_User_ID=" + HttpUtility.UrlEncode(userID)
+    //                        + "&Ecom_Password=" + HttpUtility.UrlEncode(userPWD);
+
+    //        byte[] data = Encoding.UTF8.GetBytes(postData);
+
+    //        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(loginUrl);
+    //        request.Method = "POST";
+    //        request.ContentType = "application/x-www-form-urlencoded";
+    //        request.ContentLength = data.Length;
+    //        request.CookieContainer = cookieContainer;
+
+    //        using (Stream requestStream = request.GetRequestStream())
+    //        {
+    //            requestStream.Write(data, 0, data.Length);
+    //        }
+
+    //        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+    //        {
+    //            // cookieContainer 現在已經包含登入後 cookies
+    //        }
+
+    //        return cookieContainer;
+    //    }
+    //    catch
+    //    {
+    //        return null;
+    //    }
+    //}
+
 
     public DataTable GetReportInformation(string ym, string pCocode)
     {
@@ -118,11 +189,14 @@ public class FRM101Service
             dt.Columns.Add("lacklist");
             dt.Columns.Add("report_type");
 
+
             if (obj != null && obj.ResponseData != null && obj.ResponseData.Length > 0)
             {
                 foreach (var item in obj.ResponseData)
                 {
                     var row = dt.NewRow();
+
+
                     row["cocode"] = item.cocode;
                     row["ym"] = item.ym;
                     row["deptno"] = item.deptno;
@@ -135,6 +209,10 @@ public class FRM101Service
                     dt.Rows.Add(row);
                 }
             }
+
+            //return dt;
+            HttpContext.Current.Items["tableExport"] = dt;
+
 
             return dt;
         }
@@ -169,9 +247,9 @@ public class FRM101Service
     /// <param name="formData"></param>
     /// <param name="loginUser"></param>
     /// <returns></returns> 
-    public string GetAllUsersInStationA(Form101Data formData)
+    public string GetAllUsersInStationD(Form101Data formData)
     {
-        var bpChainId = "supers-6";
+        var bpChainId = "supers-4";
         var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
         return nextUsers;

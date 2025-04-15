@@ -27,22 +27,37 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
-        if (bpStation == "C" || bpStation == "FINISH" || bpStation == "")
+
+
+
+
+        //顯示[匯出excel]
+        btnExport.Visible = true;
+        btnExport.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
+        if (bpStation == "D")
         {
 
-            //僅薪資負責人C 或薪資主管FINISH 關卡或歸檔狀態顯示[匯出excel]
-            XExcelDataExportButton1.Visible = true;
-            XExcelDataExportButton1.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
+            ////顯示[匯出excel]
+            //btnExport.Visible = true;
+            //btnExport.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
         }
         else
         {
-            div1.Visible = false;
-            XExcelDataExportButton1.Visible = false;
-            //XExcelDataExportButton1.ToolTip = "檔案下載";
+
+            //btnExport.Visible = false;
+            //btnExport.ToolTip = "檔案下載";
+        }
+        if (bpStation.Equals("D"))
+        {
+            uceFormApply.HasUnderstand = true;
+
+            //if (bpStation.Equals("B"))
+            //    uceFormApply.HasRemind = true;
         }
 
+
         lblYm.XDataBind = lblYm.GetBPMBindingString(masterTable);
-        lblRemark.XDataBind = lblRemark.GetBPMBindingString(masterTable);
+        uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
 
 
         #region BPM綁定明細表資料欄位
@@ -54,9 +69,15 @@
         lblLessCnts.XDataBind = lblLessCnts.GetBPMBindingString(d1Table);
         lblLackList.XDataBind = lblLackList.GetBPMBindingString(d1Table);
         lblReport_Type.XDataBind = lblReport_Type.GetBPMBindingString(d1Table);
-
+        lblYearM.XDataBind = lblYearM.GetBPMBindingString(d1Table);
         #endregion
+
+
+
+
     }
+
+
 
 
 </script>
@@ -72,8 +93,10 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-<%--    <script src="../../scripts/eForm/eform101.js?20240327002"></script>--%>
+    <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="../../scripts/eForm/eform101.js?20240327002"></script>
     
 </head>
 <body id="table1">
@@ -96,38 +119,35 @@
                                 <aspxform:XLabel ID="lblYm" runat="server"></aspxform:XLabel>
                                 </div>
 
-                            <div class="col-2 Title bg-gray">
+                            <div class="col-2 Title bg-gray" >
                                 
                             </div>
-                            <div class="col-4 ContentA AlignL">
-                            
-                        </div>
+                            <div class="col-4 ContentB">
+                                <%--<aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM101_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM101_D1.RemitDept;C->BPMFORMDBConnString:FRM101_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM101_D1.RemitEmpName;E->BPMFORMDBConnString:FRM101_D1.Amt"></aspxform:XExcelDataExportButton>--%>
+<aspxform:XExcelDataExportButton ID="btnExport" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM101_D1.YearM;B->BPMFORMDBConnString:FRM101_D1.Deptno;C->BPMFORMDBConnString:FRM101_D1.DeptNamec;D->BPMFORMDBConnString:FRM101_D1.Empno;E->BPMFORMDBConnString:FRM101_D1.EmpNamec;F->BPMFORMDBConnString:FRM101_D1.LessCnts;G->BPMFORMDBConnString:FRM101_D1.LackList;H->BPMFORMDBConnString:FRM101_D1.Report_Type"></aspxform:XExcelDataExportButton>
+                        
+<%--<aspxform:XExcelDataExportButton ID="btnExport"
+    runat="server"
+    Text="匯出"
+    ExportTableID="tableExport"
+    DataMap="A->ym; B->deptno; C->deptabbv; D->empno; E->empnamec; F->less_cnts; G->lacklist; H->report_type" />--%>
+
+
+
+
+                            </div>
                         </div>     
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                                 <%=PageLangs.Get("EForm101_SalayrName", "備註")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox id="lblRemark" runat="server"></aspxform:XTextBox>
+                            <uc3:ucHtmlText ID="uctRemark" runat="server" />
+
+                        <%--    <aspxform:XTextBox id="lblRemark" runat="server"></aspxform:XTextBox>--%>
                         </div>
                     </div>       
 
-                    <div class="row TBborder" >
-                        <div class="col-2 Title bg-gray">
-                           
-                            </div>
-                        <div class="col-4 ContentB">
-                              
-                        </div>
-
-                        <div class="col-2 Title bg-gray" id="div1" runat="server">
-                            <%=PageLangs.Get("EForm101_batch", "批次")%>
-                            </div>
-
-<div class="col-4 ContentB">
-        <aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM101_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM101_D1.RemitDept;C->BPMFORMDBConnString:FRM101_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM101_D1.RemitEmpName;E->BPMFORMDBConnString:FRM101_D1.Amt"></aspxform:XExcelDataExportButton>
-</div>
-                        </div>
                     </br>
 
    <div >
@@ -135,6 +155,7 @@
         <thead class="table-secondary">
             <tr>
                 <th class="d-none" style="width: 100px;" id="thGno" runat="server" />
+                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_RemitDeptNo","年月") %></th>
 
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
@@ -146,27 +167,52 @@
             </tr>
         </thead>
         <tbody>
-            <tr>         
-                
+            <tr>
                 <td class="Tb-middle TBborder" style="display: none">
                     <div>
                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                     </div>
                 </td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblDeptno" runat="server" /></td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblDeptNamec" runat="server" /></td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblEmpno" runat="server" /></td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblEmpNamec" runat="server" /></td>
-            
-                 <td class="TBborder col-2 align-middle">
-                        <aspxform:XLabel ID="lblLessCnts" runat="server"></aspxform:XLabel>
-                  </td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblLackList" runat="server" /></td>
-                <td class="tg-0pky"><uc3:ucHtmlText ID="lblReport_Type" runat="server" /></td>
+                <td class="Tb-middle TBborder" style="display: none">
+                    <aspxform:XTextBox ID="lblYearM" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                    </td>
 
+                <td class="TBborder col-1 align-middle">
+                                   
+                            
+                        <aspxform:XLabel ID="lblDeptno" runat="server"></aspxform:XLabel>
+                                  
+                </td>
+                <td class="TBborder col-1 align-middle">
+                                   
+                        <aspxform:XLabel ID="lblDeptNamec" runat="server"></aspxform:XLabel>
+                                   
+                </td>
+                <td class="TBborder col-1 align-middle">
+                                   
+                    <aspxform:XLabel ID="lblEmpno" name="ProductPrice" runat="server"></aspxform:XLabel>
+                                   
+                </td>
+                    <td class="TBborder col-1 align-middle">
+                                    
+                            <aspxform:XLabel ID="lblEmpNamec" name="ProductPrice" runat="server"></aspxform:XLabel>
+                    </td>
+                    <td class="TBborder col-1 align-middle">
+                                    
+                            <aspxform:XLabel ID="lblLessCnts" name="ProductPrice" runat="server"></aspxform:XLabel>
+                    </td>
+                <td class="TBborder col-6 align-middle">
+                                    
+                            <aspxform:XLabel ID="lblLackList" name="ProductPrice" runat="server"></aspxform:XLabel>
+                    </td>
+                <td class="TBborder col-1 align-middle">
+                                    
+                            <aspxform:XLabel ID="lblReport_Type" name="ProductPrice" runat="server"></aspxform:XLabel>
+                    
+                    </td>
             </tr>
-            
-        </tbody>
+                        </tbody>
+
     </table>
 
 
@@ -174,36 +220,11 @@
 
                     <div >
                         </div>
-
-                   
-
-                    <div class="not007">
-                        <h2 class="SubTitle" style="color:#831E16"><%=PageLangs.Get("EForm101_caption", "注意事項：")%>
-                        </h2>
-                        <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm101_caption_1", "1、選擇津貼/代扣款, 金額只需輸入正數, 代扣會自動轉換為扣項。")%>
-                        </p>
-                        <p class="ListText font-red" style="color:#831E16">
-                            <%=PageLangs.Get("EForm101_caption_2", "2、本表單簽核節點：預設為申請人及其上一層主管，最後由計薪人員歸檔。若需其他長官簽核請務必加選會簽人員。")%>
-                        </p>
-                            </div>
-
-                    <!-- <div class="not007">
-                        <p style="text-align: left">                         
-                            <a href="url2" runat="server" id="downloadXLS">點此下載Excel匯入範例</a>
-                        </p>
-                    </div> -->
-                    
-
-                    <h2 class="SubTitle"><%=PageLangs.Get("EForm101_Remark", "備註")%></h2>
-                      <aspxform:XTextBox ID="txtRemark" runat="server" Rows="5" CssClass="w-100" TextMode="MultiLine" BorderColor="#DCDCDC" BorderWidth="1" Enabled="false"></aspxform:XTextBox>
-
-
+                                      
                     
                     <div class="mt-4">
                         <!-- 各表單內容 -->
-                        <uc3:ucSelectCoSign ID="ucSelectCoSign" runat="server" ReadOnly="true"></uc3:ucSelectCoSign>
-                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" ReadOnly="true" />
+                        <uc3:uceFormFileUpload ID="uceFormFileUpload" runat="server" IsShowUploader="true" ReadOnly="true" />
                         <uc3:uceSignHistory ID="uceSignHistory" runat="server" />
                         <uc3:uceFormComment ID="uceFormComment" runat="server" />
                         <uc3:ucFlowMetro ID="ucFlowMetro" runat="server" />

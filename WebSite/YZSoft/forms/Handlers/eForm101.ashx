@@ -51,16 +51,13 @@ public class eForm101 : YZServiceHandler
         return new RespData
         {
             success = true,
-            DestinationUserA = _frmSrv.GetAllUsersInStationA(formData),
-            DestinationUserB = _frmSrv.GetAllUsersInStationB(formData),
+            DestinationUserD = _frmSrv.GetAllUsersInStationD(formData),
         };
     }
     class RespData
     {
         public bool success { get; set; }
-        public string DestinationUserA { get; set; }
-        public string DestinationUserB { get; set; }
-
+        public string DestinationUserD { get; set; }
     }
 
     public object GetEmpName(HttpContext context)
@@ -81,6 +78,9 @@ public class eForm101 : YZServiceHandler
         public string EmpName { get; set; }
     }
 
+
+
+
     public object GetDetailVal(HttpContext context)
     {
         var yz = new YZRequest(context);
@@ -91,6 +91,9 @@ public class eForm101 : YZServiceHandler
         {
             _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
             var dt = _frmSrv.GetReportInformation(ym, pCocode);
+                // 關鍵：把 DataTable 存到 HttpContext 給匯出按鈕使用
+            //HttpContext.Current.Items["tableExport"] = dt;
+
 
             if (dt.Rows.Count > 0)
             {
@@ -100,6 +103,7 @@ public class eForm101 : YZServiceHandler
                 {
                     detailList.Add(new d1MyReportDetail
                     {
+        
                         deptabbv = row["deptabbv"].ToString(),
                         deptno = row["deptno"].ToString(),
                         empno = row["empno"].ToString(),
@@ -107,8 +111,10 @@ public class eForm101 : YZServiceHandler
                         less_cnts = row["less_cnts"].ToString(),
                         lacklist = row["lacklist"].ToString(),
                         report_type = row["report_type"].ToString(),
+                        YearM = row["ym"].ToString(),
                     });
                 }
+                //HttpContext.Current.Items["tableExport"] = dt;
 
                 return new d1MyReportDetailResult
                 {
@@ -136,6 +142,7 @@ public class eForm101 : YZServiceHandler
     }
     public class d1MyReportDetail
     {
+
         public string deptabbv { get; set; }
         public string deptno { get; set; }
         public string empno { get; set; }
@@ -143,6 +150,8 @@ public class eForm101 : YZServiceHandler
         public string less_cnts { get; set; }
         public string lacklist { get; set; }
         public string report_type { get; set; }
+            public string YearM { get; set; }
+            
     }
     class d1MyReportDetailResult
     {
