@@ -104,7 +104,7 @@
         //}
 
         //公司階層主管C中集團董事長的前一個簽核者關卡，顯示上呈按鈕
-        if (bpStation.Equals("C") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
+        if (FormSetting.IsShowReportTo && bpStation.Equals("C") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
@@ -178,7 +178,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250408003"></script>
+    <script src="../../scripts/eForm/eform002.js?20250416001"></script>
 
     <style>
         .TypeStyle { 

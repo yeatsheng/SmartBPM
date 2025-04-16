@@ -472,12 +472,20 @@ public class FRM002Service
             {
                 userList.Add(Chairman);
             }
-            // 處理 groupChairman：先移除，最後再加回
-            if (!string.IsNullOrEmpty(groupChairman))
+            //// 處理 groupChairman：先移除，最後再加回
+            //if (!string.IsNullOrEmpty(groupChairman))
+            //{
+            //    userList.RemoveAll(u => u == groupChairman); // 移除所有重複的集團董事長
+            //    userList.Add(groupChairman); // 加到最後
+            //}
+
+            // 如果 userList 原本有 groupChairman，就把它移到最後
+            if (!string.IsNullOrEmpty(groupChairman) && userList.Contains(groupChairman))
             {
-                userList.RemoveAll(u => u == groupChairman); // 移除所有重複的集團董事長
+                userList.RemoveAll(u => u == groupChairman); // 移除所有出現的 groupChairman
                 userList.Add(groupChairman); // 加到最後
             }
+
             // 重組 nextUsers
             nextUsers = string.Join(";", userList);
 

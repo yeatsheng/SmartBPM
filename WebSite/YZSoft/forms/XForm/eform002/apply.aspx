@@ -154,7 +154,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250408001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250416001"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -555,7 +555,9 @@
                 NoApplySubsidyValue: "<%= PageLangs.Get("eform002_NoApplySubsidy","申請補助金額為必填！") %>",
                 NoLearningGoalsValue: "<%= PageLangs.Get("eform002_NoLearningGoals","受訓之學習目的為必填！") %>",
                 alerttODAYValue: '<%= PageLangs.Get("EForm002_alerttODAYValue","所選日期必須在今天之後！") %>',
-
+                AttachFilesValue: '<%= PageLangs.Get("EForm002_AttachFilesValueValue","「提醒：請上傳課程大綱(word, pdf皆可)」") %>',
+                confirm9: '<%= PageLangs.Get("EForm002_confirm9","「提醒：單項課程最高認列6學分，如欲申報系列課程請選擇系列課程，並上傳上課大綱。」") %>',
+                confirm10: '<%= PageLangs.Get("EForm002_confirm10","「您的申請金額加上累計補助金額，已超過當年度可用總金額；若有補助額度上問題請通知人資承辦.」") %>',
             };
 
 

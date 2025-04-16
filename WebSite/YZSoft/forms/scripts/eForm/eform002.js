@@ -117,7 +117,7 @@ function applyDoTransaction(data) {
     TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    /*TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);*/
     TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
 
     
@@ -133,6 +133,7 @@ function applyDoTransaction(data) {
             if ((accumulatedSubsidy + applySubsidy) > yearSubsidy) {
                 //是否至人事階層主管(H)關卡IsToHRAdmin(全符合寫入true)
                 TOPCO.setFormValue('FRM002', 'IsToHRAdmin', "true");
+                TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
             }
         }
 
@@ -259,7 +260,7 @@ function approveDoTransaction(data, action) {//簽核加上
 
 
 function validation(data) {
-
+    debugger;
     var msg = '';
     var result = true;
     var frm002 = data['FormData']['FRM002'];
@@ -267,6 +268,39 @@ function validation(data) {
         msg += (validateMsg['NoApplySubsidyValue'] + '\n');
         result = false;
     } 
+
+    var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
+    var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
+    // 計算數量
+    var attachmentCount = attachmentItems.length;
+    if (attachmentCount < 1) {//附件數量
+        msg += (validateMsg['AttachFilesValue'] + '\n');
+        result = false;
+    }
+    //「課程類別」選擇"系列課程" 且 總時數超過18HR：Confirm「提醒：單項課程最高認列6學分，如欲申報系列課程請選擇系列課程，並上傳上課大綱。」
+    if (frm002['ClassCategory'] == "M" && frm002['ClassTime'] > 18) {
+        if (confirm(validateMsg['confirm9'])) {
+
+        } else {
+
+            result = false;
+        }
+    }
+
+
+    //4. 「申請補助金額」+「累計補助金額」超過(不含)：提示「您的申請金額加上累計補助金額，已超過當年度可用總金額；若有補助額度上問題請通知人資承辦.」，允許送單
+    if (frm002['ApplySubsidy'] + frm002['AccumulatedSubsidy'] > frm002['YearSubsidy']) {
+        if (confirm(validateMsg['confirm10'])) {
+
+        } else {
+
+            result = false;
+        }
+
+    }
+
+
+
 
 
     if ($("#hfDataTid").val() != "" && $("#hfDataTid").val() != undefined) { //退件
@@ -344,6 +378,8 @@ function validation(data) {
                 return false;
             }
         }
+
+        
         
     }
 
