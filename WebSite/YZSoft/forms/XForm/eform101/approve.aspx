@@ -22,7 +22,7 @@
         var masterTable = "FRM101";
         var d1Table = "FRM101_D1";
         var srv = new FRM101Service(_dbSrv);
-        var formName = PageLangs.Get("EFormName_101", "日週報缺繳月統計表");
+        var formName = PageLangs.Get("EFormName1_101", "日週報缺繳月統計表");
         Title = formName;
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();

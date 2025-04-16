@@ -141,7 +141,7 @@ public class FRM101Service
     public DataTable GetReportInformation(string ym, string pCocode)
     {
         string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
-
+        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
         string userID = "ap_admin";
         string userPWD = "ap_admin";
 
@@ -150,6 +150,17 @@ public class FRM101Service
         if (cookieContainer == null)
         {
             throw new Exception("登入失敗，無法取得 Cookie。");
+        }
+
+        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+        {
+            // 正式區
+            apiUrl = "https://portal.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+        }
+        else if (currentUrl.Contains("portaluat.topco-global.com/bpm"))
+        {
+            // 驗證區
+            apiUrl = "https://portaluat.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
         }
 
         // 準備 API 請求

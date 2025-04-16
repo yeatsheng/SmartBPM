@@ -20,7 +20,7 @@
         var masterTable = "FRM101";
         var d1Table = "FRM101_D1";
         var srv = new FRM101Service(_dbSrv);
-        var formName = PageLangs.Get("EFormName_101", "日週報缺繳月統計表");
+        var formName = PageLangs.Get("EFormName1_101", "日週報缺繳月統計表");
         Title = formName;
         uceFormHeader.FormName = formName;
         var cocode = LoginUser.CoCode;
@@ -89,7 +89,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform101.js?20251220083"></script>
+    <script src="../../scripts/eForm/eform101.js?20251220090"></script>
     <style>
     /*#XExcelDataImportButton2 {
         display: none;
@@ -149,8 +149,8 @@
                 <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Report_Type","日/週報") %></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
+                        <tbody >
+                            <tr >
                                 <td class="Tb-middle TBborder" style="display: none">
                                     <div>
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>

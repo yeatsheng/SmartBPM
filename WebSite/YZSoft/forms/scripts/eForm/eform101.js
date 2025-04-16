@@ -165,6 +165,7 @@ function displayErrorMessages(msg) {
 function excludeDeptChangeTEST() {
     debugger;
 
+
     var ym = $("#txtYm input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
@@ -205,6 +206,9 @@ function excludeDeptChangeTEST() {
             grid.Blocks[i].Eles[9].setValue(LoginUserCoAbbv);
 
         }
+
+        //$('#Detail1D1').show();
+
     }
 
    
