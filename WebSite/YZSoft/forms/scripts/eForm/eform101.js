@@ -8,40 +8,7 @@ function applyDoTransaction(data) {
     var msg = '';
     var cocodeVal = data['FormData']['APP_EFORM_COMMON']['Cocode'];
     var CoAbbvVal = $("#hfLoginUserCoAbbv").val();
-    
-
-
-    //var result = true; // 請確保在使用 result 前先進行定義
-
-    //var frm101_D1 = data['FormData']['FRM101_D1'];
-    //for (var i = 0; i < frm101_D1.length; i++) {
-    //    var remitEmpName = frm101_D1[i]['RemitEmpName'];
-    //    var remitEmpNo = frm101_D1[i]['RemitEmpNo'];
-    //    var resultData = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetEmpName&newcocode=' + remitEmpNo + '&cocode=' + cocodeVal);
-    //    var empName = resultData.EmpName;
-
-    //    if (remitEmpName !== empName) {
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check1error'] + '\n');
-    //        result = false;
-    //    }
-
-    //    var remitDeptNo = frm101_D1[i]['RemitDeptNo'];
-    //    var remitDept = frm101_D1[i]['RemitDept'];
-    //    var resultData1 = TOPCO.ajax('../../Handlers/eForm101.ashx?method=GetDeptName&newcocode=' + remitDeptNo + '&cocode=' + cocodeVal);
-    //    var deptName = resultData1.DeptName;
-    //    if (deptName == "") {//新增檢查登入公司別與匯入d1明細的部門是否符合
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check3error'] + '\n');
-    //        result = false;
-    //    }
-    //    else if (remitDept !== deptName) {
-    //        msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['check2error'] + '\n');
-    //        result = false;
-    //    }
-    //    else {
-
-    //    }
-    //}
-    
+        
 
     if (msg != '') {
         alert(msg);

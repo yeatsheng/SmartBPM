@@ -81,63 +81,6 @@ public class FRM101Service
         }
     }
 
-
-
-    //public CookieContainer SetHttpClientLogin(string userID, string userPWD)
-    //{
-    //    var cookieContainer = new CookieContainer();
-
-    //    try
-    //    {
-    //        ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
-    //        ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-
-
-    //        // 判斷當前網址，選擇對應的 userPWD 
-    //        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
-    //        if (currentUrl.Contains("portal.topco-global.com/bpm"))
-    //        {
-    //            // 正式區網址
-
-    //        }
-    //        else
-    //        {
-    //            // 測試區網址
-
-    //        }
-
-    //        string loginUrl = "https://logindev.topco-global.com/nidp/idff/sso";
-    //        string postData = "option=credential"
-    //                        + "&Ecom_User_ID=" + HttpUtility.UrlEncode(userID)
-    //                        + "&Ecom_Password=" + HttpUtility.UrlEncode(userPWD);
-
-    //        byte[] data = Encoding.UTF8.GetBytes(postData);
-
-    //        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(loginUrl);
-    //        request.Method = "POST";
-    //        request.ContentType = "application/x-www-form-urlencoded";
-    //        request.ContentLength = data.Length;
-    //        request.CookieContainer = cookieContainer;
-
-    //        using (Stream requestStream = request.GetRequestStream())
-    //        {
-    //            requestStream.Write(data, 0, data.Length);
-    //        }
-
-    //        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-    //        {
-    //            // cookieContainer 現在已經包含登入後 cookies
-    //        }
-
-    //        return cookieContainer;
-    //    }
-    //    catch
-    //    {
-    //        return null;
-    //    }
-    //}
-
-
     public DataTable GetReportInformation(string ym, string pCocode)
     {
         string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
