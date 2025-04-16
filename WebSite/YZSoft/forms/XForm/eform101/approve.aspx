@@ -140,7 +140,7 @@
                         </div>     
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
-                                <%=PageLangs.Get("EForm101_SalayrName", "備註")%>
+                                <%=PageLangs.Get("EForm101_Remark", "備註")%>
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctRemark" runat="server" />
@@ -156,16 +156,16 @@
         <thead class="table-secondary">
             <tr>
                 <th class="d-none" style="width: 100px;" id="thGno" runat="server" />
-                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_RemitDeptNo","公司別中文") %></th>
-                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_RemitDeptNo","年月") %></th>
+                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_Cocoabbv","公司別中文") %></th>
+                <th class="tg-0pky table-warning" style="display: none"><%= PageLangs.Get("eform101_yearMM","年月") %></th>
 
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDeptNo","部門編號") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitDept","部門名稱") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpNo","員工工號") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","員工姓名") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳篇數") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_RemitEmpName","缺繳日期") %></th>
-                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Amt","日/週報") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_DeptNo","部門編號") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Dept","部門名稱") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_EmpNo","員工工號") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_EmpName","員工姓名") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_LessCnts","缺繳篇數") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_LackList","缺繳日期") %></th>
+                <th class="tg-0pky table-warning" ><%= PageLangs.Get("eform101_Report_Type","日/週報") %></th>
             </tr>
         </thead>
         <tbody>
