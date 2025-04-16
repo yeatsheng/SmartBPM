@@ -110,7 +110,8 @@
     /// 資料繫結
     /// </summary>
     private void Bind(FRM002Service srv) {
-        txtYearSubsidy.Text = srv.GetYearSubsidy(LoginUser.CoCode,LoginUser.Dclass);
+        string treaClass = LoginUser.Dclass.PadLeft(2, '0');
+        txtYearSubsidy.Text = srv.GetYearSubsidy(LoginUser.CoCode, treaClass);
         txtYearSubsidy.DataBind();
         txtTemp1.Text = txtYearSubsidy.Text;
         txtYearSubsidy.Visible = false;
