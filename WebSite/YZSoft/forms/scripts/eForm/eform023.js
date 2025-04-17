@@ -1221,7 +1221,6 @@ function checkDuplicateSeal() {
 
             }
         }
-
         //最後看欄位有沒有塞值，如果是空div隱藏
         var oldAsnoEx = $('#lblOldAsno_Ex .yz-xform-field-label').text().trim();
         if (oldAsnoEx == "" && ddlApplyScriptValue == "0") {
