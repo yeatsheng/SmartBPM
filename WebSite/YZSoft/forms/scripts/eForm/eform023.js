@@ -1216,15 +1216,19 @@ function checkDuplicateSeal() {
                     document.getElementById("lblOldKeepUser_Ex").innerHTML = "";
                     document.getElementById("lblOldErpEmpno_Ex").innerHTML = "";
 
-
+                    $("#DuplicateSeal_div").hide(); //欄位都是空所以DIV隱藏
                 }
 
             }
         }
 
+        //最後看欄位有沒有塞值，如果是空div隱藏
+        var oldAsnoEx = $('#lblOldAsno_Ex .yz-xform-field-label').text().trim();
+        if (oldAsnoEx == "" && ddlApplyScriptValue == "0") {
+            $("#DuplicateSeal_div").hide(); //欄位都是空所以DIV隱藏
+        }
 
     }
-
 
     if (ddlApplyScriptValue == "0") {
         //只要申請原因不是重製、註銷申請就要隱藏舊印DIV一併讓下拉選項設置為空
@@ -1387,6 +1391,9 @@ function OldSealUsageValueChange(val, e, target) {//舊印章處理方式
                         document.getElementById("lblOldMemo_Ex").innerHTML = "";
                         document.getElementById("lblOldKeepUser_Ex").innerHTML = "";
                         document.getElementById("lblOldErpEmpno_Ex").innerHTML = "";
+                        
+                        
+
                     }
 
                 }
