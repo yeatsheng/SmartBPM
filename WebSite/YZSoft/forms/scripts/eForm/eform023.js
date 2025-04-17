@@ -484,6 +484,11 @@ function hidApplyScriptValueChange(val, e, target) {//申請原因approve
         $("#lblRedOldErpEmpno_Ex .yz-xform-field-label").text(lblOldErpEmpno_ExVal);
         updateDuplicateInformationlbl(lblApplySealName, lblApplyScriptName); //取得重複印鑑資訊lbl紅字
 
+        //(申請原因=原始申請)最後看欄位有沒有塞值，如果是空div隱藏
+        var oldAsnoEx = $("#lblOldAsno_Ex").text().trim();
+        if (oldAsnoEx == "") {
+            $("#DuplicateSeal_div").hide();
+        }
     }
     else {
         $("#OldKeeper_div").show();
@@ -1221,7 +1226,7 @@ function checkDuplicateSeal() {
 
             }
         }
-        //最後看欄位有沒有塞值，如果是空div隱藏
+        //(申請原因=原始申請)最後看欄位有沒有塞值，如果是空div隱藏
         var oldAsnoEx = $('#lblOldAsno_Ex .yz-xform-field-label').text().trim();
         if (oldAsnoEx == "" && ddlApplyScriptValue == "0") {
             $("#DuplicateSeal_div").hide(); //欄位都是空所以DIV隱藏
