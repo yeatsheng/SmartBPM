@@ -120,10 +120,10 @@ abs057 = row["ABS057"].ToString().Trim(),
 abs058 = row["ABS058"].ToString().Trim(),
 abs059 = row["ABS059"].ToString().Trim(),
 abs061 = row["ABS061"].ToString().Trim(),
-abs098 = row["ABS098"].ToString().Trim()
-
-
-
+abs098 = row["ABS098"].ToString().Trim(),
+abs03 = row["ABS03"].ToString().Trim(),
+abs04 = row["ABS04"].ToString().Trim(),
+abs19 = row["ABS19"].ToString().Trim()
 
 
 

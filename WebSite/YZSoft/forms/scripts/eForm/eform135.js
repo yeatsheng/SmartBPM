@@ -162,15 +162,6 @@ function excludeDeptChange() {
             let item = resultValue.data[i];
             grid.appendBlock(0);
 
-            //grid.Blocks[i].Eles[1].setValue(item.deptabbv);
-            //grid.Blocks[i].Eles[2].setValue(item.empno);
-            //grid.Blocks[i].Eles[3].setValue(item.empnamec);
-            //grid.Blocks[i].Eles[4].setValue(item.abs01);
-            //grid.Blocks[i].Eles[5].setValue(item.abs02);
-            //grid.Blocks[i].Eles[6].setValue(item.abs18);
-            //grid.Blocks[i].Eles[7].setValue(item.abs040);
-
-
             grid.Blocks[i].Eles[1].setValue(item.deptabbv);
             grid.Blocks[i].Eles[2].setValue(item.empno);
             grid.Blocks[i].Eles[3].setValue(item.empnamec);
@@ -188,7 +179,9 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[15].setValue(item.abs061); // 疫苗接種假
             grid.Blocks[i].Eles[16].setValue(item.abs098); // 特別請假(無薪)
 
-
+            grid.Blocks[i].Eles[17].setValue(item.abs03);
+            grid.Blocks[i].Eles[18].setValue(item.abs04);
+            grid.Blocks[i].Eles[19].setValue(item.abs19);
 
         }
 
@@ -204,13 +197,44 @@ function excludeDeptChange() {
     }
 
 
-
-
-
-    
 }
 
+function showColumnGroup(group) {
+    debugger;
+    const allGroups = ['col-basic', 'col-leave', 'col-grid3', 'col-grid4','col-grid5'];
 
+    // 隱藏所有群組
+    allGroups.forEach(g => {
+        document.querySelectorAll('#tableD1 .' + g).forEach(el => {
+            el.style.display = 'none';
+        });
+    });
+
+    // 顯示指定群組
+    document.querySelectorAll('#tableD1 .' + group).forEach(el => {
+        el.style.display = '';
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 點擊 tab 時切換欄位
+    document.querySelectorAll('.nav-link').forEach(tab => {
+        tab.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // 切換 active 樣式
+            document.querySelectorAll('.nav-link').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            // 切換顯示的欄位群組
+            const target = this.dataset.target;
+            showColumnGroup(target);
+        });
+    });
+
+    // 預設載入時顯示基本資料
+    showColumnGroup('col-basic');
+});
 
 
 function setXTextBoxValue(ctrlId, rowIndex, value) {

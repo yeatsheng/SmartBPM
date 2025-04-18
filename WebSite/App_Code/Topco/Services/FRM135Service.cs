@@ -95,43 +95,6 @@ public class FRM135Service
         return dt;
     }
 
-    //public DataTable GetServiceResult(string url, out string status, out string errorMsg)
-    //{
-    //    status = "OK";
-    //    errorMsg = "";
-    //    DataTable dt = new DataTable();
-
-    //    try
-    //    {
-    //        // 呼叫 WebService，回傳 XML 結果
-    //        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-    //        request.Method = "GET";
-
-    //        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-    //        using (StreamReader reader = new StreamReader(response.GetResponseStream()))
-    //        {
-    //            string resultXml = reader.ReadToEnd();
-
-    //            // 將 XML 轉成 DataSet
-    //            DataSet ds = new DataSet();
-    //            using (StringReader sr = new StringReader(resultXml))
-    //            {
-    //                ds.ReadXml(sr);
-    //            }
-
-    //            if (ds != null && ds.Tables.Count > 0)
-    //                dt = ds.Tables[0]; // NewDataSet
-    //        }
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        status = "Error";
-    //        errorMsg = ex.Message;
-    //    }
-
-    //    return dt;
-    //}
-
 
     public DataTable GetEmployType(string cocode, string year, string month)
     {
