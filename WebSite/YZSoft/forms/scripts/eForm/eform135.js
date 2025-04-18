@@ -182,6 +182,21 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[17].setValue(item.abs03);
             grid.Blocks[i].Eles[18].setValue(item.abs04);
             grid.Blocks[i].Eles[19].setValue(item.abs19);
+            grid.Blocks[i].Eles[20].setValue(item.abs041);
+
+
+            grid.Blocks[i].Eles[21].setValue(item.abs08);
+            grid.Blocks[i].Eles[22].setValue(item.abs024);
+            grid.Blocks[i].Eles[23].setValue(item.abs11);
+            grid.Blocks[i].Eles[24].setValue(item.abs09);   // 婚假時數
+            grid.Blocks[i].Eles[25].setValue(item.abs10);   // 一般產假時數
+            grid.Blocks[i].Eles[26].setValue(item.abs033);  // 產假(流產)時數
+            grid.Blocks[i].Eles[27].setValue(item.abs029);  // 陪產假時數
+            grid.Blocks[i].Eles[28].setValue(item.abs12);   // 公假時數
+            grid.Blocks[i].Eles[29].setValue(item.abs032);  // 公傷病假時數
+            grid.Blocks[i].Eles[30].setValue(item.abs026);  // 謀職假時數
+            grid.Blocks[i].Eles[31].setValue(item.abs049);  // 產檢假時數
+
 
         }
 

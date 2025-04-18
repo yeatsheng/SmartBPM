@@ -48,21 +48,22 @@
         lblABS02.XDataBind = lblABS02.GetBPMBindingString(d1Table);
         lblABS18.XDataBind = lblABS18.GetBPMBindingString(d1Table);
         lblABS040.XDataBind = lblABS040.GetBPMBindingString(d1Table);
-
-
-lblABS028.XDataBind = lblABS028.GetBPMBindingString(d1Table);
-lblABS048.XDataBind = lblABS048.GetBPMBindingString(d1Table);
-lblMaternityWithoutSalary.XDataBind = lblMaternityWithoutSalary.GetBPMBindingString(d1Table);
-lblABS07.XDataBind = lblABS07.GetBPMBindingString(d1Table);
-lblABS057.XDataBind = lblABS057.GetBPMBindingString(d1Table);
-lblABS058.XDataBind = lblABS058.GetBPMBindingString(d1Table);
-lblABS059.XDataBind = lblABS059.GetBPMBindingString(d1Table);
-lblABS061.XDataBind = lblABS061.GetBPMBindingString(d1Table);
-lblABS098.XDataBind = lblABS098.GetBPMBindingString(d1Table);
+        lblABS028.XDataBind = lblABS028.GetBPMBindingString(d1Table);
+        lblABS048.XDataBind = lblABS048.GetBPMBindingString(d1Table);
+        lblMaternityWithoutSalary.XDataBind = lblMaternityWithoutSalary.GetBPMBindingString(d1Table);
+        lblABS07.XDataBind = lblABS07.GetBPMBindingString(d1Table);
+        lblABS057.XDataBind = lblABS057.GetBPMBindingString(d1Table);
+        lblABS058.XDataBind = lblABS058.GetBPMBindingString(d1Table);
+        lblABS059.XDataBind = lblABS059.GetBPMBindingString(d1Table);
+        lblABS061.XDataBind = lblABS061.GetBPMBindingString(d1Table);
+        lblABS098.XDataBind = lblABS098.GetBPMBindingString(d1Table);
 
 lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
-        lblABS04.XDataBind = lblABS04.GetBPMBindingString(d1Table);
-        lblABS19.XDataBind = lblABS19.GetBPMBindingString(d1Table);
+lblABS04.XDataBind = lblABS04.GetBPMBindingString(d1Table);
+lblABS19.XDataBind = lblABS19.GetBPMBindingString(d1Table);
+lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
+
+
         #endregion
 
         //hidSalaryKind.HiddenExpress = string.Format("javascript('rblSalaryKindIdValueChange',{0})", rblSalaryKindId.XDataBind);
@@ -95,7 +96,7 @@ lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416015"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416018"></script>
 
 
 
@@ -171,12 +172,23 @@ lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
 <th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS061","疫苗接種假時數") %></th>
 <th class="tg-0pky table-warning col-basic"><%= PageLangs.Get("eform135_ABS098","特別請假(無薪)") %></th>
 
-            <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假時數") %></th>
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS03","一般病假時數") %></th>
         <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS04","生理假時數") %></th>
-                  <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假時數") %></th>          
-                            
-                            
-                            
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS19","半薪產假時數") %></th>          
+        <th class="tg-0pky table-warning col-leave"><%= PageLangs.Get("eform135_ABS041","半薪產假(流產)時數") %></th>
+                           
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS08","特休時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS024","加班補休時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS11","喪假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS09","婚假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS10","一般產假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS033","產假(流產)時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS029","陪產假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS12","公假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS032","公傷病假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假時數") %></th>
+<th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假時數") %></th>
+                     
                             </tr>
 
                         </thead>
@@ -246,7 +258,43 @@ lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
 <td class="TBborder col-1 align-middle col-leave">
     <aspxform:XLabel ID="lblABS19" runat="server" />
 </td>
+<td class="TBborder col-1 align-middle col-leave">
+    <aspxform:XLabel ID="lblABS041" runat="server" />
+</td>
 
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS08" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS024" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS11" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS09" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS10" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS033" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS029" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS12" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS032" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS026" runat="server" />
+                    </td>
+                    <td class="TBborder col-1 align-middle col-grid3">
+                        <aspxform:XLabel ID="lblABS049" runat="server" />
+                    </td>
                             </tr>
                         </tbody>
                     </table>

@@ -100,34 +100,107 @@ public class eForm135 : YZServiceHandler
                 deptabbv = row["DEPTABBV"].ToString().Trim(),
                 empno = row["EMPNO"].ToString().Trim(),
                 empnamec = row["EMPNAMEC"].ToString().Trim(),
-                abs01 = row["ABS01"].ToString().Trim(),
-                abs02 = row["ABS02"].ToString().Trim(),
-                abs18 = row["ABS18"].ToString().Trim(),
-                abs040 = row["ABS040"].ToString().Trim(),
 
+                // 非 ABS 開頭：保留原本 Trim()
+                abs01 = ToDecimal(row["ABS01"]).ToString("0.00"),               
+                abs02 = ToDecimal(row["ABS02"]).ToString("0.00"),
+                abs18 = ToDecimal(row["ABS18"]).ToString("0.00"),
+                abs040 = ToDecimal(row["ABS040"]).ToString("0.00"),
 
-abs028 = row["ABS028"].ToString().Trim(),
-abs048 = row["ABS048"].ToString().Trim(),
-// MaternityWithoutSalary 是合計：abs042 + abs043 + abs034 + abs035
-maternityWithoutSalary = (
-    ToDecimal(row["ABS042"]) +
-    ToDecimal(row["ABS043"]) +
-    ToDecimal(row["ABS034"]) +
-    ToDecimal(row["ABS035"])
-).ToString("0.##"),
-abs07 = row["ABS07"].ToString().Trim(),
-abs057 = row["ABS057"].ToString().Trim(),
-abs058 = row["ABS058"].ToString().Trim(),
-abs059 = row["ABS059"].ToString().Trim(),
-abs061 = row["ABS061"].ToString().Trim(),
-abs098 = row["ABS098"].ToString().Trim(),
-abs03 = row["ABS03"].ToString().Trim(),
-abs04 = row["ABS04"].ToString().Trim(),
-abs19 = row["ABS19"].ToString().Trim()
+                // ABS 開頭：轉為 Decimal 再 ToString("0.00")
+                abs028 = ToDecimal(row["ABS028"]).ToString("0.00"),
+                abs048 = ToDecimal(row["ABS048"]).ToString("0.00"),
 
+                // 特殊計算欄位
+                maternityWithoutSalary = (
+                    ToDecimal(row["ABS042"]) +
+                    ToDecimal(row["ABS043"]) +
+                    ToDecimal(row["ABS034"]) +
+                    ToDecimal(row["ABS035"])
+                ).ToString("0.00"),
 
+                // 其餘 ABS 開頭照改
+                abs07 = ToDecimal(row["ABS07"]).ToString("0.00"),
+                abs057 = ToDecimal(row["ABS057"]).ToString("0.00"),
+                abs058 = ToDecimal(row["ABS058"]).ToString("0.00"),
+                abs059 = ToDecimal(row["ABS059"]).ToString("0.00"),
+                abs061 = ToDecimal(row["ABS061"]).ToString("0.00"),
+                abs098 = ToDecimal(row["ABS098"]).ToString("0.00"),
+                abs03 = ToDecimal(row["ABS03"]).ToString("0.00"),
+                abs04 = ToDecimal(row["ABS04"]).ToString("0.00"),
+                abs19 = ToDecimal(row["ABS19"]).ToString("0.00"),
+                abs041 = ToDecimal(row["ABS041"]).ToString("0.00"),
 
+                // 特殊合計欄位
+                abs08 = (
+                    ToDecimal(row["ABS11"]) +
+                    ToDecimal(row["ABS037"]) +
+                    ToDecimal(row["ABS038"]) +
+                    ToDecimal(row["ABS039"])
+                ).ToString("0.00"),
+
+                // 加入新增欄位（也都是 ToDecimal）
+                abs024 = ToDecimal(row["ABS024"]).ToString("0.00"),
+                abs11 = ToDecimal(row["ABS11"]).ToString("0.00"),
+                abs09 = ToDecimal(row["ABS09"]).ToString("0.00"),
+                abs10 = ToDecimal(row["ABS10"]).ToString("0.00"),
+                abs033 = ToDecimal(row["ABS033"]).ToString("0.00"),
+                abs029 = ToDecimal(row["ABS029"]).ToString("0.00"),
+                abs12 = ToDecimal(row["ABS12"]).ToString("0.00"),
+                abs032 = ToDecimal(row["ABS032"]).ToString("0.00"),
+                abs026 = ToDecimal(row["ABS026"]).ToString("0.00"),
+                abs049 = ToDecimal(row["ABS049"]).ToString("0.00")
             });
+
+
+            //list.Add(new
+            //{
+            //    deptabbv = row["DEPTABBV"].ToString().Trim(),
+            //    empno = row["EMPNO"].ToString().Trim(),
+            //    empnamec = row["EMPNAMEC"].ToString().Trim(),
+            //    abs01 = row["ABS01"].ToString().Trim(),
+            //    abs02 = row["ABS02"].ToString().Trim(),
+            //    abs18 = row["ABS18"].ToString().Trim(),
+            //    abs040 = row["ABS040"].ToString().Trim(),
+            //    abs028 = row["ABS028"].ToString().Trim(),
+            //    abs048 = row["ABS048"].ToString().Trim(),
+            //    // MaternityWithoutSalary 是合計：abs042 + abs043 + abs034 + abs035
+            //    maternityWithoutSalary = (
+            //        ToDecimal(row["ABS042"]) +
+            //        ToDecimal(row["ABS043"]) +
+            //        ToDecimal(row["ABS034"]) +
+            //        ToDecimal(row["ABS035"])
+            //    ).ToString("0.##"),
+            //    abs07 = row["ABS07"].ToString().Trim(),
+            //    abs057 = row["ABS057"].ToString().Trim(),
+            //    abs058 = row["ABS058"].ToString().Trim(),
+            //    abs059 = row["ABS059"].ToString().Trim(),
+            //    abs061 = row["ABS061"].ToString().Trim(),
+            //    abs098 = row["ABS098"].ToString().Trim(),
+            //    abs03 = row["ABS03"].ToString().Trim(),
+            //    abs04 = row["ABS04"].ToString().Trim(),
+            //    abs19 = row["ABS19"].ToString().Trim(),
+            //    abs041 = row["ABS041"].ToString().Trim(),
+
+
+
+            //    abs08 = (
+            //        ToDecimal(row["ABS11"]) +
+            //        ToDecimal(row["ABS037"]) +
+            //        ToDecimal(row["ABS038"]) +
+            //        ToDecimal(row["ABS039"])
+            //    ).ToString("0.##"),
+            //    abs024 = row["ABS024"].ToString().Trim(),
+            //    abs11 = row["ABS11"].ToString().Trim(),
+            //    abs09 = row["ABS09"].ToString().Trim(),
+            //    abs10 = row["ABS10"].ToString().Trim(),
+            //    abs033 = row["ABS033"].ToString().Trim(),
+            //    abs029 = row["ABS029"].ToString().Trim(),
+            //    abs12 = row["ABS12"].ToString().Trim(),
+            //    abs032 = row["ABS032"].ToString().Trim(),
+            //    abs026 = row["ABS026"].ToString().Trim(),
+            //    abs049 = row["ABS049"].ToString().Trim()
+            //});
         }
 
         return new
@@ -137,12 +210,17 @@ abs19 = row["ABS19"].ToString().Trim()
         };
     }
 
-    private decimal ToDecimal(object value)
+
+    private static decimal ToDecimal(object obj)
     {
-        if (value == null || value == DBNull.Value) return 0;
-        decimal result;
-        return decimal.TryParse(value.ToString(), out result) ? result : 0;
+        if (obj == DBNull.Value || obj == null)
+            return 0m;
+
+        decimal val = 0m;
+        decimal.TryParse(obj.ToString(), out val);
+        return val;
     }
+
 
 
     //範例
