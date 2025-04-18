@@ -156,6 +156,7 @@ lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_DeptNo","部門名稱") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_Dept","工號") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_EmpNo","姓名") %></th>
+
 <th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS01","事假時數") %></th>
 <th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS02","家庭照顧假時數") %></th>
 <th class="tg-0pky table-warning col-basic" ><%= PageLangs.Get("eform135_ABS18","無薪病假時數") %></th>
