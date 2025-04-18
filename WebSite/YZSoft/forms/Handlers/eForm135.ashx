@@ -97,25 +97,31 @@ public class eForm135 : YZServiceHandler
         {
             list.Add(new
             {
-                //<DEPTABBV>行政總務部</DEPTABBV>
-                //<EMPNO>02603</EMPNO>
-                //<EMPNAMEC>吳玉茹</EMPNAMEC>
-
                 deptabbv = row["DEPTABBV"].ToString().Trim(),
                 empno = row["EMPNO"].ToString().Trim(),
                 empnamec = row["EMPNAMEC"].ToString().Trim(),
                 abs01 = row["ABS01"].ToString().Trim(),
                 abs02 = row["ABS02"].ToString().Trim(),
                 abs18 = row["ABS18"].ToString().Trim(),
-                abs040 = row["ABS040"].ToString().Trim()
-                //abs028 = row["ABS028"].ToString().Trim(),
-                //abs048 = row["ABS048"].ToString().Trim(),
+                abs040 = row["ABS040"].ToString().Trim(),
 
-                //// 新增欄位（視實際 XML 結構增減）
-                //abs017 = row["ABS07"].ToString().Trim(),
-                //abs026 = row["ABS03"].ToString().Trim(),
-                //abs035 = row["ABS04"].ToString().Trim(),
-                //abs999 = row["ABS19"].ToString().Trim() // 假設還有其他欄位
+
+abs028 = row["ABS028"].ToString().Trim(),
+abs048 = row["ABS048"].ToString().Trim(),
+// MaternityWithoutSalary 是合計：abs042 + abs043 + abs034 + abs035
+maternityWithoutSalary = (
+    ToDecimal(row["ABS042"]) +
+    ToDecimal(row["ABS043"]) +
+    ToDecimal(row["ABS034"]) +
+    ToDecimal(row["ABS035"])
+).ToString("0.##"),
+abs07 = row["ABS07"].ToString().Trim(),
+abs057 = row["ABS057"].ToString().Trim(),
+abs058 = row["ABS058"].ToString().Trim(),
+abs059 = row["ABS059"].ToString().Trim(),
+abs061 = row["ABS061"].ToString().Trim(),
+abs098 = row["ABS098"].ToString().Trim()
+
 
 
 
@@ -129,6 +135,13 @@ public class eForm135 : YZServiceHandler
             success = true,
             data = list
         };
+    }
+
+    private decimal ToDecimal(object value)
+    {
+        if (value == null || value == DBNull.Value) return 0;
+        decimal result;
+        return decimal.TryParse(value.ToString(), out result) ? result : 0;
     }
 
 

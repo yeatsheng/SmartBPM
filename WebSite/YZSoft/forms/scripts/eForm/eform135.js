@@ -162,22 +162,32 @@ function excludeDeptChange() {
             let item = resultValue.data[i];
             grid.appendBlock(0);
 
+            //grid.Blocks[i].Eles[1].setValue(item.deptabbv);
+            //grid.Blocks[i].Eles[2].setValue(item.empno);
+            //grid.Blocks[i].Eles[3].setValue(item.empnamec);
+            //grid.Blocks[i].Eles[4].setValue(item.abs01);
+            //grid.Blocks[i].Eles[5].setValue(item.abs02);
+            //grid.Blocks[i].Eles[6].setValue(item.abs18);
+            //grid.Blocks[i].Eles[7].setValue(item.abs040);
+
+
             grid.Blocks[i].Eles[1].setValue(item.deptabbv);
             grid.Blocks[i].Eles[2].setValue(item.empno);
             grid.Blocks[i].Eles[3].setValue(item.empnamec);
-
             grid.Blocks[i].Eles[4].setValue(item.abs01);
             grid.Blocks[i].Eles[5].setValue(item.abs02);
             grid.Blocks[i].Eles[6].setValue(item.abs18);
-
-            // 新增欄位
             grid.Blocks[i].Eles[7].setValue(item.abs040);
-            //grid.Blocks[i].Eles[6].setValue(item.abs028);
-            //grid.Blocks[i].Eles[7].setValue(item.abs048);
-            //grid.Blocks[i].Eles[8].setValue(item.abs007);
-            //grid.Blocks[i].Eles[9].setValue(item.abs003);
-            //grid.Blocks[i].Eles[10].setValue(item.abs004);
-            //grid.Blocks[i].Eles[11].setValue(item.abs019);
+            grid.Blocks[i].Eles[8].setValue(item.abs028); // 無薪安胎假
+            grid.Blocks[i].Eles[9].setValue(item.abs048); // 無薪颱風假
+            grid.Blocks[i].Eles[10].setValue(item.maternityWithoutSalary); // 無薪產假(流產)
+            grid.Blocks[i].Eles[11].setValue(item.abs07); // 曠職
+            grid.Blocks[i].Eles[12].setValue(item.abs057); // 防疫照顧假
+            grid.Blocks[i].Eles[13].setValue(item.abs058); // 自主健康管理
+            grid.Blocks[i].Eles[14].setValue(item.abs059); // 防疫隔離假
+            grid.Blocks[i].Eles[15].setValue(item.abs061); // 疫苗接種假
+            grid.Blocks[i].Eles[16].setValue(item.abs098); // 特別請假(無薪)
+
 
 
         }
