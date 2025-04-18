@@ -132,6 +132,9 @@ function displayErrorMessages(msg) {
 function excludeDeptChange() {
     debugger;
 
+    var cocode = "J07";
+    var year = "2024";
+    var month = "01";
 
     var ym = $("#txtYm input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
@@ -149,40 +152,52 @@ function excludeDeptChange() {
         alert("請輸入有效的YYYYMM格式");
         return false;
     }
-
-
-
-
-    var resultData = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
-    if (resultData && resultData.success && Array.isArray(resultData.data)) {
+    //範例
+    var resultValue = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetworkingAgeBeginDate&cocode=' + cocode + '&year=' + year + '&month=' + month );
+    if (resultValue && resultValue.success && Array.isArray(resultValue.data)) {
         var grid = agent.findGridFromTableName('', 'FRM135_D1'); // 取得 BPM 明細物件
         grid.clearBlocks();
         debugger;
-        for (let i = 0; i < resultData.data.length; i++) {
-            let item = resultData.data[i]; // 每筆資料
-            grid.appendBlock(0); // 增加一行明細
+        for (let i = 0; i < resultValue.data.length; i++) {
+            let item = resultValue.data[i];
+            grid.appendBlock(0);
 
-            grid.Blocks[i].Eles[1].setValue(item['deptno']);
-            grid.Blocks[i].Eles[2].setValue(item['deptabbv']);
-            grid.Blocks[i].Eles[3].setValue(item['empno']);
-            grid.Blocks[i].Eles[4].setValue(item['empnamec']);
-            grid.Blocks[i].Eles[5].setValue(item['less_cnts']);
-            grid.Blocks[i].Eles[6].setValue(item['lacklist']);
-            grid.Blocks[i].Eles[7].setValue(item['report_type']);
-            grid.Blocks[i].Eles[8].setValue(item['YearM']);
-            grid.Blocks[i].Eles[9].setValue(LoginUserCoAbbv);
+            grid.Blocks[i].Eles[1].setValue(item.deptabbv);
+            grid.Blocks[i].Eles[2].setValue(item.empno);
+            grid.Blocks[i].Eles[3].setValue(item.empnamec);
+
+            grid.Blocks[i].Eles[4].setValue(item.abs01);
+            grid.Blocks[i].Eles[5].setValue(item.abs02);
+            grid.Blocks[i].Eles[6].setValue(item.abs18);
+
+            // 新增欄位
+            grid.Blocks[i].Eles[7].setValue(item.abs040);
+            //grid.Blocks[i].Eles[6].setValue(item.abs028);
+            //grid.Blocks[i].Eles[7].setValue(item.abs048);
+            //grid.Blocks[i].Eles[8].setValue(item.abs007);
+            //grid.Blocks[i].Eles[9].setValue(item.abs003);
+            //grid.Blocks[i].Eles[10].setValue(item.abs004);
+            //grid.Blocks[i].Eles[11].setValue(item.abs019);
+
 
         }
+
 
         //$('#Detail1D1').show();
 
     }
 
-   
-    
+
+
     else {
         alert("取得資料失敗！");
     }
+
+
+
+
+
+    
 }
 
 
@@ -205,83 +220,6 @@ function addD1Row(e, row, val) {
     everyDataRow = row;
 
 }
-
-
-
-
-//function excludeDeptChange() {
-//    debugger;
-//    /*var ym = $("#txtYm input").val();*/
-//    var ym = "202501"
-//    var LoginUserCocode = $("#hfLoginUserCocode").val();
-
-//    if (!ym) {
-//        return false;
-//    }
-
-
-//    //var ym = document.getElementById('txtYm').value;
-//    //var cocode = document.getElementById('txtCoCode').value;
-
-//    var resultData1 = TOPCO.ajax('../../Handlers/eForm135.ashx?method=GetDetailVal&ym=' + ym + '&pCocode=' + LoginUserCocode);
-
-//    //多筆
-//    if (resultData1 && resultData1.success && Array.isArray(resultData1.data)) {
-
-//        var $tbody = $("#tableD1 tbody");
-//        //$tbody.empty(); // 清空原本的內容
-//        resultData1.data.forEach(function (item, index) {
-//            var $tr = $("<tr>").addClass("bg-white").append(
-//                $("<td>").html(index + 1), // 序號
-//                //$("<td>").append($("<input>").val(item.deptno).addClass("form-control")),
-//                //$("<td>").append($("<input>").val(item.deptabbv).addClass("form-control")),
-//                //$("<td>").append($("<input>").val(item.empno).addClass("form-control")),
-//                //$("<td>").append($("<input>").val(item.empnamec).addClass("form-control")),
-//                //$("<td>").append($("<input>").val(item.less_cnts).addClass("form-control text-end")),
-//                //$("<td>").append($("<input>").val(item.lacklist).addClass("form-control text-end").css("width", "250px")),
-//                //$("<td>").append($("<input>").val(item.report_type).addClass("form-control text-end"))
-
-//                $("<td>").append($("<input>").val(item.deptno).prop("readonly", true).addClass("form-control")),
-//                $("<td>").append($("<input>").val(item.deptabbv).prop("readonly", true).addClass("form-control")),
-//                $("<td>").append($("<input>").val(item.empno).prop("readonly", true).addClass("form-control")),
-//                $("<td>").append($("<input>").val(item.empnamec).prop("readonly", true).addClass("form-control")),
-//                $("<td>").append($("<input>").val(item.less_cnts).prop("readonly", true).addClass("form-control text-end")),
-//                $("<td>").append($("<input>").val(item.lacklist).prop("readonly", true).addClass("form-control text-end").css("width", "250px")),
-//                $("<td>").append($("<input>").val(item.report_type).prop("readonly", true).addClass("form-control text-end"))
-//            );
-
-//            $tbody.append($tr);
-//        });
-
-//        //找到第一筆名細，刪除
-//        //jquery
-//        $('#tableD1 tbody tr:gt(0)').each(function () {
-//            if ($(this).find('#xgdDocSeq').length) {
-//                $(this).remove();
-//                return false; // break the loop
-//            }
-//        });
-
-//        ////js
-//        //// 取得 table 中 tbody 的所有列（tr）
-//        //var table = document.getElementById("tableD1");
-//        //var rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
-
-//        //// 從第2個 tr 開始檢查
-//        //for (var i = 1; i < rows.length; i++) {
-//        //    if (rows[i].querySelector('#xgdDocSeq')) {
-//        //        rows[i].remove(); // 移除該 tr
-//        //        break; // 找到第一個就跳出
-//        //    }
-//        //}
-
-
-//    } else {
-//        alert("取得資料失敗！");
-//    }
-
-    
-//}
 
 
 function removeD1(obj) {

@@ -77,86 +77,58 @@ public class eForm135 : YZServiceHandler
         public bool success { get; set; }
         public string EmpName { get; set; }
     }
-
-
-
-
-    public object GetDetailVal(HttpContext context)
+    public object GetworkingAgeBeginDate(HttpContext context)
     {
         var yz = new YZRequest(context);
-        var ym = yz.GetString("ym", "");
-        var pCocode = yz.GetString("pCocode", "");
+        var cocode = yz.GetString("cocode", "");
+        var year = yz.GetString("year", "");
+        var month = yz.GetString("month", "");
 
-        try
+        var dt = _frmSrv.GetEmployType(cocode, year, month);
+
+        if (dt == null || dt.Rows.Count == 0)
         {
-            _frmSrv.SetHttpClientLogin("ap_admin", "ap_admin");
-            var dt = _frmSrv.GetReportInformation(ym, pCocode);
-                // 關鍵：把 DataTable 存到 HttpContext 給匯出按鈕使用
-            //HttpContext.Current.Items["tableExport"] = dt;
-
-
-            if (dt.Rows.Count > 0)
-            {
-                var detailList = new List<d1MyReportDetail>();
-
-                foreach (DataRow row in dt.Rows)
-                {
-                    detailList.Add(new d1MyReportDetail
-                    {
-        
-                        deptabbv = row["deptabbv"].ToString(),
-                        deptno = row["deptno"].ToString(),
-                        empno = row["empno"].ToString(),
-                        empnamec = row["empnamec"].ToString(),
-                        less_cnts = row["less_cnts"].ToString(),
-                        lacklist = row["lacklist"].ToString(),
-                        report_type = row["report_type"].ToString(),
-                        YearM = row["ym"].ToString(),
-                    });
-                }
-                //HttpContext.Current.Items["tableExport"] = dt;
-
-                return new d1MyReportDetailResult
-                {
-                    success = true,
-                    data = detailList
-                };
-            }
-            else
-            {
-                return new d1MyReportDetailResult
-                {
-                    success = false,
-                    data = new List<d1MyReportDetail>() // 回傳空清單
-                };
-            }
+            return new { success = false, message = "無資料" };
         }
-        catch (Exception ex)
+
+        var list = new List<object>();
+
+        foreach (DataRow row in dt.Rows)
         {
-            return new
+            list.Add(new
             {
-                success = false,
-                message = "錯誤：" + ex.Message
-            };
-        }
-    }
-    public class d1MyReportDetail
-    {
+                //<DEPTABBV>行政總務部</DEPTABBV>
+                //<EMPNO>02603</EMPNO>
+                //<EMPNAMEC>吳玉茹</EMPNAMEC>
 
-        public string deptabbv { get; set; }
-        public string deptno { get; set; }
-        public string empno { get; set; }
-        public string empnamec { get; set; }
-        public string less_cnts { get; set; }
-        public string lacklist { get; set; }
-        public string report_type { get; set; }
-            public string YearM { get; set; }
-            
-    }
-    class d1MyReportDetailResult
-    {
-        public bool success { get; set; }
-        public List<d1MyReportDetail> data { get; set; }
+                deptabbv = row["DEPTABBV"].ToString().Trim(),
+                empno = row["EMPNO"].ToString().Trim(),
+                empnamec = row["EMPNAMEC"].ToString().Trim(),
+                abs01 = row["ABS01"].ToString().Trim(),
+                abs02 = row["ABS02"].ToString().Trim(),
+                abs18 = row["ABS18"].ToString().Trim(),
+                abs040 = row["ABS040"].ToString().Trim()
+                //abs028 = row["ABS028"].ToString().Trim(),
+                //abs048 = row["ABS048"].ToString().Trim(),
+
+                //// 新增欄位（視實際 XML 結構增減）
+                //abs017 = row["ABS07"].ToString().Trim(),
+                //abs026 = row["ABS03"].ToString().Trim(),
+                //abs035 = row["ABS04"].ToString().Trim(),
+                //abs999 = row["ABS19"].ToString().Trim() // 假設還有其他欄位
+
+
+
+
+
+            });
+        }
+
+        return new
+        {
+            success = true,
+            data = list
+        };
     }
 
 

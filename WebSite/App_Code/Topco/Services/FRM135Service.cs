@@ -8,9 +8,10 @@ using System.Text;
 using System.Web;
 using Topco.DAL.Services.DB;
 using Topco.Utility.Service.Authentication;
+using Topco.Utility.Services;
 using System.Web.Script.Serialization;
 using System.IO;
-
+using System.Xml;
 
 
 /// <summary>
@@ -27,6 +28,165 @@ public class FRM135Service
         _dbSrv = dbSrv;
         _procSrv = new ProcessService();
     }
+    public DataTable GetServiceResult(string url, out string status, out string errorMsg)
+    {
+        status = "OK";
+        errorMsg = "";
+        DataTable dt = new DataTable();
+
+        try
+        {
+            // 呼叫 WebService，回傳 XML 結果
+            HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+            request.Method = "GET";
+
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+            {
+                string resultXml = reader.ReadToEnd();
+
+                // 載入原始結果為 XmlDocument
+                XmlDocument outerXml = new XmlDocument();
+                outerXml.LoadXml(resultXml);
+
+                XmlNodeList stringNodes = outerXml.GetElementsByTagName("string");
+
+                if (stringNodes.Count >= 2 && stringNodes[0].InnerText == "Y")
+                {
+                    string innerXml = stringNodes[1].InnerText;
+
+                    // 處理 innerXml 中多餘的 XML 宣告
+                    if (innerXml.Contains("<?xml"))
+                    {
+                        int index = innerXml.IndexOf("<?xml");
+                        int endIndex = innerXml.IndexOf("?>", index);
+                        if (endIndex != -1)
+                        {
+                            innerXml = innerXml.Substring(endIndex + 2).Trim();
+                        }
+                    }
+
+                    // 將第二段 string 當作 XML 解析成 DataSet
+                    DataSet ds = new DataSet();
+                    using (StringReader sr = new StringReader(innerXml))
+                    {
+                        ds.ReadXml(sr);
+                    }
+
+                    if (ds != null && ds.Tables.Count > 0)
+                        dt = ds.Tables[0];
+                }
+                else
+                {
+                    status = "Error";
+                    errorMsg = "WebService 回傳格式錯誤或狀態為 N。";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            status = "Error";
+            //errorMsg = $"Exception: {ex.Message}\nURL: {url}";
+            errorMsg = "Exception: " + ex.Message + "\nURL: " + url;
+
+        }
+
+
+        return dt;
+    }
+
+    //public DataTable GetServiceResult(string url, out string status, out string errorMsg)
+    //{
+    //    status = "OK";
+    //    errorMsg = "";
+    //    DataTable dt = new DataTable();
+
+    //    try
+    //    {
+    //        // 呼叫 WebService，回傳 XML 結果
+    //        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
+    //        request.Method = "GET";
+
+    //        using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+    //        using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+    //        {
+    //            string resultXml = reader.ReadToEnd();
+
+    //            // 將 XML 轉成 DataSet
+    //            DataSet ds = new DataSet();
+    //            using (StringReader sr = new StringReader(resultXml))
+    //            {
+    //                ds.ReadXml(sr);
+    //            }
+
+    //            if (ds != null && ds.Tables.Count > 0)
+    //                dt = ds.Tables[0]; // NewDataSet
+    //        }
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        status = "Error";
+    //        errorMsg = ex.Message;
+    //    }
+
+    //    return dt;
+    //}
+
+
+    public DataTable GetEmployType(string cocode, string year, string month)
+    {
+        string resultStatus = "", errorMessage = "", url = "";
+        DataTable dt = new DataTable();
+
+        try
+        {
+            // 判斷當前網址，選擇對應的 WebService URL
+            string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+            if (currentUrl.Contains("portal.topco-global.com/bpm"))
+            {
+                url = string.Format("http://10.129.1.153/Hrws/TSCIntegrationService.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+            }
+            else
+            {
+                //url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+                url = string.Format("http://10.129.1.153/hrws_test/efIntegration.asmx/GetMonthlyLeaveDataSummary?pCoCode={0}&pYear={1}&pMonth={2}", cocode, year, month);
+
+                //http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary
+            }
+
+            // 調用 WebService 並取得結果
+            dt = GetServiceResult(url, out resultStatus, out errorMessage);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Error in GetEmployType: " + ex.Message);
+        }
+
+        return dt;
+    }
+
+
+
+
+    private DataSet ConvertXmlToDataSet(string xmlString)
+    {
+        DataSet ds = new DataSet();
+
+        try
+        {
+            XmlDocument dom = new XmlDocument();
+            dom.LoadXml(xmlString);
+
+            XmlReader xmlreader = XmlReader.Create(new System.IO.StringReader(dom.InnerXml));
+            ds.ReadXml(xmlreader);
+        }
+        catch (Exception ex)
+        {
+        }
+        return ds;
+    }
+
+
     public CookieContainer SetHttpClientLogin(string userID, string userPWD)
     {
         var cookieContainer = new CookieContainer();
@@ -81,41 +241,46 @@ public class FRM135Service
         }
     }
 
-    public DataTable GetReportInformation(string ym, string pCocode)
+    public DataTable GetReportInformation(string cocode, string year, string month)
     {
-        string apiUrl = "https://portaldev.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+        //http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary
+        
+        string apiUrl = "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary";
         string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
-        string userID = "ap_admin";
-        string userPWD = "ap_admin";
+        
+        //string userID = "ap_admin";
+        //string userPWD = "ap_admin";
 
-        // 先取得登入 cookies
-        var cookieContainer = SetHttpClientLogin(userID, userPWD);
-        if (cookieContainer == null)
-        {
-            throw new Exception("登入失敗，無法取得 Cookie。");
-        }
+        //// 先取得登入 cookies
+        //var cookieContainer = SetHttpClientLogin(userID, userPWD);
+        //if (cookieContainer == null)
+        //{
+        //    throw new Exception("登入失敗，無法取得 Cookie。");
+        //}
 
         if (currentUrl.Contains("portal.topco-global.com/bpm"))
         {
             // 正式區
-            apiUrl = "https://portal.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+            apiUrl = "http://10.129.1.153/hrws/efIntegration.asmx?op=GetMonthlyLeaveDataSummary";
         }
         else if (currentUrl.Contains("portaluat.topco-global.com/bpm"))
         {
             // 驗證區
-            apiUrl = "https://portaluat.topco-global.com/CommonApi/MyReport/SelectMyReportLackList";
+            apiUrl = "http://10.129.1.153/hrws_test/efIntegration.asmx?op=GetMonthlyLeaveDataSummary";
         }
 
         // 準備 API 請求
         var apiRequest = (HttpWebRequest)WebRequest.Create(apiUrl);
         apiRequest.Method = "POST";
         apiRequest.ContentType = "application/json";
-        apiRequest.CookieContainer = cookieContainer;
+        //apiRequest.CookieContainer = cookieContainer;
 
         var payload = new
         {
-            pCocode = pCocode,
-            ym = ym
+            cocode = cocode,
+            year = year,
+            month = month
+
         };
         string jsonPayload = new JavaScriptSerializer().Serialize(payload);
         byte[] apiBytes = Encoding.UTF8.GetBytes(jsonPayload);
