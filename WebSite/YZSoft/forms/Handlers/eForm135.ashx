@@ -159,6 +159,7 @@ public class eForm135 : YZServiceHandler
                 abs044 = ToDecimal(row["ABS044"]).ToString("0.00"),
                 abs045 = ToDecimal(row["ABS045"]).ToString("0.00"),
                 //abs047 = ToDecimal(row["ABS047"]).ToString("0.00")
+                abs047= "0.00",
 
                 new_pay_hrs = ToDecimal(row["NEW_PAY_HRS"]).ToString("0.00"),
                 ottype4_abs014 = ToDecimal(row["OTTYPE4_ABS014"]).ToString("0.00"),
@@ -168,7 +169,7 @@ public class eForm135 : YZServiceHandler
                 ottype4_abs053 = ToDecimal(row["OTTYPE4_ABS053"]).ToString("0.00"),
                 ottype4_abs046 = ToDecimal(row["OTTYPE4_ABS046"]).ToString("0.00"),
                 //ottype4_abs047 = ToDecimal(row["OTTYPE4_ABS047"]).ToString("0.00"),
-
+                ottype4_abs047 = "0.00",
 
             });
 
