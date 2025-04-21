@@ -398,7 +398,7 @@
                         </p>
 
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm003_caption_3", "‧專案培訓、長期進修同仁及國外受訓同仁須於報告書附加證照之電子檔。")%>
+                            <%=PageLangs.Get("EForm003_caption_3", "‧專案培訓、長期進修同仁及國外受訓同仁應於報告書附加證照之電子檔。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm003_caption_4", "‧報告書填寫規範如下:")%>
