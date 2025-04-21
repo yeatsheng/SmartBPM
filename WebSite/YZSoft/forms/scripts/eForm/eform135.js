@@ -76,21 +76,21 @@ function validation(data) {
     var msg = '';
     var frm135 = data['FormData']['FRM135'];
     var frm135d1row = data['FormData']['FRM135_D1'].length;
-    if (frm135['Ym'] == '') {
-        msg += (validateMsg['txtYMValue'] + '\n');
-        result = false;
-    }
-    else {
-        // 使用正則表達式檢查是否符合 YYYYMM 格式
-        var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
+    //if (frm135['Ym'] == '') {
+    //    msg += (validateMsg['txtYMValue'] + '\n');
+    //    result = false;
+    //}
+    //else {
+    //    // 使用正則表達式檢查是否符合 YYYYMM 格式
+    //    var regex = /^(19|20)\d{2}(0[1-9]|1[0-2])$/;
 
-        if (!regex.test(frm135['Ym'])) {
-            //msg += ('請輸入有效的YYYYMM格式\n');
-            msg += (validateMsg['txtYMERROR'] + '\n');
-            result = false;
-        }
-        //return true;
-    }
+    //    if (!regex.test(frm135['Ym'])) {
+    //        //msg += ('請輸入有效的YYYYMM格式\n');
+    //        msg += (validateMsg['txtYMERROR'] + '\n');
+    //        result = false;
+    //    }
+
+    //}
    
 
    
@@ -196,6 +196,26 @@ function excludeDeptChange() {
             grid.Blocks[i].Eles[29].setValue(item.abs032);  // 公傷病假時數
             grid.Blocks[i].Eles[30].setValue(item.abs026);  // 謀職假時數
             grid.Blocks[i].Eles[31].setValue(item.abs049);  // 產檢假時數
+
+            grid.Blocks[i].Eles[32].setValue(item.abs05);    // 忘刷卡次數
+            grid.Blocks[i].Eles[33].setValue(item.abs06);    // 遲到早退次數
+            grid.Blocks[i].Eles[34].setValue(item.abs14);    // 加班(1.34)
+            grid.Blocks[i].Eles[35].setValue(item.abs15);    // 加班(1.67)
+            grid.Blocks[i].Eles[36].setValue(item.abs16);    // 國定假日加班(1+1)
+            grid.Blocks[i].Eles[37].setValue(item.abs044);   // 休息日加班(1.34)
+            grid.Blocks[i].Eles[38].setValue(item.abs045);   // 休息日加班(1.67)
+            // grid.Blocks[i].Eles[39] 不能用，ABS047 WebService 無此欄位 → 保留不寫
+
+            grid.Blocks[i].Eles[39].setValue(item.new_pay_hrs);               // 特休時數
+            grid.Blocks[i].Eles[40].setValue(item.ottype4_abs014);            // 補休結薪(1.34)
+            grid.Blocks[i].Eles[41].setValue(item.ottype4_abs015);            // 補休結薪(1.67)
+            grid.Blocks[i].Eles[42].setValue(item.ottype4_abs016);            // 補休結薪國定(1+1)
+            grid.Blocks[i].Eles[43].setValue(item.ottype4_abs052);            // 補休結薪國定(1.34)
+            grid.Blocks[i].Eles[44].setValue(item.ottype4_abs053);            // 補休結薪國定(1.67)
+            grid.Blocks[i].Eles[45].setValue(item.ottype4_abs046);            // 補休結薪休息日(2.67)
+            /*grid.Blocks[i].Eles[46].setValue(item.ottype4_abs047);            // 補休結薪特殊(1+2)*/
+
+
 
 
         }

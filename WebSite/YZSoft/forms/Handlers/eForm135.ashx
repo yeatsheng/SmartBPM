@@ -102,7 +102,7 @@ public class eForm135 : YZServiceHandler
                 empnamec = row["EMPNAMEC"].ToString().Trim(),
 
                 // 非 ABS 開頭：保留原本 Trim()
-                abs01 = ToDecimal(row["ABS01"]).ToString("0.00"),               
+                abs01 = ToDecimal(row["ABS01"]).ToString("0.00"),
                 abs02 = ToDecimal(row["ABS02"]).ToString("0.00"),
                 abs18 = ToDecimal(row["ABS18"]).ToString("0.00"),
                 abs040 = ToDecimal(row["ABS040"]).ToString("0.00"),
@@ -149,7 +149,27 @@ public class eForm135 : YZServiceHandler
                 abs12 = ToDecimal(row["ABS12"]).ToString("0.00"),
                 abs032 = ToDecimal(row["ABS032"]).ToString("0.00"),
                 abs026 = ToDecimal(row["ABS026"]).ToString("0.00"),
-                abs049 = ToDecimal(row["ABS049"]).ToString("0.00")
+                abs049 = ToDecimal(row["ABS049"]).ToString("0.00"),
+
+                abs05 = ToDecimal(row["ABS05"]).ToString("0.00"),
+                abs06 = ToDecimal(row["ABS06"]).ToString("0.00"),
+                abs14 = ToDecimal(row["ABS14"]).ToString("0.00"),
+                abs15 = ToDecimal(row["ABS15"]).ToString("0.00"),
+                abs16 = ToDecimal(row["ABS16"]).ToString("0.00"),
+                abs044 = ToDecimal(row["ABS044"]).ToString("0.00"),
+                abs045 = ToDecimal(row["ABS045"]).ToString("0.00"),
+                //abs047 = ToDecimal(row["ABS047"]).ToString("0.00")
+
+                new_pay_hrs = ToDecimal(row["NEW_PAY_HRS"]).ToString("0.00"),
+                ottype4_abs014 = ToDecimal(row["OTTYPE4_ABS014"]).ToString("0.00"),
+                ottype4_abs015 = ToDecimal(row["OTTYPE4_ABS015"]).ToString("0.00"),
+                ottype4_abs016 = ToDecimal(row["OTTYPE4_ABS016"]).ToString("0.00"),
+                ottype4_abs052 = ToDecimal(row["OTTYPE4_ABS052"]).ToString("0.00"),
+                ottype4_abs053 = ToDecimal(row["OTTYPE4_ABS053"]).ToString("0.00"),
+                ottype4_abs046 = ToDecimal(row["OTTYPE4_ABS046"]).ToString("0.00"),
+                //ottype4_abs047 = ToDecimal(row["OTTYPE4_ABS047"]).ToString("0.00"),
+
+
             });
 
 

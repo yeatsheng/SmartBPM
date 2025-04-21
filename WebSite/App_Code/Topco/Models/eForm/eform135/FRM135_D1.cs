@@ -4,10 +4,11 @@
 		public string CoCode { get; set; }
 		public string FormInstID { get; set; }
 		public int DocSeq { get; set; }
-	public int ABS01 { get; set; }
-	public int ABS02 { get; set; }
-	public int ABS18 { get; set; }
-	public int ABS040 { get; set; }
+	public decimal ABS01 { get; set; } 
+
+	public decimal ABS02 { get; set; }
+	public decimal ABS18 { get; set; }
+	public decimal ABS040 { get; set; }
 
 	
 

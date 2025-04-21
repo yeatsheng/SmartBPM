@@ -58,11 +58,40 @@
         lblABS061.XDataBind = lblABS061.GetBPMBindingString(d1Table);
         lblABS098.XDataBind = lblABS098.GetBPMBindingString(d1Table);
 
-lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
-lblABS04.XDataBind = lblABS04.GetBPMBindingString(d1Table);
-lblABS19.XDataBind = lblABS19.GetBPMBindingString(d1Table);
-lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
+        lblABS03.XDataBind = lblABS03.GetBPMBindingString(d1Table);
+        lblABS04.XDataBind = lblABS04.GetBPMBindingString(d1Table);
+        lblABS19.XDataBind = lblABS19.GetBPMBindingString(d1Table);
+        lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
 
+        lblABS08.XDataBind = lblABS08.GetBPMBindingString(d1Table);
+        lblABS024.XDataBind = lblABS024.GetBPMBindingString(d1Table);
+        lblABS11.XDataBind = lblABS11.GetBPMBindingString(d1Table);
+        lblABS09.XDataBind = lblABS09.GetBPMBindingString(d1Table);
+        lblABS10.XDataBind = lblABS10.GetBPMBindingString(d1Table);
+        lblABS033.XDataBind = lblABS033.GetBPMBindingString(d1Table);
+        lblABS029.XDataBind = lblABS029.GetBPMBindingString(d1Table);
+        lblABS12.XDataBind = lblABS12.GetBPMBindingString(d1Table);
+        lblABS032.XDataBind = lblABS032.GetBPMBindingString(d1Table);
+        lblABS026.XDataBind = lblABS026.GetBPMBindingString(d1Table);
+        lblABS049.XDataBind = lblABS049.GetBPMBindingString(d1Table);
+
+        lblABS05.XDataBind = lblABS05.GetBPMBindingString(d1Table);
+        lblABS06.XDataBind = lblABS06.GetBPMBindingString(d1Table);
+        lblABS14.XDataBind = lblABS14.GetBPMBindingString(d1Table);
+        lblABS15.XDataBind = lblABS15.GetBPMBindingString(d1Table);
+        lblABS16.XDataBind = lblABS16.GetBPMBindingString(d1Table);
+        lblABS044.XDataBind = lblABS044.GetBPMBindingString(d1Table);
+        lblABS045.XDataBind = lblABS045.GetBPMBindingString(d1Table);
+        //lblABS047.XDataBind = lblABS047.GetBPMBindingString(d1Table);
+
+        lblNEW_PAY_HRS.XDataBind = lblNEW_PAY_HRS.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS014.XDataBind = lblOTTYPE4_ABS014.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS015.XDataBind = lblOTTYPE4_ABS015.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS016.XDataBind = lblOTTYPE4_ABS016.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS052.XDataBind = lblOTTYPE4_ABS052.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS053.XDataBind = lblOTTYPE4_ABS053.GetBPMBindingString(d1Table);
+        lblOTTYPE4_ABS046.XDataBind = lblOTTYPE4_ABS046.GetBPMBindingString(d1Table);
+        //lblOTTYPE4_ABS047.XDataBind = lblOTTYPE4_ABS047.GetBPMBindingString(d1Table);
 
         #endregion
 
@@ -96,7 +125,7 @@ lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416018"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416022"></script>
 
 
 
@@ -189,6 +218,26 @@ lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
 <th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS026","謀職假時數") %></th>
 <th class="tg-0pky table-warning col-grid3"><%= PageLangs.Get("eform135_ABS049","產檢假時數") %></th>
                      
+
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS05","忘刷卡次數") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS06","遲到早退次數") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS14","加班(1.34)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS15","加班(1.67)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS16","國定假日加班(1+1)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS044","休息日加班(1.34)") %></th>
+                            <th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS045","休息日加班(1.67)") %></th>
+                            <%--<th class="tg-0pky table-warning col-grid4"><%= PageLangs.Get("eform135_ABS047","特殊加班(1+2)") %></th>--%>
+
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_NEW_PAY_HRS","特休時數") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS014","補休結薪(1.34)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS015","補休結薪(1.67)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS016","補休結薪國定(1+1)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS052","補休結薪國定(1.34)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS053","補休結薪國定(1.67)") %></th>
+<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS046","補休結薪休息日(2.67)") %></th>
+<%--<th class="tg-0pky table-warning col-grid5"><%= PageLangs.Get("eform135_OTTYPE4_ABS047","補休結薪特殊(1+2)") %></th>--%>
+
+                                
                             </tr>
 
                         </thead>
@@ -295,6 +344,59 @@ lblABS041.XDataBind = lblABS041.GetBPMBindingString(d1Table);
                     <td class="TBborder col-1 align-middle col-grid3">
                         <aspxform:XLabel ID="lblABS049" runat="server" />
                     </td>
+
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS05" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS06" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS14" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS15" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS16" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS044" runat="server" />
+                                </td>
+                                <td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS045" runat="server" />
+                                </td>
+                                <%--<td class="TBborder col-1 align-middle col-grid4">
+                                    <aspxform:XLabel ID="lblABS047" runat="server" />
+                                </td>--%>
+
+
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblNEW_PAY_HRS" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS014" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS015" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS016" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS052" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS053" runat="server" />
+</td>
+<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS046" runat="server" />
+</td>
+<%--<td class="TBborder col-1 align-middle col-grid5">
+    <aspxform:XLabel ID="lblOTTYPE4_ABS047" runat="server" />
+</td>--%>
+
+
                             </tr>
                         </tbody>
                     </table>
