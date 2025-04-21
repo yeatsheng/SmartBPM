@@ -1,81 +1,4 @@
 ﻿var formId = "FRM002";
-debugger;
-window.onload = function () {
-    ////年度可用總金額千分位
-    //let txtBox = document.getElementById('<%= txtYearSubsidy.ClientID %>');
-    //if (txtBox && txtBox.value) {
-    //    txtBox.value = Number(txtBox.value).toLocaleString();
-    //}
-};
-
-//$(document).ready(function () {
-//    // 年度可用總金額千分位
-//    var $inputElement = $('#txtTemp1 input[type="text"]');
-//    if ($inputElement.length) {
-//        var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
-//        if (value !== "" && !isNaN(value)) {
-//            $inputElement.val(Number(value).toLocaleString());
-//        }
-//    }
-
-//    //var $inputElement = $('#txtYearSubsidy input[type="text"]');
-//    //if ($inputElement.length) {
-//    //    var value = $inputElement.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 先移除千分位
-//    //    if (value !== "" && !isNaN(value)) {
-//    //        $inputElement.val(Number(value).toLocaleString());
-//    //    }
-//    //}
-
-//    // 累計補助金額
-//    var $inputAccumulatedSubsidy = $('#txtTemp2 input[type="text"]');
-//    if ($inputAccumulatedSubsidy.length) {
-//        var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
-//        if (valueA !== "" && !isNaN(valueA)) {
-//            $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-//        }
-//    }
-    
-
-//    //var $inputAccumulatedSubsidy = $('#txtAccumulatedSubsidy input[type="text"]');
-//    //if ($inputAccumulatedSubsidy.length) {
-//    //    var valueA = $inputAccumulatedSubsidy.val().replace(/,/g, "").replace(/[^\d]/g, "");
-//    //    if (valueA !== "" && !isNaN(valueA)) {
-//    //        $inputAccumulatedSubsidy.val(Number(valueA).toLocaleString());
-//    //    }
-//    //}
-
-//    // 訓練費用、申請補助金額、核定補助金額
-//    function formatNumberInput($input) {
-//        let value = $input.val().replace(/,/g, "").replace(/[^\d]/g, ""); // 移除逗號 & 非數字
-//        if (value !== "" && !isNaN(value)) {
-//            $input.val(Number(value).toLocaleString()); // 自動加上千分位
-//        }
-//    }
-
-//    function restrictInputToNumbers(event) {
-//        if (!/[0-9]/.test(event.key)) { // 控制輸入數值
-//            event.preventDefault();
-//        }
-//    }
-
-//    $('#txtClassAmt').hide();
-//    $('#txtApplySubsidy').hide();
-//    $('#txtApprovedSubsidy').hide();
-//    // 監聽多個輸入框
-//    let $inputs = $("#txtTempClassAmt input, #txtTempApplySubsidy input, #txtTempApprovedSubsidy input");
-//    //let $inputs = $("#txtClassAmt input, #txtApplySubsidy input, #txtApprovedSubsidy input");
-
-
-//    $inputs.on("input", function () {
-//        formatNumberInput($(this));
-//    });
-
-//    $inputs.on("keypress", function (event) {
-//        restrictInputToNumbers(event);
-//    });
-//});
-
-
 
 function applyDoTransaction(data) {
     debugger;
@@ -156,20 +79,6 @@ function applyDoTransaction(data) {
 
     //塞完資料再檢查
     if (!validation(data)) return false;
-    
-
-
-    
-
-    ////action為送件則略過集董簽核
-    //if ($('#hidIsReportToChairman').val() == 'NO') {
-    //    var groupChairman = $('#hidGroupChairman').val();
-    //    var destinationuserD = $("#hidDestinationUserD").val();
-    //    if (action == '送件' && destinationuserD.indexOf(groupChairman) >= 0) {
-    //        destinationuserD = destinationuserA.replace(';' + groupChairman, '');
-    //        TOPCO.setFormValue('FRM002', 'DestinationUserD', destinationuserD);
-    //    }
-    //}
 
     return true;
 }
@@ -360,12 +269,12 @@ function validation(data) {
             if (msg != '') alert(msg);
             return false;
         }
-        if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
-            msg += validateMsg['NoClassTimeNumberValue'] + '\n';
-            //ClassTimeTitle.addClass('font-red');
-            if (msg != '') alert(msg);
-            return false;
-        }
+        //已有顯示"上課總時數為必填！NoClassTime"=>請移除"上課時數為必填! NoClassTimeNumberValue"
+        //if (frm002['SClassTime'] == '' || frm002['SClassTime'].trim().length == 0 || frm002['EClassTime'] == '' || frm002['EClassTime'].trim().length == 0) {
+        //    msg += validateMsg['NoClassTimeNumberValue'] + '\n'; 
+        //    if (msg != '') alert(msg);
+        //    return false;
+        //}
         if (SClassDate.getTime() == EClassDate.getTime()) {//處理同一天不同時間的大小
             let STimeArr = frm002['SClassTime'].split(':');
             let ETimeArr = frm002['EClassTime'].split(':');
@@ -415,10 +324,21 @@ function ValidationApprove(data) {
             }
         }
     }
-    //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填
-    if (bpStation === 'D' || bpStation === 'H') { //教育訓練主管(D)關卡自己填
+    //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填 
+    if (bpStation === 'H') { //教育訓練主管(D)關卡自己填
+        if (frm002['ApprovedSubsidy'] === '') {
+            msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
+            result = false;
+        }
+        //在人事階層主管(H)關卡將「核定補助金額」改為0=>可以填0，所以不該顯示提示訊息，應可送單
+        //if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
+        //    msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
+        //    result = false;
+        //}
+    }
+
+    if (bpStation === 'D') { //教育訓練主管(D)關卡自己填
         if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
-            //|| frm002['ApprovedSubsidy'] < 0
             msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
             result = false;
         }
@@ -444,7 +364,12 @@ function ValidationApprove(data) {
             }
         }
     }
-    
+    if (bpStation === 'G') {
+        if (frm002['QuitScript'] == '') {
+            msg += (validateMsg['NotxtQuitScriptValue'] + '\n');
+            result = false;
+        }
+    }
 
     if (bpStation === 'C') { // C-階層主管
         var comment = $('#uceFormComment_txtComment').val().trim();
@@ -498,42 +423,6 @@ function ValidationApprove(data) {
     if (bpStation === 'FINISH' && cocode !== "T") {
         alert(validateMsg['confirm2']);
     }
-
-
-    //if (bpStation === 'C') { //	C-階層主管，
-    //    var comment = $('#uceFormComment_txtComment').val().trim();
-
-    //    var ApplyDate = data['FormData']['APP_EFORM_COMMON']['ApplyDate'];
-    //    var ApplyDeptNO = data['FormData']['APP_EFORM_COMMON']['ApplyDeptNO'];
-    //    //條件1：根據申請人的年資起算日(WorkingAgeBeginDate)和申請日期，判斷申請人是否非到職(不含)1年。非到職(不含)1年的話，才符合條件。
-    //    var applySubsidy = parseInt(frm002['ApplySubsidy'], 10) || 0;
-    //    if (applySubsidy > 0) {//條件2：「申請補助金額」超過0元
-    //        //條件3：目前簽核者為申請人的直屬主管 且 目前簽核者非集團董事長(簽核角色：GroupChairman)
-    //        //三條件皆成立+意見欄位必填，才允許送單
-    //        if (comment === '') {
-    //            msg += validateMsg['commentValue'] + '\n';
-    //            result = false;
-    //        }
-
-    //    }
-    //    //result = false;
-    //}
-
-
-
-    //var attachmentsContainer = document.getElementById("uceFormFileUpload_attAttachFiles");
-    //var attachmentItems = attachmentsContainer.getElementsByClassName("yz-xform-field-attachments-item");
-   
-    //// 計算數量
-    //var attachmentCount = attachmentItems.length;
-    //if (bpStation == 'F') {
-    //    if (frm002['ApplyScript'] !== '2') { //申請原因非[註銷申請]需上傳
-    //        if (attachmentCount < 1) {//附件數量
-    //            msg += (validateMsg['AttachFilesValue'] + '\n');
-    //            result = false;
-    //        }
-    //    }
-    //}
 
 
     if (msg != '') alert(msg);
@@ -747,40 +636,10 @@ function ApplyShowUI() {
         }
     }
 
-    //var $ClassAmt = $('#txtClassAmt input[type="text"]');
-    //if ($("#hfTempDataDid").val() != "" && $("#hfTempDataDid").val() != undefined) { //草稿did
-    //    var val66 = "111";
-    //    var $ClassAmt = $('#txtClassAmt input[type="text"]');
-
-    //}
-
-    //var grid = agent.findGridFromTableName('', 'frm002_D1');
-    //var count = grid.Blocks.length;
-    //if (count == 1 && grid.Blocks[0].Eles[1].getValue() == '') {
-    //    agent.findGridFromTableName('', 'frm002_D1').clearBlocks();
-    //    var Aaron = new Person({
-    //        cocode: $("#uceFormApplyInfoHR_hidCoCode input").val(),
-    //        empno: $("#uceFormApplyInfoHR_hidXUser input").val(),
-    //        empname: $("#uceFormApplyInfoHR_hidXUserName input").val(),
-    //        deptno: $("#uceFormApplyInfoHR_hidApplyDeptNO input").val(),
-    //        deptname: $("#uceFormApplyInfoHR_divSignleDept span")[0].innerText
-    //    });
-    //    AddD1Data(Aaron);
-    //}
-    //CalNumberOfPeople();//計算受訓總人數
-    //IsShowDeferNote();
-    //if (TOPCO.RecedeStep != '') {//針對退件
-    //    $("a[name='DelD1Link']").removeAttr('onclick');
-    //}
+    
 }
 function ApproveShowUI() {
-    //var bpStation = $("#hidBpStation").val();
-    //if ($("#hidArea input").val() == "1") {
-    //    $("#rdoArea1").prop('checked', true);
-    //}
-    //else if ($("#hidArea input").val() == "2") {
-    //    $("#rdoArea2").prop('checked', true);
-    //}
+
     var SClassDateTemp = new Date(agent.FormTablesByName.FRM002.Rows[0].SClassDate);
     var SClassDate = formatInputDate(SClassDateTemp);
     $("div[id=lblSClassDate]").find('span')[0].innerText = SClassDate;
@@ -789,37 +648,6 @@ function ApproveShowUI() {
     $("div[id=lblEClassDate]").find('span')[0].innerText = EClassDate;
     $("#lblTempTotalEmpno span")[0].innerText = $("#hidTotalEmpno input").val() + " " + validateMsg['NumberOfPeopleValue'];
 
-    //var d1length = agent.FormTablesByName.frm002_D1.Rows.length;
-    //for (var i = 0; i < d1length; i++) {
-    //    $("div[name='lblTrainAmt']").find('span')[i].innerText = numeral(agent.FormTablesByName.frm002.Rows[0].Subsidy).format('0,0');
-    //}
-    //$("#lblClassAmt span")[0].innerText = numeral($("#lblClassAmt span")[0].innerText).format('0,0');
-    //$("#lblSubsidy span")[0].innerText = numeral($("#lblSubsidy span")[0].innerText).format('0,0');
-    //$("input[name='rdoClassAttribute']").removeAttr("disabled");
-    //if (bpStation == 'H') {
-    //    $("div[name='CaseH_After']").hide();
-    //}
-
-    //if ($("#hidClassAttribute input").val() == "0") {
-    //    $("#rdoClassAttribute1").prop('checked', true);
-    //}
-    //else if ($("#hidClassAttribute input").val() == "1") {
-    //    $("#rdoClassAttribute2").prop('checked', true);
-    //}
-    //if (bpStation != 'G') {
-    //    $("#lblClassAttributeTitle").prev()[0].innerText = '';//移除*
-    //    $("#lblClassTypeTitle").prev()[0].innerText = '';//移除*
-    //    $("#lblQuitScriptTitle").prev()[0].innerText = '';//移除*       
-    //    $("input[name ='rdoClassAttribute']").attr("disabled", "disabled");
-    //    $("div[name ='CaseG']").addClass('d-none');
-    //    $("div[name ='CaseOther']").removeClass('d-none');
-    //}
-    //else {
-    //    if ($("#hidClassType input").val() == '5') {
-    //        $("#hidClassTypeDesc").removeClass('d-none');
-    //    }
-    //}
-    //IsShowDeferNote();
 }
 function TimeUpdate(data) {
     var STime = "";
@@ -1030,38 +858,6 @@ function FinishHandle(tempData) {
     }
     return true;
 }
-
-//function getWorkingAgeBeginDate(ApplyEmpNo) {
-//    debugger;
-//    var workingAgeBeginDate = null;
-
-//    // AJAX同步呼叫 WebService，這裡用「測試區」網址，正式區換網址即可
-//    $.ajax({
-//        //url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx/GetEmployee',
-//        url: 'http://10.129.1.153/Hrws_Test/TSCIntegrationService.asmx?op=GetEmployee',
-//        type: 'POST',
-//        dataType: 'xml',
-//        async: false,  // 同步，確保拿到結果才往下
-//        contentType: 'application/x-www-form-urlencoded; charset=utf-8',
-//        data: {
-//            pEmployeeCode: ApplyEmpNo
-//        },
-//        success: function (response) {
-//            // 解析 XML 取 <WorkingAgeBeginDate>
-//            var dateNode = $(response).find('WorkingAgeBeginDate').text();
-//            if (dateNode) {
-//                workingAgeBeginDate = dateNode.split('T')[0]; // 只取日期部分
-//            }
-//        },
-//        error: function () {
-//            alert('無法取得年資起算日，請聯絡IT人員。');
-//        }
-//    });
-
-//    return workingAgeBeginDate;
-//}
-
-
 function isLessThanOneYear(workingAgeBeginDate, applyDate) {
     // 解析 workingAgeBeginDate，將其轉換為 Date 物件
     var startDate = new Date(workingAgeBeginDate);
@@ -1091,14 +887,4 @@ function addThousandsSeparator(value) {
     if (isNaN(num)) return value; // 若非數字，直接回傳原值
     return num.toLocaleString('en-US'); // 加千分位（英文格式）
 }
-//function isLessThanOneYear(beginDate, applyDate) {
-//    var begin = new Date(beginDate);
-//    var apply = new Date(applyDate);
-
-//    // 計算相差月份
-//    var yearDiff = apply.getFullYear() - begin.getFullYear();
-//    var monthDiff = (apply.getMonth() - begin.getMonth()) + (yearDiff * 12);
-
-//    return monthDiff < 12;  // 未滿 12 個月 = 未滿 1 年
-//}
 

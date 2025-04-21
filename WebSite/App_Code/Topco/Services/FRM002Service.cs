@@ -330,7 +330,7 @@ public class FRM002Service
 
             //去叫Get235Empno執行sql，看return甚麼
             var deptVal = "00235";
-            var dept235Leader = GetLeader(cocodeVal, deptVal);
+            var dept235Leader = GetLeader("A", deptVal);
 
             receiverList.Add(dept235Leader);
             receiverList.Add(_procSrv.GetBPRoleUser(cocodeVal, "HR_Admin"));
@@ -428,7 +428,20 @@ public class FRM002Service
 
                     // 簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
                     var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
-                    nextUsers += ";" + Chairman;
+                    // 分割現有 nextUsers 並移除空值
+                    var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+                    // 如果尚未包含董事長才加入
+                    if (!userList.Contains(chairman))
+                    {
+                        userList.Add(chairman);
+                    }
+                    // 重組為字串
+                    nextUsers = string.Join(";", userList);
+
+
+                    //var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
+                    //nextUsers += ";" + Chairman;
+
                 }
                 else {
                     nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);

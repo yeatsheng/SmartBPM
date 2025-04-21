@@ -155,7 +155,7 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
     <script src="../../scripts/eForm/Numeral.js"></script>
-    <script src="../../scripts/eForm/eform002.js?20250416001"></script>
+    <script src="../../scripts/eForm/eform002.js?20250421001"></script>
     <style>
     .w-10 {
             width: 11.6% !important;
@@ -186,7 +186,7 @@
                     <div class="row TBborder">
                         <div class="col-2 Title bg-gray">
                             <span class="font-red">*</span> 
-                           <%=PageLangs.Get("EForm002_UnitTitlee", "授課單位")%>
+                           <%=PageLangs.Get("EForm002_UnitTitlee", "主辦單位")%>
                         </div>
                         <div class="col-10 ContentA AlignL">
                             <aspxform:XTextBox ID="txtUnit" runat="server" BorderColor="#DCDCDC" BorderWidth="1" CssClass="w-100"></aspxform:XTextBox>
@@ -434,33 +434,38 @@
                     </br>
                     <div class="not007">
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm002_caption_1", "依現行教育訓練程序書之規定：")%>
+                            <%=PageLangs.Get("EForm002_caption_1", "依現行教育訓練程序書、外部訓練說明書之規定：")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm002_caption_2", "‧學分認列原則：(1) 每滿三小時認列一學分，未滿三小時者，依比例認列。 (2)單項課程與系列課程至多認列六學分。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm002_caption_3", "‧申請表須附資料：請申請同仁上傳課程相關資訊(課程時間、大綱、辦訓單位等)。")%>
+                            <%=PageLangs.Get("EForm002_caption_3", "‧請申請同仁檢附課程相關資訊(課程時間、大綱、辦訓單位、課程費用等)。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm002_caption_4", "‧若訓練課程改期或取消，煩請申請同仁發送「資料異動申請單」。")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm002_caption_5", "‧外部訓練之費用由同仁先行支付；待結訓後憑簽核通過之「個人教育訓練報告書」進行費用請款。")%>
+                            <%=PageLangs.Get("EForm002_caption_5", "‧外部訓練之費用由同仁先行支付；待結訓後憑簽核通過之「個人教育訓練報告書」及單據進行費用請款，語言課程須檢附出席率超過50%之證明")%>
                         </p>
                         <p class="ListText font-red" style="color: #831E16">
-                            <%=PageLangs.Get("EForm002_caption_6", "‧補助金額：(1) 一至四職等同仁每年以不超過新台幣一萬元為原則。(2) 五職等(含)以上同仁每年以不超過新台幣二萬元為原則。(3) 超過年度補助金額者須於表單內詳述受訓需求，表單簽核至集團董事長審核，經集團董事長核准後，費用得由公司補助。")%>
+                            <%=PageLangs.Get("EForm002_caption_6", "‧補助金額：(1) 一至四職等(含)同仁每年以不超過新台幣一萬元為原則。(2) 五職等(含)以上同仁每年以不超過新台幣二萬元為原則。(3) 超過年度補助金額者須於表單內詳述受訓需求，表單簽核至董事長審核，經董事長核准後，費用得由公司補助。(4) 語文課程費用得由公司補助二分之一，每年以不超過新臺幣一萬元為上限。")%>
                         </p>
-                        <p class="ListText font-red" style="color: #831E16">                        
+                        <%--<p class="ListText font-red" style="color: #831E16">                        
                             <%= string.Format(PageLangs.Get("EForm002_caption_7", "‧國外受訓同仁須填寫國外訓練切結書；長期進修同仁及專案培訓同仁須填寫工作契約，並交人力資源一部{0}"), HRAssist3) %>
                             <%=PageLangs.Get("EForm002_caption_71", "歸檔。")%>                        
+                        </p>--%>
+                        <p class="ListText font-red" style="color: #831E16">
+                            <%=PageLangs.Get("EForm002_caption_7", "‧國外受訓同仁須填寫國外訓練切結書；長期進修同仁及專案培訓同仁須填寫工作契約，並交人力資源一部")%>  <%= HRAssist3 %><%= PageLangs.Get("EForm002_caption_71", "歸檔。") %>                        
                         </p>
+
+
                         <p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm001_caption_8", "‧敬請於課程結束日往後算的一個月內發起「個人教育訓練報告書」，以利學分認列。")%>
                         </p>
-                        <p class="ListText font-red" style="color: #831E16">
+                        <%--<p class="ListText font-red" style="color: #831E16">
                             <%=PageLangs.Get("EForm001_caption_9", "‧「敎育訓練補助同仁資格律定」說明：任職未滿一年的同仁如欲申請敎育訓練補助，需經主管推薦且經集團董事長同意。")%>
-                        </p>
+                        </p>--%>
                     </div>
 
                     <div class="mt-4">

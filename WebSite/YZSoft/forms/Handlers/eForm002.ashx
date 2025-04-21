@@ -101,20 +101,4 @@ public class eForm002 : YZServiceHandler
 
         return result;
     }
-
-    //public object GetLeader(HttpContext context)
-    //{
-    //    var yz = new YZRequest(context);
-    //    var ApplyEmpNo = yz.GetString("ApplyEmpNo");
-    //        var cocode = yz.GetString("cocode");
-    //        var loginEmpNo = yz.GetString("loginEmpNo");
-    //    var LeaderVal = _frmSrv.GetUPLeaderDataTable(ApplyEmpNo,cocode,loginEmpNo);
-    //        //"2/9/2015 12:00:00 AM"
-
-    //    return new
-    //    {
-    //        success = true,
-    //        LeaderNo = LeaderVal // 回傳取得的 workDate 值
-    //    };
-    //}
 }
