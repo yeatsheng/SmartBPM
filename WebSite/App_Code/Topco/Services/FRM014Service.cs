@@ -1194,10 +1194,15 @@ order by duty_type,dutyno
         //string hiringManager = "tschto1"; 
         string recruiter = formData.FRM014.ODEmpNo ?? "";
         //string recruiter = "tscrto1";
-        
+
         //string territory = formData.APP_EFORM_COMMON.Cocode ?? "";
         //string territory = "TE01"; //招聘區域(部門) ，選單未設定,預設值填公司(例:安永生技/全越...)
-        string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);
+        //string territory = GetCocodeTerritory(formData.APP_EFORM_COMMON.Cocode);//不抓cocode中文，直接抓cocode未達三碼加上xx+00000
+        string territory = formData.APP_EFORM_COMMON.Cocode;
+        // 將代碼補滿 3 碼（右補 X），然後加上五個 0
+        territory = territory.PadRight(3, 'X') + "00000";
+
+
 
 
         //string workLocation = formData.FRM014.JobAddress ?? "";
@@ -1284,7 +1289,20 @@ order by duty_type,dutyno
         // 強制使用 TLS 1.2（數值 3072 代表 TLS 1.2）
         System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
 
-        string url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        string url = "";
+        string currentUrl = HttpContext.Current.Request.Url.ToString().ToLower();
+        if (currentUrl.Contains("portal.topco-global.com/bpm"))
+        {
+            // 正式區網址
+            url = "https://app.talentonline.io/tsc/talent-server/extension/requisitions";
+        }
+        else
+        {
+            // 測試區網址
+            url = "https://uatapp.talentonline.io/tsc/talent-server/extension/requisitions";
+        }
+
+
         // 使用 StringBuilder 建立 JSON
         StringBuilder jsonBuilder = new StringBuilder();
         jsonBuilder.Append("{");
@@ -1468,62 +1486,7 @@ order by duty_type,dutyno
         }
 
 
-        //try
-        //{
-        //    // 建立 HttpWebRequest 物件
-        //    HttpWebRequest request = (HttpWebRequest)WebRequest.Create(url);
-        //    request.Method = "POST";
-        //    request.ContentType = "application/json";
-        //    request.PreAuthenticate = true;
-
-        //    // 加入基本認證 Header
-        //    string credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tscadmin:tscadmin"));
-        //    request.Headers["Authorization"] = "Basic " + credentials;
-
-        //    // 轉換 JSON 字串為位元組陣列
-        //    byte[] byteArray = Encoding.UTF8.GetBytes(json);
-        //    request.ContentLength = byteArray.Length;
-
-        //    // 寫入資料到請求串流中
-        //    using (Stream dataStream = request.GetRequestStream())
-        //    {
-        //        dataStream.Write(byteArray, 0, byteArray.Length);
-        //    }
-
-        //    // 取得回應並顯示
-        //    using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-        //    {
-        //        using (Stream respStream = response.GetResponseStream())
-        //        using (StreamReader reader = new StreamReader(respStream))
-        //        {
-        //            string responseFromServer = reader.ReadToEnd();
-        //            Console.WriteLine("API 回應：");
-        //            Console.WriteLine(responseFromServer);
-        //            //寫log
-        //            updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json,responseFromServer);
-        //        }
-        //    }
-        //}
-        //catch (WebException ex)
-        //{
-        //    // 如果發生錯誤，嘗試讀取詳細錯誤資訊
-        //    using (var resp = ex.Response)
-        //    {
-        //        if (resp != null)
-        //        {
-        //            using (var stream = resp.GetResponseStream())
-        //            using (var reader = new StreamReader(stream))
-        //            {
-        //                string errorText = reader.ReadToEnd();
-        //                Console.WriteLine("錯誤詳細：");
-        //                Console.WriteLine(errorText);
-        //                //寫log
-        //                updateResponseFromServer(formData.APP_EFORM_COMMON.FormInstID, json, errorText);
-        //            }
-        //        }
-        //    }
-        //    Console.WriteLine("發生錯誤: " + ex.Message);
-        //}
+        
 
 
 
