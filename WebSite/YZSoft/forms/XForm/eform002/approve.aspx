@@ -179,7 +179,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250422010"></script>
+    <script src="../../scripts/eForm/eform002.js?20250422011"></script>
 
     <style>
         .TypeStyle { 
@@ -530,7 +530,7 @@
                 var bpStation = $("#hidBpStation").val();
                 //ApproveShowUI();
 
-               // 核定補助金額
+                // 核定補助金額
                 var ApprovedSubsidyDataValue = $('#txtApprovedSubsidy input').val();
 
                 //轉成千分位顯示的欄位
@@ -548,7 +548,7 @@
                     formatNumberWithCommas("#lblYearSubsidy .yz-xform-field-label, #lblClassAmt .yz-xform-field-label, #lblApplySubsidy .yz-xform-field-label, #lblAccumulatedSubsidy .yz-xform-field-label, ApprovedSubsidyvalue");
                 });
 
-              
+
                 var rblClassType = '<%= rblClassType.ClientID %>';
 
 
@@ -567,89 +567,14 @@
                     //$('#' + rblClassType + ' input[type="radio"]').prop('disabled', true);
                     $('#txtQuitScript textarea').attr('disabled', true);//禁用
                     //$('#txtQuitScript textarea').attr('disabled', true).hide();
-                    
+
                     $('#txtClassTypeOtherDesc input').attr('disabled', true);//禁用
                 }
 
 
                 debugger;
-                	//教育訓練主管(D)==>移除、H-人事階層主管自動帶入核定補助金額
-                if (bpStation === 'H') {
-
-                    //$('#txtApprovedSubsidy input').attr('disabled', false);//啟用
-                    $('#txtApprovedSubsidy input').attr('disabled', false).css({
-                        'border-color': 'Gainsboro',
-                        'border-width': '1px',
-                        'border-style': 'solid',
-                        'height': '30px'
-
-                    }); 
-                    $('#txtTempApprovedSubsidy input').attr('disabled', false).css({
-                        'border-color': 'Gainsboro',
-                        'border-width': '1px',
-                        'border-style': 'solid',
-                        'height': '30px'
-
-                    });
-
-                    var accumulatedSubsidyText = document.querySelector('#lblAccumulatedSubsidy .yz-xform-field-label').innerText;//累計補助金額
-                    var accumulatedSubsidy = parseInt(accumulatedSubsidyText.replace(/,/g, ''), 10) || 0;
-
-                    var applySubsidyText = document.querySelector('#lblApplySubsidy .yz-xform-field-label').innerText;//申請補助金額
-                    var yearSubsidyText = document.querySelector('#lblYearSubsidy .yz-xform-field-label').innerText;//年度可用總金額
-
-                    var applySubsidy = parseInt(applySubsidyText.replace(/,/g, ''), 10) || 0;
-                    var yearSubsidy = parseInt(yearSubsidyText.replace(/,/g, ''), 10) || 0;
-
-                    // 預設「核定補助金額」=「申請補助金額」
-                    var approvedSubsidy = applySubsidy;
-
-                    // 如果 (累計補助金額 + 申請補助金額) 超過 年度可用總金額
-                    if ((accumulatedSubsidy + applySubsidy) > yearSubsidy) {
-                        // 「核定補助金額」=「年度可用總金額」-「累計補助金額」
-                        approvedSubsidy = yearSubsidy - accumulatedSubsidy;
-                        //如果核定補助金額小於 0，則設定為 0
-                        if (approvedSubsidy < 0) {
-                            approvedSubsidy = 0;
-                        }
-                    }
-
-
-                    if (ApprovedSubsidyDataValue != 0) { //等於0代表還沒寫入過
-                        //問題：如果前一關卡教育訓練主管(D)已修改過核定金額，下一關卡教育訓練主管(D)應該顯示新的金額
-                        if (ApprovedSubsidyDataValue != approvedSubsidy) {
-                            $('#txtApprovedSubsidy input').val(ApprovedSubsidyDataValue);
-
-                            // 5. 把核定補助金額顯示到畫面上（加上千分位）
-                            $('#txtTempApprovedSubsidy input').val(formatWithComma(ApprovedSubsidyDataValue));
-
-                        } else {
-                            // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
-                            $('#txtApprovedSubsidy input').val(approvedSubsidy);
-
-                            // 5. 把核定補助金額顯示到畫面上（加上千分位）
-                            $('#txtTempApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
-                        }
-                    }
-                    else {
-                        // 把計算好的「核定補助金額」放到畫面上的欄位 (txtApprovedSubsidy)
-                        $('#txtApprovedSubsidy input').val(approvedSubsidy);
-
-                        // 5. 把核定補助金額顯示到畫面上（加上千分位）
-                        $('#txtTempApprovedSubsidy input').val(formatWithComma(approvedSubsidy));
-
-                    }
-                    
-
-                    
-
-                    // 4. 加上千分位逗號
-                    function formatWithComma(amount) {
-                        return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-                    }
-
-                }
-                else if (bpStation === 'D') {//20250422新增
+                //教育訓練主管(D)==>移除、H-人事階層主管自動帶入核定補助金額
+                if (bpStation === 'D' || bpStation === 'H') {//20250422新增
 
                     //$('#txtApprovedSubsidy input').attr('disabled', false);//啟用
                     $('#txtApprovedSubsidy input').attr('disabled', false).css({
