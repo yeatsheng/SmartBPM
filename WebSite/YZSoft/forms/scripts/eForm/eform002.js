@@ -97,6 +97,7 @@ function approveDoTransaction(data, action) {//簽核加上
     var formInstID = APP_EFORM_COMMON.FormInstID;
     //var oldSealTakeDate = frm002.OldSealTakeDate;
     var testDate = "20241206";
+    
 
     //var ApplyScriptVal =  frm002.ApplyScript;
     //var OldSealUsageVal = frm002.OldSealUsage;
@@ -116,8 +117,13 @@ function approveDoTransaction(data, action) {//簽核加上
     TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
     TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
+
+    if (frm002.IsToHRAdmin == true) {
+        TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    } else {
+        TOPCO.setFormValue('FRM002', 'DestinationUserH', "");
+    }
 
     //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
     //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
