@@ -343,7 +343,7 @@ function ValidationApprove(data) {
         //}
     }
 
-    if (bpStation === 'D' || bpStation === 'H') {
+    if (bpStation === 'D' || bpStation === 'H') {//人事主管(H)關卡也要加上Confirm視窗
         if (frm002['ApprovedSubsidy'] > frm002['ApplySubsidy']) { //核定大於申請
             if (confirm(validateMsg['confirm5'] + frm002['ApprovedSubsidy'] + validateMsg['confirm6'] + frm002['ApplySubsidy'] + validateMsg['confirm7'])) {
 
