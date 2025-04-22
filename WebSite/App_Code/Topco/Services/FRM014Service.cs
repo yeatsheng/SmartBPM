@@ -1174,22 +1174,27 @@ order by duty_type,dutyno
         string jobScript = formData.FRM014.JobScript ?? "";
         //string toWorkDay = formData.FRM014.WorkDateName ?? "";
         string toWorkDay = ""; //好聘為日期格式=>經人事確認傳空白 
+        string hiringDepartment = formData.APP_EFORM_COMMON.Cocode;
+        // 將代碼補滿 3 碼（右補 X），然後加上五個 0
+        hiringDepartment = hiringDepartment.PadRight(3, 'X') + formData.FRM014.DeptNo;
+
         //string hiringDepartment = formData.FRM014.DeptName ?? "";
 
-        var hiringDepartment = "";
-        if (formData.APP_EFORM_COMMON.Cocode == "A")
-        {
-            hiringDepartment = "AXX" + "00000";
-        }
-        else {
-            hiringDepartment = formData.APP_EFORM_COMMON.Cocode + "00000";
-        }
-
+        //var hiringDepartment = "";
+        //if (formData.APP_EFORM_COMMON.Cocode == "A")
+        //{
+        //    hiringDepartment = "AXX" + "00000";
+        //}
+        //else {
+        //    hiringDepartment = formData.APP_EFORM_COMMON.Cocode + "00000";
+        //}
 
         //string hiringDepartment = formData.FRM014.CoCode + formData.FRM014.DeptNo;
         //string hiringDepartment = "DEP1"; //人事確認所有部門都要匯入好聘, 由廠商協助匯
 
-        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
+        //改需求部門 Frm014.DeptNo 的部門主管dcd002.leader
+        string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.FRM014.DeptNo);
+        //string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
         //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
         //string hiringManager = "tschto1"; 
         string recruiter = formData.FRM014.ODEmpNo ?? "";
@@ -1458,8 +1463,46 @@ order by duty_type,dutyno
                     string responseFromServer = reader.ReadToEnd();
                     Console.WriteLine("API 回應：" + responseFromServer);
 
-                    // 儲存 API 交易記錄
-                    SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null);
+                    // 預設錯誤訊息為空
+                    string erroralertMessage = "";
+                    bool isError = false;
+
+                    try
+                    {
+                        var jsonResponse = JObject.Parse(responseFromServer);
+
+                        if (jsonResponse["status"] != null)
+                        {
+                            responseStatus = jsonResponse["status"].ToString();
+                        }
+
+                        if (jsonResponse["message"] != null)
+                        {
+                            erroralertMessage = jsonResponse["message"].ToString();
+                        }
+
+                        if (responseStatus != "200")
+                        {
+                            isError = true;
+                        }
+                    }
+                    catch
+                    {
+                        // JSON 無法解析，可依需求決定要不要設 error
+                    }
+
+                    // 儲存 Log
+                    //SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage);
+
+                    if (isError)
+                    {
+                        return erroralertMessage;
+                    }
+                    else {
+
+                        // 儲存 API 交易記錄
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, null);
+                    }
                 }
             }
         }
@@ -1483,13 +1526,8 @@ order by duty_type,dutyno
 
             // 儲存 API 交易記錄（錯誤情況）
             SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message);
+      
         }
-
-
-        
-
-
-
 
         return "true";
     }
@@ -1576,6 +1614,9 @@ order by duty_type,dutyno
                 responseStatus = "Error parsing JSON";
                 errorMessage = "Invalid JSON format";
             }
+
+
+
         }
 
         string sql = @"
@@ -1600,6 +1641,9 @@ order by duty_type,dutyno
 
             ee.Execute(sql, sqlParams);
         }
+
+
+
     }
 
 
