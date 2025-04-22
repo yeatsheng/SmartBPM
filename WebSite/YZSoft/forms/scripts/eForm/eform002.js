@@ -99,32 +99,14 @@ function approveDoTransaction(data, action) {//簽核加上
     var testDate = "20241206";
     
 
-    //var ApplyScriptVal =  frm002.ApplyScript;
-    //var OldSealUsageVal = frm002.OldSealUsage;
-    //var OldSealTypeNameVal = frm002.OldSealTypeName;
-    //var OldASNOVal = frm002.OldAsno_Ex;
-    //var resultValue = TOPCO.ajax('../../Handlers/eForm002.ashx?method=GetSealNo&cocode=' + Cocode + '&sealtype=' + frm002['ApplySealType'] + '&sealname=' + frm002['ApplySealName']);
-
-    //var val66 = frm002.OldSealUsageName;
-
-    //塞資料
-    //if (oldSealTakeDate !== "" || oldSealTakeDate !== "undefined") {
-    //    var formattedDate = oldSealTakeDate.split(" ")[0].replace(/\//g, "");
-    //    TOPCO.setFormValue('FRM002', 'OldSealTakeDate', formattedDate);
-    //}
-
-
     TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
     TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
 
-    if (frm002.IsToHRAdmin == true) {
-        TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
-    } else {
-        TOPCO.setFormValue('FRM002', 'DestinationUserH', "");
-    }
-
+    //if (frm002.IsToHRAdmin == true) {
+    //    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
+    //}
     //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
     //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
 
@@ -138,7 +120,7 @@ function approveDoTransaction(data, action) {//簽核加上
         var QuitScriptVal = $('#txtQuitScript textarea').val();
         TOPCO.setFormValue('FRM002', 'QuitScript', QuitScriptVal);
 
-
+        
     }
     if (bpStation == 'H' || bpStation == 'D') { //人事階層主管(H)和教育訓練主管(D)關卡
         //開放填寫核定補助金額ApprovedSubsidy，必填
