@@ -178,7 +178,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250421003"></script>
+    <script src="../../scripts/eForm/eform002.js?20250422001"></script>
 
     <style>
         .TypeStyle { 
@@ -771,7 +771,7 @@
                 rblClassTypeValue: "<%= PageLangs.Get("eform002_rblClassTypeValue","訓練類別必填！") %>",
                 OtherDescValue: "<%= PageLangs.Get("eform002_OtherDescValue","其他必填！") %>",
                 txtApprovedSubsidyValue: "<%= PageLangs.Get("eform002_ApprovedSubsidyValue","核定補助金額必填！") %>",
-                commentValue: "<%= PageLangs.Get("eform002_commentValue","目前簽核者為申請人的直屬主管意見欄位必填！") %>",
+                commentValue: "<%= PageLangs.Get("eform002_commentValue","請填寫推薦或說明此同仁申請此教育訓練課程之內容") %>",
                 NotxtQuitScriptValue: "<%= PageLangs.Get("eform002_NotxtQuitScriptValue","離職扣款說明為必填！") %>",
                 confirm1: "<%= PageLangs.Get("eform002_confirm1","若屬國外受訓需請受訓者填寫切結書－訓練，完成後才能歸檔，謝謝。") %>",
                 confirm2: "<%= PageLangs.Get("eform002_confirm2","若屬國外受訓需請受訓者填寫切結書－訓練；若屬長期進修，需請受訓者填寫工作契約，完成後才能歸檔，謝謝。") %>",

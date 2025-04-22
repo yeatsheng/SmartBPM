@@ -331,26 +331,19 @@ function ValidationApprove(data) {
         }
     }
     //核定補助金額,人事階層主管(H)和教育訓練主管(D)關卡：TextBox，必填 
-    if (bpStation === 'H') { //教育訓練主管(D)關卡自己填
+    if (bpStation === 'H' || bpStation === 'D') { //教育訓練主管(D)關卡自己填
         if (frm002['ApprovedSubsidy'] === '') {
             msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
             result = false;
         }
-        //在人事階層主管(H)關卡將「核定補助金額」改為0=>可以填0，所以不該顯示提示訊息，應可送單
+        //在教育訓練主管(D)、人事階層主管(H)關卡將「核定補助金額」改為0=>可以填0，所以不該顯示提示訊息，應可送單
         //if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
         //    msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
         //    result = false;
         //}
     }
 
-    if (bpStation === 'D') { //教育訓練主管(D)關卡自己填
-        if (frm002['ApprovedSubsidy'] === '' || frm002['ApprovedSubsidy'] === 0 || frm002['ApprovedSubsidy'] === "0") {
-            msg += validateMsg['txtApprovedSubsidyValue'] + '\n';
-            result = false;
-        }
-    }
-
-    if (bpStation === 'D') {
+    if (bpStation === 'D' || bpStation === 'H') {
         if (frm002['ApprovedSubsidy'] > frm002['ApplySubsidy']) { //核定大於申請
             if (confirm(validateMsg['confirm5'] + frm002['ApprovedSubsidy'] + validateMsg['confirm6'] + frm002['ApplySubsidy'] + validateMsg['confirm7'])) {
 
