@@ -431,7 +431,7 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtClassName input').val(ClassName);
 
     $('#txtClassTime input').val(ClassTime);
-    $('#txtClassTypeDesc input').val(ClassTypeDesc);
+    $('#txtClassTypeDesc input').val(ClassType);
     $('#txtUnit input').val(Unit);
 
     //var isDomestic = resultData.Area == "1";
