@@ -269,6 +269,31 @@ function validation(data) {
             }
         }
 
+        if (frm002['ClassCategory'] == 'M') {
+            var frm002d1row = '';
+            for (var i = 0; i < 1000; i++) {
+
+                var frm002D1b = data['FormData']['FRM002_D1'][i];
+                if (frm002D1b != undefined) {
+                    frm002d1row = frm002D1b['RelationRowGuid'];
+                }
+            }
+
+            for (var i = 0; i < frm002d1row; i++) {
+
+                var frm002D1 = data['FormData']['FRM002_D1'][i];
+
+                if (frm002D1['SubClassName'] == '') {
+                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtSubClassNameValue'] + '\n');
+                    result = false;
+                }
+
+                if (frm002D1['SubClassTime'] == '') {
+                    msg += ('序號:' + parseInt(i + 1) + '' + validateMsg['txtSubClassTimeValue'] + '\n');
+                    result = false;
+                }
+            }
+        } 
         
         
     }
