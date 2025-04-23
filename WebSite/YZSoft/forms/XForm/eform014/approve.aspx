@@ -774,8 +774,8 @@
               
         });
         TOPCO.FnAfterPost = function (data) {
-            debugger;
-            return APIHandle(TOPCO.tempData);
+            //debugger;
+            //return APIHandle(TOPCO.tempData);
 
 		//送件提交後事件   
             if (data.success === false) return false;
