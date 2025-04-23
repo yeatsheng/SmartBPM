@@ -258,7 +258,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241220008"></script>
+    <script src="../../scripts/eForm/eform014.js?20241220009"></script>
 </head>
 <body>
     <form runat="server">
@@ -774,8 +774,8 @@
               
         });
         TOPCO.FnAfterPost = function (data) {
-            //debugger;
-            //return APIHandle(TOPCO.tempData);
+            debugger;
+            return APIHandle(TOPCO.tempData);
 
 		//送件提交後事件   
             if (data.success === false) return false;

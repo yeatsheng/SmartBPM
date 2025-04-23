@@ -1223,8 +1223,19 @@ order by duty_type,dutyno
         //var externalJobCategories = formData.FRM014.JobType;
         var externalJobCategories = GetexternalJobCategories(formData.FRM014.JobType);
         var internalJobCategories = GetinternalJobCategories(formData.FRM014.JobType);
-        var requiredCertificates = formData.FRM014.Certificate ?? "";
-        var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
+        //var requiredCertificates = formData.FRM014.Certificate ?? "";
+        var rawCertificate = formData.FRM014.Certificate ?? "";
+        var formattedCertificate = rawCertificate
+            .Replace(" ", "\\n")
+            .Replace("\r\n", "\\n")
+            .Replace("\n", "\\n");
+
+        var requiredCertificates = formattedCertificate;
+
+        var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
+    .Replace("\n", "")
+    .Replace("\r", "");
+        //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
         var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);
 
@@ -1485,6 +1496,7 @@ order by duty_type,dutyno
                         {
                             isError = true;
                         }
+
                     }
                     catch
                     {

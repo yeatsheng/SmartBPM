@@ -73,14 +73,8 @@ function FinishHandle(tempData) {
 } 
 function APIHandle(tempData) {
     debugger;
-    //var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
-    //if (resultData.DestinationFinish == "") {
-    //    return false;
-    //}
-    //return true;
-
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
-    if (resultData.PostAPIFinish != "") {
+    if (resultData.PostAPIFinish != "true") {
         alert("錯誤訊息：" + resultData.PostAPIFinish);
         return false;
     }
