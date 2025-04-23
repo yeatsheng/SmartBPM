@@ -965,7 +965,6 @@ public class FRM002Service
             return false;
         }
     }
-
     public string SetDataStationFinish(Form002Data formData)
     {
         var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
@@ -976,58 +975,61 @@ public class FRM002Service
             {
                 ee.BeginTransaction();
 
-
+                // 基本欄位
                 var val1 = formData.APP_EFORM_COMMON.Cocode;
                 var val2 = formData.APP_EFORM_COMMON.FormInstID;
-
                 var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
                 var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
                 var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
                 var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
-
-
-                var val7 = formData.FRM002.ClassName ?? ""; // 避免 NULL 值
+                var val7 = formData.FRM002.ClassName ?? "";
                 var val8 = formData.FRM002.Unit ?? "";
-                var val9 = formData.FRM002.ClassTime;//上課總時數
-
-
+                var val9 = formData.FRM002.ClassTime;
 
                 string sClassDate = Convert.ToDateTime(formData.FRM002.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
                 string eClassDate = Convert.ToDateTime(formData.FRM002.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
 
-                // 如果是 decimal 類型的數字，直接轉換為字串
-                string classAmt = formData.FRM002.ClassTime; // 用 "0" 或其他格式來格式化數字
+                // 金額欄位處理，轉換失敗則為 0
+                decimal classAmt = 0;
+                decimal applySubsidy = 0;
+                decimal accumulatedSubsidy = 0;
+                decimal approvedSubsidy = 0;
+
+                decimal.TryParse(formData.FRM002.ClassAmt, out classAmt);
+                decimal.TryParse(formData.FRM002.ApplySubsidy, out applySubsidy);
+                decimal.TryParse(formData.FRM002.AccumulatedSubsidy, out accumulatedSubsidy);
+                decimal.TryParse(formData.FRM002.ApprovedSubsidy, out approvedSubsidy);
 
 
-
-                string approvedSubsidy = formData.FRM002.ApprovedSubsidy;
-
-                // 插入 Edureport 
-                ee.Execute(string.Format(@"
+                // 插入 Edureport (使用參數化 SQL)
+                ee.Execute(@"
                 INSERT INTO TOPCO_EFORM.dbo.Edureport 
                 (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
-                institute, studyhour, date1, date2, fee1, fee4) 
+                 institute, studyhour, date1, date2, fee1, fee2, fee3, fee4) 
                 VALUES 
-                ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
-                '{10}', {11}, '{12}', '{13}', {14}, {15})
-            ",
-                    formData.APP_EFORM_COMMON.Cocode,
-                    formData.APP_EFORM_COMMON.FormInstID,
-                    formData.APP_EFORM_COMMON.ApplyDate,
-                    formData.APP_EFORM_COMMON.ApplyEmpNo,
-                    formData.APP_EFORM_COMMON.ApplyEmpName,
-                    formData.APP_EFORM_COMMON.ApplyDeptNO,
-                    formData.APP_EFORM_COMMON.ApplyDeptName,
-                    "", // cmark 預設為空
-                    "0", // doc_no2 預設為 0
-                    formData.FRM002.ClassName ?? "", // 避免 NULL 值
-                    formData.FRM002.Unit ?? "",
-                    formData.FRM002.ClassTime,//上課總時數
-                    sClassDate,
-                    eClassDate,
-                    classAmt,
-                    approvedSubsidy
-                ));
+                (@cocode, @doc_no, @doc_time, @empno, @empnamec, @deptno, @deptno_des, @cmark, @doc_no2, @coursename,
+                 @institute, @studyhour, @date1, @date2, @fee1, @fee2, @fee3, @fee4)",
+                    new
+                    {
+                        cocode = val1,
+                        doc_no = val2,
+                        doc_time = formData.APP_EFORM_COMMON.ApplyDate,
+                        empno = val3,
+                        empnamec = val4,
+                        deptno = val5,
+                        deptno_des = val6,
+                        cmark = "",
+                        doc_no2 = "0",
+                        coursename = val7,
+                        institute = val8,
+                        studyhour = val9,
+                        date1 = sClassDate,
+                        date2 = eClassDate,
+                        fee1 = classAmt,
+                        fee2 = applySubsidy,
+                        fee3 = accumulatedSubsidy,
+                        fee4 = approvedSubsidy
+                    });
 
                 ee.Commit();
                 return "true";
@@ -1035,10 +1037,89 @@ public class FRM002Service
             catch (Exception ex)
             {
                 ee.Rollback();
-                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+                _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex));
                 return string.Empty;
             }
         }
     }
+
+    //public string SetDataStationFinish(Form002Data formData)
+    //{
+    //    var cocodeVal = formData.APP_EFORM_COMMON.Cocode;
+
+    //    using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
+    //    {
+    //        try
+    //        {
+    //            ee.BeginTransaction();
+
+
+    //            var val1 = formData.APP_EFORM_COMMON.Cocode;
+    //            var val2 = formData.APP_EFORM_COMMON.FormInstID;
+
+    //            var val3 = formData.APP_EFORM_COMMON.ApplyEmpNo;
+    //            var val4 = formData.APP_EFORM_COMMON.ApplyEmpName;
+    //            var val5 = formData.APP_EFORM_COMMON.ApplyDeptNO;
+    //            var val6 = formData.APP_EFORM_COMMON.ApplyDeptName;
+
+
+    //            var val7 = formData.FRM002.ClassName ?? ""; // 避免 NULL 值
+    //            var val8 = formData.FRM002.Unit ?? "";
+    //            var val9 = formData.FRM002.ClassTime;//上課總時數
+
+
+
+    //            string sClassDate = Convert.ToDateTime(formData.FRM002.SClassDate).ToString("yyyy-MM-dd HH:mm:ss");
+    //            string eClassDate = Convert.ToDateTime(formData.FRM002.EClassDate).ToString("yyyy-MM-dd HH:mm:ss");
+
+    //            // 如果是 decimal 類型的數字，直接轉換為字串
+    //            string classAmt = formData.FRM002.ClassAmt; // 用 "0" 或其他格式來格式化數字
+
+
+
+    //            string ApplySubsidy = formData.FRM002.ApplySubsidy;//申請補助金額
+    //            string AccumulatedSubsidy = formData.FRM002.AccumulatedSubsidy;//累計補助金額
+    //            string approvedSubsidy = formData.FRM002.ApprovedSubsidy;
+
+    //            // 插入 Edureport 
+    //            ee.Execute(string.Format(@"
+    //            INSERT INTO TOPCO_EFORM.dbo.Edureport 
+    //            (cocode, doc_no, doc_time, empno, empnamec, deptno, deptno_des, cmark, doc_no2, coursename,
+    //            institute, studyhour, date1, date2, fee1, fee2,fee3,fee4) 
+    //            VALUES 
+    //            ('{0}', '{1}', '{2}', '{3}', '{4}', '{5}', '{6}', '{7}', '{8}', '{9}',
+    //            '{10}', {11}, '{12}', '{13}', {14}, {15}, {16}, {17})
+    //        ",
+    //                formData.APP_EFORM_COMMON.Cocode,
+    //                formData.APP_EFORM_COMMON.FormInstID,
+    //                formData.APP_EFORM_COMMON.ApplyDate,
+    //                formData.APP_EFORM_COMMON.ApplyEmpNo,
+    //                formData.APP_EFORM_COMMON.ApplyEmpName,
+    //                formData.APP_EFORM_COMMON.ApplyDeptNO,
+    //                formData.APP_EFORM_COMMON.ApplyDeptName,
+    //                "", // cmark 預設為空
+    //                "0", // doc_no2 預設為 0
+    //                formData.FRM002.ClassName ?? "", // 避免 NULL 值
+    //                formData.FRM002.Unit ?? "",
+    //                formData.FRM002.ClassTime,//上課總時數
+    //                sClassDate,
+    //                eClassDate,
+    //                classAmt,
+    //                ApplySubsidy,
+    //                AccumulatedSubsidy,
+    //                approvedSubsidy
+    //            ));
+
+    //            ee.Commit();
+    //            return "true";
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            ee.Rollback();
+    //            _logSrv.Log(LogLevel.Warning, ex, string.Format("歸檔資料異動處置失敗, {0}, {1}", formData.APP_EFORM_COMMON.FormInstID, ex.ToString()));
+    //            return string.Empty;
+    //        }
+    //    }
+    //}
 
 }
