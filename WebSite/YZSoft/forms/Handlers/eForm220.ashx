@@ -1,0 +1,379 @@
+﻿<%@ WebHandler Language="C#" Class="eForm220" %>
+
+using System;
+using System.Web;
+using Topco.DAL.Services.DB;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+using Topco.DAL.Services.Encrypt;
+using System.Linq;
+using System.Text;
+using Topco.DAL;
+using System.Text;
+using System.IO;
+using System.Web.UI;
+using System.Web.SessionState;
+using System.Collections.Generic;
+using System.Linq;
+using Topco.DAL.Services.DB;
+using Topco.Utility.Services;
+using System.Xml.Linq;
+
+public class eForm220 : YZServiceHandler
+{
+    private readonly IDbService _dbSrv;
+    private readonly IEncryptService _encryptSrv;
+    private readonly IConfigService _configSrv;
+    private readonly IBPMClientService _bpmClientSrv;
+    private readonly ILogService _logSrv;
+    private readonly FRM220Service _frmSrv;
+
+    public eForm220()
+    {
+        _dbSrv = new DbService();
+        _encryptSrv = new EncryptService();
+        _configSrv = new ConfigService();
+        _bpmClientSrv = new BPMClientService();
+        _logSrv = new LogService();
+        _frmSrv = new FRM220Service(_dbSrv);
+    }
+    public object DoTransaction(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form220Data>();
+        var result = new FRM220DestinationUser();
+        var bpStation = GetBPstation();
+        var forminstid = formData.FRM220.EssNo;
+        var empno = formData.FRM220.EmpCode;
+        var revokeData = ObjectToXml(new
+        {
+            ef_form_id = "BPM220",
+            ef_sheet_no = formData.FRM220.FormInstID
+        });
+
+        switch (bpStation)
+        {
+            default:
+                result.DestinationUserA = _frmSrv.GetAllUsersInStationA(formData);
+                break;
+        }
+
+        if (true)
+        {
+            result.DestinationUserA = "03372";
+        }
+
+        //簽核
+        if (bpStation == "A")
+        {
+            //由階層主管關卡歸檔
+            var destinationUsers = result.DestinationUserA.Split(';');
+            var lastUser = destinationUsers.Any() ? destinationUsers[destinationUsers.Length - 1] : string.Empty;
+            //歸檔
+            if (LoginUser.UserID == lastUser)
+            {
+                //1. 更新撤銷狀態SetRevokeResult 
+                _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+                            _logSrv.Log(LogLevel.Information, string.Format("Call SetRevokeResult, forminstid= {0}, revokeData= {1}", forminstid, revokeData));
+                //2. 自動點名DoRollCall 
+                foreach (var frm220d1 in formData.FRM220_D1)
+                {
+                    _frmSrv.DoRollCall(frm220d1.Employeeid, formData.FRM220.leave_begin_date, formData.FRM220.leave_end_date);
+                }
+                //3. 取消請假單 刪除EF與K2代理
+                if (formData.FRM220.FormName == "請假單")
+                {
+                    var allRecords = _frmSrv.GetFRM220_D1ByEssNo("004", forminstid);
+                    //全部銷假
+                    if (allRecords.Count() == formData.FRM220_D1.Count)
+                    {
+                        //刪除代理設定
+                        if (_frmSrv.DeleteDelegation_K2(forminstid, empno))
+                        {
+                            _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(K2)完成, forminstid= {0}, empno= {1}", forminstid, empno));
+                        }
+                        if (_frmSrv.DeleteDelegation_EasyFlow(forminstid, empno))
+                        {
+                            _logSrv.Log(LogLevel.Information, string.Format("刪除代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}", forminstid, empno));
+                        }
+                    }
+                    //部分銷假
+                    else
+                    {
+                        var afterRecords = allRecords.Where(w => !formData.FRM220_D1.Select(s => s.leave_date).Contains(w.leave_date));
+                        //更新代理設定
+                        var dateRange = ConsolidateDateRanges(afterRecords.ToList());
+                        for (int i = 0; i < dateRange.Count(); i++)
+                        {
+                            //第一筆更新代理設定起訖日
+                            if (i == 0)
+                            {
+                                if (_frmSrv.UpdateDelegation_K2(forminstid, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                                {
+                                    _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                }
+                                if (_frmSrv.UpdateDelegation_EasyFlow(forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
+                                {
+                                    _logSrv.Log(LogLevel.Information, string.Format("更新代理設定(Easyflow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                }
+                            }
+                            //如有第二筆表示日期不連續需新增代理設定
+                            else
+                            {
+                                if (_frmSrv.AddDelegation_K2(forminstid, empno, dateRange[0].StartDate.ToString("yyyy/MM/dd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyy/MM/dd HH:mm:ss")))
+                                {
+                                    _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(K2)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                }
+                                if (_frmSrv.AddDelegation_EasyFlow(forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMddHHmmss"), dateRange[0].EndDate.ToString("yyyyMMddHHmmss")))
+                                {
+                                    _logSrv.Log(LogLevel.Information, string.Format("新增代理設定(EasyFlow)完成, forminstid= {0}, empno= {1}, startdate= {2}, startdate= {3}", forminstid, empno, dateRange[0].StartDate.ToString("yyyyMMdd HH:mm:ss"), dateRange[0].EndDate.ToString("yyyyMMdd HH:mm:ss")));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                //1. 更新撤銷狀態SetRevokeResult
+                _frmSrv.SetRevokeResult(forminstid, revokeData, "Agree", formData.APP_EFORM_COMMON.XUser, formData.FRM220.remark);
+            }
+        }
+
+
+        return result;
+    }
+    public object UpdateFormData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form220Data>();
+        var result = new FRM220DestinationUser();
+        var bpStation = GetBPstation();
+        var revokeData = ObjectToXml(new
+        {
+            ef_form_id = "BPM220",
+            ef_sheet_no = formData.APP_EFORM_COMMON.FormInstID
+        });
+
+        //開始關卡
+        if (bpStation == "")
+        {
+            _frmSrv.SetRevokeResult(formData.APP_EFORM_COMMON.FormInstID, revokeData, "Create", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+        }
+
+        return result;
+    }
+    public object RecedeApplyHandle(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form220Data>();
+        var bpStation = GetBPstation();
+        var revokeData = ObjectToXml(new
+        {
+            ef_form_id = "BPM220",
+            ef_sheet_no = formData.APP_EFORM_COMMON.FormInstID
+        });
+        _frmSrv.SetRevokeResult(formData.APP_EFORM_COMMON.FormInstID, revokeData, "Disagree", formData.APP_EFORM_COMMON.ApplyEmpNo, formData.FRM220.remark);
+
+        return true;
+    }
+
+
+    public object ValidateFormData(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formData = yzReq.GetFromPostData<Form220Data>();
+        var result = new FRM220Vaildation
+        {
+            attendanceClosed = "Y"
+        };
+
+        //判斷考勤是否關帳
+        foreach (var model in formData.FRM220_D1)
+        {
+            if (_frmSrv.CheckATMonthClosed(formData.FRM220.EmpCode, model.leave_date, model.leave_date) == "N")
+            {
+                result.attendanceClosed = "N";
+                break;
+            }
+        }
+
+
+        return result;
+    }
+
+    public object GetCancelForms(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var empno = yzReq.GetString("empno");
+        var formtype = yzReq.GetString("formtype");
+        List<CancelForm> result = new List<CancelForm>();
+        if (formtype != "All")
+        {
+            result = _frmSrv.GetCancelForms(formtype, empno).ToList();
+        }
+        else
+        {
+            result = _frmSrv.GetCancelForms("000", empno).ToList();
+        }
+
+        return result;
+    }
+    public object GetCancelRecords(HttpContext context)
+    {
+        var yzReq = new YZRequest(context);
+        var formName = yzReq.GetString("formname");
+        var formInstID = yzReq.GetString("forminstid");
+        if (!string.IsNullOrEmpty(formInstID))
+        {
+            return _frmSrv.GetFRM220_D1ByEssNo(formName, formInstID).Select(s =>
+            {
+                switch (s.class_code)
+                {
+                    case "1":
+                        s.class_code_text = "上班";
+                        break;
+                    case "2":
+                        s.class_code_text = "下班";
+                        break;
+                    case "3":
+                        s.class_code_text = "休息開始";
+                        break;
+                    case "4":
+                        s.class_code_text = "休息結束";
+                        break;
+                    default:
+                        break;
+                }
+                return s;
+            });
+        }
+
+        return null;
+    }
+    public static string ObjectToXml<T>(T obj) where T : class
+    {
+        if (obj == null)
+        {
+            return null;
+        }
+
+        try
+        {
+            // 建立XML文件
+            var doc = new XDocument();
+            // 新增XML宣告
+            doc.Declaration = new XDeclaration("1.0", "utf-8", null);
+
+            // 建立根元素
+            doc.Add(new XElement("Root"));
+
+            // 使用反射獲取物件屬性並轉換為XML元素
+            var properties = typeof(T).GetProperties();
+            foreach (var prop in properties)
+            {
+                object value = prop.GetValue(obj, null);  // C# 5.0 需要傳入null作為index參數
+                if (value != null)
+                {
+                    IEnumerable<T> enumerable = value as IEnumerable<T>;
+                    if (enumerable != null && !(value is string))
+                    {
+                        // 處理集合類型
+                        XElement listElement = new XElement(prop.Name);
+                        foreach (object item in enumerable)
+                        {
+                            if (item != null)
+                            {
+                                Type itemType = item.GetType();
+                                if (IsSimpleType(itemType))
+                                {
+                                    // 基本類型直接加入
+                                    listElement.Add(new XElement("Item", item.ToString()));
+                                }
+                                else
+                                {
+                                    // 複雜類型遞迴處理
+                                    string itemXml = ObjectToXml(item);
+                                    if (!string.IsNullOrEmpty(itemXml))
+                                    {
+                                        XDocument itemDoc = XDocument.Parse(itemXml);
+                                        listElement.Add(new XElement("Item", itemDoc.Root.Elements()));
+                                    }
+                                }
+                            }
+                        }
+                        doc.Root.Add(listElement);
+                    }
+                    else
+                    {
+                        // 處理一般屬性
+                        doc.Root.Add(new XElement(prop.Name, value.ToString()));
+                    }
+                }
+            }
+
+            // 使用StringWriter確保正確輸出XML宣告
+            var stringWriter = new StringWriter();
+            doc.Save(stringWriter);
+            return stringWriter.ToString();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(string.Format("物件轉換XML錯誤: {0}", ex.Message));
+            return null;
+        }
+    }
+
+    // 檢查是否為簡單類型
+    private static bool IsSimpleType(Type type)
+    {
+        if (type == null)
+        {
+            return false;
+        }
+
+        return type.IsPrimitive
+            || type == typeof(string)
+            || type == typeof(decimal)
+            || type == typeof(DateTime)
+            || type == typeof(TimeSpan)
+            || type == typeof(Guid);
+    }
+    public List<DateRange> ConsolidateDateRanges(List<FRM220_D1> frm220d1s)
+    {
+        // 排序日期
+        var sortedDates = frm220d1s.OrderBy(o => Convert.ToDateTime(o.leave_date)).ToList();
+        var result = new List<DateRange>();
+
+        DateRange currentRange = new DateRange
+        {
+            StartDate = Convert.ToDateTime(sortedDates[0].leave_date),
+            EndDate = Convert.ToDateTime(sortedDates[0].leave_date)
+        };
+
+        for (int i = 1; i < sortedDates.Count; i++)
+        {
+            // 如果當前日期等於前一個範圍的結束日期加1天，則擴展範圍，否則建立新範圍
+            if ((Convert.ToDateTime(sortedDates[i].leave_date) - currentRange.EndDate).Days == 1)
+            {
+                currentRange.EndDate = Convert.ToDateTime(sortedDates[i].leave_date);
+            }
+            else
+            {
+                // 將當前範圍加入結果清單
+                result.Add(currentRange);
+                // 建立新的範圍
+                currentRange = new DateRange
+                {
+                    StartDate = Convert.ToDateTime(sortedDates[i].leave_date),
+                    EndDate = Convert.ToDateTime(sortedDates[i].leave_date)
+                };
+            }
+        }
+
+        // 加入最後一個範圍
+        result.Add(currentRange);
+
+        return result;
+    }
+}
