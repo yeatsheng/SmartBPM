@@ -1197,6 +1197,9 @@ order by duty_type,dutyno
         //string hiringManager = GetLeader(formData.APP_EFORM_COMMON.Cocode, formData.APP_EFORM_COMMON.ApplyDeptNO);
         //string hiringManager = formData.APP_EFORM_COMMON.ApplyEmpNo ?? "";
         //string hiringManager = "tschto1"; 
+        string Examiners = hiringManager;
+
+
         string recruiter = formData.FRM014.ODEmpNo ?? "";
         //string recruiter = "tscrto1";
 
@@ -1415,6 +1418,7 @@ order by duty_type,dutyno
         jsonBuilder.Append(@"""workTime"": ""08:00~17:30"",");
         jsonBuilder.AppendFormat(@"""hiringDepartment"": ""{0}"",", hiringDepartment);
         jsonBuilder.AppendFormat(@"""hiringManager"": ""{0}"",", hiringManager);
+        jsonBuilder.AppendFormat(@"""Examiners"": ""{0}"",", Examiners);
         jsonBuilder.AppendFormat(@"""recruiter"": ""{0}"",", recruiter);
         jsonBuilder.AppendFormat(@"""territory"": ""{0}"",", territory);
         jsonBuilder.AppendFormat(@"""workLocation"": ""{0}"",", workLocation);
@@ -1423,12 +1427,12 @@ order by duty_type,dutyno
         jsonBuilder.AppendFormat(@"""jobContacts"": [""{0}""],", recruiter);
         jsonBuilder.Append(@"""predefinedProcesses"": [{");
         jsonBuilder.Append(@"""title"": ""主管面談"", ""examinations"": [{");
-        jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30, ""examiners"": [""tscrto1""],");
+        jsonBuilder.Append(@"""type"": ""videoInterview"", ""subject"": ""基礎面談"", ""duration"": 30,");
         jsonBuilder.Append(@"""examinerGuide"": ""請先自我介紹，再開始面談候選人."",");
         jsonBuilder.Append(@"""candidateGuide"": ""請準備一分鐘自我介紹.""");
         jsonBuilder.Append("}]},");
         jsonBuilder.Append(@"{""title"": ""適性測驗"", ""examinations"": [{");
-        jsonBuilder.Append(@"""type"": ""onlineExam"", ""subject"": ""cpas"", ""duration"": 10, ""examiners"": [""tscrto1""],");
+        jsonBuilder.Append(@"""type"": ""onlineExam"", ""subject"": ""cpas"", ""duration"": 10, ");
         jsonBuilder.Append(@"""candidateGuide"": ""請於10分鐘內迅速以直覺完成所有題目，不可缺題。""");
         jsonBuilder.Append("}]}],");
         jsonBuilder.Append(@"""postingChannels"": [{""code"": ""careerSite""}, {""code"": ""jobBank104"", ""setting"": { ""subscribeToMatchingLetters"": false }}],");
@@ -1508,6 +1512,8 @@ order by duty_type,dutyno
 
                     if (isError)
                     {
+                        // 儲存 API 交易記錄
+                        SaveApiTransaction(UID, url, json, responseStatus, responseFromServer, responseTimeMs, erroralertMessage);
                         return erroralertMessage;
                     }
                     else {
@@ -1538,7 +1544,8 @@ order by duty_type,dutyno
 
             // 儲存 API 交易記錄（錯誤情況）
             SaveApiTransaction(UID, url, json, "500", errorText, responseTimeMs, ex.Message);
-      
+
+            return ex.Message;
         }
 
         return "true";
@@ -1587,6 +1594,7 @@ order by duty_type,dutyno
         public string workTime { get; set; }
         public string hiringDepartment { get; set; }
         public string hiringManager { get; set; }
+        public string Examiners { get; set; }
         public string recruiter { get; set; }
         public string territory { get; set; }
         public string workLocation { get; set; }
