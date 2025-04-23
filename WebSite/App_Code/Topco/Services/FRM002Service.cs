@@ -359,7 +359,7 @@ public class FRM002Service
 
         //預設，A(崇越)公司的人力資源一部(00235)的部主管 + 人事處主管(簽核角色：HR_Admin) 03911 +人事處主管(簽核角色：HR_Admin)在A(崇越)公司的直屬主管
         var deptnoVal = "00235";
-        var dept235Leader = GetLeader(cocodeVal, deptnoVal);
+        var dept235Leader = GetLeader("A", deptnoVal);
         
         //var dept235all = Get235Empno();
         var HR_Admin = _procSrv.GetBPRoleUser(cocodeVal, "HR_Admin");//人事處主管
