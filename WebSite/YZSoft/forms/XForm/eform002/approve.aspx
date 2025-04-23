@@ -89,27 +89,16 @@
 
 
         //var formData = GetFormData<Form002Data>();
-        var groupChairman=_procSrv.GetBPRoleUser(formData.FRM002.CoCode, "GroupChairman"); //集董
-
-        ////「是否需要經集團董事長簽核」選擇不需要，表單流程中有集團董事長，在集團董事長的前一個簽核者關卡顯示上呈按鈕
-        //if (formData.FRM002.HasReportToBtn == "true" && GetBPstation() == "C" && LoginUser.UserID.Equals(formData.FRM002.ReportToPreSigner))
-        //{
-        //    uceFormApply.HasReportTo = false;
-        //}
-
-        ////公司階層主管C中集團董事長的前一個簽核者關卡且申請人的直屬主管不為集董時，顯示上呈按鈕
-        //if (FormSetting.IsShowReportTo && bpStation.Equals("C") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)) && srv.CheckSupervisorGC(formData, LoginUser))
-        //{
-        //    uceFormApply.HasReportTo = true;
-        //    hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
-        //}
-
+        var groupChairman=_procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "GroupChairman"); //集董
         //公司階層主管C中集團董事長的前一個簽核者關卡，顯示上呈按鈕
         if (FormSetting.IsShowReportTo && bpStation.Equals("C") && LoginUser.UserID.Equals(srv.ReportToPreSigner(formData, LoginUser)))
         {
             uceFormApply.HasReportTo = true;
             hidIsReportToChairman.Value = "NO"; //送件的狀態判斷，送件略過集董
         }
+        
+        hidGroupChairman.Value = groupChairman;
+
 
         //目前簽核者為集團董事長(簽核角色：GroupChairman)，簽核按鈕顯示同意、瞭解和退件
         if (GetBPstation() == "C" && LoginUser.UserID.Equals(groupChairman))
@@ -179,7 +168,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform002.js?20250422011"></script>
+    <script src="../../scripts/eForm/eform002.js?20250423001"></script>
 
     <style>
         .TypeStyle { 
@@ -499,6 +488,7 @@
                 <input type="hidden" id="hidIsReportToChairman" runat="server" />
                 <input type="hidden" id="hidDestinationUserC" runat="server">
                 <input type="hidden" id="hidGroupChairman" runat="server">
+
             </div>
             <div Style="display: none">
                 <aspxform:XLabel ID="hidApplyScript" runat="server" style="display: none;"></aspxform:XLabel>

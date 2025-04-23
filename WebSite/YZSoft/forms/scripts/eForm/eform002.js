@@ -102,14 +102,7 @@ function approveDoTransaction(data, action) {//簽核加上
     TOPCO.setFormValue('FRM002', 'DestinationUserB', resultData.DestinationUserB);
     TOPCO.setFormValue('FRM002', 'DestinationUserG', resultData.DestinationUserG);
     TOPCO.setFormValue('FRM002', 'DestinationUserD', resultData.DestinationUserD);
-    TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
-
-    //if (frm002.IsToHRAdmin == true) {
-    //    TOPCO.setFormValue('FRM002', 'DestinationUserH', resultData.DestinationUserH);
-    //}
-    //var ApprovedSubsidyVal = $('#txtApprovedSubsidy input').val().replace(/,/g, '');  // 先移除千分位逗號
-    //TOPCO.setFormValue('FRM002', 'ApprovedSubsidy', ApprovedSubsidyVal);
-
+    //TOPCO.setFormValue('FRM002', 'DestinationUserC', resultData.DestinationUserC);
 
 
     if (bpStation == 'G') { //G-教育訓練承辦
@@ -143,14 +136,14 @@ function approveDoTransaction(data, action) {//簽核加上
 
     //塞完資料再檢查
     if (!ValidationApprove(data)) return false;
-    
-    //action為送件則略過集董簽核
+    //action為送件、瞭解則略過集董簽核
     if ($('#hidIsReportToChairman').val() == 'NO') {
         var groupChairman = $('#hidGroupChairman').val();
-        var destinationuserC = $("#hidDestinationUserC").val();
-        if (action == '送件' && destinationuserC.indexOf(groupChairman) >= 0)
-            destinationuserC = destinationuserC.replace(';' + groupChairman, '');
-        TOPCO.setFormValue('FRM002', 'DestinationUserC', destinationuserC);
+        var destinationuserD = $("#hidDestinationUserD").val();
+        if ((action == '送件' || action == '瞭解') && destinationuserD.indexOf(groupChairman) >= 0) {
+            destinationuserD = destinationuserD.replace(';' + groupChairman, '');
+            TOPCO.setFormValue('FRM010', 'DestinationUserD', destinationuserD);
+        }
     }
 
 }
