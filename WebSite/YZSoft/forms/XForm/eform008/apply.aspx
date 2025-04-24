@@ -292,47 +292,47 @@
                         <div class="col-10 ContentB BrText">
                             <div class="col-12 row">
                                 <div class="col-3 row">
-                                    <div class="col-4 Title" id="worktimesTitle">
-                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbWorktimes" onchange="regtimeChecked(this)" />
+                                    <div class="col-6 Title" id="worktimesTitle">
+                                        <input type="checkbox" id="ckbWorktimes" onchange="regtimeChecked(this)" />
                                         <label class="regtime-label" for="ckbWorktimes"><%=PageLangs.Get("eform008_Worktimes", "上班")%></label>
                                     </div>
-                                    <div class="col-8 ContentB">
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
+                                    <div class="col-6 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
                                         <div class="symbol">：</div>
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Min" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlWorktimes_Min" runat="server"></aspxform:XDropDownList>
                                     </div>
                                 </div>
                                 <div class="col-3 row divSales">
-                                    <div class="col-4 Title" id="resttimesTitle">
-                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbResttimes" onchange="regtimeChecked(this)" />
+                                    <div class="col-6 Title" id="resttimesTitle">
+                                        <input type="checkbox" id="ckbResttimes" onchange="regtimeChecked(this)" />
                                         <label class="regtime-label" for="ckbResttimes"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></label>
                                     </div>
-                                    <div class="col-8 ContentB">
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
+                                    <div class="col-6 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
                                         <div class="symbol">：</div>
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Min" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlResttimes_Min" runat="server"></aspxform:XDropDownList>
                                     </div>
                                 </div>
                                 <div class="col-3 row divSales">
-                                    <div class="col-4 Title" id="resttimeeTitle">
-                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbResttimee" onchange="regtimeChecked(this)" />
+                                    <div class="col-6 Title" id="resttimeeTitle">
+                                        <input type="checkbox" id="ckbResttimee" onchange="regtimeChecked(this)" />
                                         <label class="regtime-label" for="ckbResttimee"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></label>
                                     </div>
-                                    <div class="col-8 ContentB">
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
+                                    <div class="col-6 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
                                         <div class="symbol">：</div>
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Min" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlResttimee_Min" runat="server"></aspxform:XDropDownList>
                                     </div>
                                 </div>
                                 <div class="col-3 row">
-                                    <div class="col-4 Title" id="worktimeeTitle">
-                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbWorktimee" onchange="regtimeChecked(this)" />
+                                    <div class="col-6 Title" id="worktimeeTitle">
+                                        <input type="checkbox" id="ckbWorktimee" onchange="regtimeChecked(this)" />
                                         <label class="regtime-label" for="ckbWorktimee"><%=PageLangs.Get("eform008_Worktimee", "下班")%></label>
                                     </div>
-                                    <div class="col-8 ContentB">
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
+                                    <div class="col-6 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
                                         <div class="symbol">：</div>
-                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Min" runat="server"></aspxform:XDropDownList>
+                                        <aspxform:XDropDownList CssClass="w-50" ID="ddlWorktimee_Min" runat="server"></aspxform:XDropDownList>
                                     </div>
                                 </div>
                             </div>
@@ -486,7 +486,7 @@
             const timeTypes = {
                 'Worktimes': '#ddlWorktimes',
                 'Resttimes': '#ddlResttimes',
-                'Resttimee': '#ddlResttimes',
+                'Resttimee': '#ddlResttimee',
                 'Worktimee': '#ddlWorktimee'
             };
 
@@ -516,8 +516,7 @@
                 $('#divRule').show();
             }
 
-
-
+            regdateChange();
 
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });

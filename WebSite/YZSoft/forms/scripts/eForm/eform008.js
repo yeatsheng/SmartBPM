@@ -436,7 +436,7 @@ function regtimeChecked(trigger) {
     const timeTypes = {
         'Worktimes': '#ddlWorktimes',
         'Resttimes': '#ddlResttimes',
-        'Resttimee': '#ddlResttimes',
+        'Resttimee': '#ddlResttimee',
         'Worktimee': '#ddlWorktimee'
     };
 
