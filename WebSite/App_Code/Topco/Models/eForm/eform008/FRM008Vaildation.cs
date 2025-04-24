@@ -10,4 +10,7 @@ public class FRM008Vaildation
     public string MonthClosed { get; set; }
     public string RegCountCheck_Month { get; set; }
     public string RegCountCheck_Year { get; set; }
+    public string MathchedCorp { get; set; }
+    public string form_corp { get; set; }
+    public string apply_corp { get; set; }
 }

@@ -333,6 +333,12 @@ function validation(data) {
         return false;
     }
 
+    //檢核[員工]所屬公司別
+    if (validResult.MathchedCorp != "Y") {
+        alert(validateMsg["corpNotMatched"].replace('{0}', validResult.apply_corp).replace('{1}', validResult.form_corp));
+        return false;
+    }
+
     if (msg != '') alert(msg);
 
     return msg == '';
@@ -425,6 +431,41 @@ function includeHighChange(val, e, target) {
     TOPCO.ajax('../../Handlers/eForm008.ashx?method=SetAttesterListCache&cacheName=' + attesterCacheName + '&cocode=' + cocode + '&includehigh=' + includehigh);
 
 }
+function regtimeChecked(trigger) {
+    const triggerId = trigger.id;
+    const timeTypes = {
+        'Worktimes': '#ddlWorktimes',
+        'Resttimes': '#ddlResttimes',
+        'Resttimee': '#ddlResttimes',
+        'Worktimee': '#ddlWorktimee'
+    };
+
+    // 找出觸發的時間類型
+    const timeType = Object.keys(timeTypes).find(type => triggerId.includes(type));
+    if (!timeType) return;
+
+    const selector = timeTypes[timeType];
+    const $hourSelect = $(`${selector}_Hour select`);
+    const $minSelect = $(`${selector}_Min select`);
+    const $hourDiv = $(`${selector}_Hour`);
+    const $minDiv = $(`${selector}_Min`);
+
+    if (trigger.checked) {
+        // 啟用時間選擇
+        $hourSelect.prop('disabled', false);
+        $minSelect.prop('disabled', false);
+        $hourDiv.removeClass('disabled');
+        $minDiv.removeClass('disabled');
+    } else {
+        // 停用時間選擇
+        $hourSelect.prop('disabled', true);
+        $minSelect.prop('disabled', true);
+        $hourDiv.addClass('disabled');
+        $minDiv.addClass('disabled');
+        $hourSelect.val('');
+        $minSelect.val('');
+    }
+}
 function regreasonChange(val, e, target) {
     $('.divTempcard').hide();
     $('.divObject').hide();
@@ -461,10 +502,12 @@ function otherregreasonChange(val, e, target) {
         if ($('#txtTempcardno input').val() == '0000') {
             $('#txtTempcardno input').val('');
         }
+        $('#tempcardTitle').html(Common["TempCard"]);
     }
     if (otherregreason == '2') {
         $('#txtTempcardno').hide();
         $('#txtTempcardno input').val('0000');
+        $('#tempcardTitle').html(Common["SystemError"]);
     }
 }
 function regdateChange(val, e, target) {

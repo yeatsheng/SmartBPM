@@ -154,6 +154,7 @@ public class eForm008 : YZServiceHandler
             IsSales = "N"
         };
         var cocode = formData.APP_EFORM_COMMON.Cocode;
+        var coabbv = formData.APP_EFORM_COMMON.CoAbbv;
         var empno = formData.FRM008.empno;
         var regdates = formData.FRM008.regdates;
         var regdatee = formData.FRM008.regdatee;
@@ -240,7 +241,20 @@ public class eForm008 : YZServiceHandler
                 }
             }
         }
+        
+        //檢核[員工]所屬公司別
+        var formCorp = string.Empty;
+        if (_frmSrv.IsMatcheCorp(cocode, empno, out formCorp))
+        {
+            result.MathchedCorp = "Y";
+        }
+        else
+        {
+            result.MathchedCorp = "N";
+        }
 
+        result.apply_corp = coabbv;
+        result.form_corp = formCorp;
 
         return result;
     }

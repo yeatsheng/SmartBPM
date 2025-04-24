@@ -421,6 +421,12 @@ public class FRM008Service
     {
         return _hrmSrv.HasAttendanceFullSalary(empno) == "Y";
     }
+    public bool IsMatcheCorp(string cocode, string empno, out string empCorpAbbv)
+    {
+        var hrmEmpData = _hrmSrv.GetEmployeeData(empno);
+        empCorpAbbv = hrmEmpData.CorporationName;
+        return cocode == hrmEmpData.CorporationCode.Replace("XX", "");
+    }
     public DataTable GetEFProjects(string empno)
     {
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.EasyFlowConnString))

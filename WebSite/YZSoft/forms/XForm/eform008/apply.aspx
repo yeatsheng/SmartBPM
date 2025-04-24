@@ -133,7 +133,7 @@
 
         //是否為幕僚人員
         hidIsStaff.Value = srv.CheckIsStaff(LoginUser.UserID) ? "Y" : "N";
-        //是否為人事規擋
+        //是否為人事歸檔
         hidIsHRFinish.Value = new List<string> { "T", "Z" }.Contains(LoginUser.UserID.Substring(0, 1)) ? "Y" : "N";
 
         if (Request["did"] != null)//草稿
@@ -188,7 +188,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js"></script>
-    <script src="../../scripts/eForm/eform008.js?20250328001"></script>
+    <script src="../../scripts/eForm/eform008.js?20250423014"></script>
     <style type="text/css">
         .rule {
             display: none;
@@ -198,6 +198,22 @@
 
         .notFilled {
             color: red;
+        }
+
+        .disabled {
+            background-color: rgb(233, 236, 239);
+        }
+
+        .TableText{
+            margin: 0.5rem;
+        }
+
+        .regtime-input{
+            margin-bottom: 0.1rem;
+            margin-right: 2rem;
+        }
+        .regtime-label{
+            margin-left: 0.3rem;
         }
     </style>
 </head>
@@ -217,7 +233,7 @@
                             <span id="empnoTitle"><%=PageLangs.Get("eform008_Empno", "員工")%></span>
                         </div>
                         <div class="col-10 ContentB">
-                            <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap"  OnClientSelectedValueChanged="emplistChange">
+                            <cc1:AutoComplete ID="ccEmpList" TextField="empname" ValueField="empno" runat="server" SearchField="empno,empname" class="yz-xform-field-wrap" OnClientSelectedValueChanged="emplistChange">
                                 <Columns>
                                     <cc1:AutoCompleteColumn BaseFieldName="empno" HorizontalAlign="Center" Width="100px"
                                         Title="工號" />
@@ -273,38 +289,55 @@
                             <span class="font-red">*</span>
                             <span id="regtimeTitle"><%=PageLangs.Get("eform008_RegTime", "補登類別時間")%></span>
                         </div>
-                        <div class="col-10 ContentB">
-                            <div class="col-3 row">
-                                <div class="col-4 Title" id="worktimesTitle"><%=PageLangs.Get("eform008_Worktimes", "上班")%></div>
-                                <div class="col-8 ContentB">
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
-                                    <div class="symbol">：</div>
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Min" runat="server"></aspxform:XDropDownList>
+                        <div class="col-10 ContentB BrText">
+                            <div class="col-12 row">
+                                <div class="col-3 row">
+                                    <div class="col-4 Title" id="worktimesTitle">
+                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbWorktimes" onchange="regtimeChecked(this)" />
+                                        <label class="regtime-label" for="ckbWorktimes"><%=PageLangs.Get("eform008_Worktimes", "上班")%></label>
+                                    </div>
+                                    <div class="col-8 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Hour" runat="server"></aspxform:XDropDownList>
+                                        <div class="symbol">：</div>
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimes_Min" runat="server"></aspxform:XDropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-3 row divSales">
+                                    <div class="col-4 Title" id="resttimesTitle">
+                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbResttimes" onchange="regtimeChecked(this)" />
+                                        <label class="regtime-label" for="ckbResttimes"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></label>
+                                    </div>
+                                    <div class="col-8 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
+                                        <div class="symbol">：</div>
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Min" runat="server"></aspxform:XDropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-3 row divSales">
+                                    <div class="col-4 Title" id="resttimeeTitle">
+                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbResttimee" onchange="regtimeChecked(this)" />
+                                        <label class="regtime-label" for="ckbResttimee"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></label>
+                                    </div>
+                                    <div class="col-8 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
+                                        <div class="symbol">：</div>
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Min" runat="server"></aspxform:XDropDownList>
+                                    </div>
+                                </div>
+                                <div class="col-3 row">
+                                    <div class="col-4 Title" id="worktimeeTitle">
+                                        <input class="form-check-input regtime-input" type="checkbox" id="ckbWorktimee" onchange="regtimeChecked(this)" />
+                                        <label class="regtime-label" for="ckbWorktimee"><%=PageLangs.Get("eform008_Worktimee", "下班")%></label>
+                                    </div>
+                                    <div class="col-8 ContentB">
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
+                                        <div class="symbol">：</div>
+                                        <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Min" runat="server"></aspxform:XDropDownList>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-3 row divSales">
-                                <div class="col-4 Title" id="resttimesTitle"><%=PageLangs.Get("eform008_Resttimes", "休息開始")%></div>
-                                <div class="col-8 ContentB">
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Hour" runat="server"></aspxform:XDropDownList>
-                                    <div class="symbol">：</div>
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimes_Min" runat="server"></aspxform:XDropDownList>
-                                </div>
-                            </div>
-                            <div class="col-3 row divSales">
-                                <div class="col-4 Title" id="resttimeeTitle"><%=PageLangs.Get("eform008_Resttimee", "休息結束")%></div>
-                                <div class="col-8 ContentB">
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Hour" runat="server"></aspxform:XDropDownList>
-                                    <div class="symbol">：</div>
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlResttimee_Min" runat="server"></aspxform:XDropDownList>
-                                </div>
-                            </div>
-                            <div class="col-3 row">
-                                <div class="col-4 Title" id="worktimeeTitle"><%=PageLangs.Get("eform008_Worktimee", "下班")%></div>
-                                <div class="col-8 ContentB">
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Hour" runat="server"></aspxform:XDropDownList>
-                                    <div class="symbol">：</div>
-                                    <aspxform:XDropDownList CssClass="w-100" ID="ddlWorktimee_Min" runat="server"></aspxform:XDropDownList>
-                                </div>
+                            <div class="col-12">
+                                <p class="TableText font-red"><%=PageLangs.Get("eform008_regtime_remind", "請依需求勾選補登類別")%></p>
                             </div>
                         </div>
                     </div>
@@ -443,11 +476,34 @@
                 var emp = $("#ccEmpList_xtxt_Value input").val();
                 if (emp != empno) {
                     $('#divIsAgent').show();
-                } 
+                }
             }
 
             if (cocode == 'J07' || cocode == 'J10' || cocode == 'J17') {
                 $('.divEmpList').show();
+            }
+
+            const timeTypes = {
+                'Worktimes': '#ddlWorktimes',
+                'Resttimes': '#ddlResttimes',
+                'Resttimee': '#ddlResttimes',
+                'Worktimee': '#ddlWorktimee'
+            };
+
+            // 遍歷所有時間類型進行停用
+            for (const [_, selector] of Object.entries(timeTypes)) {
+                const $hourSelect = $(`${selector}_Hour select`);
+                const $minSelect = $(`${selector}_Min select`);
+                const $hourDiv = $(`${selector}_Hour`);
+                const $minDiv = $(`${selector}_Min`);
+
+                // 停用時間選擇
+                $hourSelect.prop('disabled', true);
+                $minSelect.prop('disabled', true);
+                $hourDiv.addClass('disabled');
+                $minDiv.addClass('disabled');
+                $hourSelect.val('');
+                $minSelect.val('');
             }
 
             if (cocode == 'T') {
@@ -460,11 +516,16 @@
                 $('#divRule').show();
             }
 
+
+
+
             TOPCO.lockRejectForm(); //退件後會將所有欄位(BPM控件)設定為唯讀
         });
         Common = {
             FormTitle: '<%= PageLangs.Get("eform008_FormName", "出勤補登單") %>',
-            Delayed: '<%= PageLangs.Get("eform008_DelayedTitle", "逾期補登") %>'
+            Delayed: '<%= PageLangs.Get("eform008_DelayedTitle", "逾期補登") %>',
+            TempCard: '<%=PageLangs.Get("eform008_TempCard", "臨時卡卡號")%>',
+            SystemError: '<%=PageLangs.Get("eform008_SystemError", "系統異常")%>',
         };
         validateMsg = {
             delayWarning: '<%= PageLangs.Get("eform008_waring_delay", "提醒您，出勤補登日期須於出勤異常當日起{0}個工作日內登錄, 逾期補登將簽核至總經理，請確認！")%>',
@@ -496,6 +557,7 @@
             attesterEmpty: '<%= PageLangs.Get("eform008_validate_attester_empty", "證明同仁為必填！")%>',
             tempcardEmpty: '<%= PageLangs.Get("eform008_validate_tempcard_empty", "臨時卡卡號為必填！")%>',
             projectEmpty: '<%= PageLangs.Get("eform008_validate_project_empty", "專案資訊為必填！")%>',
+            corpNotMatched: '<%= PageLangs.Get("eform008_validate_corpNotMatched", "您所屬公司別{0}與表單公司{1}不符, 請切換公司！")%>',
         };
     </script>
 </body>
