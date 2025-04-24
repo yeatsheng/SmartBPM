@@ -38,7 +38,7 @@
             default:
                 break;
         }
-        hidFormType.Text = formType;
+        hidFormType.Value = formType;
 
         hidEmpCode.XDataBind = hidEmpCode.GetBPMBindingString(masterTable, colName: "EmpCode");
         lblEmployee.XDataBind = lblEmployee.GetBPMBindingString(masterTable, colName: "EmpName");
