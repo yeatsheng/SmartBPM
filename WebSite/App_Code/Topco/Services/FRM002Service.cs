@@ -435,9 +435,19 @@ public class FRM002Service
                     {
                         userList.Add(chairman);
                     }
-                    // 重組為字串
-                    nextUsers = string.Join(";", userList);
+                    //// 重組為字串
+                    //nextUsers = string.Join(";", userList);
 
+                    // 排序列表，如果有集董將 groupChairman 放在最後
+                    if (userList.Contains(groupChairman))
+                    {
+                        userList.Remove(groupChairman); // 確保不重複
+                        userList.Add(groupChairman);
+                        // 重新組合為字串
+                        nextUsers = string.Join(";", userList);
+                    }
+
+                    
 
                     //var Chairman = _procSrv.GetBPRoleUser(formData.APP_EFORM_COMMON.Cocode, "Chairman");
                     //nextUsers += ";" + Chairman;
@@ -469,7 +479,16 @@ public class FRM002Service
             var BPChainID = GetBPChain(dclassVal, ApplySubsidyVal, cocodeVal);    
             nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, BPChainID, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
 
-
+            // 分割現有 nextUsers 並移除空值
+            var userList = nextUsers.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            // 排序列表，如果有集董將 groupChairman 放在最後
+            if (userList.Contains(groupChairman))
+            {
+                userList.Remove(groupChairman); // 確保不重複
+                userList.Add(groupChairman);
+                // 重新組合為字串
+                nextUsers = string.Join(";", userList);
+            }
         }
 
         //找無XPASS1欄位 或 XPASS1欄位內容為N或空或NULL，表示在試用期內簽核至「supers-0(董事長級)」+ 董事長(簽核角色：Chairman)
