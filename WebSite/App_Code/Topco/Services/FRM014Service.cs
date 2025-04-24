@@ -1238,6 +1238,7 @@ order by duty_type,dutyno
         var requiredComputerSkills = (formData.FRM014.ComputeSkill ?? "").Replace("\r\n", "")
     .Replace("\n", "")
     .Replace("\r", "");
+
         //var requiredComputerSkills = formData.FRM014.ComputeSkill ?? "";
         //var requiredComputerSkills = GetrequiredComputerSkills(formData.FRM014.ComputeSkill);
         var requiredDegrees = GetrequiredDegrees(formData.FRM014.Education);

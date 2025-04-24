@@ -8,7 +8,7 @@ $(document).ready(function () {
 
 
 function DoTransaction(data) {
-    debugger;
+
     TOPCO.tempData = data;
     var bpStation = $("#hfBpStation").val();
     var ODExtNo = $("#hfODExtNo").val();
@@ -59,12 +59,17 @@ function DoTransaction(data) {
     TOPCO.setFormValue('FRM014', 'DestinationUserA', resultData.DestinationUserA);
     TOPCO.setFormValue('FRM014', 'DestinationUserE', resultData.DestinationUserE);
     TOPCO.setFormValue('FRM014', 'DestinationUserD', resultData.DestinationUserD);
+    debugger;
+    if (bpStation == "FINISH") {//FINISH
+        if (!APIHandle(data)) return false;
+    }
+
+    
     
     if (!validation(data)) return false;//避免內部職稱尚未塞入就控卡
     return true;
 }
 function FinishHandle(tempData) {
-    debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=FinishHandle', tempData['FormData']);
     if (resultData.DestinationFinish == "") {
         return false;
@@ -75,8 +80,12 @@ function APIHandle(tempData) {
     debugger;
     var resultData = TOPCO.ajax('../../Handlers/eForm014.ashx?method=APIHandle', tempData['FormData']);
     if (resultData.PostAPIFinish != "true") {
+        // 先跳出自己的錯誤提示
         alert("錯誤訊息：" + resultData.PostAPIFinish);
-        return false;
+        // 直接丟例外，後面不會再執行，也不會被 BPM 底層接住
+        //throw new Error("APIHandle 停止流程：" + resultData.PostAPIFinish);
+
+        return false
     }
     return true;
 
@@ -110,7 +119,6 @@ function toggleJobTypeOptions(condition) {
 }
 
 function JobTypeChangeForTZ(val, e, target) { //職務類別
-    debugger;
     let JobTypeChangeVal = val;
     if (JobTypeChangeVal == '') return;
 
@@ -159,7 +167,6 @@ function chkSupervisorExpYearsValueChange(val, e, target) {
 
 function NEWJobTypeChangeOnChange(val, e, target) {
     //var cocode = row.COCODE;
-    debugger;
     var JobTypeChangeVal = val;
     if (JobTypeChangeVal == '') return;
     var $hfCacheName = $('#hfAcSelectCocodeCacheName');
@@ -210,7 +217,6 @@ function NEWJobTypeChangeOnChange(val, e, target) {
 var globalDutyNoValue = '';
 var globalDutyScriptValue = '';
 function atcSelectEmpOnChange(e, row, text) {
-    debugger;
 
     var rank = row.RANK; //05
     var dutyno = row.DUTYNO; //N51
@@ -260,7 +266,7 @@ function atcSelectEmpOnChange(e, row, text) {
     //});
 }
 function ddlDutyNoChange(val, e, target) {
-    debugger;
+
     var te123 = val;
     $(target).find('input').val($('#ddlDutyNo select option:selected').text());
     return true;
@@ -379,7 +385,7 @@ function Item3Change(val, e, target) {
     }
 }
 function lblSexChange(val) {
-    debugger;
+
     var target = document.getElementById("lblSex");
 
     if (val == "0") {
@@ -442,7 +448,7 @@ function ddlJapaneseIDChange(val, e, target) {
 }
 
 function ddlComputeSelectChange(val, e, target) {
-    debugger;
+
     var selectedText = $('#ddlComputeSelect select option:selected').text();
     var selectedValue = $('#ddlComputeSelect select').val();
 
@@ -566,7 +572,6 @@ function validation(data) { //必填欄位控卡
    
 
     var bpStation = $("#hfBpStation").val();
-    debugger;
     if (cocodeVal == "T" || cocodeVal == "Z") {
         var checkboxIds = [
             frm014['AttributeItem1'], frm014['AttributeItem2'], frm014['AttributeItem3'], frm014['AttributeItem4'],
@@ -643,7 +648,6 @@ function validation(data) { //必填欄位控卡
 
 }
 function sendHR(data) {
-    debugger;
     var ODExtNo = $("#hfODExtNo").val();
     // 將 ODExtNo 加入到 data['FormData'] 中
     //data['FormData'].ODExtNo = ODExtNo;

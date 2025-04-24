@@ -258,7 +258,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624001"></script>
-    <script src="../../scripts/eForm/eform014.js?20241220009"></script>
+    <script src="../../scripts/eForm/eform014.js?202504240001"></script>
 </head>
 <body>
     <form runat="server">
@@ -773,11 +773,37 @@
             }
               
         });
-        TOPCO.FnAfterPost = function (data) {
-            //debugger;
-            //return APIHandle(TOPCO.tempData);
 
-		//送件提交後事件   
+
+
+            TOPCO.FnAfterPost = function (data) {
+            //送件提交後事件   
+            debugger;
+            //APIHandle(TOPCO.tempData);
+            //try {
+            //    // 1) 先做 API 驗證，失敗就回傳 false，也不丟例外
+            //    if (!APIHandle(TOPCO.tempData)) {
+            //        return false;  // 表單卡住，但不會進到 BPM 底層 catch
+            //    }
+
+            //    // 2) 如果需要 FINISH/B 的後續，就再呼叫
+            //    var step = agent.StepName.split('-')[0];
+            //    if (step === 'FINISH' || step === 'B') {
+            //        return FinishHandle(TOPCO.tempData);
+            //    }
+
+            //    return true;
+            //}
+            //catch (e) {
+            //    // 如果 APIHandle 或其它程式還不小心 throw
+            //    // 你可以在這裡再 alert(e.message)，然後 return false
+            //    alert(e.message);
+            //    return false;
+            //}
+
+
+
+		
             if (data.success === false) return false;
             ////測試api
             //if (agent.StepName.split('-')[0] === 'A') {
@@ -787,7 +813,7 @@
 
             if (agent.StepName.split('-')[0] === 'FINISH') { //FINISH
                 //sendHR(data);
-                return APIHandle(TOPCO.tempData);
+                //return APIHandle(TOPCO.tempData);
                 return FinishHandle(TOPCO.tempData);
             }
             if (agent.StepName.split('-')[0] === 'B') {
@@ -796,6 +822,8 @@
             }
 
         };
+
+
 		TOPCO.FnAfterRecedeApply = function (data) {
 			//退件給申請人事件  
 		};	
