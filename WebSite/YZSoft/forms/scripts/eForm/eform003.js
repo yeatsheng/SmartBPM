@@ -431,7 +431,20 @@ function atcAttachListOnChange(e, row, text) {
     $('#txtClassName input').val(ClassName);
 
     $('#txtClassTime input').val(ClassTime);
-    $('#txtClassTypeDesc input').val(ClassType);
+    //$('#txtClassTypeDesc input').val(ClassType);
+
+    $('#txtClassTypeDesc input').val(ClassTypeDesc);
+    $('#txtClassTypeOtherDesc input').val(ClassTypeOtherDesc);
+    //如果ClassType=5就秀出ClassTypeOtherDesc欄位
+    // 顯示/隱藏 txtClassTypeOtherDesc
+    if (ClassType == 5) {
+        $('#txtClassTypeOtherDesc').show(); // 顯示欄位
+        $('#XLabel2').show();
+    } else {
+        $('#txtClassTypeOtherDesc').hide(); // 隱藏欄位
+        $('#XLabel2').hide(); 
+    }
+    $('#hidClassType input').val(ClassType);
     $('#txtUnit input').val(Unit);
 
     //var isDomestic = resultData.Area == "1";

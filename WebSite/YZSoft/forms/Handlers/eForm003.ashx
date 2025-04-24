@@ -160,6 +160,9 @@ public class eForm003 : YZServiceHandler
                 ApprovedSubsidy = row["ApprovedSubsidy"] != null ? row["ApprovedSubsidy"].ToString() : string.Empty,
                 AccumulatedSubsidy = row["AccumulatedSubsidy"] != null ? row["AccumulatedSubsidy"].ToString() : string.Empty,
                 ClassType = row["ClassType"] != null ? row["ClassType"].ToString() : string.Empty,
+                ClassTypeDesc = row["ClassTypeDesc"] != null ? row["ClassTypeDesc"].ToString() : string.Empty,
+                ClassTypeOtherDesc = row["ClassTypeOtherDesc"] != null ? row["ClassTypeOtherDesc"].ToString() : string.Empty,
+
                 CreditsEarned = row["CreditsEarned"] != null ? row["CreditsEarned"].ToString() : string.Empty,
                 LearningGoals = row["LearningGoals"] != null ? row["LearningGoals"].ToString() : string.Empty,
                 QuitScript = row["QuitScript"] != null ? row["QuitScript"].ToString() : string.Empty,
@@ -195,6 +198,10 @@ public class eForm003 : YZServiceHandler
         public string ApprovedSubsidy { get; set; }
         public string AccumulatedSubsidy { get; set; }
         public string ClassType { get; set; }
+        public string ClassTypeDesc { get; set; }
+        public string ClassTypeOtherDesc { get; set; }
+
+            
         public string CreditsEarned { get; set; }
         public string LearningGoals { get; set; }
         public string QuitScript { get; set; }

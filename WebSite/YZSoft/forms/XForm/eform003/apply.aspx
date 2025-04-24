@@ -27,7 +27,7 @@
         // 多國語處理
         InitializeLang();
 
- 
+ //XLabel2.Visible = false;
 
         if (Request["did"] != null)//草稿
         {
@@ -52,7 +52,9 @@
         txtUnit.XDataBind = txtUnit.GetBPMBindingString(masterTable);
         hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
         rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
+        hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
         txtClassTypeDesc.XDataBind = txtClassTypeDesc.GetBPMBindingString(masterTable);
+        txtClassTypeOtherDesc.XDataBind = txtClassTypeOtherDesc.GetBPMBindingString(masterTable);
         txtClassName.XDataBind = txtClassName.GetBPMBindingString(masterTable);
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
         dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
@@ -136,7 +138,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-     <script src="../../scripts/eForm/eform003.js?20250422001"></script>
+     <script src="../../scripts/eForm/eform003.js?20250424001"></script>
 <style>
 
 .disabled {
@@ -200,7 +202,10 @@
                             <%=PageLangs.Get("EForm003_ClassTypeDesc", "訓練類別")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <aspxform:XTextBox ID="txtClassTypeDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="hidClassType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                            <aspxform:XTextBox ID="txtClassTypeDesc" runat="server" ReadOnly="true"></aspxform:XTextBox>
+                            <aspxform:XLabel ID="XLabel2" runat="server" style="display: none;">:</aspxform:XLabel>
+                        <aspxform:XTextBox ID="txtClassTypeOtherDesc" runat="server" CssClass="w-100" ReadOnly="true"></aspxform:XTextBox>
                         </div>
                     </div>
 

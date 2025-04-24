@@ -30,14 +30,18 @@
 
         #region BPM綁定主表資料欄位
 
-            hidAttachList.XDataBind = hidAttachList.GetBPMBindingString(masterTable);
+        hidAttachList.XDataBind = hidAttachList.GetBPMBindingString(masterTable);
         chkReport3.XDataBind = chkReport3.GetBPMBindingString(masterTable);
         //uctCateName.XDataBind = uctCateName.GetBPMBindingString(masterTable);
         lblCateName.XDataBind = lblCateName.GetBPMBindingString(masterTable);
         hidAreaName.XDataBind = hidAreaName.GetBPMBindingString(masterTable);
         rblArea.XDataBind = rblArea.GetBPMBindingString(masterTable);
-        uctClassTypeDesc.XDataBind = uctClassTypeDesc.GetBPMBindingString(masterTable);
+        lblClassTypeDesc.XDataBind = lblClassTypeDesc.GetBPMBindingString(masterTable);
+        lblClassTypeOtherDesc.XDataBind = lblClassTypeOtherDesc.GetBPMBindingString(masterTable);
+        hidClassType.XDataBind = hidClassType.GetBPMBindingString(masterTable);
         uctClassName.XDataBind = uctClassName.GetBPMBindingString(masterTable);
+
+
         rblClassCategory.XDataBind = rblClassCategory.GetBPMBindingString(masterTable);
         //dtpSClassDate.XDataBind = dtpSClassDate.GetBPMBindingString(masterTable);
         //dtpEClassDate.XDataBind = dtpEClassDate.GetBPMBindingString(masterTable);
@@ -66,6 +70,7 @@
 
         #endregion
 
+
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
         lblSubClassName.XDataBind = lblSubClassName.GetBPMBindingString(d1Table);
@@ -79,7 +84,7 @@
         var FormUrl = formData.FRM003.FormUrl;
         //var AttachList = formData.FRM003.AttachList;
         var FormName = formData.FRM003.FormName;
-        
+
         if (string.IsNullOrEmpty(FormUrl))
         {
             XHyperLink1.Visible = false;
@@ -90,6 +95,25 @@
             XHyperLink1.Text = FormName;
             XHyperLink1.Visible = true;
         }
+
+        var ClassTypeVal = formData.FRM003.ClassType;
+
+        // 預設先隱藏欄位
+        lblClassTypeOtherDesc.Visible = false;
+        XLabel1.Visible = false;
+        // 如果 ClassTypeVal 為 "5"，顯示欄位
+        if (ClassTypeVal == "5")
+        {
+            lblClassTypeOtherDesc.Visible = true;
+            XLabel1.Visible = true;
+
+
+        }
+        else {
+            lblClassTypeOtherDesc.Visible = false;
+
+        }
+
 
     }
     /// <summary>
@@ -122,7 +146,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
-    <script src="../../scripts/eForm/eform003.js?20250402001"></script>
+    <script src="../../scripts/eForm/eform003.js?20250424001"></script>
 
 
 </head>
@@ -186,8 +210,12 @@
                             <%=PageLangs.Get("EForm003_ClassTypeDesc", "訓練類別")%>
                         </div>
                         <div class="col-10 ContentB">
-                            <uc3:ucHtmlText ID="uctClassTypeDesc" runat="server" />
-<%--                            <aspxform:XTextBox ID="txtClassTypeDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100" ReadOnly="true"></aspxform:XTextBox>--%>
+            
+                            <aspxform:XLabel ID="lblClassTypeDesc" runat="server"></aspxform:XLabel>
+        <aspxform:XLabel ID="XLabel1" runat="server">:</aspxform:XLabel>
+                            <aspxform:XLabel ID="lblClassTypeOtherDesc" runat="server"></aspxform:XLabel>
+                            <aspxform:XTextBox ID="hidClassType" runat="server" HiddenInput="true"></aspxform:XTextBox>
+<%--                            <aspxform:XTextBox ID="txtClhidClassTypeassTypeDesc" runat="server" CssClass="w-100" BorderColor="#DCDCDC" BorderWidth="1" MaxLength="100" ReadOnly="true"></aspxform:XTextBox>--%>
                         </div>
                     </div>
 
