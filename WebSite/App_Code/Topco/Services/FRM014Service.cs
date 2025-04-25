@@ -469,10 +469,10 @@ order by duty_type,dutyno
 
         if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
 
-        if (gotoEList.Any(x => nextUsers.Contains(x)))
-        {
-            nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
-        }
+        //if (gotoEList.Any(x => nextUsers.Contains(x)))
+        //{
+        //    nextUsers = string.Join(";", nextUsers.Split(';').Where(u => !string.IsNullOrEmpty(u) && !gotoEList.Contains(u)));
+        //}
 
         return nextUsers;
     }
