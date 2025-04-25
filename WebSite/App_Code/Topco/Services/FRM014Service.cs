@@ -440,7 +440,8 @@ order by duty_type,dutyno
             }
             else
             {
-                bpChainId = "supers-3";//總經理
+                //J10.029.25.00054:調整核決權限：安永生活(J10)內部職等小於6職等，現行核決權限為總經理層級，調整為執行長層級
+                bpChainId = "supers-1";//執行長級
             }
         }
         if (formData.APP_EFORM_COMMON.Cocode.Equals("J07") || formData.APP_EFORM_COMMON.Cocode.Equals("J17") || formData.APP_EFORM_COMMON.Cocode.Equals("X") || formData.APP_EFORM_COMMON.Cocode.Equals("T") || formData.APP_EFORM_COMMON.Cocode.Equals("Z") || formData.APP_EFORM_COMMON.Cocode.Equals("G"))
