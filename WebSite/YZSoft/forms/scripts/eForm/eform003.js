@@ -440,9 +440,12 @@ function atcAttachListOnChange(e, row, text) {
     if (ClassType == 5) {
         $('#txtClassTypeOtherDesc').show(); // 顯示欄位
         $('#XLabel2').show();
+        $('#txtClassTypeDesc').css('width', '100px'); // 你可以依需求自訂寬度
     } else {
         $('#txtClassTypeOtherDesc').hide(); // 隱藏欄位
         $('#XLabel2').hide(); 
+        // 調整寬度
+        $('#txtClassTypeDesc').css('width', '200px'); // 你可以依需求自訂寬度
     }
     $('#hidClassType input').val(ClassType);
     $('#txtUnit input').val(Unit);
