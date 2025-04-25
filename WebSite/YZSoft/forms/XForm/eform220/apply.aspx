@@ -255,7 +255,7 @@
                         </div>
                     </div>
                     <br />
-                    <table class="table table-bordered" id="tableD1" runat="server">
+                    <table class="table table-bordered d-none" id="tableD1" runat="server">
                         <thead class="table-secondary">
                             <tr>
                                 <th class="tg-0pky TBborder bg-gray" style="padding: 10px">No</th>

@@ -58,11 +58,6 @@ public class eForm220 : YZServiceHandler
                 break;
         }
 
-        if (true)
-        {
-            result.DestinationUserA = "03372";
-        }
-
         //簽核
         if (bpStation == "A")
         {

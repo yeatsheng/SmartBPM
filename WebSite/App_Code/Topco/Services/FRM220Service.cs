@@ -36,11 +36,6 @@ public class FRM220Service
     /// <returns></returns> 
     public string GetAllUsersInStationA(Form220Data formData)
     {
-        var bpChainId = "supers-6";
-        var nextUsers = _procSrv.GetFoodChainAllUsers(FORM_ID, formData.APP_EFORM_COMMON.Cocode, bpChainId, formData.APP_EFORM_COMMON.ApplyDeptNO, formData.APP_EFORM_COMMON.ApplyEmpNo);
-        if (string.IsNullOrEmpty(nextUsers)) return string.Empty;
-        return nextUsers;
-
         var listNextUsers = new List<string>();
         using (var ee = _dbSrv.CreateExecutionEngine(ConnStringEnum.BPMFORMDBConnString))
         {
