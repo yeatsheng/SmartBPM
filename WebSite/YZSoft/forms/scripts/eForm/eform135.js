@@ -1,5 +1,6 @@
 ﻿var formId = "FRM135";
 debugger;
+
 function applyDoTransaction(data) {
     debugger;
     TOPCO.tempData = data;
@@ -28,10 +29,10 @@ function applyDoTransaction(data) {
     //EX. 日週報缺繳月統計表-202502 崇越科技
     var title = "月請假時數彙總表";
     //var SalaryKind = frm135['SalaryKind'];
-    var txtYm = frm135['Ym'];
+    var txtCalYM = frm135['CalYM'];
     var txtSalayrName = "公司中文";//公司名稱
 
-    var titleFolio = title + "-" + txtYm + " " + CoAbbvVal;
+    var titleFolio = title + "-" + txtCalYM + " " + CoAbbvVal;
     TOPCO.setFormValue('APP_EFORM_COMMON', 'Folio', titleFolio);
 
     return true;
@@ -136,7 +137,7 @@ function excludeDeptChange() {
     var year = "2024";
     var month = "01";
 
-    var ym = $("#txtYm input").val()?.trim();
+    var ym = $("#txtCalYM input").val()?.trim();
     var LoginUserCocode = $("#hfLoginUserCocode").val()?.trim();
     var LoginUserCoAbbv = $("#hfLoginUserCoAbbv").val()?.trim();
 

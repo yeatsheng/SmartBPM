@@ -27,11 +27,13 @@
         hfLoginUserCocode.Value = cocode;
         var CoAbbv = LoginUser.CoAbbv;
         hfLoginUserCoAbbv.Value = CoAbbv;
+        hidCoCodeName.Text=CoAbbv;
+
         #region BPM綁定主表資料欄位
-        txtYm.XDataBind = txtYm.GetBPMBindingString(masterTable);
+        txtCalYM.XDataBind = txtCalYM.GetBPMBindingString(masterTable);
         txtRemark.XDataBind = txtRemark.GetBPMBindingString(masterTable);
-
-
+        
+            hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptno", Title = PageLangs.Get("eform094_ExcludeDeptNo", "部門代號") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "deptabbv", Title = PageLangs.Get("eform094_ExcludeDept", "部門名稱") });
         //atcRemitDept.Columns.Add(new AutoCompleteColumn { BaseFieldName = "empno", Title = PageLangs.Get("eform112_empno", "工號")});
@@ -125,7 +127,7 @@
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624002"></script>
-    <script src="../../scripts/eForm/eform135.js?20250416023"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416024"></script>
 
 
 
@@ -149,7 +151,8 @@
                                 <%=PageLangs.Get("EForm135_ym", "計薪年月")%>
                             </div>
                             <div class="col-10 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtYm" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="hidCoCodeName" runat="server" HiddenInput="true"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtCalYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 <%=PageLangs.Get("EForm135_YYYYMM", "(格式YYYYMM)")%>
                                 <button type="button" class="btn btn-secondary" onclick="excludeDeptChange();"><%= PageLangs.Get("eform135_label_Add","查詢") %></button>
                                 </div>
@@ -481,7 +484,7 @@
             if (month < 10) month = "0" + month;
 
             var ym = year.toString() + month.toString();
-            $("#<%= txtYm.ClientID %> input").val(ym); // 套用到 XTextBox
+            $("#<%= txtCalYM.ClientID %> input").val(ym); // 套用到 XTextBox
         });
     </script>
 

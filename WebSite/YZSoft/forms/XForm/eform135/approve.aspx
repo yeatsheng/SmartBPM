@@ -27,14 +27,15 @@
         uceFormHeader.FormName = formName;
         var bpStation = GetBPstation();
         hfBpStation.Value = bpStation;
-
-
+        hidCoCodeName.Value = formData.FRM135.CoCodeName;
+        hidCalYM.Value = formData.FRM135.CalYM;
 
 
         //顯示[匯出excel]
-        btnExport.Visible = true;
-        btnExport.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
+        //btnExport.Visible = true;
 
+        //btnExport.ToolTip = hidFolio.Value;//匯出的檔案名稱同主旨
+        //btnExport.Click += btnExport_Click;
 
 
         if (bpStation == "D")
@@ -59,9 +60,10 @@
         }
 
 
-        txtYm.XDataBind = txtYm.GetBPMBindingString(masterTable);
+        txtCalYM.XDataBind = txtCalYM.GetBPMBindingString(masterTable);
         uctRemark.XDataBind = uctRemark.GetBPMBindingString(masterTable);
-
+        //hidCoCodeName.XDataBind = hidCoCodeName.GetBPMBindingString(masterTable);
+        //txtCoCodeName.XDataBind = txtCoCodeName.GetBPMBindingString(masterTable);
 
         #region BPM綁定明細表資料欄位
         tableD1.SetGridAttr(d1Table);
@@ -140,10 +142,15 @@
 
     <script src="../../scripts/jquery-3.5.1.min.js"></script>
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
-    <script src="../../scripts/eForm/Base.min.js?20220624003"></script>
+    <script src="../../scripts/eForm/Base.min.js?20220624005"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-    <script src="../../scripts/eForm/eform135.js?20250416001"></script>
+
+
+    <script src="../../scripts/eForm/eform135.js?20250416006"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
     
 </head>
 <body id="table1">
@@ -163,25 +170,28 @@
                                 <%=PageLangs.Get("EForm135_ym", "計薪年月")%>
                             </div>
                             <div class="col-4 ContentA AlignL">
-                                <aspxform:XTextBox ID="txtYm" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
+                                <aspxform:XTextBox ID="txtCalYM" runat="server" BorderColor="#DCDCDC" BorderWidth="1"></aspxform:XTextBox>
                                 </div>
 
                             <div class="col-2 Title bg-gray" >
                                 
                             </div>
                             <div class="col-4 ContentB">
-                                <%--<aspxform:XExcelDataExportButton ID="XExcelDataExportButton1" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM135_D1.RemitDeptNo;B->BPMFORMDBConnString:FRM135_D1.RemitDept;C->BPMFORMDBConnString:FRM135_D1.RemitEmpNo;D->BPMFORMDBConnString:FRM135_D1.RemitEmpName;E->BPMFORMDBConnString:FRM135_D1.Amt"></aspxform:XExcelDataExportButton>--%>
-<aspxform:XExcelDataExportButton ID="btnExport" ExportTableID="tableD1" PrintOut="true" runat=server  Text='匯出Excel'  Width="100px" DataMap="A->BPMFORMDBConnString:FRM135_D1.YearM;B->BPMFORMDBConnString:FRM135_D1.Deptno;C->BPMFORMDBConnString:FRM135_D1.DeptNamec;D->BPMFORMDBConnString:FRM135_D1.Empno;E->BPMFORMDBConnString:FRM135_D1.EmpNamec;F->BPMFORMDBConnString:FRM135_D1.LessCnts;G->BPMFORMDBConnString:FRM135_D1.LackList;H->BPMFORMDBConnString:FRM135_D1.Report_Type"></aspxform:XExcelDataExportButton>
-                        
-<%--<aspxform:XExcelDataExportButton ID="btnExport"
+      
+      <!-- 換成一般的 button，就不會有奇怪的內建匯出了 -->
+<button id="btnExport" type="button" class="btn btn-primary">匯出Excel</button>
+                          
+<%--<aspxform:XExcelDataExportButton
+    ID="btnExport"
     runat="server"
-    Text="匯出"
-    ExportTableID="tableExport"
-    DataMap="A->ym; B->deptno; C->deptabbv; D->empno; E->empnamec; F->less_cnts; G->lacklist; H->report_type" />--%>
-
-
-
-
+    ClientIDMode="Static"
+    ExportTableID="tableD1"
+    PrintOut="true"
+    Text="匯出Excel"
+               OnClientClick="return false;"
+    Width="100px">
+</aspxform:XExcelDataExportButton>--%>
+                                
                             </div>
                         </div>     
                     <div class="row TBborder">
@@ -190,8 +200,7 @@
                         </div>
                         <div class="col-10 ContentB">
                             <uc3:ucHtmlText ID="uctRemark" runat="server" />
-
-                        <%--    <aspxform:XTextBox id="lblRemark" runat="server"></aspxform:XTextBox>--%>
+                            <%--<aspxform:XTextBox ID="hidCoCodeName" runat="server" HiddenInput="true"></aspxform:XTextBox>--%>
                         </div>
                     </div>       
 
@@ -456,7 +465,8 @@
                 <input type="hidden" id="hfJsonFormData" runat="server">
                  <input type="hidden" id="hfBpStation" runat="server">
                 <input type="hidden" id="hfFolio" runat="server">
- 
+                <input type="hidden" id="hidCoCodeName" runat="server" />
+  <input type="hidden" id="hidCalYM" runat="server" />
             </div>
             <div>
             </div>
@@ -480,6 +490,7 @@
 			//表單載入後事件
             var bpStation = $("#hfBpStation").val();
 
+
         });
 		TOPCO.FnAfterPost = function (data) {
 			//送件提交後事件              
@@ -489,7 +500,29 @@
 		};	
 		TOPCO.FnAfterRecedeOther = function (data) {
 			//退件給非申請人事件
-		};
+        };
+            debugger;
+            document.getElementById('btnExport').addEventListener('click', function (e) {
+                debugger;
+                // 1. 阻擋原本 postback
+                e.preventDefault();
+                // 2. 找到 table 元素
+                var tbl = document.getElementById('tableD1');
+                // 3. 產生 workbook，並指定工作表名稱
+                //    sheet 參數即對應 <Worksheet ss:Name="…" />                
+                var coName = $("#hidCoCodeName").val();
+                var calYM = $("#hidCalYM").val();
+               
+                // Excel sheet 名稱最長 31 字元，且不能含 \ / ? * [ ]
+                var sheetName = (coName + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+                var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });  // :contentReference[oaicite:2]{index=2}
+                //CoCodeName - CalYM            
+                // 4. 下載檔案
+                //XLSX.writeFile(wb, "月請假時數彙總表-崇越.xlsx")
+                var fileName = ("月請假時數彙總表" + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+                XLSX.writeFile(wb, fileName + '.xlsx');
+            });
+
         </script>
     </form>
 

@@ -4,9 +4,11 @@
     public string CoCode { get; set; }
     public string FormInstID { get; set; }
 
-    public string YM { get; set; }
+    public string CalYM { get; set; }
     public string DestinationUserD { get; set; }
+    public string CoCodeName { get; set; }
 
+    
 
 }
 
