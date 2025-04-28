@@ -26,7 +26,7 @@ function applyDoTransaction(data) {
 
 
     //EX. 日週報缺繳月統計表-202502 崇越科技
-    var title = "日週報缺繳月統計表";
+    var title = "月請假時數彙總表";
     //var SalaryKind = frm135['SalaryKind'];
     var txtYm = frm135['Ym'];
     var txtSalayrName = "公司中文";//公司名稱
