@@ -37,11 +37,15 @@
         }
 
 
-        if (Request["tid"] != null)
+        if (Request["tid"] != null)//退件
         {
             atcAttachList.Enabled = false;
 
             rblArea.Enabled = false;
+            txtClassTypeDesc.Style["width"] = "158px";
+            div_addbtn.Style["display"] = "none";
+
+
 
 
         }
@@ -230,7 +234,7 @@
                         </div>
                     </div>
 
-                    <div class="row TBborder" id ="div_addbtn">
+                    <div class="row TBborder" id ="div_addbtn" runat="server">
                         <div class="col-10 ContentB">
                             <div class="col-2 tr-box" id ="divAddedRevisions" >
                                 <button class="btn btn-secondary text-start" runat="server" id="btnAdd"  type="button" onclick="addD1Row();"><%= PageLangs.Get("eform002_AddedRevisions","新增") %></button>
