@@ -147,7 +147,7 @@
 
 
 
-    <script src="../../scripts/eForm/eform135.js?20250416006"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416007"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
@@ -220,7 +220,7 @@
                     <table id="tableD1" runat="server" class="table table-bordered mt-4">
                         <thead class="table-secondary">
                             <tr>
-                                 <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>
+                                <%-- <th class="d-none" style="width: 100px;" id="thGno" runat="server"/>--%>
                 
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_DeptNo","部門名稱") %></th>
 <th class="tg-0pky table-warning col-fixed" ><%= PageLangs.Get("eform135_Dept","工號") %></th>
@@ -282,11 +282,11 @@
                         </thead>
                         <tbody >
                             <tr >
-                                <td class="Tb-middle TBborder" style="display: none">
+                                <%--<td class="Tb-middle TBborder" style="display: none">
                                     <div>
                                         <aspxform:XGridLineNo ID="gnoD1" runat="server" BorderStyle='None' BorderWidth="1" TextAlign='Center' Width='100%'></aspxform:XGridLineNo>
                                     </div>
-                                </td>
+                                </td>--%>
                                 <td class="TBborder col-1 align-middle col-fixed">
                                     <aspxform:XLabel ID="lbldeptabbv" runat="server" />
                                 </td>
@@ -503,25 +503,99 @@
         };
             debugger;
             document.getElementById('btnExport').addEventListener('click', function (e) {
-                debugger;
-                // 1. 阻擋原本 postback
                 e.preventDefault();
-                // 2. 找到 table 元素
+
+                // 1. 抓到 tableD1
                 var tbl = document.getElementById('tableD1');
-                // 3. 產生 workbook，並指定工作表名稱
-                //    sheet 參數即對應 <Worksheet ss:Name="…" />                
-                var coName = $("#hidCoCodeName").val();
-                var calYM = $("#hidCalYM").val();
-               
-                // Excel sheet 名稱最長 31 字元，且不能含 \ / ? * [ ]
-                var sheetName = (coName + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
-                var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });  // :contentReference[oaicite:2]{index=2}
-                //CoCodeName - CalYM            
-                // 4. 下載檔案
-                //XLSX.writeFile(wb, "月請假時數彙總表-崇越.xlsx")
-                var fileName = ("月請假時數彙總表" + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+                var coName = document.getElementById('hidCoCodeName').value;
+                var calYM = document.getElementById('hidCalYM').value;
+
+                // 2. 轉成 workbook
+                var sheetName = (coName + '-' + calYM)
+                    .substring(0, 31)
+                    .replace(/[\]\\\/\?\*\[\]]/g, '');
+                //var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });
+                var wb = XLSX.utils.table_to_book(tbl, {
+                    sheet: sheetName,
+                    raw: true
+                });
+
+                // 3. 找到剛剛產出的 worksheet
+                var ws = wb.Sheets[sheetName];
+                var range = XLSX.utils.decode_range(ws['!ref']);
+
+                
+
+                // 4. 動態偵測標題列「工號」在哪一欄
+                var gonghaoCol = -1;
+                for (var C = range.s.c; C <= range.e.c; ++C) {
+                    var hdr = ws[XLSX.utils.encode_cell({ c: C, r: range.s.r })];
+                    if (hdr && hdr.v && hdr.v.toString().trim() === '工號') {
+                        gonghaoCol = C;
+                        break;
+                    }
+                }
+
+                // 5. 如果找到，就把從第2列開始整欄都設成文字型別
+                if (gonghaoCol >= 0) {
+                    // （也可以設定整欄格式讓 Excel 顯示為文字）
+                    ws['!cols'] = ws['!cols'] || [];
+                    ws['!cols'][gonghaoCol] = { z: '@' };
+
+                    // 再把每個儲存格的 type 也設成 string
+                    for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+                        var addr = XLSX.utils.encode_cell({ c: gonghaoCol, r: R });
+                        var cell = ws[addr];
+                        if (cell != null) {
+                            cell.t = 's';
+                            cell.v = cell.v.toString();
+                        }
+                    }
+                }
+
+                //// 建一個 cols 陣列，如果之前沒有就 new 一個
+                //ws['!cols'] = ws['!cols'] || [];
+                //// 把 B 欄(索引1) 寬度設為 15 個字元寬 (wch = character width)
+                //ws['!cols'][1] = { wch: 15 };
+
+
+                // 一次設定整個 cols 陣列
+                ws['!cols'] = [];
+                for (var C = 0; C <= 47; C++) {
+                    ws['!cols'][C] = { wch: 12 }; // 全欄預設12字元寬
+                }
+                // 然後特別把工號那一欄加寬
+                ws['!cols'][1].wch = 15;
+
+                // 6. 寫檔下載
+                var fileName = ("月請假時數彙總表-" + calYM)
+                    .substring(0, 31)
+                    .replace(/[\]\\\/\?\*\[\]]/g, '');
                 XLSX.writeFile(wb, fileName + '.xlsx');
             });
+
+
+
+            //document.getElementById('btnExport').addEventListener('click', function (e) {
+            //    debugger;
+            //    // 1. 阻擋原本 postback
+            //    e.preventDefault();
+            //    // 2. 找到 table 元素
+            //    var tbl = document.getElementById('tableD1');
+            //    // 3. 產生 workbook，並指定工作表名稱
+            //    //    sheet 參數即對應 <Worksheet ss:Name="…" />                
+            //    var coName = $("#hidCoCodeName").val();
+            //    var calYM = $("#hidCalYM").val();
+               
+            //    // Excel sheet 名稱最長 31 字元，且不能含 \ / ? * [ ]
+            //    var sheetName = (coName + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+            //    var wb = XLSX.utils.table_to_book(tbl, { sheet: sheetName });  // :contentReference[oaicite:2]{index=2}
+            //    //CoCodeName - CalYM            
+            //    // 4. 下載檔案
+            //    //XLSX.writeFile(wb, "月請假時數彙總表-崇越.xlsx")
+            //    var fileName = ("月請假時數彙總表" + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
+            //    XLSX.writeFile(wb, fileName + '.xlsx');
+            //});
 
         </script>
     </form>
