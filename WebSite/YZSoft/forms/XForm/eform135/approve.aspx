@@ -144,10 +144,10 @@
     <script src="../../scripts/eForm/bootstrap.bundle.min.js"></script>
     <script src="../../scripts/eForm/Base.min.js?20220624005"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 
-
-    <script src="../../scripts/eForm/eform135.js?20250416007"></script>
+    <script src="../../scripts/eForm/eform135.js?20250416008"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 
@@ -489,7 +489,7 @@
                 debugger;
 			//表單載入後事件
             var bpStation = $("#hfBpStation").val();
-
+            applyRed();
 
         });
 		TOPCO.FnAfterPost = function (data) {
@@ -502,6 +502,8 @@
 			//退件給非申請人事件
         };
             debugger;
+
+
             document.getElementById('btnExport').addEventListener('click', function (e) {
                 e.preventDefault();
 
@@ -596,7 +598,7 @@
             //    var fileName = ("月請假時數彙總表" + '-' + calYM).substring(0, 31).replace(/[\]\\\/\?\*\[\]]/g, '');
             //    XLSX.writeFile(wb, fileName + '.xlsx');
             //});
-
+            applyRed();
         </script>
     </form>
 
